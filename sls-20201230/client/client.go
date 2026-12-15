@@ -360,19 +360,19 @@ func (s *AlertConfiguration) SetVersion(v string) *AlertConfiguration {
 }
 
 type AlertQuery struct {
-	// Chart name
+	// The chart title.
 	//
 	// example:
 	//
 	// chartExmaple
 	ChartTitle *string `json:"chartTitle,omitempty" xml:"chartTitle,omitempty"`
-	// Dashboard ID
+	// The dashboard ID.
 	//
 	// example:
 	//
 	// dashboardExample
 	DashboardId *string `json:"dashboardId,omitempty" xml:"dashboardId,omitempty"`
-	// End time
+	// The end time.
 	//
 	// This parameter is required.
 	//
@@ -380,13 +380,13 @@ type AlertQuery struct {
 	//
 	// now
 	End *string `json:"end,omitempty" xml:"end,omitempty"`
-	// Whether to enable Dedicated SQL
+	// Specifies whether Dedicated SQL is enabled.
 	//
 	// example:
 	//
 	// auto
 	PowerSqlMode *string `json:"powerSqlMode,omitempty" xml:"powerSqlMode,omitempty"`
-	// Project name
+	// The project name.
 	//
 	// This parameter is required.
 	//
@@ -394,7 +394,7 @@ type AlertQuery struct {
 	//
 	// projectExample
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// Query and analysis statement
+	// The query and analysis statement.
 	//
 	// This parameter is required.
 	//
@@ -402,7 +402,7 @@ type AlertQuery struct {
 	//
 	// 	- | select *
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
-	// Region
+	// The region.
 	//
 	// This parameter is required.
 	//
@@ -410,9 +410,13 @@ type AlertQuery struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// Role ARN
+	// The role ARN.
+	//
+	// example:
+	//
+	// acs:ram::1000000033065:role/aliyunfcserverlessdevsrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// Start time
+	// The start time.
 	//
 	// This parameter is required.
 	//
@@ -420,7 +424,7 @@ type AlertQuery struct {
 	//
 	// -5m
 	Start *string `json:"start,omitempty" xml:"start,omitempty"`
-	// Store name
+	// The store name.
 	//
 	// This parameter is required.
 	//
@@ -428,7 +432,7 @@ type AlertQuery struct {
 	//
 	// store Example
 	Store *string `json:"store,omitempty" xml:"store,omitempty"`
-	// Store type
+	// The store type.
 	//
 	// This parameter is required.
 	//
@@ -436,7 +440,7 @@ type AlertQuery struct {
 	//
 	// log
 	StoreType *string `json:"storeType,omitempty" xml:"storeType,omitempty"`
-	// Time span type
+	// The time slice type.
 	//
 	// This parameter is required.
 	//
@@ -444,7 +448,11 @@ type AlertQuery struct {
 	//
 	// Relative
 	TimeSpanType *string `json:"timeSpanType,omitempty" xml:"timeSpanType,omitempty"`
-	// Used by the frontend for specific-scenario alerts
+	// The frontend configuration for scenario-specific alerts.
+	//
+	// example:
+	//
+	// "{\"title\":\"Business monitoring and alerting\"}"
 	Ui *string `json:"ui,omitempty" xml:"ui,omitempty"`
 }
 
@@ -567,7 +575,7 @@ type AsyncSqlResponseData struct {
 	//
 	// example:
 	//
-	// line 37:14: Column \\"xyz\\" cannot be resolved
+	// line 37:14: Column \"xyz\" cannot be resolved
 	ErrorMessage *string `json:"error_message,omitempty" xml:"error_message,omitempty"`
 	// The ID of the asynchronous SQL query.
 	//
@@ -847,11 +855,14 @@ func (s *AzureBlobIngestion) SetStatus(v string) *AzureBlobIngestion {
 }
 
 type AzureBlobIngestionConfiguration struct {
+	// logstore
+	//
 	// example:
 	//
 	// myLogstore
-	Logstore *string                                `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	Source   *AzureBlobIngestionConfigurationSource `json:"source,omitempty" xml:"source,omitempty"`
+	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
+	// The datasource config for the Azure Blob import node.
+	Source *AzureBlobIngestionConfigurationSource `json:"source,omitempty" xml:"source,omitempty"`
 }
 
 func (s AzureBlobIngestionConfiguration) String() string {
@@ -873,7 +884,7 @@ func (s *AzureBlobIngestionConfiguration) SetSource(v *AzureBlobIngestionConfigu
 }
 
 type AzureBlobIngestionConfigurationSource struct {
-	// The access key for the Azure Blob Storage account.
+	// The account key.
 	//
 	// This parameter is required.
 	//
@@ -881,7 +892,7 @@ type AzureBlobIngestionConfigurationSource struct {
 	//
 	// dGVzdGtleQ==
 	AccountKey *string `json:"accountKey,omitempty" xml:"accountKey,omitempty"`
-	// The name of the Azure Blob Storage account.
+	// The account name.
 	//
 	// This parameter is required.
 	//
@@ -889,9 +900,13 @@ type AzureBlobIngestionConfigurationSource struct {
 	//
 	// test001
 	AccountName *string `json:"accountName,omitempty" xml:"accountName,omitempty"`
-	// Advanced configuration options.
+	// The advanced parameter settings.
+	//
+	// example:
+	//
+	// {"key": "xxx"}
 	AdvancedParameters map[string]interface{} `json:"advancedParameters,omitempty" xml:"advancedParameters,omitempty"`
-	// The compression codec for the source data. Valid values are `none`, `snappy`, and `gzip`.
+	// The compression type. Valid values: none, snappy, and gzip.
 	//
 	// This parameter is required.
 	//
@@ -899,7 +914,7 @@ type AzureBlobIngestionConfigurationSource struct {
 	//
 	// none
 	CompressionCodec *string `json:"compressionCodec,omitempty" xml:"compressionCodec,omitempty"`
-	// The name of the container in Azure Blob Storage.
+	// The container name.
 	//
 	// This parameter is required.
 	//
@@ -907,7 +922,7 @@ type AzureBlobIngestionConfigurationSource struct {
 	//
 	// test-container
 	ContainerName *string `json:"containerName,omitempty" xml:"containerName,omitempty"`
-	// The character encoding of the source files.
+	// The encoding type.
 	//
 	// This parameter is required.
 	//
@@ -915,23 +930,27 @@ type AzureBlobIngestionConfigurationSource struct {
 	//
 	// UTF-8
 	Encoding *string `json:"encoding,omitempty" xml:"encoding,omitempty"`
-	// Ingests only files modified before this time, specified as a Unix timestamp.
+	// The files modified before a specific time.
 	//
 	// example:
 	//
 	// 1714360481
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The service endpoint for Azure Blob Storage.
+	// The endpoint.
 	//
 	// example:
 	//
 	// https://your-storage.blob.core.windows.net
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The format of the source data.
+	// The format.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// {"type": "line"}
 	Format map[string]interface{} `json:"format,omitempty" xml:"format,omitempty"`
-	// The interval at which to check for new files to ingest.
+	// The interval for checking new files.
 	//
 	// This parameter is required.
 	//
@@ -939,37 +958,37 @@ type AzureBlobIngestionConfigurationSource struct {
 	//
 	// 30m
 	Interval *string `json:"interval,omitempty" xml:"interval,omitempty"`
-	// A pattern used to filter files by path.
+	// The regex filter for file paths.
 	//
 	// example:
 	//
 	// .*
 	Pattern *string `json:"pattern,omitempty" xml:"pattern,omitempty"`
-	// The file path prefix used to filter files.
+	// The prefix filter for file paths.
 	//
 	// example:
 	//
 	// prefix
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The ID of the processor that receives the data.
+	// The ID of the write processor.
 	//
 	// example:
 	//
 	// ingest-processor-1756802123-953901
 	ProcessorId *string `json:"processorId,omitempty" xml:"processorId,omitempty"`
-	// Ingests only files modified after this time, specified as a Unix timestamp.
+	// The files modified after a specific time.
 	//
 	// example:
 	//
 	// 1714274081
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// Specifies whether to enable context query.
+	// The context browsing support.
 	//
 	// example:
 	//
 	// false
 	TagPackId *bool `json:"tagPackId,omitempty" xml:"tagPackId,omitempty"`
-	// The source field for the time value.
+	// The extracted time field.
 	//
 	// example:
 	//
@@ -981,13 +1000,13 @@ type AzureBlobIngestionConfigurationSource struct {
 	//
 	// yyyy-MM-dd HH:mm:ss
 	TimeFormat *string `json:"timeFormat,omitempty" xml:"timeFormat,omitempty"`
-	// The pattern used to extract the time value.
+	// The regex for extracting time.
 	//
 	// example:
 	//
-	// [0-9]{0,2}\\/[0-9a-zA-Z]+\\/[0-9:,]+
+	// [0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+
 	TimePattern *string `json:"timePattern,omitempty" xml:"timePattern,omitempty"`
-	// The time zone of the time field.
+	// The time field partition.
 	//
 	// example:
 	//
@@ -1608,45 +1627,101 @@ func (s *ESIngestionConfiguration) SetSource(v *ESIngestionConfigurationSource) 
 }
 
 type ESIngestionConfigurationSource struct {
-	// The URL of the service instance.
+	// The service instance URL.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// http://es-cluster.example.com:9200
 	BootstrapServers *string `json:"BootstrapServers,omitempty" xml:"BootstrapServers,omitempty"`
-	// The import mode.
+	// The import mode. Valid values: historical and incremental.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// incremental
 	ConnectorMode *string `json:"ConnectorMode,omitempty" xml:"ConnectorMode,omitempty"`
 	// The end time.
+	//
+	// example:
+	//
+	// 1742032800000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The list of ES indexes.
+	// The Elasticsearch index list.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// my_application_logs
 	Index *string `json:"Index,omitempty" xml:"Index,omitempty"`
 	// The maximum data delay in seconds.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 300
 	MaxDataDelaySec *int64 `json:"MaxDataDelaySec,omitempty" xml:"MaxDataDelaySec,omitempty"`
-	// The interval in seconds for checking new data.
+	// The interval for checking new data, in seconds.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 3600
 	MinFragRangeSec *int64 `json:"MinFragRangeSec,omitempty" xml:"MinFragRangeSec,omitempty"`
-	// The password for the ES user.
+	// The Elasticsearch password.
+	//
+	// example:
+	//
+	// Password
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The ES query.
+	// The Elasticsearch query.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// "{\"match_all\": {}}"
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The start time.
+	//
+	// example:
+	//
+	// 1736666800000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The time field.
+	//
+	// example:
+	//
+	// @timestamp
 	TimeFieldName *string `json:"TimeFieldName,omitempty" xml:"TimeFieldName,omitempty"`
-	// The format of the time field.
+	// The time field format.
+	//
+	// example:
+	//
+	// epochMillis
 	TimeFormat *string `json:"TimeFormat,omitempty" xml:"TimeFormat,omitempty"`
 	// The time zone of the time field.
+	//
+	// example:
+	//
+	// GMT+08:00
 	TimeZone *string `json:"TimeZone,omitempty" xml:"TimeZone,omitempty"`
-	// The username for ES.
+	// The Elasticsearch username.
+	//
+	// example:
+	//
+	// yourUsername
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The ID of the VPC instance.
+	// The VPC-connected instance ID.
+	//
+	// example:
+	//
+	// vpc-nn5xxxxx
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
 }
 
@@ -1729,7 +1804,7 @@ func (s *ESIngestionConfigurationSource) SetVpcId(v string) *ESIngestionConfigur
 }
 
 type ETL struct {
-	// The configurations of the data transformation job.
+	// The data transformation configuration.
 	//
 	// This parameter is required.
 	Configuration *ETLConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
@@ -1743,7 +1818,7 @@ type ETL struct {
 	//
 	// example:
 	//
-	// ETL
+	// Data transformation job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// job displayName
 	//
@@ -1751,7 +1826,7 @@ type ETL struct {
 	//
 	// example:
 	//
-	// ETL
+	// etljob
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The time when the data transformation job was last modified.
 	//
@@ -1765,9 +1840,9 @@ type ETL struct {
 	//
 	// example:
 	//
-	// ETL
+	// etl-20240426
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the scheduler.
+	// The schedule ID.
 	//
 	// example:
 	//
@@ -1775,19 +1850,19 @@ type ETL struct {
 	ScheduleId *string `json:"scheduleId,omitempty" xml:"scheduleId,omitempty"`
 	// The status of the data transformation job. Valid values:
 	//
-	// 1.  RUNNING
+	// 1. RUNNING: Running.
 	//
-	// 2.  STOPPING
+	// 2. STOPPING: Stopping.
 	//
-	// 3.  STOPPED
+	// 3. STOPPED: Stopped.
 	//
-	// 4.  SUCCEEDED
+	// 4. SUCCEEDED: Succeeded.
 	//
-	// 5.  FAILED
+	// 5. FAILED: Failed.
 	//
-	// 6.  STARTING
+	// 6. STARTING: Starting.
 	//
-	// 7.  RESTARTING
+	// 7. RESTARTING: Restarting.
 	//
 	// example:
 	//
@@ -1846,13 +1921,21 @@ func (s *ETL) SetStatus(v string) *ETL {
 type ETLConfiguration struct {
 	// Deprecated
 	//
-	// The AccessKey ID that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.
+	// The AccessKey ID authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.
+	//
+	// example:
+	//
+	// W1exxxxxxxxxiEv9QHtuwfkP
 	AccessKeyId *string `json:"accessKeyId,omitempty" xml:"accessKeyId,omitempty"`
 	// Deprecated
 	//
-	// The AccessKey secret that is required to read data from the source Logstore. This parameter is required. If you use a RAM role for authorization, set this parameter to an empty string.
+	// The AccessKey Secret authorized to read the source Logstore. This parameter is required. Enter an empty string when you use role-based authorization.
+	//
+	// example:
+	//
+	// xxxxxxxxxxx
 	AccessKeySecret *string `json:"accessKeySecret,omitempty" xml:"accessKeySecret,omitempty"`
-	// The start time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To start the data transformation from the earliest log in the source Logstore, set this parameter to 0.
+	// The start timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to start consumption from the earliest log received in the source Logstore.
 	//
 	// This parameter is required.
 	//
@@ -1860,6 +1943,8 @@ type ETLConfiguration struct {
 	//
 	// 0
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
+	// The data transformation syntax type.
+	//
 	// example:
 	//
 	// SPL
@@ -1872,13 +1957,13 @@ type ETLConfiguration struct {
 	//
 	// test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// Advanced parameters.
+	// The advanced parameter settings.
 	//
 	// example:
 	//
-	// config.vpc.vpc_id.test1:vpc-uf6mskb0b****n9yj
+	// config.vpc.vpc_id.test1：vpc-uf6mskb0b****n9yj
 	Parameters map[string]interface{} `json:"parameters,omitempty" xml:"parameters,omitempty"`
-	// The ARN of the RAM role that is authorized to read data from the source Logstore.
+	// The ARN of the role authorized to read the source Logstore.
 	//
 	// This parameter is required.
 	//
@@ -1886,19 +1971,19 @@ type ETLConfiguration struct {
 	//
 	// acs:ram::13234:role/logtarget
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// The data transformation script.
+	// The transformation script.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// e_set("key","value")
+	// 	- | extend key=\"value\"
 	Script *string `json:"script,omitempty" xml:"script,omitempty"`
-	// The output destinations of the data transformation.
+	// The list of destinations for transformation results.
 	//
 	// This parameter is required.
 	Sinks []*ETLConfigurationSink `json:"sinks,omitempty" xml:"sinks,omitempty" type:"Repeated"`
-	// The end time of the data transformation. The value is a UNIX timestamp. Unit: seconds. This parameter is required. To continuously perform the data transformation until you manually stop it, set this parameter to 0.
+	// The end timestamp for data transformation, accurate to seconds. This parameter is required. Enter 0 to continue consumption until it is manually stopped.
 	//
 	// This parameter is required.
 	//
@@ -1969,16 +2054,29 @@ func (s *ETLConfiguration) SetToTime(v int64) *ETLConfiguration {
 type ETLConfigurationSink struct {
 	// Deprecated
 	//
-	// The AccessKey ID used to write to the destination Logstore.
+	// The AccessKey ID authorized to write to the destination logstore.
+	//
+	// example:
+	//
+	// NWzSovGxxxxxxxZoMDTmPndT
 	AccessKeyId *string `json:"accessKeyId,omitempty" xml:"accessKeyId,omitempty"`
 	// Deprecated
 	//
-	// The AccessKey Secret used to write to the destination Logstore.
-	AccessKeySecret *string   `json:"accessKeySecret,omitempty" xml:"accessKeySecret,omitempty"`
-	Datasets        []*string `json:"datasets,omitempty" xml:"datasets,omitempty" type:"Repeated"`
-	// The endpoint of the destination Project\\"s region.
+	// The AccessKey Secret authorized to write to the destination logstore.
+	//
+	// example:
+	//
+	// xxxxxxxxxxxxxx
+	AccessKeySecret *string `json:"accessKeySecret,omitempty" xml:"accessKeySecret,omitempty"`
+	// The result sets to write.
+	Datasets []*string `json:"datasets,omitempty" xml:"datasets,omitempty" type:"Repeated"`
+	// The endpoint of the region where the destination project is located.
+	//
+	// example:
+	//
+	// cn-hangzhou.log.aliyuncs.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The destination Logstore name.
+	// The destination logstore name.
 	//
 	// This parameter is required.
 	//
@@ -1986,7 +2084,7 @@ type ETLConfigurationSink struct {
 	//
 	// test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The sink name.
+	// The output destination name.
 	//
 	// This parameter is required.
 	//
@@ -1994,7 +2092,7 @@ type ETLConfigurationSink struct {
 	//
 	// test-etljob
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The destination Project name.
+	// The destination project name.
 	//
 	// This parameter is required.
 	//
@@ -2002,7 +2100,7 @@ type ETLConfigurationSink struct {
 	//
 	// test-project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The role ARN used to write to the destination Logstore.
+	// The ARN of the role authorized to write to the destination logstore.
 	//
 	// This parameter is required.
 	//
@@ -2161,31 +2259,31 @@ func (s *EncryptUserCmkConf) SetRegionId(v string) *EncryptUserCmkConf {
 }
 
 type FieldSpec struct {
-	// Specifies whether the field can be analyzed, that is, whether it can be used as a dimension column in a GROUP BY clause.
+	// Specifies whether the field is analyzable, indicating whether it can be used as a dimension column in a GROUP BY clause.
 	//
 	// example:
 	//
 	// true
 	Analysable *bool `json:"analysable,omitempty" xml:"analysable,omitempty"`
-	// The formatting method for numeric or display values, such as KMB (thousand/million/billion), percent, ms, or dthms (hours:minutes:seconds).
+	// The formatting method for numerical or display values, such as KMB (thousands, millions, and billions), percent (percentage), ms, and dthms (hours:minutes:seconds).
 	//
 	// example:
 	//
 	// KMB
 	DataFormat *string `json:"data_format,omitempty" xml:"data_format,omitempty"`
-	// The business description of the field.
+	// The description of the business meaning of the field.
 	//
 	// example:
 	//
-	// The unique ID of the transaction order
+	// Unique identifier of a transaction order
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name used in the console. The value can contain Chinese characters.
+	// The display name used for UI display. The value can contain Chinese characters.
 	//
 	// example:
 	//
-	// OrderNumber
+	// Order number
 	DisplayName *string `json:"display_name,omitempty" xml:"display_name,omitempty"`
-	// Specifies whether the field can be filtered, that is, whether index-based filter queries are supported.
+	// Specifies whether the field is filterable, indicating whether it supports index-based filtering queries.
 	//
 	// example:
 	//
@@ -2197,37 +2295,47 @@ type FieldSpec struct {
 	//
 	// ga
 	LaunchStage *string `json:"launch_stage,omitempty" xml:"launch_stage,omitempty"`
-	// The field name. The value must consist of lowercase letters, digits, hyphens (-), underscores (_), and periods (.).
+	// The name of the field. The value must be formatted as lowercase alphanumeric characters and can include hyphens, underscores, and periods.
 	//
 	// example:
 	//
 	// order_id
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the field can be sorted.
+	// Specifies whether the field is sortable.
 	//
 	// example:
 	//
 	// true
 	Orderable *bool `json:"orderable,omitempty" xml:"orderable,omitempty"`
-	// The short description (one sentence) used in compact display scenarios such as lists.
+	// The short description in a single sentence, used for compact display scenarios such as lists.
 	//
 	// example:
 	//
-	// Order ID
+	// Order number
 	ShortDescription *string `json:"short_description,omitempty" xml:"short_description,omitempty"`
-	// The field type. Valid values: string, integer, float, boolean, time, json_object, and json_array.
+	// The type of the field. Valid values: string, integer, float, boolean, time, json_object, and json_array.
 	//
 	// example:
 	//
 	// string
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The unit of the field. The unit is used only for display purposes and is not automatically converted. For example, ms is not automatically converted to s.
+	// The unit of the field. This unit is used only for display purposes and is not automatically converted. For example, ms is not automatically converted to s.
 	//
 	// example:
 	//
 	// ms
 	Unit *string `json:"unit,omitempty" xml:"unit,omitempty"`
-	// The value mapping for enumerated values. The key is the raw value and the value is the mapped semantic name. This is used to display the business meaning of enumerated values. For example, the value 1 of the status field is mapped to running.
+	// The enumeration value mapping. The key is the original value, and the value is the mapped semantic name. This is used to display the business meaning of enumeration values. For example, the value 1 of the status field is mapped to running.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"key": "status ",
+	//
+	// 	"value": "running"
+	//
+	// }
 	ValueMapping map[string]*string `json:"value_mapping,omitempty" xml:"value_mapping,omitempty"`
 }
 
@@ -2434,17 +2542,29 @@ func (s *GCSIngestionConfiguration) SetSource(v *GCSIngestionConfigurationSource
 }
 
 type GCSIngestionConfigurationSource struct {
-	// The access key ID for authenticating with the GCS service. This parameter is required.
+	// gcs AccessKey ID
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// GOxxxxxxxxxxxxxxxxxxxxY4
 	AccessKeyId *string `json:"accessKeyId,omitempty" xml:"accessKeyId,omitempty"`
-	// The secret access key corresponding to the `accessKeyId`. This value is sensitive and must be managed securely.
+	// gcs AccessKey Secret
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 4WgxxxxxxxxxxxxxxxxxxxxxxxxxxxxxY9SKycWj
 	AccessKeySecret *string `json:"accessKeySecret,omitempty" xml:"accessKeySecret,omitempty"`
-	// A nested object for specifying advanced configuration options as key-value pairs.
+	// The advanced parameter settings.
+	//
+	// example:
+	//
+	// {"test1": "xxxxx"}
 	AdvancedParameters map[string]interface{} `json:"advancedParameters,omitempty" xml:"advancedParameters,omitempty"`
-	// The name of the GCS bucket that contains the source data files.
+	// gcs bucket
 	//
 	// This parameter is required.
 	//
@@ -2452,7 +2572,7 @@ type GCSIngestionConfigurationSource struct {
 	//
 	// gcsbucket
 	Bucket *string `json:"bucket,omitempty" xml:"bucket,omitempty"`
-	// The compression format of the source files. Supported values are `none`, `gzip`, and `zstd`. If not specified, the system infers the format from the file extension.
+	// The compression type. Valid values: none, snappy, and gzip.
 	//
 	// This parameter is required.
 	//
@@ -2460,7 +2580,7 @@ type GCSIngestionConfigurationSource struct {
 	//
 	// none
 	CompressionCodec *string `json:"compressionCodec,omitempty" xml:"compressionCodec,omitempty"`
-	// The character encoding of the source files. The default value is `UTF-8`.
+	// The encoding type.
 	//
 	// This parameter is required.
 	//
@@ -2468,77 +2588,89 @@ type GCSIngestionConfigurationSource struct {
 	//
 	// UTF-8
 	Encoding *string `json:"encoding,omitempty" xml:"encoding,omitempty"`
-	// The end of the time range for data ingestion, specified as a Unix timestamp (in seconds). Only objects modified before this time are ingested.
+	// The files modified before a specific time.
 	//
 	// example:
 	//
 	// 1714360481
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The service endpoint for GCS. You can use a custom endpoint for private or accelerated connections.
+	// The Google Cloud Storage (GCS) endpoint.
+	//
+	// - By default, the global endpoint https://storage.googleapis.com is used. Enter a custom endpoint if you have special requirements.
 	//
 	// example:
 	//
-	// oss-cn-hangzhou.aliyuncs.com
+	// https://storage.googleapis.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// A nested object that defines the format of the source data, such as CSV, JSON, or Parquet.
-	//
-	// This parameter is required.
-	Format map[string]interface{} `json:"format,omitempty" xml:"format,omitempty"`
-	// The interval for checking for new data. Specify the value in a duration format, such as `15m` for 15 minutes. Set to `never` to perform a one-time ingestion.
+	// The format.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// never
+	// {
+	//
+	// 	"type": "Line"
+	//
+	// }
+	Format map[string]interface{} `json:"format,omitempty" xml:"format,omitempty"`
+	// The interval for checking new files.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// 5m
 	Interval *string `json:"interval,omitempty" xml:"interval,omitempty"`
-	// A regular expression that specifies which files to ingest. The pattern is matched against the full object key within the specified prefix.
+	// The regular expression filter for file paths.
 	//
 	// example:
 	//
 	// .*
 	Pattern *string `json:"pattern,omitempty" xml:"pattern,omitempty"`
-	// The object key prefix used to discover files. This limits the scope of ingestion to a specific "folder" within the bucket.
+	// The prefix filter for file paths.
 	//
 	// example:
 	//
 	// prefix
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The unique ID of the processor or pipeline that handles the ingested data.
+	// The ID of the write processor.
 	//
 	// example:
 	//
-	// ingest-processor-1756802123-953901
+	// ingest-processor-17568xxxxx-xxxxx1
 	ProcessorId *string `json:"processorId,omitempty" xml:"processorId,omitempty"`
-	// Specifies whether to automatically restore objects from archival storage classes before ingestion. Set to `true` to enable this feature. The default is `false`.
-	RestoreObjectEnabled *bool `json:"restoreObjectEnabled,omitempty" xml:"restoreObjectEnabled,omitempty"`
-	// The start of the time range for data ingestion, specified as a Unix timestamp (in seconds). Only objects modified at or after this time are ingested.
+	// The files modified after a specific time.
 	//
 	// example:
 	//
 	// 1714274081
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The ID of a predefined tag pack to apply to the ingested data. Tag packs contain rules for data enrichment and categorization.
+	// The configuration to enable contextual query.
+	//
+	// example:
+	//
+	// true
 	TagPackId *bool `json:"tagPackId,omitempty" xml:"tagPackId,omitempty"`
-	// The name of the field in your data that contains the timestamp. This timestamp is used as the event time for the ingested records.
+	// The time field to extract.
 	//
 	// example:
 	//
 	// __time__
 	TimeField *string `json:"timeField,omitempty" xml:"timeField,omitempty"`
-	// The format of the timestamp in the `timeField`, specified using the Java `SimpleDateFormat` pattern. For example: `yyyy-MM-dd\\"T\\"HH:mm:ss.SSSZ`.
+	// The format of the time field.
 	//
 	// example:
 	//
 	// yyyy-MM-dd HH:mm:ss
 	TimeFormat *string `json:"timeFormat,omitempty" xml:"timeFormat,omitempty"`
-	// A regular expression used to extract a timestamp from unstructured data, such as a log entry or filename, if a structured `timeField` is not available.
+	// The regular expression for time extraction.
 	//
 	// example:
 	//
-	// [0-9]{0,2}\\/[0-9a-zA-Z]+\\/[0-9:,]+
+	// [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}
 	TimePattern *string `json:"timePattern,omitempty" xml:"timePattern,omitempty"`
-	// The time zone for parsing timestamps that lack explicit time zone information. Specify a valid time zone identifier, such as `UTC` or `America/Los_Angeles`.
+	// The time zone of the time field.
 	//
 	// example:
 	//
@@ -2619,11 +2751,6 @@ func (s *GCSIngestionConfigurationSource) SetProcessorId(v string) *GCSIngestion
 	return s
 }
 
-func (s *GCSIngestionConfigurationSource) SetRestoreObjectEnabled(v bool) *GCSIngestionConfigurationSource {
-	s.RestoreObjectEnabled = &v
-	return s
-}
-
 func (s *GCSIngestionConfigurationSource) SetStartTime(v int64) *GCSIngestionConfigurationSource {
 	s.StartTime = &v
 	return s
@@ -2655,9 +2782,9 @@ func (s *GCSIngestionConfigurationSource) SetTimeZone(v string) *GCSIngestionCon
 }
 
 type GroupConfiguration struct {
-	// The group evaluation fields.
+	// The evaluation by group fields.
 	Fields []*string `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
-	// The group evaluation type.
+	// The evaluation by group type.
 	//
 	// This parameter is required.
 	//
@@ -2745,33 +2872,33 @@ func (s *Histogram) SetTo(v int32) *Histogram {
 }
 
 type IndexJsonKey struct {
-	// The alias of the field.
+	// The alias.
 	//
 	// example:
 	//
 	// myAlias
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
-	// Specifies whether queries on this field are case-sensitive.
+	// The case sensitivity.
 	//
 	// example:
 	//
 	// true
 	CaseSensitive *bool `json:"caseSensitive,omitempty" xml:"caseSensitive,omitempty"`
-	// Specifies whether to enable Chinese tokenization for the field.
+	// The inclusion of Chinese characters.
 	//
 	// example:
 	//
 	// true
 	Chn *bool `json:"chn,omitempty" xml:"chn,omitempty"`
-	// Specifies whether to enable doc_value for the field. This enables sorting, aggregation, and statistical analysis on the field.
+	// The statistics collection.
 	//
 	// example:
 	//
 	// true
 	DocValue *bool `json:"doc_value,omitempty" xml:"doc_value,omitempty"`
-	// The delimiters used for tokenization.
+	// The delimiter.
 	Token []*string `json:"token,omitempty" xml:"token,omitempty" type:"Repeated"`
-	// Specifies the field type.
+	// The field type.
 	//
 	// This parameter is required.
 	//
@@ -2820,7 +2947,7 @@ func (s *IndexJsonKey) SetType(v string) *IndexJsonKey {
 }
 
 type IndexKey struct {
-	// The alias of the field.
+	// The alias.
 	//
 	// example:
 	//
@@ -2838,33 +2965,79 @@ type IndexKey struct {
 	//
 	// true
 	Chn *bool `json:"chn,omitempty" xml:"chn,omitempty"`
-	// Specifies whether to enable statistics for the field.
+	// Specifies whether statistics collection is enabled.
 	//
 	// example:
 	//
 	// true
-	DocValue  *bool   `json:"doc_value,omitempty" xml:"doc_value,omitempty"`
+	DocValue *bool `json:"doc_value,omitempty" xml:"doc_value,omitempty"`
+	// The name of the embedding model used.
+	//
+	// example:
+	//
+	// sls-multilang-v3
 	Embedding *string `json:"embedding,omitempty" xml:"embedding,omitempty"`
-	// Specifies whether to automatically create an index for all text fields in the JSON object.
+	// Specifies whether auto index is enabled for all text fields in the JSON object.
 	//
 	// example:
 	//
 	// true
 	IndexAll *bool `json:"index_all,omitempty" xml:"index_all,omitempty"`
-	// The JSON key.
+	// json key
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"sub_field1": {
+	//
+	// 		"alias": "",
+	//
+	// 		"caseSensitive": false,
+	//
+	// 		"chn": false,
+	//
+	// 		"doc_value": true,
+	//
+	// 		"token": [",", " ", "\"", "\""],
+	//
+	// 		"type": "text"
+	//
+	// 	},
+	//
+	// 	"sub_field2": {
+	//
+	// 		"alias": "",
+	//
+	// 		"doc_value": true,
+	//
+	// 		"type": "long"
+	//
+	// 	}
+	//
+	// }
 	JsonKeys map[string]*IndexJsonKey `json:"json_keys,omitempty" xml:"json_keys,omitempty"`
 	// The maximum depth.
+	//
+	// example:
+	//
+	// 10
 	MaxDepth *int64 `json:"max_depth,omitempty" xml:"max_depth,omitempty"`
-	// The delimiters used for tokenization.
+	// The delimiter.
 	Token []*string `json:"token,omitempty" xml:"token,omitempty" type:"Repeated"`
-	// The type of the field.
+	// The field type.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// text
-	Type        *string `json:"type,omitempty" xml:"type,omitempty"`
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The vector index configuration.
+	//
+	// example:
+	//
+	// high_recall
 	VectorIndex *string `json:"vector_index,omitempty" xml:"vector_index,omitempty"`
 }
 
@@ -2932,28 +3105,40 @@ func (s *IndexKey) SetVectorIndex(v string) *IndexKey {
 }
 
 type IngestProcessor struct {
+	// The configuration details of the bulk writer.
+	//
 	// This parameter is required.
 	Configuration *IngestProcessorConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
+	// The time when the bulk writer was created.
+	//
 	// example:
 	//
 	// 1717171200
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The description of the bulk writer.
+	//
 	// example:
 	//
-	// 过滤content字段
+	// Filter the content field
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name of the bulk writer.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 字段过滤处理
+	// Field filtering processing
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The identifier of the bulk writer.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// ingest-processor-1
 	ProcessorName *string `json:"processorName,omitempty" xml:"processorName,omitempty"`
+	// The time when the bulk writer was last updated.
+	//
 	// example:
 	//
 	// 1717171200
@@ -2999,10 +3184,18 @@ func (s *IngestProcessor) SetUpdateTime(v int64) *IngestProcessor {
 }
 
 type IngestProcessorConfiguration struct {
+	// The behavior when SPL processing fails. Valid values:
+	//
+	// - drop: Discards the raw data.
+	//
+	// - keep: Retains the raw data.
+	//
 	// example:
 	//
 	// keep
 	ParseFail *string `json:"parseFail,omitempty" xml:"parseFail,omitempty"`
+	// The SPL statement.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -3046,7 +3239,7 @@ type JobInstance struct {
 	//
 	// example:
 	//
-	// 加工作业
+	// Data transformation job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
@@ -3072,13 +3265,13 @@ type JobInstance struct {
 	//
 	// 467b2b2cb7de2a9-656946cb235f3-52f6f88
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	// The task name.
+	// The job name.
 	//
 	// example:
 	//
 	// alimm_onebp_dtc_scs_prod_m_i_1561_p_x_1
 	JobName *string `json:"jobName,omitempty" xml:"jobName,omitempty"`
-	// The scheduled task ID.
+	// The scheduled job ID.
 	//
 	// example:
 	//
@@ -3096,7 +3289,7 @@ type JobInstance struct {
 	//
 	// 1784045339385
 	ScheduleTimeInMillis *int64 `json:"scheduleTimeInMillis,omitempty" xml:"scheduleTimeInMillis,omitempty"`
-	// The current execution status.
+	// The current execution state.
 	//
 	// example:
 	//
@@ -3106,7 +3299,7 @@ type JobInstance struct {
 	//
 	// example:
 	//
-	// {\\"pubNet\\":0,\\"queryId\\":\\"6A565F1DD71457AD541DEC77_76\\",\\"shipBytes\\":0,\\"shipLines\\":0,\\"sqlCPUMillis\\":0,\\"sqlCostMillis\\":0,\\"sqlFromTime\\":1784041200,\\"sqlProcessedBytes\\":0,\\"sqlProcessedLines\\":0,\\"sqlProgress\\":\\"\\",\\"sqlResultLines\\":0,\\"sqlState\\":\\"FAILED\\",\\"sqlToTime\\":1784044800,\\"userInfo\\":\\"\\"}
+	// {\"pubNet\":0,\"queryId\":\"6A565F1DD71457AD541DEC77_76\",\"shipBytes\":0,\"shipLines\":0,\"sqlCPUMillis\":0,\"sqlCostMillis\":0,\"sqlFromTime\":1784041200,\"sqlProcessedBytes\":0,\"sqlProcessedLines\":0,\"sqlProgress\":\"\",\"sqlResultLines\":0,\"sqlState\":\"FAILED\",\"sqlToTime\":1784044800,\"userInfo\":\"\"}
 	Summary *string `json:"summary,omitempty" xml:"summary,omitempty"`
 	// The update time.
 	//
@@ -3338,12 +3531,16 @@ func (s *KafkaIngestion) SetStatus(v string) *KafkaIngestion {
 }
 
 type KafkaIngestionConfiguration struct {
+	// logstore
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
+	// The datasource config for the Kafka import task.
+	//
 	// This parameter is required.
 	Source *KafkaIngestionConfigurationSource `json:"source,omitempty" xml:"source,omitempty"`
 }
@@ -3367,7 +3564,7 @@ func (s *KafkaIngestionConfiguration) SetSource(v *KafkaIngestionConfigurationSo
 }
 
 type KafkaIngestionConfigurationSource struct {
-	// A list of bootstrap servers for the Kafka cluster, formatted as `host1:port1,host2:port2`.
+	// The bootstrap servers.
 	//
 	// This parameter is required.
 	//
@@ -3375,33 +3572,37 @@ type KafkaIngestionConfigurationSource struct {
 	//
 	// 192.168.1.28:9092
 	BootstrapServers *string `json:"bootstrapServers,omitempty" xml:"bootstrapServers,omitempty"`
-	// The authentication and communication protocol settings in JSON format. For example, you can use this parameter to configure SASL authentication.
+	// The communication protocol.
 	//
 	// example:
 	//
 	// {     "protocol":"SASL_PLAINTEXT",      "sasl":{         "mechanism":"PLAIN",         "username":"用户名",         "password":"密码"     } }
 	Communication *string `json:"communication,omitempty" xml:"communication,omitempty"`
-	// The ID of the Kafka consumer group.
+	// The consumer group.
 	//
 	// example:
 	//
 	// consumer
 	ConsumerGroup *string `json:"consumerGroup,omitempty" xml:"consumerGroup,omitempty"`
-	// The default time source to use if timestamp extraction from the log data fails. Valid values are `system` (the time of the ingestion server) and `kafka` (the timestamp from the Kafka message).
+	// The default time source.
 	//
 	// example:
 	//
 	// system,kafka
 	DefaultTimeSource *string `json:"defaultTimeSource,omitempty" xml:"defaultTimeSource,omitempty"`
-	// Specifies whether to add Simple Log Service (SLS) context fields, such as `__topic__` and `__partition__`, to each log entry.
+	// Specifies whether to enable the log context.
 	//
 	// example:
 	//
 	// true
 	EnableSlsContext *bool `json:"enableSlsContext,omitempty" xml:"enableSlsContext,omitempty"`
-	// Specifies whether to enable NAT for VPC connections. Set this to `true` if your Kafka cluster is in a VPC and requires NAT for access.
+	// Specifies whether to use VPC NAT.
+	//
+	// example:
+	//
+	// true
 	EnableVpcNat *bool `json:"enableVpcNat,omitempty" xml:"enableVpcNat,omitempty"`
-	// The character encoding of the message. This parameter applies only when `valueType` is `text`.
+	// The encoding format.
 	//
 	// This parameter is required.
 	//
@@ -3409,9 +3610,13 @@ type KafkaIngestionConfigurationSource struct {
 	//
 	// UTF-8
 	Encoding *string `json:"encoding,omitempty" xml:"encoding,omitempty"`
-	// The data format configuration.
+	// The format.
+	//
+	// example:
+	//
+	// {"type": "line"}
 	Format map[string]interface{} `json:"format,omitempty" xml:"format,omitempty"`
-	// The starting position for data consumption. Valid values: `earliest` and `latest`.
+	// The start position.
 	//
 	// This parameter is required.
 	//
@@ -3419,13 +3624,13 @@ type KafkaIngestionConfigurationSource struct {
 	//
 	// earliest,latest
 	FromPosition *string `json:"fromPosition,omitempty" xml:"fromPosition,omitempty"`
-	// Custom DNS resolutions in JSON format. Use this parameter to map hostnames to IP addresses.
+	// The private domain resolution.
 	//
 	// example:
 	//
 	// {"hostname": "192.168.1.28"}
 	NameResolutions *string `json:"nameResolutions,omitempty" xml:"nameResolutions,omitempty"`
-	// Specifies whether to parse a message as a JSON array. If `true`, each element in the array becomes a separate log entry. This parameter applies only when `valueType` is `json`.
+	// Specifies whether to parse array elements.
 	//
 	// This parameter is required.
 	//
@@ -3433,39 +3638,43 @@ type KafkaIngestionConfigurationSource struct {
 	//
 	// true
 	ParseArray *bool `json:"parseArray,omitempty" xml:"parseArray,omitempty"`
-	// The ID of the ingestion processor.
+	// The write processor ID.
 	//
 	// example:
 	//
 	// ingest-processor-1756802123-953901
 	ProcessorId *string `json:"processorId,omitempty" xml:"processorId,omitempty"`
-	// The ID of the security group to associate with the ingestion source. This parameter is required when connecting to a Kafka cluster in a VPC. Separate multiple IDs with a comma (`,`).
+	// The security groups.
+	//
+	// example:
+	//
+	// sg-bp1a2b3c4d5e6f7g8h9i
 	SecurityGroups *string `json:"securityGroups,omitempty" xml:"securityGroups,omitempty"`
-	// The field that contains the log timestamp. This parameter applies only when `valueType` is `json`.
+	// The time field.
 	//
 	// example:
 	//
 	// __time__
 	TimeField *string `json:"timeField,omitempty" xml:"timeField,omitempty"`
-	// The format of the timestamp. For example, you can set this to `epoch` for a Unix timestamp.
+	// The time field format.
 	//
 	// example:
 	//
 	// epoch
 	TimeFormat *string `json:"timeFormat,omitempty" xml:"timeFormat,omitempty"`
-	// The regular expression for extracting the timestamp from the field specified by `timeField`.
+	// The regular expression for time extraction.
 	//
 	// example:
 	//
-	// \\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}
+	// \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}
 	TimePattern *string `json:"timePattern,omitempty" xml:"timePattern,omitempty"`
-	// The time zone of the timestamp, such as `+0800`.
+	// The time zone.
 	//
 	// example:
 	//
 	// +0800
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// The Kafka topics to subscribe to. Separate multiple topics with a comma (`,`).
+	// The topic list.
 	//
 	// This parameter is required.
 	//
@@ -3473,7 +3682,7 @@ type KafkaIngestionConfigurationSource struct {
 	//
 	// topic1,topic2
 	Topics *string `json:"topics,omitempty" xml:"topics,omitempty"`
-	// The format of the message value. Valid values: `text` and `json`.
+	// The data format.
 	//
 	// This parameter is required.
 	//
@@ -3481,9 +3690,17 @@ type KafkaIngestionConfigurationSource struct {
 	//
 	// text,json
 	ValueType *string `json:"valueType,omitempty" xml:"valueType,omitempty"`
-	// The ID of the VPC that contains the Kafka cluster.
+	// vpcId
+	//
+	// example:
+	//
+	// vpc-bp178xadwc8rhkdby155r
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The ID of the VSwitch in the specified VPC. This parameter is required when connecting to a Kafka cluster in a VPC.
+	// Vswitch Id
+	//
+	// example:
+	//
+	// vsw-bp1a2b3c4d5e6f7g8h9i
 	VswitchId *string `json:"vswitchId,omitempty" xml:"vswitchId,omitempty"`
 }
 
@@ -3638,6 +3855,8 @@ func (s *LogContent) SetValue(v string) *LogContent {
 }
 
 type LogGroup struct {
+	// A list of logs.
+	//
 	// This parameter is required.
 	LogItems []*LogItem `json:"LogItems,omitempty" xml:"LogItems,omitempty" type:"Repeated"`
 	// The list of tags for the log.
@@ -3685,6 +3904,8 @@ func (s *LogGroup) SetTopic(v string) *LogGroup {
 }
 
 type LogGroupList struct {
+	// The LogGroup list.
+	//
 	// This parameter is required.
 	LogGroupList []*LogGroup `json:"logGroupList,omitempty" xml:"logGroupList,omitempty" type:"Repeated"`
 }
@@ -3703,11 +3924,11 @@ func (s *LogGroupList) SetLogGroupList(v []*LogGroup) *LogGroupList {
 }
 
 type LogItem struct {
-	// A list of log fields.
+	// The list of log fields.
 	//
 	// This parameter is required.
 	Contents []*LogContent `json:"Contents,omitempty" xml:"Contents,omitempty" type:"Repeated"`
-	// The time of the log, formatted as a Unix timestamp. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	// The log time in UNIX timestamp format, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// This parameter is required.
 	//
@@ -3715,6 +3936,8 @@ type LogItem struct {
 	//
 	// 1690254376
 	Time *int32 `json:"Time,omitempty" xml:"Time,omitempty"`
+	// The nanosecond part of the log time. Valid values: 0 to 999999999.
+	//
 	// example:
 	//
 	// 123456789
@@ -3856,13 +4079,13 @@ func (s *LogTag) SetValue(v string) *LogTag {
 }
 
 type LogtailConfig struct {
-	// The name of the Logtail configuration. The name must be unique in the project to which the Logtail configuration belongs. After the Logtail configuration is created, you cannot change the name of the Logtail configuration. The name must meet the following requirements:
+	// The name of the Logtail configuration. The name must be unique within the project to which the configuration belongs. The name cannot be modified after the Logtail configuration is created. Naming rules:
 	//
-	// 	- The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// 	- The name must start and end with a lowercase letter or a digit.
+	// - The name must start and end with a lowercase letter or digit.
 	//
-	// 	- The name must be 2 to 128 characters in length.
+	// - The name must be 2 to 128 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -3870,25 +4093,25 @@ type LogtailConfig struct {
 	//
 	// test-config
 	ConfigName *string `json:"configName,omitempty" xml:"configName,omitempty"`
-	// The time at which the Logtail configuration was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The time when the Logtail configuration was created. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
 	//
 	// example:
 	//
 	// 1655176807
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The detailed settings of the data source. For more information, see [inputDetail](https://help.aliyun.com/document_detail/29058.html).
+	// The configuration of the log input. For more information, see [inputDetail parameter description](https://help.aliyun.com/document_detail/29058.html).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// "logType": "common_reg_log", "logPath": "/var/log/httpd/", "filePattern": "access*.log", "localStorage": true, "timeFormat": "%Y/%m/%d %H:%M:%S", "logBeginRegex": ".*", "regex": "(\\w+)(\\s+)", "key" :["key1", "key2"], "filterKey":["key1"], "filterRegex":["regex1"], "fileEncoding":"utf8", "topicFormat": "none"
+	// "logType": "common_reg_log", "logPath": "/var/log/httpd/", "filePattern": "access*.log", "localStorage": true, "timeFormat": "%Y/%m/%d %H:%M:%S", "logBeginRegex": ".*", "regex": "(\w+)(\s+)", "key" :["key1", "key2"], "filterKey":["key1"], "filterRegex":["regex1"], "fileEncoding":"utf8", "topicFormat": "none"
 	InputDetail map[string]interface{} `json:"inputDetail,omitempty" xml:"inputDetail,omitempty"`
-	// The type of the data source. Valid values:
+	// The method of log input. Valid values:
 	//
-	// 	- **plugin**: Logs such as MySQL binary logs are collected by using Logtail plug-ins.
+	// - **plugin**: Collects logs such as MySQL Binlog by using Logtail plugins.
 	//
-	// 	- **file**: Logs from text files are collected by using existing modes, including the full regex mode and delimiter mode.
+	// - **file**: Collects logs from text files by using fixed modes such as regex mode and separator mode.
 	//
 	// This parameter is required.
 	//
@@ -3896,23 +4119,23 @@ type LogtailConfig struct {
 	//
 	// file
 	InputType *string `json:"inputType,omitempty" xml:"inputType,omitempty"`
-	// The time at which the Logtail configuration was last modified. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The time when the Logtail configuration was last updated. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
 	//
 	// example:
 	//
 	// 1655176807
 	LastModifyTime *int64 `json:"lastModifyTime,omitempty" xml:"lastModifyTime,omitempty"`
-	// The sample log.
+	// The log sample.
 	//
 	// example:
 	//
 	// 2022-06-14 11:13:29.796 | DEBUG    | __main__:<module>:1 - hello world
 	LogSample *string `json:"logSample,omitempty" xml:"logSample,omitempty"`
-	// The detailed settings of the data destination. For more information, see [outputDetail](https://help.aliyun.com/document_detail/29058.html).
+	// The configuration of the log output. For more information, see [outputDetail parameter description](https://help.aliyun.com/document_detail/29058.html).
 	//
 	// This parameter is required.
 	OutputDetail *LogtailConfigOutputDetail `json:"outputDetail,omitempty" xml:"outputDetail,omitempty" type:"Struct"`
-	// The type of the data destination. Set the value to LogService. Collected logs can be uploaded to only Simple Log Service.
+	// The method of log output. Only LogService is supported, which means data can only be uploaded to Simple Log Service.
 	//
 	// This parameter is required.
 	//
@@ -3979,7 +4202,7 @@ type LogtailConfigOutputDetail struct {
 	//
 	// cn-hangzhou-intranet.log.aliyuncs.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The name of the Logstore.
+	// The Logstore name.
 	//
 	// This parameter is required.
 	//
@@ -3987,12 +4210,14 @@ type LogtailConfigOutputDetail struct {
 	//
 	// test-logstore
 	LogstoreName *string `json:"logstoreName,omitempty" xml:"logstoreName,omitempty"`
-	// The ID of the region.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
+	// The observable data type of the destination Logstore.
+	//
 	// example:
 	//
 	// logs
@@ -4028,9 +4253,21 @@ func (s *LogtailConfigOutputDetail) SetTelemetryType(v string) *LogtailConfigOut
 }
 
 type LogtailPipelineConfig struct {
-	// The aggregation plug-ins.
+	// The aggregation plugins.
+	//
+	// example:
+	//
+	// [
+	//
+	//     {
+	//
+	//       "type": "aggregator_context"
+	//
+	//     }
+	//
+	// ]
 	Aggregators []map[string]interface{} `json:"aggregators,omitempty" xml:"aggregators,omitempty" type:"Repeated"`
-	// The name of the configuration.
+	// The configuration name.
 	//
 	// This parameter is required.
 	//
@@ -4038,40 +4275,50 @@ type LogtailPipelineConfig struct {
 	//
 	// test-config
 	ConfigName *string `json:"configName,omitempty" xml:"configName,omitempty"`
-	// The creation time. The value is a UNIX timestamp.
+	// The creation time, which is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1655176807
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The data output plug-ins.
+	// The output plugins.
 	//
 	// This parameter is required.
 	Flushers []map[string]interface{} `json:"flushers,omitempty" xml:"flushers,omitempty" type:"Repeated"`
-	// The global configuration.
+	// The global information.
 	//
 	// example:
 	//
-	// {     "TopicType": "custom",     "TopicFormat": "aaa",     "EnableAlwaysOnline": true,     "EnableTimestampNanosecond": true,     "UsingOldContentTag": true }
+	// {
+	//
+	//     "topicType": "filepath",
+	//
+	//     "topicFormat": "/var/log/(.*).log",
+	//
+	//     "enableTimestampNanosecond": false
+	//
+	//   }
 	Global map[string]interface{} `json:"global,omitempty" xml:"global,omitempty"`
-	// The data source plug-ins.
+	// The input plugins.
 	//
 	// This parameter is required.
 	Inputs []map[string]interface{} `json:"inputs,omitempty" xml:"inputs,omitempty" type:"Repeated"`
-	// The last modification time. The value is a UNIX timestamp.
+	// The last modification time, which is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1655176807
 	LastModifyTime *int64 `json:"lastModifyTime,omitempty" xml:"lastModifyTime,omitempty"`
-	// The sample log.
+	// The log sample.
 	//
 	// example:
 	//
 	// 127.0.0.1 - - [10/Jun/2022:12:36:49 +0800] "GET /index.html HTTP/1.1" 200
 	LogSample *string `json:"logSample,omitempty" xml:"logSample,omitempty"`
-	// The processing plug-ins.
+	// The processor plugins.
 	Processors []map[string]interface{} `json:"processors,omitempty" xml:"processors,omitempty" type:"Repeated"`
+	// The task configuration.
+	//
 	// example:
 	//
 	// {"Type": "task_example"}
@@ -4143,9 +4390,37 @@ type MLDataParam struct {
 	//
 	// dc74b0f569126bb310e1ba6454c351ac
 	AnnotationdataId *string `json:"annotationdataId,omitempty" xml:"annotationdataId,omitempty"`
-	// The annotations of the data.
+	// The annotation information.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "annotatedBy": "xxxx",
+	//
+	//     "updateTime": 1694761550,
+	//
+	//     "results": [
+	//
+	//       {
+	//
+	//         "result": "SPIKE_UP_TYPE"
+	//
+	//       }
+	//
+	//     ]
+	//
+	//   }
 	Annotations map[string]*MLDataParamAnnotationsValue `json:"annotations,omitempty" xml:"annotations,omitempty"`
-	// The configurations of the data.
+	// The configuration information of the data.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "key": "simulator-nginx-demo"
+	//
+	// }
 	Config map[string]*string `json:"config,omitempty" xml:"config,omitempty"`
 	// The creation time.
 	//
@@ -4153,7 +4428,7 @@ type MLDataParam struct {
 	//
 	// 1695094335
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The hash value of the data.
+	// The hash value of the data content.
 	//
 	// example:
 	//
@@ -4171,7 +4446,23 @@ type MLDataParam struct {
 	//
 	// 1695094335
 	LastModifyTime *int64 `json:"lastModifyTime,omitempty" xml:"lastModifyTime,omitempty"`
-	// The model preview results.
+	// The model preview result information.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"annotatedBy": "xxx",
+	//
+	// 	"updateTime": 1694761550,
+	//
+	// 	"results": [{
+	//
+	// 		"result": "SPIKE_UP_TYPE"
+	//
+	// 	}]
+	//
+	// }
 	Predictions map[string]*MLDataParamPredictionsValue `json:"predictions,omitempty" xml:"predictions,omitempty"`
 	// The data source.
 	//
@@ -4179,7 +4470,7 @@ type MLDataParam struct {
 	//
 	// xxx/xxx/xxx/
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
-	// The type of the data source.
+	// The data source format.
 	//
 	// example:
 	//
@@ -4246,7 +4537,7 @@ func (s *MLDataParam) SetValueType(v string) *MLDataParam {
 }
 
 type MLDataSetParam struct {
-	// The creator.
+	// The creator of the dataset.
 	//
 	// example:
 	//
@@ -4258,7 +4549,7 @@ type MLDataSetParam struct {
 	//
 	// 1695090077
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The type of the data.
+	// The data type.
 	//
 	// example:
 	//
@@ -4274,9 +4565,9 @@ type MLDataSetParam struct {
 	//
 	// example:
 	//
-	// 数据集A
+	// Dataset A
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ID of the tag system that corresponds to the dataset.
+	// The ID of the label system corresponding to the dataset.
 	//
 	// example:
 	//
@@ -4294,7 +4585,7 @@ type MLDataSetParam struct {
 	//
 	// sls_builtin_dataset_metric.shapeclassification.anomalydetection
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The configuration type of the tag table.
+	// The configuration type of the label table.
 	//
 	// example:
 	//
@@ -4366,7 +4657,7 @@ type MLLabelParam struct {
 	//
 	// example:
 	//
-	// 默认表
+	// Default table
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The unique identifier of the tag table.
 	//
@@ -4384,15 +4675,15 @@ type MLLabelParam struct {
 	//
 	// example:
 	//
-	// 标签表
+	// Tag table
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The configurations of the tag tables.
+	// The settings of the tag table.
 	Settings []*MLLabelParamSettings `json:"settings,omitempty" xml:"settings,omitempty" type:"Repeated"`
-	// The type of the tag table.
+	// The type of the tag table. Valid values: Log, Metric, Trace, and LLM.
 	//
 	// example:
 	//
-	// xxx
+	// Log
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
@@ -4440,13 +4731,13 @@ func (s *MLLabelParam) SetType(v string) *MLLabelParam {
 }
 
 type MLLabelParamSettings struct {
-	// The details of the configuration.
+	// The configuration details.
 	//
 	// example:
 	//
 	// ""
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
-	// The mode of the configuration.
+	// The configuration mode.
 	//
 	// example:
 	//
@@ -4495,9 +4786,21 @@ func (s *MLLabelParamSettings) SetVersion(v string) *MLLabelParamSettings {
 }
 
 type MLServiceAnalysisParam struct {
-	// The input data.
+	// input
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"key": "value"
+	//
+	// }]
 	Input []map[string]*string `json:"input,omitempty" xml:"input,omitempty" type:"Repeated"`
-	// The parameter.
+	// parameter
+	//
+	// example:
+	//
+	// {"is_struct":"true","use_gpu":"false","max_fields":"1"}
 	Parameter map[string]*string `json:"parameter,omitempty" xml:"parameter,omitempty"`
 }
 
@@ -4524,9 +4827,9 @@ type MLServiceParam struct {
 	//
 	// example:
 	//
-	// SampleService
+	// Sample service
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The model configuration that the microservice depends on.
+	// The model configuration required by the microservice.
 	Model *MLServiceParamModel `json:"model,omitempty" xml:"model,omitempty" type:"Struct"`
 	// The microservice name.
 	//
@@ -4534,7 +4837,7 @@ type MLServiceParam struct {
 	//
 	// service_name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The microservice EPS resource configuration.
+	// The EPS resource configuration for the microservice.
 	Resource *MLServiceParamResource `json:"resource,omitempty" xml:"resource,omitempty" type:"Struct"`
 	// The microservice type.
 	//
@@ -4548,7 +4851,7 @@ type MLServiceParam struct {
 	//
 	// running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The microservice update time.
+	// The update time of the microservice.
 	//
 	// example:
 	//
@@ -4604,7 +4907,7 @@ type MLServiceParamModel struct {
 	//
 	// example:
 	//
-	// xxxx
+	// dwef32423dfa
 	ModelResourceId *string `json:"modelResourceId,omitempty" xml:"modelResourceId,omitempty"`
 	// The model resource type.
 	//
@@ -4633,7 +4936,7 @@ func (s *MLServiceParamModel) SetModelResourceType(v string) *MLServiceParamMode
 }
 
 type MLServiceParamResource struct {
-	// The maximum CPU resource limit.
+	// The CPU resource limit.
 	//
 	// example:
 	//
@@ -4645,13 +4948,13 @@ type MLServiceParamResource struct {
 	//
 	// 20
 	Gpu *int32 `json:"gpu,omitempty" xml:"gpu,omitempty"`
-	// The maximum memory resources limit.
+	// The memory resources limit.
 	//
 	// example:
 	//
 	// 64
 	MemoryLimit *int32 `json:"memoryLimit,omitempty" xml:"memoryLimit,omitempty"`
-	// The number of microservice replicas.
+	// The number of replicas for the microservice.
 	//
 	// example:
 	//
@@ -4688,11 +4991,11 @@ func (s *MLServiceParamResource) SetReplica(v int32) *MLServiceParamResource {
 }
 
 type MaxComputeExport struct {
-	// The setting of the MaxCompute data shipping job.
+	// The MaxCompute data shipping configuration.
 	//
 	// This parameter is required.
 	Configuration *MaxComputeExportConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The creation time.
+	// The time when the job was created.
 	//
 	// example:
 	//
@@ -4712,7 +5015,7 @@ type MaxComputeExport struct {
 	//
 	// MaxComputeExport
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The last modification time.
+	// The time when the job was last modified.
 	//
 	// example:
 	//
@@ -4726,11 +5029,13 @@ type MaxComputeExport struct {
 	//
 	// MaxComputeExport
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The job ID.
+	//
 	// example:
 	//
 	// c7f01719d9feb105fc9d8df92af62010
 	ScheduleId *string `json:"scheduleId,omitempty" xml:"scheduleId,omitempty"`
-	// The status of the MaxCompute data shipping job.
+	// The status of the data shipping job.
 	//
 	// example:
 	//
@@ -4859,6 +5164,12 @@ func (s *MaxComputeExportConfiguration) SetToTime(v int64) *MaxComputeExportConf
 }
 
 type MaxComputeExportConfigurationSink struct {
+	// Specifies the minimum time granularity between two data shipping jobs. Unit: seconds. Valid values:
+	//
+	// 	- 1800 (default)
+	//
+	// 	- 3600
+	//
 	// example:
 	//
 	// 1800
@@ -4867,6 +5178,12 @@ type MaxComputeExportConfigurationSink struct {
 	//
 	// This parameter is required.
 	Fields []*string `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
+	// Specifies whether to filter the invalid content.
+	//
+	// 	- true (default)
+	//
+	// 	- false
+	//
 	// example:
 	//
 	// true
@@ -4941,6 +5258,12 @@ type MaxComputeExportConfigurationSink struct {
 	//
 	// %Y_%m_%d
 	PartitionTimeFormat *string `json:"partitionTimeFormat,omitempty" xml:"partitionTimeFormat,omitempty"`
+	// The time partition type. Valid values:
+	//
+	// 	- StrfTimeFormat (default)
+	//
+	// 	- JavaSimpleDateFormat
+	//
 	// example:
 	//
 	// StrfTimeFormat
@@ -5238,19 +5561,19 @@ func (s *MetricSetSpecLabels) SetKeys(v []*string) *MetricSetSpecLabels {
 }
 
 type OSSExport struct {
-	// The OSS export configuration.
+	// Oss Export Configuration
 	Configuration *OSSExportConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The time when the OSS data shipping job was created.
+	// The time when the job was created.
 	//
 	// example:
 	//
-	// 123456789
+	// 1718787534
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
 	// The description of the OSS data shipping job.
 	//
 	// example:
 	//
-	// This is a oss export
+	// my-oss-job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the OSS data shipping job.
 	//
@@ -5258,13 +5581,13 @@ type OSSExport struct {
 	//
 	// example:
 	//
-	// This is a oss export
+	// my-oss-job
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The time when the OSS data shipping job was last modified.
+	// The time when the job was last modified.
 	//
 	// example:
 	//
-	// 123456789
+	// 1718787681
 	LastModifiedTime *int64 `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
 	// The name of the OSS data shipping job.
 	//
@@ -5272,15 +5595,15 @@ type OSSExport struct {
 	//
 	// example:
 	//
-	// myossexportjob
+	// export-oss-1234567890-123456
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the OSS data shipping job.
+	// The job ID.
 	//
 	// example:
 	//
 	// c7f01719d9feb105fc9d8df92af62010
 	ScheduleId *string `json:"scheduleId,omitempty" xml:"scheduleId,omitempty"`
-	// The status of the OSS data shipping job.
+	// The status of the data shipping job.
 	//
 	// example:
 	//
@@ -5337,32 +5660,37 @@ func (s *OSSExport) SetStatus(v string) *OSSExport {
 }
 
 type OSSExportConfiguration struct {
-	// The start time for the export, specified as a Unix timestamp. Set to 1 to export from the earliest available data in the Logstore.
+	// The start time of the time range. If the value is set to 1, the shipping starts from the first entry of data in the Logstore.
 	//
 	// example:
 	//
-	// 123456789
+	// 1718380800
 	FromTime *int64 `json:"fromTime,omitempty" xml:"fromTime,omitempty"`
-	// The name of the source Logstore.
+	// The name of the Logstore.
 	//
 	// example:
 	//
-	// logstore-demo
+	// my-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The ARN of the Resource Access Management (RAM) role that Log Service assumes to read data from the Logstore. You must specify the ARN of your role.
+	// The ARN of the RAM role used to read Simple Log Service data. Specify the ARN of your RAM role.
 	//
 	// example:
 	//
-	// acs:ram::123456789:role/aliyunlogdefaultrole
+	// acs:ram::1234567890:role/aliyunlogdefaultrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// The configuration of the destination OSS sink.
-	Sink                  *OSSExportConfigurationSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
-	SourceSecureTransport *bool                       `json:"sourceSecureTransport,omitempty" xml:"sourceSecureTransport,omitempty"`
-	// The end time for the export, specified as a Unix timestamp. Set to 0 to run the task continuously until it is stopped.
+	// The configuration for shipping data to OSS.
+	Sink *OSSExportConfigurationSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
+	// Specifies whether to use secure transport.
 	//
 	// example:
 	//
-	// 123456789
+	// true
+	SourceSecureTransport *bool `json:"sourceSecureTransport,omitempty" xml:"sourceSecureTransport,omitempty"`
+	// The end time of the time range. If the value is set to 0, the task runs continuously until it is manually stopped.
+	//
+	// example:
+	//
+	// 1718380800
 	ToTime *int64 `json:"toTime,omitempty" xml:"toTime,omitempty"`
 }
 
@@ -5405,103 +5733,119 @@ func (s *OSSExportConfiguration) SetToTime(v int64) *OSSExportConfiguration {
 }
 
 type OSSExportConfigurationSink struct {
-	// The name of the destination OSS bucket.
+	// OSS Bucket
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// test-bucket
+	// my-bucket
 	Bucket *string `json:"bucket,omitempty" xml:"bucket,omitempty"`
-	// The time in seconds to buffer data before exporting. The value must be an integer from 300 to 900.
+	// The shipping interval. Valid values: 300 to 900. Unit: seconds.
 	//
 	// example:
 	//
 	// 300
 	BufferInterval *int64 `json:"bufferInterval,omitempty" xml:"bufferInterval,omitempty"`
-	// The amount of data in MB to buffer before exporting. The value must be an integer from 5 to 256.
+	// The size of the shipped object. Valid values: 5 to 256. Unit: MB.
 	//
 	// example:
 	//
 	// 256
 	BufferSize *int64 `json:"bufferSize,omitempty" xml:"bufferSize,omitempty"`
-	// The compression type for the exported files. Valid values: `snappy`, `gzip`, `zstd`, and `none` (no compression).
+	// The compression type. Four compression types are supported: snappy, gzip, zstd, and none.
 	//
 	// example:
 	//
-	// snappy/gizp/zstd/none
+	// snappy
 	CompressionType *string `json:"compressionType,omitempty" xml:"compressionType,omitempty"`
-	// Format-specific settings. The structure of this JSON object depends on the `contentType` value.
-	ContentDetail map[string]interface{} `json:"contentDetail,omitempty" xml:"contentDetail,omitempty"`
-	// The format of the files stored in OSS. Valid values: `json`, `parquet`, `csv`, and `orc`.
+	// The content details of the OSS object. Note: The value of this parameter is in JSON format and must be updated based on the value of the contentType parameter.
 	//
 	// example:
 	//
-	// json/parquet/csv/orc
+	// {"null":"-","header":false,"lineFeed":"\n","quote":"","delimiter":",","columns":["a","b","c","d"]}
+	ContentDetail map[string]interface{} `json:"contentDetail,omitempty" xml:"contentDetail,omitempty"`
+	// The storage format of the OSS object. Four formats are supported: json, parquet, csv, and orc.
+	//
+	// example:
+	//
+	// csv
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
 	// Deprecated
 	//
-	// The delivery delay.
+	// The delayed shipping time.
 	//
-	// > - This parameter is deprecated.
+	// > - This field is deprecated.
 	//
 	// example:
 	//
 	// 123
 	DelaySec *int64 `json:"delaySec,omitempty" xml:"delaySec,omitempty"`
-	// The delivery delay, in seconds. This value cannot exceed the data retention period of the source Logstore.
+	// The delayed shipping time. The specified time cannot exceed the data retention period of the destination Logstore.
 	//
 	// example:
 	//
 	// 900
 	DelaySeconds *int64 `json:"delaySeconds,omitempty" xml:"delaySeconds,omitempty"`
-	// - For Object Storage Service (OSS): The OSS internal endpoint. You must use an endpoint in the same region as the Logstore. For more information, see [OSS access domains and data centers](https://help.aliyun.com/document_detail/31837.html). The endpoint must use the HTTPS protocol.
+	// Specifies whether to enable dynamic partitioning. This parameter takes effect only for OSS data shipping.
 	//
-	// - For OSS-HDFS: The OSS-HDFS internal endpoint. You must use an endpoint in the same region as the Logstore.
+	// example:
+	//
+	// service=${service}/%Y/%m/%d/%H/%M
+	EnableDynamicPartition *bool `json:"enableDynamicPartition,omitempty" xml:"enableDynamicPartition,omitempty"`
+	// - The OSS endpoint. Only internal OSS endpoints in the same region are supported. For more information, see [OSS regions and endpoints](https://help.aliyun.com/document_detail/31837.html). The value format is `http://+OSS endpoint`.
+	//
+	// - The OSS-HDFS endpoint. Only internal OSS-HDFS endpoints in the same region are supported.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// http://xxxxxxxx
+	// https://oss-cn-hangzhou-internal.aliyuncs.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The path format for exported files. For more information, see [Path format](https://help.aliyun.com/document_detail/371934.html).
+	// The directory for failed data. This parameter takes effect only for OSS data shipping.
+	//
+	// example:
+	//
+	// error/{errorType}/
+	ErrorOutputPrefix *string `json:"errorOutputPrefix,omitempty" xml:"errorOutputPrefix,omitempty"`
+	// The partition format. For more information, see [Partition format](https://help.aliyun.com/document_detail/371934.html).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// %Y_%m_%d/good/bad
+	// %Y/%m/%d/%H/%M
 	PathFormat *string `json:"pathFormat,omitempty" xml:"pathFormat,omitempty"`
-	// The type of the path format.
+	// The type of the partition format.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// only support time
+	// time
 	PathFormatType *string `json:"pathFormatType,omitempty" xml:"pathFormatType,omitempty"`
-	// The prefix for files exported to the OSS bucket.
+	// The prefix of the OSS object.
 	//
 	// example:
 	//
-	// prefixxxx/
+	// prefix-demo/
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The ARN of the RAM role that Log Service assumes to write data to the OSS bucket. You must specify the ARN of your role.
+	// The ARN of the RAM role used to write data to OSS. Specify the ARN of your RAM role.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// acs:ram::xxxxxxx
+	// acs:ram::1234567890:role/aliyunlogdefaultrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// The suffix for the exported files.
+	// The suffix of the OSS object.
 	//
 	// example:
 	//
 	// .json
 	Suffix *string `json:"suffix,omitempty" xml:"suffix,omitempty"`
-	// The time zone used for the path format. For more information, see [Time zones](https://help.aliyun.com/document_detail/375323.html).
+	// The time zone. For more information, see [Time zone list](https://help.aliyun.com/document_detail/375323.html).
 	//
 	// example:
 	//
@@ -5557,8 +5901,18 @@ func (s *OSSExportConfigurationSink) SetDelaySeconds(v int64) *OSSExportConfigur
 	return s
 }
 
+func (s *OSSExportConfigurationSink) SetEnableDynamicPartition(v bool) *OSSExportConfigurationSink {
+	s.EnableDynamicPartition = &v
+	return s
+}
+
 func (s *OSSExportConfigurationSink) SetEndpoint(v string) *OSSExportConfigurationSink {
 	s.Endpoint = &v
+	return s
+}
+
+func (s *OSSExportConfigurationSink) SetErrorOutputPrefix(v string) *OSSExportConfigurationSink {
+	s.ErrorOutputPrefix = &v
 	return s
 }
 
@@ -5703,7 +6057,7 @@ func (s *OSSIngestion) SetStatus(v string) *OSSIngestion {
 }
 
 type OSSIngestionConfiguration struct {
-	// The Logstore.
+	// logstore
 	//
 	// This parameter is required.
 	//
@@ -5711,7 +6065,7 @@ type OSSIngestionConfiguration struct {
 	//
 	// myLogstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The source that you specify for the configurations of the OSS data import job.
+	// The OSS import configuration.
 	//
 	// This parameter is required.
 	Source *OSSIngestionConfigurationSource `json:"source,omitempty" xml:"source,omitempty"`
@@ -5736,8 +6090,13 @@ func (s *OSSIngestionConfiguration) SetSource(v *OSSIngestionConfigurationSource
 }
 
 type OSSIngestionConfigurationSource struct {
+	// The advanced parameter settings.
+	//
+	// example:
+	//
+	// {"key": "test"}
 	AdvancedParameters map[string]interface{} `json:"advancedParameters,omitempty" xml:"advancedParameters,omitempty"`
-	// The name of the OSS bucket.
+	// oss bucket
 	//
 	// This parameter is required.
 	//
@@ -5745,15 +6104,15 @@ type OSSIngestionConfigurationSource struct {
 	//
 	// ossbucket
 	Bucket *string `json:"bucket,omitempty" xml:"bucket,omitempty"`
-	// The compression type of the source files.
+	// The compression type.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// none,snappy,gzip
+	// none
 	CompressionCodec *string `json:"compressionCodec,omitempty" xml:"compressionCodec,omitempty"`
-	// The encoding of the source files.
+	// The encoding type.
 	//
 	// This parameter is required.
 	//
@@ -5761,13 +6120,13 @@ type OSSIngestionConfigurationSource struct {
 	//
 	// UTF-8
 	Encoding *string `json:"encoding,omitempty" xml:"encoding,omitempty"`
-	// Imports only files modified before this time. The value is a Unix timestamp in seconds.
+	// The files modified before a specific time.
 	//
 	// example:
 	//
 	// 1714360481
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The OSS endpoint.
+	// oss endpoint
 	//
 	// This parameter is required.
 	//
@@ -5775,11 +6134,15 @@ type OSSIngestionConfigurationSource struct {
 	//
 	// oss-cn-hangzhou.aliyuncs.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// Defines the format of the source data.
+	// The format.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// {"type":"Line"}
 	Format map[string]interface{} `json:"format,omitempty" xml:"format,omitempty"`
-	// The check interval for new files.
+	// The interval for checking new files.
 	//
 	// This parameter is required.
 	//
@@ -5787,19 +6150,19 @@ type OSSIngestionConfigurationSource struct {
 	//
 	// never
 	Interval *string `json:"interval,omitempty" xml:"interval,omitempty"`
-	// A regular expression to filter files by path.
+	// The regular expression filter for file paths.
 	//
 	// example:
 	//
 	// .*
 	Pattern *string `json:"pattern,omitempty" xml:"pattern,omitempty"`
-	// The path prefix for filtering files.
+	// The file path prefix filter.
 	//
 	// example:
 	//
 	// prefix
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The ID of the writer processor.
+	// The ID of the write processor.
 	//
 	// example:
 	//
@@ -5811,25 +6174,25 @@ type OSSIngestionConfigurationSource struct {
 	//
 	// true
 	RestoreObjectEnabled *bool `json:"restoreObjectEnabled,omitempty" xml:"restoreObjectEnabled,omitempty"`
-	// The Role ARN to use for accessing the OSS bucket.
+	// roleArn
 	//
 	// example:
 	//
 	// acs:ram::12345:role/aliyunlogdefaultrole
 	RoleARN *string `json:"roleARN,omitempty" xml:"roleARN,omitempty"`
-	// Imports only files modified after this time. The value is a Unix timestamp in seconds.
+	// The files modified after a specific time.
 	//
 	// example:
 	//
 	// 1714274081
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// Specifies whether to enable context retrieval.
+	// Specifies whether to enable contextual query.
 	//
 	// example:
 	//
 	// true
 	TagPackId *bool `json:"tagPackId,omitempty" xml:"tagPackId,omitempty"`
-	// The field containing the log time.
+	// The time field to extract.
 	//
 	// example:
 	//
@@ -5841,19 +6204,19 @@ type OSSIngestionConfigurationSource struct {
 	//
 	// yyyy-MM-dd HH:mm:ss
 	TimeFormat *string `json:"timeFormat,omitempty" xml:"timeFormat,omitempty"`
-	// The regular expression to extract the time value from a log.
+	// The regular expression used to extract the time.
 	//
 	// example:
 	//
-	// [0-9]{0,2}\\/[0-9a-zA-Z]+\\/[0-9:,]+
+	// [0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+
 	TimePattern *string `json:"timePattern,omitempty" xml:"timePattern,omitempty"`
-	// The time zone of the timestamp in the source data.
+	// The time zone used for partitioning the time field.
 	//
 	// example:
 	//
 	// GMT+08:00
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// Specifies whether to use the OSS metadata index to accelerate file discovery.
+	// Specifies whether to use the OSS metadata index.
 	//
 	// This parameter is required.
 	//
@@ -6129,7 +6492,7 @@ func (s *ProjectSummary) SetUpdateTime(v int64) *ProjectSummary {
 }
 
 type ResolveModelAmbiguity struct {
-	// The list of candidate options. **The shape is determined by `type`**. Both shapes include an `id` (such as `o1` or `o2`) for the caller to pass back the selection. When `type=semantic`, each item contains exactly four fields: `id` / `label` / `description` / `context`, where `context` has the same structure as the top-level `context` in the response (**note that the candidate item itself is not a context but a wrapper around it**). When `type=data_source`, each item contains exactly two fields: `id` / `dataSource`, with the physical coordinates embedded in `dataSource` (including `region` / `project` / `logstore`), **not flattened at the top level of the candidate item**. Each item is an **open object**. The server may add or remove fields as the semantic layer evolves. Callers should read fields as needed and tolerate unknown fields.
+	// The list of candidate options. The structure is **determined by the type field**. Both structures include an id field (such as o1 or o2) for the caller to return the selection. When type is semantic, each item contains exactly four fields: id, label, description, and context. The context field is isomorphic to the top-level context in the response (**note that the candidate option itself is not the context, but a wrapper around it**). When type is data_source, each item contains exactly two fields: id and dataSource. The physical coordinates are embedded in the dataSource field (including region, project, and logstore) and **are not placed directly at the top level of the candidate option**. Each item is an **open object**. The server may add or remove fields as the semantic layer evolves. Read the fields as needed and tolerate unknown fields.
 	//
 	// This parameter is required.
 	//
@@ -6137,15 +6500,15 @@ type ResolveModelAmbiguity struct {
 	//
 	// [{"id": "o1", "dataSource": {"region": "cn-hangzhou", "project": "order-logs-a", "logstore": "orders"}}, {"id": "o2", "dataSource": {"region": "cn-hangzhou", "project": "order-logs-b", "logstore": "orders"}}]
 	Options []map[string]interface{} `json:"options,omitempty" xml:"options,omitempty" type:"Repeated"`
-	// A clarification question for the caller. You can display it directly to the user or a downstream agent to make a selection from `options`.
+	// The clarification question for the caller. You can display this question directly to users or downstream agents to make a selection from the options.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Select the data source for this query
+	// Select the data source to use for this query
 	Question *string `json:"question,omitempty" xml:"question,omitempty"`
-	// The ambiguity type. Valid values: `semantic` (the question semantically points to multiple candidate contexts) or `data_source` (the semantics are unique but map to multiple physical data source coordinates). Note that the value `data_source` of this field is not the same as the top-level `dataSource` field in the response.
+	// The ambiguity type. Valid values: semantic (the question semantically points to multiple candidate contexts) and data_source (the semantics are unique, but correspond to multiple physical data source coordinates). Note that the data_source value of this field is different from the dataSource field at the top level of the response.
 	//
 	// This parameter is required.
 	//
@@ -6434,8 +6797,13 @@ func (s *S3IngestionConfiguration) SetSource(v *S3IngestionConfigurationSource) 
 }
 
 type S3IngestionConfigurationSource struct {
+	// The advanced parameter settings.
+	//
+	// example:
+	//
+	// {"key": "value"}
 	AdvancedParameters map[string]interface{} `json:"advancedParameters,omitempty" xml:"advancedParameters,omitempty"`
-	// Amazon Web Services (AWS) access key ID
+	// aws access key
 	//
 	// This parameter is required.
 	//
@@ -6443,7 +6811,7 @@ type S3IngestionConfigurationSource struct {
 	//
 	// AKIxxxxxxxxxxYJE
 	AwsAccessKey *string `json:"awsAccessKey,omitempty" xml:"awsAccessKey,omitempty"`
-	// Amazon Web Services (AWS) secret access key
+	// aws access key secret
 	//
 	// This parameter is required.
 	//
@@ -6451,7 +6819,7 @@ type S3IngestionConfigurationSource struct {
 	//
 	// 123xxxxxxxxxxfjf
 	AwsAccessKeySecret *string `json:"awsAccessKeySecret,omitempty" xml:"awsAccessKeySecret,omitempty"`
-	// Amazon S3 region
+	// s3 region
 	//
 	// This parameter is required.
 	//
@@ -6459,7 +6827,7 @@ type S3IngestionConfigurationSource struct {
 	//
 	// ap-northeast-1
 	AwsRegion *string `json:"awsRegion,omitempty" xml:"awsRegion,omitempty"`
-	// Amazon SQS queue URL
+	// sqs queue url
 	//
 	// example:
 	//
@@ -6471,7 +6839,7 @@ type S3IngestionConfigurationSource struct {
 	//
 	// false
 	AwsUseSQS *bool `json:"awsUseSQS,omitempty" xml:"awsUseSQS,omitempty"`
-	// Amazon S3 bucket name
+	// s3 bucket
 	//
 	// This parameter is required.
 	//
@@ -6479,19 +6847,19 @@ type S3IngestionConfigurationSource struct {
 	//
 	// s3bucket
 	Bucket *string `json:"bucket,omitempty" xml:"bucket,omitempty"`
-	// The endpoint for the CloudFront distribution.
+	// cloudFront endpoint
 	//
 	// example:
 	//
 	// dtfsb7voqy76q.cloudfront.net
 	CloudFrontEndpoint *string `json:"cloudFrontEndpoint,omitempty" xml:"cloudFrontEndpoint,omitempty"`
-	// The authentication token for accessing the CloudFront endpoint.
+	// token
 	//
 	// example:
 	//
 	// @test-s3-access/ABS
 	CloudFrontToken *string `json:"cloudFrontToken,omitempty" xml:"cloudFrontToken,omitempty"`
-	// Compression codec. Valid values: none, snappy, gzip
+	// The compression type. Valid values: none, snappy, and gzip.
 	//
 	// This parameter is required.
 	//
@@ -6499,7 +6867,7 @@ type S3IngestionConfigurationSource struct {
 	//
 	// none
 	CompressionCodec *string `json:"compressionCodec,omitempty" xml:"compressionCodec,omitempty"`
-	// Character encoding
+	// The encoding type.
 	//
 	// This parameter is required.
 	//
@@ -6507,23 +6875,27 @@ type S3IngestionConfigurationSource struct {
 	//
 	// UTF-8
 	Encoding *string `json:"encoding,omitempty" xml:"encoding,omitempty"`
-	// Include only files modified before this Unix timestamp
+	// The files modified before a specific time.
 	//
 	// example:
 	//
 	// 1714360481
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// Amazon S3 endpoint
+	// s3 endpoint
 	//
 	// example:
 	//
 	// s3.us-east-1.amazonaws.com
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// Format
+	// The format.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// {"type": "line"}
 	Format map[string]interface{} `json:"format,omitempty" xml:"format,omitempty"`
-	// Polling interval for new files
+	// The interval for checking new files.
 	//
 	// This parameter is required.
 	//
@@ -6531,67 +6903,67 @@ type S3IngestionConfigurationSource struct {
 	//
 	// 30m
 	Interval *string `json:"interval,omitempty" xml:"interval,omitempty"`
-	// Regular expression to filter file paths
+	// The regex filter for file paths.
 	//
 	// example:
 	//
 	// .*
 	Pattern *string `json:"pattern,omitempty" xml:"pattern,omitempty"`
-	// Prefix to filter file paths
+	// The prefix filter for file paths.
 	//
 	// example:
 	//
 	// prefix
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// Ingest processor ID
+	// The ID of the write processor.
 	//
 	// example:
 	//
 	// ingest-processor-1756802123-953901
 	ProcessorId *string `json:"processorId,omitempty" xml:"processorId,omitempty"`
-	// Include only files modified after this Unix timestamp
+	// The files modified after a specific time.
 	//
 	// example:
 	//
 	// 1714274081
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// Enable context browsing
+	// Specifies whether contextual browsing is supported.
 	//
 	// example:
 	//
 	// false
 	TagPackId *bool `json:"tagPackId,omitempty" xml:"tagPackId,omitempty"`
-	// Name of the field that contains event timestamps
+	// The time field to extract.
 	//
 	// example:
 	//
 	// __time__
 	TimeField *string `json:"timeField,omitempty" xml:"timeField,omitempty"`
-	// Timestamp format in the time field
+	// The format of the time field.
 	//
 	// example:
 	//
 	// yyyy-MM-dd HH:mm:ss
 	TimeFormat *string `json:"timeFormat,omitempty" xml:"timeFormat,omitempty"`
-	// Regular expression to extract timestamps from file names or content
+	// The regex used to extract the time.
 	//
 	// example:
 	//
-	// [0-9]{0,2}\\/[0-9a-zA-Z]+\\/[0-9:,]+
+	// [0-9]{0,2}\/[0-9a-zA-Z]+\/[0-9:,]+
 	TimePattern *string `json:"timePattern,omitempty" xml:"timePattern,omitempty"`
-	// Time zone for the time field
+	// The partition of the time field.
 	//
 	// example:
 	//
 	// GMT+08:00
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// Use only Amazon SQS to detect new files
+	// Specifies whether to use only SQS to fetch new files.
 	//
 	// example:
 	//
 	// false
 	UseAwsSQSOnly *bool `json:"useAwsSQSOnly,omitempty" xml:"useAwsSQSOnly,omitempty"`
-	// Specifies whether to access S3 through a CloudFront distribution.
+	// Specifies whether to use CloudFront.
 	UseCloudFront *bool `json:"useCloudFront,omitempty" xml:"useCloudFront,omitempty"`
 }
 
@@ -6808,43 +7180,43 @@ func (s *SavedSearch) SetTopic(v string) *SavedSearch {
 }
 
 type Schedule struct {
-	// The cron expression.
+	// The cron expression when the scheduling type is Cron.
 	//
 	// example:
 	//
 	// 0/5 	- 	- 	- *
 	CronExpression *string `json:"cronExpression,omitempty" xml:"cronExpression,omitempty"`
-	// The delay before a scheduled task is executed, in seconds (s).
+	// The delayed execution time for scheduled tasks, in seconds.
 	//
 	// example:
 	//
 	// 4
 	Delay *int32 `json:"delay,omitempty" xml:"delay,omitempty"`
-	// The fixed interval.
+	// The fixed interval when the scheduling type is FixedRate.
 	//
 	// example:
 	//
-	// 1m/1h
+	// 60s
 	Interval *string `json:"interval,omitempty" xml:"interval,omitempty"`
-	// Specifies whether to execute the scheduled task immediately.
+	// Specifies whether the scheduled task is executed immediately.
 	//
 	// example:
 	//
 	// false
 	RunImmediately *bool `json:"runImmediately,omitempty" xml:"runImmediately,omitempty"`
-	// The time zone of the cron expression. If this parameter is left empty, the default time zone UTC+8 is used.
+	// The time zone of the cron expression. Default value: empty, which indicates UTC+8.
 	//
 	// example:
 	//
-	// "+0800"
+	// +0800
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// schedule type
+	// The scheduling type. Valid values: FixedRate and Cron.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Cron
+	// FixedRate
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
@@ -7093,9 +7465,9 @@ type ScheduledSQLConfiguration struct {
 	//
 	//   hashLabels: "[]",
 	//
-	//   labelKeys: "[\\"your label1\\",\\"your label2\\"]",
+	//   labelKeys: "[\"your label1\",\"your label2\"]",
 	//
-	//   metricKeys: "[\\"your Indicator1\\",\\"your Indicator2\\"]",
+	//   metricKeys: "[\"your Indicator1\",\"your Indicator2\"]",
 	//
 	//   metricName: "",
 	//
@@ -7301,13 +7673,22 @@ func (s *SeverityConfiguration) SetSeverity(v int32) *SeverityConfiguration {
 }
 
 type ShardingPolicy struct {
+	// The enablement status. Default value: true. If you set the value to false, the shardingPolicy feature is disabled.
+	//
+	// example:
+	//
+	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The effective period of the query. The value is a UNIX timestamp.
+	//
 	// example:
 	//
 	// 1764659409
-	QueryActiveTime *int64                    `json:"queryActiveTime,omitempty" xml:"queryActiveTime,omitempty"`
-	ShardGroup      *ShardingPolicyShardGroup `json:"shardGroup,omitempty" xml:"shardGroup,omitempty" type:"Struct"`
-	ShardHash       *ShardingPolicyShardHash  `json:"shardHash,omitempty" xml:"shardHash,omitempty" type:"Struct"`
+	QueryActiveTime *int64 `json:"queryActiveTime,omitempty" xml:"queryActiveTime,omitempty"`
+	// The ShardGroup configuration. The hash range of the entire Logstore is evenly split into multiple ShardGroups of the same size. The system calculates the first-level hash of the data to be written and writes the data to the corresponding ShardGroup.
+	ShardGroup *ShardingPolicyShardGroup `json:"shardGroup,omitempty" xml:"shardGroup,omitempty" type:"Struct"`
+	// The ShardHash configuration. This configuration is the second-level hash and is used to select a shard within a ShardGroup for writing.
+	ShardHash *ShardingPolicyShardHash `json:"shardHash,omitempty" xml:"shardHash,omitempty" type:"Struct"`
 }
 
 func (s ShardingPolicy) String() string {
@@ -7339,12 +7720,16 @@ func (s *ShardingPolicy) SetShardHash(v *ShardingPolicyShardHash) *ShardingPolic
 }
 
 type ShardingPolicyShardGroup struct {
+	// The number of ShardGroups. The value must be a power of 2 and must be less than the number of shards. The value is typically in the range of 4 to 32.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 8
 	GroupCount *int32 `json:"groupCount,omitempty" xml:"groupCount,omitempty"`
+	// The keys used to calculate hashes. The keys are case-sensitive and order-sensitive. The keys must be unique.
+	//
 	// This parameter is required.
 	Keys []*string `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
 }
@@ -7368,8 +7753,12 @@ func (s *ShardingPolicyShardGroup) SetKeys(v []*string) *ShardingPolicyShardGrou
 }
 
 type ShardingPolicyShardHash struct {
+	// The keys used to calculate hashes. The keys are case-sensitive and order-sensitive. The keys must be unique.
+	//
 	// This parameter is required.
 	Keys []*string `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
+	// The number of hash retries. If a write fails, the system switches to another hash value to retry the write. Valid values: 1, 2, and 4. The value 1 indicates no retry. The value 2 indicates a maximum of one retry. The value 4 indicates a maximum of three retries.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -7507,7 +7896,13 @@ func (s *SinkEventStoreConfiguration) SetRoleArn(v string) *SinkEventStoreConfig
 }
 
 type StoreViewStore struct {
-	// The name of the project.
+	// The Alibaba Cloud account ID.
+	//
+	// example:
+	//
+	// 1033492918376035
+	AccountId *string `json:"accountId,omitempty" xml:"accountId,omitempty"`
+	// The project name.
 	//
 	// This parameter is required.
 	//
@@ -7515,13 +7910,13 @@ type StoreViewStore struct {
 	//
 	// ali-test-project
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The query filter statement.
+	// The query and filter statement.
 	//
 	// example:
 	//
 	// job: IT | select name, age, gender from log
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
-	// The name of the LogStore or MetricStore.
+	// The Logstore or Metricstore name.
 	//
 	// This parameter is required.
 	//
@@ -7537,6 +7932,11 @@ func (s StoreViewStore) String() string {
 
 func (s StoreViewStore) GoString() string {
 	return s.String()
+}
+
+func (s *StoreViewStore) SetAccountId(v string) *StoreViewStore {
+	s.AccountId = &v
+	return s
 }
 
 func (s *StoreViewStore) SetProject(v string) *StoreViewStore {
@@ -7658,9 +8058,17 @@ func (s *SubmitAsyncSqlParamsExtensions) SetPowerSql(v bool) *SubmitAsyncSqlPara
 }
 
 type TemplateConfiguration struct {
-	// The annotations of the template.
+	// The template annotations.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "key": "value"
+	//
+	//   }
 	Aonotations map[string]interface{} `json:"aonotations,omitempty" xml:"aonotations,omitempty"`
-	// The ID of the template.
+	// The template ID.
 	//
 	// This parameter is required.
 	//
@@ -7668,15 +8076,23 @@ type TemplateConfiguration struct {
 	//
 	// sls.app.ack.ip.not_enough
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The language of the template.
+	// The template language.
 	//
 	// example:
 	//
 	// cn
 	Lang *string `json:"lang,omitempty" xml:"lang,omitempty"`
-	// The tokens that are carried by the template.
+	// The tokens included in the template.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "key": "value"
+	//
+	//   }
 	Tokens map[string]interface{} `json:"tokens,omitempty" xml:"tokens,omitempty"`
-	// The type of the template.
+	// The templatetype.
 	//
 	// This parameter is required.
 	//
@@ -7684,7 +8100,7 @@ type TemplateConfiguration struct {
 	//
 	// sys
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The version of the template.
+	// The template version.
 	//
 	// example:
 	//
@@ -7731,25 +8147,25 @@ func (s *TemplateConfiguration) SetVersion(v string) *TemplateConfiguration {
 }
 
 type Ticket struct {
-	// The UID of the caller when the ticket was created.
+	// The UID at the time of ticket creation.
 	//
 	// example:
 	//
 	// 1000000000
 	CallerUid *int64 `json:"callerUid,omitempty" xml:"callerUid,omitempty"`
-	// The time when the ticket was created.
+	// The ticket creation time.
 	//
 	// example:
 	//
 	// 2023-09-06 14:57:07
 	CreateDate *string `json:"createDate,omitempty" xml:"createDate,omitempty"`
-	// The expiration time of the ticket, in seconds.
+	// The ticket expiration time in seconds.
 	//
 	// example:
 	//
 	// 100
 	ExpirationTime *int64 `json:"expirationTime,omitempty" xml:"expirationTime,omitempty"`
-	// The expiration time of the ticket.
+	// The ticket expiration time.
 	//
 	// example:
 	//
@@ -7767,13 +8183,13 @@ type Ticket struct {
 	//
 	// Test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The maximum number of times the ticket can be used.
+	// The maximum ticket usage count.
 	//
 	// example:
 	//
 	// 1
 	Number *int32 `json:"number,omitempty" xml:"number,omitempty"`
-	// The target to which the ticket is shared.
+	// The sharing target.
 	//
 	// example:
 	//
@@ -7783,13 +8199,13 @@ type Ticket struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// test1111
 	Ticket *string `json:"ticket,omitempty" xml:"ticket,omitempty"`
 	// The unique ID of the ticket.
 	//
 	// example:
 	//
-	// xxxxx
+	// dasdqwf3213
 	TicketId *string `json:"ticketId,omitempty" xml:"ticketId,omitempty"`
 	// The number of times the ticket has been used.
 	//
@@ -7797,7 +8213,7 @@ type Ticket struct {
 	//
 	// 1
 	UsedNumber *int32 `json:"usedNumber,omitempty" xml:"usedNumber,omitempty"`
-	// Indicates whether the ticket is disabled.
+	// Indicates whether the ticket is prohibited.
 	//
 	// example:
 	//
@@ -7874,23 +8290,81 @@ func (s *Ticket) SetValid(v bool) *Ticket {
 }
 
 type Chart struct {
-	// The action.
-	//
-	// This parameter is required.
-	Action map[string]interface{} `json:"action,omitempty" xml:"action,omitempty"`
-	// The display configuration of the chart.
-	//
-	// This parameter is required.
-	Display map[string]interface{} `json:"display,omitempty" xml:"display,omitempty"`
-	// The query statement.
+	// action
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// (*)| SELECT date_format(__time__ - __time__ % 60, \\"%H:%i:%s\\") as time, count(1) as count GROUP BY time ORDER BY time
+	// {
+	//
+	//   "type": "drilldown",
+	//
+	//   "openLogstore": {
+	//
+	//     "logstore": "nginx-access-log",
+	//
+	//     "query": "status: 500"
+	//
+	//   }
+	//
+	// }
+	Action map[string]interface{} `json:"action,omitempty" xml:"action,omitempty"`
+	// The chart display configuration.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "xAxis": ["time"],
+	//
+	//   "yAxis": ["count"],
+	//
+	//   "xPos": 0,
+	//
+	//   "yPos": 0,
+	//
+	//   "width": 10,
+	//
+	//   "height": 8,
+	//
+	//   "showTitle": true,
+	//
+	//   "showLegend": true,
+	//
+	//   "legendPosition": "bottom",
+	//
+	//   "lineWidth": 2,
+	//
+	//   "showPoint": true,
+	//
+	//   "fillArea": false
+	//
+	// }
+	Display map[string]interface{} `json:"display,omitempty" xml:"display,omitempty"`
+	// The query configuration.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "logstore": "nginx-access-log",
+	//
+	//   "query": "(*)| SELECT date_format(__time__ - __time__ % 60, \"%H:%i:%s\") as time, count(1) as count GROUP BY time ORDER BY time",
+	//
+	//   "timeSpanType": "Relative",
+	//
+	//   "start": "-1h",
+	//
+	//   "end": "now"
+	//
+	// }
 	Search map[string]interface{} `json:"search,omitempty" xml:"search,omitempty"`
-	// The title of the chart.
+	// The chart title.
 	//
 	// This parameter is required.
 	//
@@ -7898,7 +8372,7 @@ type Chart struct {
 	//
 	// my-chart
 	Title *string `json:"title,omitempty" xml:"title,omitempty"`
-	// The type of the chart.
+	// The chart type.
 	//
 	// This parameter is required.
 	//
@@ -7942,9 +8416,19 @@ func (s *Chart) SetType(v string) *Chart {
 }
 
 type Dashboard struct {
-	// The properties of the dashboard.
+	// The attribute values of the dashboard.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"theme": "dark",
+	//
+	// 	"autoRefresh": "30s"
+	//
+	// }
 	Attribute map[string]*string `json:"attribute,omitempty" xml:"attribute,omitempty"`
-	// The charts in the dashboard.
+	// The charts included in the dashboard.
 	//
 	// This parameter is required.
 	Charts []*Chart `json:"charts,omitempty" xml:"charts,omitempty" type:"Repeated"`
@@ -8056,31 +8540,143 @@ func (s *ExternalStore) SetStoreType(v string) *ExternalStore {
 }
 
 type Index struct {
-	// The field index configuration. The key is the field name and the value is the index configuration for the field. You must specify either this parameter or the \\`line\\` parameter.
+	// The field index configuration. The key is the field name, and the value is the field index configuration. At least one of the full-text index, field index, or scan index must be specified. Field index example:
+	//
+	// ```
+	//
+	// {
+	//
+	//     "region": {
+	//
+	//       "doc_value": true,
+	//
+	//       "alias": "",
+	//
+	//       "type": "text",
+	//
+	//       "caseSensitive": false,
+	//
+	//       "chn": false,
+	//
+	//       "token": [","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+	//
+	//     },
+	//
+	//     "end_time": {
+	//
+	//       "doc_value": true,
+	//
+	//       "alias": "",
+	//
+	//       "type": "long"
+	//
+	//     },
+	//
+	//     "request_time": {
+	//
+	//       "doc_value": true,
+	//
+	//       "alias": "",
+	//
+	//       "type": "double"
+	//
+	//     }
+	//
+	//   }
+	//
+	// ```
+	//
+	// example:
+	//
+	// {
+	//
+	//     "region": {
+	//
+	//       "doc_value": true,
+	//
+	//       "alias": "",
+	//
+	//       "type": "text",
+	//
+	//       "caseSensitive": false,
+	//
+	//       "chn": false,
+	//
+	//       "token": [","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+	//
+	//     },
+	//
+	//     "end_time": {
+	//
+	//       "doc_value": true,
+	//
+	//       "alias": "",
+	//
+	//       "type": "long"
+	//
+	//     },
+	//
+	//     "request_time": {
+	//
+	//       "doc_value": true,
+	//
+	//       "alias": "",
+	//
+	//       "type": "double"
+	//
+	//     }
+	//
+	//   }
 	Keys map[string]*IndexKey `json:"keys,omitempty" xml:"keys,omitempty"`
-	// The full-text index configuration. You must specify either this parameter or the \\`keys\\` parameter.
+	// The full-text index configuration. At least one of the full-text index, field index, or scan index must be specified. Full-text index example:
+	//
+	// ```
+	//
+	// {
+	//
+	//     "chn": false,
+	//
+	//     "caseSensitive": false,
+	//
+	//     "token":[","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+	//
+	// }
+	//
+	// ```
+	//
+	// example:
+	//
+	// {
+	//
+	//     "chn": false,
+	//
+	//     "caseSensitive": false,
+	//
+	//     "token":[","," ","\"","\"",";","=","(",")","[","]","{","}","?","@","<","&","/",":","\n","\t","\r"]
+	//
+	// }
 	Line *IndexLine `json:"line,omitempty" xml:"line,omitempty" type:"Struct"`
-	// Specifies whether to enable log clustering. If enabled, either the whitelist or the blacklist can be active, but not both.
+	// Specifies whether to enable LogReduce. After this feature is enabled, at most one of the whitelist and blacklist takes effect. Valid values:
 	//
-	// - true: Enable log clustering.
+	// - true: enables LogReduce.
 	//
-	// - false (default): Do not enable log clustering.
+	// - false: disables LogReduce. This is the default value.
 	//
 	// example:
 	//
 	// true
 	LogReduce *bool `json:"log_reduce,omitempty" xml:"log_reduce,omitempty"`
-	// The blacklist of fields for log clustering. This parameter is valid only when log clustering is enabled.
+	// The blacklist for filtering LogReduce fields. This parameter takes effect only when LogReduce is enabled.
 	LogReduceBlackList []*string `json:"log_reduce_black_list,omitempty" xml:"log_reduce_black_list,omitempty" type:"Repeated"`
-	// The whitelist of fields for log clustering. This parameter is valid only when log clustering is enabled.
+	// The whitelist for filtering LogReduce fields. This parameter takes effect only when LogReduce is enabled.
 	LogReduceWhiteList []*string `json:"log_reduce_white_list,omitempty" xml:"log_reduce_white_list,omitempty" type:"Repeated"`
-	// The default maximum length of a field value in Simple Log Service is 2,048 bytes (2 KB). To change this limit, set the maximum length for a text field. The value must be between 64 and 16,384 bytes.
+	// By default, the maximum length of a field value in Simple Log Service is 2,048 bytes (2 KB). To modify the maximum length of a field value, you can set the maximum length of a text field for analytics. Valid values: 64 to 16384. Unit: bytes.
 	//
 	// example:
 	//
 	// 2048
 	MaxTextLen *int32 `json:"max_text_len,omitempty" xml:"max_text_len,omitempty"`
-	// Specifies whether to enable the scan index.
+	// Specifies whether to enable the scan index. At least one of the full-text index, field index, or scan index must be specified.
 	//
 	// example:
 	//
@@ -8132,31 +8728,31 @@ func (s *Index) SetScanIndex(v bool) *Index {
 }
 
 type IndexLine struct {
-	// Specifies whether the index is case-sensitive.
+	// Specifies whether to enable automatic index discovery. After this feature is enabled, fields without indexes in logs are automatically discovered and added to auto_text_keys (automatically discovered indexed fields). The automatically discovered indexed fields are of the text type, have the statistical analysis feature enabled, and inherit the case sensitivity and token configurations from the full-text index.
 	//
-	// - true: The index is case-sensitive.
+	// example:
 	//
-	// - false (default): The index is not case-sensitive.
+	// false
+	AutoKeyDetect *bool `json:"auto_key_detect,omitempty" xml:"auto_key_detect,omitempty"`
+	// The automatically discovered indexed fields. The automatically discovered indexed fields are of the text type, have the statistical analysis feature enabled, and inherit the case sensitivity and token configurations from the full-text index. After automatic index discovery is disabled, the previously discovered indexes are retained unless this field is explicitly cleared.
+	AutoTextKeys []*string `json:"auto_text_keys,omitempty" xml:"auto_text_keys,omitempty" type:"Repeated"`
+	// Specifies whether the index is case-sensitive. Default value: false.
 	//
 	// example:
 	//
 	// true
 	CaseSensitive *bool `json:"caseSensitive,omitempty" xml:"caseSensitive,omitempty"`
-	// Specifies whether the logs contain Chinese characters.
-	//
-	// - true: The logs contain Chinese characters.
-	//
-	// - false (default): The logs do not contain Chinese characters.
+	// Specifies whether logs contain Chinese characters. Default value: false. After this feature is enabled, the write performance may decrease.
 	//
 	// example:
 	//
 	// false
 	Chn *bool `json:"chn,omitempty" xml:"chn,omitempty"`
-	// The list of fields to exclude from the full-text index. This parameter cannot be specified at the same time as \\`include_keys\\`.
+	// The list of excluded fields. This parameter cannot be specified at the same time as include_keys.
 	ExcludeKeys []*string `json:"exclude_keys,omitempty" xml:"exclude_keys,omitempty" type:"Repeated"`
-	// The list of fields to include in the full-text index. This parameter cannot be specified at the same time as \\`exclude_keys\\`.
+	// The list of included fields. This parameter cannot be specified at the same time as exclude_keys.
 	IncludeKeys []*string `json:"include_keys,omitempty" xml:"include_keys,omitempty" type:"Repeated"`
-	// The list of delimiters for tokenization. This parameter specifies how the field is tokenized.
+	// The list of tokens. You can configure a token to specify the tokenization method for the field.
 	//
 	// This parameter is required.
 	Token []*string `json:"token,omitempty" xml:"token,omitempty" type:"Repeated"`
@@ -8168,6 +8764,16 @@ func (s IndexLine) String() string {
 
 func (s IndexLine) GoString() string {
 	return s.String()
+}
+
+func (s *IndexLine) SetAutoKeyDetect(v bool) *IndexLine {
+	s.AutoKeyDetect = &v
+	return s
+}
+
+func (s *IndexLine) SetAutoTextKeys(v []*string) *IndexLine {
+	s.AutoTextKeys = v
+	return s
 }
 
 func (s *IndexLine) SetCaseSensitive(v bool) *IndexLine {
@@ -8282,38 +8888,43 @@ func (s *LoggingLoggingDetails) SetType(v string) *LoggingLoggingDetails {
 }
 
 type Logstore struct {
-	// Specifies whether to include the client\\"s public IP address in the log data. The default is false.
+	// Specifies whether to record public IP addresses. Default value: false.
 	//
-	// - true: Records the public IP address.
+	// - true: records public IP addresses.
 	//
-	// - false: Does not record the public IP address.
+	// - false: does not record public IP addresses.
 	//
 	// example:
 	//
 	// false
 	AppendMeta *bool `json:"appendMeta,omitempty" xml:"appendMeta,omitempty"`
-	// Specifies whether to enable auto split.
+	// Specifies whether to enable automatic sharding.
 	//
-	// - true: Enables auto split.
+	// - true: Enables automatic sharding.
 	//
-	// - false: Disables auto split.
+	// - false: Disables automatic sharding.
 	//
 	// example:
 	//
 	// true
 	AutoSplit *bool `json:"autoSplit,omitempty" xml:"autoSplit,omitempty"`
-	// The creation time of the Logstore, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).
+	// The time when the Logstore was created. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1453949705
-	CreateTime   *int32 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	EnableModify *bool  `json:"enableModify,omitempty" xml:"enableModify,omitempty"`
-	// Specifies whether to enable WebTracking. The default value is false.
+	CreateTime *int32 `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// Specifies whether to enable the log modification and deletion feature.
 	//
-	// - true: Enables WebTracking.
+	// example:
 	//
-	// - false: Disables WebTracking.
+	// true
+	EnableModify *bool `json:"enableModify,omitempty" xml:"enableModify,omitempty"`
+	// Specifies whether to enable the WebTracking feature. Default value: false.
+	//
+	// - true: enables WebTracking.
+	//
+	// - false: disables WebTracking.
 	//
 	// example:
 	//
@@ -8321,19 +8932,19 @@ type Logstore struct {
 	EnableTracking *bool `json:"enable_tracking,omitempty" xml:"enable_tracking,omitempty"`
 	// The data encryption configuration.
 	EncryptConf *EncryptConf `json:"encrypt_conf,omitempty" xml:"encrypt_conf,omitempty"`
-	// The number of days to retain data in the hot storage tier. The minimum value is 30.
+	// The retention period of data in the hot tier of the Logstore. Minimum value: 30. Unit: days.
 	//
 	// example:
 	//
 	// 60
 	HotTtl *int32 `json:"hot_ttl,omitempty" xml:"hot_ttl,omitempty"`
-	// The number of days to retain data in the infrequent access storage tier.
+	// The retention period of data in the infrequent access (IA) tier.
 	//
 	// example:
 	//
 	// 30
 	InfrequentAccessTTL *int32 `json:"infrequentAccessTTL,omitempty" xml:"infrequentAccessTTL,omitempty"`
-	// The time the Logstore was last modified, specified as a UNIX timestamp (the number of seconds since January 1, 1970, 00:00:00 UTC).
+	// The time when the Logstore was last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -8347,51 +8958,61 @@ type Logstore struct {
 	//
 	// my-logstore
 	LogstoreName *string `json:"logstoreName,omitempty" xml:"logstoreName,omitempty"`
-	// The maximum number of shards that an auto split can create. Valid values: 1 to 64.
+	// The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 64.
 	//
 	// example:
 	//
 	// 6
 	MaxSplitShard *int32 `json:"maxSplitShard,omitempty" xml:"maxSplitShard,omitempty"`
-	// Log Service provides two types of Logstores: Standard and Query.
+	// Simple Log Service provides two types of Logstores: Standard and Query.
 	//
-	// - **Standard**: Supports the full suite of Log Service data analysis features. This mode is ideal for real-time monitoring, interactive analysis, and building complete observability solutions.
+	// - **standard**: supports the all-in-one data analytics feature of Simple Log Service and is suitable for scenarios such as real-time monitoring, interactive analysis, and building full-stack observability systems.
 	//
-	// - **Query**: Optimized for high-performance queries with indexing traffic costs that are approximately half those of the Standard mode. This mode does not support SQL analysis and is best for use cases involving large data volumes and long retention periods, where complex log analysis is not a requirement.
+	// - **query**: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long retention periods (weeks or months), and no log analysis requirements.
 	//
 	// example:
 	//
 	// standard
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The IngestProcessor ID.
+	// IngestProcessor ID
+	//
+	// example:
+	//
+	// ingest-processor-1756802123-953901
 	ProcessorId *string `json:"processorId,omitempty" xml:"processorId,omitempty"`
-	// The product type of the logs.
+	// The product type to which the logs belong.
 	//
 	// example:
 	//
 	// aliyun
-	ProductType     *string `json:"productType,omitempty" xml:"productType,omitempty"`
+	ProductType *string `json:"productType,omitempty" xml:"productType,omitempty"`
+	// The resource group.
+	//
+	// example:
+	//
+	// rg-acf******sq
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The number of shards in the Logstore.
+	// The number of shards.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2
-	ShardCount     *int32          `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
+	ShardCount *int32 `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
+	// The hash-based write configuration.
 	ShardingPolicy *ShardingPolicy `json:"shardingPolicy,omitempty" xml:"shardingPolicy,omitempty"`
-	// The type of log data. Valid values:
+	// The log type to query. Valid values:
 	//
-	// - Metrics: The Logstore is optimized for time-series storage.
+	// - Metrics: time series storage.
 	//
-	// - None: The Logstore uses standard storage for logs.
+	// - None: non-time series storage.
 	//
 	// example:
 	//
 	// Metrics
 	TelemetryType *string `json:"telemetryType,omitempty" xml:"telemetryType,omitempty"`
-	// The data retention period in days. Valid values: 1 to 3,650. A value of 3,650 indicates permanent storage.
+	// The data retention period, in days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.
 	//
 	// This parameter is required.
 	//
@@ -8505,6 +9126,8 @@ func (s *Logstore) SetTtl(v int32) *Logstore {
 }
 
 type Machine struct {
+	// The host ID of the machine.
+	//
 	// example:
 	//
 	// test
@@ -8515,7 +9138,7 @@ type Machine struct {
 	//
 	// 192.168.xx.x
 	Ip *string `json:"ip,omitempty" xml:"ip,omitempty"`
-	// The time of the last heartbeat. The value is a UNIX timestamp. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	// The last heartbeat time. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
 	//
 	// example:
 	//
@@ -8525,13 +9148,13 @@ type Machine struct {
 	//
 	// example:
 	//
-	// 3B70F4F1-80F7-46C4-A6C1-100***CEE647
+	// 3B70F4F1-80F7-46C4-A6C1-100****EE647
 	MachineUniqueid *string `json:"machine-uniqueid,omitempty" xml:"machine-uniqueid,omitempty"`
-	// The custom identifier of the machine. This parameter is valid only when the identity type of the machine group is set to custom.
+	// The custom identifier of the machine. This parameter is valid only when the machine group identifier type is set to custom identifier.
 	//
 	// example:
 	//
-	// 无
+	// None
 	UserdefinedId *string `json:"userdefined-id,omitempty" xml:"userdefined-id,omitempty"`
 }
 
@@ -8689,10 +9312,20 @@ type Project struct {
 	// example:
 	//
 	// Description of my-project
-	Description      *string `json:"description,omitempty" xml:"description,omitempty"`
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The internal endpoint.
+	//
+	// example:
+	//
+	// cn-hangzhou-intranet.log.aliyuncs.com
 	InternalEndpoint *string `json:"internalEndpoint,omitempty" xml:"internalEndpoint,omitempty"`
+	// The public network access endpoint.
+	//
+	// example:
+	//
+	// cn-hangzhou.log.aliyuncs.com
 	InternetEndpoint *string `json:"internetEndpoint,omitempty" xml:"internetEndpoint,omitempty"`
-	// The time when the project was last modified.
+	// The time when the project was last updated.
 	//
 	// example:
 	//
@@ -8712,9 +9345,17 @@ type Project struct {
 	//
 	// ali-test-project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The project quota.
+	// project quota
+	//
+	// example:
+	//
+	// {
+	//
+	//     "key": "project quota"
+	//
+	//   }
 	Quota map[string]interface{} `json:"quota,omitempty" xml:"quota,omitempty"`
-	// Indicates whether the recycle bin is enabled.
+	// Specifies whether the recycle bin is enabled.
 	//
 	// example:
 	//
@@ -8732,11 +9373,11 @@ type Project struct {
 	//
 	// rg-acf******sq
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The status of the project. Valid values:
+	// The status of the project.
 	//
-	// - Normal: Normal.
+	// - Normal: normal
 	//
-	// - Disable: Disabled.
+	// - Disable: disabled
 	//
 	// example:
 	//
@@ -8929,19 +9570,23 @@ func (s *Shard) SetStatus(v string) *Shard {
 }
 
 type MLDataParamAnnotationsValue struct {
-	// The Alibaba Cloud account ID of the annotator.
+	// The aliuid of the annotator.
 	//
 	// example:
 	//
-	// xxxx
+	// 3423423543524523412
 	AnnotatedBy *string `json:"annotatedBy,omitempty" xml:"annotatedBy,omitempty"`
-	// The update time. The value is a UNIX timestamp.
+	// The update timestamp.
 	//
 	// example:
 	//
 	// 1694761550
 	UpdateTime *int64 `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
 	// The annotation results.
+	//
+	// example:
+	//
+	// [{"result": "SPIKE_UP_TYPE"}]
 	Results []map[string]*string `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
 }
 
@@ -8969,11 +9614,11 @@ func (s *MLDataParamAnnotationsValue) SetResults(v []map[string]*string) *MLData
 }
 
 type MLDataParamPredictionsValue struct {
-	// The annotator.
+	// The annotation.
 	//
 	// example:
 	//
-	// xxx
+	// 3423423543524523412
 	AnnotatedBy *string `json:"annotatedBy,omitempty" xml:"annotatedBy,omitempty"`
 	// The update time.
 	//
@@ -8982,6 +9627,10 @@ type MLDataParamPredictionsValue struct {
 	// 1694761550
 	UpdateTime *int64 `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
 	// The results.
+	//
+	// example:
+	//
+	// [{"result": "SPIKE_UP_TYPE"}]
 	Results []map[string]*string `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
 }
 
@@ -9033,10 +9682,40 @@ func (s *ApplyConfigToMachineGroupResponse) SetStatusCode(v int32) *ApplyConfigT
 
 type CallAiToolsRequest struct {
 	// The tool parameters.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"durationMs": 386.5,
+	//
+	// 	"modelCalls": 2,
+	//
+	// 	"relevanceValidation": "semantic",
+	//
+	// 	"candidateCount": 1,
+	//
+	// 	"filtering": {
+	//
+	// 		"model_not_relevant": 0
+	//
+	// 	}
+	//
+	// }
 	Params map[string]*string `json:"params,omitempty" xml:"params,omitempty"`
-	// The target region.
+	// The target region ID.
+	//
+	// example:
+	//
+	// cn-shenzhen
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The name of the tool. This parameter is required. It is used to identify and reference the tool and must be unique within the workspace.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// elevator-timeline-tools
 	ToolName *string `json:"toolName,omitempty" xml:"toolName,omitempty"`
 }
 
@@ -9093,7 +9772,7 @@ func (s *CallAiToolsResponse) SetBody(v string) *CallAiToolsResponse {
 }
 
 type ChangeResourceGroupRequest struct {
-	// The ID of the resource group.
+	// The [resource group ID](https://help.aliyun.com/document_detail/151181.html).
 	//
 	// This parameter is required.
 	//
@@ -9101,7 +9780,7 @@ type ChangeResourceGroupRequest struct {
 	//
 	// rg-ae******ey
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The ID of the resource.
+	// The name of the project.
 	//
 	// This parameter is required.
 	//
@@ -9164,9 +9843,13 @@ func (s *ChangeResourceGroupResponse) SetStatusCode(v int32) *ChangeResourceGrou
 }
 
 type ConsumerGroupHeartBeatRequest struct {
-	// The list of shard IDs that are being consumed.
+	// The list of shard IDs being consumed.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// [0]
 	Body []*int32 `json:"body,omitempty" xml:"body,omitempty" type:"Repeated"`
 	// The consumer.
 	//
@@ -9314,7 +9997,17 @@ func (s *ConsumerGroupUpdateCheckPointResponse) SetStatusCode(v int32) *Consumer
 }
 
 type CreateAgentInstanceConfigRequest struct {
-	// The process that the configuration applies to.
+	// The ownership of the process-level configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 	// The default configurations.
 	//
@@ -9324,7 +10017,7 @@ type CreateAgentInstanceConfigRequest struct {
 	//
 	// {}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
-	// The type of the process-level configuration.
+	// The process-level configuration type.
 	//
 	// This parameter is required.
 	//
@@ -9388,7 +10081,7 @@ func (s *CreateAgentInstanceConfigResponse) SetStatusCode(v int32) *CreateAgentI
 }
 
 type CreateAlertRequest struct {
-	// The detailed configurations of the alert rule.
+	// The detailed configuration of the alert rule.
 	//
 	// This parameter is required.
 	Configuration *AlertConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
@@ -9406,7 +10099,7 @@ type CreateAlertRequest struct {
 	//
 	// test-alert
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The name of the alert rule. Make sure that the name is unique in a project.
+	// The name of the alert rule. The name must be unique within the project.
 	//
 	// This parameter is required.
 	//
@@ -9414,7 +10107,7 @@ type CreateAlertRequest struct {
 	//
 	// alert-123456
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The scheduling configurations of the alert rule.
+	// The scheduling configuration of the alert rule.
 	//
 	// This parameter is required.
 	Schedule *Schedule `json:"schedule,omitempty" xml:"schedule,omitempty"`
@@ -9477,7 +10170,7 @@ func (s *CreateAlertResponse) SetStatusCode(v int32) *CreateAlertResponse {
 }
 
 type CreateAnnotationDataSetRequest struct {
-	// The request struct for the dataset.
+	// The request parameters of the dataset struct.
 	Body *MLDataSetParam `json:"body,omitempty" xml:"body,omitempty"`
 	// The unique identifier of the dataset.
 	//
@@ -9529,7 +10222,7 @@ func (s *CreateAnnotationDataSetResponse) SetStatusCode(v int32) *CreateAnnotati
 }
 
 type CreateAnnotationLabelRequest struct {
-	// The struct of the annotation label table.
+	// The request struct for the tag table.
 	Body *MLLabelParam `json:"body,omitempty" xml:"body,omitempty"`
 }
 
@@ -9570,9 +10263,9 @@ func (s *CreateAnnotationLabelResponse) SetStatusCode(v int32) *CreateAnnotation
 }
 
 type CreateApiKeyRequest struct {
-	// The list of Logstores that the API key is allowed to write to.
+	// The list of Logstores to which data can be written.
 	AllowedStores []*string `json:"allowedStores,omitempty" xml:"allowedStores,omitempty" type:"Repeated"`
-	// The API key name.
+	// The name of the API key.
 	//
 	// example:
 	//
@@ -9633,13 +10326,33 @@ func (s *CreateApiKeyResponse) SetStatusCode(v int32) *CreateApiKeyResponse {
 }
 
 type CreateAzureBlobIngestionRequest struct {
+	// The Azure Blob import configuration.
+	//
 	// This parameter is required.
 	Configuration *AzureBlobIngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	Description   *string                          `json:"description,omitempty" xml:"description,omitempty"`
+	// The description of the task.
+	//
+	// example:
+	//
+	// test
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name of the Azure Blob task.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// my-azure-blob-job
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The name of the Azure Blob import task.
+	//
 	// This parameter is required.
-	Name     *string   `json:"name,omitempty" xml:"name,omitempty"`
+	//
+	// example:
+	//
+	// ingest-azureblob-111111
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The scheduling type. You do not need to specify this parameter in most cases.
 	Schedule *Schedule `json:"schedule,omitempty" xml:"schedule,omitempty"`
 }
 
@@ -9699,6 +10412,447 @@ func (s *CreateAzureBlobIngestionResponse) SetStatusCode(v int32) *CreateAzureBl
 	return s
 }
 
+type CreateChatRequest struct {
+	// The action type of the current request. Valid values:
+	//
+	// - create (default): Initiates a new round of conversation.
+	//
+	// - reconnect: Reconnects to an unfinished conversation in the current thread to continue receiving the output.
+	//
+	// - stop: Terminates the ongoing reply generation.
+	//
+	// example:
+	//
+	// create
+	Action *string `json:"action,omitempty" xml:"action,omitempty"`
+	// The list of messages carried in the current request. When initiating a new conversation, a message with the role set to user is typically passed. This parameter is optional when the action is reconnect or stop.
+	Messages []*CreateChatRequestMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
+	// The name of the DataAgent, which specifies the agent for the current session. The agent must be created under the current account and you must have the permissions to access it.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// my-agent
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The session thread ID, which identifies a continuous conversation context. Multiple rounds of Q&A within the same thread share the context. You must first call CreateThread to obtain this ID.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+	// The session variables in key-value pairs, which are used to pass context parameters for the current session to the agent, such as workspace, region, project, language, timeZone, startTime, and endTime. Unnecessary keys can be omitted.
+	//
+	// example:
+	//
+	// {"region":"cn-hangzhou"}
+	Variables map[string]interface{} `json:"variables,omitempty" xml:"variables,omitempty"`
+}
+
+func (s CreateChatRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChatRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChatRequest) SetAction(v string) *CreateChatRequest {
+	s.Action = &v
+	return s
+}
+
+func (s *CreateChatRequest) SetMessages(v []*CreateChatRequestMessages) *CreateChatRequest {
+	s.Messages = v
+	return s
+}
+
+func (s *CreateChatRequest) SetName(v string) *CreateChatRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateChatRequest) SetThreadId(v string) *CreateChatRequest {
+	s.ThreadId = &v
+	return s
+}
+
+func (s *CreateChatRequest) SetVariables(v map[string]interface{}) *CreateChatRequest {
+	s.Variables = v
+	return s
+}
+
+type CreateChatRequestMessages struct {
+	// The list of message contents. A single message can carry multiple content segments.
+	Contents []*CreateChatRequestMessagesContents `json:"contents,omitempty" xml:"contents,omitempty" type:"Repeated"`
+	// The message ID, which is generated by the caller to identify the message in the current request.
+	//
+	// example:
+	//
+	// msg-0001
+	MessageId *string `json:"messageId,omitempty" xml:"messageId,omitempty"`
+	// The sender of the message. Set this parameter to user for user questions.
+	//
+	// example:
+	//
+	// user
+	Role *string `json:"role,omitempty" xml:"role,omitempty"`
+	// The list of tool interaction results. When the agent requires you to confirm or supplement input on the client side through an interactive event, backfill the corresponding interaction results in the next request.
+	Tools []map[string]interface{} `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
+}
+
+func (s CreateChatRequestMessages) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChatRequestMessages) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChatRequestMessages) SetContents(v []*CreateChatRequestMessagesContents) *CreateChatRequestMessages {
+	s.Contents = v
+	return s
+}
+
+func (s *CreateChatRequestMessages) SetMessageId(v string) *CreateChatRequestMessages {
+	s.MessageId = &v
+	return s
+}
+
+func (s *CreateChatRequestMessages) SetRole(v string) *CreateChatRequestMessages {
+	s.Role = &v
+	return s
+}
+
+func (s *CreateChatRequestMessages) SetTools(v []map[string]interface{}) *CreateChatRequestMessages {
+	s.Tools = v
+	return s
+}
+
+type CreateChatRequestMessagesContents struct {
+	// The content type. Set this parameter to text for text content.
+	//
+	// example:
+	//
+	// text
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The content value. When the type is text, this parameter specifies the question text sent to the agent.
+	//
+	// example:
+	//
+	// Count the top 10 URLs with the highest request volume in the nginx-access-log over the last hour
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s CreateChatRequestMessagesContents) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChatRequestMessagesContents) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChatRequestMessagesContents) SetType(v string) *CreateChatRequestMessagesContents {
+	s.Type = &v
+	return s
+}
+
+func (s *CreateChatRequestMessagesContents) SetValue(v string) *CreateChatRequestMessagesContents {
+	s.Value = &v
+	return s
+}
+
+type CreateChatResponseBody struct {
+	// The list of messages pushed in the current event. Typically, it contains only one newly added message.
+	Messages []*CreateChatResponseBodyMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
+	// The Tracing Analysis ID of the current session, which is used to locate the current invoke during troubleshooting.
+	//
+	// example:
+	//
+	// 88b50db22437400fa9c16c5399722310
+	TraceId *string `json:"traceId,omitempty" xml:"traceId,omitempty"`
+}
+
+func (s CreateChatResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChatResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChatResponseBody) SetMessages(v []*CreateChatResponseBodyMessages) *CreateChatResponseBody {
+	s.Messages = v
+	return s
+}
+
+func (s *CreateChatResponseBody) SetTraceId(v string) *CreateChatResponseBody {
+	s.TraceId = &v
+	return s
+}
+
+type CreateChatResponseBodyMessages struct {
+	// The list of sub-agent calls initiated in the current message. This field may appear only when the role is assistant.
+	Agents []map[string]interface{} `json:"agents,omitempty" xml:"agents,omitempty" type:"Repeated"`
+	// The list of artifacts (files) produced by the current message. This field may appear only when the role is assistant.
+	Artifacts []map[string]interface{} `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
+	// The call ID of the current execution. A message with this value as the parentCallId is its subordinate message, which can be used to restore the execution hierarchy of the agent.
+	//
+	// example:
+	//
+	// call_0fdabe9ba7c645a7a6cbf34f
+	CallId *string `json:"callId,omitempty" xml:"callId,omitempty"`
+	// The list of contents of the current message.
+	Contents []map[string]interface{} `json:"contents,omitempty" xml:"contents,omitempty" type:"Repeated"`
+	// The supplementary description of the current message, such as the description of the action currently being executed.
+	//
+	// example:
+	//
+	// Analyzing query conditions
+	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
+	// The list of events carried in the current message, which are used to express changes in the session state. Common types include: thinking (thinking in progress), interactive (requires you to supplement input or confirm), task_finished (the current node is completed, and the payload contains success and statistics information), stream_done (the current streaming output is completed), error (an execute fault occurs), and thread_title_updated (the session title is updated).
+	Events []map[string]interface{} `json:"events,omitempty" xml:"events,omitempty" type:"Repeated"`
+	// The ID of the parent call, which is used to restore the execution hierarchy. An empty string indicates the root node of the current session.
+	//
+	// example:
+	//
+	// thread-t709p8-s24hgl7ug8jw
+	ParentCallId *string `json:"parentCallId,omitempty" xml:"parentCallId,omitempty"`
+	// The producer of the message. Valid values: assistant (the reply or action of the agent), tool (the tool execution result), user (the user input), and system (the system message).
+	//
+	// example:
+	//
+	// assistant
+	Role *string `json:"role,omitempty" xml:"role,omitempty"`
+	// The message sequence number, which increments within the same session and can be used to sort messages at the same level. We recommend that you also refer to the timestamp instead of strictly relying on this value.
+	//
+	// example:
+	//
+	// 1
+	Seq *int64 `json:"seq,omitempty" xml:"seq,omitempty"`
+	// The message generation time, which is a UNIX timestamp in string format.
+	//
+	// example:
+	//
+	// 1765289000
+	Timestamp *string `json:"timestamp,omitempty" xml:"timestamp,omitempty"`
+	// The list of tool calling invokes initiated by the agent in the current message. This field may appear only when the role is assistant.
+	Tools []map[string]interface{} `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
+	// The message type. This field may be absent for regular reply messages. It appears when the entire message is used to express a state, such as done indicating the end of the session and error indicating an error message.
+	//
+	// example:
+	//
+	// done
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The message structure version number. The current version is v0.1.0.
+	//
+	// example:
+	//
+	// v0.1.0
+	Version *string `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s CreateChatResponseBodyMessages) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChatResponseBodyMessages) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChatResponseBodyMessages) SetAgents(v []map[string]interface{}) *CreateChatResponseBodyMessages {
+	s.Agents = v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetArtifacts(v []map[string]interface{}) *CreateChatResponseBodyMessages {
+	s.Artifacts = v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetCallId(v string) *CreateChatResponseBodyMessages {
+	s.CallId = &v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetContents(v []map[string]interface{}) *CreateChatResponseBodyMessages {
+	s.Contents = v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetDetail(v string) *CreateChatResponseBodyMessages {
+	s.Detail = &v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetEvents(v []map[string]interface{}) *CreateChatResponseBodyMessages {
+	s.Events = v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetParentCallId(v string) *CreateChatResponseBodyMessages {
+	s.ParentCallId = &v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetRole(v string) *CreateChatResponseBodyMessages {
+	s.Role = &v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetSeq(v int64) *CreateChatResponseBodyMessages {
+	s.Seq = &v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetTimestamp(v string) *CreateChatResponseBodyMessages {
+	s.Timestamp = &v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetTools(v []map[string]interface{}) *CreateChatResponseBodyMessages {
+	s.Tools = v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetType(v string) *CreateChatResponseBodyMessages {
+	s.Type = &v
+	return s
+}
+
+func (s *CreateChatResponseBodyMessages) SetVersion(v string) *CreateChatResponseBodyMessages {
+	s.Version = &v
+	return s
+}
+
+type CreateChatResponse struct {
+	Headers    map[string]*string      `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                  `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateChatResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateChatResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateChatResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateChatResponse) SetHeaders(v map[string]*string) *CreateChatResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateChatResponse) SetStatusCode(v int32) *CreateChatResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateChatResponse) SetBody(v *CreateChatResponseBody) *CreateChatResponse {
+	s.Body = v
+	return s
+}
+
+type CreateCnameTokenRequest struct {
+	// The custom domain name for which ownership is to be verified.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// logs.example.com
+	Cname *string `json:"cname,omitempty" xml:"cname,omitempty"`
+}
+
+func (s CreateCnameTokenRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateCnameTokenRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateCnameTokenRequest) SetCname(v string) *CreateCnameTokenRequest {
+	s.Cname = &v
+	return s
+}
+
+type CreateCnameTokenResponseBody struct {
+	// The expiration time of the verification token. The value is a UNIX timestamp in seconds. By default, the token expires 72 hours after it is created.
+	//
+	// example:
+	//
+	// 1796961600
+	ExpireTime *int64 `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
+	// The full TXT host record name that must be added to the DNS provider. The fixed format is `_dnsauth.<cname>`.
+	//
+	// example:
+	//
+	// _dnsauth.logs.example.com
+	HostRecord *string `json:"hostRecord,omitempty" xml:"hostRecord,omitempty"`
+	// The system-generated domain ownership verification token, which is used as the DNS TXT record value.
+	//
+	// example:
+	//
+	// 76e45690f2f9a6d2bee909c7c8b19121
+	Token *string `json:"token,omitempty" xml:"token,omitempty"`
+}
+
+func (s CreateCnameTokenResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateCnameTokenResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateCnameTokenResponseBody) SetExpireTime(v int64) *CreateCnameTokenResponseBody {
+	s.ExpireTime = &v
+	return s
+}
+
+func (s *CreateCnameTokenResponseBody) SetHostRecord(v string) *CreateCnameTokenResponseBody {
+	s.HostRecord = &v
+	return s
+}
+
+func (s *CreateCnameTokenResponseBody) SetToken(v string) *CreateCnameTokenResponseBody {
+	s.Token = &v
+	return s
+}
+
+type CreateCnameTokenResponse struct {
+	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateCnameTokenResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateCnameTokenResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateCnameTokenResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateCnameTokenResponse) SetHeaders(v map[string]*string) *CreateCnameTokenResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateCnameTokenResponse) SetStatusCode(v int32) *CreateCnameTokenResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateCnameTokenResponse) SetBody(v *CreateCnameTokenResponseBody) *CreateCnameTokenResponse {
+	s.Body = v
+	return s
+}
+
 type CreateConfigRequest struct {
 	// The body of the request.
 	Body *LogtailConfig `json:"body,omitempty" xml:"body,omitempty"`
@@ -9753,7 +10907,7 @@ type CreateConsumerGroupRequest struct {
 	//
 	// - true
 	//
-	//   - In a shard, data is consumed in ascending order based on the value of the \\*\\*__tag__:__receive_time__\\*\\	- field.
+	//   - In a shard, data is consumed in ascending order based on the value of the \*\*__tag__:__receive_time__\*\	- field.
 	//
 	//   - If a shard is split, data in the original shard is consumed first. Then, data in the new shards is consumed at the same time.
 	//
@@ -9823,6 +10977,114 @@ func (s *CreateConsumerGroupResponse) SetStatusCode(v int32) *CreateConsumerGrou
 	return s
 }
 
+type CreateContextModelRequest struct {
+	// The model description, which is used for explanatory text. For short titles displayed in the UI, use `displayName`.
+	//
+	// example:
+	//
+	// End-to-end coverage from order creation to payment
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name, which serves as a short title for UI display. It can contain Chinese characters, spaces, and punctuation marks, with a maximum length of 256 characters (counted by characters, not bytes). If this parameter is not specified or is left empty, it indicates that the display name is not set. In this case, the API returns an empty string `""` (it is not backfilled as `name`). For display purposes, it can fall back to `displayName || name`.
+	//
+	// example:
+	//
+	// Order analysis model
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The identifier of the context model. It supports only uppercase and lowercase letters, digits, underscores (_), and hyphens (-), and cannot exceed 64 characters in length. It must be unique within the same Alibaba Cloud account and cannot be modified after creation. All other context model API operations use this name to locate the resource.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// orders
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The referenced sources. The key is the project name (so the same project does not appear repeatedly), and the value is an array of selected Logstore names under the project. `["*"]` indicates all Logstores under the project. Otherwise, it is an exact list of Logstore names. Note: An empty array `[]` is rejected (400). To select all, you must explicitly specify `["*"]` to prevent an accidentally passed empty set from being expanded to all Logstores. `["*"]` cannot be mixed with specific Logstore names (400). Wildcard or prefix matching is not supported. Names containing `*` are rejected (400). If this field is not specified, no sources are referenced.
+	//
+	// example:
+	//
+	// {"cn-hangzhou-app-logs": ["*"], "cn-hangzhou-order-logs": ["accesslog", "errorlog"]}
+	Sources map[string][]*string `json:"sources,omitempty" xml:"sources,omitempty"`
+}
+
+func (s CreateContextModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateContextModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateContextModelRequest) SetDescription(v string) *CreateContextModelRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateContextModelRequest) SetDisplayName(v string) *CreateContextModelRequest {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *CreateContextModelRequest) SetName(v string) *CreateContextModelRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateContextModelRequest) SetSources(v map[string][]*string) *CreateContextModelRequest {
+	s.Sources = v
+	return s
+}
+
+type CreateContextModelResponseBody struct {
+	// The call result status. If the creation is successful, `success` is returned. If the call fails, the error is indicated by the HTTP status code and `errorCode`, and this field is not returned.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s CreateContextModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateContextModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateContextModelResponseBody) SetStatus(v string) *CreateContextModelResponseBody {
+	s.Status = &v
+	return s
+}
+
+type CreateContextModelResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateContextModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateContextModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateContextModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateContextModelResponse) SetHeaders(v map[string]*string) *CreateContextModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateContextModelResponse) SetStatusCode(v int32) *CreateContextModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateContextModelResponse) SetBody(v *CreateContextModelResponseBody) *CreateContextModelResponse {
+	s.Body = v
+	return s
+}
+
 type CreateDashboardRequest struct {
 	// The data structure of the dashboard.
 	//
@@ -9863,6 +11125,220 @@ func (s *CreateDashboardResponse) SetHeaders(v map[string]*string) *CreateDashbo
 
 func (s *CreateDashboardResponse) SetStatusCode(v int32) *CreateDashboardResponse {
 	s.StatusCode = &v
+	return s
+}
+
+type CreateDataAgentRequest struct {
+	// The list of context model names associated with the DataAgent. Context models provide business semantics (data sources, metrics, dimensions, and terms) for the DataAgent. After association, the DataAgent can locate your log data when answering questions.
+	//
+	// This parameter is required.
+	ContextModels []*string `json:"contextModels,omitempty" xml:"contextModels,omitempty" type:"Repeated"`
+	// The description of the DataAgent. It is used to describe its scope of responsibilities and applicable scenarios. It is only for display and search purposes and does not affect runtime behavior. The keyword parameter in the list operation performs fuzzy matching with this description.
+	//
+	// example:
+	//
+	// Responsible for analyzing order and revenue-related logs and outputting daily summary reports
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name. A short title for UI display. It can contain Chinese characters, spaces, and punctuation marks, with a maximum length of 256 characters (calculated by character count, not byte count). If this parameter is not passed or an empty string is passed, it indicates that it is not set. In this case, the operation returns an empty string `""` (it is not backfilled with `name`). For display, you can fall back to `displayName || name`.
+	//
+	// example:
+	//
+	// Order Analysis Assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The name of the DataAgent. It must be unique within the same account. It can contain only uppercase and lowercase letters, digits, underscores (_), and hyphens (-), and must be 4 to 128 characters in length. It cannot be modified after creation. Subsequent queries, updates, and deletions of the DataAgent and its sessions use this name to locate the resource.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// order-analysis-agent
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The ARN of the RAM role that the DataAgent assumes to access resources in your account. The format is acs:ram::<Alibaba Cloud account UID>:role/<Role name>. The role must allow Simple Log Service to assume it so that the DataAgent can read your data with its permissions. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role. Otherwise, a 401 error is returned.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// acs:ram::123456789012****:role/sls-dataagent-role
+	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
+	// The system prompt of the DataAgent. It is used to set its role positioning, capability boundaries, and response style.
+	//
+	// example:
+	//
+	// You are a data analytics assistant in the order domain. Only answer questions related to orders and revenue. If you are unsure, explain the reason instead of guessing
+	SystemPrompt *string `json:"systemPrompt,omitempty" xml:"systemPrompt,omitempty"`
+}
+
+func (s CreateDataAgentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateDataAgentRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateDataAgentRequest) SetContextModels(v []*string) *CreateDataAgentRequest {
+	s.ContextModels = v
+	return s
+}
+
+func (s *CreateDataAgentRequest) SetDescription(v string) *CreateDataAgentRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateDataAgentRequest) SetDisplayName(v string) *CreateDataAgentRequest {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *CreateDataAgentRequest) SetName(v string) *CreateDataAgentRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateDataAgentRequest) SetRoleArn(v string) *CreateDataAgentRequest {
+	s.RoleArn = &v
+	return s
+}
+
+func (s *CreateDataAgentRequest) SetSystemPrompt(v string) *CreateDataAgentRequest {
+	s.SystemPrompt = &v
+	return s
+}
+
+type CreateDataAgentResponseBody struct {
+	// The list of context model names associated with the DataAgent.
+	ContextModels []*string `json:"contextModels,omitempty" xml:"contextModels,omitempty" type:"Repeated"`
+	// The creation time. The time is in ISO 8601 format in the UTC time zone and accurate to seconds.
+	//
+	// example:
+	//
+	// 2026-08-14T10:00:03Z
+	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The description of the DataAgent. An empty string is returned if it is not set.
+	//
+	// example:
+	//
+	// Responsible for analyzing order and revenue-related logs and outputting daily summary reports
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name. An empty string `""` is returned if it is not set (it is not backfilled with `name`). For display, fall back to `displayName || name`.
+	//
+	// example:
+	//
+	// Order Analysis Assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The name of the DataAgent.
+	//
+	// example:
+	//
+	// order-analysis-agent
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The ARN of the RAM role assumed by the DataAgent.
+	//
+	// example:
+	//
+	// acs:ram::123456789012****:role/sls-dataagent-role
+	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
+	// The system prompt of the DataAgent. An empty string is returned if it is not set.
+	//
+	// example:
+	//
+	// You are a data analytics assistant in the order domain. Only answer questions related to orders and revenue. If you are unsure, explain the reason instead of guessing
+	SystemPrompt *string `json:"systemPrompt,omitempty" xml:"systemPrompt,omitempty"`
+	// The time of the last update. The format is the same as that of createdAt.
+	//
+	// example:
+	//
+	// 2026-08-15T09:20:31Z
+	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+	// The ID of the Alibaba Cloud account to which the DataAgent belongs.
+	//
+	// example:
+	//
+	// 123456789012****
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s CreateDataAgentResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateDataAgentResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateDataAgentResponseBody) SetContextModels(v []*string) *CreateDataAgentResponseBody {
+	s.ContextModels = v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetCreatedAt(v string) *CreateDataAgentResponseBody {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetDescription(v string) *CreateDataAgentResponseBody {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetDisplayName(v string) *CreateDataAgentResponseBody {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetName(v string) *CreateDataAgentResponseBody {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetRoleArn(v string) *CreateDataAgentResponseBody {
+	s.RoleArn = &v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetSystemPrompt(v string) *CreateDataAgentResponseBody {
+	s.SystemPrompt = &v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetUpdatedAt(v string) *CreateDataAgentResponseBody {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *CreateDataAgentResponseBody) SetUserId(v string) *CreateDataAgentResponseBody {
+	s.UserId = &v
+	return s
+}
+
+type CreateDataAgentResponse struct {
+	Headers    map[string]*string           `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                       `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateDataAgentResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateDataAgentResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateDataAgentResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateDataAgentResponse) SetHeaders(v map[string]*string) *CreateDataAgentResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateDataAgentResponse) SetStatusCode(v int32) *CreateDataAgentResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateDataAgentResponse) SetBody(v *CreateDataAgentResponseBody) *CreateDataAgentResponse {
+	s.Body = v
 	return s
 }
 
@@ -9932,13 +11408,13 @@ type CreateDownloadJobRequest struct {
 	//
 	// download-123456789
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The job name. The following naming rules apply:
+	// The name of the job. The naming rules are as follows:
 	//
-	// Job names must be unique within the same project.
+	// The job name must be unique within the same project.
 	//
 	// 	- The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// 	- The name must start and end with a lowercase letter or digit.
+	// 	- The name must start and end with a lowercase letter or a digit.
 	//
 	// 	- The name must be 2 to 64 characters in length.
 	//
@@ -9979,7 +11455,7 @@ func (s *CreateDownloadJobRequest) SetName(v string) *CreateDownloadJobRequest {
 }
 
 type CreateDownloadJobRequestConfiguration struct {
-	// Specifies whether to allow downloading inexact results. Valid values: true, false.
+	// Specifies whether to allow downloading incomplete results. Valid values: true and false.
 	//
 	// This parameter is required.
 	//
@@ -9987,7 +11463,7 @@ type CreateDownloadJobRequestConfiguration struct {
 	//
 	// false
 	AllowInComplete *bool `json:"allowInComplete,omitempty" xml:"allowInComplete,omitempty"`
-	// The start timestamp, in seconds.
+	// The start timestamp, accurate to seconds.
 	//
 	// This parameter is required.
 	//
@@ -10003,7 +11479,7 @@ type CreateDownloadJobRequestConfiguration struct {
 	//
 	// test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// Specifies whether to enable PowerSQL. Valid values: true, false.
+	// Specifies whether to enable PowerSQL. Valid values: true and false.
 	//
 	// example:
 	//
@@ -10021,7 +11497,7 @@ type CreateDownloadJobRequestConfiguration struct {
 	//
 	// This parameter is required.
 	Sink *CreateDownloadJobRequestConfigurationSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
-	// The end timestamp, in seconds.
+	// The end timestamp, accurate to seconds.
 	//
 	// This parameter is required.
 	//
@@ -10081,7 +11557,7 @@ type CreateDownloadJobRequestConfigurationSink struct {
 	//
 	// oss-test-bucket
 	Bucket *string `json:"bucket,omitempty" xml:"bucket,omitempty"`
-	// The compression format. Valid values: zstd, lz4, gzip, none.
+	// The compression format. Valid values: zstd, lz4, gzip, and none.
 	//
 	// This parameter is required.
 	//
@@ -10089,7 +11565,7 @@ type CreateDownloadJobRequestConfigurationSink struct {
 	//
 	// none
 	CompressionType *string `json:"compressionType,omitempty" xml:"compressionType,omitempty"`
-	// The download file format. Valid values: csv, json.
+	// The format of the downloaded file. Valid values: csv and json.
 	//
 	// This parameter is required.
 	//
@@ -10097,19 +11573,19 @@ type CreateDownloadJobRequestConfigurationSink struct {
 	//
 	// csv
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The path prefix in the OSS bucket to which data is downloaded.
+	// The path prefix in the OSS bucket for the downloaded data.
 	//
 	// example:
 	//
 	// download/
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role used for the download.
+	// The role ARN used for downloading.
 	//
 	// example:
 	//
 	// acs:ram::0123456789:role/aliyunlogdefaultrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// Fixed value: AliyunOSS.
+	// Set the value to AliyunOSS.
 	//
 	// This parameter is required.
 	//
@@ -10199,15 +11675,15 @@ type CreateETLRequest struct {
 	//
 	// sls-test-etl
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The job name. The naming convention is as follows:
+	// The name of the job. The name must meet the following requirements:
 	//
-	// The job name must be unique within the project.
+	// The name must be unique within the same project.
 	//
-	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// 	- The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// - The name must start and end with a lowercase letter or a digit.
+	// 	- The name must start and end with a lowercase letter or a digit.
 	//
-	// - The length must be 2 to 64 characters.
+	// 	- The name must be 4 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -10356,11 +11832,11 @@ func (s *CreateElasticsearchIngestionResponse) SetStatusCode(v int32) *CreateEla
 }
 
 type CreateGCSIngestionRequest struct {
-	// The ingestion configuration.
+	// The configuration.
 	//
 	// This parameter is required.
 	Configuration *GCSIngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The task description.
+	// The job description.
 	//
 	// example:
 	//
@@ -10374,13 +11850,15 @@ type CreateGCSIngestionRequest struct {
 	//
 	// test
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The job name. Must be unique within the same project. Naming rules:
+	// The job name. The naming rules are as follows:
 	//
-	// - Can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// The job name must be unique within the same project.
 	//
-	// - Must start and end with a lowercase letter or digit.
+	// - It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// - Must be 2 to 64 characters in length.
+	// - It must start and end with a lowercase letter or a digit.
+	//
+	// - It must be 4 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -10488,33 +11966,127 @@ func (s *CreateIndexResponse) SetStatusCode(v int32) *CreateIndexResponse {
 	return s
 }
 
+type CreateKafkaIngestionRequest struct {
+	// The detailed configuration of the Kafka import task.
+	//
+	// This parameter is required.
+	Configuration *KafkaIngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
+	// The description of the Kafka import task.
+	//
+	// example:
+	//
+	// description
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// displayname
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The name of the Kafka import task.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// ingest-kafka-123455
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The scheduling structure.
+	Schedule *Schedule `json:"schedule,omitempty" xml:"schedule,omitempty"`
+}
+
+func (s CreateKafkaIngestionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateKafkaIngestionRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateKafkaIngestionRequest) SetConfiguration(v *KafkaIngestionConfiguration) *CreateKafkaIngestionRequest {
+	s.Configuration = v
+	return s
+}
+
+func (s *CreateKafkaIngestionRequest) SetDescription(v string) *CreateKafkaIngestionRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *CreateKafkaIngestionRequest) SetDisplayName(v string) *CreateKafkaIngestionRequest {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *CreateKafkaIngestionRequest) SetName(v string) *CreateKafkaIngestionRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateKafkaIngestionRequest) SetSchedule(v *Schedule) *CreateKafkaIngestionRequest {
+	s.Schedule = v
+	return s
+}
+
+type CreateKafkaIngestionResponse struct {
+	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       interface{}        `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateKafkaIngestionResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateKafkaIngestionResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateKafkaIngestionResponse) SetHeaders(v map[string]*string) *CreateKafkaIngestionResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateKafkaIngestionResponse) SetStatusCode(v int32) *CreateKafkaIngestionResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateKafkaIngestionResponse) SetBody(v interface{}) *CreateKafkaIngestionResponse {
+	s.Body = v
+	return s
+}
+
 type CreateLogStoreRequest struct {
-	// Specifies whether to record the source **public IP address*	- and the **server reception time**. Default value: false.
+	// Specifies whether to record the **public IP address*	- and **log receiving time**. Default value: false.
 	//
-	// - true: Log Service automatically appends the public IP address of the source device and the server reception time to the Tag field of logs.
+	// - true: enables the feature to record the public IP address and log receiving time. After this feature is enabled, Simple Log Service automatically adds the public IP address of the device from which the logs originate and the time when the logs arrive at the server to the tag field of the logs.
 	//
-	// - false: Log Service does not append the source public IP address or the server reception time.
+	// - false: disables the feature to record the public IP address and log receiving time.
 	//
 	// example:
 	//
 	// false
 	AppendMeta *bool `json:"appendMeta,omitempty" xml:"appendMeta,omitempty"`
-	// Specifies whether to enable automatic shard splitting. If you set this parameter to true, Log Service automatically splits a shard to increase write throughput when the write traffic to the shard continuously exceeds the service limit. If you enable automatic shard splitting, you must also specify `maxSplitShard`.
+	// Specifies whether to enable automatic sharding. After this feature is enabled, if the log write traffic continuously exceeds the limit, automatic sharding is triggered to improve the write capacity. When you enable automatic sharding, you must configure the maxSplitShard parameter.
 	//
 	// example:
 	//
 	// true
-	AutoSplit    *bool `json:"autoSplit,omitempty" xml:"autoSplit,omitempty"`
+	AutoSplit *bool `json:"autoSplit,omitempty" xml:"autoSplit,omitempty"`
+	// Specifies whether to enable log modification and deletion.
 	EnableModify *bool `json:"enableModify,omitempty" xml:"enableModify,omitempty"`
-	// Specifies whether to enable WebTracking. The default value is false. This feature lets you collect and analyze user behavior data from browsers or mini programs, such as page views, purchase history, and dwell time.
+	// Specifies whether to enable the WebTracking feature. Default value: false. You can use the WebTracking feature to collect and analyze user behavior data in browsers or mini programs, such as page views, purchase records, and time on site.
 	//
 	// example:
 	//
 	// false
 	EnableTracking *bool `json:"enable_tracking,omitempty" xml:"enable_tracking,omitempty"`
-	// The encryption configuration. This data structure includes the `enable`, `encrypt_type`, and `user_cmk_info` parameters. For more information, see [EncryptConf](https://help.aliyun.com/document_detail/409461.html).
+	// The encryption configuration structure, which includes the enable, encrypt_type, and user_cmk_info parameters. For more information, see [EncryptConf](https://help.aliyun.com/document_detail/409461.html).
 	//
-	// Example 1 (Enable default encryption):
+	// Example 1 (Enable default encryption configuration):
 	//
 	// ```
 	//
@@ -10552,45 +12124,45 @@ type CreateLogStoreRequest struct {
 	//
 	// ```
 	EncryptConf *EncryptConf `json:"encrypt_conf,omitempty" xml:"encrypt_conf,omitempty"`
-	// The retention period of data in the hot storage tier of the Logstore, in days. The value must be an integer from 7 to the value of `ttl`. If you do not specify this parameter, data is stored in the hot storage tier for the entire data retention period specified by `ttl`.
+	// The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The maximum value cannot exceed the value of the ttl parameter. By default, all data is stored in the hot tier within the ttl period.
 	//
-	// After the hot storage retention period expires, data is moved to the Infrequent Access (IA) storage tier. To enable IA storage, you must set the hot storage retention period to at least 7 days. For more information, see [Smart Tiered Storage](https://help.aliyun.com/document_detail/308645.html).
+	// When the storage time of data exceeds the configured hot data retention period, the data is transitioned to the infrequent access (IA) tier. When you enable the IA tier, the hot data retention period must be at least 7 days. For more information, see [Intelligent tiering](https://help.aliyun.com/document_detail/308645.html).
 	//
 	// Examples:
 	//
-	// - Scenario 1 (Store data in the hot storage tier for 30 days): `{"ttl": 30}` or `{"ttl": 30, "hot_ttl": 30}`
+	// - Scenario 1 (Enable only the hot tier for 30 days): `{"ttl": 30}` or `{"ttl": 30, "hot_ttl": 30}`
 	//
-	// - Scenario 2 (Store data in the hot storage tier for 7 days and in the IA storage tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
+	// - Scenario 2 (Enable the hot tier for 7 days and the IA tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
 	//
 	// example:
 	//
 	// 60
 	HotTtl *int32 `json:"hot_ttl,omitempty" xml:"hot_ttl,omitempty"`
-	// The retention period for Infrequent Access (IA) storage, in days. While this parameter has no minimum value, data must remain in the IA storage tier for at least 30 days before it can be moved to archive storage.
+	// The IA tier. No minimum retention period is required, but data must be retained for at least 30 days before being transitioned to the archive tier.
 	//
-	// If the total retention period (`ttl`) is longer than the sum of the hot storage period (`hot_ttl`) and the IA storage period (`infrequentAccessTTL`), the remaining time is the archive storage period.
+	// When the log retention period is greater than the sum of the hot tier retention period and the IA tier retention period, the remaining retention period is applied to the archive tier.
 	//
 	// Examples:
 	//
-	// - Scenario 1 (Store data in the hot storage tier for 7 days and in the IA storage tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
+	// - Scenario 1 (Enable the hot tier for 7 days and the IA tier for 23 days): `{"ttl": 30, "hot_ttl": 7}`
 	//
-	// - Scenario 2 (Store data in the hot storage tier for 7 days, in the IA storage tier for 30 days, and in the archive storage tier for 60 days): `{"ttl": 97, "hot_ttl": 7, "infrequentAccessTTL": 30}`
+	// - Scenario 2 (Enable the hot tier for 7 days, the IA tier for 30 days, and the archive tier for 60 days): `{"ttl": 97, "hot_ttl": 7, "infrequentAccessTTL": 30}`
 	//
-	// - Scenario 3 (Store data in the hot storage tier for 60 days and in the archive storage tier for 60 days, with the IA storage period being 0 days): `{"ttl": 120, "hot_ttl": 60, "infrequentAccessTTL": 0}`
+	// - Scenario 3 (Enable the hot tier for 60 days, the IA tier for 0 days, and the archive tier for 60 days): `{"ttl": 120, "hot_ttl": 60, "infrequentAccessTTL": 0}`
 	//
 	// example:
 	//
 	// 30
 	InfrequentAccessTTL *int32 `json:"infrequentAccessTTL,omitempty" xml:"infrequentAccessTTL,omitempty"`
-	// The name of the Logstore. The name must meet the following requirements:
+	// The name of the Logstore. The name must meet the following rules:
 	//
-	// - The name must be unique within a project.
+	// - The Logstore name must be unique within the same project.
 	//
 	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
 	// - The name must start and end with a lowercase letter or a digit.
 	//
-	// - The name must be 2 to 63 characters long.
+	// - The name must be 2 to 63 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -10598,31 +12170,31 @@ type CreateLogStoreRequest struct {
 	//
 	// my-logstore
 	LogstoreName *string `json:"logstoreName,omitempty" xml:"logstoreName,omitempty"`
-	// The maximum number of shards after an automatic split. The value must be an integer from 1 to 256.
+	// The maximum number of shards for automatic sharding. Minimum value: 1. Maximum value: 256.
 	//
-	// > This parameter is required if you set `autoSplit` to true.
+	// > This parameter is required when the autoSplit parameter is set to true.
 	//
 	// example:
 	//
 	// 64
 	MaxSplitShard *int32 `json:"maxSplitShard,omitempty" xml:"maxSplitShard,omitempty"`
-	// Log Service provides two types of Logstores: standard and query.
+	// Simple Log Service provides two types of Logstores: Standard and Query.
 	//
-	// - **standard**: Supports end-to-end data analytics. This mode is suitable for scenarios such as real-time monitoring, interactive analysis, and building a complete observability system.
+	// - **standard**: supports the all-in-one data analytics feature of Simple Log Service. It is suitable for scenarios such as real-time monitoring, interactive analysis, and building a complete observability system.
 	//
-	// - **query**: Supports high-performance queries. The index traffic cost is approximately half that of the standard mode, but SQL analysis is not supported. This mode is suitable for scenarios that involve large volumes of data, long retention periods such as weeks or months, and do not require SQL-based analysis.
+	// - **query**: supports high-performance queries. The index traffic fee is about half of that of the Standard type, but SQL analysis is not supported. It is suitable for scenarios with large data volumes, long storage periods (weeks or months), and no log analysis requirements.
 	//
 	// example:
 	//
 	// standard
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The ID of the IngestProcessor.
+	// The ID of the write processor.
 	//
 	// example:
 	//
 	// processor-nginx-parser-001
 	ProcessorId *string `json:"processorId,omitempty" xml:"processorId,omitempty"`
-	// The ID of the resource group to which the Logstore belongs.
+	// The ID of the resource group. After you specify this parameter, the Logstore is associated with the resource group.
 	//
 	// example:
 	//
@@ -10630,7 +12202,7 @@ type CreateLogStoreRequest struct {
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The number of shards.
 	//
-	// > You cannot update the shard count with this operation. To do so, call the SplitShard or MergeShards operation.
+	// > This operation does not support updating the number of shards. You can modify the number of shards only by calling the SplitShard or MergeShards operation.
 	//
 	// This parameter is required.
 	//
@@ -10638,19 +12210,19 @@ type CreateLogStoreRequest struct {
 	//
 	// 2
 	ShardCount *int32 `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
-	// The configuration for hash-based writes. When you write data, logs are stored in a shard that is selected based on the configured hash-based sharding policy. Before you configure this parameter, make sure that the hash ranges of the shards are evenly distributed. Improper configuration may affect write performance. Configure this parameter with caution.
+	// The hash write configuration. When data is written, logs are routed to shards based on the configured hash policy. Before configuration, ensure that the hash ranges of the shards are even. This may affect the write capacity, so configure it with caution.
 	ShardingPolicy *ShardingPolicy `json:"shardingPolicy,omitempty" xml:"shardingPolicy,omitempty"`
-	// The type of observable data. Default value: log data. Valid values:
+	// The observable data type. Default value: log data. Valid values:
 	//
 	// - **None**: log data. This is the default value.
 	//
-	// - **Metrics**: Metrics data.
+	// - **Metrics**: time series data.
 	//
 	// example:
 	//
 	// None
 	TelemetryType *string `json:"telemetryType,omitempty" xml:"telemetryType,omitempty"`
-	// The data retention period in days. Valid values: 1 to 3,650. If you set this parameter to 3,650, data is stored permanently.
+	// The data retention period. Unit: days. Valid values: 1 to 3650. A value of 3650 indicates permanent retention.
 	//
 	// This parameter is required.
 	//
@@ -10772,11 +12344,11 @@ func (s *CreateLogStoreResponse) SetStatusCode(v int32) *CreateLogStoreResponse 
 }
 
 type CreateLoggingRequest struct {
-	// The configurations of service logs.
+	// The list of service log configurations.
 	//
 	// This parameter is required.
 	LoggingDetails []*CreateLoggingRequestLoggingDetails `json:"loggingDetails,omitempty" xml:"loggingDetails,omitempty" type:"Repeated"`
-	// The name of the project to which service logs are stored.
+	// The name of the project to which service logs are saved.
 	//
 	// This parameter is required.
 	//
@@ -10805,7 +12377,7 @@ func (s *CreateLoggingRequest) SetLoggingProject(v string) *CreateLoggingRequest
 }
 
 type CreateLoggingRequestLoggingDetails struct {
-	// The name of the Logstore to which service logs of the type are stored.
+	// The name of the Logstore to which this type of service log is saved.
 	//
 	// This parameter is required.
 	//
@@ -10813,23 +12385,23 @@ type CreateLoggingRequestLoggingDetails struct {
 	//
 	// my-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The type of service logs. Valid values:
+	// The type of the service log. Valid values:
 	//
-	// - consumergroup_log: the consumption delay logs of consumer groups.
+	// - consumergroup_log: consumer group latency log
 	//
-	// - logtail_alarm: the alert logs of Logtail.
+	// - logtail_alarm: consumer group latency log
 	//
-	// - operation_log: the operation logs.
+	// - operation_log: Operation logs
 	//
-	// - logtail_profile: the collection logs of Logtail.
+	// - logtail_profile: Logtail collection log
 	//
-	// - metering: the metering logs.
+	// - metering: metering log
 	//
-	// - logtail_status: the status logs of Logtail.
+	// - logtail_status: Logtail status log
 	//
-	// - scheduledsqlalert: the run logs of Scheduled SQL jobs.
+	// - scheduled_sql_alert: Scheduled SQL job operational log
 	//
-	// - etl_alert: the run logs of data transformation jobs.
+	// - etl_alert: data transformation job operational log
 	//
 	// This parameter is required.
 	//
@@ -10881,23 +12453,31 @@ func (s *CreateLoggingResponse) SetStatusCode(v int32) *CreateLoggingResponse {
 }
 
 type CreateLogtailPipelineConfigRequest struct {
-	// The list of aggregation plugins. 	Notice: This parameter is valid only when you use extension processing plugins. You can use a maximum of one aggregation plugin.
+	// The list of aggregator plugins.
+	//
+	// 	Notice: This is valid only when extended processing plugins are used, and you can use at most one aggregator plugin.
+	//
+	// example:
+	//
+	// [
+	//
+	//     {
+	//
+	//       "type": "aggregator_context"
+	//
+	//     }
+	//
+	//   ]
 	Aggregators []map[string]interface{} `json:"aggregators,omitempty" xml:"aggregators,omitempty" type:"Repeated"`
 	// The name of the configuration.
 	//
-	// > The configuration name must be unique within the project and cannot be modified after the configuration is created. The name must follow these rules:
+	// > The configuration name must be unique within the project to which it belongs and cannot be modified after creation. The naming rules are as follows:
 	//
-	// >
+	// > - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// > - It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// > - The name must start and end with a lowercase letter or a digit.
 	//
-	// >
-	//
-	// > - It must start and end with a lowercase letter or a digit.
-	//
-	// >
-	//
-	// > - It must be 2 to 128 characters in length.
+	// > - The name must be 2 to 128 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -10905,17 +12485,33 @@ type CreateLogtailPipelineConfigRequest struct {
 	//
 	// test-config
 	ConfigName *string `json:"configName,omitempty" xml:"configName,omitempty"`
-	// The list of output plugins. 	Notice: Currently, you can add only one flusher_sls plugin.
+	// The list of output plugins.
+	//
+	// 	Notice: Currently, only one flusher_sls plugin is allowed.
 	//
 	// This parameter is required.
 	Flushers []map[string]interface{} `json:"flushers,omitempty" xml:"flushers,omitempty" type:"Repeated"`
 	// The global configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "topicType": "filepath",
+	//
+	//     "topicFormat": "/var/log/(.*).log",
+	//
+	//     "enableTimestampNanosecond": false
+	//
+	//   }
 	Global map[string]interface{} `json:"global,omitempty" xml:"global,omitempty"`
-	// The list of input plugins. 	Notice: Currently, you can configure only one input plugin.
+	// The list of input plugins.
+	//
+	// 	Notice: Currently, you can configure only one input plugin.
 	//
 	// This parameter is required.
 	Inputs []map[string]interface{} `json:"inputs,omitempty" xml:"inputs,omitempty" type:"Repeated"`
-	// A sample log. Multiple log entries are supported.
+	// The log sample. Multiple logs are supported.
 	//
 	// example:
 	//
@@ -10923,29 +12519,32 @@ type CreateLogtailPipelineConfigRequest struct {
 	LogSample *string `json:"logSample,omitempty" xml:"logSample,omitempty"`
 	// The list of processing plugins.
 	//
-	// > Processing plugins are classified into native processing plugins and extension processing plugins. For more information, see [Processing plugins](https://help.aliyun.com/document_detail/64957.html).
+	// > Processing plugins are divided into native processing plugins and extended processing plugins. For more information, refer to [Processing plugins](https://help.aliyun.com/document_detail/64957.html).
 	//
 	// 	Notice:
 	//
-	// > - Native plugins can be used only to collect text logs.
+	// > - Native plugins can only be used to collect text logs.
 	//
-	// >
-	//
-	// > - You cannot add native plugins and extension plugins at the same time.
-	//
-	// >
+	// > - You cannot add native plugins and extended plugins at the same time.
 	//
 	// > - When you use native plugins, the following requirements must be met:
 	//
-	// >
+	// >   - The first processing plugin must be a regex parsing plugin, delimiter mode parsing plugin, JSON parsing plugin, NGINX mode parsing plugin, Apache mode parsing plugin, or IIS mode parsing plugin.
 	//
-	// >   - The first processing plugin must be a regular expression-based parsing plugin, a separator-based parsing plugin, a JSON-based parsing plugin, an NGINX-based parsing plugin, an Apache-based parsing plugin, or an IIS-based parsing plugin.
-	//
-	// >
-	//
-	// >   - After the first processing plugin, you can add only one time parsing processing plugin, one filter plugin, and multiple data masking plugins.
+	// >   - Only one time parsing plugin, one filtering plugin, and multiple desensitization plugins are allowed after the first processing plugin.
 	Processors []map[string]interface{} `json:"processors,omitempty" xml:"processors,omitempty" type:"Repeated"`
-	Task       map[string]interface{}   `json:"task,omitempty" xml:"task,omitempty"`
+	// The task configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"maxLogSize": 524288,
+	//
+	// 	"flushIntervalMs": 3000
+	//
+	// }
+	Task map[string]interface{} `json:"task,omitempty" xml:"task,omitempty"`
 }
 
 func (s CreateLogtailPipelineConfigRequest) String() string {
@@ -11020,17 +12619,17 @@ func (s *CreateLogtailPipelineConfigResponse) SetStatusCode(v int32) *CreateLogt
 }
 
 type CreateMachineGroupRequest struct {
-	// The attributes of the machine group.
+	// The attributes of the machine group. For more information, see the groupAttribute parameter description in the following table.
 	GroupAttribute *CreateMachineGroupRequestGroupAttribute `json:"groupAttribute,omitempty" xml:"groupAttribute,omitempty" type:"Struct"`
-	// The name of the machine group. The name must meet the following requirements:
+	// The name of the machine group. The naming rules are as follows:
 	//
-	// - The name of each machine group in a project must be unique.
+	// - The name must be unique within the same project.
 	//
-	// - It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// - It must start and end with a lowercase letter or a digit.
+	// - The name must start and end with a lowercase letter or a digit.
 	//
-	// - It must be 3 to 128 characters in length.
+	// - The name must be 3 to 128 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -11038,17 +12637,17 @@ type CreateMachineGroupRequest struct {
 	//
 	// test-machine-group
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The type of the machine group. The parameter can be left empty.
+	// The type of the machine group. This parameter is optional and empty by default.
 	//
 	// example:
 	//
 	// ""
 	GroupType *string `json:"groupType,omitempty" xml:"groupType,omitempty"`
-	// The type of the machine group identifier. Valid values:
+	// The type of the machine identifier. Valid values:
 	//
-	// - ip: The machine group uses IP addresses as identifiers.
+	// - ip: IP-based machine group.
 	//
-	// - userdefined: The machine group uses custom identifiers.
+	// - userdefined: custom identifier-based machine group.
 	//
 	// This parameter is required.
 	//
@@ -11056,11 +12655,11 @@ type CreateMachineGroupRequest struct {
 	//
 	// ip
 	MachineIdentifyType *string `json:"machineIdentifyType,omitempty" xml:"machineIdentifyType,omitempty"`
-	// The identifiers of machine group.
+	// The identifier information of the machine group.
 	//
-	// - If you set machineIdentifyType to ip, enter the IP address of the machine.
+	// - If machineIdentifyType is set to ip, enter the IP addresses of the servers.
 	//
-	// - If you set machineIdentifyType to userdefined, enter a custom identifier.
+	// - If machineIdentifyType is set to userdefined, enter the custom identifiers.
 	//
 	// This parameter is required.
 	MachineList []*string `json:"machineList,omitempty" xml:"machineList,omitempty" type:"Repeated"`
@@ -11106,7 +12705,7 @@ type CreateMachineGroupRequestGroupAttribute struct {
 	//
 	// testgroup
 	ExternalName *string `json:"externalName,omitempty" xml:"externalName,omitempty"`
-	// The log topic of the machine group.
+	// The topic of the machine group.
 	//
 	// example:
 	//
@@ -11156,18 +12755,50 @@ func (s *CreateMachineGroupResponse) SetStatusCode(v int32) *CreateMachineGroupR
 }
 
 type CreateMaterializedViewRequest struct {
-	AggIntervalMins *int32  `json:"aggIntervalMins,omitempty" xml:"aggIntervalMins,omitempty"`
-	Logstore        *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	Name            *string `json:"name,omitempty" xml:"name,omitempty"`
-	OriginalSql     *string `json:"originalSql,omitempty" xml:"originalSql,omitempty"`
+	// The aggregation interval for the results of the materialized view.
+	//
+	// example:
+	//
+	// 10
+	AggIntervalMins *int32 `json:"aggIntervalMins,omitempty" xml:"aggIntervalMins,omitempty"`
+	// The name of the Logstore.
+	//
+	// example:
+	//
+	// test-logstore
+	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
+	// The name of the materialized view.
+	//
+	// example:
+	//
+	// test
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The original SQL query statement executed by the materialized view.
+	//
+	// example:
+	//
+	// 	- | select count(*) from log
+	OriginalSql *string `json:"originalSql,omitempty" xml:"originalSql,omitempty"`
 	// The number of shards.
 	//
 	// example:
 	//
 	// 4
 	ShardCount *int32 `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
-	StartTime  *int32 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	Ttl        *int32 `json:"ttl,omitempty" xml:"ttl,omitempty"`
+	// The start time.
+	//
+	// The value is a UNIX timestamp in seconds, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	//
+	// example:
+	//
+	// 1760530000
+	StartTime *int32 `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	// The retention period, in days.
+	//
+	// example:
+	//
+	// 30
+	Ttl *int32 `json:"ttl,omitempty" xml:"ttl,omitempty"`
 }
 
 func (s CreateMaterializedViewRequest) String() string {
@@ -11237,17 +12868,17 @@ func (s *CreateMaterializedViewResponse) SetStatusCode(v int32) *CreateMateriali
 }
 
 type CreateMaxComputeExportRequest struct {
-	// The setting of the MaxCompute data shipping job.
+	// The configuration of the job.
 	//
 	// This parameter is required.
 	Configuration *MaxComputeExportConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the MaxCompute data shipping job.
+	// The description of the job.
 	//
 	// example:
 	//
 	// Create a MaxCompute delivery task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name of the MaxCompute data shipping job.
+	// The display name of the job.
 	//
 	// This parameter is required.
 	//
@@ -11317,49 +12948,71 @@ func (s *CreateMaxComputeExportResponse) SetStatusCode(v int32) *CreateMaxComput
 }
 
 type CreateMetricStoreRequest struct {
-	// Specifies whether to record the public IP address of the client. The default value is false.
+	// Specifies whether to record public IP addresses. Default value: false.
 	//
-	// - true: Records the public IP address.
+	// - true: Records public IP addresses.
 	//
-	// - false: Does not record the public IP address.
+	// - false: Does not record public IP addresses.
 	//
 	// example:
 	//
 	// false
 	AppendMeta *bool `json:"appendMeta,omitempty" xml:"appendMeta,omitempty"`
-	// Specifies whether to enable automatic shard splitting.
+	// Specifies whether to enable automatic sharding.
 	//
 	// example:
 	//
 	// true
 	AutoSplit *bool `json:"autoSplit,omitempty" xml:"autoSplit,omitempty"`
-	// The period for which data is stored in the hot tier. Unit: days. The value must be at least 7 and cannot be greater than the value of ttl. If you set this parameter to -1, all data is stored in the hot tier for the duration specified by ttl.
+	// The data encryption configuration.
 	//
-	// When the hot storage period ends, the data is moved to the IA storage class. For more information, see [Tiered Storage of Hot and Cold Data](https://help.aliyun.com/document_detail/308645.html).
+	// example:
+	//
+	// {
+	//
+	// 	"enable": "true",
+	//
+	// 	"encryptType": "default",
+	//
+	// 	"userCmkInfo": {
+	//
+	// 		"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+	//
+	// 		"arn": "acs:ram::13234:role/logsource",
+	//
+	// 		"regionId": "cn-hangzhou"
+	//
+	// 	}
+	//
+	// }
+	EncryptConf *CreateMetricStoreRequestEncryptConf `json:"encryptConf,omitempty" xml:"encryptConf,omitempty" type:"Struct"`
+	// The retention period of data in the hot tier of the Logstore. Unit: days. Minimum value: 7. The value cannot exceed the value of ttl. A value of -1 indicates that all data is stored in the hot tier within the ttl retention period.
+	//
+	// When the storage duration of data exceeds the configured retention period of the hot tier, the data is transferred to the infrequent access (IA) tier. For more information, see [Intelligent tiering](https://help.aliyun.com/document_detail/308645.html).
 	//
 	// example:
 	//
 	// 60
 	HotTtl *int32 `json:"hot_ttl,omitempty" xml:"hot_ttl,omitempty"`
-	// The retention period of data in the IA storage class. Unit: days. The minimum value is 30. After this period, data is moved to Archive Storage.
+	// The retention period of data in the infrequent access (IA) tier. No minimum retention period is required, but data must be retained for at least 30 days before it is transferred to the archive tier.
 	//
 	// example:
 	//
 	// 30
 	InfrequentAccessTTL *int32 `json:"infrequentAccessTTL,omitempty" xml:"infrequentAccessTTL,omitempty"`
-	// The maximum number of shards into which a shard can be split. This parameter is valid only if autoSplit is set to true.
+	// The maximum number of shards for automatic sharding. This parameter takes effect only when autoSplit is set to true.
 	//
 	// example:
 	//
 	// 64
 	MaxSplitShard *int32 `json:"maxSplitShard,omitempty" xml:"maxSplitShard,omitempty"`
-	// The type of the Metricstore. Only prometheus is supported. The default value is prometheus.
+	// The metric type of the Metricstore. Only prometheus is supported. Default value: prometheus.
 	//
 	// example:
 	//
 	// prometheus
 	MetricType *string `json:"metricType,omitempty" xml:"metricType,omitempty"`
-	// The type of the Metricstore. Only standard is supported. The default value is standard.
+	// The type of the Metricstore. Only standard is supported. Default value: standard.
 	//
 	// example:
 	//
@@ -11373,7 +13026,7 @@ type CreateMetricStoreRequest struct {
 	//
 	// my_metric_store
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The number of [shards](https://help.aliyun.com/document_detail/28976.html) for the Metricstore.
+	// The number of [shards](https://help.aliyun.com/document_detail/28976.html) in the Metricstore.
 	//
 	// This parameter is required.
 	//
@@ -11381,7 +13034,7 @@ type CreateMetricStoreRequest struct {
 	//
 	// 2
 	ShardCount *int32 `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
-	// The write hashing configuration.
+	// The hash-based write configuration.
 	ShardingPolicy *ShardingPolicy `json:"shardingPolicy,omitempty" xml:"shardingPolicy,omitempty"`
 	// The data retention period of the Metricstore. Unit: days.
 	//
@@ -11408,6 +13061,11 @@ func (s *CreateMetricStoreRequest) SetAppendMeta(v bool) *CreateMetricStoreReque
 
 func (s *CreateMetricStoreRequest) SetAutoSplit(v bool) *CreateMetricStoreRequest {
 	s.AutoSplit = &v
+	return s
+}
+
+func (s *CreateMetricStoreRequest) SetEncryptConf(v *CreateMetricStoreRequestEncryptConf) *CreateMetricStoreRequest {
+	s.EncryptConf = v
 	return s
 }
 
@@ -11456,6 +13114,102 @@ func (s *CreateMetricStoreRequest) SetTtl(v int32) *CreateMetricStoreRequest {
 	return s
 }
 
+type CreateMetricStoreRequestEncryptConf struct {
+	// Specifies whether to enable data encryption.
+	//
+	// example:
+	//
+	// true
+	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The encryption algorithm.
+	//
+	// example:
+	//
+	// default
+	EncryptType *string `json:"encryptType,omitempty" xml:"encryptType,omitempty"`
+	// The bring your own key (BYOK) configuration. If this parameter is not configured, the service key of Simple Log Service is used.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+	//
+	// 	"arn": "acs:ram::13234:role/logsource",
+	//
+	// 	"regionId": "cn-hangzhou"
+	//
+	// }
+	UserCmkInfo *CreateMetricStoreRequestEncryptConfUserCmkInfo `json:"userCmkInfo,omitempty" xml:"userCmkInfo,omitempty" type:"Struct"`
+}
+
+func (s CreateMetricStoreRequestEncryptConf) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateMetricStoreRequestEncryptConf) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMetricStoreRequestEncryptConf) SetEnable(v bool) *CreateMetricStoreRequestEncryptConf {
+	s.Enable = &v
+	return s
+}
+
+func (s *CreateMetricStoreRequestEncryptConf) SetEncryptType(v string) *CreateMetricStoreRequestEncryptConf {
+	s.EncryptType = &v
+	return s
+}
+
+func (s *CreateMetricStoreRequestEncryptConf) SetUserCmkInfo(v *CreateMetricStoreRequestEncryptConfUserCmkInfo) *CreateMetricStoreRequestEncryptConf {
+	s.UserCmkInfo = v
+	return s
+}
+
+type CreateMetricStoreRequestEncryptConfUserCmkInfo struct {
+	// The ARN of the RAM role.
+	//
+	// example:
+	//
+	// acs:ram::13234:role/logsource
+	Arn *string `json:"arn,omitempty" xml:"arn,omitempty"`
+	// The ID of the customer master key (CMK).
+	//
+	// example:
+	//
+	// f5136b95-2420-ab31-xxxxxxxxx
+	CmkKeyId *string `json:"cmkKeyId,omitempty" xml:"cmkKeyId,omitempty"`
+	// The region where the customer master key (CMK) resides.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+}
+
+func (s CreateMetricStoreRequestEncryptConfUserCmkInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateMetricStoreRequestEncryptConfUserCmkInfo) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMetricStoreRequestEncryptConfUserCmkInfo) SetArn(v string) *CreateMetricStoreRequestEncryptConfUserCmkInfo {
+	s.Arn = &v
+	return s
+}
+
+func (s *CreateMetricStoreRequestEncryptConfUserCmkInfo) SetCmkKeyId(v string) *CreateMetricStoreRequestEncryptConfUserCmkInfo {
+	s.CmkKeyId = &v
+	return s
+}
+
+func (s *CreateMetricStoreRequestEncryptConfUserCmkInfo) SetRegionId(v string) *CreateMetricStoreRequestEncryptConfUserCmkInfo {
+	s.RegionId = &v
+	return s
+}
+
 type CreateMetricStoreResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -11488,7 +13242,7 @@ type CreateOSSExportRequest struct {
 	//
 	// example:
 	//
-	// Create a Unit OSS delivery task
+	// Create an OSS data shipping job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the job.
 	//
@@ -11498,15 +13252,15 @@ type CreateOSSExportRequest struct {
 	//
 	// my-oss-job
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The name of the job. The name must meet the following requirements:
+	// The name of the job. The naming rules are as follows:
 	//
-	// The job name must be unique within the project.
+	// The name must be unique within the same project.
 	//
-	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// 	- The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// - The name must start and end with a lowercase letter or a digit.
+	// 	- The name must start and end with a lowercase letter or a digit.
 	//
-	// - The name must be 2 to 64 characters in length.
+	// 	- The name must be 4 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -11568,7 +13322,7 @@ func (s *CreateOSSExportResponse) SetStatusCode(v int32) *CreateOSSExportRespons
 }
 
 type CreateOSSHDFSExportRequest struct {
-	// The configuration of the job.
+	// The job configuration.
 	//
 	// This parameter is required.
 	Configuration *OSSExportConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
@@ -11576,7 +13330,7 @@ type CreateOSSHDFSExportRequest struct {
 	//
 	// example:
 	//
-	// Create a Unit OSS-HDFS delivery task
+	// Create an OSS-HDFS data shipping job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the job.
 	//
@@ -11586,15 +13340,15 @@ type CreateOSSHDFSExportRequest struct {
 	//
 	// my-oss-hdfs-job
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The name of the job. The name must be unique within the project and follow these conventions:
+	// The name of the job. The naming rules are as follows:
 	//
-	// The job name must be unique within the project.
+	// The name must be unique within the same project.
 	//
-	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// 	- The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// - The name must start and end with a lowercase letter or a digit.
+	// 	- The name must start and end with a lowercase letter or a digit.
 	//
-	// - The name must be 2 to 64 characters in length.
+	// 	- The name must be 4 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -11660,11 +13414,11 @@ type CreateOSSIngestionRequest struct {
 	//
 	// This parameter is required.
 	Configuration *OSSIngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The job description.
+	// The description of the job.
 	//
 	// example:
 	//
-	// Task description
+	// Job description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name.
 	//
@@ -11672,17 +13426,17 @@ type CreateOSSIngestionRequest struct {
 	//
 	// example:
 	//
-	// OSS import
+	// OSS Import
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The job name. The naming conventions are as follows:
+	// The name of the job. The name must meet the following requirements:
 	//
-	// The job name must be unique within the project.
+	// 	- The name must be unique within the same project.
 	//
-	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// 	- The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// - The name must start and end with a lowercase letter or a digit.
+	// 	- The name must start and end with a lowercase letter or a digit.
 	//
-	// - The name must be 2 to 64 characters in length.
+	// 	- The name must be 4 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -11690,7 +13444,7 @@ type CreateOSSIngestionRequest struct {
 	//
 	// ingest-oss-123456
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The scheduling configuration. This parameter is optional. To meet specific timing requirements, such as importing data at 8:00 AM every Monday, use a cron expression.
+	// The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.
 	Schedule *Schedule `json:"schedule,omitempty" xml:"schedule,omitempty"`
 }
 
@@ -11751,11 +13505,11 @@ func (s *CreateOSSIngestionResponse) SetStatusCode(v int32) *CreateOSSIngestionR
 }
 
 type CreateProjectRequest struct {
-	// The disaster recovery type. Valid values:
+	// The data redundancy type.
 	//
-	// - LRS: locally redundant storage
+	// - LRS: locally redundant storage.
 	//
-	// - ZRS: zone-redundant storage
+	// - ZRS: zone-redundant storage.
 	//
 	// example:
 	//
@@ -11769,9 +13523,9 @@ type CreateProjectRequest struct {
 	//
 	// this is test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The project name must be unique in a region. You cannot change the name after you create the project. The name must meet the following requirements:
+	// The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation. The naming rules are as follows:
 	//
-	// - The name must be globally unique.
+	// - The project name must be globally unique.
 	//
 	// - The name can contain only lowercase letters, digits, and hyphens (-).
 	//
@@ -11784,8 +13538,13 @@ type CreateProjectRequest struct {
 	// example:
 	//
 	// test-project
-	ProjectName       *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	RecycleBinEnabled *bool   `json:"recycleBinEnabled,omitempty" xml:"recycleBinEnabled,omitempty"`
+	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
+	// Specifies whether to enable the recycle bin.
+	//
+	// example:
+	//
+	// true
+	RecycleBinEnabled *bool `json:"recycleBinEnabled,omitempty" xml:"recycleBinEnabled,omitempty"`
 	// The ID of the resource group.
 	//
 	// example:
@@ -11924,7 +13683,7 @@ func (s *CreateResourceRecordResponse) SetBody(v *CreateResourceRecordResponseBo
 type CreateS3IngestionRequest struct {
 	// The configuration.
 	Configuration *S3IngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The task description.
+	// The description of the job.
 	//
 	// example:
 	//
@@ -11938,15 +13697,15 @@ type CreateS3IngestionRequest struct {
 	//
 	// test
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The job name. The naming rules are as follows:
+	// The name of the job. The naming rules are as follows:
 	//
-	// Job names must be unique within the same project.
+	// The job name must be unique within the same project.
 	//
-	// 	- Can contain only lowercase letters, digits, hyphens (-), and underscores (_).
+	// 	- It can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// 	- Must start and end with a lowercase letter or digit.
+	// 	- It must start and end with a lowercase letter or a digit.
 	//
-	// 	- Must be 2 to 64 characters in length.
+	// 	- It must be 4 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -12045,7 +13804,7 @@ type CreateSavedSearchRequest struct {
 	//
 	// example:
 	//
-	// *|select date_format(__time__-__time__%60, \\"%H:%i:%s\\") as time, COUNT(*) as pv group by time
+	// *|select date_format(__time__-__time__%60, \"%H:%i:%s\") as time, COUNT(*) as pv group by time
 	SearchQuery *string `json:"searchQuery,omitempty" xml:"searchQuery,omitempty"`
 	// The topic of the logs.
 	//
@@ -12114,15 +13873,15 @@ func (s *CreateSavedSearchResponse) SetStatusCode(v int32) *CreateSavedSearchRes
 }
 
 type CreateScheduledSQLRequest struct {
-	// The configuration of the job.
+	// The job configuration.
 	//
 	// This parameter is required.
 	Configuration *ScheduledSQLConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the job.
+	// The job description.
 	//
 	// example:
 	//
-	// Create a scheduled SQL task
+	// Create a scheduled SQL job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the job.
 	//
@@ -12134,13 +13893,13 @@ type CreateScheduledSQLRequest struct {
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The name of the job. The naming rules are as follows:
 	//
-	// Job names must be unique within the same project.
+	// The job name must be unique within the same project.
 	//
 	// 	- The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
-	// 	- The name must start and end with a lowercase letter or digit.
+	// 	- The name must start and end with a lowercase letter or a digit.
 	//
-	// 	- The name must be 2 to 64 characters in length.
+	// 	- The name must be 4 to 64 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -12210,6 +13969,86 @@ func (s *CreateScheduledSQLResponse) SetStatusCode(v int32) *CreateScheduledSQLR
 	return s
 }
 
+type CreateSourceModelRequest struct {
+	// The language used to generate the model. Valid values: zh_cn (Simplified Chinese) and en_us (English). Default value: zh_cn. This setting is not saved. If you do not specify this parameter when regenerating the model, the value falls back to zh_cn.
+	//
+	// example:
+	//
+	// zh_cn
+	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The list of Logstore names involved in the modeling task. If you omit this parameter or pass an empty array, all Logstores in the project are used for modeling.
+	Logstores []*string `json:"logstores,omitempty" xml:"logstores,omitempty" type:"Repeated"`
+}
+
+func (s CreateSourceModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateSourceModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateSourceModelRequest) SetLanguage(v string) *CreateSourceModelRequest {
+	s.Language = &v
+	return s
+}
+
+func (s *CreateSourceModelRequest) SetLogstores(v []*string) *CreateSourceModelRequest {
+	s.Logstores = v
+	return s
+}
+
+type CreateSourceModelResponseBody struct {
+	// The status of the call result. If the request is accepted, the value is fixed to success. Modeling is an asynchronous process. A return value of success only indicates that the task has been submitted. To check whether the model is ready, call GetSourceModelStatus.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s CreateSourceModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateSourceModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateSourceModelResponseBody) SetStatus(v string) *CreateSourceModelResponseBody {
+	s.Status = &v
+	return s
+}
+
+type CreateSourceModelResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateSourceModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateSourceModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateSourceModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateSourceModelResponse) SetHeaders(v map[string]*string) *CreateSourceModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateSourceModelResponse) SetStatusCode(v int32) *CreateSourceModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateSourceModelResponse) SetBody(v *CreateSourceModelResponseBody) *CreateSourceModelResponse {
+	s.Body = v
+	return s
+}
+
 type CreateSqlInstanceRequest struct {
 	// The number of compute units (CUs). CUs are the compute cores that can be used in parallel when Dedicated SQL is running.
 	//
@@ -12219,7 +14058,7 @@ type CreateSqlInstanceRequest struct {
 	//
 	// 2
 	Cu *int32 `json:"cu,omitempty" xml:"cu,omitempty"`
-	// Specifies whether to enable Dedicated SQL by default for the project. If you set this parameter to \\`true\\`, all query and analysis operations in the project, such as alerting and dashboards, use Dedicated SQL.
+	// Specifies whether to enable Dedicated SQL by default for the project. If you set this parameter to \`true\`, all query and analysis operations in the project, such as alerting and dashboards, use Dedicated SQL.
 	//
 	// This parameter is required.
 	UseAsDefault *bool `json:"useAsDefault,omitempty" xml:"useAsDefault,omitempty"`
@@ -12281,11 +14120,7 @@ type CreateStoreViewRequest struct {
 	//
 	// my_storeview
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The type of the storeview. Valid values:
-	//
-	// - metricstore: storeview for Metricstore.
-	//
-	// - logstore: storeview for Logstore.
+	// The type of the storeview. Two types are supported. Set storeType to metricstore when you create a storeview for a Metricstore, and to logstore when you create a storeview for a Logstore.
 	//
 	// This parameter is required.
 	//
@@ -12345,9 +14180,160 @@ func (s *CreateStoreViewResponse) SetStatusCode(v int32) *CreateStoreViewRespons
 	return s
 }
 
+type CreateThreadRequest struct {
+	// The custom attributes of the thread. Both keys and values are strings. You can use them to tag the thread or carry business context.
+	//
+	// example:
+	//
+	// {"date":"2026-08"}
+	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
+	// The thread title. You do not need to specify this parameter during creation. The service automatically generates and maintains the thread title based on the conversation content. To customize the title, call UpdateThread after the thread is created.
+	//
+	// example:
+	//
+	// Troubleshoot abnormal order volume
+	Title *string `json:"title,omitempty" xml:"title,omitempty"`
+	// The context variables of the thread, which are used to restrict the thread to the specified Simple Log Service resources.
+	Variables *CreateThreadRequestVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
+}
+
+func (s CreateThreadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateThreadRequest) GoString() string {
+	return s.String()
+}
+
+func (s *CreateThreadRequest) SetAttributes(v map[string]*string) *CreateThreadRequest {
+	s.Attributes = v
+	return s
+}
+
+func (s *CreateThreadRequest) SetTitle(v string) *CreateThreadRequest {
+	s.Title = &v
+	return s
+}
+
+func (s *CreateThreadRequest) SetVariables(v *CreateThreadRequestVariables) *CreateThreadRequest {
+	s.Variables = v
+	return s
+}
+
+type CreateThreadRequestVariables struct {
+	// The name of the Simple Log Service project associated with the thread.
+	//
+	// example:
+	//
+	// etl-dev
+	Project *string `json:"project,omitempty" xml:"project,omitempty"`
+	// The name of the workspace associated with the thread.
+	//
+	// example:
+	//
+	// order-workspace
+	Workspace *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
+}
+
+func (s CreateThreadRequestVariables) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateThreadRequestVariables) GoString() string {
+	return s.String()
+}
+
+func (s *CreateThreadRequestVariables) SetProject(v string) *CreateThreadRequestVariables {
+	s.Project = &v
+	return s
+}
+
+func (s *CreateThreadRequestVariables) SetWorkspace(v string) *CreateThreadRequestVariables {
+	s.Workspace = &v
+	return s
+}
+
+type CreateThreadResponseBody struct {
+	// The ID of the request, which is used to locate the call during troubleshooting.
+	//
+	// example:
+	//
+	// 5B0A6B60BB6EE39764D458B5
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The ID of the newly created thread. It is used when you initiate a conversation by calling CreateChat, or when you query, modify, or delete the thread.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+}
+
+func (s CreateThreadResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateThreadResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *CreateThreadResponseBody) SetRequestId(v string) *CreateThreadResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *CreateThreadResponseBody) SetThreadId(v string) *CreateThreadResponseBody {
+	s.ThreadId = &v
+	return s
+}
+
+type CreateThreadResponse struct {
+	Headers    map[string]*string        `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                    `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *CreateThreadResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s CreateThreadResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s CreateThreadResponse) GoString() string {
+	return s.String()
+}
+
+func (s *CreateThreadResponse) SetHeaders(v map[string]*string) *CreateThreadResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *CreateThreadResponse) SetStatusCode(v int32) *CreateThreadResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *CreateThreadResponse) SetBody(v *CreateThreadResponseBody) *CreateThreadResponse {
+	s.Body = v
+	return s
+}
+
 type CreateTicketRequest struct {
+	// - The expiration time of the access token, in seconds. This specifies the period during which the user can access the page API. Default value: 86400 (one day). Valid values: 0 to 86400 (one day).
+	//
+	// - The actual expiration time of the access token is the minimum value of accessTokenExpirationTime and expirationTime.
+	//
+	// - If the API is called by using Security Token Service (STS), the actual expiration time of the access token is the minimum value of accessTokenExpirationTime, expirationTime, and the STS token expiration time.
+	//
+	// example:
+	//
+	// 600
 	AccessTokenExpirationTime *int64 `json:"accessTokenExpirationTime,omitempty" xml:"accessTokenExpirationTime,omitempty"`
-	ExpirationTime            *int64 `json:"expirationTime,omitempty" xml:"expirationTime,omitempty"`
+	// - The service endpoint can only be China (Shanghai) or Singapore, but the obtained ticket can be used in all regions.
+	//
+	// - The expiration time of the embedded page URL, in seconds. Default value: 86400 (one day). Valid values: 0 to 2592000 (30 days).
+	//
+	// example:
+	//
+	// 86400
+	ExpirationTime *int64 `json:"expirationTime,omitempty" xml:"expirationTime,omitempty"`
 }
 
 func (s CreateTicketRequest) String() string {
@@ -12369,7 +14355,7 @@ func (s *CreateTicketRequest) SetExpirationTime(v int64) *CreateTicketRequest {
 }
 
 type CreateTicketResponseBody struct {
-	// The ticket that is used for logon-free access.
+	// The passwordless ticket.
 	//
 	// example:
 	//
@@ -12420,7 +14406,17 @@ func (s *CreateTicketResponse) SetBody(v *CreateTicketResponseBody) *CreateTicke
 }
 
 type DeleteAgentInstanceConfigRequest struct {
-	// The process to which the configuration applies.
+	// The ownership of the process-level configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 }
 
@@ -12438,7 +14434,17 @@ func (s *DeleteAgentInstanceConfigRequest) SetAttributes(v map[string]*string) *
 }
 
 type DeleteAgentInstanceConfigShrinkRequest struct {
-	// The process to which the configuration applies.
+	// The ownership of the process-level configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	AttributesShrink *string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 }
 
@@ -12627,14 +14633,48 @@ func (s *DeleteAzureBlobIngestionResponse) SetStatusCode(v int32) *DeleteAzureBl
 	return s
 }
 
+type DeleteCnameRequest struct {
+}
+
+func (s DeleteCnameRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteCnameRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteCnameResponse struct {
+	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+}
+
+func (s DeleteCnameResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteCnameResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteCnameResponse) SetHeaders(v map[string]*string) *DeleteCnameResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteCnameResponse) SetStatusCode(v int32) *DeleteCnameResponse {
+	s.StatusCode = &v
+	return s
+}
+
 type DeleteCollectionPolicyRequest struct {
-	// The code of the log type.
+	// The log type code.
 	//
 	// example:
 	//
 	// access_log
 	DataCode *string `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
-	// The code of the product.
+	// The product code.
 	//
 	// example:
 	//
@@ -12752,6 +14792,130 @@ func (s *DeleteConsumerGroupResponse) SetStatusCode(v int32) *DeleteConsumerGrou
 	return s
 }
 
+type DeleteContextModelRequest struct {
+}
+
+func (s DeleteContextModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContextModelRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteContextModelResponseBody struct {
+	// The status of the call result. If the deletion succeeds, success is returned. After the model is deleted, the model name can be reused for creation.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s DeleteContextModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContextModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteContextModelResponseBody) SetStatus(v string) *DeleteContextModelResponseBody {
+	s.Status = &v
+	return s
+}
+
+type DeleteContextModelResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *DeleteContextModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteContextModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContextModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteContextModelResponse) SetHeaders(v map[string]*string) *DeleteContextModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteContextModelResponse) SetStatusCode(v int32) *DeleteContextModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteContextModelResponse) SetBody(v *DeleteContextModelResponseBody) *DeleteContextModelResponse {
+	s.Body = v
+	return s
+}
+
+type DeleteContextModelElementRequest struct {
+}
+
+func (s DeleteContextModelElementRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContextModelElementRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteContextModelElementResponseBody struct {
+	// The status of the operation. The value success is returned when the deletion is successful. Deleting a non-existent element also returns success.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s DeleteContextModelElementResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContextModelElementResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteContextModelElementResponseBody) SetStatus(v string) *DeleteContextModelElementResponseBody {
+	s.Status = &v
+	return s
+}
+
+type DeleteContextModelElementResponse struct {
+	Headers    map[string]*string                     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *DeleteContextModelElementResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteContextModelElementResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteContextModelElementResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteContextModelElementResponse) SetHeaders(v map[string]*string) *DeleteContextModelElementResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteContextModelElementResponse) SetStatusCode(v int32) *DeleteContextModelElementResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteContextModelElementResponse) SetBody(v *DeleteContextModelElementResponseBody) *DeleteContextModelElementResponse {
+	s.Body = v
+	return s
+}
+
 type DeleteDashboardResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -12771,6 +14935,40 @@ func (s *DeleteDashboardResponse) SetHeaders(v map[string]*string) *DeleteDashbo
 }
 
 func (s *DeleteDashboardResponse) SetStatusCode(v int32) *DeleteDashboardResponse {
+	s.StatusCode = &v
+	return s
+}
+
+type DeleteDataAgentRequest struct {
+}
+
+func (s DeleteDataAgentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteDataAgentRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteDataAgentResponse struct {
+	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+}
+
+func (s DeleteDataAgentResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteDataAgentResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteDataAgentResponse) SetHeaders(v map[string]*string) *DeleteDataAgentResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteDataAgentResponse) SetStatusCode(v int32) *DeleteDataAgentResponse {
 	s.StatusCode = &v
 	return s
 }
@@ -12910,6 +15108,46 @@ func (s *DeleteIngestProcessorResponse) SetHeaders(v map[string]*string) *Delete
 
 func (s *DeleteIngestProcessorResponse) SetStatusCode(v int32) *DeleteIngestProcessorResponse {
 	s.StatusCode = &v
+	return s
+}
+
+type DeleteKafkaIngestionRequest struct {
+}
+
+func (s DeleteKafkaIngestionRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteKafkaIngestionRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteKafkaIngestionResponse struct {
+	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       interface{}        `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteKafkaIngestionResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteKafkaIngestionResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteKafkaIngestionResponse) SetHeaders(v map[string]*string) *DeleteKafkaIngestionResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteKafkaIngestionResponse) SetStatusCode(v int32) *DeleteKafkaIngestionResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteKafkaIngestionResponse) SetBody(v interface{}) *DeleteKafkaIngestionResponse {
+	s.Body = v
 	return s
 }
 
@@ -13266,7 +15504,14 @@ func (s *DeleteOSSIngestionResponse) SetStatusCode(v int32) *DeleteOSSIngestionR
 }
 
 type DeleteProjectRequest struct {
+	// Specifies whether to force delete the project. If this parameter is set to true, the project bypasses the recycle bin and is permanently deleted, skipping the revoke process.
+	//
+	// example:
+	//
+	// true
 	ForceDelete *bool `json:"forceDelete,omitempty" xml:"forceDelete,omitempty"`
+	// Specifies whether to move the project to the recycle bin.
+	MoveToRecycleBin *bool `json:"moveToRecycleBin,omitempty" xml:"moveToRecycleBin,omitempty"`
 }
 
 func (s DeleteProjectRequest) String() string {
@@ -13279,6 +15524,11 @@ func (s DeleteProjectRequest) GoString() string {
 
 func (s *DeleteProjectRequest) SetForceDelete(v bool) *DeleteProjectRequest {
 	s.ForceDelete = &v
+	return s
+}
+
+func (s *DeleteProjectRequest) SetMoveToRecycleBin(v bool) *DeleteProjectRequest {
+	s.MoveToRecycleBin = &v
 	return s
 }
 
@@ -13444,6 +15694,130 @@ func (s *DeleteScheduledSQLResponse) SetStatusCode(v int32) *DeleteScheduledSQLR
 	return s
 }
 
+type DeleteSourceModelRequest struct {
+}
+
+func (s DeleteSourceModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSourceModelRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteSourceModelResponseBody struct {
+	// The status of the call result. If the deletion is successful, success is returned. After the model is deleted, the model data of the project is no longer available, but you can recreate it. If no model has been created for the project, this operation returns 404.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s DeleteSourceModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSourceModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteSourceModelResponseBody) SetStatus(v string) *DeleteSourceModelResponseBody {
+	s.Status = &v
+	return s
+}
+
+type DeleteSourceModelResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *DeleteSourceModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteSourceModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSourceModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteSourceModelResponse) SetHeaders(v map[string]*string) *DeleteSourceModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteSourceModelResponse) SetStatusCode(v int32) *DeleteSourceModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteSourceModelResponse) SetBody(v *DeleteSourceModelResponseBody) *DeleteSourceModelResponse {
+	s.Body = v
+	return s
+}
+
+type DeleteSourceModelElementRequest struct {
+}
+
+func (s DeleteSourceModelElementRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSourceModelElementRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteSourceModelElementResponseBody struct {
+	// The status of the operation. A value of success is returned if the deletion succeeds. Deleting a non-existent element also returns success. When an element is deleted, storage links that use it as an endpoint are also deleted. However, other elements that are no longer referenced are not reclaimed.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s DeleteSourceModelElementResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSourceModelElementResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteSourceModelElementResponseBody) SetStatus(v string) *DeleteSourceModelElementResponseBody {
+	s.Status = &v
+	return s
+}
+
+type DeleteSourceModelElementResponse struct {
+	Headers    map[string]*string                    `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                                `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *DeleteSourceModelElementResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteSourceModelElementResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteSourceModelElementResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteSourceModelElementResponse) SetHeaders(v map[string]*string) *DeleteSourceModelElementResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteSourceModelElementResponse) SetStatusCode(v int32) *DeleteSourceModelElementResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteSourceModelElementResponse) SetBody(v *DeleteSourceModelElementResponseBody) *DeleteSourceModelElementResponse {
+	s.Body = v
+	return s
+}
+
 type DeleteStoreViewResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -13467,8 +15841,70 @@ func (s *DeleteStoreViewResponse) SetStatusCode(v int32) *DeleteStoreViewRespons
 	return s
 }
 
+type DeleteThreadRequest struct {
+}
+
+func (s DeleteThreadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteThreadRequest) GoString() string {
+	return s.String()
+}
+
+type DeleteThreadResponseBody struct {
+	// The ID of the request, which is used to locate the call during troubleshooting.
+	//
+	// example:
+	//
+	// 5B0A6B60BB6EE39764D458B5
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+}
+
+func (s DeleteThreadResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteThreadResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteThreadResponseBody) SetRequestId(v string) *DeleteThreadResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+type DeleteThreadResponse struct {
+	Headers    map[string]*string        `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                    `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *DeleteThreadResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s DeleteThreadResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s DeleteThreadResponse) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteThreadResponse) SetHeaders(v map[string]*string) *DeleteThreadResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *DeleteThreadResponse) SetStatusCode(v int32) *DeleteThreadResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *DeleteThreadResponse) SetBody(v *DeleteThreadResponseBody) *DeleteThreadResponse {
+	s.Body = v
+	return s
+}
+
 type DescribeRegionsRequest struct {
-	// The language of the returned `localName` value.
+	// The language for the localName parameter in the response.
 	//
 	// example:
 	//
@@ -13490,7 +15926,7 @@ func (s *DescribeRegionsRequest) SetLanguage(v string) *DescribeRegionsRequest {
 }
 
 type DescribeRegionsResponseBody struct {
-	// A list of available regions and their details.
+	// The region ID.
 	Regions []*DescribeRegionsResponseBodyRegions `json:"regions,omitempty" xml:"regions,omitempty" type:"Repeated"`
 }
 
@@ -13508,17 +15944,37 @@ func (s *DescribeRegionsResponseBody) SetRegions(v []*DescribeRegionsResponseBod
 }
 
 type DescribeRegionsResponseBodyRegions struct {
-	// The supported data redundancy types.
+	// The data redundancy type.
 	DataRedundancyType []*string `json:"dataRedundancyType,omitempty" xml:"dataRedundancyType,omitempty" type:"Repeated"`
-	// The accelerated endpoint of the region.
+	// The Simple Log Service VPC internal endpoint.
+	//
+	// example:
+	//
+	// cn-hangzhou-internal.log.aliyuncs.com
 	InternalEndpoint *string `json:"internalEndpoint,omitempty" xml:"internalEndpoint,omitempty"`
-	// The public endpoint of the region.
+	// The Simple Log Service public endpoint.
+	//
+	// example:
+	//
+	// cn-hangzhou.log.aliyuncs.com
 	InternetEndpoint *string `json:"internetEndpoint,omitempty" xml:"internetEndpoint,omitempty"`
-	// The intranet endpoint of the region.
+	// The Simple Log Service internal endpoint.
+	//
+	// example:
+	//
+	// cn-hangzhou-intranet.log.aliyuncs.com
 	IntranetEndpoint *string `json:"intranetEndpoint,omitempty" xml:"intranetEndpoint,omitempty"`
-	// The display name of the region.
+	// The Simple Log Service region name.
+	//
+	// example:
+	//
+	// China (Hangzhou)
 	LocalName *string `json:"localName,omitempty" xml:"localName,omitempty"`
-	// The ID of the region.
+	// SLS region
+	//
+	// example:
+	//
+	// cn-hangzhou
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
 }
 
@@ -13750,7 +16206,17 @@ func (s *EnableScheduledSQLResponse) SetStatusCode(v int32) *EnableScheduledSQLR
 }
 
 type GetAgentInstanceConfigRequest struct {
-	// The owner of the process-level configuration.
+	// The process-level configuration ownership.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 }
 
@@ -13768,7 +16234,17 @@ func (s *GetAgentInstanceConfigRequest) SetAttributes(v map[string]*string) *Get
 }
 
 type GetAgentInstanceConfigShrinkRequest struct {
-	// The owner of the process-level configuration.
+	// The process-level configuration ownership.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	AttributesShrink *string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 }
 
@@ -13786,29 +16262,43 @@ func (s *GetAgentInstanceConfigShrinkRequest) SetAttributesShrink(v string) *Get
 }
 
 type GetAgentInstanceConfigResponseBody struct {
-	// The owner of the configuration for the process.
+	// The process-level configuration ownership.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
-	// The default configuration.
+	// The default configurations.
 	//
 	// example:
 	//
 	// {}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
-	// The type of the process-level configuration.
+	// The process-level configuration type.
 	//
 	// example:
 	//
 	// apm_biz_trace
 	ConfigType *string `json:"configType,omitempty" xml:"configType,omitempty"`
-	// The time when the configuration was created.
+	// The creation time.
+	//
+	// The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1749543828
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The canary release configurations.
+	// The grayscale configuration.
 	GrayConfigs []*AgentInstanceConfigGrayConfigs `json:"grayConfigs,omitempty" xml:"grayConfigs,omitempty" type:"Repeated"`
-	// The time when the configuration was last modified.
+	// The modification time.
+	//
+	// The UNIX timestamp in seconds, representing the number of seconds elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -14011,15 +16501,15 @@ func (s GetApiKeyRequest) GoString() string {
 }
 
 type GetApiKeyResponseBody struct {
-	// The list of Logstores that allow writes.
+	// The list of logstores that allow write operations.
 	AllowedStores []*string `json:"allowedStores,omitempty" xml:"allowedStores,omitempty" type:"Repeated"`
-	// The API key in plaintext.
+	// The plaintext API key.
 	//
 	// example:
 	//
 	// <apiKey-plaintext>
 	ApiKey *string `json:"apiKey,omitempty" xml:"apiKey,omitempty"`
-	// The API key name.
+	// The name of the API key.
 	//
 	// example:
 	//
@@ -14027,23 +16517,27 @@ type GetApiKeyResponseBody struct {
 	ApiKeyName *string `json:"apiKeyName,omitempty" xml:"apiKeyName,omitempty"`
 	// The creation time.
 	//
+	// The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	//
 	// example:
 	//
 	// 1788420000
 	CreateTime *int32 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the API key.
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The status of the API key.
+	// The status.
 	//
 	// example:
 	//
 	// Enabled / Disabled
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The update time.
+	//
+	// The value is a UNIX timestamp in milliseconds, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
 	//
 	// example:
 	//
@@ -14444,14 +16938,111 @@ func (s *GetCheckPointResponseBody) SetConsumer(v string) *GetCheckPointResponse
 	return s
 }
 
+type GetCnameTokenRequest struct {
+	// The custom domain name for which you want to query the verification token. Only standard lowercase ASCII domain names are supported. Uppercase letters and trailing periods (`.`) are not supported.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// logs.example.com
+	Cname *string `json:"cname,omitempty" xml:"cname,omitempty"`
+}
+
+func (s GetCnameTokenRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCnameTokenRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetCnameTokenRequest) SetCname(v string) *GetCnameTokenRequest {
+	s.Cname = &v
+	return s
+}
+
+type GetCnameTokenResponseBody struct {
+	// The expiration time of the verification token. The value is a UNIX timestamp in seconds.
+	//
+	// example:
+	//
+	// 1796961600
+	ExpireTime *int64 `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
+	// The full TXT host record name that must be added to the DNS provider. The fixed format is `_dnsauth.<cname>`.
+	//
+	// example:
+	//
+	// _dnsauth.logs.example.com
+	HostRecord *string `json:"hostRecord,omitempty" xml:"hostRecord,omitempty"`
+	// The system-generated domain name ownership verification token, which is used as the DNS TXT record value.
+	//
+	// example:
+	//
+	// 76e45690f2f9a6d2bee909c7c8b19121
+	Token *string `json:"token,omitempty" xml:"token,omitempty"`
+}
+
+func (s GetCnameTokenResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCnameTokenResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetCnameTokenResponseBody) SetExpireTime(v int64) *GetCnameTokenResponseBody {
+	s.ExpireTime = &v
+	return s
+}
+
+func (s *GetCnameTokenResponseBody) SetHostRecord(v string) *GetCnameTokenResponseBody {
+	s.HostRecord = &v
+	return s
+}
+
+func (s *GetCnameTokenResponseBody) SetToken(v string) *GetCnameTokenResponseBody {
+	s.Token = &v
+	return s
+}
+
+type GetCnameTokenResponse struct {
+	Headers    map[string]*string         `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                     `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetCnameTokenResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetCnameTokenResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetCnameTokenResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetCnameTokenResponse) SetHeaders(v map[string]*string) *GetCnameTokenResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetCnameTokenResponse) SetStatusCode(v int32) *GetCnameTokenResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetCnameTokenResponse) SetBody(v *GetCnameTokenResponseBody) *GetCnameTokenResponse {
+	s.Body = v
+	return s
+}
+
 type GetCollectionPolicyRequest struct {
-	// The code for the log type.
+	// The log type code.
 	//
 	// example:
 	//
 	// access_log
 	DataCode *string `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
-	// The code of the product.
+	// The product code.
 	//
 	// example:
 	//
@@ -14478,7 +17069,7 @@ func (s *GetCollectionPolicyRequest) SetProductCode(v string) *GetCollectionPoli
 }
 
 type GetCollectionPolicyResponseBody struct {
-	// The details of the rule.
+	// The collection policy.
 	CollectionPolicy *GetCollectionPolicyResponseBodyCollectionPolicy `json:"collectionPolicy,omitempty" xml:"collectionPolicy,omitempty" type:"Struct"`
 }
 
@@ -14496,7 +17087,7 @@ func (s *GetCollectionPolicyResponseBody) SetCollectionPolicy(v *GetCollectionPo
 }
 
 type GetCollectionPolicyResponseBodyCollectionPolicy struct {
-	// The configuration for centralized shipping.
+	// The centralized delivery configuration.
 	CentralizeConfig *GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig `json:"centralizeConfig,omitempty" xml:"centralizeConfig,omitempty" type:"Struct"`
 	// Indicates whether centralized storage is enabled.
 	//
@@ -14504,35 +17095,47 @@ type GetCollectionPolicyResponseBodyCollectionPolicy struct {
 	//
 	// false
 	CentralizeEnabled *bool `json:"centralizeEnabled,omitempty" xml:"centralizeEnabled,omitempty"`
-	// The code for the log type.
+	// The log type code.
 	//
 	// example:
 	//
 	// access_log
-	DataCode   *string                                                    `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
+	DataCode *string `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
+	// The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.
 	DataConfig *GetCollectionPolicyResponseBodyCollectionPolicyDataConfig `json:"dataConfig,omitempty" xml:"dataConfig,omitempty" type:"Struct"`
-	// Indicates whether the rule is enabled.
+	// Indicates whether the policy is enabled.
 	//
 	// example:
 	//
 	// true
-	Enabled        *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// Indicates whether the policy is a built-in policy. Built-in policies cannot be modified or deleted.
+	//
+	// example:
+	//
+	// false
 	InternalPolicy *bool `json:"internalPolicy,omitempty" xml:"internalPolicy,omitempty"`
-	// The configuration of the collection rule.
+	// The collection policy configuration.
 	PolicyConfig *GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig `json:"policyConfig,omitempty" xml:"policyConfig,omitempty" type:"Struct"`
-	// The name of the rule.
+	// The name of the policy.
 	//
 	// example:
 	//
 	// your_log_policy
 	PolicyName *string `json:"policyName,omitempty" xml:"policyName,omitempty"`
-	PolicyUid  *string `json:"policyUid,omitempty" xml:"policyUid,omitempty"`
-	// The code of the product.
+	// The Alibaba Cloud account ID of the account to which the policy belongs. If the policy is created by a resource directory administrator or a resource directory delegated administrator, this parameter is set to the Alibaba Cloud account ID of that administrator.
+	//
+	// example:
+	//
+	// 148***********50
+	PolicyUid *string `json:"policyUid,omitempty" xml:"policyUid,omitempty"`
+	// The product code.
 	//
 	// example:
 	//
 	// oss
-	ProductCode       *string                                                           `json:"productCode,omitempty" xml:"productCode,omitempty"`
+	ProductCode *string `json:"productCode,omitempty" xml:"productCode,omitempty"`
+	// The resource directory configuration. This parameter is empty if no resource directory is configured.
 	ResourceDirectory *GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory `json:"resourceDirectory,omitempty" xml:"resourceDirectory,omitempty" type:"Struct"`
 }
 
@@ -14600,25 +17203,25 @@ func (s *GetCollectionPolicyResponseBodyCollectionPolicy) SetResourceDirectory(v
 }
 
 type GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig struct {
-	// The destination Logstore for centralized shipping.
+	// The destination Logstore for centralized delivery.
 	//
 	// example:
 	//
 	// your-sls-logstore-in-beijing
 	DestLogstore *string `json:"destLogstore,omitempty" xml:"destLogstore,omitempty"`
-	// The destination project for centralized shipping.
+	// The destination project for centralized delivery.
 	//
 	// example:
 	//
 	// your-sls-project-in-beijing
 	DestProject *string `json:"destProject,omitempty" xml:"destProject,omitempty"`
-	// The destination region for centralized shipping.
+	// The destination region for centralized delivery.
 	//
 	// example:
 	//
 	// cn-beijing
 	DestRegion *string `json:"destRegion,omitempty" xml:"destRegion,omitempty"`
-	// The retention period of the destination Logstore. Unit: days.
+	// The data retention period in days for centralized delivery.
 	//
 	// example:
 	//
@@ -14655,8 +17258,18 @@ func (s *GetCollectionPolicyResponseBodyCollectionPolicyCentralizeConfig) SetDes
 }
 
 type GetCollectionPolicyResponseBodyCollectionPolicyDataConfig struct {
+	// This parameter is valid only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.
+	//
+	// example:
+	//
+	// ""
 	DataProject *string `json:"dataProject,omitempty" xml:"dataProject,omitempty"`
-	DataRegion  *string `json:"dataRegion,omitempty" xml:"dataRegion,omitempty"`
+	// The configuration that is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.
+	//
+	// example:
+	//
+	// cn-beijing
+	DataRegion *string `json:"dataRegion,omitempty" xml:"dataRegion,omitempty"`
 }
 
 func (s GetCollectionPolicyResponseBodyCollectionPolicyDataConfig) String() string {
@@ -14678,11 +17291,11 @@ func (s *GetCollectionPolicyResponseBodyCollectionPolicyDataConfig) SetDataRegio
 }
 
 type GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig struct {
-	// The instance IDs.
+	// The list of instance IDs.
 	InstanceIds []*string `json:"instanceIds,omitempty" xml:"instanceIds,omitempty" type:"Repeated"`
-	// The regions where the instances reside. Wildcard characters are supported.
+	// The list of regions to which the instances belong. Wildcards are supported.
 	Regions []*string `json:"regions,omitempty" xml:"regions,omitempty" type:"Repeated"`
-	// The collection pattern for resources.
+	// The resource collection mode.
 	//
 	// example:
 	//
@@ -14725,8 +17338,18 @@ func (s *GetCollectionPolicyResponseBodyCollectionPolicyPolicyConfig) SetResourc
 }
 
 type GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory struct {
-	AccountGroupType *string   `json:"accountGroupType,omitempty" xml:"accountGroupType,omitempty"`
-	Members          []*string `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
+	// The account group type in the resource directory. Valid values:
+	//
+	// - all: all accounts.
+	//
+	// - custom: custom accounts.
+	//
+	// example:
+	//
+	// all,custom
+	AccountGroupType *string `json:"accountGroupType,omitempty" xml:"accountGroupType,omitempty"`
+	// The list of member accounts when the resource directory configuration is set to custom mode.
+	Members []*string `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
 }
 
 func (s GetCollectionPolicyResponseBodyCollectionPolicyResourceDirectory) String() string {
@@ -14992,8 +17615,125 @@ func (s *GetContextLogsResponse) SetBody(v *GetContextLogsResponseBody) *GetCont
 	return s
 }
 
+type GetContextModelRequest struct {
+}
+
+func (s GetContextModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContextModelRequest) GoString() string {
+	return s.String()
+}
+
+type GetContextModelResponseBody struct {
+	// The time when the model was created. The time is in RFC 3339 UTC format, such as 2026-07-09T05:33:37Z.
+	//
+	// example:
+	//
+	// 2026-07-09T05:33:37Z
+	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The description of the model. The maximum length is 1,024 characters. If no description is provided during creation or update, an empty string "" is returned.
+	//
+	// example:
+	//
+	// End-to-end coverage from order creation to payment
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name. If not set, an empty string "" is returned and the name field is not used as a fallback. When displaying the name, use the displayName || name fallback logic.
+	//
+	// example:
+	//
+	// Order analysis model
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The identifier of the context model. It is the same as the name in the request path. It is unique under the same Alibaba Cloud account and cannot be modified after creation.
+	//
+	// example:
+	//
+	// orders
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The referenced sources. The keys are project names, and the values are lists of selected Logstores under each project, which is consistent with the structure submitted during creation. ["*"] indicates all Logstores under the project. Otherwise, it is a list of exact Logstore names. If no sources are referenced, an empty object {} is returned.
+	//
+	// example:
+	//
+	// {"cn-hangzhou-app-logs": ["*"], "cn-hangzhou-order-logs": ["accesslog", "errorlog"]}
+	Sources map[string][]*string `json:"sources,omitempty" xml:"sources,omitempty"`
+	// The time when the model was last updated. The time is in RFC 3339 UTC format, such as 2026-07-09T05:33:37Z. It is updated after the display name, description, or sources are modified.
+	//
+	// example:
+	//
+	// 2026-07-09T05:33:37Z
+	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+}
+
+func (s GetContextModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContextModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetContextModelResponseBody) SetCreatedAt(v string) *GetContextModelResponseBody {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *GetContextModelResponseBody) SetDescription(v string) *GetContextModelResponseBody {
+	s.Description = &v
+	return s
+}
+
+func (s *GetContextModelResponseBody) SetDisplayName(v string) *GetContextModelResponseBody {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *GetContextModelResponseBody) SetName(v string) *GetContextModelResponseBody {
+	s.Name = &v
+	return s
+}
+
+func (s *GetContextModelResponseBody) SetSources(v map[string][]*string) *GetContextModelResponseBody {
+	s.Sources = v
+	return s
+}
+
+func (s *GetContextModelResponseBody) SetUpdatedAt(v string) *GetContextModelResponseBody {
+	s.UpdatedAt = &v
+	return s
+}
+
+type GetContextModelResponse struct {
+	Headers    map[string]*string           `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                       `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetContextModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetContextModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetContextModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetContextModelResponse) SetHeaders(v map[string]*string) *GetContextModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetContextModelResponse) SetStatusCode(v int32) *GetContextModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetContextModelResponse) SetBody(v *GetContextModelResponseBody) *GetContextModelResponse {
+	s.Body = v
+	return s
+}
+
 type GetCursorRequest struct {
-	// A point in time. This can be a UNIX timestamp or the string `begin` or `end`.
+	// The time point (UNIX timestamp) or the string `begin` or `end`.
 	//
 	// This parameter is required.
 	//
@@ -15173,10 +17913,158 @@ func (s *GetDashboardResponse) SetBody(v *Dashboard) *GetDashboardResponse {
 	return s
 }
 
+type GetDataAgentRequest struct {
+}
+
+func (s GetDataAgentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetDataAgentRequest) GoString() string {
+	return s.String()
+}
+
+type GetDataAgentResponseBody struct {
+	// The list of names of context models associated with the DataAgent.
+	ContextModels []*string `json:"contextModels,omitempty" xml:"contextModels,omitempty" type:"Repeated"`
+	// The creation time in ISO 8601 format in the UTC time zone, accurate to seconds.
+	//
+	// example:
+	//
+	// 2026-08-14T10:00:03Z
+	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The description of the DataAgent. An empty string is returned if it is not set.
+	//
+	// example:
+	//
+	// Analyzes order and revenue-related logs and generates daily summary reports
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name. If not set, an empty string `""` is returned instead of falling back to the `name`. For display purposes, use `displayName || name` as a fallback.
+	//
+	// example:
+	//
+	// Order Analysis Assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The name of the DataAgent.
+	//
+	// example:
+	//
+	// order-analysis-agent
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The ARN of the RAM role assumed by the DataAgent.
+	//
+	// example:
+	//
+	// acs:ram::123456789012****:role/sls-dataagent-role
+	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
+	// The system prompt of the DataAgent. An empty string is returned if it is not set.
+	//
+	// example:
+	//
+	// You are a data analysis assistant for the order domain. Only answer questions related to orders and revenue. If you are unsure, explain the reason instead of guessing
+	SystemPrompt *string `json:"systemPrompt,omitempty" xml:"systemPrompt,omitempty"`
+	// The time of the last update, in the same format as createdAt.
+	//
+	// example:
+	//
+	// 2026-08-15T09:20:31Z
+	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+	// The ID of the Alibaba Cloud account to which the DataAgent belongs.
+	//
+	// example:
+	//
+	// 123456789012****
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s GetDataAgentResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetDataAgentResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetDataAgentResponseBody) SetContextModels(v []*string) *GetDataAgentResponseBody {
+	s.ContextModels = v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetCreatedAt(v string) *GetDataAgentResponseBody {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetDescription(v string) *GetDataAgentResponseBody {
+	s.Description = &v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetDisplayName(v string) *GetDataAgentResponseBody {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetName(v string) *GetDataAgentResponseBody {
+	s.Name = &v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetRoleArn(v string) *GetDataAgentResponseBody {
+	s.RoleArn = &v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetSystemPrompt(v string) *GetDataAgentResponseBody {
+	s.SystemPrompt = &v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetUpdatedAt(v string) *GetDataAgentResponseBody {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *GetDataAgentResponseBody) SetUserId(v string) *GetDataAgentResponseBody {
+	s.UserId = &v
+	return s
+}
+
+type GetDataAgentResponse struct {
+	Headers    map[string]*string        `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                    `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetDataAgentResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetDataAgentResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetDataAgentResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetDataAgentResponse) SetHeaders(v map[string]*string) *GetDataAgentResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetDataAgentResponse) SetStatusCode(v int32) *GetDataAgentResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetDataAgentResponse) SetBody(v *GetDataAgentResponseBody) *GetDataAgentResponse {
+	s.Body = v
+	return s
+}
+
 type GetDownloadJobResponseBody struct {
 	// The download configuration.
 	Configuration *GetDownloadJobResponseBodyConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
 	// The creation time.
+	//
+	// The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -15196,13 +18084,13 @@ type GetDownloadJobResponseBody struct {
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The execution details.
 	ExecutionDetails *GetDownloadJobResponseBodyExecutionDetails `json:"executionDetails,omitempty" xml:"executionDetails,omitempty" type:"Struct"`
-	// The name of the download task.
+	// The name of the download job.
 	//
 	// example:
 	//
 	// download-123
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The status of the download task.
+	// The status of the download job.
 	//
 	// example:
 	//
@@ -15254,13 +18142,15 @@ func (s *GetDownloadJobResponseBody) SetStatus(v string) *GetDownloadJobResponse
 }
 
 type GetDownloadJobResponseBodyConfiguration struct {
-	// Specifies whether to allow downloading incomplete data.
+	// Indicates whether incomplete data can be downloaded.
 	//
 	// example:
 	//
 	// true
 	AllowInComplete *bool `json:"allowInComplete,omitempty" xml:"allowInComplete,omitempty"`
-	// The start timestamp, in seconds.
+	// The start timestamp.
+	//
+	// The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -15286,7 +18176,9 @@ type GetDownloadJobResponseBodyConfiguration struct {
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
 	// The export configuration.
 	Sink *GetDownloadJobResponseBodyConfigurationSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
-	// The end timestamp, in seconds.
+	// The end timestamp.
+	//
+	// The value is a UNIX timestamp in seconds. It represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -15356,19 +18248,19 @@ type GetDownloadJobResponseBodyConfigurationSink struct {
 	//
 	// csv
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The file prefix used when downloading logs to the user\\"s OSS bucket.
+	// The file prefix used when logs are downloaded to the user bucket.
 	//
 	// example:
 	//
 	// download/
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The ARN of the RAM role used for the download.
+	// The ARN of the role used for the download.
 	//
 	// example:
 	//
 	// acs:ram::0123456789:role/aliyunlogdefaultrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// Fixed value: AliyunOSS.
+	// The value is fixed to AliyunOSS.
 	//
 	// example:
 	//
@@ -15427,13 +18319,13 @@ type GetDownloadJobResponseBodyExecutionDetails struct {
 	//
 	// timeout
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The execution time of the download.
+	// The execution time of the download, in milliseconds.
 	//
 	// example:
 	//
 	// 123
 	ExecuteTime *int64 `json:"executeTime,omitempty" xml:"executeTime,omitempty"`
-	// The download result link.
+	// The URL of the download result.
 	//
 	// example:
 	//
@@ -15630,7 +18522,7 @@ func (s *GetGCSIngestionResponse) SetBody(v *GCSIngestion) *GetGCSIngestionRespo
 }
 
 type GetHistogramsRequest struct {
-	// The start time of the subinterval. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time of the subinterval. The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// This parameter is required.
 	//
@@ -15638,13 +18530,13 @@ type GetHistogramsRequest struct {
 	//
 	// 1409529600
 	From *int64 `json:"from,omitempty" xml:"from,omitempty"`
-	// The query statement. Only query statements are supported. Analytic statements are not supported. For more information about the query syntax, see [Query syntax](https://help.aliyun.com/document_detail/43772.html).
+	// The query statement. Only query statements are supported. Analytic statements are not supported. For more information about the detailed syntax and limits of query statements, see [Query overview](https://help.aliyun.com/document_detail/43772.html).
 	//
 	// example:
 	//
 	// with_pack_meta
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
-	// The end time of the subinterval. This value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end time of the subinterval. The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// This parameter is required.
 	//
@@ -15652,7 +18544,7 @@ type GetHistogramsRequest struct {
 	//
 	// 1409569200
 	To *int64 `json:"to,omitempty" xml:"to,omitempty"`
-	// The topic of the logs.
+	// The topic of the log.
 	//
 	// example:
 	//
@@ -15718,33 +18610,33 @@ func (s *GetHistogramsResponse) SetBody(v []*GetHistogramsResponseBody) *GetHist
 }
 
 type GetHistogramsResponseBody struct {
-	// The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
-	// The time interval follows the left-closed, right-open principle. The interval includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
+	// The time interval is left-inclusive and right-exclusive, meaning it includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
 	//
 	// example:
 	//
 	// 1409529600
 	From *int64 `json:"from,omitempty" xml:"from,omitempty"`
-	// The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end time of the subinterval. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
-	// The time interval follows the left-closed, right-open principle. The interval includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
+	// The time interval is left-inclusive and right-exclusive, meaning it includes the start time but excludes the end time. If the values of from and to are the same, the interval is invalid and the function returns an error.
 	//
 	// example:
 	//
 	// 1409569200
 	To *int64 `json:"to,omitempty" xml:"to,omitempty"`
-	// The number of logs queried in the subinterval.
+	// The number of queried log entries in the subinterval.
 	//
 	// example:
 	//
 	// 2
 	Count *int64 `json:"count,omitempty" xml:"count,omitempty"`
-	// Indicates whether the query results in the subinterval are complete.
+	// Indicates whether the query result in the subinterval is complete. Valid values:
 	//
-	// Complete: The query is complete and the returned results are complete.
+	// - Complete: The query is complete, and the returned result is complete.
 	//
-	// Incomplete: The query is complete but the returned results are incomplete. Repeat the request to obtain complete results.
+	// - Incomplete: The query is complete, but the returned result is incomplete. Repeat the request to obtain the complete result.
 	//
 	// example:
 	//
@@ -15781,33 +18673,37 @@ func (s *GetHistogramsResponseBody) SetProgress(v string) *GetHistogramsResponse
 }
 
 type GetIndexResponseBody struct {
-	// The type of the index.
+	// The index type.
 	//
 	// example:
 	//
 	// v2
 	IndexMode *string `json:"index_mode,omitempty" xml:"index_mode,omitempty"`
-	// The configurations of field indexes. A field index is in the key-value format in which the key specifies the name of the field and the value specifies the index configuration of the field.
+	// The field index configurations. The key is the field name, and the value is the index configuration.
+	//
+	// example:
+	//
+	// {"key1":{"alias":"test"}}
 	Keys map[string]*IndexKey `json:"keys,omitempty" xml:"keys,omitempty"`
-	// The time when the index configurations were last updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The last time when the index was updated. The value is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1524155379
 	LastModifyTime *int64 `json:"lastModifyTime,omitempty" xml:"lastModifyTime,omitempty"`
-	// The configurations of full-text indexes.
+	// The full-text index configurations.
 	Line *GetIndexResponseBodyLine `json:"line,omitempty" xml:"line,omitempty" type:"Struct"`
-	// Indicates whether the log clustering feature is enabled.
+	// Specifies whether LogReduce is enabled.
 	//
 	// example:
 	//
 	// false
 	LogReduce *bool `json:"log_reduce,omitempty" xml:"log_reduce,omitempty"`
-	// The fields in the blacklist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.
+	// The blacklist of fields filtered out by LogReduce. This parameter takes effect only when LogReduce is enabled.
 	LogReduceBlackList []*string `json:"log_reduce_black_list,omitempty" xml:"log_reduce_black_list,omitempty" type:"Repeated"`
-	// The fields in the whitelist that are used to cluster logs. This parameter is valid only if the log clustering feature is enabled.
+	// The whitelist of fields filtered by LogReduce. This parameter takes effect only when LogReduce is enabled.
 	LogReduceWhiteList []*string `json:"log_reduce_white_list,omitempty" xml:"log_reduce_white_list,omitempty" type:"Repeated"`
-	// The maximum length of a field value that can be retained. Default value: 2048. Unit: bytes. The default value is equal to 2 KB. You can change the value of the max_text_len parameter. Valid values: 64 to 16384. Unit: bytes.
+	// The default maximum length of a field value in Simple Log Service is 2,048 bytes, which is 2 KB. To modify the maximum length of a field value, you can set the maximum length of a statistical field (text). Valid values: 64 to 16384. Unit: bytes.
 	//
 	// example:
 	//
@@ -15819,7 +18715,7 @@ type GetIndexResponseBody struct {
 	//
 	// pg
 	Storage *string `json:"storage,omitempty" xml:"storage,omitempty"`
-	// The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: day.
+	// The lifecycle of the index file. Valid values: 7, 30, and 90. Unit: days.
 	//
 	// This parameter is required.
 	//
@@ -15888,31 +18784,31 @@ func (s *GetIndexResponseBody) SetTtl(v int32) *GetIndexResponseBody {
 }
 
 type GetIndexResponseBodyLine struct {
-	// Indicates whether case sensitivity is enabled. Valid values:
+	// Specifies whether the index is case-sensitive. Valid values:
 	//
-	// - true
+	//   - true: The index is case-sensitive.
 	//
-	// - false
+	//   - false: The index is not case-sensitive.
 	//
 	// example:
 	//
 	// false
 	CaseSensitive *bool `json:"caseSensitive,omitempty" xml:"caseSensitive,omitempty"`
-	// Indicates whether Chinese characters are included. Valid values:
+	// Specifies whether the index contains Chinese characters. Valid values:
 	//
-	// - true
+	// - true: The index contains Chinese characters.
 	//
-	// - false
+	// - false: The index does not contain Chinese characters.
 	//
 	// example:
 	//
 	// false
 	Chn *bool `json:"chn,omitempty" xml:"chn,omitempty"`
-	// The excluded fields.
+	// The list of excluded fields. This parameter cannot be specified at the same time as include_keys.
 	ExcludeKeys []*string `json:"exclude_keys,omitempty" xml:"exclude_keys,omitempty" type:"Repeated"`
-	// The included fields.
+	// The list of included fields. This parameter cannot be specified at the same time as exclude_keys.
 	IncludeKeys []*string `json:"include_keys,omitempty" xml:"include_keys,omitempty" type:"Repeated"`
-	// The delimiters.
+	// The list of delimiters.
 	//
 	// This parameter is required.
 	Token []*string `json:"token,omitempty" xml:"token,omitempty" type:"Repeated"`
@@ -16218,6 +19114,8 @@ func (s *GetLoggingResponse) SetBody(v *Logging) *GetLoggingResponse {
 
 type GetLogsHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
+	// The compression method.
+	//
 	// example:
 	//
 	// lz4
@@ -16243,36 +19141,100 @@ func (s *GetLogsHeaders) SetAcceptEncoding(v string) *GetLogsHeaders {
 }
 
 type GetLogsRequest struct {
+	// Specifies whether to page forward or backward in a scan or phrase query.
+	//
+	// example:
+	//
+	// false
 	Forward *bool `json:"forward,omitempty" xml:"forward,omitempty"`
+	// The start time of the query. This time refers to the log time specified when the log data is written.
+	//
+	// The time range defined by the from and to request parameters follows the left-closed and right-open principle, which means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid, and the function directly returns an error.
+	//
+	// The time is in the UNIX timestamp format, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1627268185
-	From       *int32 `json:"from,omitempty" xml:"from,omitempty"`
-	Highlight  *bool  `json:"highlight,omitempty" xml:"highlight,omitempty"`
-	IsAccurate *bool  `json:"isAccurate,omitempty" xml:"isAccurate,omitempty"`
+	From *int32 `json:"from,omitempty" xml:"from,omitempty"`
+	// Specifies whether to enable highlighting.
+	//
+	// example:
+	//
+	// false
+	Highlight *bool `json:"highlight,omitempty" xml:"highlight,omitempty"`
+	// Specifies whether to enable nanosecond-level ordering.
+	//
+	// example:
+	//
+	// true
+	IsAccurate *bool `json:"isAccurate,omitempty" xml:"isAccurate,omitempty"`
+	// The maximum number of logs to return. This parameter is valid only when the query parameter is a query statement. Minimum value: 0. Maximum value: 100. Default value: 100.
+	//
 	// example:
 	//
 	// 100
 	Line *int64 `json:"line,omitempty" xml:"line,omitempty"`
+	// The starting line of the query. This parameter is valid only when the query parameter is a query statement. Default value: 0.
+	//
 	// example:
 	//
 	// 0
-	Offset   *int64 `json:"offset,omitempty" xml:"offset,omitempty"`
-	PowerSql *bool  `json:"powerSql,omitempty" xml:"powerSql,omitempty"`
+	Offset *int64 `json:"offset,omitempty" xml:"offset,omitempty"`
+	// Specifies whether to enable Dedicated SQL. Default value: false.
+	//
+	// example:
+	//
+	// false
+	PowerSql *bool `json:"powerSql,omitempty" xml:"powerSql,omitempty"`
+	// The query statement or analytic statement. For more information, see Query overview and Analysis overview.
+	//
+	// Add `set session parallel_sql=true;` to the analytic statement in the query parameter to use Dedicated SQL. Example: `	- | set session parallel_sql=true; select count(*) as pv`.
+	//
+	// Note: When the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this operation are invalid. Set them to 0 and use the LIMIT syntax in the SQL statement for pagination. For more information, see Pagination of query and analysis results.
+	//
 	// example:
 	//
 	// status: 401 | SELECT remote_addr,COUNT(*) as pv GROUP by remote_addr ORDER by pv desc limit 5
-	Query   *string `json:"query,omitempty" xml:"query,omitempty"`
-	Reverse *bool   `json:"reverse,omitempty" xml:"reverse,omitempty"`
+	Query *string `json:"query,omitempty" xml:"query,omitempty"`
+	// Specifies whether to return logs in descending order of log UNIX timestamps. The precision is accurate to the minute.
+	//
+	// true: Returns logs in descending order of log UNIX timestamps.
+	//
+	// false (default): Returns logs in ascending order of log UNIX timestamps.
+	//
+	// Note
+	//
+	// When the query parameter is a query statement, the reverse parameter is valid and specifies the sorting of the returned logs.
+	//
+	// When the query parameter is a query and analytic statement, the reverse parameter is invalid. The sorting is specified by the ORDER BY syntax in the SQL analytic statement. If ORDER BY is set to ASC (default), the sorting is ascending. If ORDER BY is set to DESC, the sorting is descending.
+	//
+	// example:
+	//
+	// false
+	Reverse *bool `json:"reverse,omitempty" xml:"reverse,omitempty"`
+	// The query parameters.
+	//
+	// example:
+	//
+	// mode=scan
 	Session *string `json:"session,omitempty" xml:"session,omitempty"`
+	// The end time of the query. This time refers to the log time specified when the log data is written.
+	//
+	// The time range defined by the from and to request parameters follows the left-closed and right-open principle, which means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid, and the function directly returns an error.
+	//
+	// The time is in the UNIX timestamp format, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1627268185
 	To *int32 `json:"to,omitempty" xml:"to,omitempty"`
+	// The log topic.
+	//
 	// example:
 	//
 	// topic
@@ -16348,7 +19310,29 @@ func (s *GetLogsRequest) SetTopic(v string) *GetLogsRequest {
 }
 
 type GetLogsResponseBody struct {
-	Data []map[string]*string     `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	// The returned data.
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"remote_addr": "198.51.XXX.XXX",
+	//
+	// 	"status": "500",
+	//
+	// 	"request_method": "GET",
+	//
+	// 	"request_uri": "/api/v1/users",
+	//
+	// 	"__source__": "192.168.1.1",
+	//
+	// 	"__time__": "1649902984",
+	//
+	// 	"__tag__:__hostname__": "web-server-01"
+	//
+	// }]
+	Data []map[string]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	// The metadata.
 	Meta *GetLogsResponseBodyMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
 }
 
@@ -16371,26 +19355,118 @@ func (s *GetLogsResponseBody) SetMeta(v *GetLogsResponseBodyMeta) *GetLogsRespon
 }
 
 type GetLogsResponseBodyMeta struct {
-	AggQuery           *string                                 `json:"aggQuery,omitempty" xml:"aggQuery,omitempty"`
-	ColumnTypes        []*string                               `json:"columnTypes,omitempty" xml:"columnTypes,omitempty" type:"Repeated"`
-	Count              *int32                                  `json:"count,omitempty" xml:"count,omitempty"`
-	CpuCores           *int32                                  `json:"cpuCores,omitempty" xml:"cpuCores,omitempty"`
-	CpuSec             *float64                                `json:"cpuSec,omitempty" xml:"cpuSec,omitempty"`
-	ElapsedMillisecond *int64                                  `json:"elapsedMillisecond,omitempty" xml:"elapsedMillisecond,omitempty"`
-	HasSQL             *bool                                   `json:"hasSQL,omitempty" xml:"hasSQL,omitempty"`
-	Highlights         []map[string]interface{}                `json:"highlights,omitempty" xml:"highlights,omitempty" type:"Repeated"`
-	IsAccurate         *bool                                   `json:"isAccurate,omitempty" xml:"isAccurate,omitempty"`
-	Keys               []*string                               `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
-	Limited            *int32                                  `json:"limited,omitempty" xml:"limited,omitempty"`
-	Mode               *int32                                  `json:"mode,omitempty" xml:"mode,omitempty"`
-	PhraseQueryInfo    *GetLogsResponseBodyMetaPhraseQueryInfo `json:"phraseQueryInfo,omitempty" xml:"phraseQueryInfo,omitempty" type:"Struct"`
-	ProcessedBytes     *int64                                  `json:"processedBytes,omitempty" xml:"processedBytes,omitempty"`
-	ProcessedRows      *int64                                  `json:"processedRows,omitempty" xml:"processedRows,omitempty"`
-	Progress           *string                                 `json:"progress,omitempty" xml:"progress,omitempty"`
-	ScanBytes          *int64                                  `json:"scanBytes,omitempty" xml:"scanBytes,omitempty"`
-	TelementryType     *string                                 `json:"telementryType,omitempty" xml:"telementryType,omitempty"`
-	Terms              []map[string]interface{}                `json:"terms,omitempty" xml:"terms,omitempty" type:"Repeated"`
-	WhereQuery         *string                                 `json:"whereQuery,omitempty" xml:"whereQuery,omitempty"`
+	// The SQL part after the vertical bar (|) in the query statement.
+	//
+	// example:
+	//
+	// select *
+	AggQuery *string `json:"aggQuery,omitempty" xml:"aggQuery,omitempty"`
+	// The meta.columnTypes field provides a mapping from column names to data types (string, long, double, or json).
+	ColumnTypes []*string `json:"columnTypes,omitempty" xml:"columnTypes,omitempty" type:"Repeated"`
+	// The number of log lines returned by this query request.
+	//
+	// example:
+	//
+	// 6
+	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
+	// The number of CPU cores used.
+	//
+	// example:
+	//
+	// 3
+	CpuCores *int32 `json:"cpuCores,omitempty" xml:"cpuCores,omitempty"`
+	// The core-hours consumed by Dedicated SQL.
+	//
+	// example:
+	//
+	// 0.002
+	CpuSec *float64 `json:"cpuSec,omitempty" xml:"cpuSec,omitempty"`
+	// The time consumed by this query, in milliseconds.
+	//
+	// example:
+	//
+	// 5
+	ElapsedMillisecond *int64 `json:"elapsedMillisecond,omitempty" xml:"elapsedMillisecond,omitempty"`
+	// Indicates whether the query is an SQL query.
+	//
+	// example:
+	//
+	// false
+	HasSQL *bool `json:"hasSQL,omitempty" xml:"hasSQL,omitempty"`
+	// The highlighted content.
+	//
+	// example:
+	//
+	// [{"remote_addr":"<em>198.51.XXX.XXX</em>","request_method":"<em>GET</em>","status":"<em>500</em>"}]
+	Highlights []map[string]interface{} `json:"highlights,omitempty" xml:"highlights,omitempty" type:"Repeated"`
+	// Specifies whether to enable nanosecond-level ordering.
+	//
+	// example:
+	//
+	// true
+	IsAccurate *bool `json:"isAccurate,omitempty" xml:"isAccurate,omitempty"`
+	// The list of result column names.
+	Keys []*string `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
+	// The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.
+	//
+	// example:
+	//
+	// 100
+	Limited *int32 `json:"limited,omitempty" xml:"limited,omitempty"`
+	// The query mode enumeration. Valid values:
+	//
+	// 0: Standard query (including SQL)
+	//
+	// 1: Phrase query
+	//
+	// 2: SCAN
+	//
+	// 3: SCAN SQL
+	//
+	// example:
+	//
+	// 0
+	Mode *int32 `json:"mode,omitempty" xml:"mode,omitempty"`
+	// The phrase query information.
+	PhraseQueryInfo *GetLogsResponseBodyMetaPhraseQueryInfo `json:"phraseQueryInfo,omitempty" xml:"phraseQueryInfo,omitempty" type:"Struct"`
+	// The volume of logs processed in the query.
+	//
+	// example:
+	//
+	// 10000
+	ProcessedBytes *int64 `json:"processedBytes,omitempty" xml:"processedBytes,omitempty"`
+	// The number of rows processed in this query.
+	//
+	// example:
+	//
+	// 10000
+	ProcessedRows *int64 `json:"processedRows,omitempty" xml:"processedRows,omitempty"`
+	// Indicates whether the query results are complete.
+	//
+	// example:
+	//
+	// Complete
+	Progress *string `json:"progress,omitempty" xml:"progress,omitempty"`
+	// The amount of scanned data returned during a scan, in bytes.
+	//
+	// example:
+	//
+	// 1024
+	ScanBytes *int64 `json:"scanBytes,omitempty" xml:"scanBytes,omitempty"`
+	// The observable data type.
+	//
+	// example:
+	//
+	// None
+	TelementryType *string `json:"telementryType,omitempty" xml:"telementryType,omitempty"`
+	// The type and aggregation information of the columns.
+	Terms []map[string]interface{} `json:"terms,omitempty" xml:"terms,omitempty" type:"Repeated"`
+	// The part before the vertical bar (|) in the query statement.
+	//
+	// example:
+	//
+	// status: 200 and request_method: GET
+	WhereQuery *string `json:"whereQuery,omitempty" xml:"whereQuery,omitempty"`
 }
 
 func (s GetLogsResponseBodyMeta) String() string {
@@ -16502,10 +19578,32 @@ func (s *GetLogsResponseBodyMeta) SetWhereQuery(v string) *GetLogsResponseBodyMe
 }
 
 type GetLogsResponseBodyMetaPhraseQueryInfo struct {
+	// The starting offset after index filtering for the current scan results.
+	//
+	// example:
+	//
+	// 0
 	BeginOffset *int64 `json:"beginOffset,omitempty" xml:"beginOffset,omitempty"`
-	EndOffset   *int64 `json:"endOffset,omitempty" xml:"endOffset,omitempty"`
-	EndTime     *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	ScanAll     *bool  `json:"scanAll,omitempty" xml:"scanAll,omitempty"`
+	// The ending offset after index filtering for the current scan results.
+	//
+	// example:
+	//
+	// 0
+	EndOffset *int64 `json:"endOffset,omitempty" xml:"endOffset,omitempty"`
+	// The end time after index filtering for the current scan results.
+	//
+	// The time is in the UNIX timestamp format, in milliseconds. It indicates the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	//
+	// example:
+	//
+	// 1760530000000
+	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	// Indicates whether all logs have been scanned.
+	//
+	// example:
+	//
+	// true
+	ScanAll *bool `json:"scanAll,omitempty" xml:"scanAll,omitempty"`
 }
 
 func (s GetLogsResponseBodyMetaPhraseQueryInfo) String() string {
@@ -16569,9 +19667,9 @@ type GetLogsV2Headers struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
 	// The compression method for the response content. SDK users do not need to specify this parameter because the SDK automatically handles compression and decompression.
 	//
-	// - Java, Python, and Go currently support lz4 and gzip decompression.
+	// - Java, Python, and Go currently support LZ4 and GZIP decompression.
 	//
-	// - php, JavaScript, and C# currently support only gzip decompression.
+	// - php, JavaScript, and C# currently support only GZIP decompression.
 	//
 	// example:
 	//
@@ -16598,7 +19696,7 @@ func (s *GetLogsV2Headers) SetAcceptEncoding(v string) *GetLogsV2Headers {
 }
 
 type GetLogsV2Request struct {
-	// Specifies whether to page forward or backward for scan or phrase queries.
+	// Specifies whether to page forward or backward in a scan or phrase query.
 	//
 	// example:
 	//
@@ -16606,9 +19704,9 @@ type GetLogsV2Request struct {
 	Forward *bool `json:"forward,omitempty" xml:"forward,omitempty"`
 	// The start time of the query. This time refers to the log time specified when log data is written.
 	//
-	// The time range defined by the from and to request parameters follows the left-closed, right-open principle. The time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function returns an error.
+	// The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
 	//
-	// The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// This parameter is required.
 	//
@@ -16622,53 +19720,53 @@ type GetLogsV2Request struct {
 	//
 	// false
 	Highlight *bool `json:"highlight,omitempty" xml:"highlight,omitempty"`
-	// Specifies whether to enable nanosecond-precision ordering.
+	// Specifies whether to enable nanosecond-level ordering.
 	//
 	// example:
 	//
 	// true
 	IsAccurate *bool `json:"isAccurate,omitempty" xml:"isAccurate,omitempty"`
-	// The maximum number of logs to return. This parameter is valid only when the query parameter is a query statement (not an analytic statement). Minimum value: 0. Maximum value: 100. Default value: 100.
+	// The maximum number of logs to return. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. Valid values: 0 to 100. Default value: 100.
 	//
 	// example:
 	//
 	// 100
 	Line *int64 `json:"line,omitempty" xml:"line,omitempty"`
-	// The row from which the query starts. This parameter is valid only when the query parameter is a query statement (not an analytic statement). The value starts from 0. Default value: 0.
+	// The start line of the query. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement. The value starts from 0. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int64 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// Specifies whether to enable Dedicated SQL. Disabled by default.
+	// Specifies whether to enable Dedicated SQL. By default, Dedicated SQL is disabled.
 	//
 	// example:
 	//
 	// false
 	PowerSql *bool `json:"powerSql,omitempty" xml:"powerSql,omitempty"`
-	// The query statement or analytic statement. For more information, see [query overview](https://help.aliyun.com/document_detail/43772.html) and [analysis overview](https://help.aliyun.com/document_detail/53608.html).
+	// The query statement or analytic statement. For more information, see [Query overview](https://help.aliyun.com/document_detail/43772.html) and [Analysis overview](https://help.aliyun.com/document_detail/53608.html).
 	//
-	// Add set session parallel_sql=true; to the analytic statement in the query parameter to use Dedicated SQL. Example: 	- | set session parallel_sql=true; select count(*) as pv.
+	// To use Dedicated SQL, add set session parallel_sql=true; to the analytic statement in the query parameter. Example: 	- | set session parallel_sql=true; select count(*) as pv.
 	//
-	// Note: When the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this API are invalid. Set them to 0. Use the LIMIT syntax in the SQL statement for pagination. For more information, see Display query and analysis results by page.
+	// Note: If the query parameter contains an analytic statement (SQL statement), the line and offset parameters of this API operation are invalid. We recommend that you set them to 0 and use the LIMIT syntax in the SQL statement to paginate results. For more information, see Paginate query and analysis results.
 	//
 	// example:
 	//
 	// status: 401 | SELECT remote_addr,COUNT(*) as pv GROUP by remote_addr ORDER by pv desc limit 5
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
-	// Specifies whether to return logs in reverse chronological order of log timestamps, accurate to the minute level. This parameter is valid only when the query parameter is a query statement (not an analytic statement).
+	// Specifies whether to return logs in descending order of log timestamps, accurate to the minute. This parameter is valid only when the query parameter is set to a query statement rather than an analytic statement.
 	//
 	// - true: Returns logs in descending order of log timestamps.
 	//
-	// - false (default): Returns logs in ascending order of log timestamps.
+	// - false: Returns logs in ascending order of log timestamps. This is the default value.
 	//
-	// To sort results in an analytic statement, use the ORDER BY syntax. If ORDER BY is set to asc (default), logs are returned in ascending order. If ORDER BY is set to desc, logs are returned in descending order.
+	// To sort logs in an analytic statement, use the ORDER BY syntax. If ORDER BY is set to ASC, logs are sorted in ascending order. This is the default value. If ORDER BY is set to DESC, logs are sorted in descending order.
 	//
 	// example:
 	//
 	// false
 	Reverse *bool `json:"reverse,omitempty" xml:"reverse,omitempty"`
-	// The query parameter.
+	// The query parameters.
 	//
 	// example:
 	//
@@ -16676,9 +19774,9 @@ type GetLogsV2Request struct {
 	Session *string `json:"session,omitempty" xml:"session,omitempty"`
 	// The end time of the query. This time refers to the log time specified when log data is written.
 	//
-	// The time range defined by the from and to request parameters follows the left-closed, right-open principle. The time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function returns an error.
+	// The time range specified by the from and to request parameters follows the left-closed and right-open principle. This means the time range includes the start time but excludes the end time. If the values of from and to are the same, the time range is invalid and the function directly returns an error.
 	//
-	// The value is a UNIX timestamp representing the number of seconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The time is a UNIX timestamp representing the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// This parameter is required.
 	//
@@ -16686,7 +19784,7 @@ type GetLogsV2Request struct {
 	//
 	// 1627268185
 	To *int32 `json:"to,omitempty" xml:"to,omitempty"`
-	// The topic. Default value: empty string.
+	// The log topic. Default value: empty.
 	//
 	// example:
 	//
@@ -16763,9 +19861,23 @@ func (s *GetLogsV2Request) SetTopic(v string) *GetLogsV2Request {
 }
 
 type GetLogsV2ResponseBody struct {
-	// The returned results.
+	// The returned result.
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"remote_addr": "198.51.XXX.XXX",
+	//
+	// 	"pv": "1",
+	//
+	// 	"__source__": "",
+	//
+	// 	"__time__": "1649902984"
+	//
+	// }]
 	Data []map[string]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The metadata of the response.
+	// The metadata of the response data.
 	Meta *GetLogsV2ResponseBodyMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
 }
 
@@ -16788,7 +19900,7 @@ func (s *GetLogsV2ResponseBody) SetMeta(v *GetLogsV2ResponseBodyMeta) *GetLogsV2
 }
 
 type GetLogsV2ResponseBodyMeta struct {
-	// The SQL part after the pipe (|) in the query statement.
+	// The SQL part after the vertical bar (|) in the query statement.
 	//
 	// example:
 	//
@@ -16796,7 +19908,7 @@ type GetLogsV2ResponseBodyMeta struct {
 	AggQuery *string `json:"aggQuery,omitempty" xml:"aggQuery,omitempty"`
 	// The column types.
 	ColumnTypes []*string `json:"columnTypes,omitempty" xml:"columnTypes,omitempty" type:"Repeated"`
-	// The number of log entries returned in this query request.
+	// The number of log lines returned by this query request.
 	//
 	// example:
 	//
@@ -16808,7 +19920,7 @@ type GetLogsV2ResponseBodyMeta struct {
 	//
 	// 3
 	CpuCores *int32 `json:"cpuCores,omitempty" xml:"cpuCores,omitempty"`
-	// The core-hour consumed by Dedicated SQL.
+	// The core-hours consumed by Dedicated SQL.
 	//
 	// example:
 	//
@@ -16827,16 +19939,20 @@ type GetLogsV2ResponseBodyMeta struct {
 	// false
 	HasSQL *bool `json:"hasSQL,omitempty" xml:"hasSQL,omitempty"`
 	// The highlighted content.
+	//
+	// example:
+	//
+	// [{"remote_addr":"<em>198.51.XXX.XXX</em>","request_method":"<em>GET</em>","status":"<em>500</em>"}]
 	Highlights []map[string]interface{} `json:"highlights,omitempty" xml:"highlights,omitempty" type:"Repeated"`
-	// Specifies whether to enable nanosecond-precision ordering.
+	// Specifies whether to enable nanosecond-level ordering.
 	//
 	// example:
 	//
 	// true
 	IsAccurate *bool `json:"isAccurate,omitempty" xml:"isAccurate,omitempty"`
-	// All keys in the query results.
+	// All keys in the query result.
 	Keys []*string `json:"keys,omitempty" xml:"keys,omitempty" type:"Repeated"`
-	// The limit on the number of rows. Returned when the SQL statement does not contain a LIMIT clause.
+	// The limit on the number of entries. This parameter is returned if the SQL statement does not contain a LIMIT clause.
 	//
 	// example:
 	//
@@ -16844,13 +19960,13 @@ type GetLogsV2ResponseBodyMeta struct {
 	Limited *int32 `json:"limited,omitempty" xml:"limited,omitempty"`
 	// The query mode. Valid values:
 	//
-	// - 0: standard query (including SQL)
+	// - 0: Standard query, including SQL queries.
 	//
-	// - 1: phrase query
+	// - 1: Phrase query.
 	//
-	// - 2: SCAN
+	// - 2: Scan.
 	//
-	// - 3: SCAN SQL
+	// - 3: Scan SQL.
 	//
 	// example:
 	//
@@ -16858,7 +19974,7 @@ type GetLogsV2ResponseBodyMeta struct {
 	Mode *int32 `json:"mode,omitempty" xml:"mode,omitempty"`
 	// The phrase query information.
 	PhraseQueryInfo *GetLogsV2ResponseBodyMetaPhraseQueryInfo `json:"phraseQueryInfo,omitempty" xml:"phraseQueryInfo,omitempty" type:"Struct"`
-	// The volume of logs processed by the query, in bytes.
+	// The volume of logs processed by the query.
 	//
 	// example:
 	//
@@ -16870,17 +19986,17 @@ type GetLogsV2ResponseBodyMeta struct {
 	//
 	// 10000
 	ProcessedRows *int64 `json:"processedRows,omitempty" xml:"processedRows,omitempty"`
-	// Indicates whether the query results are complete. Valid values:
+	// Indicates whether the query result is complete. Valid values:
 	//
-	// - Complete: The query is complete and the results are complete.
+	// - Complete: The query is complete and the returned result is complete.
 	//
-	// - Incomplete: The query is complete but the results are incomplete. Repeat the request to obtain complete results.
+	// - Incomplete: The query is complete but the returned result is incomplete. You must repeat the request to obtain the complete result.
 	//
 	// example:
 	//
 	// Complete
 	Progress *string `json:"progress,omitempty" xml:"progress,omitempty"`
-	// The amount of data scanned during the scan, in bytes.
+	// The amount of scanned data returned during a scan, in bytes.
 	//
 	// example:
 	//
@@ -16894,11 +20010,11 @@ type GetLogsV2ResponseBodyMeta struct {
 	TelementryType *string `json:"telementryType,omitempty" xml:"telementryType,omitempty"`
 	// All terms in the query statement.
 	Terms []map[string]interface{} `json:"terms,omitempty" xml:"terms,omitempty" type:"Repeated"`
-	// The part before the pipe (|) in the query statement.
+	// The part before the vertical bar (|) in the query statement.
 	//
 	// example:
 	//
-	// *
+	// status: 200 and request_method: GET
 	WhereQuery *string `json:"whereQuery,omitempty" xml:"whereQuery,omitempty"`
 }
 
@@ -17011,23 +20127,25 @@ func (s *GetLogsV2ResponseBodyMeta) SetWhereQuery(v string) *GetLogsV2ResponseBo
 }
 
 type GetLogsV2ResponseBodyMetaPhraseQueryInfo struct {
-	// The start offset of the scan results after index filtering.
+	// The start offset after index filtering for the current scan result.
 	//
 	// example:
 	//
 	// 0
 	BeginOffset *int64 `json:"beginOffset,omitempty" xml:"beginOffset,omitempty"`
-	// The end offset of the scan results after index filtering.
+	// The end offset after index filtering for the current scan result.
 	//
 	// example:
 	//
 	// 0
 	EndOffset *int64 `json:"endOffset,omitempty" xml:"endOffset,omitempty"`
-	// The end time of the scan results after index filtering.
+	// The end time after index filtering for the current scan result.
+	//
+	// The time is a UNIX timestamp in milliseconds representing the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
-	// 1
+	// 1760530000000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
 	// Indicates whether all logs have been scanned.
 	//
@@ -17124,17 +20242,24 @@ func (s *GetLogtailPipelineConfigResponse) SetBody(v *LogtailPipelineConfig) *Ge
 }
 
 type GetMLServiceResultsRequest struct {
-	// - true: The request can use a built-in system service.
+	// Specifies whether the request is allowed to use system built-in services. Valid values:
 	//
-	// - false: The request cannot use a built-in system service.
+	// + true: The request is allowed to use system built-in services.
+	//
+	// + false: The request is not allowed to use system built-in services.
 	//
 	// example:
 	//
 	// true
 	AllowBuiltin *bool `json:"allowBuiltin,omitempty" xml:"allowBuiltin,omitempty"`
 	// The request struct.
-	Body    *MLServiceAnalysisParam `json:"body,omitempty" xml:"body,omitempty"`
-	Version *string                 `json:"version,omitempty" xml:"version,omitempty"`
+	Body *MLServiceAnalysisParam `json:"body,omitempty" xml:"body,omitempty"`
+	// The version number of the algorithm. Different versions correspond to different algorithms.
+	//
+	// example:
+	//
+	// v1
+	Version *string `json:"version,omitempty" xml:"version,omitempty"`
 }
 
 func (s GetMLServiceResultsRequest) String() string {
@@ -17164,6 +20289,10 @@ type GetMLServiceResultsResponseBody struct {
 	// The returned data.
 	Data []map[string]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The status of the task.
+	//
+	// example:
+	//
+	// {"test":"success"}
 	Status map[string]*string `json:"status,omitempty" xml:"status,omitempty"`
 }
 
@@ -17245,7 +20374,7 @@ func (s *GetMachineGroupResponse) SetBody(v *MachineGroup) *GetMachineGroupRespo
 
 type GetMaterializedViewHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The content type of the response. Simple Log Service supports application/json and application/x-protobuf response types.
+	// The response content type. Currently, the Simple Log Service server supports two response types: application/json and application/x-protobuf.
 	//
 	// example:
 	//
@@ -17272,7 +20401,7 @@ func (s *GetMaterializedViewHeaders) SetContentType(v string) *GetMaterializedVi
 }
 
 type GetMaterializedViewRequest struct {
-	// Specifies whether to return the materialized view status information.
+	// Specifies whether to return the status information of the materialized view.
 	//
 	// if can be null:
 	// false
@@ -17297,7 +20426,7 @@ func (s *GetMaterializedViewRequest) SetReturnStatus(v bool) *GetMaterializedVie
 }
 
 type GetMaterializedViewResponseBody struct {
-	// The aggregation interval of the materialized view results, in minutes.
+	// The result aggregation interval of the materialized view.
 	//
 	// example:
 	//
@@ -17305,17 +20434,19 @@ type GetMaterializedViewResponseBody struct {
 	AggIntervalMins *int32 `json:"aggIntervalMins,omitempty" xml:"aggIntervalMins,omitempty"`
 	// The time when the materialized view was created.
 	//
+	// The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
+	//
 	// example:
 	//
 	// 1722411060
 	CreateTime *int32 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// Indicates whether the materialized view is enabled.
+	// Indicates whether the materialized view is activated.
 	//
 	// example:
 	//
 	// false
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The Logstore from which the materialized view sources its data.
+	// The Logstore that serves as the data source for the materialized view.
 	//
 	// example:
 	//
@@ -17333,13 +20464,15 @@ type GetMaterializedViewResponseBody struct {
 	//
 	// 	- | select count(*) from log
 	OriginalSql *string `json:"originalSql,omitempty" xml:"originalSql,omitempty"`
-	// The number of shards used by the Logstore that stores the materialized view data.
+	// The number of shards used by the Logstore that stores the materialized view.
 	//
 	// example:
 	//
 	// 2
 	ShardCount *int32 `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
-	// The time from which the materialized view starts processing data.
+	// The time point from which the materialized view starts processing data.
+	//
+	// The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -17351,7 +20484,7 @@ type GetMaterializedViewResponseBody struct {
 	//
 	// {}
 	Status *GetMaterializedViewResponseBodyStatus `json:"status,omitempty" xml:"status,omitempty" type:"Struct"`
-	// The number of days that the materialized view results are retained.
+	// The retention period of the materialized view results, in days.
 	//
 	// example:
 	//
@@ -17418,19 +20551,21 @@ func (s *GetMaterializedViewResponseBody) SetTtl(v int32) *GetMaterializedViewRe
 }
 
 type GetMaterializedViewResponseBodyStatus struct {
-	// The error message from the last execution of the materialized view.
+	// The last error that occurred during the execution of the materialized view.
 	//
 	// example:
 	//
-	// column \\"value\\" not defined
+	// column \"value\" not defined
 	LastRunError *string `json:"lastRunError,omitempty" xml:"lastRunError,omitempty"`
-	// The time when the materialized view was last executed.
+	// The last time the materialized view was executed.
+	//
+	// The value is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1787647228
 	LastRunTime *int64 `json:"lastRunTime,omitempty" xml:"lastRunTime,omitempty"`
-	// The latest position up to which the materialized view has processed data.
+	// The latest position of the data processed by the materialized view.
 	//
 	// example:
 	//
@@ -17479,7 +20614,7 @@ type GetMaterializedViewResponseBodyStatusStats struct {
 	//
 	// 0
 	Hits *int64 `json:"hits,omitempty" xml:"hits,omitempty"`
-	// The top 3 most frequently accelerated SQL statements by the materialized view.
+	// The top three SQL statements that are most frequently accelerated by the materialized view.
 	//
 	// example:
 	//
@@ -17564,37 +20699,59 @@ func (s *GetMaxComputeExportResponse) SetBody(v *MaxComputeExport) *GetMaxComput
 }
 
 type GetMetricStoreResponseBody struct {
-	// Indicates whether the public IP address and log receive time are recorded.
+	// Specifies whether to record the public IP addresses and the time when logs are received.
 	//
 	// example:
 	//
 	// false
 	AppendMeta *bool `json:"appendMeta,omitempty" xml:"appendMeta,omitempty"`
-	// Indicates whether automatic sharding is enabled.
+	// Specifies whether automatic sharding is enabled.
 	//
 	// example:
 	//
 	// true
 	AutoSplit *bool `json:"autoSplit,omitempty" xml:"autoSplit,omitempty"`
-	// The creation time, as a UNIX timestamp.
+	// The time when the Metricstore was created. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1698933894
 	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The storage duration of data in the hot tier, in days.
+	// The data encryption configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"enable": "true",
+	//
+	// 	"encryptType": "default",
+	//
+	// 	"userCmkInfo": {
+	//
+	// 		"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+	//
+	// 		"arn": "acs:ram::13234:role/logsource",
+	//
+	// 		"regionId": "cn-hangzhou"
+	//
+	// 	}
+	//
+	// }
+	EncryptConf *GetMetricStoreResponseBodyEncryptConf `json:"encryptConf,omitempty" xml:"encryptConf,omitempty" type:"Struct"`
+	// The retention period of data in the hot tier. Unit: days.
 	//
 	// example:
 	//
 	// 60
 	HotTtl *int32 `json:"hot_ttl,omitempty" xml:"hot_ttl,omitempty"`
-	// The storage duration in the infrequent access (IA) tier, in days.
+	// The retention period of data in the infrequent access (IA) tier. Unit: days.
 	//
 	// example:
 	//
 	// 30
 	InfrequentAccessTTL *int32 `json:"infrequentAccessTTL,omitempty" xml:"infrequentAccessTTL,omitempty"`
-	// The last modification time, as a UNIX timestamp.
+	// The time when the Metricstore was last updated. The value is a UNIX timestamp.
 	//
 	// example:
 	//
@@ -17606,13 +20763,13 @@ type GetMetricStoreResponseBody struct {
 	//
 	// 64
 	MaxSplitShard *int32 `json:"maxSplitShard,omitempty" xml:"maxSplitShard,omitempty"`
-	// The category of the Metricstore, such as prometheus.
+	// The type of the Metricstore. Example: prometheus.
 	//
 	// example:
 	//
 	// prometheus
 	MetricType *string `json:"metricType,omitempty" xml:"metricType,omitempty"`
-	// The specification type of the Metricstore, such as standard.
+	// The specification type of the Metricstore. Example: standard.
 	//
 	// example:
 	//
@@ -17625,6 +20782,10 @@ type GetMetricStoreResponseBody struct {
 	// my_metric_store
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The ID of the write processor associated with the Metricstore.
+	//
+	// example:
+	//
+	// ingest-processor-1756802123-953901
 	ProcessorId *string `json:"processorId,omitempty" xml:"processorId,omitempty"`
 	// The number of shards.
 	//
@@ -17632,9 +20793,9 @@ type GetMetricStoreResponseBody struct {
 	//
 	// 2
 	ShardCount *int32 `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
-	// The hash write configuration.
+	// The hash-based write configuration.
 	ShardingPolicy *ShardingPolicy `json:"shardingPolicy,omitempty" xml:"shardingPolicy,omitempty"`
-	// The data retention period, in days.
+	// The data retention period. Unit: days.
 	//
 	// example:
 	//
@@ -17662,6 +20823,11 @@ func (s *GetMetricStoreResponseBody) SetAutoSplit(v bool) *GetMetricStoreRespons
 
 func (s *GetMetricStoreResponseBody) SetCreateTime(v int64) *GetMetricStoreResponseBody {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *GetMetricStoreResponseBody) SetEncryptConf(v *GetMetricStoreResponseBodyEncryptConf) *GetMetricStoreResponseBody {
+	s.EncryptConf = v
 	return s
 }
 
@@ -17720,6 +20886,110 @@ func (s *GetMetricStoreResponseBody) SetTtl(v int32) *GetMetricStoreResponseBody
 	return s
 }
 
+type GetMetricStoreResponseBodyEncryptConf struct {
+	// Specifies whether data encryption is enabled.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// true
+	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The encryption algorithm.
+	//
+	// example:
+	//
+	// default
+	EncryptType *string `json:"encryptType,omitempty" xml:"encryptType,omitempty"`
+	// The Bring Your Own Key (BYOK) configuration. If this parameter is not configured, the service key of Simple Log Service is used.
+	//
+	// example:
+	//
+	// {
+	//
+	// 		"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+	//
+	// 		"arn": "acs:ram::13234:role/logsource",
+	//
+	// 		"regionId": "cn-hangzhou"
+	//
+	// }
+	UserCmkInfo *GetMetricStoreResponseBodyEncryptConfUserCmkInfo `json:"userCmkInfo,omitempty" xml:"userCmkInfo,omitempty" type:"Struct"`
+}
+
+func (s GetMetricStoreResponseBodyEncryptConf) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMetricStoreResponseBodyEncryptConf) GoString() string {
+	return s.String()
+}
+
+func (s *GetMetricStoreResponseBodyEncryptConf) SetEnable(v bool) *GetMetricStoreResponseBodyEncryptConf {
+	s.Enable = &v
+	return s
+}
+
+func (s *GetMetricStoreResponseBodyEncryptConf) SetEncryptType(v string) *GetMetricStoreResponseBodyEncryptConf {
+	s.EncryptType = &v
+	return s
+}
+
+func (s *GetMetricStoreResponseBodyEncryptConf) SetUserCmkInfo(v *GetMetricStoreResponseBodyEncryptConfUserCmkInfo) *GetMetricStoreResponseBodyEncryptConf {
+	s.UserCmkInfo = v
+	return s
+}
+
+type GetMetricStoreResponseBodyEncryptConfUserCmkInfo struct {
+	// The ARN of the RAM role.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// acs:ram::13234:role/logsource
+	Arn *string `json:"arn,omitempty" xml:"arn,omitempty"`
+	// The key ID of the customer master key (CMK).
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// f5136b95-2420-ab31-xxxxxxxxx
+	CmkKeyId *string `json:"cmkKeyId,omitempty" xml:"cmkKeyId,omitempty"`
+	// The region where the customer master key (CMK) resides. This master key is used for encryption.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+}
+
+func (s GetMetricStoreResponseBodyEncryptConfUserCmkInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetMetricStoreResponseBodyEncryptConfUserCmkInfo) GoString() string {
+	return s.String()
+}
+
+func (s *GetMetricStoreResponseBodyEncryptConfUserCmkInfo) SetArn(v string) *GetMetricStoreResponseBodyEncryptConfUserCmkInfo {
+	s.Arn = &v
+	return s
+}
+
+func (s *GetMetricStoreResponseBodyEncryptConfUserCmkInfo) SetCmkKeyId(v string) *GetMetricStoreResponseBodyEncryptConfUserCmkInfo {
+	s.CmkKeyId = &v
+	return s
+}
+
+func (s *GetMetricStoreResponseBodyEncryptConfUserCmkInfo) SetRegionId(v string) *GetMetricStoreResponseBodyEncryptConfUserCmkInfo {
+	s.RegionId = &v
+	return s
+}
+
 type GetMetricStoreResponse struct {
 	Headers    map[string]*string          `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -17750,7 +21020,7 @@ func (s *GetMetricStoreResponse) SetBody(v *GetMetricStoreResponseBody) *GetMetr
 }
 
 type GetMetricStoreMeteringModeResponseBody struct {
-	// The billing mode. Default value: ChargeByFunction. Valid values: ChargeByFunction and ChargeByDataIngest.
+	// The current billing method of the Metricstore. A value of ChargeByFunction indicates the [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) billing method. A value of ChargeByDataIngest indicates the [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html) billing method.
 	//
 	// example:
 	//
@@ -17888,6 +21158,7 @@ func (s *GetOSSIngestionResponse) SetBody(v *OSSIngestion) *GetOSSIngestionRespo
 }
 
 type GetProjectRequest struct {
+	// Specifies whether to search for the project across regions. Default value: false. If set to true, you can search for the project across regions. This feature is available only in specific regions.
 	CrossRegion *bool `json:"crossRegion,omitempty" xml:"crossRegion,omitempty"`
 }
 
@@ -17934,19 +21205,19 @@ func (s *GetProjectResponse) SetBody(v *Project) *GetProjectResponse {
 }
 
 type GetProjectLogsRequest struct {
-	// Specifies whether to enable the Dedicated SQL feature. For more information, see [Enable Dedicated SQL](https://help.aliyun.com/document_detail/223777.html). Valid values:
+	// Specifies whether to use Dedicated SQL. For more information, see [Enable Dedicated SQL](https://help.aliyun.com/document_detail/223777.html).
 	//
-	// - true
+	// - true: Dedicated SQL is used.
 	//
-	// - false (default): enables the Standard SQL feature.
+	// - false (default): Standard SQL is used.
 	//
-	// You can use the powerSql or **query*	- parameter to configure Dedicated SQL.
+	// In addition to configuring Dedicated SQL by using the powerSql parameter settings, you can also use the **query*	- parameter.
 	//
 	// example:
 	//
 	// false
 	PowerSql *bool `json:"powerSql,omitempty" xml:"powerSql,omitempty"`
-	// The standard SQL statement. In this example, the SQL statement queries the number of page views (PVs) from 2022-03-01 10:41:40 to 2022-03-01 10:56:40 in a Logstore whose name is nginx-moni.
+	// The standard SQL statement. For example, if the Logstore is named nginx-moni, you can query the number of visits between 2022-03-01 10:41:40 and 2022-03-01 10:56:40.
 	//
 	// This parameter is required.
 	//
@@ -18199,6 +21470,79 @@ func (s *GetSlsServiceResponse) SetBody(v *ServiceStatus) *GetSlsServiceResponse
 	return s
 }
 
+type GetSourceModelStatusRequest struct {
+}
+
+func (s GetSourceModelStatusRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSourceModelStatusRequest) GoString() string {
+	return s.String()
+}
+
+type GetSourceModelStatusResponseBody struct {
+	// The number of elements in the current model. The value is less than the final value while modeling is in progress and may be 0 when the task is initially submitted.
+	//
+	// example:
+	//
+	// 128
+	ElementCount *int32 `json:"elementCount,omitempty" xml:"elementCount,omitempty"`
+	// The status of the most recent modeling task. Valid values: pending (Queued), running (Generating), succeeded (Completed), failed (Failed), and none (No corresponding task exists and the model has no data).
+	//
+	// example:
+	//
+	// succeeded
+	TaskState *string `json:"taskState,omitempty" xml:"taskState,omitempty"`
+}
+
+func (s GetSourceModelStatusResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSourceModelStatusResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetSourceModelStatusResponseBody) SetElementCount(v int32) *GetSourceModelStatusResponseBody {
+	s.ElementCount = &v
+	return s
+}
+
+func (s *GetSourceModelStatusResponseBody) SetTaskState(v string) *GetSourceModelStatusResponseBody {
+	s.TaskState = &v
+	return s
+}
+
+type GetSourceModelStatusResponse struct {
+	Headers    map[string]*string                `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                            `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetSourceModelStatusResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetSourceModelStatusResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetSourceModelStatusResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetSourceModelStatusResponse) SetHeaders(v map[string]*string) *GetSourceModelStatusResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetSourceModelStatusResponse) SetStatusCode(v int32) *GetSourceModelStatusResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetSourceModelStatusResponse) SetBody(v *GetSourceModelStatusResponseBody) *GetSourceModelStatusResponse {
+	s.Body = v
+	return s
+}
+
 type GetSqlInstanceResponse struct {
 	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -18439,14 +21783,567 @@ func (s *GetStoreViewIndexResponse) SetBody(v *GetStoreViewIndexResponseBody) *G
 	return s
 }
 
+type GetThreadRequest struct {
+}
+
+func (s GetThreadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadRequest) GoString() string {
+	return s.String()
+}
+
+type GetThreadResponseBody struct {
+	// The custom attributes of the thread. Both keys and values are strings. The attributes are passed through CreateThread when the thread is created.
+	//
+	// example:
+	//
+	// {"date":"2026-08"}
+	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
+	// The creation time of the thread in ISO 8601 format with a time zone.
+	//
+	// example:
+	//
+	// 2026-08-14T10:00:03+08:00
+	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The ID of the request, which is used to locate the call during troubleshooting.
+	//
+	// example:
+	//
+	// 5B0A6B60BB6EE39764D458B5
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The status of the thread. Common values include active (the conversation can be continued), archived (the thread is archived), suspended (the thread is suspended and waiting for additional input), failed (the execution failed), and cancelled (the thread is cancelled).
+	//
+	// example:
+	//
+	// active
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The ID of the thread.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+	// The title of the thread. It is generated by the service based on the conversation content and can be modified by calling UpdateThread.
+	//
+	// example:
+	//
+	// Troubleshoot abnormal order volume
+	Title *string `json:"title,omitempty" xml:"title,omitempty"`
+	// The time when the thread was last updated. The format is the same as that of createTime.
+	//
+	// example:
+	//
+	// 2026-08-14T11:20:35+08:00
+	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The context variables of the thread.
+	Variables *GetThreadResponseBodyVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
+	// The version number of the thread, which is used to identify the sequence of modifications to the thread.
+	//
+	// example:
+	//
+	// 3
+	Version *int64 `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s GetThreadResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadResponseBody) SetAttributes(v map[string]*string) *GetThreadResponseBody {
+	s.Attributes = v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetCreateTime(v string) *GetThreadResponseBody {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetRequestId(v string) *GetThreadResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetStatus(v string) *GetThreadResponseBody {
+	s.Status = &v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetThreadId(v string) *GetThreadResponseBody {
+	s.ThreadId = &v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetTitle(v string) *GetThreadResponseBody {
+	s.Title = &v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetUpdateTime(v string) *GetThreadResponseBody {
+	s.UpdateTime = &v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetVariables(v *GetThreadResponseBodyVariables) *GetThreadResponseBody {
+	s.Variables = v
+	return s
+}
+
+func (s *GetThreadResponseBody) SetVersion(v int64) *GetThreadResponseBody {
+	s.Version = &v
+	return s
+}
+
+type GetThreadResponseBodyVariables struct {
+	// The name of the Simple Log Service project associated with the thread.
+	//
+	// example:
+	//
+	// etl-dev
+	Project *string `json:"project,omitempty" xml:"project,omitempty"`
+	// The name of the workspace associated with the thread.
+	//
+	// example:
+	//
+	// order-workspace
+	Workspace *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
+}
+
+func (s GetThreadResponseBodyVariables) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadResponseBodyVariables) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadResponseBodyVariables) SetProject(v string) *GetThreadResponseBodyVariables {
+	s.Project = &v
+	return s
+}
+
+func (s *GetThreadResponseBodyVariables) SetWorkspace(v string) *GetThreadResponseBodyVariables {
+	s.Workspace = &v
+	return s
+}
+
+type GetThreadResponse struct {
+	Headers    map[string]*string     `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                 `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetThreadResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetThreadResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadResponse) SetHeaders(v map[string]*string) *GetThreadResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetThreadResponse) SetStatusCode(v int32) *GetThreadResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetThreadResponse) SetBody(v *GetThreadResponseBody) *GetThreadResponse {
+	s.Body = v
+	return s
+}
+
+type GetThreadDataRequest struct {
+	// The maximum number of conversation turns to return per page. Maximum value: 100.
+	//
+	// example:
+	//
+	// 20
+	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The pagination cursor. Pass the nextToken returned in the previous response to retrieve the next page. This parameter is not required for the first query.
+	//
+	// example:
+	//
+	// e81493d42a7d212810e0ac****
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s GetThreadDataRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadDataRequest) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadDataRequest) SetMaxResults(v int64) *GetThreadDataRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetThreadDataRequest) SetNextToken(v string) *GetThreadDataRequest {
+	s.NextToken = &v
+	return s
+}
+
+type GetThreadDataResponseBody struct {
+	// The thread data returned in the current response. The data is paginated and sorted in chronological order of the conversation turns.
+	Data []*GetThreadDataResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	// The actual number of items per page that takes effect for the current request.
+	//
+	// example:
+	//
+	// 20
+	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The cursor for the next page. If this field is not returned, it indicates that the last page is reached. Pass this value as nextToken in the request to retrieve the next page.
+	//
+	// example:
+	//
+	// e81493d42a7d212810e0ac****
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// The ID of the current request. This ID is used to locate the call during troubleshooting.
+	//
+	// example:
+	//
+	// 5B0A6B60BB6EE39764D458B5
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The session ID of the current query. The value is the same as the threadId passed in the request path.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+}
+
+func (s GetThreadDataResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadDataResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadDataResponseBody) SetData(v []*GetThreadDataResponseBodyData) *GetThreadDataResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *GetThreadDataResponseBody) SetMaxResults(v int64) *GetThreadDataResponseBody {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBody) SetNextToken(v string) *GetThreadDataResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBody) SetRequestId(v string) *GetThreadDataResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBody) SetThreadId(v string) *GetThreadDataResponseBody {
+	s.ThreadId = &v
+	return s
+}
+
+type GetThreadDataResponseBodyData struct {
+	// The list of messages generated in the current turn, including user inputs, agent replies, tool invocations, and status events.
+	Messages []*GetThreadDataResponseBodyDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
+	// The request ID that generated the current conversation turn. This ID can be used to associate the turn with the CreateChat call that initiated it.
+	//
+	// example:
+	//
+	// 5B0A6B60BB6EE39764D458B5
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The Tracing Analysis ID of the current conversation turn. This ID is used to locate the invoke during troubleshooting.
+	//
+	// example:
+	//
+	// 88b50db22437400fa9c16c5399722310
+	TraceId *string `json:"traceId,omitempty" xml:"traceId,omitempty"`
+}
+
+func (s GetThreadDataResponseBodyData) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadDataResponseBodyData) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadDataResponseBodyData) SetMessages(v []*GetThreadDataResponseBodyDataMessages) *GetThreadDataResponseBodyData {
+	s.Messages = v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyData) SetRequestId(v string) *GetThreadDataResponseBodyData {
+	s.RequestId = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyData) SetTraceId(v string) *GetThreadDataResponseBodyData {
+	s.TraceId = &v
+	return s
+}
+
+type GetThreadDataResponseBodyDataMessages struct {
+	// The list of sub-agent calls initiated in the current message. This field may appear only when role is assistant.
+	//
+	// example:
+	//
+	// [
+	//
+	//     {
+	//
+	//       "name": "search_data",
+	//
+	//       "arguments": { "query": "The URL with the highest number of requests in the last hour" },
+	//
+	//       "status": "success"
+	//
+	//     }
+	//
+	//   ]
+	Agents []map[string]interface{} `json:"agents,omitempty" xml:"agents,omitempty" type:"Repeated"`
+	// The list of artifacts (files) produced by the current message. This field may appear only when role is assistant.
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"name": "report.md",
+	//
+	// 	"path": "/artifacts/thread-tiirv9-irwdoal8t4rm/report.md"
+	//
+	// }]
+	Artifacts []map[string]interface{} `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
+	// The call ID of the current execution. Messages that use this value as parentCallId are its child messages. This field can be used to reconstruct the execution hierarchy of the agent.
+	//
+	// example:
+	//
+	// call_0fdabe9ba7c645a7a6cbf34f
+	CallId *string `json:"callId,omitempty" xml:"callId,omitempty"`
+	// The list of contents in the current message.
+	//
+	// example:
+	//
+	// [{
+	//
+	//     "type": "text",
+	//
+	//     "value": "The URL with the highest number of requests in the last 1 hour is /api/v1/users, with a total of 12,580 requests.",
+	//
+	//     "append": true,
+	//
+	//     "lastChunk": true
+	//
+	//   }]
+	Contents []map[string]interface{} `json:"contents,omitempty" xml:"contents,omitempty" type:"Repeated"`
+	// The supplementary description of the current message, such as the description of the action currently being executed.
+	//
+	// example:
+	//
+	// Analyzing query conditions
+	Detail *string `json:"detail,omitempty" xml:"detail,omitempty"`
+	// The list of events carried in the current message, which indicates changes in the session status. Common type values: thinking (the agent is thinking), interactive (additional input or confirmation is required from you), task_finished (the current node is completed, and the payload contains success status and statistics information), stream_done (the current streaming output is completed), error (an execute error occurred), and thread_title_updated (the session title is updated).
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"type": "thinking",
+	//
+	// 	"payload": {
+	//
+	// 		"message": "Analyzing the user\"s query intent..."
+	//
+	// 	}
+	//
+	// }]
+	Events []map[string]interface{} `json:"events,omitempty" xml:"events,omitempty" type:"Repeated"`
+	// The ID of the parent call, which is used to reconstruct the execution hierarchy. An empty string indicates the root node of the current thread.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ParentCallId *string `json:"parentCallId,omitempty" xml:"parentCallId,omitempty"`
+	// The sender of the message. Valid values: assistant (a reply or action from the agent), tool (the result of a tool execution), user (user input), and system (a system message).
+	//
+	// example:
+	//
+	// assistant
+	Role *string `json:"role,omitempty" xml:"role,omitempty"`
+	// The sequence number of the message. This number increments within the same thread and can be used to sort messages at the same level. We recommend that you also refer to timestamp and do not rely solely on this value.
+	//
+	// example:
+	//
+	// 1
+	Seq *int64 `json:"seq,omitempty" xml:"seq,omitempty"`
+	// The time when the message was generated. The value is a UNIX timestamp in string format.
+	//
+	// example:
+	//
+	// 1765289000
+	Timestamp *string `json:"timestamp,omitempty" xml:"timestamp,omitempty"`
+	// The list of tool invocations initiated by the agent in the current message. This field may appear only when role is assistant.
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"name": "get_current_time",
+	//
+	// 	"arguments": {},
+	//
+	// 	"status": "success",
+	//
+	// 	"state": "success",
+	//
+	// 	"contents": [{
+	//
+	// 		"type": "text",
+	//
+	// 		"value": "2026-11-13 17:38:01 (Asia/Shanghai)"
+	//
+	// 	}]
+	//
+	// }]
+	Tools []map[string]interface{} `json:"tools,omitempty" xml:"tools,omitempty" type:"Repeated"`
+	// The message type. Regular reply messages may not have this field. This field appears when the entire message is used to express a status. For example, done indicates that the thread is ended, and error indicates an error message.
+	//
+	// example:
+	//
+	// done
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The version number of the message structure. Current value: v0.1.0.
+	//
+	// example:
+	//
+	// v0.1.0
+	Version *string `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s GetThreadDataResponseBodyDataMessages) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadDataResponseBodyDataMessages) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetAgents(v []map[string]interface{}) *GetThreadDataResponseBodyDataMessages {
+	s.Agents = v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetArtifacts(v []map[string]interface{}) *GetThreadDataResponseBodyDataMessages {
+	s.Artifacts = v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetCallId(v string) *GetThreadDataResponseBodyDataMessages {
+	s.CallId = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetContents(v []map[string]interface{}) *GetThreadDataResponseBodyDataMessages {
+	s.Contents = v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetDetail(v string) *GetThreadDataResponseBodyDataMessages {
+	s.Detail = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetEvents(v []map[string]interface{}) *GetThreadDataResponseBodyDataMessages {
+	s.Events = v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetParentCallId(v string) *GetThreadDataResponseBodyDataMessages {
+	s.ParentCallId = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetRole(v string) *GetThreadDataResponseBodyDataMessages {
+	s.Role = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetSeq(v int64) *GetThreadDataResponseBodyDataMessages {
+	s.Seq = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetTimestamp(v string) *GetThreadDataResponseBodyDataMessages {
+	s.Timestamp = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetTools(v []map[string]interface{}) *GetThreadDataResponseBodyDataMessages {
+	s.Tools = v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetType(v string) *GetThreadDataResponseBodyDataMessages {
+	s.Type = &v
+	return s
+}
+
+func (s *GetThreadDataResponseBodyDataMessages) SetVersion(v string) *GetThreadDataResponseBodyDataMessages {
+	s.Version = &v
+	return s
+}
+
+type GetThreadDataResponse struct {
+	Headers    map[string]*string         `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                     `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *GetThreadDataResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s GetThreadDataResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s GetThreadDataResponse) GoString() string {
+	return s.String()
+}
+
+func (s *GetThreadDataResponse) SetHeaders(v map[string]*string) *GetThreadDataResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *GetThreadDataResponse) SetStatusCode(v int32) *GetThreadDataResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *GetThreadDataResponse) SetBody(v *GetThreadDataResponseBody) *GetThreadDataResponse {
+	s.Body = v
+	return s
+}
+
 type ListAgentInstanceConfigsRequest struct {
-	// The type of the process-level configuration.
+	// The type of process-level configuration.
 	//
 	// example:
 	//
 	// apm_trace
 	ConfigType *string `json:"configType,omitempty" xml:"configType,omitempty"`
-	// The start row of the query. Default value: 0.
+	// The starting row of the query. Default value: 0.
 	//
 	// example:
 	//
@@ -18615,11 +22512,19 @@ func (s *ListAiToolsResponse) SetBody(v []*ListAiToolsResponseBody) *ListAiTools
 }
 
 type ListAiToolsResponseBody struct {
-	// The fields of the tool.
+	// The tool fields.
 	Fields []*ListAiToolsResponseBodyFields `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
-	// The name of the tool.
+	// The tool name.
+	//
+	// example:
+	//
+	// uploadLog
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The description of the tool.
+	// The tool description.
+	//
+	// example:
+	//
+	// 123111
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 }
 
@@ -18647,17 +22552,33 @@ func (s *ListAiToolsResponseBody) SetDescription(v string) *ListAiToolsResponseB
 }
 
 type ListAiToolsResponseBodyFields struct {
-	// The name of the field.
+	// The field name.
+	//
+	// example:
+	//
+	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The valid values for the field.
+	// The optional values for the field.
 	Option []*string `json:"option,omitempty" xml:"option,omitempty" type:"Repeated"`
-	// Indicates whether the field is required.
+	// Specifies whether the field is required.
 	Required *bool `json:"required,omitempty" xml:"required,omitempty"`
-	// The type of the field.
+	// The field type.
+	//
+	// example:
+	//
+	// string
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// An example of the field.
+	// Field sample
+	//
+	// example:
+	//
+	// name
 	Example *string `json:"example,omitempty" xml:"example,omitempty"`
-	// The description of the field.
+	// The field description.
+	//
+	// example:
+	//
+	// description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 }
 
@@ -18700,19 +22621,19 @@ func (s *ListAiToolsResponseBodyFields) SetDescription(v string) *ListAiToolsRes
 }
 
 type ListAlertsRequest struct {
-	// The Logstore from which to obtain alert rules. The default value is empty.
+	// The Logstore from which to retrieve alert rules. Default value: empty.
 	//
 	// example:
 	//
 	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The line from which to start the query. The default value is 0.
+	// The starting row of the query. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of rows to return on each page for a paged query. The maximum value is 200. The default value is 10.
+	// The Settings for the number of rows per page in a paging query. Maximum value: 200. Default value: 10.
 	//
 	// example:
 	//
@@ -18744,7 +22665,7 @@ func (s *ListAlertsRequest) SetSize(v int32) *ListAlertsRequest {
 }
 
 type ListAlertsResponseBody struct {
-	// The number of alerts returned in the current response.
+	// The number of alert rules returned in the current response.
 	//
 	// example:
 	//
@@ -18752,7 +22673,7 @@ type ListAlertsResponseBody struct {
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
 	// The list of alert configurations.
 	Results []*Alert `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of alerts in the project.
+	// The total number of alert rules in the project.
 	//
 	// example:
 	//
@@ -18813,13 +22734,13 @@ func (s *ListAlertsResponse) SetBody(v *ListAlertsResponseBody) *ListAlertsRespo
 }
 
 type ListAnnotationDataRequest struct {
-	// The starting position of the paged query.
+	// The starting row.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries to return on each page.
+	// The number of rows per page in the paging Settings for a paged query.
 	//
 	// example:
 	//
@@ -18846,7 +22767,7 @@ func (s *ListAnnotationDataRequest) SetSize(v int32) *ListAnnotationDataRequest 
 }
 
 type ListAnnotationDataResponseBody struct {
-	// The list of data records.
+	// The list of returned data.
 	Data []*MLDataParam `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The total number of records.
 	//
@@ -18904,13 +22825,13 @@ func (s *ListAnnotationDataResponse) SetBody(v *ListAnnotationDataResponseBody) 
 }
 
 type ListAnnotationDataSetsRequest struct {
-	// The line from which to start the query.
+	// The starting row of the query.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries to return on each page for a paged query.
+	// The paging Settings for the number of entries per page in a paged query.
 	//
 	// example:
 	//
@@ -18937,7 +22858,7 @@ func (s *ListAnnotationDataSetsRequest) SetSize(v int32) *ListAnnotationDataSets
 }
 
 type ListAnnotationDataSetsResponseBody struct {
-	// The list of data that is returned.
+	// The returned data list.
 	Data []*MLDataSetParam `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The total number of entries.
 	//
@@ -18995,13 +22916,13 @@ func (s *ListAnnotationDataSetsResponse) SetBody(v *ListAnnotationDataSetsRespon
 }
 
 type ListAnnotationLabelsRequest struct {
-	// The starting line of the query.
+	// The starting row for the query.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries to return on each page.
+	// The paging Settings for the number of rows per page in a paged query.
 	//
 	// example:
 	//
@@ -19028,7 +22949,7 @@ func (s *ListAnnotationLabelsRequest) SetSize(v int32) *ListAnnotationLabelsRequ
 }
 
 type ListAnnotationLabelsResponseBody struct {
-	// The list of annotation label table structs.
+	// The list of tag table structs returned.
 	Data []*MLLabelParam `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The total number of entries that meet the query conditions.
 	//
@@ -19086,19 +23007,19 @@ func (s *ListAnnotationLabelsResponse) SetBody(v *ListAnnotationLabelsResponseBo
 }
 
 type ListApiKeysRequest struct {
-	// The Logstore that the API key is allowed to write to.
+	// The Logstore to which write access is allowed.
 	//
 	// example:
 	//
 	// test
 	AllowedStore *string `json:"allowedStore,omitempty" xml:"allowedStore,omitempty"`
-	// The number of the page to return.
+	// The offset.
 	//
 	// example:
 	//
 	// 1
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -19170,7 +23091,7 @@ func (s *ListApiKeysResponseBody) SetTotal(v int32) *ListApiKeysResponseBody {
 }
 
 type ListApiKeysResponseBodyApiKeys struct {
-	// The list of Logstores that the API key is allowed to write to.
+	// The list of Logstores to which write access is allowed.
 	AllowedStores []*string `json:"allowedStores,omitempty" xml:"allowedStores,omitempty" type:"Repeated"`
 	// The plaintext of the API key.
 	//
@@ -19184,25 +23105,29 @@ type ListApiKeysResponseBodyApiKeys struct {
 	//
 	// demo-apikey-001
 	ApiKeyName *string `json:"apiKeyName,omitempty" xml:"apiKeyName,omitempty"`
-	// The time when the API key was created.
+	// The creation time.
+	//
+	// The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
 	// 1788420000
 	CreateTime *int32 `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The description of the API key.
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The status of the API key.
+	// The status.
 	//
 	// example:
 	//
 	// Enabled
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the API key was last updated.
+	// The update time.
+	//
+	// The time is a UNIX timestamp in seconds, which indicates the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -19283,11 +23208,23 @@ func (s *ListApiKeysResponse) SetBody(v *ListApiKeysResponseBody) *ListApiKeysRe
 }
 
 type ListAzureBlobIngestionRequest struct {
-	// The name of the logstore. If specified, the operation returns only tasks from this logstore.
+	// The name of the Logstore.
+	//
+	// example:
+	//
+	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The number of tasks to skip before returning results. Default: 0.
+	// The starting row for the query. Default value: 0.
+	//
+	// example:
+	//
+	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of tasks to return per page. Range: 0 to 500. Default: 100.
+	// Specifies the number of items to query. Default value: 100.
+	//
+	// example:
+	//
+	// 100
 	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
 }
 
@@ -19315,11 +23252,19 @@ func (s *ListAzureBlobIngestionRequest) SetSize(v int32) *ListAzureBlobIngestion
 }
 
 type ListAzureBlobIngestionResponseBody struct {
-	// The number of tasks returned on the current page.
+	// The number of Azure Blob import jobs currently listed.
+	//
+	// example:
+	//
+	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// A list of Azure Blob ingestion tasks.
+	// The list of Azure Blob import jobs.
 	Results []*AzureBlobIngestion `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of tasks that match the query.
+	// The total number of Azure Blob import jobs in the specified project.
+	//
+	// example:
+	//
+	// 20
 	Total *int32 `json:"total,omitempty" xml:"total,omitempty"`
 }
 
@@ -19375,34 +23320,250 @@ func (s *ListAzureBlobIngestionResponse) SetBody(v *ListAzureBlobIngestionRespon
 	return s
 }
 
+type ListCnameRequest struct {
+}
+
+func (s ListCnameRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListCnameRequest) GoString() string {
+	return s.String()
+}
+
+type ListCnameResponse struct {
+	Headers    map[string]*string       `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                   `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       []*ListCnameResponseBody `json:"body,omitempty" xml:"body,omitempty" type:"Repeated"`
+}
+
+func (s ListCnameResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListCnameResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListCnameResponse) SetHeaders(v map[string]*string) *ListCnameResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListCnameResponse) SetStatusCode(v int32) *ListCnameResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListCnameResponse) SetBody(v []*ListCnameResponseBody) *ListCnameResponse {
+	s.Body = v
+	return s
+}
+
+type ListCnameResponseBody struct {
+	// The bound custom domain name.
+	//
+	// example:
+	//
+	// logs.example.com
+	Domain *string `json:"domain,omitempty" xml:"domain,omitempty"`
+	// The last modification time of the custom domain name configuration. The value is a UNIX timestamp in seconds.
+	//
+	// example:
+	//
+	// 1796702400
+	LastModified *int64 `json:"lastModified,omitempty" xml:"lastModified,omitempty"`
+	// The domain name binding status. Valid values:
+	//
+	// - `Enabled`: Enabled.
+	//
+	// - `Disabled`: Disabled.
+	//
+	// - `Blocked`: Blocked.
+	//
+	// - `Forbidden`: Forbidden.
+	//
+	// - `Unknown`: Unknown.
+	//
+	// example:
+	//
+	// Enabled
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The metadata object of the hosted HTTPS certificate. This field is not returned if no HTTPS certificate is hosted for the domain name.
+	Certificate *ListCnameResponseBodyCertificate `json:"certificate,omitempty" xml:"certificate,omitempty" type:"Struct"`
+}
+
+func (s ListCnameResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListCnameResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListCnameResponseBody) SetDomain(v string) *ListCnameResponseBody {
+	s.Domain = &v
+	return s
+}
+
+func (s *ListCnameResponseBody) SetLastModified(v int64) *ListCnameResponseBody {
+	s.LastModified = &v
+	return s
+}
+
+func (s *ListCnameResponseBody) SetStatus(v string) *ListCnameResponseBody {
+	s.Status = &v
+	return s
+}
+
+func (s *ListCnameResponseBody) SetCertificate(v *ListCnameResponseBodyCertificate) *ListCnameResponseBody {
+	s.Certificate = v
+	return s
+}
+
+type ListCnameResponseBodyCertificate struct {
+	// The certificate source type. Valid values:
+	//
+	// - `CAS`: Alibaba Cloud Certificate Management Service.
+	//
+	// - `Upload`: Manually uploaded by using OpenAPI.
+	//
+	// example:
+	//
+	// CAS
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The unique identifier of the certificate in Alibaba Cloud Certificate Management Service. This field is returned only when certificate.type is set to CAS.
+	//
+	// example:
+	//
+	// 12345678-cn-hangzhou
+	CertIdentifier *string `json:"certIdentifier,omitempty" xml:"certIdentifier,omitempty"`
+	// The status of the hosted certificate. Valid values:
+	//
+	// - `Enabled`: Enabled.
+	//
+	// - `Disabled`: Disabled.
+	//
+	// - `Review`: Under review.
+	//
+	// - `Unknown`: Unknown.
+	//
+	// example:
+	//
+	// Enabled
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The time when the certificate was hosted for the current custom domain name. The value is a string in GMT format.
+	//
+	// example:
+	//
+	// Tue, 08 Dec 2026 04:10:00 GMT
+	CreationDate *string `json:"creationDate,omitempty" xml:"creationDate,omitempty"`
+	// The certificate fingerprint. The value is a colon-separated uppercase hexadecimal string.
+	//
+	// example:
+	//
+	// 8C:CD:27:71:22:62:CF:0A:22:3A:2B:14:22:19:9C:19:AF:6A:5F:FE
+	Fingerprint *string `json:"fingerprint,omitempty" xml:"fingerprint,omitempty"`
+	// The start time of the certificate validity period. The value is a string in GMT format.
+	//
+	// example:
+	//
+	// Mar 7 00:00:00 2026 GMT
+	ValidStartDate *string `json:"validStartDate,omitempty" xml:"validStartDate,omitempty"`
+	// The end time of the certificate validity period. The value is a string in GMT format.
+	//
+	// example:
+	//
+	// Mar 7 23:59:59 2027 GMT
+	ValidEndDate *string `json:"validEndDate,omitempty" xml:"validEndDate,omitempty"`
+}
+
+func (s ListCnameResponseBodyCertificate) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListCnameResponseBodyCertificate) GoString() string {
+	return s.String()
+}
+
+func (s *ListCnameResponseBodyCertificate) SetType(v string) *ListCnameResponseBodyCertificate {
+	s.Type = &v
+	return s
+}
+
+func (s *ListCnameResponseBodyCertificate) SetCertIdentifier(v string) *ListCnameResponseBodyCertificate {
+	s.CertIdentifier = &v
+	return s
+}
+
+func (s *ListCnameResponseBodyCertificate) SetStatus(v string) *ListCnameResponseBodyCertificate {
+	s.Status = &v
+	return s
+}
+
+func (s *ListCnameResponseBodyCertificate) SetCreationDate(v string) *ListCnameResponseBodyCertificate {
+	s.CreationDate = &v
+	return s
+}
+
+func (s *ListCnameResponseBodyCertificate) SetFingerprint(v string) *ListCnameResponseBodyCertificate {
+	s.Fingerprint = &v
+	return s
+}
+
+func (s *ListCnameResponseBodyCertificate) SetValidStartDate(v string) *ListCnameResponseBodyCertificate {
+	s.ValidStartDate = &v
+	return s
+}
+
+func (s *ListCnameResponseBodyCertificate) SetValidEndDate(v string) *ListCnameResponseBodyCertificate {
+	s.ValidEndDate = &v
+	return s
+}
+
 type ListCollectionPoliciesRequest struct {
+	// The destination project for centralized delivery. If you specify this parameter, you can perform a reverse query to find how many rules are configured with centralized delivery to the specified centralProject.
+	//
+	// example:
+	//
+	// your-central-project1
 	CentralProject *string `json:"centralProject,omitempty" xml:"centralProject,omitempty"`
-	// The code of the log type.
+	// The log type code.
 	//
 	// example:
 	//
 	// access_log
 	DataCode *string `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
-	// The instance ID. Specify this parameter to query rules that match a specific instance. If you use this parameter, you must also specify productCode and dataCode.
+	// The instance ID. If you specify an instance ID, you can perform a reverse query to find the rules that match the instance. This parameter must be used together with productCode and dataCode.
 	//
 	// example:
 	//
 	// your-test-bucket1
 	InstanceId *string `json:"instanceId,omitempty" xml:"instanceId,omitempty"`
-	Offset     *int32  `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The name of the collection rule.
+	// The start row of the query. Default value: 0.
+	//
+	// example:
+	//
+	// 0
+	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
+	// The rule name.
 	//
 	// example:
 	//
 	// your_log_policy
 	PolicyName *string `json:"policyName,omitempty" xml:"policyName,omitempty"`
-	// The code of the Alibaba Cloud service.
+	// The product code.
 	//
 	// example:
 	//
 	// oss
 	ProductCode *string `json:"productCode,omitempty" xml:"productCode,omitempty"`
-	Size        *int32  `json:"size,omitempty" xml:"size,omitempty"`
+	// The number of entries per page in a paged query. Default value: 50. Maximum value: 100.
+	//
+	// example:
+	//
+	// 50
+	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
 }
 
 func (s ListCollectionPoliciesRequest) String() string {
@@ -19449,16 +23610,17 @@ func (s *ListCollectionPoliciesRequest) SetSize(v int32) *ListCollectionPolicies
 }
 
 type ListCollectionPoliciesResponseBody struct {
-	// The number of collection rules returned on the current page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
 	// 1
 	CurrentCount *int32 `json:"currentCount,omitempty" xml:"currentCount,omitempty"`
-	// The collection rules that are returned on the current page.
-	Data       []*ListCollectionPoliciesResponseBodyData       `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	// The rule data returned based on the pagination settings for the current query conditions.
+	Data []*ListCollectionPoliciesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	// The statistics returned for the current query conditions.
 	Statistics []*ListCollectionPoliciesResponseBodyStatistics `json:"statistics,omitempty" xml:"statistics,omitempty" type:"Repeated"`
-	// The total number of collection rules.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -19495,43 +23657,55 @@ func (s *ListCollectionPoliciesResponseBody) SetTotalCount(v int32) *ListCollect
 }
 
 type ListCollectionPoliciesResponseBodyData struct {
-	// The configuration for centralized data shipping.
+	// The centralized delivery configuration.
 	CentralizeConfig *ListCollectionPoliciesResponseBodyDataCentralizeConfig `json:"centralizeConfig,omitempty" xml:"centralizeConfig,omitempty" type:"Struct"`
-	// Indicates whether centralized data shipping is enabled.
+	// Indicates whether centralized delivery is enabled.
 	//
 	// example:
 	//
 	// false
 	CentralizeEnabled *bool `json:"centralizeEnabled,omitempty" xml:"centralizeEnabled,omitempty"`
-	// The code of the log type.
+	// The log type code.
 	//
 	// example:
 	//
 	// access_log
-	DataCode   *string                                           `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
+	DataCode *string `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
+	// The data configuration. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. Otherwise, this parameter is empty.
 	DataConfig *ListCollectionPoliciesResponseBodyDataDataConfig `json:"dataConfig,omitempty" xml:"dataConfig,omitempty" type:"Struct"`
-	// Indicates whether the collection rule is enabled.
+	// Indicates whether the rule is enabled.
 	//
 	// example:
 	//
 	// true
-	Enabled        *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// Indicates whether the rule is a built-in policy. Built-in rules cannot be modified or deleted.
+	//
+	// example:
+	//
+	// false
 	InternalPolicy *bool `json:"internalPolicy,omitempty" xml:"internalPolicy,omitempty"`
-	// The configuration of the collection rule.
+	// The collection rule configuration.
 	PolicyConfig *ListCollectionPoliciesResponseBodyDataPolicyConfig `json:"policyConfig,omitempty" xml:"policyConfig,omitempty" type:"Struct"`
-	// The name of the collection rule.
+	// The rule name.
 	//
 	// example:
 	//
 	// your_log_policy
 	PolicyName *string `json:"policyName,omitempty" xml:"policyName,omitempty"`
-	PolicyUid  *string `json:"policyUid,omitempty" xml:"policyUid,omitempty"`
-	// The code of the Alibaba Cloud service.
+	// The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.
+	//
+	// example:
+	//
+	// 148***********50
+	PolicyUid *string `json:"policyUid,omitempty" xml:"policyUid,omitempty"`
+	// The product code.
 	//
 	// example:
 	//
 	// oss
-	ProductCode       *string                                                  `json:"productCode,omitempty" xml:"productCode,omitempty"`
+	ProductCode *string `json:"productCode,omitempty" xml:"productCode,omitempty"`
+	// The resource directory configuration. This parameter is empty if no configuration exists.
 	ResourceDirectory *ListCollectionPoliciesResponseBodyDataResourceDirectory `json:"resourceDirectory,omitempty" xml:"resourceDirectory,omitempty" type:"Struct"`
 }
 
@@ -19599,25 +23773,25 @@ func (s *ListCollectionPoliciesResponseBodyData) SetResourceDirectory(v *ListCol
 }
 
 type ListCollectionPoliciesResponseBodyDataCentralizeConfig struct {
-	// The destination Logstore for centralized data shipping.
+	// The destination Logstore for centralized delivery.
 	//
 	// example:
 	//
 	// your-sls-logstore-in-beijing
 	DestLogstore *string `json:"destLogstore,omitempty" xml:"destLogstore,omitempty"`
-	// The destination project for centralized data shipping.
+	// The destination project for centralized delivery.
 	//
 	// example:
 	//
 	// your-sls-project-in-beijing
 	DestProject *string `json:"destProject,omitempty" xml:"destProject,omitempty"`
-	// The destination region for centralized data shipping.
+	// The destination region for centralized delivery.
 	//
 	// example:
 	//
 	// cn-beijing
 	DestRegion *string `json:"destRegion,omitempty" xml:"destRegion,omitempty"`
-	// The data retention period of the destination Logstore for centralized data shipping. Unit: days.
+	// The data retention period in days for the centralized delivery destination.
 	//
 	// example:
 	//
@@ -19654,8 +23828,18 @@ func (s *ListCollectionPoliciesResponseBodyDataCentralizeConfig) SetDestTTL(v in
 }
 
 type ListCollectionPoliciesResponseBodyDataDataConfig struct {
+	// The data project. This parameter takes effect only when the log type is a global log type, such as when productCode is set to sls. If this parameter is empty, logs are collected to the default dedicated project of the account in the specified dataRegion.
+	//
+	// example:
+	//
+	// ""
 	DataProject *string `json:"dataProject,omitempty" xml:"dataProject,omitempty"`
-	DataRegion  *string `json:"dataRegion,omitempty" xml:"dataRegion,omitempty"`
+	// The data region. This parameter is supported only when the log type is a global log type, such as when productCode is set to sls. This parameter specifies the region to which global logs are collected during initial configuration.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	DataRegion *string `json:"dataRegion,omitempty" xml:"dataRegion,omitempty"`
 }
 
 func (s ListCollectionPoliciesResponseBodyDataDataConfig) String() string {
@@ -19677,9 +23861,9 @@ func (s *ListCollectionPoliciesResponseBodyDataDataConfig) SetDataRegion(v strin
 }
 
 type ListCollectionPoliciesResponseBodyDataPolicyConfig struct {
-	// The IDs of the instances.
+	// The list of instance IDs.
 	InstanceIds []*string `json:"instanceIds,omitempty" xml:"instanceIds,omitempty" type:"Repeated"`
-	// The regions to which the instances belong.
+	// The list of regions to which the instances belong.
 	Regions []*string `json:"regions,omitempty" xml:"regions,omitempty" type:"Repeated"`
 	// The resource collection mode.
 	//
@@ -19724,8 +23908,14 @@ func (s *ListCollectionPoliciesResponseBodyDataPolicyConfig) SetResourceTags(v m
 }
 
 type ListCollectionPoliciesResponseBodyDataResourceDirectory struct {
-	AccountGroupType *string   `json:"accountGroupType,omitempty" xml:"accountGroupType,omitempty"`
-	Members          []*string `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
+	// The account group type in the resource directory. Valid values: all and custom.
+	//
+	// example:
+	//
+	// all,custom
+	AccountGroupType *string `json:"accountGroupType,omitempty" xml:"accountGroupType,omitempty"`
+	// The list of member accounts when the resource directory configuration is set to custom mode.
+	Members []*string `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
 }
 
 func (s ListCollectionPoliciesResponseBodyDataResourceDirectory) String() string {
@@ -19747,8 +23937,14 @@ func (s *ListCollectionPoliciesResponseBodyDataResourceDirectory) SetMembers(v [
 }
 
 type ListCollectionPoliciesResponseBodyStatistics struct {
+	// The list of rule sources.
 	PolicySourceList []*ListCollectionPoliciesResponseBodyStatisticsPolicySourceList `json:"policySourceList,omitempty" xml:"policySourceList,omitempty" type:"Repeated"`
-	ProductCode      *string                                                         `json:"productCode,omitempty" xml:"productCode,omitempty"`
+	// The product code.
+	//
+	// example:
+	//
+	// oss
+	ProductCode *string `json:"productCode,omitempty" xml:"productCode,omitempty"`
 }
 
 func (s ListCollectionPoliciesResponseBodyStatistics) String() string {
@@ -19770,8 +23966,18 @@ func (s *ListCollectionPoliciesResponseBodyStatistics) SetProductCode(v string) 
 }
 
 type ListCollectionPoliciesResponseBodyStatisticsPolicySourceList struct {
+	// The rule name.
+	//
+	// example:
+	//
+	// policy_name1_from148
 	PolicyName *string `json:"policyName,omitempty" xml:"policyName,omitempty"`
-	PolicyUid  *string `json:"policyUid,omitempty" xml:"policyUid,omitempty"`
+	// The Alibaba Cloud account ID of the account to which the rule belongs. If the rule is created by a resource directory administrator or a delegated administrator of the resource directory, this parameter is set to the Alibaba Cloud account ID of that administrator.
+	//
+	// example:
+	//
+	// 148***********50
+	PolicyUid *string `json:"policyUid,omitempty" xml:"policyUid,omitempty"`
 }
 
 func (s ListCollectionPoliciesResponseBodyStatisticsPolicySourceList) String() string {
@@ -20104,21 +24310,233 @@ func (s *ListConsumerGroupResponse) SetBody(v []*ConsumerGroup) *ListConsumerGro
 	return s
 }
 
+type ListContextModelsRequest struct {
+	// The keyword used for fuzzy filtering. This parameter matches the name, display name, and description.
+	//
+	// example:
+	//
+	// order
+	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
+	// The keyword used for fuzzy filtering by name. This parameter matches only the name and does not match the description. It can be combined with the keyword parameter.
+	//
+	// example:
+	//
+	// order
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The page number. The value starts from 1.
+	//
+	// example:
+	//
+	// 1
+	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
+	// Queries by reference relationship. Only ContextModel resources that reference the specified project in `sources` are returned. This parameter is used to check which ContextModel resources reference a specific project. **The value must be the full project name and is processed by exact match without fuzzy matching.*	- For example, if you specify `order-prod`, models that only reference `order-prod-canary` are not returned. The value must be a valid project name. Otherwise, a 400 error is returned.
+	//
+	// example:
+	//
+	// cn-hangzhou-app-logs
+	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
+	// The number of ContextModel resources to return on each page. Valid values: 1 to 1000.
+	//
+	// example:
+	//
+	// 20
+	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
+}
+
+func (s ListContextModelsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListContextModelsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListContextModelsRequest) SetKeyword(v string) *ListContextModelsRequest {
+	s.Keyword = &v
+	return s
+}
+
+func (s *ListContextModelsRequest) SetName(v string) *ListContextModelsRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *ListContextModelsRequest) SetPage(v int64) *ListContextModelsRequest {
+	s.Page = &v
+	return s
+}
+
+func (s *ListContextModelsRequest) SetProjectName(v string) *ListContextModelsRequest {
+	s.ProjectName = &v
+	return s
+}
+
+func (s *ListContextModelsRequest) SetSize(v int64) *ListContextModelsRequest {
+	s.Size = &v
+	return s
+}
+
+type ListContextModelsResponseBody struct {
+	// The list of context model summaries on the current page, sorted in descending order of update time. If no matches are found or the page number is out of bounds, an empty array [] is returned. The summaries do not include `sources` and `updatedAt`. To obtain complete information, call GetContextModel.
+	Items []*ListContextModelsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	// The actual page number that takes effect. If the specified page number is less than 1, it is processed as 1.
+	//
+	// example:
+	//
+	// 1
+	Page *int64 `json:"page,omitempty" xml:"page,omitempty"`
+	// The actual page size that takes effect. If the specified value is less than 1, the default value 20 is used. If the specified value is greater than 1000, it is processed as 1000.
+	//
+	// example:
+	//
+	// 20
+	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
+	// The total number of context models that meet the filter conditions. This value is not affected by pagination.
+	//
+	// example:
+	//
+	// 4
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty"`
+}
+
+func (s ListContextModelsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListContextModelsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListContextModelsResponseBody) SetItems(v []*ListContextModelsResponseBodyItems) *ListContextModelsResponseBody {
+	s.Items = v
+	return s
+}
+
+func (s *ListContextModelsResponseBody) SetPage(v int64) *ListContextModelsResponseBody {
+	s.Page = &v
+	return s
+}
+
+func (s *ListContextModelsResponseBody) SetSize(v int64) *ListContextModelsResponseBody {
+	s.Size = &v
+	return s
+}
+
+func (s *ListContextModelsResponseBody) SetTotal(v int64) *ListContextModelsResponseBody {
+	s.Total = &v
+	return s
+}
+
+type ListContextModelsResponseBodyItems struct {
+	// The time when the model was created. The time is in RFC 3339 UTC format, such as 2026-07-09T05:33:37Z.
+	//
+	// example:
+	//
+	// 2026-07-09T05:33:37Z
+	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The description of the model. The description can be up to 1,024 characters in length. If no description is specified, an empty string "" is returned.
+	//
+	// example:
+	//
+	// End-to-end coverage from order creation to payment
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name. If no display name is set, an empty string `""` is returned, and the value is not backfilled with `name`. When displaying the name, use `displayName || name` as a fallback.
+	//
+	// example:
+	//
+	// Order analysis model
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The identifier of the context model. The identifier is unique within the same Alibaba Cloud account and cannot be modified after creation. It can be passed as a path parameter to operations such as GetContextModel.
+	//
+	// example:
+	//
+	// orders
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s ListContextModelsResponseBodyItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListContextModelsResponseBodyItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListContextModelsResponseBodyItems) SetCreatedAt(v string) *ListContextModelsResponseBodyItems {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *ListContextModelsResponseBodyItems) SetDescription(v string) *ListContextModelsResponseBodyItems {
+	s.Description = &v
+	return s
+}
+
+func (s *ListContextModelsResponseBodyItems) SetDisplayName(v string) *ListContextModelsResponseBodyItems {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *ListContextModelsResponseBodyItems) SetName(v string) *ListContextModelsResponseBodyItems {
+	s.Name = &v
+	return s
+}
+
+type ListContextModelsResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListContextModelsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListContextModelsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListContextModelsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListContextModelsResponse) SetHeaders(v map[string]*string) *ListContextModelsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListContextModelsResponse) SetStatusCode(v int32) *ListContextModelsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListContextModelsResponse) SetBody(v *ListContextModelsResponseBody) *ListContextModelsResponse {
+	s.Body = v
+	return s
+}
+
 type ListDashboardRequest struct {
+	// The dashboard name.
+	//
+	// example:
+	//
+	// dashboard-1609294922657-434834
 	DashboardName *string `json:"dashboardName,omitempty" xml:"dashboardName,omitempty"`
-	DisplayName   *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The line from which the query starts. The default value is 0.
+	// The display name.
+	//
+	// example:
+	//
+	// test
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The row from which the query starts. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries to return on each page for a paged query. The maximum value is 500. The default value is 500.
+	// The number of rows per page in a paged query. Maximum value: 500. Default value: 500.
 	//
 	// example:
 	//
 	// 10
-	Size *int32                      `json:"size,omitempty" xml:"size,omitempty"`
+	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
+	// The tag information.
 	Tags []*ListDashboardRequestTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 }
 
@@ -20156,7 +24574,17 @@ func (s *ListDashboardRequest) SetTags(v []*ListDashboardRequestTags) *ListDashb
 }
 
 type ListDashboardRequestTags struct {
-	Key   *string `json:"key,omitempty" xml:"key,omitempty"`
+	// The tag key.
+	//
+	// example:
+	//
+	// key1
+	Key *string `json:"key,omitempty" xml:"key,omitempty"`
+	// The tag value.
+	//
+	// example:
+	//
+	// value1
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 
@@ -20179,20 +24607,31 @@ func (s *ListDashboardRequestTags) SetValue(v string) *ListDashboardRequestTags 
 }
 
 type ListDashboardShrinkRequest struct {
+	// The dashboard name.
+	//
+	// example:
+	//
+	// dashboard-1609294922657-434834
 	DashboardName *string `json:"dashboardName,omitempty" xml:"dashboardName,omitempty"`
-	DisplayName   *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The line from which the query starts. The default value is 0.
+	// The display name.
+	//
+	// example:
+	//
+	// test
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The row from which the query starts. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries to return on each page for a paged query. The maximum value is 500. The default value is 500.
+	// The number of rows per page in a paged query. Maximum value: 500. Default value: 500.
 	//
 	// example:
 	//
 	// 10
-	Size       *int32  `json:"size,omitempty" xml:"size,omitempty"`
+	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
+	// The tag information.
 	TagsShrink *string `json:"tags,omitempty" xml:"tags,omitempty"`
 }
 
@@ -20232,7 +24671,7 @@ func (s *ListDashboardShrinkRequest) SetTagsShrink(v string) *ListDashboardShrin
 type ListDashboardResponseBody struct {
 	// The dashboards.
 	DashboardItems []*ListDashboardResponseBodyDashboardItems `json:"dashboardItems,omitempty" xml:"dashboardItems,omitempty" type:"Repeated"`
-	// A list of dashboard names. This corresponds to dashboardName.
+	// The list of dashboard names, corresponding to dashboardName.
 	Dashboards []*string `json:"dashboards,omitempty" xml:"dashboards,omitempty" type:"Repeated"`
 }
 
@@ -20255,13 +24694,18 @@ func (s *ListDashboardResponseBody) SetDashboards(v []*string) *ListDashboardRes
 }
 
 type ListDashboardResponseBodyDashboardItems struct {
-	// The dashboard ID. The ID must be unique within a project. Fuzzy queries are supported. For example, if you enter da, all dashboards whose names start with da are returned.
+	// The dashboard ID. The dashboard ID is unique within a Project and cannot be duplicated. Fuzzy match is supported. For example, if you enter da, all dashboards whose names start with da are returned.
 	//
 	// example:
 	//
 	// dashboard-1609294922657-434834
 	DashboardName *string `json:"dashboardName,omitempty" xml:"dashboardName,omitempty"`
-	Description   *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The description.
+	//
+	// example:
+	//
+	// tablet_ai
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the dashboard.
 	//
 	// example:
@@ -20318,6 +24762,203 @@ func (s *ListDashboardResponse) SetStatusCode(v int32) *ListDashboardResponse {
 }
 
 func (s *ListDashboardResponse) SetBody(v *ListDashboardResponseBody) *ListDashboardResponse {
+	s.Body = v
+	return s
+}
+
+type ListDataAgentsRequest struct {
+	// The search keyword for fuzzy filtering. Performs case-insensitive substring matching against the name, display name, or description. The maximum length is 256 characters, not bytes. If not specified, no filtering is applied.
+	//
+	// example:
+	//
+	// Order
+	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
+	// The maximum number of results to return in a single call. Valid values: 1 to 100. If the value exceeds the valid range, the server truncates it to the boundary value.
+	//
+	// example:
+	//
+	// 100
+	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The pagination cursor. Pass the nextToken returned in the previous response as is. Do not specify this parameter for the first page. This value is an opaque string and its format is an implementation detail. Do not parse or construct it.
+	//
+	// example:
+	//
+	// MjAyNi0wOC0xNFQxMDowMDowM1oAbXktYWdlbnQ
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s ListDataAgentsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDataAgentsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListDataAgentsRequest) SetKeyword(v string) *ListDataAgentsRequest {
+	s.Keyword = &v
+	return s
+}
+
+func (s *ListDataAgentsRequest) SetMaxResults(v int64) *ListDataAgentsRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListDataAgentsRequest) SetNextToken(v string) *ListDataAgentsRequest {
+	s.NextToken = &v
+	return s
+}
+
+type ListDataAgentsResponseBody struct {
+	// The list of DataAgents, sorted by creation time in descending order. An empty array is returned if no matching results are found.
+	Items []*ListDataAgentsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	// The pagination cursor for the next page. This field is not returned when the last page is reached, and no further requests are needed.
+	//
+	// example:
+	//
+	// MjAyNi0wOC0xNFQxMDowMDowM1oAbXktYWdlbnQ
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+}
+
+func (s ListDataAgentsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDataAgentsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListDataAgentsResponseBody) SetItems(v []*ListDataAgentsResponseBodyItems) *ListDataAgentsResponseBody {
+	s.Items = v
+	return s
+}
+
+func (s *ListDataAgentsResponseBody) SetNextToken(v string) *ListDataAgentsResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+type ListDataAgentsResponseBodyItems struct {
+	// The list of context model names associated with the DataAgent.
+	ContextModels []*string `json:"contextModels,omitempty" xml:"contextModels,omitempty" type:"Repeated"`
+	// The creation time in ISO 8601 format in the UTC time zone, accurate to seconds.
+	//
+	// example:
+	//
+	// 2026-08-14T10:00:03Z
+	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The description of the DataAgent. An empty string is returned if not set.
+	//
+	// example:
+	//
+	// Responsible for analyzing order and revenue-related logs and generating daily summary reports
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name. An empty string is returned if not set, and it is not backfilled with the name value. When displaying, fall back to displayName || name.
+	//
+	// example:
+	//
+	// Order analysis assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The name of the DataAgent.
+	//
+	// example:
+	//
+	// order-analysis-agent
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The ARN of the RAM role assumed by the DataAgent.
+	//
+	// example:
+	//
+	// acs:ram::123456789012****:role/sls-dataagent-role
+	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
+	// The system prompt of the DataAgent. An empty string is returned if not set.
+	//
+	// example:
+	//
+	// You are a data analysis assistant for the order domain. Only answer questions related to orders and revenue. If you are unsure, explain the reason instead of guessing
+	SystemPrompt *string `json:"systemPrompt,omitempty" xml:"systemPrompt,omitempty"`
+	// The time of the last update. The format is the same as createdAt.
+	//
+	// example:
+	//
+	// 2026-08-15T09:20:31Z
+	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+}
+
+func (s ListDataAgentsResponseBodyItems) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDataAgentsResponseBodyItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetContextModels(v []*string) *ListDataAgentsResponseBodyItems {
+	s.ContextModels = v
+	return s
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetCreatedAt(v string) *ListDataAgentsResponseBodyItems {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetDescription(v string) *ListDataAgentsResponseBodyItems {
+	s.Description = &v
+	return s
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetDisplayName(v string) *ListDataAgentsResponseBodyItems {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetName(v string) *ListDataAgentsResponseBodyItems {
+	s.Name = &v
+	return s
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetRoleArn(v string) *ListDataAgentsResponseBodyItems {
+	s.RoleArn = &v
+	return s
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetSystemPrompt(v string) *ListDataAgentsResponseBodyItems {
+	s.SystemPrompt = &v
+	return s
+}
+
+func (s *ListDataAgentsResponseBodyItems) SetUpdatedAt(v string) *ListDataAgentsResponseBodyItems {
+	s.UpdatedAt = &v
+	return s
+}
+
+type ListDataAgentsResponse struct {
+	Headers    map[string]*string          `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                      `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListDataAgentsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListDataAgentsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListDataAgentsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListDataAgentsResponse) SetHeaders(v map[string]*string) *ListDataAgentsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListDataAgentsResponse) SetStatusCode(v int32) *ListDataAgentsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListDataAgentsResponse) SetBody(v *ListDataAgentsResponseBody) *ListDataAgentsResponse {
 	s.Body = v
 	return s
 }
@@ -20436,13 +25077,13 @@ func (s *ListDomainsResponse) SetBody(v *ListDomainsResponseBody) *ListDomainsRe
 }
 
 type ListDownloadJobsRequest struct {
-	// The Logstore name.
+	// The name of the Logstore.
 	//
 	// example:
 	//
 	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The start row of the query. Default value: 0.
+	// The starting line number for the query. Default value: 0.
 	//
 	// example:
 	//
@@ -20480,13 +25121,13 @@ func (s *ListDownloadJobsRequest) SetSize(v int64) *ListDownloadJobsRequest {
 }
 
 type ListDownloadJobsResponseBody struct {
-	// The number of log download tasks returned in the current request.
+	// The number of log download tasks listed in the current response.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The list of log download tasks.
+	// The array of returned log download tasks.
 	Results []*ListDownloadJobsResponseBodyResults `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
 	// The total number of records.
 	//
@@ -20522,7 +25163,7 @@ func (s *ListDownloadJobsResponseBody) SetTotal(v int32) *ListDownloadJobsRespon
 type ListDownloadJobsResponseBodyResults struct {
 	// The download configuration.
 	Configuration *ListDownloadJobsResponseBodyResultsConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
-	// The creation time of the log download task.
+	// The creation time of the log download task. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -20548,7 +25189,7 @@ type ListDownloadJobsResponseBodyResults struct {
 	//
 	// download-123
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The task status.
+	// The status of the task.
 	//
 	// example:
 	//
@@ -20606,7 +25247,7 @@ type ListDownloadJobsResponseBodyResultsConfiguration struct {
 	//
 	// false
 	AllowInComplete *string `json:"allowInComplete,omitempty" xml:"allowInComplete,omitempty"`
-	// The start timestamp, in seconds.
+	// The start timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -20618,7 +25259,7 @@ type ListDownloadJobsResponseBodyResultsConfiguration struct {
 	//
 	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// Indicates whether PowerSQL is enabled.
+	// Specifies whether PowerSQL is enabled.
 	//
 	// example:
 	//
@@ -20630,9 +25271,9 @@ type ListDownloadJobsResponseBodyResultsConfiguration struct {
 	//
 	// 	- | select *
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
-	// The log download task configuration.
+	// The export configuration for the log download task.
 	Sink *ListDownloadJobsResponseBodyResultsConfigurationSink `json:"sink,omitempty" xml:"sink,omitempty" type:"Struct"`
-	// The end timestamp, in seconds.
+	// The end timestamp. The timestamp is in seconds and follows the UNIX timestamp format, which represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970.
 	//
 	// example:
 	//
@@ -20696,25 +25337,25 @@ type ListDownloadJobsResponseBodyResultsConfigurationSink struct {
 	//
 	// none
 	CompressionType *string `json:"compressionType,omitempty" xml:"compressionType,omitempty"`
-	// The download file format.
+	// The format of the downloaded file.
 	//
 	// example:
 	//
 	// csv
 	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
-	// The file prefix used when downloading to the user\\"s OSS bucket.
+	// The file prefix used when downloading files to the user\"s OSS bucket.
 	//
 	// example:
 	//
 	// download/
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// The ARN of the RAM role used for the download.
+	// The ARN of the role used for downloading.
 	//
 	// example:
 	//
 	// acs:ram::123456:role/aliyunlogimportossrole
 	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
-	// Fixed value: AliyunOSS.
+	// The destination type. Fixed value: AliyunOSS.
 	//
 	// example:
 	//
@@ -20761,31 +25402,31 @@ func (s *ListDownloadJobsResponseBodyResultsConfigurationSink) SetType(v string)
 }
 
 type ListDownloadJobsResponseBodyResultsExecutionDetails struct {
-	// The file ETag.
+	// The ETag of the file.
 	//
 	// example:
 	//
 	// ETASFGASDASQWDasd
 	CheckSum *string `json:"checkSum,omitempty" xml:"checkSum,omitempty"`
-	// The download error message.
+	// The error message of the download.
 	//
 	// example:
 	//
 	// timeout
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The download execution time.
+	// The execution time of the download. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 123
 	ExecuteTime *int64 `json:"executeTime,omitempty" xml:"executeTime,omitempty"`
-	// The download result link.
+	// The URL of the download result.
 	//
 	// example:
 	//
 	// https://sls-downloaded-xxxx.csv.gzip?Expiresxxx
 	FilePath *string `json:"filePath,omitempty" xml:"filePath,omitempty"`
-	// The download file size.
+	// The size of the downloaded file.
 	//
 	// example:
 	//
@@ -20797,7 +25438,7 @@ type ListDownloadJobsResponseBodyResultsExecutionDetails struct {
 	//
 	// 123
 	LogCount *int64 `json:"logCount,omitempty" xml:"logCount,omitempty"`
-	// The notification information.
+	// The notification message.
 	//
 	// example:
 	//
@@ -20889,14 +25530,19 @@ func (s *ListDownloadJobsResponse) SetBody(v *ListDownloadJobsResponseBody) *Lis
 }
 
 type ListETLsRequest struct {
+	// The name of the Logstore.
+	//
+	// example:
+	//
+	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The line from which the query starts. The default value is 0.
+	// The starting row for the query. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of data transformation jobs to return.
+	// Specifies the number of data transformation jobs to return.
 	//
 	// example:
 	//
@@ -20934,7 +25580,7 @@ type ListETLsResponseBody struct {
 	//
 	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// A list of data transformation results.
+	// The list of data transformation results.
 	Results []*ETL `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
 	// The total number of data transformation jobs in the project.
 	//
@@ -21003,13 +25649,13 @@ type ListElasticsearchIngestionsRequest struct {
 	//
 	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The line from which to start the query. The default value is 0.
+	// The starting row for the query. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries to return. The default value is 10.
+	// The number of entries to return. Default value: 10.
 	//
 	// example:
 	//
@@ -21041,15 +25687,15 @@ func (s *ListElasticsearchIngestionsRequest) SetSize(v int32) *ListElasticsearch
 }
 
 type ListElasticsearchIngestionsResponseBody struct {
-	// The number of Elasticsearch/OpenSearch import jobs returned in the current request.
+	// The number of ES/OpenSearch import tasks listed.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The list of Elasticsearch/OpenSearch import jobs.
+	// The list of ES/OpenSearch import tasks.
 	Results []*ESIngestion `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of Elasticsearch/OpenSearch import jobs in the project.
+	// The total number of ES/OpenSearch import tasks in the specified project.
 	//
 	// example:
 	//
@@ -21110,19 +25756,19 @@ func (s *ListElasticsearchIngestionsResponse) SetBody(v *ListElasticsearchIngest
 }
 
 type ListGCSIngestionsRequest struct {
-	// The name of the Logstore.
+	// The Logstore name.
 	//
 	// example:
 	//
 	// test
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The position from which to start returning results. The default value is 0.
+	// The offset of the returned results in the entire centralized data storage. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of results to return on each page.
+	// The number of rows per page in the Settings for paging during a paged query.
 	//
 	// example:
 	//
@@ -21154,15 +25800,15 @@ func (s *ListGCSIngestionsRequest) SetSize(v int32) *ListGCSIngestionsRequest {
 }
 
 type ListGCSIngestionsResponseBody struct {
-	// The number of jobs returned on the current page.
+	// The number of tasks returned on the current page.
 	//
 	// example:
 	//
 	// 100
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The details of the job configurations.
+	// The task configuration details.
 	Results []*GCSIngestion `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of entries that match the query.
+	// The total number of tasks that match the query conditions.
 	//
 	// example:
 	//
@@ -21646,6 +26292,11 @@ type ListLogtailPipelineConfigRequest struct {
 	//
 	// logtail-config-sample
 	ConfigName *string `json:"configName,omitempty" xml:"configName,omitempty"`
+	// Specifies the type of configuration to query.
+	//
+	// example:
+	//
+	// audit
 	ConfigType *string `json:"configType,omitempty" xml:"configType,omitempty"`
 	// The name of the Logstore.
 	//
@@ -21653,13 +26304,13 @@ type ListLogtailPipelineConfigRequest struct {
 	//
 	// test-logstore
 	LogstoreName *string `json:"logstoreName,omitempty" xml:"logstoreName,omitempty"`
-	// The line from which to start the query.
+	// The offset.
 	//
 	// example:
 	//
 	// 0
 	Offset *int64 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of pipeline configurations to return on each page.
+	// The number of pipeline configurations per page.
 	//
 	// example:
 	//
@@ -21709,7 +26360,7 @@ type ListLogtailPipelineConfigResponseBody struct {
 	//
 	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The total number of Logtail pipeline configurations in the project.
+	// The total number of Logtail pipeline configurations in the current project.
 	//
 	// example:
 	//
@@ -21887,13 +26538,13 @@ func (s *ListMachineGroupResponse) SetBody(v *ListMachineGroupResponseBody) *Lis
 }
 
 type ListMachinesRequest struct {
-	// The line from which the query starts. Default value: 0.
+	// The start row of the query. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries per page. Default value: 100. Maximum value: 500.
+	// The number of entries per page in a paged query. Default value: 100. Maximum value: 500.
 	//
 	// example:
 	//
@@ -21920,13 +26571,13 @@ func (s *ListMachinesRequest) SetSize(v int32) *ListMachinesRequest {
 }
 
 type ListMachinesResponseBody struct {
-	// The number of machines that are returned on the current page.
+	// The number of machines returned on the current page.
 	//
 	// example:
 	//
 	// 3
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The machines that are returned.
+	// The list of machine information returned.
 	Machines []*Machine `json:"machines,omitempty" xml:"machines,omitempty" type:"Repeated"`
 	// The total number of machines.
 	//
@@ -21989,9 +26640,24 @@ func (s *ListMachinesResponse) SetBody(v *ListMachinesResponseBody) *ListMachine
 }
 
 type ListMaterializedViewsRequest struct {
-	Name   *string `json:"name,omitempty" xml:"name,omitempty"`
-	Offset *int32  `json:"offset,omitempty" xml:"offset,omitempty"`
-	Size   *int32  `json:"size,omitempty" xml:"size,omitempty"`
+	// The name of the materialized view.
+	//
+	// example:
+	//
+	// test
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The starting row of the query.
+	//
+	// example:
+	//
+	// 1
+	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
+	// Specifies the number of items to query.
+	//
+	// example:
+	//
+	// 10
+	Size *int32 `json:"size,omitempty" xml:"size,omitempty"`
 }
 
 func (s ListMaterializedViewsRequest) String() string {
@@ -22018,9 +26684,20 @@ func (s *ListMaterializedViewsRequest) SetSize(v int32) *ListMaterializedViewsRe
 }
 
 type ListMaterializedViewsResponseBody struct {
-	Count             *int32    `json:"count,omitempty" xml:"count,omitempty"`
+	// The number of items returned on the current page.
+	//
+	// example:
+	//
+	// 10
+	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
+	// The list of materialized views.
 	MaterializedViews []*string `json:"materializedViews,omitempty" xml:"materializedViews,omitempty" type:"Repeated"`
-	Total             *int32    `json:"total,omitempty" xml:"total,omitempty"`
+	// The total number of items.
+	//
+	// example:
+	//
+	// 20
+	Total *int32 `json:"total,omitempty" xml:"total,omitempty"`
 }
 
 func (s ListMaterializedViewsResponseBody) String() string {
@@ -22082,13 +26759,13 @@ type ListMaxComputeExportsRequest struct {
 	//
 	// my-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The position from which to start the query. The default value is 0.
+	// The starting line of the query. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of entries to return. The default value is 10.
+	// The number of entries to return. Default value: 10.
 	//
 	// example:
 	//
@@ -22120,15 +26797,15 @@ func (s *ListMaxComputeExportsRequest) SetSize(v int32) *ListMaxComputeExportsRe
 }
 
 type ListMaxComputeExportsResponseBody struct {
-	// The number of MaxCompute delivery tasks that are returned.
+	// The number of MaxCompute data shipping jobs returned.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The list of MaxCompute delivery tasks.
+	// The list of MaxCompute data shipping jobs.
 	Results []*MaxComputeExport `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of MaxCompute delivery tasks in the project.
+	// The total number of MaxCompute data shipping jobs in the specified project.
 	//
 	// example:
 	//
@@ -22525,15 +27202,19 @@ func (s *ListNextResourceRecordResponse) SetBody(v *ListNextResourceRecordRespon
 }
 
 type ListOSSExportsRequest struct {
-	// The number of entries to return. The default value is 10.
+	// The name of the Logstore.
+	//
+	// example:
+	//
+	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The line number from which to start the query. The default value is 0.
+	// The starting row for the query. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of jobs to return. The default value is 10.
+	// The number of entries to return. Default value: 10.
 	//
 	// example:
 	//
@@ -22565,15 +27246,15 @@ func (s *ListOSSExportsRequest) SetSize(v int32) *ListOSSExportsRequest {
 }
 
 type ListOSSExportsResponseBody struct {
-	// The number of OSS shipping jobs returned.
+	// The number of OSS data shipping jobs listed.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The list of OSS shipping jobs.
+	// The list of OSS data shipping jobs.
 	Results []*OSSExport `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of OSS shipping jobs in the project.
+	// The total number of OSS data shipping jobs under the specified project.
 	//
 	// example:
 	//
@@ -22640,7 +27321,7 @@ type ListOSSHDFSExportsRequest struct {
 	//
 	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The line from which to start the query. Default value: 0.
+	// The starting row of the query. Default value: 0.
 	//
 	// example:
 	//
@@ -22678,15 +27359,15 @@ func (s *ListOSSHDFSExportsRequest) SetSize(v int32) *ListOSSHDFSExportsRequest 
 }
 
 type ListOSSHDFSExportsResponseBody struct {
-	// The number of OSS-HDFS export tasks returned in the current response.
+	// The number of OSS-HDFS data shipping jobs listed.
 	//
 	// example:
 	//
 	// 2
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The list of OSS-HDFS export tasks.
+	// The list of OSS-HDFS data shipping jobs.
 	Results []*OSSExport `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of OSS-HDFS export tasks in the project.
+	// The total number of OSS-HDFS data shipping jobs in the specified project.
 	//
 	// example:
 	//
@@ -22747,14 +27428,19 @@ func (s *ListOSSHDFSExportsResponse) SetBody(v *ListOSSHDFSExportsResponseBody) 
 }
 
 type ListOSSIngestionsRequest struct {
+	// The name of the Logstore.
+	//
+	// example:
+	//
+	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The number of entries to skip for pagination. The default value is 0.
+	// The starting row of the query. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The maximum number of OSS import tasks to return in a single request.
+	// The number of entries to return. Default value: 10.
 	//
 	// example:
 	//
@@ -22786,15 +27472,15 @@ func (s *ListOSSIngestionsRequest) SetSize(v int32) *ListOSSIngestionsRequest {
 }
 
 type ListOSSIngestionsResponseBody struct {
-	// The number of OSS import tasks returned in this response.
+	// The number of OSS import jobs returned.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// A list of OSS import tasks.
+	// The list of OSS import jobs.
 	Results []*OSSIngestion `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of OSS import tasks in the Project.
+	// The total number of OSS import jobs in the specified project.
 	//
 	// example:
 	//
@@ -22855,19 +27541,19 @@ func (s *ListOSSIngestionsResponse) SetBody(v *ListOSSIngestionsResponseBody) *L
 }
 
 type ListProjectRequest struct {
-	// The project description, used for filtering.
+	// The description of the project, used for filtering.
 	//
 	// example:
 	//
 	// abc
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether to retrieve the project quota information.
+	// Specifies whether to obtain the quota information of the project.
 	//
 	// example:
 	//
 	// false
 	FetchQuota *bool `json:"fetchQuota,omitempty" xml:"fetchQuota,omitempty"`
-	// The line from which the query starts. Default value: 0.
+	// The starting row for the query. Default value: 0.
 	//
 	// example:
 	//
@@ -22879,13 +27565,13 @@ type ListProjectRequest struct {
 	//
 	// ali-test-project
 	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-aekzf******sxby
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The number of entries per page in a paged query. Default value: 100. A maximum of 500 project entries can be returned.
+	// The number of entries to return on each page for a paged query. Default value: 100. A maximum of 500 projects can be returned.
 	//
 	// example:
 	//
@@ -23201,13 +27887,13 @@ type ListS3IngestionsRequest struct {
 	//
 	// test
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The starting position of the results to return. The default value is 0.
+	// The offset of the returned results in the entire centralized data storage. Default value: 0.
 	//
 	// example:
 	//
 	// 0
 	Offset *int32 `json:"offset,omitempty" xml:"offset,omitempty"`
-	// The number of rows per page for a paged query.
+	// The number of rows per page set in the Settings for paging during a paged query.
 	//
 	// example:
 	//
@@ -23245,9 +27931,9 @@ type ListS3IngestionsResponseBody struct {
 	//
 	// 3
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The details of the task configurations.
+	// The detailed task configurations.
 	Results []*S3Ingestion `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of entries that match the query.
+	// The total number of tasks that meet the query conditions.
 	//
 	// example:
 	//
@@ -23420,7 +28106,7 @@ type ListScheduledSQLsRequest struct {
 	//
 	// ali-test-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The start row of the query. Default value: 0.
+	// The starting row for the query. Default value: 0.
 	//
 	// example:
 	//
@@ -23458,15 +28144,15 @@ func (s *ListScheduledSQLsRequest) SetSize(v int64) *ListScheduledSQLsRequest {
 }
 
 type ListScheduledSQLsResponseBody struct {
-	// The number of scheduled query jobs returned in the current response.
+	// The number of scheduled SQL jobs returned in the current response.
 	//
 	// example:
 	//
 	// 10
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The list of scheduled query jobs.
+	// The list of scheduled SQL jobs.
 	Results []*ScheduledSQL `json:"results,omitempty" xml:"results,omitempty" type:"Repeated"`
-	// The total number of scheduled query jobs in the project.
+	// The total number of scheduled SQL jobs in the project.
 	//
 	// example:
 	//
@@ -23551,6 +28237,214 @@ func (s *ListShardsResponse) SetStatusCode(v int32) *ListShardsResponse {
 }
 
 func (s *ListShardsResponse) SetBody(v []*Shard) *ListShardsResponse {
+	s.Body = v
+	return s
+}
+
+type ListSourceModelsRequest struct {
+	// The start position of the query.
+	//
+	// example:
+	//
+	// 0
+	Offset *int64 `json:"offset,omitempty" xml:"offset,omitempty"`
+	// The filter keyword for the project name. It is case-insensitive and matches substrings. Passing the full name also yields a match. If not specified, the results are not filtered by project name.
+	//
+	// example:
+	//
+	// example-project
+	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
+	// The region ID used for exact filtering.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The number of SourceModels to return per page. Valid values: 1 to 500.
+	//
+	// example:
+	//
+	// 100
+	Size *int64 `json:"size,omitempty" xml:"size,omitempty"`
+}
+
+func (s ListSourceModelsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSourceModelsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListSourceModelsRequest) SetOffset(v int64) *ListSourceModelsRequest {
+	s.Offset = &v
+	return s
+}
+
+func (s *ListSourceModelsRequest) SetProjectName(v string) *ListSourceModelsRequest {
+	s.ProjectName = &v
+	return s
+}
+
+func (s *ListSourceModelsRequest) SetRegionId(v string) *ListSourceModelsRequest {
+	s.RegionId = &v
+	return s
+}
+
+func (s *ListSourceModelsRequest) SetSize(v int64) *ListSourceModelsRequest {
+	s.Size = &v
+	return s
+}
+
+type ListSourceModelsResponseBody struct {
+	// The number of SourceModels returned in this request.
+	//
+	// example:
+	//
+	// 3
+	Count *int64 `json:"count,omitempty" xml:"count,omitempty"`
+	// The list of models on the current page, sorted in descending order by last modified time. If no matching results are found or the page number is out of bounds, an empty array [] is returned.
+	SourceModels []*ListSourceModelsResponseBodySourceModels `json:"sourceModels,omitempty" xml:"sourceModels,omitempty" type:"Repeated"`
+	// The total number of SourceModels that meet the query conditions.
+	//
+	// example:
+	//
+	// 3
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty"`
+}
+
+func (s ListSourceModelsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSourceModelsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListSourceModelsResponseBody) SetCount(v int64) *ListSourceModelsResponseBody {
+	s.Count = &v
+	return s
+}
+
+func (s *ListSourceModelsResponseBody) SetSourceModels(v []*ListSourceModelsResponseBodySourceModels) *ListSourceModelsResponseBody {
+	s.SourceModels = v
+	return s
+}
+
+func (s *ListSourceModelsResponseBody) SetTotal(v int64) *ListSourceModelsResponseBody {
+	s.Total = &v
+	return s
+}
+
+type ListSourceModelsResponseBodySourceModels struct {
+	// The creation time of the SourceModel. It is a UNIX timestamp in seconds.
+	//
+	// example:
+	//
+	// 1786083942
+	CreateTime *int64 `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The last modified time of the SourceModel. It is a UNIX timestamp in seconds.
+	//
+	// example:
+	//
+	// 1786087542
+	LastModifyTime *int64 `json:"lastModifyTime,omitempty" xml:"lastModifyTime,omitempty"`
+	// The basic information of the project.
+	Project *ListSourceModelsResponseBodySourceModelsProject `json:"project,omitempty" xml:"project,omitempty" type:"Struct"`
+}
+
+func (s ListSourceModelsResponseBodySourceModels) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSourceModelsResponseBodySourceModels) GoString() string {
+	return s.String()
+}
+
+func (s *ListSourceModelsResponseBodySourceModels) SetCreateTime(v int64) *ListSourceModelsResponseBodySourceModels {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *ListSourceModelsResponseBodySourceModels) SetLastModifyTime(v int64) *ListSourceModelsResponseBodySourceModels {
+	s.LastModifyTime = &v
+	return s
+}
+
+func (s *ListSourceModelsResponseBodySourceModels) SetProject(v *ListSourceModelsResponseBodySourceModelsProject) *ListSourceModelsResponseBodySourceModels {
+	s.Project = v
+	return s
+}
+
+type ListSourceModelsResponseBodySourceModelsProject struct {
+	// The description of the project.
+	//
+	// example:
+	//
+	// production logs
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The name of the project.
+	//
+	// example:
+	//
+	// example-project
+	ProjectName *string `json:"projectName,omitempty" xml:"projectName,omitempty"`
+	// The region ID of the project.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+}
+
+func (s ListSourceModelsResponseBodySourceModelsProject) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSourceModelsResponseBodySourceModelsProject) GoString() string {
+	return s.String()
+}
+
+func (s *ListSourceModelsResponseBodySourceModelsProject) SetDescription(v string) *ListSourceModelsResponseBodySourceModelsProject {
+	s.Description = &v
+	return s
+}
+
+func (s *ListSourceModelsResponseBodySourceModelsProject) SetProjectName(v string) *ListSourceModelsResponseBodySourceModelsProject {
+	s.ProjectName = &v
+	return s
+}
+
+func (s *ListSourceModelsResponseBodySourceModelsProject) SetRegionId(v string) *ListSourceModelsResponseBodySourceModelsProject {
+	s.RegionId = &v
+	return s
+}
+
+type ListSourceModelsResponse struct {
+	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListSourceModelsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListSourceModelsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListSourceModelsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListSourceModelsResponse) SetHeaders(v map[string]*string) *ListSourceModelsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListSourceModelsResponse) SetStatusCode(v int32) *ListSourceModelsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListSourceModelsResponse) SetBody(v *ListSourceModelsResponseBody) *ListSourceModelsResponse {
 	s.Body = v
 	return s
 }
@@ -23730,7 +28624,7 @@ func (s *ListTagResourcesRequest) SetTags(v []*ListTagResourcesRequestTags) *Lis
 }
 
 type ListTagResourcesRequestTags struct {
-	// The key of the tag that you want to use to filter resources. For example, if you set the key to `"test-key"`, only resources to which the key is added are returned.\\`\\`
+	// The key of the tag that you want to use to filter resources. For example, if you set the key to `"test-key"`, only resources to which the key is added are returned.\`\`
 	//
 	// This parameter is required.
 	//
@@ -23930,6 +28824,437 @@ func (s *ListTagResourcesResponse) SetBody(v *ListTagResourcesResponseBody) *Lis
 	return s
 }
 
+type ListThreadsRequest struct {
+	// The list of filter conditions. You can filter threads by key-value pairs in the thread `attributes`, or by `title`, `status`, `workspace`, or `project`. Multiple conditions are combined with the logical AND operator.
+	Filter []*ListThreadsRequestFilter `json:"filter,omitempty" xml:"filter,omitempty" type:"Repeated"`
+	// Specifies whether to include threads that are automatically created by missions.
+	//
+	// example:
+	//
+	// false
+	IncludeMission *bool `json:"includeMission,omitempty" xml:"includeMission,omitempty"`
+	// The maximum number of threads to return per page. Maximum value: 200.
+	//
+	// example:
+	//
+	// 20
+	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The pagination cursor. Pass the nextToken value returned in the previous response to retrieve the next page. You do not need to specify this parameter for the first query.
+	//
+	// example:
+	//
+	// e81493d42a7d212810e0ac****
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// Filters threads by status. The valid values are the same as the status values in the response, such as active.
+	//
+	// example:
+	//
+	// active
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// Filters threads by thread ID. Use this parameter to query a specific thread.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+}
+
+func (s ListThreadsRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListThreadsRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListThreadsRequest) SetFilter(v []*ListThreadsRequestFilter) *ListThreadsRequest {
+	s.Filter = v
+	return s
+}
+
+func (s *ListThreadsRequest) SetIncludeMission(v bool) *ListThreadsRequest {
+	s.IncludeMission = &v
+	return s
+}
+
+func (s *ListThreadsRequest) SetMaxResults(v int64) *ListThreadsRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListThreadsRequest) SetNextToken(v string) *ListThreadsRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListThreadsRequest) SetStatus(v string) *ListThreadsRequest {
+	s.Status = &v
+	return s
+}
+
+func (s *ListThreadsRequest) SetThreadId(v string) *ListThreadsRequest {
+	s.ThreadId = &v
+	return s
+}
+
+type ListThreadsRequestFilter struct {
+	// The name of the filter field or the property key in `attributes`.
+	//
+	// example:
+	//
+	// contextModel
+	Key *string `json:"key,omitempty" xml:"key,omitempty"`
+	// The value to match for the filter.
+	//
+	// example:
+	//
+	// my-context-model
+	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+}
+
+func (s ListThreadsRequestFilter) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListThreadsRequestFilter) GoString() string {
+	return s.String()
+}
+
+func (s *ListThreadsRequestFilter) SetKey(v string) *ListThreadsRequestFilter {
+	s.Key = &v
+	return s
+}
+
+func (s *ListThreadsRequestFilter) SetValue(v string) *ListThreadsRequestFilter {
+	s.Value = &v
+	return s
+}
+
+type ListThreadsShrinkRequest struct {
+	// The list of filter conditions. You can filter threads by key-value pairs in the thread `attributes`, or by `title`, `status`, `workspace`, or `project`. Multiple conditions are combined with the logical AND operator.
+	FilterShrink *string `json:"filter,omitempty" xml:"filter,omitempty"`
+	// Specifies whether to include threads that are automatically created by missions.
+	//
+	// example:
+	//
+	// false
+	IncludeMission *bool `json:"includeMission,omitempty" xml:"includeMission,omitempty"`
+	// The maximum number of threads to return per page. Maximum value: 200.
+	//
+	// example:
+	//
+	// 20
+	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The pagination cursor. Pass the nextToken value returned in the previous response to retrieve the next page. You do not need to specify this parameter for the first query.
+	//
+	// example:
+	//
+	// e81493d42a7d212810e0ac****
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// Filters threads by status. The valid values are the same as the status values in the response, such as active.
+	//
+	// example:
+	//
+	// active
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// Filters threads by thread ID. Use this parameter to query a specific thread.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+}
+
+func (s ListThreadsShrinkRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListThreadsShrinkRequest) GoString() string {
+	return s.String()
+}
+
+func (s *ListThreadsShrinkRequest) SetFilterShrink(v string) *ListThreadsShrinkRequest {
+	s.FilterShrink = &v
+	return s
+}
+
+func (s *ListThreadsShrinkRequest) SetIncludeMission(v bool) *ListThreadsShrinkRequest {
+	s.IncludeMission = &v
+	return s
+}
+
+func (s *ListThreadsShrinkRequest) SetMaxResults(v int64) *ListThreadsShrinkRequest {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListThreadsShrinkRequest) SetNextToken(v string) *ListThreadsShrinkRequest {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListThreadsShrinkRequest) SetStatus(v string) *ListThreadsShrinkRequest {
+	s.Status = &v
+	return s
+}
+
+func (s *ListThreadsShrinkRequest) SetThreadId(v string) *ListThreadsShrinkRequest {
+	s.ThreadId = &v
+	return s
+}
+
+type ListThreadsResponseBody struct {
+	// The actual number of threads returned per page in the current query. This value is the same as the maxResults value in the request.
+	//
+	// example:
+	//
+	// 20
+	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
+	// The pagination cursor for the next page. This field is not returned if no more results are available.
+	//
+	// example:
+	//
+	// e81493d42a7d212810e0ac****
+	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
+	// The ID of the request. You can use this ID to locate the call during troubleshooting.
+	//
+	// example:
+	//
+	// 5B0A6B60BB6EE39764D458B5
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// A reserved field for compatibility. This field is usually not returned. To obtain the thread list, read the threads field.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+	// The list of threads returned in the current response. The list contains up to maxResults threads. If no threads meet the conditions, an empty array is returned.
+	Threads []*ListThreadsResponseBodyThreads `json:"threads,omitempty" xml:"threads,omitempty" type:"Repeated"`
+	// The total number of threads that meet the filter conditions.
+	//
+	// example:
+	//
+	// 12
+	Total *int64 `json:"total,omitempty" xml:"total,omitempty"`
+}
+
+func (s ListThreadsResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListThreadsResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ListThreadsResponseBody) SetMaxResults(v int64) *ListThreadsResponseBody {
+	s.MaxResults = &v
+	return s
+}
+
+func (s *ListThreadsResponseBody) SetNextToken(v string) *ListThreadsResponseBody {
+	s.NextToken = &v
+	return s
+}
+
+func (s *ListThreadsResponseBody) SetRequestId(v string) *ListThreadsResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ListThreadsResponseBody) SetThreadId(v string) *ListThreadsResponseBody {
+	s.ThreadId = &v
+	return s
+}
+
+func (s *ListThreadsResponseBody) SetThreads(v []*ListThreadsResponseBodyThreads) *ListThreadsResponseBody {
+	s.Threads = v
+	return s
+}
+
+func (s *ListThreadsResponseBody) SetTotal(v int64) *ListThreadsResponseBody {
+	s.Total = &v
+	return s
+}
+
+type ListThreadsResponseBodyThreads struct {
+	// The custom attributes of the thread. Both keys and values are strings.
+	//
+	// example:
+	//
+	// {"date":"2026-08"}
+	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
+	// The time when the thread was created. The time is in the ISO 8601 format with a time zone.
+	//
+	// example:
+	//
+	// 2026-08-14T10:00:03+08:00
+	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
+	// The status of the thread. Valid values: active (the conversation can be continued), archived (the thread is archived), suspended (the thread is paused and waiting for additional input), failed (the execution failed), and cancelled (the thread is cancelled).
+	//
+	// example:
+	//
+	// active
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The ID of the thread. You can use this ID to initiate a conversation, or query, modify, or delete the thread.
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+	// The title of the thread. The title is generated by the service based on the conversation content. You can modify the title by calling UpdateThread.
+	//
+	// example:
+	//
+	// Troubleshooting abnormal order volume
+	Title *string `json:"title,omitempty" xml:"title,omitempty"`
+	// The time when the thread was last updated. The format is the same as createTime.
+	//
+	// example:
+	//
+	// 2026-08-14T11:20:35+08:00
+	UpdateTime *string `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
+	// The context variables of the thread.
+	Variables *ListThreadsResponseBodyThreadsVariables `json:"variables,omitempty" xml:"variables,omitempty" type:"Struct"`
+	// The version number of the thread. This number indicates the sequence in which the thread was modified.
+	//
+	// example:
+	//
+	// 3
+	Version *int64 `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s ListThreadsResponseBodyThreads) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListThreadsResponseBodyThreads) GoString() string {
+	return s.String()
+}
+
+func (s *ListThreadsResponseBodyThreads) SetAttributes(v map[string]*string) *ListThreadsResponseBodyThreads {
+	s.Attributes = v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreads) SetCreateTime(v string) *ListThreadsResponseBodyThreads {
+	s.CreateTime = &v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreads) SetStatus(v string) *ListThreadsResponseBodyThreads {
+	s.Status = &v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreads) SetThreadId(v string) *ListThreadsResponseBodyThreads {
+	s.ThreadId = &v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreads) SetTitle(v string) *ListThreadsResponseBodyThreads {
+	s.Title = &v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreads) SetUpdateTime(v string) *ListThreadsResponseBodyThreads {
+	s.UpdateTime = &v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreads) SetVariables(v *ListThreadsResponseBodyThreadsVariables) *ListThreadsResponseBodyThreads {
+	s.Variables = v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreads) SetVersion(v int64) *ListThreadsResponseBodyThreads {
+	s.Version = &v
+	return s
+}
+
+type ListThreadsResponseBodyThreadsVariables struct {
+	// The name of the Simple Log Service project associated with the thread.
+	//
+	// example:
+	//
+	// etl-dev
+	Project *string `json:"project,omitempty" xml:"project,omitempty"`
+	// The name of the workspace associated with the thread.
+	//
+	// example:
+	//
+	// order-workspace
+	Workspace *string `json:"workspace,omitempty" xml:"workspace,omitempty"`
+}
+
+func (s ListThreadsResponseBodyThreadsVariables) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListThreadsResponseBodyThreadsVariables) GoString() string {
+	return s.String()
+}
+
+func (s *ListThreadsResponseBodyThreadsVariables) SetProject(v string) *ListThreadsResponseBodyThreadsVariables {
+	s.Project = &v
+	return s
+}
+
+func (s *ListThreadsResponseBodyThreadsVariables) SetWorkspace(v string) *ListThreadsResponseBodyThreadsVariables {
+	s.Workspace = &v
+	return s
+}
+
+type ListThreadsResponse struct {
+	Headers    map[string]*string       `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                   `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *ListThreadsResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s ListThreadsResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s ListThreadsResponse) GoString() string {
+	return s.String()
+}
+
+func (s *ListThreadsResponse) SetHeaders(v map[string]*string) *ListThreadsResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *ListThreadsResponse) SetStatusCode(v int32) *ListThreadsResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *ListThreadsResponse) SetBody(v *ListThreadsResponseBody) *ListThreadsResponse {
+	s.Body = v
+	return s
+}
+
+type MergeShardRequest struct {
+	// The number of shards to merge. Valid values: 2 to 16. The merge operation starts from the specified shard and merges the specified number of consecutive adjacent read/write shards. If the preceding conditions are not met, an error is reported.
+	//
+	// example:
+	//
+	// 2
+	ShardCount *int32 `json:"shardCount,omitempty" xml:"shardCount,omitempty"`
+}
+
+func (s MergeShardRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s MergeShardRequest) GoString() string {
+	return s.String()
+}
+
+func (s *MergeShardRequest) SetShardCount(v int32) *MergeShardRequest {
+	s.ShardCount = &v
+	return s
+}
+
 type MergeShardResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -23984,7 +29309,7 @@ func (s *OpenSlsServiceResponse) SetStatusCode(v int32) *OpenSlsServiceResponse 
 
 type PullLogsHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The compression format of the data that the server returns. Only the lz4 format is supported.
+	// The expected compression format of the data returned by the server. The value lz4 is supported.
 	//
 	// example:
 	//
@@ -24011,7 +29336,7 @@ func (s *PullLogsHeaders) SetAcceptEncoding(v string) *PullLogsHeaders {
 }
 
 type PullLogsRequest struct {
-	// The number of LogGroups to return. The value must be an integer from 1 to 1000.
+	// The maximum number of log groups to return. Minimum value: 1. Maximum value: 1000.
 	//
 	// This parameter is required.
 	//
@@ -24019,7 +29344,7 @@ type PullLogsRequest struct {
 	//
 	// 1000
 	Count *int32 `json:"count,omitempty" xml:"count,omitempty"`
-	// The cursor that specifies the start position from which to read data.
+	// The cursor that indicates the start position from which to read data.
 	//
 	// This parameter is required.
 	//
@@ -24027,17 +29352,17 @@ type PullLogsRequest struct {
 	//
 	// MTQ0NzMyOTQwMTEwMjEzMDkwNA
 	Cursor *string `json:"cursor,omitempty" xml:"cursor,omitempty"`
-	// The cursor that specifies the end position at which to stop reading data.
+	// The end cursor that indicates the position at which to stop reading data. The data at this position is not included.
 	//
 	// example:
 	//
 	// MTU1NzA1NzQwMTEwMjEzMDkwCg
 	EndCursor *string `json:"end_cursor,omitempty" xml:"end_cursor,omitempty"`
-	// The filter statement in the Structured Process Language (SPL) syntax. For more information, see [SPL instructions](https://help.aliyun.com/document_detail/2536530.html).
+	// The filter statement in SPL syntax. For more information, see [SPL instructions](https://help.aliyun.com/document_detail/2536530.html).
 	//
 	// example:
 	//
-	// 	- | where userId=\\"123\\"
+	// 	- | where userId=\"123\"
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
 }
 
@@ -24108,6 +29433,22 @@ type PutAnnotationDataRequest struct {
 	// The data struct.
 	MlDataParam *MLDataParam `json:"mlDataParam,omitempty" xml:"mlDataParam,omitempty"`
 	// The raw log data.
+	//
+	// example:
+	//
+	// [
+	//
+	//         {
+	//
+	//             "time": "1694761550",
+	//
+	//             "cnt": "45416",
+	//
+	//             "cnt2": "12454"
+	//
+	//         }
+	//
+	// ]
 	RawLog []map[string]*string `json:"rawLog,omitempty" xml:"rawLog,omitempty" type:"Repeated"`
 }
 
@@ -24154,6 +29495,147 @@ func (s *PutAnnotationDataResponse) SetHeaders(v map[string]*string) *PutAnnotat
 
 func (s *PutAnnotationDataResponse) SetStatusCode(v int32) *PutAnnotationDataResponse {
 	s.StatusCode = &v
+	return s
+}
+
+type PutCnameRequest struct {
+	// The HTTPS certificate configuration object. If this parameter is not passed, no certificate is managed for new bindings, and the original certificate configuration is retained for existing domain names.
+	CertificateConfiguration *PutCnameRequestCertificateConfiguration `json:"certificateConfiguration,omitempty" xml:"certificateConfiguration,omitempty" type:"Struct"`
+	// The custom domain name to be bound or whose certificate configuration is to be updated. Only standard lowercase ASCII domain names are supported. Uppercase letters and trailing dots (`.`) are not supported.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// logs.example.com
+	Domain *string `json:"domain,omitempty" xml:"domain,omitempty"`
+}
+
+func (s PutCnameRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PutCnameRequest) GoString() string {
+	return s.String()
+}
+
+func (s *PutCnameRequest) SetCertificateConfiguration(v *PutCnameRequestCertificateConfiguration) *PutCnameRequest {
+	s.CertificateConfiguration = v
+	return s
+}
+
+func (s *PutCnameRequest) SetDomain(v string) *PutCnameRequest {
+	s.Domain = &v
+	return s
+}
+
+type PutCnameRequestCertificateConfiguration struct {
+	// The unique identifier of the certificate in Alibaba Cloud Certificate Management Service. The certificate must belong to the Alibaba Cloud account where the target project resides. This parameter is mutually exclusive with `publicKey` and `privateKey`, and cannot be passed together with `deleteCertificate: true`.
+	//
+	// example:
+	//
+	// 12345678-cn-hangzhou
+	CertIdentifier *string `json:"certIdentifier,omitempty" xml:"certIdentifier,omitempty"`
+	// Specifies whether to clear the managed certificate for the current domain name and disable HTTPS. Default value: `false`. If this parameter is set to `true`, you cannot pass `certIdentifier`, `publicKey`, or `privateKey` at the same time. Valid values:
+	//
+	// - `true`: Clears the managed certificate.
+	//
+	// - `false`: Does not clear the managed certificate.
+	//
+	// example:
+	//
+	// false
+	DeleteCertificate *bool `json:"deleteCertificate,omitempty" xml:"deleteCertificate,omitempty"`
+	// The PEM-encoded, password-free private key. The size must not exceed 20 KB. This parameter must be passed in pairs with `publicKey` and is mutually exclusive with `certIdentifier` and `deleteCertificate: true`.
+	//
+	// example:
+	//
+	// -----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY-----
+	PrivateKey *string `json:"privateKey,omitempty" xml:"privateKey,omitempty"`
+	// The PEM-encoded public key certificate, which supports certificate chains. The size must not exceed 20 KB. This parameter must be passed in pairs with `privateKey` and is mutually exclusive with `certIdentifier` and `deleteCertificate: true`.
+	//
+	// example:
+	//
+	// -----BEGIN CERTIFICATE-----\nMIIE...\n-----END CERTIFICATE-----
+	PublicKey *string `json:"publicKey,omitempty" xml:"publicKey,omitempty"`
+}
+
+func (s PutCnameRequestCertificateConfiguration) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PutCnameRequestCertificateConfiguration) GoString() string {
+	return s.String()
+}
+
+func (s *PutCnameRequestCertificateConfiguration) SetCertIdentifier(v string) *PutCnameRequestCertificateConfiguration {
+	s.CertIdentifier = &v
+	return s
+}
+
+func (s *PutCnameRequestCertificateConfiguration) SetDeleteCertificate(v bool) *PutCnameRequestCertificateConfiguration {
+	s.DeleteCertificate = &v
+	return s
+}
+
+func (s *PutCnameRequestCertificateConfiguration) SetPrivateKey(v string) *PutCnameRequestCertificateConfiguration {
+	s.PrivateKey = &v
+	return s
+}
+
+func (s *PutCnameRequestCertificateConfiguration) SetPublicKey(v string) *PutCnameRequestCertificateConfiguration {
+	s.PublicKey = &v
+	return s
+}
+
+type PutCnameResponseBody struct {
+	// The unique identifier of the associated certificate in Alibaba Cloud Certificate Management Service. This parameter is returned only when the managed certificate is associated through `certIdentifier` in the current request. In other modes, an empty JSON object `{}` is returned.
+	//
+	// example:
+	//
+	// 12345678-cn-hangzhou
+	CertIdentifier *string `json:"certIdentifier,omitempty" xml:"certIdentifier,omitempty"`
+}
+
+func (s PutCnameResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PutCnameResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *PutCnameResponseBody) SetCertIdentifier(v string) *PutCnameResponseBody {
+	s.CertIdentifier = &v
+	return s
+}
+
+type PutCnameResponse struct {
+	Headers    map[string]*string    `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *PutCnameResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s PutCnameResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s PutCnameResponse) GoString() string {
+	return s.String()
+}
+
+func (s *PutCnameResponse) SetHeaders(v map[string]*string) *PutCnameResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *PutCnameResponse) SetStatusCode(v int32) *PutCnameResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *PutCnameResponse) SetBody(v *PutCnameResponseBody) *PutCnameResponse {
+	s.Body = v
 	return s
 }
 
@@ -24225,17 +29707,17 @@ func (s *PutConsumeProcessorResponse) SetStatusCode(v int32) *PutConsumeProcesso
 }
 
 type PutIngestProcessorRequest struct {
-	// The configuration of the ingest processor.
+	// The configuration details of the write processor.
 	//
 	// This parameter is required.
 	Configuration *IngestProcessorConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the ingest processor.
+	// The description of the write processor.
 	//
 	// example:
 	//
-	// Extract fields from Nginx logs using regex.
+	// Extract fields from Nginx logs by using regular expressions
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name of the ingest processor.
+	// The display name of the write processor.
 	//
 	// This parameter is required.
 	//
@@ -24292,7 +29774,7 @@ func (s *PutIngestProcessorResponse) SetStatusCode(v int32) *PutIngestProcessorR
 }
 
 type PutLogStoreConfigRequest struct {
-	// Specifies a list of header keys from which to extract the client IP address during log ingestion. Simple Log Service (SLS) searches these headers in the specified order and uses the first valid IP address that it finds. The key names are case-insensitive, but their order is significant. To use this feature, you must also enable the `appendMeta` setting for the Logstore. This setting adds the extracted IP address as a log tag.
+	// The header keys used to extract the source IP address when writing to the Logstore. The order of the keys is sensitive, but the case is insensitive. After configuration, you must enable the appendMeta feature of the Logstore to record the source public IP address for the configuration to take effect. The IP address is extracted from the request headers based on the configured keys and added to the log tags.
 	ClientIpHeaders []*string `json:"clientIpHeaders,omitempty" xml:"clientIpHeaders,omitempty" type:"Repeated"`
 }
 
@@ -24334,7 +29816,7 @@ func (s *PutLogStoreConfigResponse) SetStatusCode(v int32) *PutLogStoreConfigRes
 
 type PutLogsHeaders struct {
 	CommonHeaders map[string]*string `json:"commonHeaders,omitempty" xml:"commonHeaders,omitempty"`
-	// The compression type of the logs. Valid values: lz4 and gzip.
+	// The log compression type. Valid values: lz4 and gzip.
 	//
 	// This parameter is required.
 	//
@@ -24363,7 +29845,7 @@ func (s *PutLogsHeaders) SetXLogCompresstype(v string) *PutLogsHeaders {
 }
 
 type PutLogsRequest struct {
-	// The compressed log data in protobuf format.
+	// The compressed log data in PB format.
 	Body *LogGroup `json:"body,omitempty" xml:"body,omitempty"`
 }
 
@@ -24404,7 +29886,7 @@ func (s *PutLogsResponse) SetStatusCode(v int32) *PutLogsResponse {
 }
 
 type PutProjectPolicyRequest struct {
-	// The request parameters, which define the authorization policy.
+	// The request parameters, which specify the authorization policy.
 	//
 	// example:
 	//
@@ -24496,13 +29978,13 @@ func (s *PutProjectTransferAccelerationResponse) SetStatusCode(v int32) *PutProj
 }
 
 type PutWebtrackingRequest struct {
-	// The logs. Each element is a JSON object that indicates a log.
+	// The list of log entries. Each element is a JSON object that represents a log entry.
 	//
-	// > **Note**: The time in a log that is collected by using the web tracking feature is the time at which Simple Log Service receives the log. You do not need to configure the __time__ field for each log. If this field exists, it is overwritten by the time at which Simple Log Service receives the log.
+	// > **Note*	- The time of a log entry collected by Web Tracking is the time when the log entry reaches the server. You do not need to specify the __time__ field in each log entry. If this field exists, it is overwritten by the server with the arrival time of the log entry.
 	//
 	// This parameter is required.
 	Logs []map[string]*string `json:"__logs__,omitempty" xml:"__logs__,omitempty" type:"Repeated"`
-	// The source of the logs.
+	// The source of the log.
 	//
 	// This parameter is required.
 	//
@@ -24510,9 +29992,19 @@ type PutWebtrackingRequest struct {
 	//
 	// source
 	Source *string `json:"__source__,omitempty" xml:"__source__,omitempty"`
-	// The tags of the logs.
+	// The tags.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"tag1": "value1",
+	//
+	// 	"tag2": "value2"
+	//
+	// }
 	Tags map[string]*string `json:"__tags__,omitempty" xml:"__tags__,omitempty"`
-	// The topic of the logs.
+	// The topic of the log.
 	//
 	// example:
 	//
@@ -24568,6 +30060,162 @@ func (s *PutWebtrackingResponse) SetHeaders(v map[string]*string) *PutWebtrackin
 
 func (s *PutWebtrackingResponse) SetStatusCode(v int32) *PutWebtrackingResponse {
 	s.StatusCode = &v
+	return s
+}
+
+type QueryContextModelRequest struct {
+	// The SPL query statement. This parameter is required and cannot be an empty string. Otherwise, a 400 error is returned. It uses .umodel as the data source to query the element definitions of the model. Pipeline operations such as where, project, and limit are supported. Example: .umodel | where kind = \"log_set\" | limit 50.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// .umodel | where kind = \"log_set\" | limit 50
+	Query *string `json:"query,omitempty" xml:"query,omitempty"`
+}
+
+func (s QueryContextModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryContextModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QueryContextModelRequest) SetQuery(v string) *QueryContextModelRequest {
+	s.Query = &v
+	return s
+}
+
+type QueryContextModelResponseBody struct {
+	// The array of result rows. Each row is an array whose elements correspond one-to-one in order with the header. An empty array [] is returned if no matches are found.
+	Data [][]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	// The array of column names. The columns vary based on the projection in the SPL query. If no explicit projection is specified, the default columns are kind, metadata, schema, and spec.
+	Header []*string `json:"header,omitempty" xml:"header,omitempty" type:"Repeated"`
+}
+
+func (s QueryContextModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryContextModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QueryContextModelResponseBody) SetData(v [][]*string) *QueryContextModelResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *QueryContextModelResponseBody) SetHeader(v []*string) *QueryContextModelResponseBody {
+	s.Header = v
+	return s
+}
+
+type QueryContextModelResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QueryContextModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QueryContextModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QueryContextModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QueryContextModelResponse) SetHeaders(v map[string]*string) *QueryContextModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QueryContextModelResponse) SetStatusCode(v int32) *QueryContextModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QueryContextModelResponse) SetBody(v *QueryContextModelResponseBody) *QueryContextModelResponse {
+	s.Body = v
+	return s
+}
+
+type QuerySourceModelRequest struct {
+	// The SPL query statement. This parameter cannot be empty. The data source is fixed to .umodel, which represents all elements in the model of the current project. Use the pipe operator (|) to perform filtering, projection, and limiting. Example: .umodel | where kind = \"log_set\" | limit 50.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// .umodel | where kind = \"log_set\" | limit 50
+	Query *string `json:"query,omitempty" xml:"query,omitempty"`
+}
+
+func (s QuerySourceModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySourceModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySourceModelRequest) SetQuery(v string) *QuerySourceModelRequest {
+	s.Query = &v
+	return s
+}
+
+type QuerySourceModelResponseBody struct {
+	// The data rows in the query result. If no data is matched, an empty array [] is returned.
+	Data [][]*string `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
+	// The column names matched by this query. The order corresponds one-to-one with the values in each data row. If no results are found, an empty array [] is returned.
+	Header []*string `json:"header,omitempty" xml:"header,omitempty" type:"Repeated"`
+}
+
+func (s QuerySourceModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySourceModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySourceModelResponseBody) SetData(v [][]*string) *QuerySourceModelResponseBody {
+	s.Data = v
+	return s
+}
+
+func (s *QuerySourceModelResponseBody) SetHeader(v []*string) *QuerySourceModelResponseBody {
+	s.Header = v
+	return s
+}
+
+type QuerySourceModelResponse struct {
+	Headers    map[string]*string            `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                        `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *QuerySourceModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s QuerySourceModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s QuerySourceModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *QuerySourceModelResponse) SetHeaders(v map[string]*string) *QuerySourceModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *QuerySourceModelResponse) SetStatusCode(v int32) *QuerySourceModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *QuerySourceModelResponse) SetBody(v *QuerySourceModelResponseBody) *QuerySourceModelResponse {
+	s.Body = v
 	return s
 }
 
@@ -24655,6 +30303,86 @@ func (s *RefreshTokenResponse) SetStatusCode(v int32) *RefreshTokenResponse {
 }
 
 func (s *RefreshTokenResponse) SetBody(v *RefreshTokenResponseBody) *RefreshTokenResponse {
+	s.Body = v
+	return s
+}
+
+type RegenerateSourceModelRequest struct {
+	// The generation language. Valid values: zh_cn and en_us. Default value: zh_cn. This value is not inherited from the creation request and must be specified for each regeneration.
+	//
+	// example:
+	//
+	// zh_cn
+	Language *string `json:"language,omitempty" xml:"language,omitempty"`
+	// The list of Logstore names used for modeling. If this parameter is omitted or an empty array is specified, all Logstores in the project are used for modeling.
+	Logstores []*string `json:"logstores,omitempty" xml:"logstores,omitempty" type:"Repeated"`
+}
+
+func (s RegenerateSourceModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RegenerateSourceModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *RegenerateSourceModelRequest) SetLanguage(v string) *RegenerateSourceModelRequest {
+	s.Language = &v
+	return s
+}
+
+func (s *RegenerateSourceModelRequest) SetLogstores(v []*string) *RegenerateSourceModelRequest {
+	s.Logstores = v
+	return s
+}
+
+type RegenerateSourceModelResponseBody struct {
+	// The status of the operation. If the request is accepted, success is returned. Regeneration is an asynchronous process. A success response only indicates that the task has been submitted. To check whether the model is ready, call GetSourceModelStatus.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s RegenerateSourceModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RegenerateSourceModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *RegenerateSourceModelResponseBody) SetStatus(v string) *RegenerateSourceModelResponseBody {
+	s.Status = &v
+	return s
+}
+
+type RegenerateSourceModelResponse struct {
+	Headers    map[string]*string                 `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *RegenerateSourceModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s RegenerateSourceModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s RegenerateSourceModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *RegenerateSourceModelResponse) SetHeaders(v map[string]*string) *RegenerateSourceModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *RegenerateSourceModelResponse) SetStatusCode(v int32) *RegenerateSourceModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *RegenerateSourceModelResponse) SetBody(v *RegenerateSourceModelResponseBody) *RegenerateSourceModelResponse {
 	s.Body = v
 	return s
 }
@@ -25164,7 +30892,7 @@ func (s *SubmitAsyncSqlHeaders) SetAcceptEncoding(v string) *SubmitAsyncSqlHeade
 }
 
 type SubmitAsyncSqlRequest struct {
-	// The format of the response parameters. The value is \\`protobuf\\`.
+	// The format of the response parameters. The value is \`protobuf\`.
 	Body *SubmitAsyncSqlParams `json:"body,omitempty" xml:"body,omitempty"`
 }
 
@@ -25333,41 +31061,41 @@ func (s *TagResourcesResponse) SetStatusCode(v int32) *TagResourcesResponse {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to unbind all tags. Default value: false. Valid values:
+	// Specifies whether to remove all tags. Default value: false. Valid values:
 	//
-	// - false: unbinds only the tags that match the value of tags.
+	// - false: removes only the tags specified in the tags list.
 	//
-	// - true: unbinds all tags that are bound to the resource.
+	// - true: removes all tags that are bound to the resource.
 	//
 	// example:
 	//
 	// false
 	All *bool `json:"all,omitempty" xml:"all,omitempty"`
-	// The resource IDs. Each time you call this operation, you can unbind tags only from a single resource. Therefore, you can enter only one resource ID.
+	// The list of resource IDs. You can remove tags from only one resource at a time. Therefore, you can specify only one resource ID.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ali-test-project
+	// ["ali-test-project"]
 	ResourceId []*string `json:"resourceId,omitempty" xml:"resourceId,omitempty" type:"Repeated"`
 	// The type of the resource. Valid values:
 	//
-	// - project
+	// - project: project.
 	//
-	// - logstore
+	// - logstore: Logstore.
 	//
-	// - dashboard
+	// - dashboard: dashboard.
 	//
-	// - machinegroup
+	// - machinegroup: machine group.
 	//
-	// - logtailconfig
+	// - logtailconfig: Logtail configuration.
 	//
 	// example:
 	//
 	// project
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The tag keys. If you set all to false, only the tags that match the value of this parameter are unbound.
+	// The list of tag keys. When all is set to false, only the tags in this list are removed.
 	Tags []*string `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
 }
 
@@ -25423,7 +31151,17 @@ func (s *UntagResourcesResponse) SetStatusCode(v int32) *UntagResourcesResponse 
 }
 
 type UpdateAgentInstanceConfigRequest struct {
-	// The attributes that specify the scope of the process-level configuration.
+	// The process-level configuration ownership.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 	// The default configurations.
 	//
@@ -25433,7 +31171,7 @@ type UpdateAgentInstanceConfigRequest struct {
 	//
 	// {}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
-	// The configurations for the canary release environment.
+	// The grayscale configurations.
 	GrayConfigs []*AgentInstanceConfigGrayConfigs `json:"grayConfigs,omitempty" xml:"grayConfigs,omitempty" type:"Repeated"`
 }
 
@@ -25461,7 +31199,17 @@ func (s *UpdateAgentInstanceConfigRequest) SetGrayConfigs(v []*AgentInstanceConf
 }
 
 type UpdateAgentInstanceConfigShrinkRequest struct {
-	// The attributes that specify the scope of the process-level configuration.
+	// The process-level configuration ownership.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"workspace": "test-workspace",
+	//
+	// 	"service": "test-service"
+	//
+	// }
 	AttributesShrink *string `json:"attributes,omitempty" xml:"attributes,omitempty"`
 	// The default configurations.
 	//
@@ -25471,7 +31219,7 @@ type UpdateAgentInstanceConfigShrinkRequest struct {
 	//
 	// {}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
-	// The configurations for the canary release environment.
+	// The grayscale configurations.
 	GrayConfigs []*AgentInstanceConfigGrayConfigs `json:"grayConfigs,omitempty" xml:"grayConfigs,omitempty" type:"Repeated"`
 }
 
@@ -25598,7 +31346,7 @@ func (s *UpdateAlertResponse) SetStatusCode(v int32) *UpdateAlertResponse {
 }
 
 type UpdateAnnotationDataSetRequest struct {
-	// The request body.
+	// The request struct for the dataset.
 	Body *MLDataSetParam `json:"body,omitempty" xml:"body,omitempty"`
 }
 
@@ -25639,7 +31387,7 @@ func (s *UpdateAnnotationDataSetResponse) SetStatusCode(v int32) *UpdateAnnotati
 }
 
 type UpdateAnnotationLabelRequest struct {
-	// The struct of the label table.
+	// The tag table struct in the request.
 	Body *MLLabelParam `json:"body,omitempty" xml:"body,omitempty"`
 }
 
@@ -25680,7 +31428,7 @@ func (s *UpdateAnnotationLabelResponse) SetStatusCode(v int32) *UpdateAnnotation
 }
 
 type UpdateApiKeyRequest struct {
-	// The list of Logstores to which data can be written.
+	// The list of Logstores that allow write operations.
 	AllowedStores []*string `json:"allowedStores,omitempty" xml:"allowedStores,omitempty" type:"Repeated"`
 	// The description.
 	//
@@ -25732,17 +31480,25 @@ func (s *UpdateApiKeyResponse) SetStatusCode(v int32) *UpdateApiKeyResponse {
 }
 
 type UpdateAzureBlobIngestionRequest struct {
-	// The updated configuration for the Azure Blob ingestion task.
+	// The Azure Blob ingestion configuration.
 	//
 	// This parameter is required.
 	Configuration *AzureBlobIngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The updated description for the Azure Blob ingestion task.
+	// The description of the task.
+	//
+	// example:
+	//
+	// test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The updated display name for the Azure Blob ingestion task.
+	// The display name of the Azure Blob task.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// my-azure-blob-job
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The updated ingestion schedule.
+	// The scheduling type. This parameter is not required by default.
 	Schedule *Schedule `json:"schedule,omitempty" xml:"schedule,omitempty"`
 }
 
@@ -25898,10 +31654,157 @@ func (s *UpdateConsumerGroupResponse) SetStatusCode(v int32) *UpdateConsumerGrou
 	return s
 }
 
+type UpdateContextModelRequest struct {
+	// The model description. If this field is not passed, the original value is retained.
+	//
+	// example:
+	//
+	// End-to-end coverage from order creation to payment
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name. The maximum length is 256 characters, and Chinese characters are supported. **If this field is not passed, the original value is retained**. If an empty string is explicitly passed, the field is cleared.
+	//
+	// example:
+	//
+	// Order analysis model
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The referenced sources. The keys are project names, so the same project does not appear repeatedly. The values are arrays of selected Logstore names under the project. The structure is exactly the same as that used during creation: `["*"]` indicates all Logstores under the project. Otherwise, it is a list of exact Logstore names. Empty arrays `[]`, mixing `["*"]` with specific names, and names containing `*` are all rejected with a 400 error. **If this field is not passed, the original value is retained*	- because this operation is a partial update and only modifies the passed fields. **Unlike creation, passing an empty object `{}` is rejected with a 400 error**. To unbind all sources, delete the model and recreate it. Effective time: After a project or Logstore is **added**, the content is usually updated within a few seconds. After a project or Logstore is **removed**, the previously synchronized elements are retained for a period of time and cleaned up by automatic periodic synchronization. During this period, they can still be queried.
+	//
+	// example:
+	//
+	// {"cn-hangzhou-app-logs": ["*"], "cn-hangzhou-order-logs": ["accesslog", "errorlog"]}
+	Sources map[string][]*string `json:"sources,omitempty" xml:"sources,omitempty"`
+}
+
+func (s UpdateContextModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateContextModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateContextModelRequest) SetDescription(v string) *UpdateContextModelRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateContextModelRequest) SetDisplayName(v string) *UpdateContextModelRequest {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *UpdateContextModelRequest) SetSources(v map[string][]*string) *UpdateContextModelRequest {
+	s.Sources = v
+	return s
+}
+
+type UpdateContextModelResponseBody struct {
+	// The updated model description. The maximum length is 1,024 characters. If the description field is not passed in this request, the original value is returned. If the field is cleared, an empty string "" is returned.
+	//
+	// example:
+	//
+	// End-to-end coverage from order creation to payment
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The updated display name. If the displayName field is not passed in this request, the original value is returned. If the field is not set, an empty string "" is returned.
+	//
+	// example:
+	//
+	// Order analysis model
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The identifier of the context model, which is the same as the name in the request path. The identifier is unique under the same Alibaba Cloud account and cannot be modified after creation.
+	//
+	// example:
+	//
+	// orders
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The updated sources referenced by the model. The structure is the same as that in the request. If the sources field is not passed in this request, the original value is returned. If no sources are referenced, an empty object `{}` is returned.
+	//
+	// example:
+	//
+	// {"cn-hangzhou-app-logs": ["*"], "cn-hangzhou-order-logs": ["accesslog", "errorlog"]}
+	Sources map[string][]*string `json:"sources,omitempty" xml:"sources,omitempty"`
+	// The time when the model was last updated. The time is in RFC 3339 UTC format, such as 2026-07-09T05:33:37Z. This field is updated after the display name, description, or sources are modified.
+	//
+	// example:
+	//
+	// 2026-07-09T05:33:37Z
+	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+}
+
+func (s UpdateContextModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateContextModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateContextModelResponseBody) SetDescription(v string) *UpdateContextModelResponseBody {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateContextModelResponseBody) SetDisplayName(v string) *UpdateContextModelResponseBody {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *UpdateContextModelResponseBody) SetName(v string) *UpdateContextModelResponseBody {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateContextModelResponseBody) SetSources(v map[string][]*string) *UpdateContextModelResponseBody {
+	s.Sources = v
+	return s
+}
+
+func (s *UpdateContextModelResponseBody) SetUpdatedAt(v string) *UpdateContextModelResponseBody {
+	s.UpdatedAt = &v
+	return s
+}
+
+type UpdateContextModelResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateContextModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateContextModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateContextModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateContextModelResponse) SetHeaders(v map[string]*string) *UpdateContextModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateContextModelResponse) SetStatusCode(v int32) *UpdateContextModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateContextModelResponse) SetBody(v *UpdateContextModelResponseBody) *UpdateContextModelResponse {
+	s.Body = v
+	return s
+}
+
 type UpdateDashboardRequest struct {
 	// The attribute values of the dashboard.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"key": "yyy"
+	//
+	// }
 	Attribute map[string]*string `json:"attribute,omitempty" xml:"attribute,omitempty"`
-	// The charts on the dashboard.
+	// The charts included in the dashboard.
 	//
 	// This parameter is required.
 	Charts []*Chart `json:"charts,omitempty" xml:"charts,omitempty" type:"Repeated"`
@@ -25982,6 +31885,207 @@ func (s *UpdateDashboardResponse) SetHeaders(v map[string]*string) *UpdateDashbo
 
 func (s *UpdateDashboardResponse) SetStatusCode(v int32) *UpdateDashboardResponse {
 	s.StatusCode = &v
+	return s
+}
+
+type UpdateDataAgentRequest struct {
+	// The list of names of context models associated with the DataAgent. This parameter is required and must contain at least one context model. The update performs a full replacement. The list submitted in this request becomes the complete set of associations after the update.
+	//
+	// This parameter is required.
+	ContextModels []*string `json:"contextModels,omitempty" xml:"contextModels,omitempty" type:"Repeated"`
+	// The description of the DataAgent. It is used to describe its scope of responsibilities and applicable scenarios. It is only for display and search purposes and does not affect runtime behavior. If this parameter is not passed or an empty string is passed, the description is cleared. The keyword parameter in the list operation performs a fuzzy match with this description.
+	//
+	// example:
+	//
+	// Analyzes order and revenue-related logs and outputs daily summary reports
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The display name, which can be up to 256 characters in length and can contain Chinese characters. **This operation performs a full replacement: omitting this field is equivalent to passing an empty string, which clears the existing display name**. To retain the existing display name, submit it together with its original value.
+	//
+	// example:
+	//
+	// Order analysis assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The ARN of the RAM role assumed by DataAgent to access resources in your account. The format is acs:ram::&lt;Alibaba Cloud account ID&gt;:role/&lt;role name&gt;. This parameter is required. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission on this role. Otherwise, a 401 error is returned.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// acs:ram::123456789012****:role/sls-dataagent-role
+	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
+	// The system prompt of the DataAgent. It is used to set its role positioning, capability boundaries, and response style. If this parameter is not passed or an empty string is passed, the system prompt is cleared.
+	//
+	// example:
+	//
+	// You are a data analysis assistant in the order domain. Only answer questions related to orders and revenue. When uncertain, explain the reason instead of guessing
+	SystemPrompt *string `json:"systemPrompt,omitempty" xml:"systemPrompt,omitempty"`
+}
+
+func (s UpdateDataAgentRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateDataAgentRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateDataAgentRequest) SetContextModels(v []*string) *UpdateDataAgentRequest {
+	s.ContextModels = v
+	return s
+}
+
+func (s *UpdateDataAgentRequest) SetDescription(v string) *UpdateDataAgentRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateDataAgentRequest) SetDisplayName(v string) *UpdateDataAgentRequest {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *UpdateDataAgentRequest) SetRoleArn(v string) *UpdateDataAgentRequest {
+	s.RoleArn = &v
+	return s
+}
+
+func (s *UpdateDataAgentRequest) SetSystemPrompt(v string) *UpdateDataAgentRequest {
+	s.SystemPrompt = &v
+	return s
+}
+
+type UpdateDataAgentResponseBody struct {
+	// The list of names of context models associated with the DataAgent after the update.
+	ContextModels []*string `json:"contextModels,omitempty" xml:"contextModels,omitempty" type:"Repeated"`
+	// The creation time in ISO 8601 format in the UTC time zone, accurate to seconds.
+	//
+	// example:
+	//
+	// 2026-08-14T10:00:03Z
+	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
+	// The updated description of the DataAgent. An empty string is returned if it is not set.
+	//
+	// example:
+	//
+	// Analyzes order and revenue-related logs and outputs daily summary reports
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The updated display name. An empty string `""` is returned if it is not set (it is not backfilled with `name`). When displaying, fall back to `displayName || name`.
+	//
+	// example:
+	//
+	// Order analysis assistant
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// The name of the DataAgent, which is the same as the name passed in the request path.
+	//
+	// example:
+	//
+	// order-analysis-agent
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The ARN of the RAM role assumed by the DataAgent after the update. The format is acs:ram::123456789012****:role/<role name>.
+	//
+	// example:
+	//
+	// acs:ram::123456789012****:role/sls-dataagent-role
+	RoleArn *string `json:"roleArn,omitempty" xml:"roleArn,omitempty"`
+	// The updated system prompt. An empty string is returned if it is not set.
+	//
+	// example:
+	//
+	// You are a data analysis assistant in the order domain. Only answer questions related to orders and revenue. When uncertain, explain the reason instead of guessing
+	SystemPrompt *string `json:"systemPrompt,omitempty" xml:"systemPrompt,omitempty"`
+	// The time when this update takes effect. The format is the same as createdAt.
+	//
+	// example:
+	//
+	// 2026-08-14T11:20:35Z
+	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+	// The ID of the Alibaba Cloud account to which the DataAgent belongs.
+	//
+	// example:
+	//
+	// 123456789012****
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+}
+
+func (s UpdateDataAgentResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateDataAgentResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateDataAgentResponseBody) SetContextModels(v []*string) *UpdateDataAgentResponseBody {
+	s.ContextModels = v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetCreatedAt(v string) *UpdateDataAgentResponseBody {
+	s.CreatedAt = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetDescription(v string) *UpdateDataAgentResponseBody {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetDisplayName(v string) *UpdateDataAgentResponseBody {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetName(v string) *UpdateDataAgentResponseBody {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetRoleArn(v string) *UpdateDataAgentResponseBody {
+	s.RoleArn = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetSystemPrompt(v string) *UpdateDataAgentResponseBody {
+	s.SystemPrompt = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetUpdatedAt(v string) *UpdateDataAgentResponseBody {
+	s.UpdatedAt = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponseBody) SetUserId(v string) *UpdateDataAgentResponseBody {
+	s.UserId = &v
+	return s
+}
+
+type UpdateDataAgentResponse struct {
+	Headers    map[string]*string           `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                       `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateDataAgentResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateDataAgentResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateDataAgentResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateDataAgentResponse) SetHeaders(v map[string]*string) *UpdateDataAgentResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateDataAgentResponse) SetStatusCode(v int32) *UpdateDataAgentResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateDataAgentResponse) SetBody(v *UpdateDataAgentResponseBody) *UpdateDataAgentResponse {
+	s.Body = v
 	return s
 }
 
@@ -26127,23 +32231,23 @@ func (s *UpdateElasticsearchIngestionResponse) SetStatusCode(v int32) *UpdateEla
 }
 
 type UpdateGCSIngestionRequest struct {
-	// The configuration of the ingestion task.
+	// The GCS ingestion configuration.
 	//
 	// This parameter is required.
 	Configuration *GCSIngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the ingestion task.
+	// The description of the GCS ingestion job.
 	//
 	// example:
 	//
-	// Gcs import
+	// GCS ingestion
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name of the ingestion task.
+	// The display name of the GCS ingestion job.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Gcs import
+	// GCS ingestion
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 }
 
@@ -26494,7 +32598,9 @@ func (s *UpdateLogStoreResponse) SetStatusCode(v int32) *UpdateLogStoreResponse 
 }
 
 type UpdateLogStoreEncryptionRequest struct {
-	// Specifies whether to enable the encryption feature. After you update the encryption configuration of the Logstore, you can modify only the enable parameter in subsequent update requests. You cannot modify the encryptType or userCmkInfo parameters.
+	// Specifies whether to enable log encryption.
+	//
+	// After the encryption configuration is updated, subsequent update requests only allow you to change whether log encryption is enabled. You cannot modify the encryptType and userCmkInfo parameters.
 	//
 	// This parameter is required.
 	//
@@ -26502,13 +32608,13 @@ type UpdateLogStoreEncryptionRequest struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The encryption algorithm. Valid values: default, m4, sm4_ecb, sm4_cbc, sm4_gcm, aes_ecb, aes_cbc, aes_cfb, aes_ofb, and aes_gcm.
+	// The encryption algorithm type. Valid values: default, m4, sm4_ecb, sm4_cbc, sm4_gcm, aes_ecb, aes_cbc, aes_cfb, aes_ofb, and aes_gcm.
 	//
 	// example:
 	//
 	// default
 	EncryptType *string `json:"encryptType,omitempty" xml:"encryptType,omitempty"`
-	// Optional. If you use a BYOK key to encrypt logs, you must specify this parameter. If you use the service key of Simple Log Service to encrypt logs, you do not need to specify this parameter.
+	// Optional. Specify this parameter when you use Bring Your Own Key (BYOK) for encryption. You do not need to specify this parameter when you use the service key provided by Simple Log Service for encryption.
 	UserCmkInfo *UpdateLogStoreEncryptionRequestUserCmkInfo `json:"userCmkInfo,omitempty" xml:"userCmkInfo,omitempty" type:"Struct"`
 }
 
@@ -26536,7 +32642,7 @@ func (s *UpdateLogStoreEncryptionRequest) SetUserCmkInfo(v *UpdateLogStoreEncryp
 }
 
 type UpdateLogStoreEncryptionRequestUserCmkInfo struct {
-	// The ID of the CMK to which the BYOK key belongs. You can create a CMK in KMS. The CMK must be in the same region as the endpoint of Simple Log Service.
+	// The ID of the CMK for BYOK. You can create a CMK in KMS. The region of the CMK must be the same as the endpoint of Simple Log Service.
 	//
 	// example:
 	//
@@ -26548,7 +32654,7 @@ type UpdateLogStoreEncryptionRequestUserCmkInfo struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The Alibaba Cloud Resource Name (ARN) of the Resource Access Management (RAM) role.The value is in the acs:ram::12344\\*\\*\\*:role/xxxxx format. To use a BYOK key to encrypt logs, you must create a RAM role and grant the AliyunKMSReadOnlyAccess and AliyunKMSCryptoUserAccess permissions to the RAM role. You must grant the API caller the PassRole permission on the RAM role.
+	// The ARN of the RAM role. Format: acs:ram::12344***:role/xxxxx. To use BYOK encryption, you must create a RAM role and grant the AliyunKMSReadOnlyAccess and AliyunKMSCryptoUserAccess permissions to the role. You must also grant the PassRole permission on the RAM role to the API caller.
 	//
 	// example:
 	//
@@ -26603,7 +32709,7 @@ func (s *UpdateLogStoreEncryptionResponse) SetStatusCode(v int32) *UpdateLogStor
 }
 
 type UpdateLogStoreMeteringModeRequest struct {
-	// The billing mode. Valid values: ChargeByFunction and ChargeByDataIngest. Default value: ChargeByFunction. The value ChargeByFunction specifies the pay-by-feature billing mode. The value ChargeByDataIngest specifies the pay-by-ingested-data billing mode.
+	// The metering mode. ChargeByFunction is the default metering mode, and ChargeByDataIngest is the traffic mode.
 	//
 	// This parameter is required.
 	//
@@ -26650,7 +32756,7 @@ func (s *UpdateLogStoreMeteringModeResponse) SetStatusCode(v int32) *UpdateLogSt
 }
 
 type UpdateLogStoreProcessorRequest struct {
-	// The name of the ingest processor.
+	// The identifier of the write processor.
 	//
 	// This parameter is required.
 	//
@@ -26697,11 +32803,11 @@ func (s *UpdateLogStoreProcessorResponse) SetStatusCode(v int32) *UpdateLogStore
 }
 
 type UpdateLoggingRequest struct {
-	// The configurations of service logs.
+	// The list of service log configurations.
 	//
 	// This parameter is required.
 	LoggingDetails []*UpdateLoggingRequestLoggingDetails `json:"loggingDetails,omitempty" xml:"loggingDetails,omitempty" type:"Repeated"`
-	// The name of the project to which you want to save service logs.
+	// The name of the project where service logs are stored.
 	//
 	// This parameter is required.
 	//
@@ -26730,7 +32836,7 @@ func (s *UpdateLoggingRequest) SetLoggingProject(v string) *UpdateLoggingRequest
 }
 
 type UpdateLoggingRequestLoggingDetails struct {
-	// The name of the Logstore to which you want to save service logs.
+	// The name of the Logstore where this type of service log is stored.
 	//
 	// This parameter is required.
 	//
@@ -26738,23 +32844,23 @@ type UpdateLoggingRequestLoggingDetails struct {
 	//
 	// my-logstore
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The type of service logs. Valid values:
+	// The type of the service log. Valid values:
 	//
-	// - consumergroup_log: the consumption delay logs of consumer groups.
+	// - consumergroup_log: consumer group latency log
 	//
-	// - logtail_alarm: the alert logs of Logtail.
+	// - logtail_alarm: consumer group latency log
 	//
-	// - operation_log: the operation logs.
+	// - operation_log: Operation logs
 	//
-	// - logtail_profile: the collection logs of Logtail.
+	// - logtail_profile: Logtail collection log
 	//
-	// - metering: the metering logs.
+	// - metering: metering log
 	//
-	// - logtail_status: the status logs of Logtail.
+	// - logtail_status: Logtail status log
 	//
-	// - scheduledsqlalert: the operational logs of Scheduled SQL jobs.
+	// - scheduled_sql_alert: Scheduled SQL job operational log
 	//
-	// - etl_alert: the operational logs of data transformation jobs.
+	// - etl_alert: data transformation job operational log
 	//
 	// This parameter is required.
 	//
@@ -26954,17 +33060,25 @@ func (s *UpdateLogsResponse) SetBody(v *UpdateLogsResponseBody) *UpdateLogsRespo
 }
 
 type UpdateLogtailPipelineConfigRequest struct {
-	// The list of aggregator plug-ins.
+	// The list of aggregator plugins.
 	//
-	// 	Notice:
+	// 	Notice: Valid only when extended processing plugins are used. A maximum of one aggregator plugin is allowed.
 	//
-	// This parameter is valid only when you use an extension processing plug-in. You can use a maximum of one aggregator plug-in.
+	// example:
+	//
+	// [
+	//
+	//     {
+	//
+	//       "type": "aggregator_context"
+	//
+	//     }
+	//
+	// ]
 	Aggregators []map[string]interface{} `json:"aggregators,omitempty" xml:"aggregators,omitempty" type:"Repeated"`
 	// The name of the configuration.
 	//
-	// 	Notice:
-	//
-	// The name must be the same as the value of the configName parameter in the request path.
+	// 	Notice: Must be consistent with the outer configName parameter.
 	//
 	// This parameter is required.
 	//
@@ -26972,55 +33086,60 @@ type UpdateLogtailPipelineConfigRequest struct {
 	//
 	// test-config
 	ConfigName *string `json:"configName,omitempty" xml:"configName,omitempty"`
-	// The list of output plug-ins.
+	// The list of output plugins.
 	//
-	// 	Notice:
-	//
-	// Currently, you can add only one SLS output plug-in.
+	// 	Notice: Currently, only one Simple Log Service output plugin is allowed.
 	//
 	// This parameter is required.
 	Flushers []map[string]interface{} `json:"flushers,omitempty" xml:"flushers,omitempty" type:"Repeated"`
 	// The global configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "topicType": "filepath",
+	//
+	//     "topicFormat": "/var/log/(.*).log",
+	//
+	//     "enableTimestampNanosecond": false
+	//
+	//   }
 	Global map[string]interface{} `json:"global,omitempty" xml:"global,omitempty"`
-	// The list of input plug-ins.
+	// The list of input plugins.
 	//
-	// 	Notice:
-	//
-	// Currently, you can configure only one input plug-in.
+	// 	Notice: Currently, only one input plugin can be configured.
 	//
 	// This parameter is required.
 	Inputs []map[string]interface{} `json:"inputs,omitempty" xml:"inputs,omitempty" type:"Repeated"`
-	// A sample log. Multiple logs are supported.
+	// The log sample. Multiple logs are supported.
 	//
 	// example:
 	//
 	// 2022-06-14 11:13:29.796 | DEBUG    | __main__:<module>:1 - hello world
 	LogSample *string `json:"logSample,omitempty" xml:"logSample,omitempty"`
-	// The list of processing plug-ins.
+	// The list of processing plugins.
 	//
-	// > Processing plug-ins are classified into native processing plug-ins and extension processing plug-ins. For more information, see [Processing plug-ins](https://help.aliyun.com/document_detail/64957.html).
+	// > Processing plugins are divided into native processing plugins and extended processing plugins. For more information, refer to [Processing plugins](https://help.aliyun.com/document_detail/64957.html).
 	//
 	// 	Notice:
 	//
-	// > - Native plug-ins can be used only to collect text logs.
+	// > - Native plugins can only be used to collect text logs.
 	//
-	// >
+	// > - Adding native plugins and extended plugins at the same time is not supported.
 	//
-	// > - You cannot add native plug-ins and extension plug-ins at the same time.
+	// > - When using native plugins, the following requirements must be met:
 	//
-	// >
+	// >   - The first processing plugin must be a regex parsing plugin, delimiter mode parsing plugin, JSON parsing plugin, NGINX mode parsing plugin, Apache mode parsing plugin, or IIS mode parsing plugin.
 	//
-	// > - When you use native plug-ins, the following requirements must be met:
-	//
-	// >
-	//
-	// >   - The first processing plug-in must be a regular expression-based parsing plug-in, a separator-based parsing plug-in, a JSON-based parsing plug-in, an NGINX-based parsing plug-in, an Apache-based parsing plug-in, or an IIS-based parsing plug-in.
-	//
-	// >
-	//
-	// >   - After the first processing plug-in, you can add only one time parsing plug-in, one filter plug-in, and multiple data masking plug-ins.
+	// >   - Only one time parsing plugin, one filtering plugin, and multiple desensitization plugins are allowed after the first processing plugin.
 	Processors []map[string]interface{} `json:"processors,omitempty" xml:"processors,omitempty" type:"Repeated"`
-	Task       map[string]interface{}   `json:"task,omitempty" xml:"task,omitempty"`
+	// The task configuration.
+	//
+	// example:
+	//
+	// {"taskId":"xxxxxxxxx"}
+	Task map[string]interface{} `json:"task,omitempty" xml:"task,omitempty"`
 }
 
 func (s UpdateLogtailPipelineConfigRequest) String() string {
@@ -27095,7 +33214,7 @@ func (s *UpdateLogtailPipelineConfigResponse) SetStatusCode(v int32) *UpdateLogt
 }
 
 type UpdateMachineGroupRequest struct {
-	// The attribute of the machine group. This parameter is empty by default.
+	// The attributes of the machine group. Default value: empty.
 	GroupAttribute *UpdateMachineGroupRequestGroupAttribute `json:"groupAttribute,omitempty" xml:"groupAttribute,omitempty" type:"Struct"`
 	// The name of the machine group.
 	//
@@ -27113,9 +33232,9 @@ type UpdateMachineGroupRequest struct {
 	GroupType *string `json:"groupType,omitempty" xml:"groupType,omitempty"`
 	// The identifier type of the machine group. Valid values:
 	//
-	// - ip: The machine group uses IP addresses as identifiers.
+	// - ip: IP-based machine group.
 	//
-	// - userdefined: The machine group uses custom identifiers.
+	// - userdefined: custom identifier-based machine group.
 	//
 	// This parameter is required.
 	//
@@ -27123,17 +33242,17 @@ type UpdateMachineGroupRequest struct {
 	//
 	// userdefined
 	MachineIdentifyType *string `json:"machineIdentifyType,omitempty" xml:"machineIdentifyType,omitempty"`
-	// The identifiers of the machines in the machine group.
+	// The identifier information of the machine group.
 	//
-	// - If you set machineIdentifyType to ip, enter the IP addresses of the machines.
+	// - If machineIdentifyType is set to ip, specify the IP addresses of the servers.
 	//
-	// - If you set machineIdentifyType to userdefined, enter a custom identifier.
+	// - If machineIdentifyType is set to userdefined, specify the custom identifiers.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [uu_id_1，uu_id_2]
+	// ["uu_id_1","uu_id_2"]
 	MachineList []*string `json:"machineList,omitempty" xml:"machineList,omitempty" type:"Repeated"`
 }
 
@@ -27171,13 +33290,13 @@ func (s *UpdateMachineGroupRequest) SetMachineList(v []*string) *UpdateMachineGr
 }
 
 type UpdateMachineGroupRequestGroupAttribute struct {
-	// The identifier of the external management system on which the machine group depends. This parameter is empty by default.
+	// The identifier of the external management system on which the machine group depends. Default value: empty.
 	//
 	// example:
 	//
 	// testgroup2
 	ExternalName *string `json:"externalName,omitempty" xml:"externalName,omitempty"`
-	// The topic of the machine group. This parameter is empty by default.
+	// The topic of the machine group. Default value: empty.
 	//
 	// example:
 	//
@@ -27227,13 +33346,13 @@ func (s *UpdateMachineGroupResponse) SetStatusCode(v int32) *UpdateMachineGroupR
 }
 
 type UpdateMachineGroupMachineRequest struct {
-	// The operation on the machine. Valid values: add and delete. A value of add specifies to add the machine to the machine group. A value of delete specifies to remove the machine from the machine group.
+	// The action to perform. Valid values:
 	//
 	// example:
 	//
 	// add
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The machines to be added or removed.
+	// The request struct. The list of machines to add or remove.
 	//
 	// This parameter is required.
 	Body []*string `json:"body,omitempty" xml:"body,omitempty" type:"Repeated"`
@@ -27281,13 +33400,29 @@ func (s *UpdateMachineGroupMachineResponse) SetStatusCode(v int32) *UpdateMachin
 }
 
 type UpdateMaterializedViewRequest struct {
-	// The refresh interval of the materialized view, in minutes.
+	// The aggregation interval for the results of the materialized view, in minutes.
+	//
+	// example:
+	//
+	// 10
 	AggIntervalMins *int32 `json:"aggIntervalMins,omitempty" xml:"aggIntervalMins,omitempty"`
-	// Specifies whether to automatically refresh the materialized view.
+	// Specifies whether to enable the materialized view.
+	//
+	// example:
+	//
+	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The new SQL query for the materialized view. Updating the query rebuilds the view.
+	// The original SQL query statement executed by the materialized view.
+	//
+	// example:
+	//
+	// 	- | select count(*) from log
 	OriginalSql *string `json:"originalSql,omitempty" xml:"originalSql,omitempty"`
-	// The data retention period (TTL) of the materialized view, in days.
+	// The retention period, in days.
+	//
+	// example:
+	//
+	// 30
 	Ttl *int32 `json:"ttl,omitempty" xml:"ttl,omitempty"`
 }
 
@@ -27343,17 +33478,17 @@ func (s *UpdateMaterializedViewResponse) SetStatusCode(v int32) *UpdateMateriali
 }
 
 type UpdateMaxComputeExportRequest struct {
-	// The setting of the MaxCompute data shipping job.
+	// The job configuration.
 	//
 	// This parameter is required.
 	Configuration *MaxComputeExportConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the MaxCompute data shipping job.
+	// The job description.
 	//
 	// example:
 	//
 	// Update MaxCompute delivery task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name of the MaxCompute data shipping job.
+	// The display name of the job.
 	//
 	// This parameter is required.
 	//
@@ -27410,6 +33545,15 @@ func (s *UpdateMaxComputeExportResponse) SetStatusCode(v int32) *UpdateMaxComput
 }
 
 type UpdateMetricStoreRequest struct {
+	// Specifies whether to record public IP addresses. Default value: false.
+	//
+	// - true: Records public IP addresses.
+	//
+	// - false: Does not record public IP addresses.
+	//
+	// example:
+	//
+	// false
 	AppendMeta *bool `json:"appendMeta,omitempty" xml:"appendMeta,omitempty"`
 	// Specifies whether to enable automatic sharding.
 	//
@@ -27417,11 +33561,41 @@ type UpdateMetricStoreRequest struct {
 	//
 	// true
 	AutoSplit *bool `json:"autoSplit,omitempty" xml:"autoSplit,omitempty"`
-	// The retention period of data in the hot storage layer. Unit: days.
+	// The data encryption configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	// 	"enable": "true",
+	//
+	// 	"encryptType": "default",
+	//
+	// 	"userCmkInfo": {
+	//
+	// 		"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+	//
+	// 		"arn": "acs:ram::13234:role/logsource",
+	//
+	// 		"regionId": "cn-hangzhou"
+	//
+	// 	}
+	//
+	// }
+	EncryptConf *UpdateMetricStoreRequestEncryptConf `json:"encryptConf,omitempty" xml:"encryptConf,omitempty" type:"Struct"`
+	// Data retention period of data in the hot tier of the Logstore. Unit: days. Valid values: 7 to 3000. The minimum retention period is 7 days. After data retention period of data in the hot tier expires, the data is moved to the infrequent access (IA) tier. For more information, see [Intelligent tiering](https://help.aliyun.com/document_detail/308645.html).
+	//
+	// example:
+	//
+	// 60
 	HotTtl *int32 `json:"hot_ttl,omitempty" xml:"hot_ttl,omitempty"`
-	// The retention period for the IA storage class. Unit: days.
+	// The retention period of data in the infrequent access (IA) tier. Unit: days. No minimum retention period is required. Data is moved to the archive tier after it is stored in the IA tier for at least 30 days.
+	//
+	// example:
+	//
+	// 30
 	InfrequentAccessTTL *int32 `json:"infrequentAccessTTL,omitempty" xml:"infrequentAccessTTL,omitempty"`
-	// The maximum number of shards for automatic sharding. This parameter is valid only when autoSplit is set to true.
+	// The maximum number of shards for automatic sharding. This parameter takes effect only when autoSplit is set to true.
 	//
 	// example:
 	//
@@ -27432,7 +33606,8 @@ type UpdateMetricStoreRequest struct {
 	// example:
 	//
 	// standard
-	Mode           *string         `json:"mode,omitempty" xml:"mode,omitempty"`
+	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
+	// The hash write configuration.
 	ShardingPolicy *ShardingPolicy `json:"shardingPolicy,omitempty" xml:"shardingPolicy,omitempty"`
 	// The data retention period. Unit: days.
 	//
@@ -27457,6 +33632,11 @@ func (s *UpdateMetricStoreRequest) SetAppendMeta(v bool) *UpdateMetricStoreReque
 
 func (s *UpdateMetricStoreRequest) SetAutoSplit(v bool) *UpdateMetricStoreRequest {
 	s.AutoSplit = &v
+	return s
+}
+
+func (s *UpdateMetricStoreRequest) SetEncryptConf(v *UpdateMetricStoreRequestEncryptConf) *UpdateMetricStoreRequest {
+	s.EncryptConf = v
 	return s
 }
 
@@ -27490,6 +33670,102 @@ func (s *UpdateMetricStoreRequest) SetTtl(v int32) *UpdateMetricStoreRequest {
 	return s
 }
 
+type UpdateMetricStoreRequestEncryptConf struct {
+	// Specifies whether to enable data encryption.
+	//
+	// example:
+	//
+	// true
+	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
+	// The encryption algorithm.
+	//
+	// example:
+	//
+	// default
+	EncryptType *string `json:"encryptType,omitempty" xml:"encryptType,omitempty"`
+	// The Bring Your Own Key (BYOK) configuration. If this parameter is not configured, the service key of Simple Log Service is used.
+	//
+	// example:
+	//
+	// {
+	//
+	// 		"cmkKeyId": "f5136b95-2420-ab31-xxxxxxxxx",
+	//
+	// 		"arn": "acs:ram::13234:role/logsource",
+	//
+	// 		"regionId": "cn-hangzhou"
+	//
+	// }
+	UserCmkInfo *UpdateMetricStoreRequestEncryptConfUserCmkInfo `json:"userCmkInfo,omitempty" xml:"userCmkInfo,omitempty" type:"Struct"`
+}
+
+func (s UpdateMetricStoreRequestEncryptConf) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateMetricStoreRequestEncryptConf) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateMetricStoreRequestEncryptConf) SetEnable(v bool) *UpdateMetricStoreRequestEncryptConf {
+	s.Enable = &v
+	return s
+}
+
+func (s *UpdateMetricStoreRequestEncryptConf) SetEncryptType(v string) *UpdateMetricStoreRequestEncryptConf {
+	s.EncryptType = &v
+	return s
+}
+
+func (s *UpdateMetricStoreRequestEncryptConf) SetUserCmkInfo(v *UpdateMetricStoreRequestEncryptConfUserCmkInfo) *UpdateMetricStoreRequestEncryptConf {
+	s.UserCmkInfo = v
+	return s
+}
+
+type UpdateMetricStoreRequestEncryptConfUserCmkInfo struct {
+	// The ARN of the RAM role.
+	//
+	// example:
+	//
+	// acs:ram::13234:role/logsource
+	Arn *string `json:"arn,omitempty" xml:"arn,omitempty"`
+	// The key ID of the customer master key (CMK).
+	//
+	// example:
+	//
+	// f5136b95-2420-ab31-xxxxxxxxx
+	CmkKeyId *string `json:"cmkKeyId,omitempty" xml:"cmkKeyId,omitempty"`
+	// The region where the customer master key (CMK) resides.
+	//
+	// example:
+	//
+	// cn-hangzhou
+	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+}
+
+func (s UpdateMetricStoreRequestEncryptConfUserCmkInfo) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateMetricStoreRequestEncryptConfUserCmkInfo) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateMetricStoreRequestEncryptConfUserCmkInfo) SetArn(v string) *UpdateMetricStoreRequestEncryptConfUserCmkInfo {
+	s.Arn = &v
+	return s
+}
+
+func (s *UpdateMetricStoreRequestEncryptConfUserCmkInfo) SetCmkKeyId(v string) *UpdateMetricStoreRequestEncryptConfUserCmkInfo {
+	s.CmkKeyId = &v
+	return s
+}
+
+func (s *UpdateMetricStoreRequestEncryptConfUserCmkInfo) SetRegionId(v string) *UpdateMetricStoreRequestEncryptConfUserCmkInfo {
+	s.RegionId = &v
+	return s
+}
+
 type UpdateMetricStoreResponse struct {
 	Headers    map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	StatusCode *int32             `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
@@ -27514,11 +33790,7 @@ func (s *UpdateMetricStoreResponse) SetStatusCode(v int32) *UpdateMetricStoreRes
 }
 
 type UpdateMetricStoreMeteringModeRequest struct {
-	// The billing mode to switch to. Valid values:
-	//
-	// - ChargeByFunction: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html).
-	//
-	// - ChargeByDataIngest: [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
+	// The billing method to switch to. ChargeByFunction indicates [pay-by-feature](https://help.aliyun.com/document_detail/48220.html), and ChargeByDataIngest indicates [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
 	//
 	// This parameter is required.
 	//
@@ -27565,7 +33837,7 @@ func (s *UpdateMetricStoreMeteringModeResponse) SetStatusCode(v int32) *UpdateMe
 }
 
 type UpdateMetricStoreProcessorRequest struct {
-	// The identifier of the ingest processor.
+	// The ID of the write processor.
 	//
 	// This parameter is required.
 	//
@@ -27612,13 +33884,13 @@ func (s *UpdateMetricStoreProcessorResponse) SetStatusCode(v int32) *UpdateMetri
 }
 
 type UpdateOSSExportRequest struct {
-	// The configuration details of the job.
+	// The job configuration.
 	Configuration *OSSExportConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the job.
+	// The job description.
 	//
 	// example:
 	//
-	// Update OSS delivery task
+	// Update OSS data shipping job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the job.
 	//
@@ -27675,15 +33947,15 @@ func (s *UpdateOSSExportResponse) SetStatusCode(v int32) *UpdateOSSExportRespons
 }
 
 type UpdateOSSHDFSExportRequest struct {
-	// The configuration details of the job.
+	// The job configuration.
 	//
 	// This parameter is required.
 	Configuration *OSSExportConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the job.
+	// The job description.
 	//
 	// example:
 	//
-	// Update OSS-HDFS delivery task
+	// Update the OSS-HDFS data shipping job
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the job.
 	//
@@ -27742,17 +34014,17 @@ func (s *UpdateOSSHDFSExportResponse) SetStatusCode(v int32) *UpdateOSSHDFSExpor
 }
 
 type UpdateOSSIngestionRequest struct {
-	// The configuration of the OSS import task.
+	// The OSS import configuration.
 	//
 	// This parameter is required.
 	Configuration *OSSIngestionConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the OSS import task.
+	// The description of the OSS import job.
 	//
 	// example:
 	//
 	// OSS import
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name of the OSS import task.
+	// The display name of the OSS import job.
 	//
 	// This parameter is required.
 	//
@@ -27760,7 +34032,7 @@ type UpdateOSSIngestionRequest struct {
 	//
 	// OSS import
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The schedule of the task. This parameter is optional. To run the task at a fixed time, such as 08:00 every Monday, use a cron expression.
+	// The scheduling type. You do not need to specify this parameter in most cases. If you have strict scheduling requirements, such as importing data at 08:00 every Monday, you can use a cron expression.
 	Schedule *Schedule `json:"schedule,omitempty" xml:"schedule,omitempty"`
 }
 
@@ -27823,8 +34095,13 @@ type UpdateProjectRequest struct {
 	// example:
 	//
 	// Description of my-project-test
-	Description       *string `json:"description,omitempty" xml:"description,omitempty"`
-	RecycleBinEnabled *bool   `json:"recycleBinEnabled,omitempty" xml:"recycleBinEnabled,omitempty"`
+	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// Specifies whether to enable the recycle bin.
+	//
+	// example:
+	//
+	// true
+	RecycleBinEnabled *bool `json:"recycleBinEnabled,omitempty" xml:"recycleBinEnabled,omitempty"`
 }
 
 func (s UpdateProjectRequest) String() string {
@@ -27942,7 +34219,7 @@ type UpdateSavedSearchRequest struct {
 	//
 	// example:
 	//
-	// *|select date_format(__time__-__time__%60, \\"%H:%i:%s\\") as time, COUNT(*) as pv group by time
+	// *|select date_format(__time__-__time__%60, \"%H:%i:%s\") as time, COUNT(*) as pv group by time
 	SearchQuery *string `json:"searchQuery,omitempty" xml:"searchQuery,omitempty"`
 	// The topic of the logs.
 	//
@@ -28009,17 +34286,17 @@ func (s *UpdateSavedSearchResponse) SetStatusCode(v int32) *UpdateSavedSearchRes
 }
 
 type UpdateScheduledSQLRequest struct {
-	// The task configuration.
+	// The configuration of the job.
 	//
 	// This parameter is required.
 	Configuration *ScheduledSQLConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty"`
-	// The description of the task.
+	// The description of the job.
 	//
 	// example:
 	//
 	// Update scheduled SQL task
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The display name of the task.
+	// The display name of the job.
 	//
 	// This parameter is required.
 	//
@@ -28027,7 +34304,7 @@ type UpdateScheduledSQLRequest struct {
 	//
 	// ali-test-scheduled-sql
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The scheduling configuration of the task.
+	// The scheduling configuration of the job.
 	//
 	// This parameter is required.
 	Schedule *Schedule `json:"schedule,omitempty" xml:"schedule,omitempty"`
@@ -28141,7 +34418,7 @@ func (s *UpdateSqlInstanceResponse) SetStatusCode(v int32) *UpdateSqlInstanceRes
 }
 
 type UpdateStoreViewRequest struct {
-	// The type of the storeview.
+	// The storeview type.
 	//
 	// This parameter is required.
 	//
@@ -28196,25 +34473,143 @@ func (s *UpdateStoreViewResponse) SetStatusCode(v int32) *UpdateStoreViewRespons
 	return s
 }
 
+type UpdateThreadRequest struct {
+	// The updated custom attributes of the thread. Both keys and values are strings.
+	//
+	// example:
+	//
+	// {"date":"2026-08"}
+	Attributes map[string]*string `json:"attributes,omitempty" xml:"attributes,omitempty"`
+	// The updated status of the thread. The valid values are the same as those of the status response parameter. For example, you can set this parameter to archived to archive the thread.
+	//
+	// example:
+	//
+	// archived
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The updated title of the thread.
+	//
+	// example:
+	//
+	// Order exception cause analysis
+	Title *string `json:"title,omitempty" xml:"title,omitempty"`
+}
+
+func (s UpdateThreadRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateThreadRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateThreadRequest) SetAttributes(v map[string]*string) *UpdateThreadRequest {
+	s.Attributes = v
+	return s
+}
+
+func (s *UpdateThreadRequest) SetStatus(v string) *UpdateThreadRequest {
+	s.Status = &v
+	return s
+}
+
+func (s *UpdateThreadRequest) SetTitle(v string) *UpdateThreadRequest {
+	s.Title = &v
+	return s
+}
+
+type UpdateThreadResponseBody struct {
+	// The ID of the request. You can use this ID to locate the call for troubleshooting.
+	//
+	// example:
+	//
+	// 5B0A6B60BB6EE39764D458B5
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// Id of the request
+	//
+	// example:
+	//
+	// thread-tiirv9-irwdoal8t4rm
+	ThreadId *string `json:"threadId,omitempty" xml:"threadId,omitempty"`
+	// The version number of the thread after the update.
+	//
+	// example:
+	//
+	// 4
+	Version *int64 `json:"version,omitempty" xml:"version,omitempty"`
+}
+
+func (s UpdateThreadResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateThreadResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateThreadResponseBody) SetRequestId(v string) *UpdateThreadResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *UpdateThreadResponseBody) SetThreadId(v string) *UpdateThreadResponseBody {
+	s.ThreadId = &v
+	return s
+}
+
+func (s *UpdateThreadResponseBody) SetVersion(v int64) *UpdateThreadResponseBody {
+	s.Version = &v
+	return s
+}
+
+type UpdateThreadResponse struct {
+	Headers    map[string]*string        `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                    `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpdateThreadResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpdateThreadResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpdateThreadResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateThreadResponse) SetHeaders(v map[string]*string) *UpdateThreadResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpdateThreadResponse) SetStatusCode(v int32) *UpdateThreadResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpdateThreadResponse) SetBody(v *UpdateThreadResponseBody) *UpdateThreadResponse {
+	s.Body = v
+	return s
+}
+
 type UpsertCollectionPolicyRequest struct {
-	// The configurations of centralized storage.
+	// The centralized shipping configuration.
 	CentralizeConfig *UpsertCollectionPolicyRequestCentralizeConfig `json:"centralizeConfig,omitempty" xml:"centralizeConfig,omitempty" type:"Struct"`
-	// Specifies whether to enable centralized storage. Default value: false.
+	// Specifies whether to enable centralized shipping. Default value: false.
 	//
 	// example:
 	//
 	// false
 	CentralizeEnabled *bool `json:"centralizeEnabled,omitempty" xml:"centralizeEnabled,omitempty"`
-	// The code of the log type.
+	// The log type code.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// access_log
-	DataCode   *string                                  `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
+	DataCode *string `json:"dataCode,omitempty" xml:"dataCode,omitempty"`
+	// The data configuration. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.
 	DataConfig *UpsertCollectionPolicyRequestDataConfig `json:"dataConfig,omitempty" xml:"dataConfig,omitempty" type:"Struct"`
-	// Specifies whether to enable the policy.
+	// Specifies whether to enable the feature.
 	//
 	// This parameter is required.
 	//
@@ -28222,11 +34617,11 @@ type UpsertCollectionPolicyRequest struct {
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The configurations of the policy.
+	// The collection rule configuration.
 	//
 	// This parameter is required.
 	PolicyConfig *UpsertCollectionPolicyRequestPolicyConfig `json:"policyConfig,omitempty" xml:"policyConfig,omitempty" type:"Struct"`
-	// The name must meet the following requirements:
+	// The policy name. The name must meet the following rules:
 	//
 	// - The name can contain only lowercase letters, digits, hyphens (-), and underscores (_).
 	//
@@ -28240,14 +34635,15 @@ type UpsertCollectionPolicyRequest struct {
 	//
 	// your_log_policy
 	PolicyName *string `json:"policyName,omitempty" xml:"policyName,omitempty"`
-	// The code of the service.
+	// The product code.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// oss
-	ProductCode       *string                                         `json:"productCode,omitempty" xml:"productCode,omitempty"`
+	ProductCode *string `json:"productCode,omitempty" xml:"productCode,omitempty"`
+	// The resource directory configuration. The account must have Resource Directory enabled and act as the management account or a delegated administrator.
 	ResourceDirectory *UpsertCollectionPolicyRequestResourceDirectory `json:"resourceDirectory,omitempty" xml:"resourceDirectory,omitempty" type:"Struct"`
 }
 
@@ -28305,29 +34701,29 @@ func (s *UpsertCollectionPolicyRequest) SetResourceDirectory(v *UpsertCollection
 }
 
 type UpsertCollectionPolicyRequestCentralizeConfig struct {
-	// The destination logstore for centralized storage. Make sure that the region of the destination logstore is consistent with the region specified by destRegion and the destination logstore belongs to the destination project specified by destProject.
+	// The destination Logstore for centralized shipping. The region of the Logstore must be the same as the value of destRegion, and the Logstore must belong to the destProject project.
 	//
 	// example:
 	//
 	// your-sls-logstore-in-beijing
 	DestLogstore *string `json:"destLogstore,omitempty" xml:"destLogstore,omitempty"`
-	// The destination project for centralized storage. Make sure that the region of the destination project is consistent with the region specified by destRegion.
+	// The destination project for centralized shipping. The region of the project must be the same as the value of destRegion.
 	//
 	// example:
 	//
 	// your-sls-project-in-beijing
 	DestProject *string `json:"destProject,omitempty" xml:"destProject,omitempty"`
-	// The destination region for centralized storage.
+	// The destination region for centralized shipping.
 	//
 	// example:
 	//
 	// cn-beijing
 	DestRegion *string `json:"destRegion,omitempty" xml:"destRegion,omitempty"`
-	// The data retention period for centralized storage. Unit: days. This parameter takes effect only when you use an existing logstore for centralized storage.
+	// The data retention period in days for the destination Logstore of centralized shipping. This parameter takes effect only when the destination Logstore does not exist and is created for the first time.
 	//
 	// example:
 	//
-	// your-sls-logstore-ttl
+	// 7
 	DestTTL *int32 `json:"destTTL,omitempty" xml:"destTTL,omitempty"`
 }
 
@@ -28360,6 +34756,11 @@ func (s *UpsertCollectionPolicyRequestCentralizeConfig) SetDestTTL(v int32) *Ups
 }
 
 type UpsertCollectionPolicyRequestDataConfig struct {
+	// The region to which global logs are collected. This parameter can be configured only when the log type is a global log type. For example, when productCode is sls, this parameter specifies the region to which global logs are collected during the initial configuration.
+	//
+	// example:
+	//
+	// cn-beijing
 	DataRegion *string `json:"dataRegion,omitempty" xml:"dataRegion,omitempty"`
 }
 
@@ -28377,11 +34778,11 @@ func (s *UpsertCollectionPolicyRequestDataConfig) SetDataRegion(v string) *Upser
 }
 
 type UpsertCollectionPolicyRequestPolicyConfig struct {
-	// The IDs of the instances. This parameter takes effect only when resourceMode is set to instanceMode. Logs are collected only from instances that use the specified IDs.
+	// The collection of instance IDs. This parameter takes effect only when resourceMode is set to instanceMode. Only instances whose IDs are in this collection are collected.
 	InstanceIds []*string `json:"instanceIds,omitempty" xml:"instanceIds,omitempty" type:"Repeated"`
-	// The regions of the instances. This parameter takes effect only when resourceMode is set to attributeMode. Wildcard characters are supported. If you leave this parameter empty, region-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that reside in the specified regions are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.
+	// The collection of regions to which the instances belong. This parameter takes effect only when resourceMode is set to attributeMode and supports wildcards. If this parameter is an empty array, no region-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances in the specified regions are collected. This parameter and resourceTags work together. An instance is collected only when it meets both conditions.
 	Regions []*string `json:"regions,omitempty" xml:"regions,omitempty" type:"Repeated"`
-	// The resource collection mode. Valid values: all, attributeMode, and instanceMode. The value all specifies that logs of all instances within your account are collected to the default logstore. The value attributeMode specifies that logs are collected based on the regions of instances and resource tags. The value instanceMode specifies that logs are collected based on instance IDs.
+	// The resource collection mode. If this parameter is set to all, all instances under the account are collected to the default Logstore. If this parameter is set to attributeMode, filtering is performed based on the region property and resource tags of the instances. If this parameter is set to instanceMode, filtering is performed based on the instance IDs.
 	//
 	// This parameter is required.
 	//
@@ -28389,11 +34790,11 @@ type UpsertCollectionPolicyRequestPolicyConfig struct {
 	//
 	// all
 	ResourceMode *string `json:"resourceMode,omitempty" xml:"resourceMode,omitempty"`
-	// The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If you leave this parameter empty, resource tag-based filtering is not performed. The system considers that all instances are matched. If you specify a value for this parameter, logs of instances that use the specified resource tags are collected. Logs are collected from an instance only if the resource tags and region of the instance match the specified conditions.
+	// The resource tags. This parameter takes effect only when resourceMode is set to attributeMode. If this parameter is empty, no tag-based filtering is applied, and all instances meet this filtering condition. Otherwise, only instances that match all the specified resource tags are collected. This parameter and regions work together. An instance is collected only when it meets both conditions.
 	//
 	// example:
 	//
-	// {"tag1":"value1",“tag2":"value2"}
+	// {"tag1":"value1","tag2":"value2"}
 	ResourceTags map[string]interface{} `json:"resourceTags,omitempty" xml:"resourceTags,omitempty"`
 }
 
@@ -28426,8 +34827,14 @@ func (s *UpsertCollectionPolicyRequestPolicyConfig) SetResourceTags(v map[string
 }
 
 type UpsertCollectionPolicyRequestResourceDirectory struct {
-	AccountGroupType *string   `json:"accountGroupType,omitempty" xml:"accountGroupType,omitempty"`
-	Members          []*string `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
+	// The account group type in the resource directory. Supports the all mode and the custom mode.
+	//
+	// example:
+	//
+	// all,custom
+	AccountGroupType *string `json:"accountGroupType,omitempty" xml:"accountGroupType,omitempty"`
+	// The list of member accounts when the resource directory is configured in custom mode.
+	Members []*string `json:"members,omitempty" xml:"members,omitempty" type:"Repeated"`
 }
 
 func (s UpsertCollectionPolicyRequestResourceDirectory) String() string {
@@ -28468,6 +34875,109 @@ func (s *UpsertCollectionPolicyResponse) SetHeaders(v map[string]*string) *Upser
 
 func (s *UpsertCollectionPolicyResponse) SetStatusCode(v int32) *UpsertCollectionPolicyResponse {
 	s.StatusCode = &v
+	return s
+}
+
+type UpsertContextModelRequest struct {
+	// The list of elements to be created or updated. Elements with the exact same type, domain, and name are replaced entirely rather than merged field by field. This operation only writes elements and does not delete any existing elements.
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"kind": "log_set",
+	//
+	// 	"metadata": {
+	//
+	// 		"name": "orders_log",
+	//
+	// 		"domain": "sls"
+	//
+	// 	},
+	//
+	// 	"spec": {
+	//
+	// 		"fields": [{
+	//
+	// 			"name": "order_id",
+	//
+	// 			"type": "string"
+	//
+	// 		}, {
+	//
+	// 			"name": "amount",
+	//
+	// 			"type": "double"
+	//
+	// 		}]
+	//
+	// 	}
+	//
+	// }]
+	Elements []map[string]interface{} `json:"elements,omitempty" xml:"elements,omitempty" type:"Repeated"`
+}
+
+func (s UpsertContextModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpsertContextModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpsertContextModelRequest) SetElements(v []map[string]interface{}) *UpsertContextModelRequest {
+	s.Elements = v
+	return s
+}
+
+type UpsertContextModelResponseBody struct {
+	// The status of the call result. If the write operation is successful, success is returned. A single model can contain up to 50,000 elements, and a single request can include up to 2,000 elements. If either limit is exceeded, no elements are written in the current request.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s UpsertContextModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpsertContextModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpsertContextModelResponseBody) SetStatus(v string) *UpsertContextModelResponseBody {
+	s.Status = &v
+	return s
+}
+
+type UpsertContextModelResponse struct {
+	Headers    map[string]*string              `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                          `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpsertContextModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpsertContextModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpsertContextModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpsertContextModelResponse) SetHeaders(v map[string]*string) *UpsertContextModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpsertContextModelResponse) SetStatusCode(v int32) *UpsertContextModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpsertContextModelResponse) SetBody(v *UpsertContextModelResponseBody) *UpsertContextModelResponse {
+	s.Body = v
 	return s
 }
 
@@ -28514,6 +35024,91 @@ func (s *UpsertResourceRecordResponse) SetStatusCode(v int32) *UpsertResourceRec
 	return s
 }
 
+type UpsertSourceModelRequest struct {
+	// The list of elements to create or update. Elements with the exact same type, domain, and name are replaced entirely rather than merged field by field. This operation only writes elements and does not delete any elements.
+	//
+	// example:
+	//
+	// [{
+	//
+	// 	"kind": "log_set",
+	//
+	// 	"metadata": {
+	//
+	// 		"name": "orders_log",
+	//
+	// 		"domain": "sls"
+	//
+	// 	}
+	//
+	// }]
+	Elements []map[string]interface{} `json:"elements,omitempty" xml:"elements,omitempty" type:"Repeated"`
+}
+
+func (s UpsertSourceModelRequest) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpsertSourceModelRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpsertSourceModelRequest) SetElements(v []map[string]interface{}) *UpsertSourceModelRequest {
+	s.Elements = v
+	return s
+}
+
+type UpsertSourceModelResponseBody struct {
+	// The status of the operation. If the write operation succeeds, success is returned. A single model supports up to 50,000 elements, and a single request supports up to 2,000 elements. If the limit is exceeded, no elements are written in the current request.
+	//
+	// example:
+	//
+	// success
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s UpsertSourceModelResponseBody) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpsertSourceModelResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *UpsertSourceModelResponseBody) SetStatus(v string) *UpsertSourceModelResponseBody {
+	s.Status = &v
+	return s
+}
+
+type UpsertSourceModelResponse struct {
+	Headers    map[string]*string             `json:"headers,omitempty" xml:"headers,omitempty"`
+	StatusCode *int32                         `json:"statusCode,omitempty" xml:"statusCode,omitempty"`
+	Body       *UpsertSourceModelResponseBody `json:"body,omitempty" xml:"body,omitempty"`
+}
+
+func (s UpsertSourceModelResponse) String() string {
+	return tea.Prettify(s)
+}
+
+func (s UpsertSourceModelResponse) GoString() string {
+	return s.String()
+}
+
+func (s *UpsertSourceModelResponse) SetHeaders(v map[string]*string) *UpsertSourceModelResponse {
+	s.Headers = v
+	return s
+}
+
+func (s *UpsertSourceModelResponse) SetStatusCode(v int32) *UpsertSourceModelResponse {
+	s.StatusCode = &v
+	return s
+}
+
+func (s *UpsertSourceModelResponse) SetBody(v *UpsertSourceModelResponseBody) *UpsertSourceModelResponse {
+	s.Body = v
+	return s
+}
+
 type Client struct {
 	openapi.Client
 }
@@ -28547,7 +35142,6 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 
 	client.EndpointRule = tea.String("central")
 	client.EndpointMap = map[string]*string{
-		"ap-southeast-8":        tea.String("ap-southeast-8.log.aliyuncs.com"),
 		"cn-qingdao":            tea.String("cn-qingdao.log.aliyuncs.com"),
 		"cn-beijing":            tea.String("cn-beijing.log.aliyuncs.com"),
 		"cn-zhangjiakou":        tea.String("cn-zhangjiakou.log.aliyuncs.com"),
@@ -28555,8 +35149,6 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 		"cn-wulanchabu":         tea.String("cn-wulanchabu.log.aliyuncs.com"),
 		"cn-hangzhou":           tea.String("cn-hangzhou.log.aliyuncs.com"),
 		"cn-shanghai":           tea.String("cn-shanghai.log.aliyuncs.com"),
-		"cn-nanjing":            tea.String("cn-nanjing.log.aliyuncs.com"),
-		"cn-fuzhou":             tea.String("cn-fuzhou.log.aliyuncs.com"),
 		"cn-shenzhen":           tea.String("cn-shenzhen.log.aliyuncs.com"),
 		"cn-heyuan":             tea.String("cn-heyuan.log.aliyuncs.com"),
 		"cn-guangzhou":          tea.String("cn-guangzhou.log.aliyuncs.com"),
@@ -28569,12 +35161,13 @@ func (client *Client) Init(config *openapi.Config) (_err error) {
 		"ap-southeast-5":        tea.String("ap-southeast-5.log.aliyuncs.com"),
 		"ap-southeast-6":        tea.String("ap-southeast-6.log.aliyuncs.com"),
 		"ap-southeast-7":        tea.String("ap-southeast-7.log.aliyuncs.com"),
+		"ap-southeast-8":        tea.String("ap-southeast-8.log.aliyuncs.com"),
+		"sa-east-1":             tea.String("sa-east-1.log.aliyuncs.com"),
 		"us-east-1":             tea.String("us-east-1.log.aliyuncs.com"),
 		"us-west-1":             tea.String("us-west-1.log.aliyuncs.com"),
 		"eu-west-1":             tea.String("eu-west-1.log.aliyuncs.com"),
 		"eu-central-1":          tea.String("eu-central-1.log.aliyuncs.com"),
 		"us-southeast-1":        tea.String("us-southeast-1.log.aliyuncs.com"),
-		"sa-east-1":             tea.String("sa-east-1.log.aliyuncs.com"),
 		"me-east-1":             tea.String("me-east-1.log.aliyuncs.com"),
 		"me-central-1":          tea.String("me-central-1.log.aliyuncs.com"),
 		"cn-hangzhou-finance":   tea.String("cn-hangzhou-finance.log.aliyuncs.com"),
@@ -28669,11 +35262,11 @@ func (client *Client) ApplyConfigToMachineGroup(project *string, machineGroup *s
 
 // Summary:
 //
-// Invokes an observability AI tool. Tool capabilities are continuously updated. You can call the tool list operation to retrieve the currently supported capabilities.
+// Invokes an observability AI tool. Tool capabilities are continuously updated. You can retrieve the currently supported capabilities by calling the tool list API.
 //
 // Description:
 //
-// This operation is available only at the endpoints in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param request - CallAiToolsRequest
 //
@@ -28726,11 +35319,11 @@ func (client *Client) CallAiToolsWithOptions(request *CallAiToolsRequest, header
 
 // Summary:
 //
-// Invokes an observability AI tool. Tool capabilities are continuously updated. You can call the tool list operation to retrieve the currently supported capabilities.
+// Invokes an observability AI tool. Tool capabilities are continuously updated. You can retrieve the currently supported capabilities by calling the tool list API.
 //
 // Description:
 //
-// This operation is available only at the endpoints in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param request - CallAiToolsRequest
 //
@@ -28749,7 +35342,7 @@ func (client *Client) CallAiTools(request *CallAiToolsRequest) (_result *CallAiT
 
 // Summary:
 //
-// Changes the resource group to which a resource belongs.
+// Modifies the resource group to which a project belongs.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -28805,7 +35398,7 @@ func (client *Client) ChangeResourceGroupWithOptions(project *string, request *C
 
 // Summary:
 //
-// Changes the resource group to which a resource belongs.
+// Modifies the resource group to which a project belongs.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -28824,31 +35417,31 @@ func (client *Client) ChangeResourceGroup(project *string, request *ChangeResour
 
 // Summary:
 //
-// A consumer sends a heartbeat to the server to maintain its active status.
+// Sends a consumer heartbeat to the server.
 //
 // Description:
 //
-// ### API description
+// ### Operation description
 //
-// - The Host consists of a project name and a Simple Log Service Endpoint. You must specify the project in the Host.
+// - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - A consumer sends heartbeats to the server at fixed intervals to maintain its connection. If the server does not receive a heartbeat from the consumer within a specified period, the consumer is deleted.
+// - Consumers and the server-side establish a connection by sending heartbeats at fixed intervals. If no heartbeat is received within a specified period, the consumer is deleted.
 //
-// - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair of an Alibaba Cloud account has permissions for all API operations. This poses a high security threat. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Obtain the project name, region, and Logstore name. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
 //
-// - Obtain the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
+// - You have obtained the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
 //
-// ### Authorization information
+// ### Authentication resources
 //
-// The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy to grant a RAM user or RAM role the permissions to call this API operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
 //
-// | Action                       | Resource in an authorization policy                                                                                   |
+// | Action | Resource |
 //
-// | :--------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
 // | `log:ConsumerGroupHeartBeat` | `acs:log:${regionId}:${accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/{#ConsumerGroupName}` |
 //
@@ -28899,31 +35492,31 @@ func (client *Client) ConsumerGroupHeartBeatWithOptions(project *string, logstor
 
 // Summary:
 //
-// A consumer sends a heartbeat to the server to maintain its active status.
+// Sends a consumer heartbeat to the server.
 //
 // Description:
 //
-// ### API description
+// ### Operation description
 //
-// - The Host consists of a project name and a Simple Log Service Endpoint. You must specify the project in the Host.
+// - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - A consumer sends heartbeats to the server at fixed intervals to maintain its connection. If the server does not receive a heartbeat from the consumer within a specified period, the consumer is deleted.
+// - Consumers and the server-side establish a connection by sending heartbeats at fixed intervals. If no heartbeat is received within a specified period, the consumer is deleted.
 //
-// - Obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair of an Alibaba Cloud account has permissions for all API operations. This poses a high security threat. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Obtain the project name, region, and Logstore name. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
 //
-// - Obtain the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
+// - You have obtained the consumer group name. For more information, see [ListConsumerGroup](https://help.aliyun.com/document_detail/74964.html).
 //
-// ### Authorization information
+// ### Authentication resources
 //
-// The following table describes the authorization information for this operation. Add this information to the Action element of a RAM policy to grant a RAM user or RAM role the permissions to call this API operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
 //
-// | Action                       | Resource in an authorization policy                                                                                   |
+// | Action | Resource |
 //
-// | :--------------------------- | :-------------------------------------------------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
 // | `log:ConsumerGroupHeartBeat` | `acs:log:${regionId}:${accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/{#ConsumerGroupName}` |
 //
@@ -29125,7 +35718,7 @@ func (client *Client) CreateAgentInstanceConfig(request *CreateAgentInstanceConf
 
 // Summary:
 //
-// Creates an alert rule in a project.
+// Creates an alert rule in a specified project.
 //
 // @param request - CreateAlertRequest
 //
@@ -29189,7 +35782,7 @@ func (client *Client) CreateAlertWithOptions(project *string, request *CreateAle
 
 // Summary:
 //
-// Creates an alert rule in a project.
+// Creates an alert rule in a specified project.
 //
 // @param request - CreateAlertRequest
 //
@@ -29212,7 +35805,7 @@ func (client *Client) CreateAlert(project *string, request *CreateAlertRequest) 
 //
 // Description:
 //
-// This operation is available only at the China (Shanghai) and Singapore endpoints.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param request - CreateAnnotationDataSetRequest
 //
@@ -29262,7 +35855,7 @@ func (client *Client) CreateAnnotationDataSetWithOptions(request *CreateAnnotati
 //
 // Description:
 //
-// This operation is available only at the China (Shanghai) and Singapore endpoints.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param request - CreateAnnotationDataSetRequest
 //
@@ -29281,11 +35874,11 @@ func (client *Client) CreateAnnotationDataSet(request *CreateAnnotationDataSetRe
 
 // Summary:
 //
-// Creates an annotation label table.
+// Creates a tag table.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - CreateAnnotationLabelRequest
 //
@@ -29325,11 +35918,11 @@ func (client *Client) CreateAnnotationLabelWithOptions(request *CreateAnnotation
 
 // Summary:
 //
-// Creates an annotation label table.
+// Creates a tag table.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - CreateAnnotationLabelRequest
 //
@@ -29348,19 +35941,19 @@ func (client *Client) CreateAnnotationLabel(request *CreateAnnotationLabelReques
 
 // Summary:
 //
-// Creates an ApiKey resource in a specified Project.
+// Creates an API key resource in a specified project.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - Each Project can have a maximum of 10 ApiKeys.
+// - You can create up to 10 API keys in each project.
 //
-// - The `apiKeyName` must be unique within the Project and cannot be modified after creation.
+// - The `apiKeyName` must be unique within the project and cannot be modified after creation.
 //
 // - The `allowedStores` field cannot be empty and supports wildcard matching.
 //
-// - The system automatically generates the ApiKey plaintext during creation. You cannot customize it.
+// - The system automatically generates the plaintext of the API key upon creation. You cannot customize it.
 //
 // @param request - CreateApiKeyRequest
 //
@@ -29416,19 +36009,19 @@ func (client *Client) CreateApiKeyWithOptions(project *string, request *CreateAp
 
 // Summary:
 //
-// Creates an ApiKey resource in a specified Project.
+// Creates an API key resource in a specified project.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - Each Project can have a maximum of 10 ApiKeys.
+// - You can create up to 10 API keys in each project.
 //
-// - The `apiKeyName` must be unique within the Project and cannot be modified after creation.
+// - The `apiKeyName` must be unique within the project and cannot be modified after creation.
 //
 // - The `allowedStores` field cannot be empty and supports wildcard matching.
 //
-// - The system automatically generates the ApiKey plaintext during creation. You cannot customize it.
+// - The system automatically generates the plaintext of the API key upon creation. You cannot customize it.
 //
 // @param request - CreateApiKeyRequest
 //
@@ -29447,7 +36040,7 @@ func (client *Client) CreateApiKey(project *string, request *CreateApiKeyRequest
 
 // Summary:
 //
-// Creates an Azure BLOB ingestion task.
+// Creates an Azure Blob import task.
 //
 // @param request - CreateAzureBlobIngestionRequest
 //
@@ -29511,7 +36104,7 @@ func (client *Client) CreateAzureBlobIngestionWithOptions(project *string, reque
 
 // Summary:
 //
-// Creates an Azure BLOB ingestion task.
+// Creates an Azure Blob import task.
 //
 // @param request - CreateAzureBlobIngestionRequest
 //
@@ -29521,6 +36114,237 @@ func (client *Client) CreateAzureBlobIngestion(project *string, request *CreateA
 	headers := make(map[string]*string)
 	_result = &CreateAzureBlobIngestionResponse{}
 	_body, _err := client.CreateAzureBlobIngestionWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Initiates a session with a specified DataAgent and receives the replies, execution processes, and artifacts of the agent in real time through an event stream. Multiple rounds of Q&A within the same session thread share the context, which can be used to append questions in an existing conversation, reconnect to an unfinished streaming output, or terminate an ongoing reply generation.
+//
+// Description:
+//
+// ## Prerequisites
+//
+// - You must first create a DataAgent and obtain the session thread ID by calling CreateThread.
+//
+// ## Streaming response
+//
+// - This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.
+//
+// - The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.
+//
+// ## Two forms of faults
+//
+// - If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.
+//
+// - If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.
+//
+// ## Three usages of action
+//
+// - create (default): Initiates a new round of conversation with messages.
+//
+// - reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.
+//
+// - stop: Terminates the ongoing reply generation.
+//
+// ## Scenarios requiring additional input
+//
+// - When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.
+//
+// @param request - CreateChatRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateChatResponse
+func (client *Client) CreateChatWithOptions(request *CreateChatRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateChatResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Action)) {
+		body["action"] = request.Action
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Messages)) {
+		body["messages"] = request.Messages
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ThreadId)) {
+		body["threadId"] = request.ThreadId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Variables)) {
+		body["variables"] = request.Variables
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateChat"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/chat"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateChatResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initiates a session with a specified DataAgent and receives the replies, execution processes, and artifacts of the agent in real time through an event stream. Multiple rounds of Q&A within the same session thread share the context, which can be used to append questions in an existing conversation, reconnect to an unfinished streaming output, or terminate an ongoing reply generation.
+//
+// Description:
+//
+// ## Prerequisites
+//
+// - You must first create a DataAgent and obtain the session thread ID by calling CreateThread.
+//
+// ## Streaming response
+//
+// - This operation is a streaming operation. The Content-Type of the response is text/event-stream. After the HTTP status code 200 is returned, events are continuously pushed until an event with the type stream_done is received.
+//
+// - The data field of each event is an independent JSON document rather than a replacement for the entire reply. Process the events in the order of arrival: text replies are provided as incremental fragments, and the execution processes of tools and sub-agents are provided as separate message events.
+//
+// ## Two forms of faults
+//
+// - If a fault occurs before the first event arrives, a standard JSON fault response is returned with the corresponding HTTP status code.
+//
+// - If a fault occurs during the streaming output procedure, an event named error is received. The data field of the event contains an error field, and the HTTP status code remains 200. The client must perform simultaneous processing for both cases.
+//
+// ## Three usages of action
+//
+// - create (default): Initiates a new round of conversation with messages.
+//
+// - reconnect: Reconnects to an unfinished conversation in the current thread without messages to continue receiving the output.
+//
+// - stop: Terminates the ongoing reply generation.
+//
+// ## Scenarios requiring additional input
+//
+// - When the agent requires you to confirm or supplement information, an event with the type interactive is pushed. After completing the interaction on the client side, continue the session by sending a request with the action set to create and including the interaction results.
+//
+// @param request - CreateChatRequest
+//
+// @return CreateChatResponse
+func (client *Client) CreateChat(request *CreateChatRequest) (_result *CreateChatResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateChatResponse{}
+	_body, _err := client.CreateChatWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates or retrieves an ownership verification token for a custom domain name of a project.
+//
+// Description:
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. The actual availability is subject to the console display.
+//
+// - When you bind a custom domain name to a project for the first time, you must call this operation to obtain a verification token, add a corresponding TXT record at the DNS provider of the domain name to prove domain ownership, and then call the PutCname operation to complete the binding.
+//
+// - The token is valid for 72 hours and is stored per project and custom domain name. If you repeatedly call this operation for the same project and custom domain name within the 72-hour validity period, the system idempotently returns the same token and expiration time. If you call this operation again after the token expires, a new token is generated.
+//
+// - If the target custom domain name is already bound to the current project, calling this operation returns a `CnameAlreadyBound` error.
+//
+// @param request - CreateCnameTokenRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateCnameTokenResponse
+func (client *Client) CreateCnameTokenWithOptions(project *string, request *CreateCnameTokenRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateCnameTokenResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Cname)) {
+		body["cname"] = request.Cname
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateCnameToken"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/cname-tokens"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateCnameTokenResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates or retrieves an ownership verification token for a custom domain name of a project.
+//
+// Description:
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. The actual availability is subject to the console display.
+//
+// - When you bind a custom domain name to a project for the first time, you must call this operation to obtain a verification token, add a corresponding TXT record at the DNS provider of the domain name to prove domain ownership, and then call the PutCname operation to complete the binding.
+//
+// - The token is valid for 72 hours and is stored per project and custom domain name. If you repeatedly call this operation for the same project and custom domain name within the 72-hour validity period, the system idempotently returns the same token and expiration time. If you call this operation again after the token expires, a new token is generated.
+//
+// - If the target custom domain name is already bound to the current project, calling this operation returns a `CnameAlreadyBound` error.
+//
+// @param request - CreateCnameTokenRequest
+//
+// @return CreateCnameTokenResponse
+func (client *Client) CreateCnameToken(project *string, request *CreateCnameTokenRequest) (_result *CreateCnameTokenResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateCnameTokenResponse{}
+	_body, _err := client.CreateCnameTokenWithOptions(project, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -29751,6 +36575,82 @@ func (client *Client) CreateConsumerGroup(project *string, logstore *string, req
 
 // Summary:
 //
+// Creates a semantic model.
+//
+// @param request - CreateContextModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateContextModelResponse
+func (client *Client) CreateContextModelWithOptions(request *CreateContextModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateContextModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Description)) {
+		body["description"] = request.Description
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.DisplayName)) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Sources)) {
+		body["sources"] = request.Sources
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateContextModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateContextModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a semantic model.
+//
+// @param request - CreateContextModelRequest
+//
+// @return CreateContextModelResponse
+func (client *Client) CreateContextModel(request *CreateContextModelRequest) (_result *CreateContextModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateContextModelResponse{}
+	_body, _err := client.CreateContextModelWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a dashboard.
 //
 // Description:
@@ -29828,6 +36728,114 @@ func (client *Client) CreateDashboard(project *string, request *CreateDashboardR
 	headers := make(map[string]*string)
 	_result = &CreateDashboardResponse{}
 	_body, _err := client.CreateDashboardWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a DataAgent and binds a RAM role for accessing resources in your account and the context models to be associated.
+//
+// Description:
+//
+// A DataAgent is an agent resource in Simple Log Service. It accesses data in your account by assuming the specified RAM role (roleArn) and uses the associated context models to understand your business metrics. It is used to answer natural language questions, perform analysis, and generate outputs.
+//
+// Before you call this operation, make sure that:
+//
+// - The RAM role specified by roleArn is authorized to be assumed by Simple Log Service. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role.
+//
+// - The context models to be associated have been created in the same account.
+//
+// When you create a DataAgent in an account for the first time, Simple Log Service automatically creates the service-linked role AliyunServiceRoleForSLSSemantic for the account and activates the DataAgent service. No additional operations are required. If the caller lacks the permission to create the service-linked role, the operation returns a 401 error. In this case, the Alibaba Cloud account must grant the ram:CreateServiceLinkedRole permission before you retry.
+//
+// @param request - CreateDataAgentRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDataAgentResponse
+func (client *Client) CreateDataAgentWithOptions(request *CreateDataAgentRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateDataAgentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ContextModels)) {
+		body["contextModels"] = request.ContextModels
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Description)) {
+		body["description"] = request.Description
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.DisplayName)) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RoleArn)) {
+		body["roleArn"] = request.RoleArn
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SystemPrompt)) {
+		body["systemPrompt"] = request.SystemPrompt
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateDataAgent"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateDataAgentResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a DataAgent and binds a RAM role for accessing resources in your account and the context models to be associated.
+//
+// Description:
+//
+// A DataAgent is an agent resource in Simple Log Service. It accesses data in your account by assuming the specified RAM role (roleArn) and uses the associated context models to understand your business metrics. It is used to answer natural language questions, perform analysis, and generate outputs.
+//
+// Before you call this operation, make sure that:
+//
+// - The RAM role specified by roleArn is authorized to be assumed by Simple Log Service. If you call this operation as a RAM user or by assuming a role, the caller must also have the ram:PassRole permission for the role.
+//
+// - The context models to be associated have been created in the same account.
+//
+// When you create a DataAgent in an account for the first time, Simple Log Service automatically creates the service-linked role AliyunServiceRoleForSLSSemantic for the account and activates the DataAgent service. No additional operations are required. If the caller lacks the permission to create the service-linked role, the operation returns a 401 error. In this case, the Alibaba Cloud account must grant the ram:CreateServiceLinkedRole permission before you retry.
+//
+// @param request - CreateDataAgentRequest
+//
+// @return CreateDataAgentResponse
+func (client *Client) CreateDataAgent(request *CreateDataAgentRequest) (_result *CreateDataAgentResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateDataAgentResponse{}
+	_body, _err := client.CreateDataAgentWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -30153,7 +37161,7 @@ func (client *Client) CreateElasticsearchIngestion(project *string, request *Cre
 
 // Summary:
 //
-// Creates a GCS file import task.
+// Creates a GCP Cloud Storage file import job.
 //
 // @param request - CreateGCSIngestionRequest
 //
@@ -30213,7 +37221,7 @@ func (client *Client) CreateGCSIngestionWithOptions(project *string, request *Cr
 
 // Summary:
 //
-// Creates a GCS file import task.
+// Creates a GCP Cloud Storage file import job.
 //
 // @param request - CreateGCSIngestionRequest
 //
@@ -30232,11 +37240,11 @@ func (client *Client) CreateGCSIngestion(project *string, request *CreateGCSInge
 
 // Summary:
 //
-// Creates indexes for a Logstore.
+// Creates an index for a specified Logstore.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The Host consists of a Project name and a Simple Log Service endpoint. You must specify the Project in the Host.
 //
 // @param request - CreateIndexRequest
 //
@@ -30279,11 +37287,11 @@ func (client *Client) CreateIndexWithOptions(project *string, logstore *string, 
 
 // Summary:
 //
-// Creates indexes for a Logstore.
+// Creates an index for a specified Logstore.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The Host consists of a Project name and a Simple Log Service endpoint. You must specify the Project in the Host.
 //
 // @param request - CreateIndexRequest
 //
@@ -30302,33 +37310,116 @@ func (client *Client) CreateIndex(project *string, logstore *string, request *Cr
 
 // Summary:
 //
+// Creates a Kafka import task.
+//
+// @param request - CreateKafkaIngestionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateKafkaIngestionResponse
+func (client *Client) CreateKafkaIngestionWithOptions(project *string, request *CreateKafkaIngestionRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateKafkaIngestionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Configuration)) {
+		body["configuration"] = request.Configuration
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Description)) {
+		body["description"] = request.Description
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.DisplayName)) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		body["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Schedule)) {
+		body["schedule"] = request.Schedule
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateKafkaIngestion"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/kafkaingestions"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("any"),
+	}
+	_result = &CreateKafkaIngestionResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Kafka import task.
+//
+// @param request - CreateKafkaIngestionRequest
+//
+// @return CreateKafkaIngestionResponse
+func (client *Client) CreateKafkaIngestion(project *string, request *CreateKafkaIngestionRequest) (_result *CreateKafkaIngestionResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateKafkaIngestionResponse{}
+	_body, _err := client.CreateKafkaIngestionWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a Logstore.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - The Host header of the request consists of a project name and a Log Service endpoint. You must specify the project in this header.
+// - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - You must create and obtain an AccessKey. For more information, see [AccessKey](https://help.aliyun.com/document_detail/29009.html).
+// - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An Alibaba Cloud account\\"s AccessKey pair has full permissions for all API operations, which poses a security risk. For enhanced security, we strongly recommend using a RAM user to call API operations or perform routine O\\&M. You must grant the RAM user permissions to manage Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using this AccessKey pair is highly risky. We recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Ensure you have the name and region of the project where you want to create the Logstore. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+// - Identify the name and region of the project to which the logs you query belong. For more information about how to query, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - You can create a maximum of 200 Logstores in a project.
+// - You can create up to 200 Logstores in a project.
 //
-// - Log Service automatically deletes logs after the specified data retention period expires.
+// - Logs are deleted when the log retention period reaches the data retention period that you specify.
 //
-// ### Authorization
+// ### Authorization resources
 //
-// The following table lists the permission required to call this API. To grant this permission to a RAM user or RAM role, add the corresponding Action to a RAM policy statement.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
 //
-// | Action               | Resource                                                                       |
+// |Action |Resource |
 //
-// | :------------------- | :----------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
-// | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#project}/logstore/{#logstoreName}` |
+// | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @param request - CreateLogStoreRequest
 //
@@ -30440,29 +37531,29 @@ func (client *Client) CreateLogStoreWithOptions(project *string, request *Create
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - The Host header of the request consists of a project name and a Log Service endpoint. You must specify the project in this header.
+// - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - You must create and obtain an AccessKey. For more information, see [AccessKey](https://help.aliyun.com/document_detail/29009.html).
+// - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An Alibaba Cloud account\\"s AccessKey pair has full permissions for all API operations, which poses a security risk. For enhanced security, we strongly recommend using a RAM user to call API operations or perform routine O\\&M. You must grant the RAM user permissions to manage Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using this AccessKey pair is highly risky. We recommend that you create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Ensure you have the name and region of the project where you want to create the Logstore. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+// - Identify the name and region of the project to which the logs you query belong. For more information about how to query, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - You can create a maximum of 200 Logstores in a project.
+// - You can create up to 200 Logstores in a project.
 //
-// - Log Service automatically deletes logs after the specified data retention period expires.
+// - Logs are deleted when the log retention period reaches the data retention period that you specify.
 //
-// ### Authorization
+// ### Authorization resources
 //
-// The following table lists the permission required to call this API. To grant this permission to a RAM user or RAM role, add the corresponding Action to a RAM policy statement.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
 //
-// | Action               | Resource                                                                       |
+// |Action |Resource |
 //
-// | :------------------- | :----------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
-// | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#project}/logstore/{#logstoreName}` |
+// | `log:CreateLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @param request - CreateLogStoreRequest
 //
@@ -30481,11 +37572,11 @@ func (client *Client) CreateLogStore(project *string, request *CreateLogStoreReq
 
 // Summary:
 //
-// Enables the service log feature for a project.
+// Creates service logs for a project.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - CreateLoggingRequest
 //
@@ -30537,11 +37628,11 @@ func (client *Client) CreateLoggingWithOptions(project *string, request *CreateL
 
 // Summary:
 //
-// Enables the service log feature for a project.
+// Creates service logs for a project.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - CreateLoggingRequest
 //
@@ -30659,9 +37750,9 @@ func (client *Client) CreateLogtailPipelineConfig(project *string, request *Crea
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - CreateMachineGroupRequest
 //
@@ -30729,9 +37820,9 @@ func (client *Client) CreateMachineGroupWithOptions(project *string, request *Cr
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - CreateMachineGroupRequest
 //
@@ -30845,13 +37936,13 @@ func (client *Client) CreateMaterializedView(project *string, request *CreateMat
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [Obtain an AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Operation logs service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - CreateMaxComputeExportRequest
 //
@@ -30915,13 +38006,13 @@ func (client *Client) CreateMaxComputeExportWithOptions(project *string, request
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [Obtain an AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Operation logs service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - CreateMaxComputeExportRequest
 //
@@ -30940,23 +38031,23 @@ func (client *Client) CreateMaxComputeExport(project *string, request *CreateMax
 
 // Summary:
 //
-// Creates a Metricstore to store metrics.
+// Creates a Metricstore to store time series data.
 //
 // Description:
 //
-// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
+// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
 //
-// - The Host in the request syntax consists of a project name and a Simple Log Service Endpoint. The project name must be specified in the Host.
+// - The Host parameter in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host parameter.
 //
-// - An AccessKey pair is required. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has full permissions on all API operations. This poses a high security risk. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform operations and maintenance (O\\&M). If you use a RAM user, you must grant the RAM user the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has permissions to call all API operations, which poses high risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The name and region of the project are required. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
-// - A project can contain a maximum of 200 Logstores or Metricstores.
+// - You can create up to 200 Logstores or Metricstores in a project.
 //
-// - Metrics are deleted after the specified data retention period ends.
+// - Time series data is deleted when its storage duration reaches the configured data retention period.
 //
 // - A Logstore and a Metricstore in the same project cannot have the same name.
 //
@@ -30981,6 +38072,10 @@ func (client *Client) CreateMetricStoreWithOptions(project *string, request *Cre
 
 	if !tea.BoolValue(util.IsUnset(request.AutoSplit)) {
 		body["autoSplit"] = request.AutoSplit
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EncryptConf)) {
+		body["encryptConf"] = request.EncryptConf
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.HotTtl)) {
@@ -31046,23 +38141,23 @@ func (client *Client) CreateMetricStoreWithOptions(project *string, request *Cre
 
 // Summary:
 //
-// Creates a Metricstore to store metrics.
+// Creates a Metricstore to store time series data.
 //
 // Description:
 //
-// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
+// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
 //
-// - The Host in the request syntax consists of a project name and a Simple Log Service Endpoint. The project name must be specified in the Host.
+// - The Host parameter in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host parameter.
 //
-// - An AccessKey pair is required. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has full permissions on all API operations. This poses a high security risk. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform operations and maintenance (O\\&M). If you use a RAM user, you must grant the RAM user the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has permissions to call all API operations, which poses high risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The name and region of the project are required. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
-// - A project can contain a maximum of 200 Logstores or Metricstores.
+// - You can create up to 200 Logstores or Metricstores in a project.
 //
-// - Metrics are deleted after the specified data retention period ends.
+// - Time series data is deleted when its storage duration reaches the configured data retention period.
 //
 // - A Logstore and a Metricstore in the same project cannot have the same name.
 //
@@ -31083,7 +38178,7 @@ func (client *Client) CreateMetricStore(project *string, request *CreateMetricSt
 
 // Summary:
 //
-// Exports logs from a Logstore to an OSS bucket.
+// Uses LogShipper to ship logs from a Logstore to an OSS bucket.
 //
 // @param request - CreateOSSExportRequest
 //
@@ -31143,7 +38238,7 @@ func (client *Client) CreateOSSExportWithOptions(project *string, request *Creat
 
 // Summary:
 //
-// Exports logs from a Logstore to an OSS bucket.
+// Uses LogShipper to ship logs from a Logstore to an OSS bucket.
 //
 // @param request - CreateOSSExportRequest
 //
@@ -31162,7 +38257,7 @@ func (client *Client) CreateOSSExport(project *string, request *CreateOSSExportR
 
 // Summary:
 //
-// Creates an export job from OSS to HDFS in a specified project.
+// Creates an OSS-HDFS data shipping job in a specified project.
 //
 // @param request - CreateOSSHDFSExportRequest
 //
@@ -31222,7 +38317,7 @@ func (client *Client) CreateOSSHDFSExportWithOptions(project *string, request *C
 
 // Summary:
 //
-// Creates an export job from OSS to HDFS in a specified project.
+// Creates an OSS-HDFS data shipping job in a specified project.
 //
 // @param request - CreateOSSHDFSExportRequest
 //
@@ -31241,7 +38336,7 @@ func (client *Client) CreateOSSHDFSExport(project *string, request *CreateOSSHDF
 
 // Summary:
 //
-// Creates an OSS import task in a specified project.
+// Creates an OSS import job in a specified project.
 //
 // @param request - CreateOSSIngestionRequest
 //
@@ -31305,7 +38400,7 @@ func (client *Client) CreateOSSIngestionWithOptions(project *string, request *Cr
 
 // Summary:
 //
-// Creates an OSS import task in a specified project.
+// Creates an OSS import job in a specified project.
 //
 // @param request - CreateOSSIngestionRequest
 //
@@ -31328,25 +38423,9 @@ func (client *Client) CreateOSSIngestion(project *string, request *CreateOSSInge
 //
 // Description:
 //
-// ### Usage notes
+// - The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation.
 //
-// - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-//
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
-//
-// - A project name must be globally unique in an Alibaba Cloud region and cannot be changed after the project is created.
-//
-// - For limits on the number of projects per Alibaba Cloud account, see[Basic resources](https://help.aliyun.com/document_detail/86660.html).
-//
-// ### Authorization information
-//
-// The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles permissions to call this operation.
-//
-// | Action              | Resource in policy                                        |
-//
-// | :------------------ | :-------------------------------------------------------- |
-//
-// | `log:CreateProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+// - For the maximum number of projects that can be added to each Alibaba Cloud account, refer to [Basic resources](https://help.aliyun.com/document_detail/86660.html).
 //
 // @param request - CreateProjectRequest
 //
@@ -31411,25 +38490,9 @@ func (client *Client) CreateProjectWithOptions(request *CreateProjectRequest, he
 //
 // Description:
 //
-// ### Usage notes
+// - The project name must be globally unique within an Alibaba Cloud region and cannot be modified after creation.
 //
-// - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
-//
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
-//
-// - A project name must be globally unique in an Alibaba Cloud region and cannot be changed after the project is created.
-//
-// - For limits on the number of projects per Alibaba Cloud account, see[Basic resources](https://help.aliyun.com/document_detail/86660.html).
-//
-// ### Authorization information
-//
-// The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles permissions to call this operation.
-//
-// | Action              | Resource in policy                                        |
-//
-// | :------------------ | :-------------------------------------------------------- |
-//
-// | `log:CreateProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+// - For the maximum number of projects that can be added to each Alibaba Cloud account, refer to [Basic resources](https://help.aliyun.com/document_detail/86660.html).
 //
 // @param request - CreateProjectRequest
 //
@@ -31507,7 +38570,7 @@ func (client *Client) CreateResourceRecord(resourceName *string, request *Create
 
 // Summary:
 //
-// Creates an S3 file import task.
+// Creates an S3 file import job.
 //
 // @param request - CreateS3IngestionRequest
 //
@@ -31571,7 +38634,7 @@ func (client *Client) CreateS3IngestionWithOptions(project *string, request *Cre
 
 // Summary:
 //
-// Creates an S3 file import task.
+// Creates an S3 file import job.
 //
 // @param request - CreateS3IngestionRequest
 //
@@ -31721,7 +38784,7 @@ func (client *Client) CreateSavedSearch(project *string, request *CreateSavedSea
 
 // Summary:
 //
-// Creates a scheduled query job in the specified project.
+// Creates a scheduled SQL job in a specified project.
 //
 // @param request - CreateScheduledSQLRequest
 //
@@ -31785,7 +38848,7 @@ func (client *Client) CreateScheduledSQLWithOptions(project *string, request *Cr
 
 // Summary:
 //
-// Creates a scheduled query job in the specified project.
+// Creates a scheduled SQL job in a specified project.
 //
 // @param request - CreateScheduledSQLRequest
 //
@@ -31795,6 +38858,77 @@ func (client *Client) CreateScheduledSQL(project *string, request *CreateSchedul
 	headers := make(map[string]*string)
 	_result = &CreateScheduledSQLResponse{}
 	_body, _err := client.CreateScheduledSQLWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a source UModel.
+//
+// @param request - CreateSourceModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSourceModelResponse
+func (client *Client) CreateSourceModelWithOptions(project *string, request *CreateSourceModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateSourceModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Language)) {
+		body["language"] = request.Language
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Logstores)) {
+		body["logstores"] = request.Logstores
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateSourceModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateSourceModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a source UModel.
+//
+// @param request - CreateSourceModelRequest
+//
+// @return CreateSourceModelResponse
+func (client *Client) CreateSourceModel(project *string, request *CreateSourceModelRequest) (_result *CreateSourceModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateSourceModelResponse{}
+	_body, _err := client.CreateSourceModelWithOptions(project, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -31958,7 +39092,87 @@ func (client *Client) CreateStoreView(project *string, request *CreateStoreViewR
 
 // Summary:
 //
-// Obtains a ticket. Simple Log Service allows you to share the query and analysis pages and dashboard pages with other users and embed the console pages into third-party systems. This way, other users can view your logs in password-free mode. The URLs of the shared pages are referred to as password-free URLs. You can call the CreateTicket operation to obtain a ticket and generate a password-free URL based on the ticket and the URL of the console page that you want to share.
+// Creates a new thread under the specified DataAgent and returns the ID of the new thread.
+//
+// Description:
+//
+// A thread is a continuous conversation context for a DataAgent. After creating a thread, you obtain a thread ID. You can include this ID in CreateChat to ask follow-up questions within the same context. You can create multiple threads under a single DataAgent, and the contexts of different threads are independent of each other. During creation, you can use variables to specify the Simple Log Service project and workspace that the thread focuses on, and use attributes to attach custom tags to the thread.
+//
+// @param request - CreateThreadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateThreadResponse
+func (client *Client) CreateThreadWithOptions(name *string, request *CreateThreadRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *CreateThreadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Attributes)) {
+		body["attributes"] = request.Attributes
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Title)) {
+		body["title"] = request.Title
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Variables)) {
+		body["variables"] = request.Variables
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("CreateThread"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name) + "/threads"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &CreateThreadResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a new thread under the specified DataAgent and returns the ID of the new thread.
+//
+// Description:
+//
+// A thread is a continuous conversation context for a DataAgent. After creating a thread, you obtain a thread ID. You can include this ID in CreateChat to ask follow-up questions within the same context. You can create multiple threads under a single DataAgent, and the contexts of different threads are independent of each other. During creation, you can use variables to specify the Simple Log Service project and workspace that the thread focuses on, and use attributes to attach custom tags to the thread.
+//
+// @param request - CreateThreadRequest
+//
+// @return CreateThreadResponse
+func (client *Client) CreateThread(name *string, request *CreateThreadRequest) (_result *CreateThreadResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateThreadResponse{}
+	_body, _err := client.CreateThreadWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a ticket to generate a passwordless link for sharing the query and analysis page or dashboard of Simple Log Service with other users or embedding it into a third-party system.
 //
 // @param request - CreateTicketRequest
 //
@@ -32007,7 +39221,7 @@ func (client *Client) CreateTicketWithOptions(request *CreateTicketRequest, head
 
 // Summary:
 //
-// Obtains a ticket. Simple Log Service allows you to share the query and analysis pages and dashboard pages with other users and embed the console pages into third-party systems. This way, other users can view your logs in password-free mode. The URLs of the shared pages are referred to as password-free URLs. You can call the CreateTicket operation to obtain a ticket and generate a password-free URL based on the ticket and the URL of the console page that you want to share.
+// Creates a ticket to generate a passwordless link for sharing the query and analysis page or dashboard of Simple Log Service with other users or embedding it into a third-party system.
 //
 // @param request - CreateTicketRequest
 //
@@ -32026,7 +39240,7 @@ func (client *Client) CreateTicket(request *CreateTicketRequest) (_result *Creat
 
 // Summary:
 //
-// Deletes a process configuration.
+// Deletes a process-level configuration.
 //
 // @param tmpReq - DeleteAgentInstanceConfigRequest
 //
@@ -32077,7 +39291,7 @@ func (client *Client) DeleteAgentInstanceConfigWithOptions(configType *string, t
 
 // Summary:
 //
-// Deletes a process configuration.
+// Deletes a process-level configuration.
 //
 // @param request - DeleteAgentInstanceConfigRequest
 //
@@ -32149,11 +39363,11 @@ func (client *Client) DeleteAlert(project *string, alertName *string) (_result *
 
 // Summary:
 //
-// Deletes data from a dataset.
+// Deletes data in centralized data storage.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param headers - map
 //
@@ -32186,11 +39400,11 @@ func (client *Client) DeleteAnnotationDataWithOptions(datasetId *string, annotat
 
 // Summary:
 //
-// Deletes data from a dataset.
+// Deletes data in centralized data storage.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @return DeleteAnnotationDataResponse
 func (client *Client) DeleteAnnotationData(datasetId *string, annotationdataId *string) (_result *DeleteAnnotationDataResponse, _err error) {
@@ -32211,7 +39425,7 @@ func (client *Client) DeleteAnnotationData(datasetId *string, annotationdataId *
 //
 // Description:
 //
-// The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param headers - map
 //
@@ -32248,7 +39462,7 @@ func (client *Client) DeleteAnnotationDataSetWithOptions(datasetId *string, head
 //
 // Description:
 //
-// The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @return DeleteAnnotationDataSetResponse
 func (client *Client) DeleteAnnotationDataSet(datasetId *string) (_result *DeleteAnnotationDataSetResponse, _err error) {
@@ -32265,11 +39479,11 @@ func (client *Client) DeleteAnnotationDataSet(datasetId *string) (_result *Delet
 
 // Summary:
 //
-// Deletes a custom annotation label.
+// Deletes a tag. Only non-built-in tags can be deleted.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param headers - map
 //
@@ -32302,11 +39516,11 @@ func (client *Client) DeleteAnnotationLabelWithOptions(labelId *string, headers 
 
 // Summary:
 //
-// Deletes a custom annotation label.
+// Deletes a tag. Only non-built-in tags can be deleted.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @return DeleteAnnotationLabelResponse
 func (client *Client) DeleteAnnotationLabel(labelId *string) (_result *DeleteAnnotationLabelResponse, _err error) {
@@ -32323,17 +39537,17 @@ func (client *Client) DeleteAnnotationLabel(labelId *string) (_result *DeleteAnn
 
 // Summary:
 //
-// Deletes a specified ApiKey resource.
+// Deletes a specified API key resource.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API operation deletes an ApiKey with the specified name from a project.
+// - This operation deletes an API key with a specified name from a project.
 //
-// - After deletion, the ApiKey becomes invalid immediately and can no longer be used to write data.
+// - After deletion, the API key immediately becomes invalid and can no longer be used to write data.
 //
-// - This operation is idempotent. A `204 No Content` response is returned even if the ApiKey does not exist.
+// - Make the operation idempotent: return `204 No Content` even if the API key does not exist.
 //
 // @param request - DeleteApiKeyRequest
 //
@@ -32375,17 +39589,17 @@ func (client *Client) DeleteApiKeyWithOptions(project *string, apiKeyName *strin
 
 // Summary:
 //
-// Deletes a specified ApiKey resource.
+// Deletes a specified API key resource.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API operation deletes an ApiKey with the specified name from a project.
+// - This operation deletes an API key with a specified name from a project.
 //
-// - After deletion, the ApiKey becomes invalid immediately and can no longer be used to write data.
+// - After deletion, the API key immediately becomes invalid and can no longer be used to write data.
 //
-// - This operation is idempotent. A `204 No Content` response is returned even if the ApiKey does not exist.
+// - Make the operation idempotent: return `204 No Content` even if the API key does not exist.
 //
 // @param request - DeleteApiKeyRequest
 //
@@ -32404,7 +39618,7 @@ func (client *Client) DeleteApiKey(project *string, apiKeyName *string, request 
 
 // Summary:
 //
-// # Create a file import task from Azure Blob
+// Deletes an Azure Blob import task.
 //
 // @param headers - map
 //
@@ -32440,7 +39654,7 @@ func (client *Client) DeleteAzureBlobIngestionWithOptions(project *string, azure
 
 // Summary:
 //
-// # Create a file import task from Azure Blob
+// Deletes an Azure Blob import task.
 //
 // @return DeleteAzureBlobIngestionResponse
 func (client *Client) DeleteAzureBlobIngestion(project *string, azureBlobIngestionName *string) (_result *DeleteAzureBlobIngestionResponse, _err error) {
@@ -32457,11 +39671,96 @@ func (client *Client) DeleteAzureBlobIngestion(project *string, azureBlobIngesti
 
 // Summary:
 //
-// Deletes a log collection rule for an Alibaba Cloud product.
+// Deletes the custom domain name associated with a project.
 //
 // Description:
 //
-// This API can be called only from endpoints in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. Check the console for the actual availability.
+//
+// - After the deletion succeeds, the system will purge the attach relationship between the custom domain name and the target project, along with the hosted HTTPS certificate. The global ownership undergoes automatic release, allowing other projects to re-authenticate and attach the domain name.
+//
+// - The deletion operation will only purge the attach relationship and certificate configurations on the Simple Log Service side. It does not automatically delete the CNAME or TXT parse records that you added at your DNS parse provider. To clean up these records, manually delete them in the corresponding DNS console.
+//
+// - To disable HTTPS certificate hosting for a custom domain name while retaining the domain name attach relationship, invoke the PutCname operation and change the Settings of `certificateConfiguration.deleteCertificate` to `true`. You do not need to invoke this operation.
+//
+// @param request - DeleteCnameRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteCnameResponse
+func (client *Client) DeleteCnameWithOptions(project *string, domain *string, request *DeleteCnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteCnameResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteCname"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/cname/" + tea.StringValue(domain)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("none"),
+	}
+	_result = &DeleteCnameResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes the custom domain name associated with a project.
+//
+// Description:
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. Check the console for the actual availability.
+//
+// - After the deletion succeeds, the system will purge the attach relationship between the custom domain name and the target project, along with the hosted HTTPS certificate. The global ownership undergoes automatic release, allowing other projects to re-authenticate and attach the domain name.
+//
+// - The deletion operation will only purge the attach relationship and certificate configurations on the Simple Log Service side. It does not automatically delete the CNAME or TXT parse records that you added at your DNS parse provider. To clean up these records, manually delete them in the corresponding DNS console.
+//
+// - To disable HTTPS certificate hosting for a custom domain name while retaining the domain name attach relationship, invoke the PutCname operation and change the Settings of `certificateConfiguration.deleteCertificate` to `true`. You do not need to invoke this operation.
+//
+// @param request - DeleteCnameRequest
+//
+// @return DeleteCnameResponse
+func (client *Client) DeleteCname(project *string, domain *string, request *DeleteCnameRequest) (_result *DeleteCnameResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteCnameResponse{}
+	_body, _err := client.DeleteCnameWithOptions(project, domain, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a collection rule for cloud service log collection.
+//
+// Description:
+//
+// This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
 //
 // @param request - DeleteCollectionPolicyRequest
 //
@@ -32510,11 +39809,11 @@ func (client *Client) DeleteCollectionPolicyWithOptions(policyName *string, requ
 
 // Summary:
 //
-// Deletes a log collection rule for an Alibaba Cloud product.
+// Deletes a collection rule for cloud service log collection.
 //
 // Description:
 //
-// This API can be called only from endpoints in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+// This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
 //
 // @param request - DeleteCollectionPolicyRequest
 //
@@ -32772,6 +40071,122 @@ func (client *Client) DeleteConsumerGroup(project *string, logstore *string, con
 
 // Summary:
 //
+// Deletes a semantic model.
+//
+// @param request - DeleteContextModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteContextModelResponse
+func (client *Client) DeleteContextModelWithOptions(name *string, request *DeleteContextModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteContextModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteContextModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models/" + tea.StringValue(name)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteContextModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a semantic model.
+//
+// @param request - DeleteContextModelRequest
+//
+// @return DeleteContextModelResponse
+func (client *Client) DeleteContextModel(name *string, request *DeleteContextModelRequest) (_result *DeleteContextModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteContextModelResponse{}
+	_body, _err := client.DeleteContextModelWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a single element.
+//
+// @param request - DeleteContextModelElementRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteContextModelElementResponse
+func (client *Client) DeleteContextModelElementWithOptions(name *string, domain *string, kind *string, elementName *string, request *DeleteContextModelElementRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteContextModelElementResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteContextModelElement"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models/" + tea.StringValue(name) + "/elements/" + tea.StringValue(domain) + "/" + tea.StringValue(kind) + "/" + tea.StringValue(elementName)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteContextModelElementResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a single element.
+//
+// @param request - DeleteContextModelElementRequest
+//
+// @return DeleteContextModelElementResponse
+func (client *Client) DeleteContextModelElement(name *string, domain *string, kind *string, elementName *string, request *DeleteContextModelElementRequest) (_result *DeleteContextModelElementResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteContextModelElementResponse{}
+	_body, _err := client.DeleteContextModelElementWithOptions(name, domain, kind, elementName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a dashboard.
 //
 // Description:
@@ -32840,6 +40255,84 @@ func (client *Client) DeleteDashboard(project *string, dashboardName *string) (_
 	headers := make(map[string]*string)
 	_result = &DeleteDashboardResponse{}
 	_body, _err := client.DeleteDashboardWithOptions(project, dashboardName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified DataAgent. After the DataAgent is deleted, its name is released and can be reused to create a new DataAgent.
+//
+// Description:
+//
+// ## Deletion is irreversible
+//
+// - After deletion, the configurations of the DataAgent, such as the display name, description, system prompt, assumed RAM role, and associated context model, cannot be recovered. If you need the same configurations later, call GetDataAgent to record the current configurations before deletion.
+//
+// ## When the DataAgent does not exist
+//
+// - If the name in the path does not exist under the current account, the request fails and returns a resource not found error.
+//
+// @param request - DeleteDataAgentRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDataAgentResponse
+func (client *Client) DeleteDataAgentWithOptions(name *string, request *DeleteDataAgentRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteDataAgentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteDataAgent"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteDataAgentResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified DataAgent. After the DataAgent is deleted, its name is released and can be reused to create a new DataAgent.
+//
+// Description:
+//
+// ## Deletion is irreversible
+//
+// - After deletion, the configurations of the DataAgent, such as the display name, description, system prompt, assumed RAM role, and associated context model, cannot be recovered. If you need the same configurations later, call GetDataAgent to record the current configurations before deletion.
+//
+// ## When the DataAgent does not exist
+//
+// - If the name in the path does not exist under the current account, the request fails and returns a resource not found error.
+//
+// @param request - DeleteDataAgentRequest
+//
+// @return DeleteDataAgentResponse
+func (client *Client) DeleteDataAgent(name *string, request *DeleteDataAgentRequest) (_result *DeleteDataAgentResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteDataAgentResponse{}
+	_body, _err := client.DeleteDataAgentWithOptions(name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -33016,7 +40509,7 @@ func (client *Client) DeleteETL(project *string, etlName *string) (_result *Dele
 
 // Summary:
 //
-// Deletes an ES/OpenSearch ingestion task.
+// Deletes an Elasticsearch or OpenSearch import task.
 //
 // @param headers - map
 //
@@ -33052,7 +40545,7 @@ func (client *Client) DeleteElasticsearchIngestionWithOptions(project *string, e
 
 // Summary:
 //
-// Deletes an ES/OpenSearch ingestion task.
+// Deletes an Elasticsearch or OpenSearch import task.
 //
 // @return DeleteElasticsearchIngestionResponse
 func (client *Client) DeleteElasticsearchIngestion(project *string, esIngestionName *string) (_result *DeleteElasticsearchIngestionResponse, _err error) {
@@ -33187,13 +40680,72 @@ func (client *Client) DeleteIngestProcessor(project *string, processorName *stri
 
 // Summary:
 //
-// Deletes a Logstore, including all shards and indexes in the Logstore.
+// Deletes a Kafka import task.
+//
+// @param request - DeleteKafkaIngestionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteKafkaIngestionResponse
+func (client *Client) DeleteKafkaIngestionWithOptions(project *string, kafkaIngestionName *string, request *DeleteKafkaIngestionRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteKafkaIngestionResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteKafkaIngestion"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/kafkaingestions/" + tea.StringValue(kafkaIngestionName)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("any"),
+	}
+	_result = &DeleteKafkaIngestionResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a Kafka import task.
+//
+// @param request - DeleteKafkaIngestionRequest
+//
+// @return DeleteKafkaIngestionResponse
+func (client *Client) DeleteKafkaIngestion(project *string, kafkaIngestionName *string, request *DeleteKafkaIngestionRequest) (_result *DeleteKafkaIngestionResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteKafkaIngestionResponse{}
+	_body, _err := client.DeleteKafkaIngestionWithOptions(project, kafkaIngestionName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a specified Logstore, including all shard data and indexes.
 //
 // Description:
 //
-// ### Usage notes
-//
-// Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param headers - map
 //
@@ -33229,13 +40781,11 @@ func (client *Client) DeleteLogStoreWithOptions(project *string, logstore *strin
 
 // Summary:
 //
-// Deletes a Logstore, including all shards and indexes in the Logstore.
+// Deletes a specified Logstore, including all shard data and indexes.
 //
 // Description:
 //
-// ### Usage notes
-//
-// Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @return DeleteLogStoreResponse
 func (client *Client) DeleteLogStore(project *string, logstore *string) (_result *DeleteLogStoreResponse, _err error) {
@@ -33461,13 +41011,11 @@ func (client *Client) DeleteLogtailPipelineConfig(project *string, configName *s
 
 // Summary:
 //
-// Deletes a machine group. If the Logtail configurations for log collection are applied to a machine group, the configurations are disassociated from the machine group after the machine group is deleted.
+// Deletes a machine group. If a Logtail collection configuration is applied to the machine group, the corresponding Logtail configuration is disassociated after the machine group is deleted.
 //
 // Description:
 //
-// ### Usage notes
-//
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param headers - map
 //
@@ -33503,13 +41051,11 @@ func (client *Client) DeleteMachineGroupWithOptions(project *string, machineGrou
 
 // Summary:
 //
-// Deletes a machine group. If the Logtail configurations for log collection are applied to a machine group, the configurations are disassociated from the machine group after the machine group is deleted.
+// Deletes a machine group. If a Logtail collection configuration is applied to the machine group, the corresponding Logtail configuration is disassociated after the machine group is deleted.
 //
 // Description:
 //
-// ### Usage notes
-//
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @return DeleteMachineGroupResponse
 func (client *Client) DeleteMachineGroup(project *string, machineGroup *string) (_result *DeleteMachineGroupResponse, _err error) {
@@ -33583,13 +41129,13 @@ func (client *Client) DeleteMaterializedView(project *string, name *string) (_re
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have authorization to manage Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param headers - map
 //
@@ -33629,13 +41175,13 @@ func (client *Client) DeleteMaxComputeExportWithOptions(project *string, mcExpor
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have authorization to manage Operation logs and EPS resources of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @return DeleteMaxComputeExportResponse
 func (client *Client) DeleteMaxComputeExport(project *string, mcExportName *string) (_result *DeleteMaxComputeExportResponse, _err error) {
@@ -33794,7 +41340,7 @@ func (client *Client) DeleteOSSExport(project *string, ossExportName *string) (_
 
 // Summary:
 //
-// Deletes an OSS-HDFS data shipping job.
+// Deletes a specified OSS-HDFS data shipping job.
 //
 // @param headers - map
 //
@@ -33830,7 +41376,7 @@ func (client *Client) DeleteOSSHDFSExportWithOptions(project *string, ossExportN
 
 // Summary:
 //
-// Deletes an OSS-HDFS data shipping job.
+// Deletes a specified OSS-HDFS data shipping job.
 //
 // @return DeleteOSSHDFSExportResponse
 func (client *Client) DeleteOSSHDFSExport(project *string, ossExportName *string) (_result *DeleteOSSHDFSExportResponse, _err error) {
@@ -33847,7 +41393,7 @@ func (client *Client) DeleteOSSHDFSExport(project *string, ossExportName *string
 
 // Summary:
 //
-// Deletes an OSS import task.
+// Deletes an OSS import job.
 //
 // @param headers - map
 //
@@ -33883,7 +41429,7 @@ func (client *Client) DeleteOSSIngestionWithOptions(project *string, ossIngestio
 
 // Summary:
 //
-// Deletes an OSS import task.
+// Deletes an OSS import job.
 //
 // @return DeleteOSSIngestionResponse
 func (client *Client) DeleteOSSIngestion(project *string, ossIngestionName *string) (_result *DeleteOSSIngestionResponse, _err error) {
@@ -33904,25 +41450,13 @@ func (client *Client) DeleteOSSIngestion(project *string, ossIngestionName *stri
 //
 // Description:
 //
-// ### Description
+// ### Operation description
 //
-// - The Host parameter consists of a project name and a Simple Log Service Endpoint. You must specify the project name in the Host parameter.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
 //
-// - You must create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has permissions on all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform O\\&M. The RAM user must have the permissions to operate on Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-//
-// - When you delete a project, all its log data and configurations are released and cannot be recovered. To prevent data loss, confirm the action before you delete the project.
-//
-// ### Authorization
-//
-// The following table lists the authorization information for this API operation. To grant a RAM user or RAM role the permissions to call this API operation, add this information to the Action element of a RAM access policy statement.
-//
-// | Action              | Resource description in an authorization policy           |
-//
-// | :------------------ | :-------------------------------------------------------- |
-//
-// | `log:DeleteProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+// - After a project is deleted, all log data and configuration information managed by the project are released and cannot be recovered. Proceed with caution before deleting a project to avoid data loss.
 //
 // @param request - DeleteProjectRequest
 //
@@ -33941,6 +41475,10 @@ func (client *Client) DeleteProjectWithOptions(project *string, request *DeleteP
 	query := map[string]interface{}{}
 	if !tea.BoolValue(util.IsUnset(request.ForceDelete)) {
 		query["forceDelete"] = request.ForceDelete
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MoveToRecycleBin)) {
+		query["moveToRecycleBin"] = request.MoveToRecycleBin
 	}
 
 	req := &openapi.OpenApiRequest{
@@ -33974,25 +41512,13 @@ func (client *Client) DeleteProjectWithOptions(project *string, request *DeleteP
 //
 // Description:
 //
-// ### Description
+// ### Operation description
 //
-// - The Host parameter consists of a project name and a Simple Log Service Endpoint. You must specify the project name in the Host parameter.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
 //
-// - You must create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has permissions on all API operations, which poses a high security threat. We recommend that you use a RAM user to call API operations or perform O\\&M. The RAM user must have the permissions to operate on Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
-//
-// - When you delete a project, all its log data and configurations are released and cannot be recovered. To prevent data loss, confirm the action before you delete the project.
-//
-// ### Authorization
-//
-// The following table lists the authorization information for this API operation. To grant a RAM user or RAM role the permissions to call this API operation, add this information to the Action element of a RAM access policy statement.
-//
-// | Action              | Resource description in an authorization policy           |
-//
-// | :------------------ | :-------------------------------------------------------- |
-//
-// | `log:DeleteProject` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+// - After a project is deleted, all log data and configuration information managed by the project are released and cannot be recovered. Proceed with caution before deleting a project to avoid data loss.
 //
 // @param request - DeleteProjectRequest
 //
@@ -34011,19 +41537,19 @@ func (client *Client) DeleteProject(project *string, request *DeleteProjectReque
 
 // Summary:
 //
-// Deletes a project policy.
+// Deletes the authorization policy of a project.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param headers - map
 //
@@ -34059,19 +41585,19 @@ func (client *Client) DeleteProjectPolicyWithOptions(project *string, headers ma
 
 // Summary:
 //
-// Deletes a project policy.
+// Deletes the authorization policy of a project.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions for the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - The name and region of the project to which the logs you want to query belong are identified. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @return DeleteProjectPolicyResponse
 func (client *Client) DeleteProjectPolicy(project *string) (_result *DeleteProjectPolicyResponse, _err error) {
@@ -34152,7 +41678,7 @@ func (client *Client) DeleteResourceRecord(resourceName *string, request *Delete
 
 // Summary:
 //
-// Deletes an S3 ingestion task.
+// Deletes an S3 import task.
 //
 // @param headers - map
 //
@@ -34188,7 +41714,7 @@ func (client *Client) DeleteS3IngestionWithOptions(project *string, s3IngestionN
 
 // Summary:
 //
-// Deletes an S3 ingestion task.
+// Deletes an S3 import task.
 //
 // @return DeleteS3IngestionResponse
 func (client *Client) DeleteS3Ingestion(project *string, s3IngestionName *string) (_result *DeleteS3IngestionResponse, _err error) {
@@ -34306,7 +41832,7 @@ func (client *Client) DeleteSavedSearch(project *string, savedsearchName *string
 
 // Summary:
 //
-// Deletes a Scheduled SQL job.
+// Deletes a specified scheduled query.
 //
 // @param headers - map
 //
@@ -34342,7 +41868,7 @@ func (client *Client) DeleteScheduledSQLWithOptions(project *string, scheduledSQ
 
 // Summary:
 //
-// Deletes a Scheduled SQL job.
+// Deletes a specified scheduled query.
 //
 // @return DeleteScheduledSQLResponse
 func (client *Client) DeleteScheduledSQL(project *string, scheduledSQLName *string) (_result *DeleteScheduledSQLResponse, _err error) {
@@ -34350,6 +41876,128 @@ func (client *Client) DeleteScheduledSQL(project *string, scheduledSQLName *stri
 	headers := make(map[string]*string)
 	_result = &DeleteScheduledSQLResponse{}
 	_body, _err := client.DeleteScheduledSQLWithOptions(project, scheduledSQLName, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a Source UModel.
+//
+// @param request - DeleteSourceModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSourceModelResponse
+func (client *Client) DeleteSourceModelWithOptions(project *string, request *DeleteSourceModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteSourceModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteSourceModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models"),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteSourceModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a Source UModel.
+//
+// @param request - DeleteSourceModelRequest
+//
+// @return DeleteSourceModelResponse
+func (client *Client) DeleteSourceModel(project *string, request *DeleteSourceModelRequest) (_result *DeleteSourceModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteSourceModelResponse{}
+	_body, _err := client.DeleteSourceModelWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a single Source UModel element.
+//
+// @param request - DeleteSourceModelElementRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteSourceModelElementResponse
+func (client *Client) DeleteSourceModelElementWithOptions(project *string, domain *string, kind *string, name *string, request *DeleteSourceModelElementRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteSourceModelElementResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteSourceModelElement"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models/elements/" + tea.StringValue(domain) + "/" + tea.StringValue(kind) + "/" + tea.StringValue(name)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteSourceModelElementResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a single Source UModel element.
+//
+// @param request - DeleteSourceModelElementRequest
+//
+// @return DeleteSourceModelElementResponse
+func (client *Client) DeleteSourceModelElement(project *string, domain *string, kind *string, name *string, request *DeleteSourceModelElementRequest) (_result *DeleteSourceModelElementResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteSourceModelElementResponse{}
+	_body, _err := client.DeleteSourceModelElementWithOptions(project, domain, kind, name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34403,6 +42051,72 @@ func (client *Client) DeleteStoreView(project *string, name *string) (_result *D
 	headers := make(map[string]*string)
 	_result = &DeleteStoreViewResponse{}
 	_body, _err := client.DeleteStoreViewWithOptions(project, name, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a session under the specified DataAgent.
+//
+// Description:
+//
+// After a session is deleted, it can no longer be queried by using GetThread or GetThreadData, and it cannot be recovered. Proceed with caution. Repeatedly calling this operation on the same session does not result in an error.
+//
+// @param request - DeleteThreadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteThreadResponse
+func (client *Client) DeleteThreadWithOptions(name *string, threadId *string, request *DeleteThreadRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *DeleteThreadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("DeleteThread"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name) + "/threads/" + tea.StringValue(threadId)),
+		Method:      tea.String("DELETE"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &DeleteThreadResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a session under the specified DataAgent.
+//
+// Description:
+//
+// After a session is deleted, it can no longer be queried by using GetThread or GetThreadData, and it cannot be recovered. Proceed with caution. Repeatedly calling this operation on the same session does not result in an error.
+//
+// @param request - DeleteThreadRequest
+//
+// @return DeleteThreadResponse
+func (client *Client) DeleteThread(name *string, threadId *string, request *DeleteThreadRequest) (_result *DeleteThreadResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteThreadResponse{}
+	_body, _err := client.DeleteThreadWithOptions(name, threadId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -34529,7 +42243,7 @@ func (client *Client) DisableAlert(project *string, alertName *string) (_result 
 
 // Summary:
 //
-// Disables a specified API key so that it can no longer be used to write data.
+// Disables a specified API key to prevent it from being used to write data.
 //
 // @param request - DisableApiKeyRequest
 //
@@ -34571,7 +42285,7 @@ func (client *Client) DisableApiKeyWithOptions(project *string, apiKeyName *stri
 
 // Summary:
 //
-// Disables a specified API key so that it can no longer be used to write data.
+// Disables a specified API key to prevent it from being used to write data.
 //
 // @param request - DisableApiKeyRequest
 //
@@ -34590,7 +42304,7 @@ func (client *Client) DisableApiKey(project *string, apiKeyName *string, request
 
 // Summary:
 //
-// Disables the Scheduled SQL feature.
+// Disables a specified scheduled query.
 //
 // @param headers - map
 //
@@ -34626,7 +42340,7 @@ func (client *Client) DisableScheduledSQLWithOptions(project *string, scheduledS
 
 // Summary:
 //
-// Disables the Scheduled SQL feature.
+// Disables a specified scheduled query.
 //
 // @return DisableScheduledSQLResponse
 func (client *Client) DisableScheduledSQL(project *string, scheduledSQLName *string) (_result *DisableScheduledSQLResponse, _err error) {
@@ -34696,15 +42410,15 @@ func (client *Client) EnableAlert(project *string, alertName *string) (_result *
 
 // Summary:
 //
-// Starts a specified API key so that it can continue to be used for writing data.
+// Enables a specified API key so that it can continue to be used to write data.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation starts a specified API key by changing its status from disabled to enabled.
+// - This operation restores a specified API key from the disabled state to the enabled state.
 //
-// - After the API key is started, it can continue to be used for writing data.
+// - After the API key is enabled, it can continue to be used to write data.
 //
 // @param request - EnableApiKeyRequest
 //
@@ -34746,15 +42460,15 @@ func (client *Client) EnableApiKeyWithOptions(project *string, apiKeyName *strin
 
 // Summary:
 //
-// Starts a specified API key so that it can continue to be used for writing data.
+// Enables a specified API key so that it can continue to be used to write data.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation starts a specified API key by changing its status from disabled to enabled.
+// - This operation restores a specified API key from the disabled state to the enabled state.
 //
-// - After the API key is started, it can continue to be used for writing data.
+// - After the API key is enabled, it can continue to be used to write data.
 //
 // @param request - EnableApiKeyRequest
 //
@@ -34773,7 +42487,7 @@ func (client *Client) EnableApiKey(project *string, apiKeyName *string, request 
 
 // Summary:
 //
-// Enables the Scheduled SQL feature.
+// Starts the specified scheduled query.
 //
 // @param headers - map
 //
@@ -34809,7 +42523,7 @@ func (client *Client) EnableScheduledSQLWithOptions(project *string, scheduledSQ
 
 // Summary:
 //
-// Enables the Scheduled SQL feature.
+// Starts the specified scheduled query.
 //
 // @return EnableScheduledSQLResponse
 func (client *Client) EnableScheduledSQL(project *string, scheduledSQLName *string) (_result *EnableScheduledSQLResponse, _err error) {
@@ -34826,7 +42540,7 @@ func (client *Client) EnableScheduledSQL(project *string, scheduledSQLName *stri
 
 // Summary:
 //
-// Retrieves a process-level configuration.
+// Retrieves process-level configurations.
 //
 // @param tmpReq - GetAgentInstanceConfigRequest
 //
@@ -34877,7 +42591,7 @@ func (client *Client) GetAgentInstanceConfigWithOptions(configType *string, tmpR
 
 // Summary:
 //
-// Retrieves a process-level configuration.
+// Retrieves process-level configurations.
 //
 // @param request - GetAgentInstanceConfigRequest
 //
@@ -34896,7 +42610,7 @@ func (client *Client) GetAgentInstanceConfig(configType *string, request *GetAge
 
 // Summary:
 //
-// Queries the information about an alert rule.
+// Retrieves a specified alert rule.
 //
 // @param headers - map
 //
@@ -34932,7 +42646,7 @@ func (client *Client) GetAlertWithOptions(project *string, alertName *string, he
 
 // Summary:
 //
-// Queries the information about an alert rule.
+// Retrieves a specified alert rule.
 //
 // @return GetAlertResponse
 func (client *Client) GetAlert(project *string, alertName *string) (_result *GetAlertResponse, _err error) {
@@ -34949,11 +42663,11 @@ func (client *Client) GetAlert(project *string, alertName *string) (_result *Get
 
 // Summary:
 //
-// Retrieves a data struct from a dataset by its unique identity.
+// Retrieves the data structure in the centralized data storage by using the unique identity of the data.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param headers - map
 //
@@ -34986,11 +42700,11 @@ func (client *Client) GetAnnotationDataWithOptions(datasetId *string, annotation
 
 // Summary:
 //
-// Retrieves a data struct from a dataset by its unique identity.
+// Retrieves the data structure in the centralized data storage by using the unique identity of the data.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @return GetAnnotationDataResponse
 func (client *Client) GetAnnotationData(datasetId *string, annotationdataId *string) (_result *GetAnnotationDataResponse, _err error) {
@@ -35007,11 +42721,11 @@ func (client *Client) GetAnnotationData(datasetId *string, annotationdataId *str
 
 // Summary:
 //
-// Retrieves information about a dataset.
+// Retrieves dataset information.
 //
 // Description:
 //
-// The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param headers - map
 //
@@ -35044,11 +42758,11 @@ func (client *Client) GetAnnotationDataSetWithOptions(datasetId *string, headers
 
 // Summary:
 //
-// Retrieves information about a dataset.
+// Retrieves dataset information.
 //
 // Description:
 //
-// The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @return GetAnnotationDataSetResponse
 func (client *Client) GetAnnotationDataSet(datasetId *string) (_result *GetAnnotationDataSetResponse, _err error) {
@@ -35065,11 +42779,11 @@ func (client *Client) GetAnnotationDataSet(datasetId *string) (_result *GetAnnot
 
 // Summary:
 //
-// Retrieves a label table by its ID.
+// Retrieves a label table by label ID.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation must be China East 2 (Shanghai) or Singapore.
 //
 // @param headers - map
 //
@@ -35102,11 +42816,11 @@ func (client *Client) GetAnnotationLabelWithOptions(labelId *string, headers map
 
 // Summary:
 //
-// Retrieves a label table by its ID.
+// Retrieves a label table by label ID.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation must be China East 2 (Shanghai) or Singapore.
 //
 // @return GetAnnotationLabelResponse
 func (client *Client) GetAnnotationLabel(labelId *string) (_result *GetAnnotationLabelResponse, _err error) {
@@ -35123,17 +42837,17 @@ func (client *Client) GetAnnotationLabel(labelId *string) (_result *GetAnnotatio
 
 // Summary:
 //
-// Retrieves the details of a specified API key by API key name.
+// Retrieves the details of a specified API key by its name.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation retrieves the details of a specified API key by `apiKeyName`.
+// - This API retrieves the details of a specified API key by using `apiKeyName`.
 //
-// - The response includes the name, key, status, description, list of stores that allow writes, creation time, and update time of the API key.
+// - The returned information includes the name, key, status, description, list of allowed logstores, creation time, and update time of the API key.
 //
-// - `log:GetApiKey` is considered a sensitive permission. Exercise caution when calling this operation.
+// - `log:GetApiKey` is considered a sensitive permission. Exercise caution when calling this API.
 //
 // @param request - GetApiKeyRequest
 //
@@ -35175,17 +42889,17 @@ func (client *Client) GetApiKeyWithOptions(project *string, apiKeyName *string, 
 
 // Summary:
 //
-// Retrieves the details of a specified API key by API key name.
+// Retrieves the details of a specified API key by its name.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation retrieves the details of a specified API key by `apiKeyName`.
+// - This API retrieves the details of a specified API key by using `apiKeyName`.
 //
-// - The response includes the name, key, status, description, list of stores that allow writes, creation time, and update time of the API key.
+// - The returned information includes the name, key, status, description, list of allowed logstores, creation time, and update time of the API key.
 //
-// - `log:GetApiKey` is considered a sensitive permission. Exercise caution when calling this operation.
+// - `log:GetApiKey` is considered a sensitive permission. Exercise caution when calling this API.
 //
 // @param request - GetApiKeyRequest
 //
@@ -35405,7 +43119,7 @@ func (client *Client) GetAsyncSql(project *string, queryId *string, request *Get
 
 // Summary:
 //
-// Gets the details of an Azure Blob ingestion.
+// Retrieves an Azure Blob import task.
 //
 // @param headers - map
 //
@@ -35441,7 +43155,7 @@ func (client *Client) GetAzureBlobIngestionWithOptions(project *string, azureBlo
 
 // Summary:
 //
-// Gets the details of an Azure Blob ingestion.
+// Retrieves an Azure Blob import task.
 //
 // @return GetAzureBlobIngestionResponse
 func (client *Client) GetAzureBlobIngestion(project *string, azureBlobIngestionName *string) (_result *GetAzureBlobIngestionResponse, _err error) {
@@ -35533,11 +43247,98 @@ func (client *Client) GetCheckPoint(project *string, logstore *string, consumerG
 
 // Summary:
 //
-// You can call the GetCollectionPolicy operation to retrieve the details of a specific rule.
+// Queries the ownership verification token for a custom domain name in a project.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+//
+// - This operation only queries authentication tokens that were generated by calling CreateCnameToken and are still valid. It does not automatically create new tokens.
+//
+// - If no token has been created for the domain name, the token has exceeded the 72-hour validity period, or the token was consumed after being successfully bound, calling this operation returns a `404 CnameTokenNotFound` error.
+//
+// @param request - GetCnameTokenRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCnameTokenResponse
+func (client *Client) GetCnameTokenWithOptions(project *string, request *GetCnameTokenRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *GetCnameTokenResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Cname)) {
+		query["cname"] = request.Cname
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetCnameToken"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/cname-tokens"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetCnameTokenResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the ownership verification token for a custom domain name in a project.
+//
+// Description:
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+//
+// - This operation only queries authentication tokens that were generated by calling CreateCnameToken and are still valid. It does not automatically create new tokens.
+//
+// - If no token has been created for the domain name, the token has exceeded the 72-hour validity period, or the token was consumed after being successfully bound, calling this operation returns a `404 CnameTokenNotFound` error.
+//
+// @param request - GetCnameTokenRequest
+//
+// @return GetCnameTokenResponse
+func (client *Client) GetCnameToken(project *string, request *GetCnameTokenRequest) (_result *GetCnameTokenResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetCnameTokenResponse{}
+	_body, _err := client.GetCnameTokenWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the specified collection policy.
+//
+// Description:
+//
+// This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
 //
 // @param request - GetCollectionPolicyRequest
 //
@@ -35586,11 +43387,11 @@ func (client *Client) GetCollectionPolicyWithOptions(policyName *string, request
 
 // Summary:
 //
-// You can call the GetCollectionPolicy operation to retrieve the details of a specific rule.
+// Retrieves the specified collection policy.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai), Singapore, and China (Heyuan) Automotive Compliance Cloud (cn-heyuan-acdr-1) regions.
+// This operation is available only at the following endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
 //
 // @param request - GetCollectionPolicyRequest
 //
@@ -35609,21 +43410,21 @@ func (client *Client) GetCollectionPolicy(policyName *string, request *GetCollec
 
 // Summary:
 //
-// Gets the details of a Logtail configuration.
+// Retrieves the details of a Logtail configuration.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - The name of the required Logtail configuration is obtained. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
+// - You have obtained the name of the Logtail configuration. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
 //
 // @param headers - map
 //
@@ -35659,21 +43460,21 @@ func (client *Client) GetConfigWithOptions(project *string, configName *string, 
 
 // Summary:
 //
-// Gets the details of a Logtail configuration.
+// Retrieves the details of a Logtail configuration.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a RAM user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - The name of the required Logtail configuration is obtained. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
+// - You have obtained the name of the Logtail configuration. For more information, see [ListConfig](https://help.aliyun.com/document_detail/29043.html).
 //
 // @return GetConfigResponse
 func (client *Client) GetConfig(project *string, configName *string) (_result *GetConfigResponse, _err error) {
@@ -35878,21 +43679,79 @@ func (client *Client) GetContextLogs(project *string, logstore *string, request 
 
 // Summary:
 //
-// Retrieves a cursor based on a specified time.
+// Retrieves the details of a semantic model.
+//
+// @param request - GetContextModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetContextModelResponse
+func (client *Client) GetContextModelWithOptions(name *string, request *GetContextModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *GetContextModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetContextModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models/" + tea.StringValue(name)),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetContextModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a semantic model.
+//
+// @param request - GetContextModelRequest
+//
+// @return GetContextModelResponse
+func (client *Client) GetContextModel(name *string, request *GetContextModelRequest) (_result *GetContextModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetContextModelResponse{}
+	_body, _err := client.GetContextModelWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the cursor corresponding to a specified time.
 //
 // Description:
 //
-// ### Description
+// ### Operation description
 //
-// - The host consists of a project name and a Simple Log Service endpoint. You must specify the project name in the host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - The relationship among a cursor, a project, a Logstore, and a shard is as follows:
+// - You can use a cursor to obtain the position of a specific log. The relationships among the cursor, project, Logstore, and shard are as follows:
 //
 //   - A project contains multiple Logstores.
 //
 //   - Each Logstore contains multiple shards.
 //
-//   - A cursor indicates the position of a specific log.
+//   - You can use a cursor to obtain the position of a specific log.
 //
 // @param request - GetCursorRequest
 //
@@ -35940,21 +43799,21 @@ func (client *Client) GetCursorWithOptions(project *string, logstore *string, sh
 
 // Summary:
 //
-// Retrieves a cursor based on a specified time.
+// Retrieves the cursor corresponding to a specified time.
 //
 // Description:
 //
-// ### Description
+// ### Operation description
 //
-// - The host consists of a project name and a Simple Log Service endpoint. You must specify the project name in the host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - The relationship among a cursor, a project, a Logstore, and a shard is as follows:
+// - You can use a cursor to obtain the position of a specific log. The relationships among the cursor, project, Logstore, and shard are as follows:
 //
 //   - A project contains multiple Logstores.
 //
 //   - Each Logstore contains multiple shards.
 //
-//   - A cursor indicates the position of a specific log.
+//   - You can use a cursor to obtain the position of a specific log.
 //
 // @param request - GetCursorRequest
 //
@@ -36161,7 +44020,73 @@ func (client *Client) GetDashboard(project *string, dashboardName *string) (_res
 
 // Summary:
 //
-// Retrieves information about a log download task.
+// Retrieves a DataAgent.
+//
+// Description:
+//
+// Returns the complete configuration of a single DataAgent by name, including the assumed RAM role, associated context models, and system prompt. Returns a 404 error if the DataAgent does not exist.
+//
+// @param request - GetDataAgentRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDataAgentResponse
+func (client *Client) GetDataAgentWithOptions(name *string, request *GetDataAgentRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *GetDataAgentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetDataAgent"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name)),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetDataAgentResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a DataAgent.
+//
+// Description:
+//
+// Returns the complete configuration of a single DataAgent by name, including the assumed RAM role, associated context models, and system prompt. Returns a 404 error if the DataAgent does not exist.
+//
+// @param request - GetDataAgentRequest
+//
+// @return GetDataAgentResponse
+func (client *Client) GetDataAgent(name *string, request *GetDataAgentRequest) (_result *GetDataAgentResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetDataAgentResponse{}
+	_body, _err := client.GetDataAgentWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the information about a download job.
 //
 // @param headers - map
 //
@@ -36197,7 +44122,7 @@ func (client *Client) GetDownloadJobWithOptions(project *string, downloadJobName
 
 // Summary:
 //
-// Retrieves information about a log download task.
+// Retrieves the information about a download job.
 //
 // @return GetDownloadJobResponse
 func (client *Client) GetDownloadJob(project *string, downloadJobName *string) (_result *GetDownloadJobResponse, _err error) {
@@ -36214,7 +44139,7 @@ func (client *Client) GetDownloadJob(project *string, downloadJobName *string) (
 
 // Summary:
 //
-// Retrieves the configuration of a specified extract, transform, and load (ETL) job.
+// Retrieves the configuration of a specified data transformation job.
 //
 // @param headers - map
 //
@@ -36250,7 +44175,7 @@ func (client *Client) GetETLWithOptions(project *string, etlName *string, header
 
 // Summary:
 //
-// Retrieves the configuration of a specified extract, transform, and load (ETL) job.
+// Retrieves the configuration of a specified data transformation job.
 //
 // @return GetETLResponse
 func (client *Client) GetETL(project *string, etlName *string) (_result *GetETLResponse, _err error) {
@@ -36267,7 +44192,7 @@ func (client *Client) GetETL(project *string, etlName *string) (_result *GetETLR
 
 // Summary:
 //
-// Retrieves information about an ES/OpenSearch import job.
+// Retrieves an ES/OpenSearch import task.
 //
 // @param headers - map
 //
@@ -36303,7 +44228,7 @@ func (client *Client) GetElasticsearchIngestionWithOptions(project *string, esIn
 
 // Summary:
 //
-// Retrieves information about an ES/OpenSearch import job.
+// Retrieves an ES/OpenSearch import task.
 //
 // @return GetElasticsearchIngestionResponse
 func (client *Client) GetElasticsearchIngestion(project *string, esIngestionName *string) (_result *GetElasticsearchIngestionResponse, _err error) {
@@ -36320,7 +44245,7 @@ func (client *Client) GetElasticsearchIngestion(project *string, esIngestionName
 
 // Summary:
 //
-// Retrieves a Google Cloud Storage (GCS) file import task.
+// Retrieves a GCP Cloud Storage file import task.
 //
 // @param headers - map
 //
@@ -36356,7 +44281,7 @@ func (client *Client) GetGCSIngestionWithOptions(project *string, gcsIngestionNa
 
 // Summary:
 //
-// Retrieves a Google Cloud Storage (GCS) file import task.
+// Retrieves a GCP Cloud Storage file import task.
 //
 // @return GetGCSIngestionResponse
 func (client *Client) GetGCSIngestion(project *string, gcsIngestionName *string) (_result *GetGCSIngestionResponse, _err error) {
@@ -36373,29 +44298,39 @@ func (client *Client) GetGCSIngestion(project *string, gcsIngestionName *string)
 
 // Summary:
 //
-// Queries the distribution of logs that meet the specified query conditions in a Logstore by calling the GetHistograms operation.
+// Queries the distribution of logs that meet the query syntax conditions in a specified Logstore.
 //
 // Description:
 //
 // ### Operation description
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - The subinterval division in the response is always stable. If the time range in your query request remains unchanged, the subinterval division in the response also remains unchanged.
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
 //
-// - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation needs to be invoked to obtain complete results. Check the progress status value in the response of each request to determine whether to invoke this operation again to obtain the final complete results. Each repeated invocation consumes the same number of query CUs.
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources (EPS resource), such as Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The latency between writing a log to a Logstore and querying the log by using LogSearch operations (GetHistograms and GetLogs) varies depending on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+// - The name of the project, the region, and the name of the Logstore to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-//   - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from writing real-time data to querying the data in the LogSearch interface is 3 seconds.
+// - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
 //
-//   - Historical data: The time point in the log is within the range of [-7x86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+// - The query parameter supports only query statements and does not support analytic statements. For more information about the detailed syntax and limits of query statements, see [Query overview](https://help.aliyun.com/document_detail/113274.html).
 //
-//     The maximum latency from writing real-time data to querying the data is 3 seconds. In 99.9% of cases, the query is completed within 1 second.
+// - The subinterval division method in the response of this operation is always stable. If the time range of the query request remains unchanged, the subinterval division result in the response also remains unchanged.
 //
-// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receive time (field name: __tag__:__receive_time__). If the difference is within the range of \\(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7x86400 seconds, -180 seconds), the log is historical data.
+// - When the number of logs involved in the query is extremely large, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, check the progress status value in the returned result of each request to determine whether to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
 //
-// - Simple Log Service provides a usage example of GetHistograms queries in the Java SDK. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
+// - The latency from when a log is written to a Logstore to when the log is queried by using the GetHistograms or GetLogs operation varies based on the written log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+//
+//   - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from when real-time data is written to when it can be queried in the LogSearch interface is 3 seconds.
+//
+//   - Historical data: The time point in the log is within the range of [-7 × 86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+//
+//     The maximum latency from when real-time data is written to when it can be queried is 3 seconds. In 99.9% of cases, the query is completed within 1 second.
+//
+// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the log is historical data.
+//
+// - Simple Log Service provides an example of using GetHistograms in the Java SDK. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
 //
 // @param request - GetHistogramsRequest
 //
@@ -36455,29 +44390,39 @@ func (client *Client) GetHistogramsWithOptions(project *string, logstore *string
 
 // Summary:
 //
-// Queries the distribution of logs that meet the specified query conditions in a Logstore by calling the GetHistograms operation.
+// Queries the distribution of logs that meet the query syntax conditions in a specified Logstore.
 //
 // Description:
 //
 // ### Operation description
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - The subinterval division in the response is always stable. If the time range in your query request remains unchanged, the subinterval division in the response also remains unchanged.
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
 //
-// - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation needs to be invoked to obtain complete results. Check the progress status value in the response of each request to determine whether to invoke this operation again to obtain the final complete results. Each repeated invocation consumes the same number of query CUs.
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources (EPS resource), such as Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The latency between writing a log to a Logstore and querying the log by using LogSearch operations (GetHistograms and GetLogs) varies depending on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+// - The name of the project, the region, and the name of the Logstore to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-//   - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from writing real-time data to querying the data in the LogSearch interface is 3 seconds.
+// - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
 //
-//   - Historical data: The time point in the log is within the range of [-7x86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+// - The query parameter supports only query statements and does not support analytic statements. For more information about the detailed syntax and limits of query statements, see [Query overview](https://help.aliyun.com/document_detail/113274.html).
 //
-//     The maximum latency from writing real-time data to querying the data is 3 seconds. In 99.9% of cases, the query is completed within 1 second.
+// - The subinterval division method in the response of this operation is always stable. If the time range of the query request remains unchanged, the subinterval division result in the response also remains unchanged.
 //
-// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receive time (field name: __tag__:__receive_time__). If the difference is within the range of \\(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7x86400 seconds, -180 seconds), the log is historical data.
+// - When the number of logs involved in the query is extremely large, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, check the progress status value in the returned result of each request to determine whether to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
 //
-// - Simple Log Service provides a usage example of GetHistograms queries in the Java SDK. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
+// - The latency from when a log is written to a Logstore to when the log is queried by using the GetHistograms or GetLogs operation varies based on the written log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+//
+//   - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current server time. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. The latency from when real-time data is written to when it can be queried in the LogSearch interface is 3 seconds.
+//
+//   - Historical data: The time point in the log is within the range of [-7 × 86400 seconds, -180 seconds) relative to the current server time. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This typically occurs in data backfill scenarios.
+//
+//     The maximum latency from when real-time data is written to when it can be queried is 3 seconds. In 99.9% of cases, the query is completed within 1 second.
+//
+// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the log is historical data.
+//
+// - Simple Log Service provides an example of using GetHistograms in the Java SDK. For more information, see [Use GetHistograms to query log distribution](https://help.aliyun.com/document_detail/462234.html).
 //
 // @param request - GetHistogramsRequest
 //
@@ -36496,13 +44441,29 @@ func (client *Client) GetHistograms(project *string, logstore *string, request *
 
 // Summary:
 //
-// Queries the index of a Logstore.
+// Queries the index configurations of a specified Logstore.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+//
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+//
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have the permissions to manage Operation logs and the EPS resource in Simple Log Service. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+//
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+//
+// ### Authentication resources
+//
+// The following table lists the authentication resources and authorization information of this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
+//
+// |Action |Resource description in the authorization policy |
+//
+// | :------------ | :------------ |
+//
+// | `log:GetIndex` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @param headers - map
 //
@@ -36538,13 +44499,29 @@ func (client *Client) GetIndexWithOptions(project *string, logstore *string, hea
 
 // Summary:
 //
-// Queries the index of a Logstore.
+// Queries the index configurations of a specified Logstore.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+//
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+//
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The RAM user must have the permissions to manage Operation logs and the EPS resource in Simple Log Service. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+//
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+//
+// ### Authentication resources
+//
+// The following table lists the authentication resources and authorization information of this API operation. You can add this information to the Action element of a Resource Access Management (RAM) access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
+//
+// |Action |Resource description in the authorization policy |
+//
+// | :------------ | :------------ |
+//
+// | `log:GetIndex` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @return GetIndexResponse
 func (client *Client) GetIndex(project *string, logstore *string) (_result *GetIndexResponse, _err error) {
@@ -36711,7 +44688,23 @@ func (client *Client) GetJobInstance(project *string, jobName *string, instanceI
 //
 // ### Operation description
 //
-// The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+//
+//	The AccessKey pair of an Alibaba Cloud account has the access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+//
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+//
+// ### Authentication resources
+//
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+//
+// |Action | Resource |
+//
+// | :------------ | :------------ |
+//
+// | `log:GetLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @param headers - map
 //
@@ -36753,7 +44746,23 @@ func (client *Client) GetLogStoreWithOptions(project *string, logstore *string, 
 //
 // ### Operation description
 //
-// The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+//
+//	The AccessKey pair of an Alibaba Cloud account has the access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
+//
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+//
+// ### Authentication resources
+//
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
+//
+// |Action | Resource |
+//
+// | :------------ | :------------ |
+//
+// | `log:GetLogStore` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @return GetLogStoreResponse
 func (client *Client) GetLogStore(project *string, logstore *string) (_result *GetLogStoreResponse, _err error) {
@@ -36977,45 +44986,45 @@ func (client *Client) GetLogging(project *string) (_result *GetLoggingResponse, 
 
 // Summary:
 //
-// Queries log data in a specified Logstore of a specified Project. This operation is deprecated. Use the GetLogsV2 operation instead.
+// Queries log data in a specified Logstore of a specified project. This operation is deprecated. Use the GetLogsV2 operation instead.
 //
 // Description:
 //
 // ### Operation description
 //
-// > Simple Log Service allows you to create scheduled SQL nodes. For more information, see [Create a scheduled SQL node](https://help.aliyun.com/document_detail/286457.html).
+// > Simple Log Service allows you to create scheduled SQL tasks. For more information, see [Create a scheduled SQL task](https://help.aliyun.com/document_detail/286457.html).
 //
-// - The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - Create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
 //
-//	An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&M. The Resource Access Management (RAM) user must have access permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, including Operation logs. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Determine the Project name, region, and Logstore name for the logs you want to query. For more information, see [Manage a Project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - The name, region, and Logstore name of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-// - Simple Log Service has usage limits for querying logs. Design proper query and analytic statements and set proper query time ranges. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
+// - Simple Log Service has limits on log queries. Design appropriate query and analytic statements, and configure appropriate query time ranges. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
 //
-// - Before you query logs, configure indexes. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
+// - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
 //
-// - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain complete results. Check the x-log-progress status value in the response of each request to determine whether you need to invoke this operation again to obtain complete results. Each repeated invocation consumes the same number of query compute units (CUs).
+// - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, you must check the x-log-progress status value in the response of each request to determine whether you need to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
 //
-// - After logs are written to a Logstore, the latency before the query operations (GetHistograms and GetLogs) can query the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+// - After logs are written to a Logstore, the latency for the Simple Log Service query operations (GetHistograms and GetLogs) to retrieve the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on the log UNIX timestamp:
 //
-//   - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This generally occurs in normal scenarios.
+//   - Real-time data: The time point in the log is within the range of (current server time - 180 seconds, current server time + 900 seconds]. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This usually occurs in normal scenarios.
 //
-//   - Historical data: The time point in the log is within the range of [-7×86400 seconds, -180 seconds) relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This generally occurs in data backfill scenarios.
+//   - Historical data: The time point in the log is within the range of [current server time - 7 × 86400 seconds, current server time - 180 seconds). For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This usually occurs in data backfill scenarios.
 //
-//     The latency from writing real-time data to querying the data is approximately 3 seconds.
+//     The latency from when real-time data is written to when it can be queried is about 3 seconds.
 //
-// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receive time (field name: __tag__:__receive_time__). If the difference is within the range of \\(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7×86400 seconds, -180 seconds), the log is historical data.
+// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.
 //
-// - Simple Log Service provides examples of using the GetLogs operation with the Java SDK and Python SDK. For more information, see [Java SDK example for GetLogs](https://help.aliyun.com/document_detail/407683.html) and [Python SDK example for GetLogs](https://help.aliyun.com/document_detail/407684.html).
+// - Simple Log Service provides GetLogs query examples for Java and Python SDKs. For more information, see [Java GetLogs example](https://help.aliyun.com/document_detail/407683.html) and [Python GetLogs example](https://help.aliyun.com/document_detail/407684.html).
 //
 // ### Authentication resources
 //
-// The following table lists the authorization information corresponding to this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the authorization to invoke this API operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles the permissions to invoke this API operation.
 //
-// | Action | Resource |
+// |Action  | Resource in authorization policy  |
 //
 // | :------------ | :------------ |
 //
@@ -37120,45 +45129,45 @@ func (client *Client) GetLogsWithOptions(project *string, logstore *string, requ
 
 // Summary:
 //
-// Queries log data in a specified Logstore of a specified Project. This operation is deprecated. Use the GetLogsV2 operation instead.
+// Queries log data in a specified Logstore of a specified project. This operation is deprecated. Use the GetLogsV2 operation instead.
 //
 // Description:
 //
 // ### Operation description
 //
-// > Simple Log Service allows you to create scheduled SQL nodes. For more information, see [Create a scheduled SQL node](https://help.aliyun.com/document_detail/286457.html).
+// > Simple Log Service allows you to create scheduled SQL tasks. For more information, see [Create a scheduled SQL task](https://help.aliyun.com/document_detail/286457.html).
 //
-// - The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - Create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/2766629.html).
 //
-//	An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&M. The Resource Access Management (RAM) user must have access permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a RAM user to invoke API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, including Operation logs. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Determine the Project name, region, and Logstore name for the logs you want to query. For more information, see [Manage a Project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - The name, region, and Logstore name of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-// - Simple Log Service has usage limits for querying logs. Design proper query and analytic statements and set proper query time ranges. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
+// - Simple Log Service has limits on log queries. Design appropriate query and analytic statements, and configure appropriate query time ranges. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
 //
-// - Before you query logs, configure indexes. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
+// - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
 //
-// - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain complete results. Check the x-log-progress status value in the response of each request to determine whether you need to invoke this operation again to obtain complete results. Each repeated invocation consumes the same number of query compute units (CUs).
+// - When the number of logs involved in a query changes significantly, the Simple Log Service API cannot predict how many times this operation must be invoked to obtain the complete results. Therefore, you must check the x-log-progress status value in the response of each request to determine whether you need to repeatedly invoke this operation to obtain the final complete results. Each repeated invocation of this operation consumes the same number of query CUs.
 //
-// - After logs are written to a Logstore, the latency before the query operations (GetHistograms and GetLogs) can query the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on log UNIX timestamps:
+// - After logs are written to a Logstore, the latency for the Simple Log Service query operations (GetHistograms and GetLogs) to retrieve the logs varies based on the log type. Simple Log Service classifies logs into the following two types based on the log UNIX timestamp:
 //
-//   - Real-time data: The time point in the log is within the range of (-180 seconds, 900 seconds] relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This generally occurs in normal scenarios.
+//   - Real-time data: The time point in the log is within the range of (current server time - 180 seconds, current server time + 900 seconds]. For example, if the log time is UTC 2014-09-25 12:03:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as real-time data. This usually occurs in normal scenarios.
 //
-//   - Historical data: The time point in the log is within the range of [-7×86400 seconds, -180 seconds) relative to the current time on the server. For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This generally occurs in data backfill scenarios.
+//   - Historical data: The time point in the log is within the range of [current server time - 7 × 86400 seconds, current server time - 180 seconds). For example, if the log time is UTC 2014-09-25 12:00:00 and the server receives the log at UTC 2014-09-25 12:05:00, the log is processed as historical data. This usually occurs in data backfill scenarios.
 //
-//     The latency from writing real-time data to querying the data is approximately 3 seconds.
+//     The latency from when real-time data is written to when it can be queried is about 3 seconds.
 //
-// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receive time (field name: __tag__:__receive_time__). If the difference is within the range of \\(-180 seconds, 900 seconds], the log is real-time data. If the difference is within the range of [-7×86400 seconds, -180 seconds), the log is historical data.
+// > Simple Log Service calculates the difference between the log time (field name: __time__) and the server receipt time (field name: __tag__:__receive_time__). If the difference is within the range of (-180 seconds, 900 seconds], the data is real-time data. If the difference is within the range of [-7 × 86400 seconds, -180 seconds), the data is historical data.
 //
-// - Simple Log Service provides examples of using the GetLogs operation with the Java SDK and Python SDK. For more information, see [Java SDK example for GetLogs](https://help.aliyun.com/document_detail/407683.html) and [Python SDK example for GetLogs](https://help.aliyun.com/document_detail/407684.html).
+// - Simple Log Service provides GetLogs query examples for Java and Python SDKs. For more information, see [Java GetLogs example](https://help.aliyun.com/document_detail/407683.html) and [Python GetLogs example](https://help.aliyun.com/document_detail/407684.html).
 //
 // ### Authentication resources
 //
-// The following table lists the authorization information corresponding to this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the authorization to invoke this API operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant RAM users or RAM roles the permissions to invoke this API operation.
 //
-// | Action | Resource |
+// |Action  | Resource in authorization policy  |
 //
 // | :------------ | :------------ |
 //
@@ -37181,25 +45190,23 @@ func (client *Client) GetLogs(project *string, logstore *string, request *GetLog
 
 // Summary:
 //
-// Queries raw log data from a specified Logstore in a project and returns raw logs within a specified time range. The results are compressed before transmission.
+// Queries the raw log data in a specified Logstore of a project and returns the raw logs within a specified time range. The response is compressed during transmission.
 //
 // Description:
 //
-// - Specify the compression method during use. Different programming languages implement different compression algorithms. For details, see the Accept-Encoding request parameter.
+// - During the procedure, specify the compression method. Compression algorithms vary across different programming languages. For details, see the Accept-Encoding request parameter.
 //
 // - For more information, see [GetLogs](https://help.aliyun.com/document_detail/2771313.html).
 //
-// ### Authentication
+// ### Authentication resources
 //
-// The following table describes the authorization information required by this API. You can add this information to the Action element in a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permission to invoke this API.
+// The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
 //
-// | Action | Resource |
+// |Action |Resource |
 //
 // | :------------ | :------------ |
 //
-// | `log:GetLogStoreLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}`  |
-//
-// The following procedure describes how to use this API:
+// | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @param request - GetLogsV2Request
 //
@@ -37300,25 +45307,23 @@ func (client *Client) GetLogsV2WithOptions(project *string, logstore *string, re
 
 // Summary:
 //
-// Queries raw log data from a specified Logstore in a project and returns raw logs within a specified time range. The results are compressed before transmission.
+// Queries the raw log data in a specified Logstore of a project and returns the raw logs within a specified time range. The response is compressed during transmission.
 //
 // Description:
 //
-// - Specify the compression method during use. Different programming languages implement different compression algorithms. For details, see the Accept-Encoding request parameter.
+// - During the procedure, specify the compression method. Compression algorithms vary across different programming languages. For details, see the Accept-Encoding request parameter.
 //
 // - For more information, see [GetLogs](https://help.aliyun.com/document_detail/2771313.html).
 //
-// ### Authentication
+// ### Authentication resources
 //
-// The following table describes the authorization information required by this API. You can add this information to the Action element in a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permission to invoke this API.
+// The following table describes the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant Resource Access Management (RAM) users or RAM roles the permissions to invoke this API operation.
 //
-// | Action | Resource |
+// |Action |Resource |
 //
 // | :------------ | :------------ |
 //
-// | `log:GetLogStoreLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}`  |
-//
-// The following procedure describes how to use this API:
+// | `log:GetLogStoreLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
 // @param request - GetLogsV2Request
 //
@@ -37337,11 +45342,7 @@ func (client *Client) GetLogsV2(project *string, logstore *string, request *GetL
 
 // Summary:
 //
-// Queries the information about a Logtail pipeline configuration.
-//
-// Description:
-//
-// The UK (London) region is supported. Supported regions are constantly updated.
+// Retrieves a Logtail pipeline configuration.
 //
 // @param headers - map
 //
@@ -37377,11 +45378,7 @@ func (client *Client) GetLogtailPipelineConfigWithOptions(project *string, confi
 
 // Summary:
 //
-// Queries the information about a Logtail pipeline configuration.
-//
-// Description:
-//
-// The UK (London) region is supported. Supported regions are constantly updated.
+// Retrieves a Logtail pipeline configuration.
 //
 // @return GetLogtailPipelineConfigResponse
 func (client *Client) GetLogtailPipelineConfig(project *string, configName *string) (_result *GetLogtailPipelineConfigResponse, _err error) {
@@ -37398,11 +45395,13 @@ func (client *Client) GetLogtailPipelineConfig(project *string, configName *stri
 
 // Summary:
 //
-// Alibaba Cloud Simple Log Service (SLS) provides intelligent analysis for data such as logs, metrics, and traces. You can call models to obtain analysis results directly. Its main features include Named Entity Recognition (NER) for log data, anomaly detection for time series data, and root cause analysis for high-latency trace spans.
+// Provides intelligent analysis capabilities for basic data such as logs, metrics, and traces on the Simple Log Service platform. You can invoke relevant models to directly obtain analysis results. Supported nodes include named entity recognition (NER) for log data, outlier detection for time series data, and root cause analysis of spans for high-latency trace data.
 //
 // Description:
 //
-// This API endpoint is available only in the China (Shanghai) and Singapore regions. The following basic permissions are required:
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
+//
+// The following basic permissions are required:
 //
 // ```
 //
@@ -37484,11 +45483,13 @@ func (client *Client) GetMLServiceResultsWithOptions(serviceName *string, reques
 
 // Summary:
 //
-// Alibaba Cloud Simple Log Service (SLS) provides intelligent analysis for data such as logs, metrics, and traces. You can call models to obtain analysis results directly. Its main features include Named Entity Recognition (NER) for log data, anomaly detection for time series data, and root cause analysis for high-latency trace spans.
+// Provides intelligent analysis capabilities for basic data such as logs, metrics, and traces on the Simple Log Service platform. You can invoke relevant models to directly obtain analysis results. Supported nodes include named entity recognition (NER) for log data, outlier detection for time series data, and root cause analysis of spans for high-latency trace data.
 //
 // Description:
 //
-// This API endpoint is available only in the China (Shanghai) and Singapore regions. The following basic permissions are required:
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
+//
+// The following basic permissions are required:
 //
 // ```
 //
@@ -37676,17 +45677,17 @@ func (client *Client) GetMaterializedView(project *string, name *string, request
 
 // Summary:
 //
-// Queries a MaxCompute data shipping job.
+// Retrieves the information about a MaxCompute data shipping job.
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage the EPS resource for Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param headers - map
 //
@@ -37722,17 +45723,17 @@ func (client *Client) GetMaxComputeExportWithOptions(project *string, mcExportNa
 
 // Summary:
 //
-// Queries a MaxCompute data shipping job.
+// Retrieves the information about a MaxCompute data shipping job.
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage the EPS resource for Operation logs. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @return GetMaxComputeExportResponse
 func (client *Client) GetMaxComputeExport(project *string, mcExportName *string) (_result *GetMaxComputeExportResponse, _err error) {
@@ -37755,21 +45756,21 @@ func (client *Client) GetMaxComputeExport(project *string, mcExportName *string)
 //
 // A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
 //
-// This operation is used only to query the configurations of a Metricstore. To query time series data in a Metricstore, refer to [Query and analysis](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
+// This operation only queries the configurations of a Metricstore. To query time series data in a Metricstore, see [Query and analysis](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
 //
-// - This operation requires an existing Metricstore.
+// - You must specify an existing Metricstore for this operation.
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair has been created and obtained. For more information, refer to [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations and poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the permissions to manage Simple Log Service EPS resources. For more information, refer to [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, such as Operation logs and EPS resource. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You have obtained the name and region of the project to which the logs belong. For more information on how to query this information, refer to [Manage a project](https://help.aliyun.com/document_detail/48984.html). Operation logs are available for tracking changes.
+// - Identify the name and region of the project to which the logs you query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - A maximum of 200 Logstores or Metricstores can be created in a project.
+// - You can create up to 200 Logstores or Metricstores in a project.
 //
-// - After the data retention period that you specified expires, the data is deleted.
+// - Time series data is deleted when the data retention period expires.
 //
 // @param headers - map
 //
@@ -37811,21 +45812,21 @@ func (client *Client) GetMetricStoreWithOptions(project *string, name *string, h
 //
 // A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
 //
-// This operation is used only to query the configurations of a Metricstore. To query time series data in a Metricstore, refer to [Query and analysis](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
+// This operation only queries the configurations of a Metricstore. To query time series data in a Metricstore, see [Query and analysis](https://help.aliyun.com/document_detail/174968.html) and [GetLogsV2](https://help.aliyun.com/document_detail/2771318.html).
 //
-// - This operation requires an existing Metricstore.
+// - You must specify an existing Metricstore for this operation.
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair has been created and obtained. For more information, refer to [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-//	The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations and poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the permissions to manage Simple Log Service EPS resources. For more information, refer to [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources, such as Operation logs and EPS resource. For more information, see [Create a RAM user and configure authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You have obtained the name and region of the project to which the logs belong. For more information on how to query this information, refer to [Manage a project](https://help.aliyun.com/document_detail/48984.html). Operation logs are available for tracking changes.
+// - Identify the name and region of the project to which the logs you query belong. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - A maximum of 200 Logstores or Metricstores can be created in a project.
+// - You can create up to 200 Logstores or Metricstores in a project.
 //
-// - After the data retention period that you specified expires, the data is deleted.
+// - Time series data is deleted when the data retention period expires.
 //
 // @return GetMetricStoreResponse
 func (client *Client) GetMetricStore(project *string, name *string) (_result *GetMetricStoreResponse, _err error) {
@@ -37842,25 +45843,25 @@ func (client *Client) GetMetricStore(project *string, name *string) (_result *Ge
 
 // Summary:
 //
-// Queries the billing mode of a Metricstore.
+// Queries the current billing method of a specified Metricstore.
 //
 // Description:
 //
-// MetricStore supports two billing modes: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-write-traffic](https://help.aliyun.com/document_detail/2365756.html).
+// A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
 //
-// - You must specify an existing MetricStore when you call this operation.
+// - This operation requires an existing Metricstore.
 //
-// - In the request syntax, Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
+// The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Before you call this operation, make sure that you have obtained the project name and region of the logs. For more information, see[Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the project name and region of the logs you query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - You can create up to 200 Logstores or MetricStores in a project.
+// - Up to 200 Logstores or Metricstores can be created in a single project.
 //
-// - When metric data reaches the retention period that you configured, the data is deleted.
+// - Time series data is deleted after the configured data retention period expires.
 //
 // @param headers - map
 //
@@ -37896,25 +45897,25 @@ func (client *Client) GetMetricStoreMeteringModeWithOptions(project *string, met
 
 // Summary:
 //
-// Queries the billing mode of a Metricstore.
+// Queries the current billing method of a specified Metricstore.
 //
 // Description:
 //
-// MetricStore supports two billing modes: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-write-traffic](https://help.aliyun.com/document_detail/2365756.html).
+// A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
 //
-// - You must specify an existing MetricStore when you call this operation.
+// - This operation requires an existing Metricstore.
 //
-// - In the request syntax, Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair is required. For more information, see[AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations, which is high risk. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see[Create a RAM user and authorize the RAM user](https://help.aliyun.com/document_detail/47664.html).
+// The AccessKey pair of an Alibaba Cloud account has access permissions on all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Before you call this operation, make sure that you have obtained the project name and region of the logs. For more information, see[Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the project name and region of the logs you query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
-// - You can create up to 200 Logstores or MetricStores in a project.
+// - Up to 200 Logstores or Metricstores can be created in a single project.
 //
-// - When metric data reaches the retention period that you configured, the data is deleted.
+// - Time series data is deleted after the configured data retention period expires.
 //
 // @return GetMetricStoreMeteringModeResponse
 func (client *Client) GetMetricStoreMeteringMode(project *string, metricStore *string) (_result *GetMetricStoreMeteringModeResponse, _err error) {
@@ -37931,7 +45932,7 @@ func (client *Client) GetMetricStoreMeteringMode(project *string, metricStore *s
 
 // Summary:
 //
-// Retrieves the specified OSS data shipping job.
+// Retrieves a specified OSS data shipping job.
 //
 // @param headers - map
 //
@@ -37967,7 +45968,7 @@ func (client *Client) GetOSSExportWithOptions(project *string, ossExportName *st
 
 // Summary:
 //
-// Retrieves the specified OSS data shipping job.
+// Retrieves a specified OSS data shipping job.
 //
 // @return GetOSSExportResponse
 func (client *Client) GetOSSExport(project *string, ossExportName *string) (_result *GetOSSExportResponse, _err error) {
@@ -37984,7 +45985,7 @@ func (client *Client) GetOSSExport(project *string, ossExportName *string) (_res
 
 // Summary:
 //
-// Retrieves the details of a specified OSS-HDFS delivery job.
+// Retrieves the specified OSS-HDFS data shipping job.
 //
 // @param headers - map
 //
@@ -38020,7 +46021,7 @@ func (client *Client) GetOSSHDFSExportWithOptions(project *string, ossExportName
 
 // Summary:
 //
-// Retrieves the details of a specified OSS-HDFS delivery job.
+// Retrieves the specified OSS-HDFS data shipping job.
 //
 // @return GetOSSHDFSExportResponse
 func (client *Client) GetOSSHDFSExport(project *string, ossExportName *string) (_result *GetOSSHDFSExportResponse, _err error) {
@@ -38090,13 +46091,13 @@ func (client *Client) GetOSSIngestion(project *string, ossIngestionName *string)
 
 // Summary:
 //
-// Queries the details of a specified project.
+// Queries the details of the specified project.
 //
 // Description:
 //
 // ### Operation description
 //
-// The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - GetProjectRequest
 //
@@ -38144,13 +46145,13 @@ func (client *Client) GetProjectWithOptions(project *string, request *GetProject
 
 // Summary:
 //
-// Queries the details of a specified project.
+// Queries the details of the specified project.
 //
 // Description:
 //
 // ### Operation description
 //
-// The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - GetProjectRequest
 //
@@ -38169,39 +46170,39 @@ func (client *Client) GetProject(project *string, request *GetProjectRequest) (_
 
 // Summary:
 //
-// Queries logs in a project. You can use this operation to query logs at the project level.
+// Queries logs in a specified project. This operation is a project-level SQL query operation.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+// An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Simple Log Service Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - The name and region of the project to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
 //
-// - Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see [Log search overview](https://help.aliyun.com/document_detail/43772.html) and [Log analysis overview](https://help.aliyun.com/document_detail/53608.html).
+// - Simple Log Service has limits on log queries. Design appropriate query and analytic statements and use appropriate query time range Settings. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
 //
-// - You must set query to a standard SQL statement.
+// - The query parameter is a standard SQL query statement.
 //
-// - You must specify a Logstore in the FROM clause of an SQL statement. A Logstore can be used as an SQL table.
+// - The Logstore to be queried is specified in the FROM clause of the query statement. You can consider a Logstore as a table in SQL.
 //
-// - You must specify a time range in an SQL statement by using the __date__ or __time__ parameter. The value of the __date__ parameter is a timestamp. The value of the __time__ parameter is an integer, and the unit of the value is seconds.
+// - You must specify the time range to query in the SQL condition. The time range is specified by __date__ (Timestamp type) or __time__ (Integer type, in seconds).
 //
 // ### Authentication resources
 //
-// The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
 //
-// | Action               | Resource                                                  |
+// |Action | Resource |
 //
-// | :------------------- | :-------------------------------------------------------- |
+// | :------------ | :------------ |
 //
-// | `log:GetProjectLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+// | `log:GetProjectLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`  |
 //
 // @param request - GetProjectLogsRequest
 //
@@ -38253,39 +46254,39 @@ func (client *Client) GetProjectLogsWithOptions(project *string, request *GetPro
 
 // Summary:
 //
-// Queries logs in a project. You can use this operation to query logs at the project level.
+// Queries logs in a specified project. This operation is a project-level SQL query operation.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+// An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Simple Log Service Operation logs and the EPS resource. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - The name and region of the project to which the logs belong are identified. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // - Indexes are configured before you query logs. For more information, see [Create indexes](https://help.aliyun.com/document_detail/90732.html).
 //
-// - Limits are imposed when you use Simple Log Service to query logs. We recommend that you specify query statements and query time ranges based on the limits. For more information, see [Log search overview](https://help.aliyun.com/document_detail/43772.html) and [Log analysis overview](https://help.aliyun.com/document_detail/53608.html).
+// - Simple Log Service has limits on log queries. Design appropriate query and analytic statements and use appropriate query time range Settings. For more information, see [Limits on log queries](https://help.aliyun.com/document_detail/43772.html) and [Limits on log analysis](https://help.aliyun.com/document_detail/53608.html).
 //
-// - You must set query to a standard SQL statement.
+// - The query parameter is a standard SQL query statement.
 //
-// - You must specify a Logstore in the FROM clause of an SQL statement. A Logstore can be used as an SQL table.
+// - The Logstore to be queried is specified in the FROM clause of the query statement. You can consider a Logstore as a table in SQL.
 //
-// - You must specify a time range in an SQL statement by using the __date__ or __time__ parameter. The value of the __date__ parameter is a timestamp. The value of the __time__ parameter is an integer, and the unit of the value is seconds.
+// - You must specify the time range to query in the SQL condition. The time range is specified by __date__ (Timestamp type) or __time__ (Integer type, in seconds).
 //
 // ### Authentication resources
 //
-// The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or RAM role the permissions to invoke this API operation.
 //
-// | Action               | Resource                                                  |
+// |Action | Resource |
 //
-// | :------------------- | :-------------------------------------------------------- |
+// | :------------ | :------------ |
 //
-// | `log:GetProjectLogs` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}` |
+// | `log:GetProjectLogs`  | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`  |
 //
 // @param request - GetProjectLogsRequest
 //
@@ -38304,19 +46305,19 @@ func (client *Client) GetProjectLogs(project *string, request *GetProjectLogsReq
 
 // Summary:
 //
-// Queries a project policy.
+// Performs a query for the access policy of a project.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [Host format in API requests](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the required authorization to manage Simple Log Service resources, such as Operation logs and EPS resource settings. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - You have identified the name and region of the project whose logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param headers - map
 //
@@ -38352,19 +46353,19 @@ func (client *Client) GetProjectPolicyWithOptions(project *string, headers map[s
 
 // Summary:
 //
-// Queries a project policy.
+// Performs a query for the access policy of a project.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [Host format in API requests](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the required authorization to manage Simple Log Service resources, such as Operation logs and EPS resource settings. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - You have identified the name and region of the project whose logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @return GetProjectPolicyResponse
 func (client *Client) GetProjectPolicy(project *string) (_result *GetProjectPolicyResponse, _err error) {
@@ -38445,7 +46446,7 @@ func (client *Client) GetResourceRecord(resourceName *string, recordId *string, 
 
 // Summary:
 //
-// Retrieves information about an S3 import task.
+// Retrieves the S3 import task information.
 //
 // @param headers - map
 //
@@ -38481,7 +46482,7 @@ func (client *Client) GetS3IngestionWithOptions(project *string, s3IngestionName
 
 // Summary:
 //
-// Retrieves information about an S3 import task.
+// Retrieves the S3 import task information.
 //
 // @return GetS3IngestionResponse
 func (client *Client) GetS3Ingestion(project *string, s3IngestionName *string) (_result *GetS3IngestionResponse, _err error) {
@@ -38599,7 +46600,7 @@ func (client *Client) GetSavedSearch(project *string, savedsearchName *string) (
 
 // Summary:
 //
-// Retrieves a specified scheduled query job.
+// Retrieves the specified scheduled query.
 //
 // @param headers - map
 //
@@ -38635,7 +46636,7 @@ func (client *Client) GetScheduledSQLWithOptions(project *string, scheduledSQLNa
 
 // Summary:
 //
-// Retrieves a specified scheduled query job.
+// Retrieves the specified scheduled query.
 //
 // @return GetScheduledSQLResponse
 func (client *Client) GetScheduledSQL(project *string, scheduledSQLName *string) (_result *GetScheduledSQLResponse, _err error) {
@@ -38705,6 +46706,67 @@ func (client *Client) GetSlsService() (_result *GetSlsServiceResponse, _err erro
 	headers := make(map[string]*string)
 	_result = &GetSlsServiceResponse{}
 	_body, _err := client.GetSlsServiceWithOptions(headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the internal generation status.
+//
+// @param request - GetSourceModelStatusRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSourceModelStatusResponse
+func (client *Client) GetSourceModelStatusWithOptions(project *string, request *GetSourceModelStatusRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *GetSourceModelStatusResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetSourceModelStatus"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models/status"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetSourceModelStatusResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the internal generation status.
+//
+// @param request - GetSourceModelStatusRequest
+//
+// @return GetSourceModelStatusResponse
+func (client *Client) GetSourceModelStatus(project *string, request *GetSourceModelStatusRequest) (_result *GetSourceModelStatusResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetSourceModelStatusResponse{}
+	_body, _err := client.GetSourceModelStatusWithOptions(project, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -38820,7 +46882,7 @@ func (client *Client) GetStoreView(project *string, name *string) (_result *GetS
 
 // Summary:
 //
-// Queries the index configuration of a storeview by name. Only storeviews of the Logstore type are supported.
+// Queries the indexes of a storeview by name. Only storeviews of the Logstore type are supported.
 //
 // @param headers - map
 //
@@ -38856,7 +46918,7 @@ func (client *Client) GetStoreViewIndexWithOptions(project *string, name *string
 
 // Summary:
 //
-// Queries the index configuration of a storeview by name. Only storeviews of the Logstore type are supported.
+// Queries the indexes of a storeview by name. Only storeviews of the Logstore type are supported.
 //
 // @return GetStoreViewIndexResponse
 func (client *Client) GetStoreViewIndex(project *string, name *string) (_result *GetStoreViewIndexResponse, _err error) {
@@ -38864,6 +46926,148 @@ func (client *Client) GetStoreViewIndex(project *string, name *string) (_result 
 	headers := make(map[string]*string)
 	_result = &GetStoreViewIndexResponse{}
 	_body, _err := client.GetStoreViewIndexWithOptions(project, name, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the basic information of a specific thread under a specified DataAgent, including the title, status, associated Simple Log Service resource, version number, and time.
+//
+// Description:
+//
+// A thread is a continuous conversation context of a DataAgent. This operation returns only the basic information of the thread, including the title, status, custom attributes, associated Simple Log Service resources, and creation and update times. To obtain the conversation content of the thread, call GetThreadData. If the thread does not exist or has been deleted, a 404 error is returned.
+//
+// @param request - GetThreadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetThreadResponse
+func (client *Client) GetThreadWithOptions(name *string, threadId *string, request *GetThreadRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *GetThreadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetThread"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name) + "/threads/" + tea.StringValue(threadId)),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetThreadResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the basic information of a specific thread under a specified DataAgent, including the title, status, associated Simple Log Service resource, version number, and time.
+//
+// Description:
+//
+// A thread is a continuous conversation context of a DataAgent. This operation returns only the basic information of the thread, including the title, status, custom attributes, associated Simple Log Service resources, and creation and update times. To obtain the conversation content of the thread, call GetThreadData. If the thread does not exist or has been deleted, a 404 error is returned.
+//
+// @param request - GetThreadRequest
+//
+// @return GetThreadResponse
+func (client *Client) GetThread(name *string, threadId *string, request *GetThreadRequest) (_result *GetThreadResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetThreadResponse{}
+	_body, _err := client.GetThreadWithOptions(name, threadId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the conversation data of a specified thread and returns the messages generated in each turn in chronological order with pagination.
+//
+// Description:
+//
+// The session data is organized in the data array by conversation turn. Each element corresponds to a turn and contains the messages generated in that turn, along with the request ID and Tracing Analysis ID of the request that initiated the turn. The message structure is consistent with the messages returned in the stream of CreateChat. You can use callId and parentCallId to revert the execute hierarchy of the agent, use contents to obtain text content, use events to track node status changes, and use tools and agents to understand the execute procedure. For long sessions, use nextToken to read the data page by page.
+//
+// @param request - GetThreadDataRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetThreadDataResponse
+func (client *Client) GetThreadDataWithOptions(name *string, threadId *string, request *GetThreadDataRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *GetThreadDataResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("GetThreadData"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name) + "/threads/" + tea.StringValue(threadId) + "/data"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &GetThreadDataResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the conversation data of a specified thread and returns the messages generated in each turn in chronological order with pagination.
+//
+// Description:
+//
+// The session data is organized in the data array by conversation turn. Each element corresponds to a turn and contains the messages generated in that turn, along with the request ID and Tracing Analysis ID of the request that initiated the turn. The message structure is consistent with the messages returned in the stream of CreateChat. You can use callId and parentCallId to revert the execute hierarchy of the agent, use contents to obtain text content, use events to track node status changes, and use tools and agents to understand the execute procedure. For long sessions, use nextToken to read the data page by page.
+//
+// @param request - GetThreadDataRequest
+//
+// @return GetThreadDataResponse
+func (client *Client) GetThreadData(name *string, threadId *string, request *GetThreadDataRequest) (_result *GetThreadDataResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetThreadDataResponse{}
+	_body, _err := client.GetThreadDataWithOptions(name, threadId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -38945,11 +47149,11 @@ func (client *Client) ListAgentInstanceConfigs(request *ListAgentInstanceConfigs
 
 // Summary:
 //
-// Lists the AI tools provided by the observability service, including Copilot capabilities for various services.
+// Retrieves the list of intelligent tools provided by the cloud-native observability platform, including Copilot-related capabilities for various observability services.
 //
 // Description:
 //
-// The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param headers - map
 //
@@ -38982,11 +47186,11 @@ func (client *Client) ListAiToolsWithOptions(headers map[string]*string, runtime
 
 // Summary:
 //
-// Lists the AI tools provided by the observability service, including Copilot capabilities for various services.
+// Retrieves the list of intelligent tools provided by the cloud-native observability platform, including Copilot-related capabilities for various observability services.
 //
 // Description:
 //
-// The endpoint for this API is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @return ListAiToolsResponse
 func (client *Client) ListAiTools() (_result *ListAiToolsResponse, _err error) {
@@ -39078,11 +47282,11 @@ func (client *Client) ListAlerts(project *string, request *ListAlertsRequest) (_
 
 // Summary:
 //
-// Lists the data records in a specified dataset.
+// Lists all data in centralized data storage.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - ListAnnotationDataRequest
 //
@@ -39131,11 +47335,11 @@ func (client *Client) ListAnnotationDataWithOptions(datasetId *string, request *
 
 // Summary:
 //
-// Lists the data records in a specified dataset.
+// Lists all data in centralized data storage.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - ListAnnotationDataRequest
 //
@@ -39154,11 +47358,11 @@ func (client *Client) ListAnnotationData(datasetId *string, request *ListAnnotat
 
 // Summary:
 //
-// Returns a list of dataset structs.
+// Retrieves a list of dataset structs.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - ListAnnotationDataSetsRequest
 //
@@ -39207,11 +47411,11 @@ func (client *Client) ListAnnotationDataSetsWithOptions(request *ListAnnotationD
 
 // Summary:
 //
-// Returns a list of dataset structs.
+// Retrieves a list of dataset structs.
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - ListAnnotationDataSetsRequest
 //
@@ -39230,11 +47434,11 @@ func (client *Client) ListAnnotationDataSets(request *ListAnnotationDataSetsRequ
 
 // Summary:
 //
-// Lists annotation label tables.
+// Retrieves a list of tag tables.
 //
 // Description:
 //
-// This API operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - ListAnnotationLabelsRequest
 //
@@ -39283,11 +47487,11 @@ func (client *Client) ListAnnotationLabelsWithOptions(request *ListAnnotationLab
 
 // Summary:
 //
-// Lists annotation label tables.
+// Retrieves a list of tag tables.
 //
 // Description:
 //
-// This API operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - ListAnnotationLabelsRequest
 //
@@ -39312,11 +47516,11 @@ func (client *Client) ListAnnotationLabels(request *ListAnnotationLabelsRequest)
 //
 // ## Request description
 //
-// - Use the `allowedStore` parameter to filter the returned API keys. Only API keys that are allowed to write to the specified Logstore or Metricstore are returned.
+// - You can use the `allowedStore` parameter to filter the returned API keys and return only the API keys that are allowed to write to a specified Logstore or Metricstore.
 //
 // - If you do not specify the `allowedStore` parameter, all API keys in the project are returned.
 //
-// - The `log:ListApiKeys` permission is considered a sensitive permission and should be granted with caution.
+// - The `log:ListApiKeys` permission is considered a sensitive permission and must be granted with caution.
 //
 // @param request - ListApiKeysRequest
 //
@@ -39378,11 +47582,11 @@ func (client *Client) ListApiKeysWithOptions(project *string, request *ListApiKe
 //
 // ## Request description
 //
-// - Use the `allowedStore` parameter to filter the returned API keys. Only API keys that are allowed to write to the specified Logstore or Metricstore are returned.
+// - You can use the `allowedStore` parameter to filter the returned API keys and return only the API keys that are allowed to write to a specified Logstore or Metricstore.
 //
 // - If you do not specify the `allowedStore` parameter, all API keys in the project are returned.
 //
-// - The `log:ListApiKeys` permission is considered a sensitive permission and should be granted with caution.
+// - The `log:ListApiKeys` permission is considered a sensitive permission and must be granted with caution.
 //
 // @param request - ListApiKeysRequest
 //
@@ -39401,7 +47605,7 @@ func (client *Client) ListApiKeys(project *string, request *ListApiKeysRequest) 
 
 // Summary:
 //
-// Lists Azure Blob ingestion tasks.
+// Lists Azure Blob import jobs.
 //
 // @param request - ListAzureBlobIngestionRequest
 //
@@ -39457,7 +47661,7 @@ func (client *Client) ListAzureBlobIngestionWithOptions(project *string, request
 
 // Summary:
 //
-// Lists Azure Blob ingestion tasks.
+// Lists Azure Blob import jobs.
 //
 // @param request - ListAzureBlobIngestionRequest
 //
@@ -39476,11 +47680,92 @@ func (client *Client) ListAzureBlobIngestion(project *string, request *ListAzure
 
 // Summary:
 //
-// Lists the collection rules for logs from Alibaba Cloud services.
+// Queries the custom domain names bound to a project.
 //
 // Description:
 //
-// This API operation is available only at the endpoints in the following regions: China (Shanghai), Singapore, and Heyuan Automotive Compliance Cloud (cn-heyuan-acdr-1).
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+//
+// - This operation returns all custom domain names bound to the current project and the metadata of their hosted HTTPS certificates. The default upper limit is 10 per project. The response body is a JSON array. If no custom domain names are bound, an empty array `[]` is returned.
+//
+// - If a custom domain name does not host an HTTPS certificate, the corresponding record does not contain the `certificate` field. This operation returns only certificate metadata and does not return the plaintext or ciphertext of the private key.
+//
+// @param request - ListCnameRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCnameResponse
+func (client *Client) ListCnameWithOptions(project *string, request *ListCnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListCnameResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListCname"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/cname"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("array"),
+	}
+	_result = &ListCnameResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the custom domain names bound to a project.
+//
+// Description:
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually rolled out across regions. Refer to the console for actual availability.
+//
+// - This operation returns all custom domain names bound to the current project and the metadata of their hosted HTTPS certificates. The default upper limit is 10 per project. The response body is a JSON array. If no custom domain names are bound, an empty array `[]` is returned.
+//
+// - If a custom domain name does not host an HTTPS certificate, the corresponding record does not contain the `certificate` field. This operation returns only certificate metadata and does not return the plaintext or ciphertext of the private key.
+//
+// @param request - ListCnameRequest
+//
+// @return ListCnameResponse
+func (client *Client) ListCname(project *string, request *ListCnameRequest) (_result *ListCnameResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListCnameResponse{}
+	_body, _err := client.ListCnameWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the collection rules for cloud service log collection.
+//
+// Description:
+//
+// This operation is available only at the following service endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
 //
 // @param request - ListCollectionPoliciesRequest
 //
@@ -39549,11 +47834,11 @@ func (client *Client) ListCollectionPoliciesWithOptions(request *ListCollectionP
 
 // Summary:
 //
-// Lists the collection rules for logs from Alibaba Cloud services.
+// Lists the collection rules for cloud service log collection.
 //
 // Description:
 //
-// This API operation is available only at the endpoints in the following regions: China (Shanghai), Singapore, and Heyuan Automotive Compliance Cloud (cn-heyuan-acdr-1).
+// This operation is available only at the following service endpoints: China (Shanghai), Singapore, and cn-heyuan-acdr-1 (Heyuan Chinese Automotive Compliance Cloud).
 //
 // @param request - ListCollectionPoliciesRequest
 //
@@ -39754,27 +48039,27 @@ func (client *Client) ListConsumeProcessors(project *string, request *ListConsum
 
 // Summary:
 //
-// Queries all consumer groups of a Logstore.
+// Queries all consumer groups of a specified Logstore.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - The name of the project to which the logs you want to query belong, the region, and the name of the Logstore are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
 // ### Authentication resources
 //
-// The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
+// The following table lists the authorization information of the API operation. You can add the information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
 //
-// | Action                  | Resource                                                                                           |
+// |Action | Resource |
 //
-// | :---------------------- | :------------------------------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
 // | `log:ListConsumerGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/*` |
 //
@@ -39812,27 +48097,27 @@ func (client *Client) ListConsumerGroupWithOptions(project *string, logstore *st
 
 // Summary:
 //
-// Queries all consumer groups of a Logstore.
+// Queries all consumer groups of a specified Logstore.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to invoke API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - The name of the project to which the logs you want to query belong, the region, and the name of the Logstore are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
 // ### Authentication resources
 //
-// The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
+// The following table lists the authorization information of the API operation. You can add the information to the Action element of a RAM access policy statement to grant a Resource Access Management (RAM) user or a RAM role the permissions to invoke this API operation.
 //
-// | Action                  | Resource                                                                                           |
+// |Action | Resource |
 //
-// | :---------------------- | :------------------------------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
 // | `log:ListConsumerGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}/consumergroup/*` |
 //
@@ -39851,19 +48136,119 @@ func (client *Client) ListConsumerGroup(project *string, logstore *string) (_res
 
 // Summary:
 //
+// Lists semantic models.
+//
+// Description:
+//
+// ## Request description
+//
+// - This operation queries ContextModel resources under the current account and returns them in descending order of update time.
+//
+// - Three types of filters are supported and can be combined (AND relationship): fuzzy filter by name (`name`), fuzzy filter by name, display name, or description (`keyword`), and exact reverse lookup by referenced project (`projectName`).
+//
+// - The pagination parameter `page` starts from 1. If `page` or `size` exceeds the valid range, the server truncates it to the boundary value without returning an error.
+//
+// @param request - ListContextModelsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListContextModelsResponse
+func (client *Client) ListContextModelsWithOptions(request *ListContextModelsRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListContextModelsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Keyword)) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Name)) {
+		query["name"] = request.Name
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Page)) {
+		query["page"] = request.Page
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ProjectName)) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Size)) {
+		query["size"] = request.Size
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListContextModels"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListContextModelsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists semantic models.
+//
+// Description:
+//
+// ## Request description
+//
+// - This operation queries ContextModel resources under the current account and returns them in descending order of update time.
+//
+// - Three types of filters are supported and can be combined (AND relationship): fuzzy filter by name (`name`), fuzzy filter by name, display name, or description (`keyword`), and exact reverse lookup by referenced project (`projectName`).
+//
+// - The pagination parameter `page` starts from 1. If `page` or `size` exceeds the valid range, the server truncates it to the boundary value without returning an error.
+//
+// @param request - ListContextModelsRequest
+//
+// @return ListContextModelsResponse
+func (client *Client) ListContextModels(request *ListContextModelsRequest) (_result *ListContextModelsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListContextModelsResponse{}
+	_body, _err := client.ListContextModelsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries dashboards.
 //
 // Description:
 //
-// ### Description
+// ### Operation description
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project name in the Host.
+// - The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.
 //
-// - Create an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has the permissions to call all API operations. This is a high-risk practice. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&M. The RAM user must have permissions to operate Simple Log Service EPS resources. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Identify the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+// - You have determined the name and region of the Project to which the logs you want to query belong. For information about how to query this information, see [Manage a Project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param tmpReq - ListDashboardRequest
 //
@@ -39937,15 +48322,15 @@ func (client *Client) ListDashboardWithOptions(project *string, tmpReq *ListDash
 //
 // Description:
 //
-// ### Description
+// ### Operation description
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project name in the Host.
+// - The Host in the request syntax consists of the Project name and the Simple Log Service endpoint. You must specify the Project in the Host.
 //
-// - Create an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has the permissions to call all API operations. This is a high-risk practice. We recommend that you create and use a RAM user to call API operations or perform routine O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. We strongly recommend that you create and use a Resource Access Management (RAM) user for API access or routine O&M. The RAM user must have permissions to operate Simple Log Service EPS resources. For more information, see [Create a RAM user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Identify the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+// - You have determined the name and region of the Project to which the logs you want to query belong. For information about how to query this information, see [Manage a Project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - ListDashboardRequest
 //
@@ -39955,6 +48340,106 @@ func (client *Client) ListDashboard(project *string, request *ListDashboardReque
 	headers := make(map[string]*string)
 	_result = &ListDashboardResponse{}
 	_body, _err := client.ListDashboardWithOptions(project, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the DataAgents under the current account, supports fuzzy filtering by keyword, and returns paginated results sorted by creation time in descending order.
+//
+// Description:
+//
+// ## Filtering
+//
+// - The keyword parameter performs case-insensitive substring matching against the name, display name, or description. The % and _ characters in the search term are treated as literals, not wildcards.
+//
+// ## Sorting and pagination
+//
+// - Results are sorted by creation time in descending order.
+//
+// - Pagination uses the nextToken cursor. Pass the nextToken returned in the previous response to retrieve the next page. If the response does not contain a nextToken, there are no more pages. This value is an opaque string. Do not parse or construct it.
+//
+// - If maxResults exceeds the valid range, the server silently truncates it to the boundary value without returning an error.
+//
+// @param request - ListDataAgentsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDataAgentsResponse
+func (client *Client) ListDataAgentsWithOptions(request *ListDataAgentsRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListDataAgentsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Keyword)) {
+		query["keyword"] = request.Keyword
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListDataAgents"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListDataAgentsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the DataAgents under the current account, supports fuzzy filtering by keyword, and returns paginated results sorted by creation time in descending order.
+//
+// Description:
+//
+// ## Filtering
+//
+// - The keyword parameter performs case-insensitive substring matching against the name, display name, or description. The % and _ characters in the search term are treated as literals, not wildcards.
+//
+// ## Sorting and pagination
+//
+// - Results are sorted by creation time in descending order.
+//
+// - Pagination uses the nextToken cursor. Pass the nextToken returned in the previous response to retrieve the next page. If the response does not contain a nextToken, there are no more pages. This value is an opaque string. Do not parse or construct it.
+//
+// - If maxResults exceeds the valid range, the server silently truncates it to the boundary value without returning an error.
+//
+// @param request - ListDataAgentsRequest
+//
+// @return ListDataAgentsResponse
+func (client *Client) ListDataAgents(request *ListDataAgentsRequest) (_result *ListDataAgentsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListDataAgentsResponse{}
+	_body, _err := client.ListDataAgentsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -40051,7 +48536,7 @@ func (client *Client) ListDomains(project *string, request *ListDomainsRequest) 
 
 // Summary:
 //
-// Lists log download tasks in a specified project.
+// Lists the log download tasks in a specified project.
 //
 // @param request - ListDownloadJobsRequest
 //
@@ -40107,7 +48592,7 @@ func (client *Client) ListDownloadJobsWithOptions(project *string, request *List
 
 // Summary:
 //
-// Lists log download tasks in a specified project.
+// Lists the log download tasks in a specified project.
 //
 // @param request - ListDownloadJobsRequest
 //
@@ -40201,7 +48686,7 @@ func (client *Client) ListETLs(project *string, request *ListETLsRequest) (_resu
 
 // Summary:
 //
-// Lists the Elasticsearch and OpenSearch ingestion jobs.
+// Lists ES/OpenSearch import tasks.
 //
 // @param request - ListElasticsearchIngestionsRequest
 //
@@ -40257,7 +48742,7 @@ func (client *Client) ListElasticsearchIngestionsWithOptions(project *string, re
 
 // Summary:
 //
-// Lists the Elasticsearch and OpenSearch ingestion jobs.
+// Lists ES/OpenSearch import tasks.
 //
 // @param request - ListElasticsearchIngestionsRequest
 //
@@ -40276,7 +48761,7 @@ func (client *Client) ListElasticsearchIngestions(project *string, request *List
 
 // Summary:
 //
-// Lists Google Cloud Storage (GCS) file import jobs.
+// Lists GCP Cloud Storage file import tasks.
 //
 // @param request - ListGCSIngestionsRequest
 //
@@ -40332,7 +48817,7 @@ func (client *Client) ListGCSIngestionsWithOptions(project *string, request *Lis
 
 // Summary:
 //
-// Lists Google Cloud Storage (GCS) file import jobs.
+// Lists GCP Cloud Storage file import tasks.
 //
 // @param request - ListGCSIngestionsRequest
 //
@@ -40672,7 +49157,7 @@ func (client *Client) ListLogStores(project *string, request *ListLogStoresReque
 
 // Summary:
 //
-// Lists the names of Logtail pipeline configurations that meet specified criteria.
+// Lists the names of Logtail pipeline configurations that meet specified conditions.
 //
 // @param request - ListLogtailPipelineConfigRequest
 //
@@ -40736,7 +49221,7 @@ func (client *Client) ListLogtailPipelineConfigWithOptions(project *string, requ
 
 // Summary:
 //
-// Lists the names of Logtail pipeline configurations that meet specified criteria.
+// Lists the names of Logtail pipeline configurations that meet specified conditions.
 //
 // @param request - ListLogtailPipelineConfigRequest
 //
@@ -40838,11 +49323,11 @@ func (client *Client) ListMachineGroup(project *string, request *ListMachineGrou
 
 // Summary:
 //
-// Queries a list of machines that are connected to Simple Log Service in a specified machine group.
+// Lists the machines that are connected to Simple Log Service in a specified machine group.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The Host consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
 //
 // @param request - ListMachinesRequest
 //
@@ -40894,11 +49379,11 @@ func (client *Client) ListMachinesWithOptions(project *string, machineGroup *str
 
 // Summary:
 //
-// Queries a list of machines that are connected to Simple Log Service in a specified machine group.
+// Lists the machines that are connected to Simple Log Service in a specified machine group.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The Host consists of a project name and a Simple Log Service endpoint. You must specify the project in the Host.
 //
 // @param request - ListMachinesRequest
 //
@@ -40992,17 +49477,17 @@ func (client *Client) ListMaterializedViews(project *string, request *ListMateri
 
 // Summary:
 //
-// Lists MaxCompute delivery tasks.
+// Lists MaxCompute data shipping jobs.
 //
 // Description:
 //
-// - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - Create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has permissions to access all APIs. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Identify the name and region of the project that contains the logs to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - ListMaxComputeExportsRequest
 //
@@ -41058,17 +49543,17 @@ func (client *Client) ListMaxComputeExportsWithOptions(project *string, request 
 
 // Summary:
 //
-// Lists MaxCompute delivery tasks.
+// Lists MaxCompute data shipping jobs.
 //
 // Description:
 //
-// - The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - Create and obtain an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has permissions to access all APIs. This poses a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have the permissions to manage Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have access permissions to manage the Simple Log Service EPS resource and Operation logs. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Identify the name and region of the project that contains the logs to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - ListMaxComputeExportsRequest
 //
@@ -41290,7 +49775,7 @@ func (client *Client) ListNextResourceRecord(resourceName *string, request *List
 
 // Summary:
 //
-// Queries the OSS shipping jobs in a specified project.
+// Lists the OSS data shipping jobs under a specified project.
 //
 // @param request - ListOSSExportsRequest
 //
@@ -41346,7 +49831,7 @@ func (client *Client) ListOSSExportsWithOptions(project *string, request *ListOS
 
 // Summary:
 //
-// Queries the OSS shipping jobs in a specified project.
+// Lists the OSS data shipping jobs under a specified project.
 //
 // @param request - ListOSSExportsRequest
 //
@@ -41365,7 +49850,7 @@ func (client *Client) ListOSSExports(project *string, request *ListOSSExportsReq
 
 // Summary:
 //
-// Lists the OSS-HDFS export tasks in a specified project.
+// Lists the OSS-HDFS data shipping jobs in a specified project.
 //
 // @param request - ListOSSHDFSExportsRequest
 //
@@ -41421,7 +49906,7 @@ func (client *Client) ListOSSHDFSExportsWithOptions(project *string, request *Li
 
 // Summary:
 //
-// Lists the OSS-HDFS export tasks in a specified project.
+// Lists the OSS-HDFS data shipping jobs in a specified project.
 //
 // @param request - ListOSSHDFSExportsRequest
 //
@@ -41440,7 +49925,7 @@ func (client *Client) ListOSSHDFSExports(project *string, request *ListOSSHDFSEx
 
 // Summary:
 //
-// Lists OSS import tasks in a specified Project.
+// Lists the OSS import jobs in a specified project.
 //
 // @param request - ListOSSIngestionsRequest
 //
@@ -41496,7 +49981,7 @@ func (client *Client) ListOSSIngestionsWithOptions(project *string, request *Lis
 
 // Summary:
 //
-// Lists OSS import tasks in a specified Project.
+// Lists the OSS import jobs in a specified project.
 //
 // @param request - ListOSSIngestionsRequest
 //
@@ -41515,13 +50000,13 @@ func (client *Client) ListOSSIngestions(project *string, request *ListOSSIngesti
 
 // Summary:
 //
-// Lists project information that meets the specified conditions.
+// Lists the projects that meet the specified conditions.
 //
 // Description:
 //
 // ### Operation description
 //
-// The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - ListProjectRequest
 //
@@ -41586,13 +50071,13 @@ func (client *Client) ListProjectWithOptions(request *ListProjectRequest, header
 
 // Summary:
 //
-// Lists project information that meets the specified conditions.
+// Lists the projects that meet the specified conditions.
 //
 // Description:
 //
 // ### Operation description
 //
-// The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - ListProjectRequest
 //
@@ -41869,7 +50354,7 @@ func (client *Client) ListSavedSearch(project *string, request *ListSavedSearchR
 
 // Summary:
 //
-// Lists the scheduled query jobs in a specified project.
+// Lists the scheduled SQL jobs in a specified project.
 //
 // @param request - ListScheduledSQLsRequest
 //
@@ -41925,7 +50410,7 @@ func (client *Client) ListScheduledSQLsWithOptions(project *string, request *Lis
 
 // Summary:
 //
-// Lists the scheduled query jobs in a specified project.
+// Lists the scheduled SQL jobs in a specified project.
 //
 // @param request - ListScheduledSQLsRequest
 //
@@ -41988,6 +50473,98 @@ func (client *Client) ListShards(project *string, logstore *string) (_result *Li
 	headers := make(map[string]*string)
 	_result = &ListShardsResponse{}
 	_body, _err := client.ListShardsWithOptions(project, logstore, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the SourceModels in the current account.
+//
+// Description:
+//
+// ## Request description
+//
+// - This operation queries cross-region SourceModel resources in the current account.
+//
+// - It supports exact filtering by region and project name, and supports paging.
+//
+// @param request - ListSourceModelsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSourceModelsResponse
+func (client *Client) ListSourceModelsWithOptions(request *ListSourceModelsRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListSourceModelsResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Offset)) {
+		query["offset"] = request.Offset
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ProjectName)) {
+		query["projectName"] = request.ProjectName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RegionId)) {
+		query["regionId"] = request.RegionId
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Size)) {
+		query["size"] = request.Size
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListSourceModels"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListSourceModelsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the SourceModels in the current account.
+//
+// Description:
+//
+// ## Request description
+//
+// - This operation queries cross-region SourceModel resources in the current account.
+//
+// - It supports exact filtering by region and project name, and supports paging.
+//
+// @param request - ListSourceModelsRequest
+//
+// @return ListSourceModelsResponse
+func (client *Client) ListSourceModels(request *ListSourceModelsRequest) (_result *ListSourceModelsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListSourceModelsResponse{}
+	_body, _err := client.ListSourceModelsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -42206,33 +50783,143 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
+// Lists the threads under a specified DataAgent. Supports filtering by status and thread ID, and supports pagination.
+//
+// Description:
+//
+// A thread is a continuous conversation context for a DataAgent. A DataAgent can have multiple threads. This operation queries the list of threads under a specified DataAgent. You can use this operation to resume historical threads, continue unfinished conversations, or clean up unnecessary threads. Each returned thread includes information such as the creation time, update time, status, and version number. To retrieve the thread content, call GetThreadData.
+//
+// @param tmpReq - ListThreadsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListThreadsResponse
+func (client *Client) ListThreadsWithOptions(name *string, tmpReq *ListThreadsRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *ListThreadsResponse, _err error) {
+	_err = util.ValidateModel(tmpReq)
+	if _err != nil {
+		return _result, _err
+	}
+	request := &ListThreadsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !tea.BoolValue(util.IsUnset(tmpReq.Filter)) {
+		request.FilterShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filter, tea.String("filter"), tea.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.FilterShrink)) {
+		query["filter"] = request.FilterShrink
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.IncludeMission)) {
+		query["includeMission"] = request.IncludeMission
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.MaxResults)) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.NextToken)) {
+		query["nextToken"] = request.NextToken
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Status)) {
+		query["status"] = request.Status
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.ThreadId)) {
+		query["threadId"] = request.ThreadId
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("ListThreads"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name) + "/threads"),
+		Method:      tea.String("GET"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &ListThreadsResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the threads under a specified DataAgent. Supports filtering by status and thread ID, and supports pagination.
+//
+// Description:
+//
+// A thread is a continuous conversation context for a DataAgent. A DataAgent can have multiple threads. This operation queries the list of threads under a specified DataAgent. You can use this operation to resume historical threads, continue unfinished conversations, or clean up unnecessary threads. Each returned thread includes information such as the creation time, update time, status, and version number. To retrieve the thread content, call GetThreadData.
+//
+// @param request - ListThreadsRequest
+//
+// @return ListThreadsResponse
+func (client *Client) ListThreads(name *string, request *ListThreadsRequest) (_result *ListThreadsResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListThreadsResponse{}
+	_body, _err := client.ListThreadsWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Merges adjacent read/write shards.
 //
 // Description:
 //
-// ### API description
+// ### Operation description
 //
-// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - Each shard has a range, which is a left-closed, right-open MD5 interval of `[BeginKey,EndKey)`. The status of a shard can be readwrite or readonly. You can split and merge shards. For more information, see [Shards](https://help.aliyun.com/document_detail/28976.html).
+// - Each shard has a range, which is an MD5 left-closed and right-open interval `[BeginKey,EndKey)`. Shard statuses include readwrite (read/write) and readonly (read-only). You can split and merge shards. For more information, see [Partition (shard)](https://help.aliyun.com/document_detail/28976.html).
 //
-// - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has access permissions for all APIs. This poses a high security threat. We recommend that you create and use a RAM user for API calls or routine O\\&M. The RAM user must have the required permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You must have the project name, region, and Logstore name for the logs that you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+//
+// @param request - MergeShardRequest
 //
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return MergeShardResponse
-func (client *Client) MergeShardWithOptions(project *string, logstore *string, shard *string, headers map[string]*string, runtime *util.RuntimeOptions) (_result *MergeShardResponse, _err error) {
+func (client *Client) MergeShardWithOptions(project *string, logstore *string, shard *string, request *MergeShardRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *MergeShardResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
 	hostMap := make(map[string]*string)
 	hostMap["project"] = project
+	query := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ShardCount)) {
+		query["shardCount"] = request.ShardCount
+	}
+
 	req := &openapi.OpenApiRequest{
 		HostMap: hostMap,
 		Headers: headers,
+		Query:   openapiutil.Query(query),
 	}
 	params := &openapi.Params{
 		Action:      tea.String("MergeShard"),
@@ -42260,24 +50947,26 @@ func (client *Client) MergeShardWithOptions(project *string, logstore *string, s
 //
 // Description:
 //
-// ### API description
+// ### Operation description
 //
-// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host. For more information about the format, see [API request host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - Each shard has a range, which is a left-closed, right-open MD5 interval of `[BeginKey,EndKey)`. The status of a shard can be readwrite or readonly. You can split and merge shards. For more information, see [Shards](https://help.aliyun.com/document_detail/28976.html).
+// - Each shard has a range, which is an MD5 left-closed and right-open interval `[BeginKey,EndKey)`. Shard statuses include readwrite (read/write) and readonly (read-only). You can split and merge shards. For more information, see [Partition (shard)](https://help.aliyun.com/document_detail/28976.html).
 //
-// - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has access permissions for all APIs. This poses a high security threat. We recommend that you create and use a RAM user for API calls or routine O\\&M. The RAM user must have the required permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You must have the project name, region, and Logstore name for the logs that you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+// - You have identified the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+//
+// @param request - MergeShardRequest
 //
 // @return MergeShardResponse
-func (client *Client) MergeShard(project *string, logstore *string, shard *string) (_result *MergeShardResponse, _err error) {
+func (client *Client) MergeShard(project *string, logstore *string, shard *string, request *MergeShardRequest) (_result *MergeShardResponse, _err error) {
 	runtime := &util.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &MergeShardResponse{}
-	_body, _err := client.MergeShardWithOptions(project, logstore, shard, headers, runtime)
+	_body, _err := client.MergeShardWithOptions(project, logstore, shard, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -42349,19 +51038,17 @@ func (client *Client) OpenSlsService() (_result *OpenSlsServiceResponse, _err er
 
 // Summary:
 //
-// Call the PullLogs operation to retrieve log data from a specified cursor position. This operation retrieves raw logs. To query or analyze logs, call the GetLogsV2 operation.
+// Retrieves log data at a specified cursor position by calling the PullLogs operation. This operation retrieves raw logs. To query or analyze logs, use the GetLogsV2 operation.
 //
 // Description:
 //
-//	Warning:
+//	Warning: The OpenAPI SDK does not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
 //
-// This operation is not supported by the OpenAPI SDK. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html).
+//	- You must specify a shard when retrieving logs.
 //
-// - Specify a shard to retrieve logs.
+//	- Only data in [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format is supported.
 //
-// - This operation supports reading data in only the [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format.
-//
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+//	- The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
 //
 // @param request - PullLogsRequest
 //
@@ -42430,19 +51117,17 @@ func (client *Client) PullLogsWithOptions(project *string, logStore *string, sha
 
 // Summary:
 //
-// Call the PullLogs operation to retrieve log data from a specified cursor position. This operation retrieves raw logs. To query or analyze logs, call the GetLogsV2 operation.
+// Retrieves log data at a specified cursor position by calling the PullLogs operation. This operation retrieves raw logs. To query or analyze logs, use the GetLogsV2 operation.
 //
 // Description:
 //
-//	Warning:
+//	Warning: The OpenAPI SDK does not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
 //
-// This operation is not supported by the OpenAPI SDK. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html).
+//	- You must specify a shard when retrieving logs.
 //
-// - Specify a shard to retrieve logs.
+//	- Only data in [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format is supported.
 //
-// - This operation supports reading data in only the [Protocol Buffer](https://help.aliyun.com/document_detail/29055.html) format.
-//
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+//	- The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
 //
 // @param request - PullLogsRequest
 //
@@ -42461,11 +51146,11 @@ func (client *Client) PullLogs(project *string, logStore *string, shardId *strin
 
 // Summary:
 //
-// Stores annotation data in a dataset.
+// Stores data in centralized data storage.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - PutAnnotationDataRequest
 //
@@ -42520,11 +51205,11 @@ func (client *Client) PutAnnotationDataWithOptions(datasetId *string, request *P
 
 // Summary:
 //
-// Stores annotation data in a dataset.
+// Stores data in centralized data storage.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - PutAnnotationDataRequest
 //
@@ -42534,6 +51219,121 @@ func (client *Client) PutAnnotationData(datasetId *string, request *PutAnnotatio
 	headers := make(map[string]*string)
 	_result = &PutAnnotationDataResponse{}
 	_body, _err := client.PutAnnotationDataWithOptions(datasetId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Binds a custom domain name to a project, or updates the HTTPS certificate configuration for a bound custom domain name.
+//
+// Description:
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. For specific availability, refer to the console.
+//
+// - **Attach a domain name for the first time**: A single project supports up to 10 custom domain names by default. A custom domain name can be attached to only one project globally. Cross-project or cross-region duplicate attachments are not supported. To migrate a domain name, invoke DeleteCname to remove the attachment from the original project first. Before the first attachment, you must invoke CreateCnameToken to obtain an authenticate token and add a TXT record for `_dnsauth.<domain>` at your DNS parse service provider. The authenticate token is automatically consumed and invalidated after the attachment succeeds.
+//
+// - **Update the certificate for an existing domain name**: When you invoke this operation again for a custom domain name already attached to the current project, you do not need to re-authenticate DNS ownership. You can directly update or purge the HTTPS certificate configuration.
+//
+// - **`certificateConfiguration` supports four mutually exclusive operation patterns**:
+//
+//   - Retain existing configurations: Do not pass `certificateConfiguration`, or pass it without any operation fields and with `deleteCertificate` not set to `true`. For first-time attachments, no certificate is managed (HTTP only). For existing domain names, the existing managed certificate is retained.
+//
+//   - Associate an Alibaba Cloud Certificate Management Service certificate: Pass only `certIdentifier`. The certificate must belong to the Alibaba Cloud account where the target project resides.
+//
+//   - Manually upload a local certificate and private key: Pass both the `publicKey` and `privateKey` in PEM encoding. Manual upload is supported only through OpenAPI.
+//
+//   - Purge the managed certificate (shutdown HTTPS): Pass only `"deleteCertificate": true` to purge the managed certificate and shutdown HTTPS, while retaining the attachment between the domain name and the project.
+//
+// - **Certificate authenticate rules**: Only PEM encoding, password-free private keys and RSA or ECDSA (P-256, P-384, P-521 curves) algorithms are supported. The size of the certificate and private key must not exceed 20 KB each. The certificate must be within its validity period, and the domain name attached to the certificate (DNS SAN is authenticated first. If unavailable, Common Name is authenticated) must be an exact match for `domain` or satisfy single-level wildcard matching.
+//
+// @param request - PutCnameRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PutCnameResponse
+func (client *Client) PutCnameWithOptions(project *string, request *PutCnameRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *PutCnameResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.CertificateConfiguration)) {
+		body["certificateConfiguration"] = request.CertificateConfiguration
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Domain)) {
+		body["domain"] = request.Domain
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("PutCname"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/cname"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &PutCnameResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Binds a custom domain name to a project, or updates the HTTPS certificate configuration for a bound custom domain name.
+//
+// Description:
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
+//
+// - This operation is part of the upgraded custom domain name feature and is being gradually brought online in grayscale across regions. For specific availability, refer to the console.
+//
+// - **Attach a domain name for the first time**: A single project supports up to 10 custom domain names by default. A custom domain name can be attached to only one project globally. Cross-project or cross-region duplicate attachments are not supported. To migrate a domain name, invoke DeleteCname to remove the attachment from the original project first. Before the first attachment, you must invoke CreateCnameToken to obtain an authenticate token and add a TXT record for `_dnsauth.<domain>` at your DNS parse service provider. The authenticate token is automatically consumed and invalidated after the attachment succeeds.
+//
+// - **Update the certificate for an existing domain name**: When you invoke this operation again for a custom domain name already attached to the current project, you do not need to re-authenticate DNS ownership. You can directly update or purge the HTTPS certificate configuration.
+//
+// - **`certificateConfiguration` supports four mutually exclusive operation patterns**:
+//
+//   - Retain existing configurations: Do not pass `certificateConfiguration`, or pass it without any operation fields and with `deleteCertificate` not set to `true`. For first-time attachments, no certificate is managed (HTTP only). For existing domain names, the existing managed certificate is retained.
+//
+//   - Associate an Alibaba Cloud Certificate Management Service certificate: Pass only `certIdentifier`. The certificate must belong to the Alibaba Cloud account where the target project resides.
+//
+//   - Manually upload a local certificate and private key: Pass both the `publicKey` and `privateKey` in PEM encoding. Manual upload is supported only through OpenAPI.
+//
+//   - Purge the managed certificate (shutdown HTTPS): Pass only `"deleteCertificate": true` to purge the managed certificate and shutdown HTTPS, while retaining the attachment between the domain name and the project.
+//
+// - **Certificate authenticate rules**: Only PEM encoding, password-free private keys and RSA or ECDSA (P-256, P-384, P-521 curves) algorithms are supported. The size of the certificate and private key must not exceed 20 KB each. The certificate must be within its validity period, and the domain name attached to the certificate (DNS SAN is authenticated first. If unavailable, Common Name is authenticated) must be an exact match for `domain` or satisfy single-level wildcard matching.
+//
+// @param request - PutCnameRequest
+//
+// @return PutCnameResponse
+func (client *Client) PutCname(project *string, request *PutCnameRequest) (_result *PutCnameResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &PutCnameResponse{}
+	_body, _err := client.PutCnameWithOptions(project, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -42618,7 +51418,7 @@ func (client *Client) PutConsumeProcessor(project *string, processorName *string
 
 // Summary:
 //
-// Creates or modifies an ingest processor.
+// Creates or modifies a write processor.
 //
 // @param request - PutIngestProcessorRequest
 //
@@ -42674,7 +51474,7 @@ func (client *Client) PutIngestProcessorWithOptions(project *string, processorNa
 
 // Summary:
 //
-// Creates or modifies an ingest processor.
+// Creates or modifies a write processor.
 //
 // @param request - PutIngestProcessorRequest
 //
@@ -42693,25 +51493,27 @@ func (client *Client) PutIngestProcessor(project *string, processorName *string,
 
 // Summary:
 //
-// Updates the configuration of a Logstore.
+// Modifies the configurations of a Logstore.
 //
 // Description:
 //
-// - The `Host` in the request header must contain both the `Project` name and the Simple Log Service (SLS) endpoint.
+// ### Operation description
 //
-// - This operation requires an AccessKey. For more information, see [Access Key](https://help.aliyun.com/document_detail/29009.html).
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// An AccessKey for an Alibaba Cloud account grants full access to all APIs and poses a high security risk. We strongly recommend that you create and use a RAM user for API access and daily operations. The RAM user must have the necessary permissions to operate SLS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// - Identify the names of the target `Project`, `Region`, and `Logstore`. For more information, see [Manage Project](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstore](https://help.aliyun.com/document_detail/48990.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the permissions to manage Simple Log Service resources, including Operation logs and EPS resource. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// ### Permissions
+// - You have identified the name of the project to which the logs you query belong, the region, and the name of the Logstore. For information about how to query, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-// To grant a RAM user or RAM role permission to call this operation, add the Action and Resource in the following table to a permission policy in Resource Access Management (RAM).
+// ### Authentication resources
 //
-// | Actions                 | Resource                                                                           |
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this API operation.
 //
-// | :---------------------- | :--------------------------------------------------------------------------------- |
+// |Action | Resource |
+//
+// | :------------ | :------------ |
 //
 // | `log:PutLogStoreConfig` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
@@ -42761,25 +51563,27 @@ func (client *Client) PutLogStoreConfigWithOptions(project *string, logstore *st
 
 // Summary:
 //
-// Updates the configuration of a Logstore.
+// Modifies the configurations of a Logstore.
 //
 // Description:
 //
-// - The `Host` in the request header must contain both the `Project` name and the Simple Log Service (SLS) endpoint.
+// ### Operation description
 //
-// - This operation requires an AccessKey. For more information, see [Access Key](https://help.aliyun.com/document_detail/29009.html).
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// An AccessKey for an Alibaba Cloud account grants full access to all APIs and poses a high security risk. We strongly recommend that you create and use a RAM user for API access and daily operations. The RAM user must have the necessary permissions to operate SLS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// - Identify the names of the target `Project`, `Region`, and `Logstore`. For more information, see [Manage Project](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstore](https://help.aliyun.com/document_detail/48990.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have the permissions to manage Simple Log Service resources, including Operation logs and EPS resource. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// ### Permissions
+// - You have identified the name of the project to which the logs you query belong, the region, and the name of the Logstore. For information about how to query, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-// To grant a RAM user or RAM role permission to call this operation, add the Action and Resource in the following table to a permission policy in Resource Access Management (RAM).
+// ### Authentication resources
 //
-// | Actions                 | Resource                                                                           |
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this API operation.
 //
-// | :---------------------- | :--------------------------------------------------------------------------------- |
+// |Action | Resource |
+//
+// | :------------ | :------------ |
 //
 // | `log:PutLogStoreConfig` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/logstore/{#LogstoreName}` |
 //
@@ -42800,19 +51604,19 @@ func (client *Client) PutLogStoreConfig(project *string, logstore *string, reque
 
 // Summary:
 //
-// Writes log data to a specified logstore.
+// Writes log data to a specified Logstore.
 //
 // Description:
 //
-// > - The OpenAPI SDK does not support this operation. Use the [Simple Log Service (SLS) SDK](https://help.aliyun.com/document_detail/29063.html) instead.
+// > - OpenAPI SDKs do not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
 //
-// - The service checks the format of log data for each PutLogs request. If any log entry is invalid, the entire request fails and no logs are written.
+//   - The server checks the format of the log data written by each PutLogs request. If any log entry in the log data is not in compliance, the entire request fails and no log data is written.
 //
-// - This operation supports only log data in [protobuf format](https://help.aliyun.com/document_detail/29055.html). The log data is structured as a LogGroup.
+//   - Only log data in [Protocol Buffers (PB) format](https://help.aliyun.com/document_detail/29055.html) is supported. The log data is presented in the form of a log group.
 //
-// - Logs can be written in two modes:
+//   - Two modes are available for writing log data:
 //
-//   - LoadBalance mode: Data is automatically written to all writable shards in a logstore. This method provides high availability and is suitable for data consumption scenarios that do not require a specific order. Request syntax:
+//   - **Load balancing mode (LoadBalance)**: Automatically distributes the write load across all writable shards in the Logstore. This mode provides high write availability and is suitable for data consumption scenarios where strict ordering is not required. Request syntax:
 //
 //     ```plaintext
 //
@@ -42838,11 +51642,11 @@ func (client *Client) PutLogStoreConfig(project *string, logstore *string, reque
 //
 //     x-log-signaturemethod: hmac-sha1
 //
-//     <Compressed log data in protobuf format>
+//     <Compressed log data in PB format>
 //
 //     ```
 //
-//   - KeyHash mode: Add a key parameter to the URL to determine which shard receives the data. This parameter is optional. If you do not set this parameter, the system automatically switches to the load balancing mode. For example, pin a producer, such as an instance, to a specific shard based on its name hash. This ensures that data written to and consumed from the shard is strictly ordered. During merge and split operations, a key is associated with only one shard at any given time. Request syntax:
+//   - **Key-based shard routing mode (KeyHash)**: Adds a key field to the URL parameters to determine which shard the data is written to. This parameter is optional. If no Settings are specified, the system automatically switches to the load balancing write mode. For example, you can hash the name of a producer (such as an instance) to a specific shard to ensure that the data written to and consumed from the shard is strictly ordered. During the shard merging and splitting process, a key is strictly guaranteed to exist in only one shard at any given time. Request syntax:
 //
 //     ```plaintext
 //
@@ -42868,61 +51672,63 @@ func (client *Client) PutLogStoreConfig(project *string, logstore *string, reque
 //
 //     x-log-signaturemethod: hmac-sha1
 //
-//     <Compressed log data in protobuf format>
+//     <Compressed log data in PB format>
 //
 //     ```
 //
-// - The maximum size of raw logs for each PutLogs request is 10 MB. The Value of each log in a log group must not exceed 1 MB. Older SDK versions may have different limits. Upgrade to the latest SDK version.
+//   - The maximum size of raw log data that can be written in a single PutLogs request is 10 MB. We recommend that the value part of each log entry in a log group does not exceed 1 MB. Earlier SDK versions may have different limits. Upgrade to the latest version to resolve such issues.
 //
-// - SLS provides examples of how to use PutLogs with the Java and Python SDKs.
+//   - The SDK reference provides examples of using PutLogs with SDKs such as the Java and Python SDKs.
 //
-// ## Protobuf data
+// # PB data
 //
-// This section describes the fields for compressed log data in protobuf format. For more information, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding](https://help.aliyun.com/document_detail/29055.html).
+// -------------------------
 //
-// - Log
+// The data fields of compressed log data in PB format are described as follows. For details, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding methods](https://help.aliyun.com/document_detail/29055.html).
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + Log.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Time          | Integer       | Yes          | The time of the log. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 1970-1-1 00:00:00 UTC. |
+// | --- | --- | --- | --- |
 //
-// | Contents      | List          | Yes          | A list of log fields. The list must contain at least one element. For the element type, see the Content table below.                    |
+// | Time | Integer | Yes | The log time. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970. |
 //
-// - Content
+// | Contents | List | Yes | The list of log fields. The list must contain at least one element. For more information about the element type, see the Content table below. |
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + Content.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Key           | String        | Yes          | The custom key name.                          |
+// | --- | --- | --- | --- |
 //
-// | Value         | String        | Yes          | The value that corresponds to the custom key. |
+// | Key | String | Yes | The custom key name. |
 //
-// - LogTag
+// | Value | String | Yes | The value corresponding to the custom key. |
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + LogTag.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Key           | String        | Yes          | The custom key name.                          |
+// | --- | --- | --- | --- |
 //
-// | Value         | String        | Yes          | The value that corresponds to the custom key. |
+// | Key | String | Yes | The custom key name. |
 //
-// - LogGroup
+// | Value | String | Yes | The value corresponding to the custom key. |
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + LogGroup.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Logs          | List          | Yes          | A list of logs. For each element, see the Log table.                                          |
+// | --- | --- | --- | --- |
 //
-// | Topic         | String        | No           | The topic of the logs. Use this custom field to distinguish log data with different features. |
+// | Logs | List | Yes | The list of logs. For more information about each element, see the Log table. |
 //
-// | Source        | String        | No           | The source of the logs, such as the IP address of the machine that generated the logs.        |
+// | Topic | String | No | The log topic. This is a custom field used to distinguish log data with different characteristics. |
 //
-// | LogTags       | List          | Yes          | A list of log tags. For each element, see the LogTag table.                                   |
+// | Source | String | No | The source of the log. For example, the IP address of the machine that generated the log. |
+//
+// | LogTags | List | Yes | The list of log tags. For more information about each element, see LogTag. |
 //
 // @param request - PutLogsRequest
 //
@@ -42974,19 +51780,19 @@ func (client *Client) PutLogsWithOptions(project *string, logstore *string, requ
 
 // Summary:
 //
-// Writes log data to a specified logstore.
+// Writes log data to a specified Logstore.
 //
 // Description:
 //
-// > - The OpenAPI SDK does not support this operation. Use the [Simple Log Service (SLS) SDK](https://help.aliyun.com/document_detail/29063.html) instead.
+// > - OpenAPI SDKs do not support this operation. Use the [Simple Log Service SDK](https://help.aliyun.com/document_detail/29063.html) instead.
 //
-// - The service checks the format of log data for each PutLogs request. If any log entry is invalid, the entire request fails and no logs are written.
+//   - The server checks the format of the log data written by each PutLogs request. If any log entry in the log data is not in compliance, the entire request fails and no log data is written.
 //
-// - This operation supports only log data in [protobuf format](https://help.aliyun.com/document_detail/29055.html). The log data is structured as a LogGroup.
+//   - Only log data in [Protocol Buffers (PB) format](https://help.aliyun.com/document_detail/29055.html) is supported. The log data is presented in the form of a log group.
 //
-// - Logs can be written in two modes:
+//   - Two modes are available for writing log data:
 //
-//   - LoadBalance mode: Data is automatically written to all writable shards in a logstore. This method provides high availability and is suitable for data consumption scenarios that do not require a specific order. Request syntax:
+//   - **Load balancing mode (LoadBalance)**: Automatically distributes the write load across all writable shards in the Logstore. This mode provides high write availability and is suitable for data consumption scenarios where strict ordering is not required. Request syntax:
 //
 //     ```plaintext
 //
@@ -43012,11 +51818,11 @@ func (client *Client) PutLogsWithOptions(project *string, logstore *string, requ
 //
 //     x-log-signaturemethod: hmac-sha1
 //
-//     <Compressed log data in protobuf format>
+//     <Compressed log data in PB format>
 //
 //     ```
 //
-//   - KeyHash mode: Add a key parameter to the URL to determine which shard receives the data. This parameter is optional. If you do not set this parameter, the system automatically switches to the load balancing mode. For example, pin a producer, such as an instance, to a specific shard based on its name hash. This ensures that data written to and consumed from the shard is strictly ordered. During merge and split operations, a key is associated with only one shard at any given time. Request syntax:
+//   - **Key-based shard routing mode (KeyHash)**: Adds a key field to the URL parameters to determine which shard the data is written to. This parameter is optional. If no Settings are specified, the system automatically switches to the load balancing write mode. For example, you can hash the name of a producer (such as an instance) to a specific shard to ensure that the data written to and consumed from the shard is strictly ordered. During the shard merging and splitting process, a key is strictly guaranteed to exist in only one shard at any given time. Request syntax:
 //
 //     ```plaintext
 //
@@ -43042,61 +51848,63 @@ func (client *Client) PutLogsWithOptions(project *string, logstore *string, requ
 //
 //     x-log-signaturemethod: hmac-sha1
 //
-//     <Compressed log data in protobuf format>
+//     <Compressed log data in PB format>
 //
 //     ```
 //
-// - The maximum size of raw logs for each PutLogs request is 10 MB. The Value of each log in a log group must not exceed 1 MB. Older SDK versions may have different limits. Upgrade to the latest SDK version.
+//   - The maximum size of raw log data that can be written in a single PutLogs request is 10 MB. We recommend that the value part of each log entry in a log group does not exceed 1 MB. Earlier SDK versions may have different limits. Upgrade to the latest version to resolve such issues.
 //
-// - SLS provides examples of how to use PutLogs with the Java and Python SDKs.
+//   - The SDK reference provides examples of using PutLogs with SDKs such as the Java and Python SDKs.
 //
-// ## Protobuf data
+// # PB data
 //
-// This section describes the fields for compressed log data in protobuf format. For more information, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding](https://help.aliyun.com/document_detail/29055.html).
+// -------------------------
 //
-// - Log
+// The data fields of compressed log data in PB format are described as follows. For details, see [Data model](https://help.aliyun.com/document_detail/29054.html) and [Data encoding methods](https://help.aliyun.com/document_detail/29055.html).
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + Log.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Time          | Integer       | Yes          | The time of the log. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 1970-1-1 00:00:00 UTC. |
+// | --- | --- | --- | --- |
 //
-// | Contents      | List          | Yes          | A list of log fields. The list must contain at least one element. For the element type, see the Content table below.                    |
+// | Time | Integer | Yes | The log time. The value is a UNIX timestamp that represents the number of seconds that have elapsed since 00:00:00 UTC on January 1, 1970. |
 //
-// - Content
+// | Contents | List | Yes | The list of log fields. The list must contain at least one element. For more information about the element type, see the Content table below. |
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + Content.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Key           | String        | Yes          | The custom key name.                          |
+// | --- | --- | --- | --- |
 //
-// | Value         | String        | Yes          | The value that corresponds to the custom key. |
+// | Key | String | Yes | The custom key name. |
 //
-// - LogTag
+// | Value | String | Yes | The value corresponding to the custom key. |
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + LogTag.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Key           | String        | Yes          | The custom key name.                          |
+// | --- | --- | --- | --- |
 //
-// | Value         | String        | Yes          | The value that corresponds to the custom key. |
+// | Key | String | Yes | The custom key name. |
 //
-// - LogGroup
+// | Value | String | Yes | The value corresponding to the custom key. |
 //
-// | **Parameter*	- | **Data type*	- | **Required*	- | **Description*	- |
+// + LogGroup.
 //
-// | ------------- | ------------- | ------------ | --------------------------------------------------------------------------------------------- |
+// | **Parameter*	- | **Type*	- | **Required*	- | **Description*	- |
 //
-// | Logs          | List          | Yes          | A list of logs. For each element, see the Log table.                                          |
+// | --- | --- | --- | --- |
 //
-// | Topic         | String        | No           | The topic of the logs. Use this custom field to distinguish log data with different features. |
+// | Logs | List | Yes | The list of logs. For more information about each element, see the Log table. |
 //
-// | Source        | String        | No           | The source of the logs, such as the IP address of the machine that generated the logs.        |
+// | Topic | String | No | The log topic. This is a custom field used to distinguish log data with different characteristics. |
 //
-// | LogTags       | List          | Yes          | A list of log tags. For each element, see the LogTag table.                                   |
+// | Source | String | No | The source of the log. For example, the IP address of the machine that generated the log. |
+//
+// | LogTags | List | Yes | The list of log tags. For more information about each element, see LogTag. |
 //
 // @param request - PutLogsRequest
 //
@@ -43119,23 +51927,23 @@ func (client *Client) PutLogs(project *string, logstore *string, request *PutLog
 //
 // Description:
 //
-// ###
+// ### Operation description
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service (SLS) endpoint. You must specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - You have created an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account provides full access to all API operations. This is a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have permissions to manage SLS resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Obtain the project name, region, and Logstore name. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+// - Identify the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
 //
-// - A project policy is an authorization policy for projects in SLS. You can use a project policy to grant other users access to your specified SLS resources.
+// - A project policy is an authorization policy provided by Simple Log Service. You can use a project policy to authorize other users to access specified Simple Log Service resources.
 //
-//   - Before you configure a project policy using policy syntax, you must understand the classification of SLS actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
+//   - Before configuring a project policy by using policy syntax, understand the categorization of Simple Log Service actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
 //
-//   - When you configure a project policy, if you grant permissions to an anonymous account (\\*) and do not specify a condition, the policy applies to all users except the project owner. If you grant permissions to an anonymous account (\\*) and specify a condition, the policy applies to all users, including the project owner.
+//   - When configuring a project policy, if you select an anonymous account (*) for the authorized user and do not specify a condition, the project policy takes effect for all users except the project owner. If you select an anonymous account (*) for the authorized user and specify a condition, the project policy takes effect for all users, including the project owner.
 //
-//   - You can add multiple project policies, but their total size cannot exceed 16 KB.
+//   - You can add multiple project policies, but the total size of all project policies cannot exceed 16 KB.
 //
 // @param request - PutProjectPolicyRequest
 //
@@ -43182,23 +51990,23 @@ func (client *Client) PutProjectPolicyWithOptions(project *string, request *PutP
 //
 // Description:
 //
-// ###
+// ### Operation description
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service (SLS) endpoint. You must specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host. For more information about the format, see [API request Host description](https://help.aliyun.com/document_detail/3181037.html).
 //
-// - You have created an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - Create and obtain an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account provides full access to all API operations. This is a high security risk. We recommend that you create and use a Resource Access Management (RAM) user for API access or daily O\\&M. The RAM user must have permissions to manage SLS resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/47664.html).
 //
-// - Obtain the project name, region, and Logstore name. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
+// - Identify the project name, region, and Logstore name for the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html) and [Manage Logstores](https://help.aliyun.com/document_detail/48990.html).
 //
-// - A project policy is an authorization policy for projects in SLS. You can use a project policy to grant other users access to your specified SLS resources.
+// - A project policy is an authorization policy provided by Simple Log Service. You can use a project policy to authorize other users to access specified Simple Log Service resources.
 //
-//   - Before you configure a project policy using policy syntax, you must understand the classification of SLS actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
+//   - Before configuring a project policy by using policy syntax, understand the categorization of Simple Log Service actions, resources, and conditions. For more information, see [Resource Access Management](https://help.aliyun.com/document_detail/128139.html).
 //
-//   - When you configure a project policy, if you grant permissions to an anonymous account (\\*) and do not specify a condition, the policy applies to all users except the project owner. If you grant permissions to an anonymous account (\\*) and specify a condition, the policy applies to all users, including the project owner.
+//   - When configuring a project policy, if you select an anonymous account (*) for the authorized user and do not specify a condition, the project policy takes effect for all users except the project owner. If you select an anonymous account (*) for the authorized user and specify a condition, the project policy takes effect for all users, including the project owner.
 //
-//   - You can add multiple project policies, but their total size cannot exceed 16 KB.
+//   - You can add multiple project policies, but the total size of all project policies cannot exceed 16 KB.
 //
 // @param request - PutProjectPolicyRequest
 //
@@ -43284,25 +52092,25 @@ func (client *Client) PutProjectTransferAcceleration(project *string, request *P
 
 // Summary:
 //
-// Sends multiple logs to Simple Log Service in one request.
+// Writes multiple log entries in a single request by using Web Tracking.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - Make sure that you have obtained the project name, region, and Logstore name for the logs. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-// - Use this operation to collect logs from web pages or clients.
+// - This operation is applicable to scenarios where logs are collected from web pages or clients.
 //
-// - If you use web tracking to collect logs and you do not call this operation, you can send only one log to Simple Log Service in a request. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+// - When you use Web Tracking to collect logs, a single request can write only one log entry. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
 //
-// - If you want to collect a large amount of log data, you can call this operation to send multiple logs to Simple Log Service in one request.
+// - For scenarios with a large volume of logs, you can call the PutWebTracking operation to combine multiple log entries into a single request.
 //
-// - Before you can call this operation to send logs to a Logstore, you must enable web tracking for the Logstore. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+// - Before using the PutWebTracking operation to write logs, you must enable Web Tracking for the Logstore. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
 //
-// - You cannot call this operation to send the logs of multiple topics to Simple Log Service at a time.
+// - This operation does not support writing log data for multiple topics at the same time.
 //
-// - If you call this operation, anonymous users from the Internet are granted the write permissions on the Logstore. This may generate dirty data because AccessKey pair-based authentication is not performed.
+// - Calling this operation enables anonymous write access to the Logstore over the Internet. Requests are not authenticated and do not require an AccessKey pair, which may result in dirty data.
 //
 // @param request - PutWebtrackingRequest
 //
@@ -43362,25 +52170,25 @@ func (client *Client) PutWebtrackingWithOptions(project *string, logstoreName *s
 
 // Summary:
 //
-// Sends multiple logs to Simple Log Service in one request.
+// Writes multiple log entries in a single request by using Web Tracking.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong, the region of the project, and the name of the Logstore to which the logs belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
+// - Make sure that you have obtained the project name, region, and Logstore name for the logs. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) and [Manage a Logstore](https://help.aliyun.com/document_detail/48990.html).
 //
-// - Use this operation to collect logs from web pages or clients.
+// - This operation is applicable to scenarios where logs are collected from web pages or clients.
 //
-// - If you use web tracking to collect logs and you do not call this operation, you can send only one log to Simple Log Service in a request. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+// - When you use Web Tracking to collect logs, a single request can write only one log entry. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
 //
-// - If you want to collect a large amount of log data, you can call this operation to send multiple logs to Simple Log Service in one request.
+// - For scenarios with a large volume of logs, you can call the PutWebTracking operation to combine multiple log entries into a single request.
 //
-// - Before you can call this operation to send logs to a Logstore, you must enable web tracking for the Logstore. For more information, see [Use web tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
+// - Before using the PutWebTracking operation to write logs, you must enable Web Tracking for the Logstore. For more information, see [Use Web Tracking to collect logs](https://help.aliyun.com/document_detail/31752.html).
 //
-// - You cannot call this operation to send the logs of multiple topics to Simple Log Service at a time.
+// - This operation does not support writing log data for multiple topics at the same time.
 //
-// - If you call this operation, anonymous users from the Internet are granted the write permissions on the Logstore. This may generate dirty data because AccessKey pair-based authentication is not performed.
+// - Calling this operation enables anonymous write access to the Logstore over the Internet. Requests are not authenticated and do not require an AccessKey pair, which may result in dirty data.
 //
 // @param request - PutWebtrackingRequest
 //
@@ -43390,6 +52198,137 @@ func (client *Client) PutWebtracking(project *string, logstoreName *string, requ
 	headers := make(map[string]*string)
 	_result = &PutWebtrackingResponse{}
 	_body, _err := client.PutWebtrackingWithOptions(project, logstoreName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the content of a semantic model by using SPL.
+//
+// @param request - QueryContextModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryContextModelResponse
+func (client *Client) QueryContextModelWithOptions(name *string, request *QueryContextModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QueryContextModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Query)) {
+		body["query"] = request.Query
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QueryContextModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models/" + tea.StringValue(name) + "/query"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QueryContextModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the content of a semantic model by using SPL.
+//
+// @param request - QueryContextModelRequest
+//
+// @return QueryContextModelResponse
+func (client *Client) QueryContextModel(name *string, request *QueryContextModelRequest) (_result *QueryContextModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QueryContextModelResponse{}
+	_body, _err := client.QueryContextModelWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the content of a UModel by using SPL.
+//
+// @param request - QuerySourceModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QuerySourceModelResponse
+func (client *Client) QuerySourceModelWithOptions(project *string, request *QuerySourceModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *QuerySourceModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Query)) {
+		body["query"] = request.Query
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("QuerySourceModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models/query"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &QuerySourceModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the content of a UModel by using SPL.
+//
+// @param request - QuerySourceModelRequest
+//
+// @return QuerySourceModelResponse
+func (client *Client) QuerySourceModel(project *string, request *QuerySourceModelRequest) (_result *QuerySourceModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &QuerySourceModelResponse{}
+	_body, _err := client.QuerySourceModelWithOptions(project, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -43458,6 +52397,77 @@ func (client *Client) RefreshToken(request *RefreshTokenRequest) (_result *Refre
 	headers := make(map[string]*string)
 	_result = &RefreshTokenResponse{}
 	_body, _err := client.RefreshTokenWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Regenerates an objective model on an ad hoc basis.
+//
+// @param request - RegenerateSourceModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RegenerateSourceModelResponse
+func (client *Client) RegenerateSourceModelWithOptions(project *string, request *RegenerateSourceModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *RegenerateSourceModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Language)) {
+		body["language"] = request.Language
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Logstores)) {
+		body["logstores"] = request.Logstores
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("RegenerateSourceModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models/regenerate"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &RegenerateSourceModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Regenerates an objective model on an ad hoc basis.
+//
+// @param request - RegenerateSourceModelRequest
+//
+// @return RegenerateSourceModelResponse
+func (client *Client) RegenerateSourceModel(project *string, request *RegenerateSourceModelRequest) (_result *RegenerateSourceModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &RegenerateSourceModelResponse{}
+	_body, _err := client.RegenerateSourceModelWithOptions(project, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -43668,7 +52678,7 @@ func (client *Client) StartAzureBlobIngestion(project *string, azureBlobIngestio
 
 // Summary:
 //
-// Starts a specified data transformation job.
+// Starts the specified data transformation job.
 //
 // @param headers - map
 //
@@ -43704,7 +52714,7 @@ func (client *Client) StartETLWithOptions(project *string, etlName *string, head
 
 // Summary:
 //
-// Starts a specified data transformation job.
+// Starts the specified data transformation job.
 //
 // @return StartETLResponse
 func (client *Client) StartETL(project *string, etlName *string) (_result *StartETLResponse, _err error) {
@@ -43774,7 +52784,7 @@ func (client *Client) StartElasticsearchIngestion(project *string, elasticsearch
 
 // Summary:
 //
-// Starts a GCS file import task.
+// Starts a GCP Cloud Storage file import job.
 //
 // @param headers - map
 //
@@ -43810,7 +52820,7 @@ func (client *Client) StartGCSIngestionWithOptions(project *string, gcsIngestion
 
 // Summary:
 //
-// Starts a GCS file import task.
+// Starts a GCP Cloud Storage file import job.
 //
 // @return StartGCSIngestionResponse
 func (client *Client) StartGCSIngestion(project *string, gcsIngestionName *string) (_result *StartGCSIngestionResponse, _err error) {
@@ -43831,13 +52841,13 @@ func (client *Client) StartGCSIngestion(project *string, gcsIngestionName *strin
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Operation logs and the EPS resource of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param headers - map
 //
@@ -43877,13 +52887,13 @@ func (client *Client) StartMaxComputeExportWithOptions(project *string, mcExport
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must have the permissions to manage Operation logs and the EPS resource of Simple Log Service. For more information, see [Create a Resource Access Management (RAM) user and authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project that contains the logs you want to query. For more information, see [Manage projects](https://help.aliyun.com/document_detail/48984.html).
 //
 // @return StartMaxComputeExportResponse
 func (client *Client) StartMaxComputeExport(project *string, mcExportName *string) (_result *StartMaxComputeExportResponse, _err error) {
@@ -43900,7 +52910,7 @@ func (client *Client) StartMaxComputeExport(project *string, mcExportName *strin
 
 // Summary:
 //
-// Starts an Object Storage Service (OSS) data shipping job.
+// Starts the specified OSS data shipping job.
 //
 // @param headers - map
 //
@@ -43936,7 +52946,7 @@ func (client *Client) StartOSSExportWithOptions(project *string, ossExportName *
 
 // Summary:
 //
-// Starts an Object Storage Service (OSS) data shipping job.
+// Starts the specified OSS data shipping job.
 //
 // @return StartOSSExportResponse
 func (client *Client) StartOSSExport(project *string, ossExportName *string) (_result *StartOSSExportResponse, _err error) {
@@ -43953,7 +52963,7 @@ func (client *Client) StartOSSExport(project *string, ossExportName *string) (_r
 
 // Summary:
 //
-// Starts an OSS-HDFS data shipping job.
+// Starts the specified OSS-HDFS data shipping job.
 //
 // @param headers - map
 //
@@ -43989,7 +52999,7 @@ func (client *Client) StartOSSHDFSExportWithOptions(project *string, ossExportNa
 
 // Summary:
 //
-// Starts an OSS-HDFS data shipping job.
+// Starts the specified OSS-HDFS data shipping job.
 //
 // @return StartOSSHDFSExportResponse
 func (client *Client) StartOSSHDFSExport(project *string, ossExportName *string) (_result *StartOSSHDFSExportResponse, _err error) {
@@ -44006,7 +53016,7 @@ func (client *Client) StartOSSHDFSExport(project *string, ossExportName *string)
 
 // Summary:
 //
-// Starts a specified OSS import job.
+// Starts the specified OSS import task.
 //
 // @param headers - map
 //
@@ -44042,7 +53052,7 @@ func (client *Client) StartOSSIngestionWithOptions(project *string, ossIngestion
 
 // Summary:
 //
-// Starts a specified OSS import job.
+// Starts the specified OSS import task.
 //
 // @return StartOSSIngestionResponse
 func (client *Client) StartOSSIngestion(project *string, ossIngestionName *string) (_result *StartOSSIngestionResponse, _err error) {
@@ -44059,7 +53069,7 @@ func (client *Client) StartOSSIngestion(project *string, ossIngestionName *strin
 
 // Summary:
 //
-// Stops an Azure Blob ingestion task.
+// Stops an AzureBlob import task.
 //
 // @param headers - map
 //
@@ -44095,7 +53105,7 @@ func (client *Client) StopAzureBlobIngestionWithOptions(project *string, azureBl
 
 // Summary:
 //
-// Stops an Azure Blob ingestion task.
+// Stops an AzureBlob import task.
 //
 // @return StopAzureBlobIngestionResponse
 func (client *Client) StopAzureBlobIngestion(project *string, azureBlobIngestionName *string) (_result *StopAzureBlobIngestionResponse, _err error) {
@@ -44112,7 +53122,7 @@ func (client *Client) StopAzureBlobIngestion(project *string, azureBlobIngestion
 
 // Summary:
 //
-// Stops a specified data transformation task.
+// Stops a specified data transformation job.
 //
 // @param headers - map
 //
@@ -44148,7 +53158,7 @@ func (client *Client) StopETLWithOptions(project *string, etlName *string, heade
 
 // Summary:
 //
-// Stops a specified data transformation task.
+// Stops a specified data transformation job.
 //
 // @return StopETLResponse
 func (client *Client) StopETL(project *string, etlName *string) (_result *StopETLResponse, _err error) {
@@ -44275,13 +53285,13 @@ func (client *Client) StopGCSIngestion(project *string, gcsIngestionName *string
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization to operate Simple Log Service resources. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - The name and region of the project to which the logs belong are identified. For more information about how to query, see [Manage Project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param headers - map
 //
@@ -44321,13 +53331,13 @@ func (client *Client) StopMaxComputeExportWithOptions(project *string, mcExportN
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has the access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization to operate Simple Log Service resources. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - The name and region of the project to which the logs belong are identified. For more information about how to query, see [Manage Project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @return StopMaxComputeExportResponse
 func (client *Client) StopMaxComputeExport(project *string, mcExportName *string) (_result *StopMaxComputeExportResponse, _err error) {
@@ -44344,7 +53354,7 @@ func (client *Client) StopMaxComputeExport(project *string, mcExportName *string
 
 // Summary:
 //
-// Stops an Object Storage Service (OSS) data shipping job.
+// Stops the specified OSS data shipping job.
 //
 // @param headers - map
 //
@@ -44380,7 +53390,7 @@ func (client *Client) StopOSSExportWithOptions(project *string, ossExportName *s
 
 // Summary:
 //
-// Stops an Object Storage Service (OSS) data shipping job.
+// Stops the specified OSS data shipping job.
 //
 // @return StopOSSExportResponse
 func (client *Client) StopOSSExport(project *string, ossExportName *string) (_result *StopOSSExportResponse, _err error) {
@@ -44397,7 +53407,7 @@ func (client *Client) StopOSSExport(project *string, ossExportName *string) (_re
 
 // Summary:
 //
-// Stops an OSS-HDFS data shipping job.
+// Stops the specified OSS-HDFS data shipping job.
 //
 // @param headers - map
 //
@@ -44433,7 +53443,7 @@ func (client *Client) StopOSSHDFSExportWithOptions(project *string, ossExportNam
 
 // Summary:
 //
-// Stops an OSS-HDFS data shipping job.
+// Stops the specified OSS-HDFS data shipping job.
 //
 // @return StopOSSHDFSExportResponse
 func (client *Client) StopOSSHDFSExport(project *string, ossExportName *string) (_result *StopOSSHDFSExportResponse, _err error) {
@@ -44450,7 +53460,7 @@ func (client *Client) StopOSSHDFSExport(project *string, ossExportName *string) 
 
 // Summary:
 //
-// Stops a specified OSS import job.
+// Stops a specified OSS import task.
 //
 // @param headers - map
 //
@@ -44486,7 +53496,7 @@ func (client *Client) StopOSSIngestionWithOptions(project *string, ossIngestionN
 
 // Summary:
 //
-// Stops a specified OSS import job.
+// Stops a specified OSS import task.
 //
 // @return StopOSSIngestionResponse
 func (client *Client) StopOSSIngestion(project *string, ossIngestionName *string) (_result *StopOSSIngestionResponse, _err error) {
@@ -44698,29 +53708,43 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Detaches one or more tags from a resource. You can detach tags only from Simple Log Service projects. You can detach multiple or all tags from a Simple Log Service project at a time.
+// Removes tags from the specified resources. Currently, only tags for Simple Log Service projects are supported. You can remove multiple or all tags from a single project at a time.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) For more information, see [Authorization rules](https://help.aliyun.com/document_detail/29049.html). The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.
+// - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+//
+// - For authentication rules, see [Authentication overview](https://help.aliyun.com/document_detail/29049.html). Supported resources include project, logstore, dashboard, machineGroup, and logtailConfig.
 //
 // ### Authentication resources
 //
-// The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a RAM user or RAM role the permissions to invoke this API operation.
 //
-// | Action               | Resource                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+// |Action | Resource format in authorization policies |
 //
-// | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
-// | `log:UntagResources` | The resource format varies based on the resource type.-`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
+// | `log:UntagResources`  |
+//
+//	Different resource types correspond to different formats.
+//
+//	-`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName} `
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
 //
 // @param request - UntagResourcesRequest
 //
@@ -44777,29 +53801,43 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Detaches one or more tags from a resource. You can detach tags only from Simple Log Service projects. You can detach multiple or all tags from a Simple Log Service project at a time.
+// Removes tags from the specified resources. Currently, only tags for Simple Log Service projects are supported. You can remove multiple or all tags from a single project at a time.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high risks. We strongly recommend that you create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html) For more information, see [Authorization rules](https://help.aliyun.com/document_detail/29049.html). The following types of resources are supported: project, Logstore, dashboard, machine group, and Logtail configuration.
+// - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+//
+// - For authentication rules, see [Authentication overview](https://help.aliyun.com/document_detail/29049.html). Supported resources include project, logstore, dashboard, machineGroup, and logtailConfig.
 //
 // ### Authentication resources
 //
-// The following table describes the authorization information that is required for this operation. You can add the information to the Action element of a RAM policy statement to grant a RAM user or a RAM role the permissions to call this operation.
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant a RAM user or RAM role the permissions to invoke this API operation.
 //
-// | Action               | Resource                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+// |Action | Resource format in authorization policies |
 //
-// | :------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+// | :------------ | :------------ |
 //
-// | `log:UntagResources` | The resource format varies based on the resource type.-`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`-`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
+// | `log:UntagResources`  |
+//
+//	Different resource types correspond to different formats.
+//
+//	-`acs:log:{#regionId}:{#accountId}:project/{#ProjectName}`
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/logstore/${logstoreName} `
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/dashboard/${dashboardName}`
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/machinegroup/${machineGroupName}`
+//
+//	-`acs:log:${regionName}:${accountId}:project/${projectName}/logtailconfig/${logtailConfigName}` |
 //
 // @param request - UntagResourcesRequest
 //
@@ -44981,7 +54019,7 @@ func (client *Client) UpdateAlert(project *string, alertName *string, request *U
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param request - UpdateAnnotationDataSetRequest
 //
@@ -45025,7 +54063,7 @@ func (client *Client) UpdateAnnotationDataSetWithOptions(datasetId *string, requ
 //
 // Description:
 //
-// The endpoint for this operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China (Shanghai) or Singapore.
 //
 // @param request - UpdateAnnotationDataSetRequest
 //
@@ -45044,11 +54082,11 @@ func (client *Client) UpdateAnnotationDataSet(datasetId *string, request *Update
 
 // Summary:
 //
-// Updates a label table. You can update only the names of labels in a label set.
+// Updates a tag table. When updating a tag set, only the names of the tags in the set can be updated. Other attributes cannot be updated.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - UpdateAnnotationLabelRequest
 //
@@ -45088,11 +54126,11 @@ func (client *Client) UpdateAnnotationLabelWithOptions(request *UpdateAnnotation
 
 // Summary:
 //
-// Updates a label table. You can update only the names of labels in a label set.
+// Updates a tag table. When updating a tag set, only the names of the tags in the set can be updated. Other attributes cannot be updated.
 //
 // Description:
 //
-// This operation is available only in the China (Shanghai) and Singapore regions.
+// The endpoint for this API operation can only be China East 2 (Shanghai) or Singapore.
 //
 // @param request - UpdateAnnotationLabelRequest
 //
@@ -45115,17 +54153,17 @@ func (client *Client) UpdateAnnotationLabel(request *UpdateAnnotationLabelReques
 //
 // Description:
 //
-// ## Operation description
+// ## Request notes
 //
-// - The apiKeyName parameter cannot be modified.
+// - `apiKeyName` cannot be modified.
 //
-// - The allowedStores parameter cannot be empty.
+// - `allowedStores` cannot be empty.
 //
 // - The update takes effect immediately.
 //
-// - You can update the resources of an API key even if the API key is in the Disabled state.
+// - You can update the resources even if the API key is in the Disabled state.
 //
-// - This operation is not used to rotate the API key plaintext.
+// - This API operation is not used to rotate the plaintext of an API key.
 //
 // @param request - UpdateApiKeyRequest
 //
@@ -45181,17 +54219,17 @@ func (client *Client) UpdateApiKeyWithOptions(project *string, apiKeyName *strin
 //
 // Description:
 //
-// ## Operation description
+// ## Request notes
 //
-// - The apiKeyName parameter cannot be modified.
+// - `apiKeyName` cannot be modified.
 //
-// - The allowedStores parameter cannot be empty.
+// - `allowedStores` cannot be empty.
 //
 // - The update takes effect immediately.
 //
-// - You can update the resources of an API key even if the API key is in the Disabled state.
+// - You can update the resources even if the API key is in the Disabled state.
 //
-// - This operation is not used to rotate the API key plaintext.
+// - This API operation is not used to rotate the plaintext of an API key.
 //
 // @param request - UpdateApiKeyRequest
 //
@@ -45210,7 +54248,7 @@ func (client *Client) UpdateApiKey(project *string, apiKeyName *string, request 
 
 // Summary:
 //
-// Updates an Azure Blob ingestion.
+// Updates an Azure Blob ingestion task.
 //
 // @param request - UpdateAzureBlobIngestionRequest
 //
@@ -45270,7 +54308,7 @@ func (client *Client) UpdateAzureBlobIngestionWithOptions(project *string, azure
 
 // Summary:
 //
-// Updates an Azure Blob ingestion.
+// Updates an Azure Blob ingestion task.
 //
 // @param request - UpdateAzureBlobIngestionRequest
 //
@@ -45498,13 +54536,85 @@ func (client *Client) UpdateConsumerGroup(project *string, logstore *string, con
 
 // Summary:
 //
+// Updates the display name, description, and referenced sources of a context model.
+//
+// @param request - UpdateContextModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateContextModelResponse
+func (client *Client) UpdateContextModelWithOptions(name *string, request *UpdateContextModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpdateContextModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Description)) {
+		body["description"] = request.Description
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.DisplayName)) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Sources)) {
+		body["sources"] = request.Sources
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateContextModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models/" + tea.StringValue(name)),
+		Method:      tea.String("PUT"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateContextModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the display name, description, and referenced sources of a context model.
+//
+// @param request - UpdateContextModelRequest
+//
+// @return UpdateContextModelResponse
+func (client *Client) UpdateContextModel(name *string, request *UpdateContextModelRequest) (_result *UpdateContextModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateContextModelResponse{}
+	_body, _err := client.UpdateContextModelWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates a dashboard.
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - UpdateDashboardRequest
 //
@@ -45572,9 +54682,9 @@ func (client *Client) UpdateDashboardWithOptions(project *string, dashboardName 
 //
 // Description:
 //
-// ### [](#)Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - UpdateDashboardRequest
 //
@@ -45584,6 +54694,126 @@ func (client *Client) UpdateDashboard(project *string, dashboardName *string, re
 	headers := make(map[string]*string)
 	_result = &UpdateDashboardResponse{}
 	_body, _err := client.UpdateDashboardWithOptions(project, dashboardName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the configuration of a specified DataAgent, including the display name, description, system prompt, assumed RAM role, and associated context models.
+//
+// Description:
+//
+// ## Full replacement, not partial update
+//
+// - Optional fields omitted in the request body are reset to empty values instead of retaining their original values. For example, if you only want to modify the description, you must still submit the original values of displayName and systemPrompt. Otherwise, they will be cleared.
+//
+// - Call GetDataAgent to retrieve the current configuration, modify it, and then submit the full replacement.
+//
+// ## Required fields
+//
+// - contextModels and roleArn are required. If they are missing, a 400 error is returned. contextModels must be associated with at least one context model.
+//
+// ## Unmodifiable name
+//
+// - The name in the path is only used to locate the resource and cannot be modified. To change the name, delete the DataAgent and create a new one.
+//
+// ## PassRole permission
+//
+// - When you call this operation as a RAM user or by assuming a role, the caller must have the ram:PassRole permission on the role specified by roleArn. Otherwise, a 401 error is returned.
+//
+// @param request - UpdateDataAgentRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateDataAgentResponse
+func (client *Client) UpdateDataAgentWithOptions(name *string, request *UpdateDataAgentRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpdateDataAgentResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.ContextModels)) {
+		body["contextModels"] = request.ContextModels
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Description)) {
+		body["description"] = request.Description
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.DisplayName)) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.RoleArn)) {
+		body["roleArn"] = request.RoleArn
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.SystemPrompt)) {
+		body["systemPrompt"] = request.SystemPrompt
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateDataAgent"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name)),
+		Method:      tea.String("PUT"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateDataAgentResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the configuration of a specified DataAgent, including the display name, description, system prompt, assumed RAM role, and associated context models.
+//
+// Description:
+//
+// ## Full replacement, not partial update
+//
+// - Optional fields omitted in the request body are reset to empty values instead of retaining their original values. For example, if you only want to modify the description, you must still submit the original values of displayName and systemPrompt. Otherwise, they will be cleared.
+//
+// - Call GetDataAgent to retrieve the current configuration, modify it, and then submit the full replacement.
+//
+// ## Required fields
+//
+// - contextModels and roleArn are required. If they are missing, a 400 error is returned. contextModels must be associated with at least one context model.
+//
+// ## Unmodifiable name
+//
+// - The name in the path is only used to locate the resource and cannot be modified. To change the name, delete the DataAgent and create a new one.
+//
+// ## PassRole permission
+//
+// - When you call this operation as a RAM user or by assuming a role, the caller must have the ram:PassRole permission on the role specified by roleArn. Otherwise, a 401 error is returned.
+//
+// @param request - UpdateDataAgentRequest
+//
+// @return UpdateDataAgentResponse
+func (client *Client) UpdateDataAgent(name *string, request *UpdateDataAgentRequest) (_result *UpdateDataAgentResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateDataAgentResponse{}
+	_body, _err := client.UpdateDataAgentWithOptions(name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -45747,7 +54977,7 @@ func (client *Client) UpdateElasticsearchIngestion(project *string, elasticsearc
 
 // Summary:
 //
-// Updates a GCP Cloud Storage file ingestion task.
+// Updates a GCP Cloud Storage file ingestion job.
 //
 // @param request - UpdateGCSIngestionRequest
 //
@@ -45803,7 +55033,7 @@ func (client *Client) UpdateGCSIngestionWithOptions(project *string, gcsIngestio
 
 // Summary:
 //
-// Updates a GCP Cloud Storage file ingestion task.
+// Updates a GCP Cloud Storage file ingestion job.
 //
 // @param request - UpdateGCSIngestionRequest
 //
@@ -45822,13 +55052,13 @@ func (client *Client) UpdateGCSIngestion(project *string, gcsIngestionName *stri
 
 // Summary:
 //
-// Updates the indexes of a Logstore.
+// Updates the index information of a Logstore.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+// The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
 // @param request - UpdateIndexRequest
 //
@@ -45871,13 +55101,13 @@ func (client *Client) UpdateIndexWithOptions(project *string, logstore *string, 
 
 // Summary:
 //
-// Updates the indexes of a Logstore.
+// Updates the index information of a Logstore.
 //
 // Description:
 //
-// ### Usage notes
+// ### Operation description
 //
-// Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+// The Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
 // @param request - UpdateIndexRequest
 //
@@ -46063,27 +55293,33 @@ func (client *Client) UpdateLogStore(project *string, logstore *string, request 
 
 // Summary:
 //
-// Updates the encryption configuration of a Logstore. You can create encryption configurations for the Logstore and enable or disable the encryption feature.
+// Updates the encryption configuration of a Logstore. You can create an encryption configuration for a Logstore, or enable or disable log encryption.
 //
 // Description:
 //
-// ## [](#)Limits
+// ## Limits
 //
-// If you specify a data encryption method when you configure data encryption settings, you cannot switch to the other method after the configuration. In addition, you cannot change the encryption algorithm or the encryption type. You can only enable or disable the encryption feature by using the enable parameter. If you specify the encryption method by using the service key of Simple Log Service when you configure data encryption settings, you cannot switch to the encryption method by using Bring Your Own Key (BYOK) keys after the configuration.
+// After you select an encryption mechanism for data encryption for the first time, you cannot secret key encryption mechanism. You also cannot secret key encryption algorithm or encryption type. You can only enable or disable the encryption feature by using the enable parameter.
 //
-// ## [](#)Create encryption configurations
+// For example, if you select the service key provided by Simple Log Service as the encryption mechanism for the first time, you cannot change it to Bring Your Own Key (BYOK) later.
 //
-// ### [](#)Encryption by using service keys
+// ## Create an encryption configuration.
 //
-// Simple Log Service is fully responsible for data encryption and key management. No additional operations are required. When you create encryption configurations for the Logstore, you must specify the enable and encryptType parameters.
+// ### Encrypt data by using the service key provided by Simple Log Service
 //
-// ### [](#byok)Encryption by using BYOK keys
+// No additional operations are required. Simple Log Service manages encryption and keys.
 //
-// You must create a customer master key (CMK) in Key Management Service (KMS). Then, Simple Log Service encrypts logs by using the CMK. When you create encryption configurations for the Logstore, you must specify the enable, encryptType, and userCmkInfo parameters.
+// When you create an encryption configuration, you must specify the enable and encryptType parameters.
 //
-// ## [](#)Enable or disable the encryption feature
+// ### Encrypt data by using Bring Your Own Key (BYOK)
 //
-// After you create encryption configurations for the Logstore, you cannot modify the encryptType or userCmkInfo parameters. However, you can enable and disable the encryption feature by using the enable parameter.
+// You must create a KMS master key first. Simple Log Service uses the key provided by the user to encrypt logs.
+//
+// When you create an encryption configuration, you must specify the enable, encryptType, and userCmkInfo parameters.
+//
+// ## Enable or disable log encryption
+//
+// After you create an encryption configuration for the first time, you cannot change the encryption mechanism. However, you can enable or disable log encryption by using the enable parameter.
 //
 // @param request - UpdateLogStoreEncryptionRequest
 //
@@ -46139,27 +55375,33 @@ func (client *Client) UpdateLogStoreEncryptionWithOptions(project *string, logst
 
 // Summary:
 //
-// Updates the encryption configuration of a Logstore. You can create encryption configurations for the Logstore and enable or disable the encryption feature.
+// Updates the encryption configuration of a Logstore. You can create an encryption configuration for a Logstore, or enable or disable log encryption.
 //
 // Description:
 //
-// ## [](#)Limits
+// ## Limits
 //
-// If you specify a data encryption method when you configure data encryption settings, you cannot switch to the other method after the configuration. In addition, you cannot change the encryption algorithm or the encryption type. You can only enable or disable the encryption feature by using the enable parameter. If you specify the encryption method by using the service key of Simple Log Service when you configure data encryption settings, you cannot switch to the encryption method by using Bring Your Own Key (BYOK) keys after the configuration.
+// After you select an encryption mechanism for data encryption for the first time, you cannot secret key encryption mechanism. You also cannot secret key encryption algorithm or encryption type. You can only enable or disable the encryption feature by using the enable parameter.
 //
-// ## [](#)Create encryption configurations
+// For example, if you select the service key provided by Simple Log Service as the encryption mechanism for the first time, you cannot change it to Bring Your Own Key (BYOK) later.
 //
-// ### [](#)Encryption by using service keys
+// ## Create an encryption configuration.
 //
-// Simple Log Service is fully responsible for data encryption and key management. No additional operations are required. When you create encryption configurations for the Logstore, you must specify the enable and encryptType parameters.
+// ### Encrypt data by using the service key provided by Simple Log Service
 //
-// ### [](#byok)Encryption by using BYOK keys
+// No additional operations are required. Simple Log Service manages encryption and keys.
 //
-// You must create a customer master key (CMK) in Key Management Service (KMS). Then, Simple Log Service encrypts logs by using the CMK. When you create encryption configurations for the Logstore, you must specify the enable, encryptType, and userCmkInfo parameters.
+// When you create an encryption configuration, you must specify the enable and encryptType parameters.
 //
-// ## [](#)Enable or disable the encryption feature
+// ### Encrypt data by using Bring Your Own Key (BYOK)
 //
-// After you create encryption configurations for the Logstore, you cannot modify the encryptType or userCmkInfo parameters. However, you can enable and disable the encryption feature by using the enable parameter.
+// You must create a KMS master key first. Simple Log Service uses the key provided by the user to encrypt logs.
+//
+// When you create an encryption configuration, you must specify the enable, encryptType, and userCmkInfo parameters.
+//
+// ## Enable or disable log encryption
+//
+// After you create an encryption configuration for the first time, you cannot change the encryption mechanism. However, you can enable or disable log encryption by using the enable parameter.
 //
 // @param request - UpdateLogStoreEncryptionRequest
 //
@@ -46178,7 +55420,7 @@ func (client *Client) UpdateLogStoreEncryption(project *string, logstore *string
 
 // Summary:
 //
-// Changes the billing mode of a Logstore.
+// Updates the metering mode of a Logstore.
 //
 // @param request - UpdateLogStoreMeteringModeRequest
 //
@@ -46226,7 +55468,7 @@ func (client *Client) UpdateLogStoreMeteringModeWithOptions(project *string, log
 
 // Summary:
 //
-// Changes the billing mode of a Logstore.
+// Updates the metering mode of a Logstore.
 //
 // @param request - UpdateLogStoreMeteringModeRequest
 //
@@ -46245,7 +55487,7 @@ func (client *Client) UpdateLogStoreMeteringMode(project *string, logstore *stri
 
 // Summary:
 //
-// Updates the ingest processor for a Logstore.
+// Updates the write processor associated with a Logstore.
 //
 // @param request - UpdateLogStoreProcessorRequest
 //
@@ -46293,7 +55535,7 @@ func (client *Client) UpdateLogStoreProcessorWithOptions(project *string, logsto
 
 // Summary:
 //
-// Updates the ingest processor for a Logstore.
+// Updates the write processor associated with a Logstore.
 //
 // @param request - UpdateLogStoreProcessorRequest
 //
@@ -46316,7 +55558,7 @@ func (client *Client) UpdateLogStoreProcessor(project *string, logstore *string,
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - UpdateLoggingRequest
 //
@@ -46372,7 +55614,7 @@ func (client *Client) UpdateLoggingWithOptions(project *string, request *UpdateL
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
 // @param request - UpdateLoggingRequest
 //
@@ -46486,7 +55728,7 @@ func (client *Client) UpdateLogs(project *string, logstore *string, request *Upd
 
 // Summary:
 //
-// Updates a Logtail pipeline configuration.
+// Updates the Logtail pipeline configuration.
 //
 // @param request - UpdateLogtailPipelineConfigRequest
 //
@@ -46562,7 +55804,7 @@ func (client *Client) UpdateLogtailPipelineConfigWithOptions(project *string, co
 
 // Summary:
 //
-// Updates a Logtail pipeline configuration.
+// Updates the Logtail pipeline configuration.
 //
 // @param request - UpdateLogtailPipelineConfigRequest
 //
@@ -46581,11 +55823,29 @@ func (client *Client) UpdateLogtailPipelineConfig(project *string, configName *s
 
 // Summary:
 //
-// Modifies the configuration of a machine group.
+// Modifies the configurations of a machine group.
 //
 // Description:
 //
-// Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+// ### Operation description
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
+//
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+//
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a RAM user for API access or routine O&M. The RAM user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+//
+// - Identify the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+//
+// ### Authentication resources
+//
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permissions to call this API operation.
+//
+// |Action |Resource |
+//
+// | :------------ | :------------ |
+//
+// | `log:UpdateMachineGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/machinegroup/{#MachineGroupName}` |
 //
 // @param request - UpdateMachineGroupRequest
 //
@@ -46649,11 +55909,29 @@ func (client *Client) UpdateMachineGroupWithOptions(project *string, groupName *
 
 // Summary:
 //
-// Modifies the configuration of a machine group.
+// Modifies the configurations of a machine group.
 //
 // Description:
 //
-// Host consists of a project name and a Log Service endpoint. You must specify a project in Host.
+// ### Operation description
+//
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project name in the host.
+//
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+//
+//	The AccessKey pair of an Alibaba Cloud account has access permissions for all API operations, which poses high security risks. Create and use a RAM user for API access or routine O&M. The RAM user must have permissions to manage Simple Log Service EPS resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
+//
+// - Identify the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+//
+// ### Authentication resources
+//
+// The following table lists the authorization information for this API operation. You can add this information to the Action element of a RAM access policy statement to grant RAM users or RAM roles the permissions to call this API operation.
+//
+// |Action |Resource |
+//
+// | :------------ | :------------ |
+//
+// | `log:UpdateMachineGroup` | `acs:log:{#regionId}:{#accountId}:project/{#ProjectName}/machinegroup/{#MachineGroupName}` |
 //
 // @param request - UpdateMachineGroupRequest
 //
@@ -46672,11 +55950,11 @@ func (client *Client) UpdateMachineGroup(project *string, groupName *string, req
 
 // Summary:
 //
-// Modifies the machines in a machine group. You can add machine to or remove machines from the machine group.
+// Modifies the machine list in a machine group by adding or removing machines.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// In the request syntax, the Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
 // @param request - UpdateMachineGroupMachineRequest
 //
@@ -46725,11 +56003,11 @@ func (client *Client) UpdateMachineGroupMachineWithOptions(project *string, mach
 
 // Summary:
 //
-// Modifies the machines in a machine group. You can add machine to or remove machines from the machine group.
+// Modifies the machine list in a machine group by adding or removing machines.
 //
 // Description:
 //
-// Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// In the request syntax, the Host consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
 // @param request - UpdateMachineGroupMachineRequest
 //
@@ -46831,13 +56109,13 @@ func (client *Client) UpdateMaterializedView(project *string, name *string, requ
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using the AccessKey pair to perform operations is highly risky. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions for Operation logs and EPS resources. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - UpdateMaxComputeExportRequest
 //
@@ -46897,13 +56175,13 @@ func (client *Client) UpdateMaxComputeExportWithOptions(project *string, mcExpor
 //
 // Description:
 //
-// - Host consists of a project name and a Simple Log Service endpoint. You must specify a project in Host.
+// - The host consists of the project name and the Simple Log Service endpoint. You must specify the project in the host.
 //
-// - An AccessKey pair is created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// The AccessKey pair of an Alibaba Cloud account has permissions on all API operations. Using these credentials to perform operations in Simple Log Service is a high-risk operation. We recommend that you use a Resource Access Management (RAM) user to call API operations or perform routine O\\&M. To create a RAM user, log on to the RAM console. Make sure that the RAM user has the management permissions on Simple Log Service resources. For more information, see [Create a RAM user and authorize the RAM user to access Simple Log Service](https://help.aliyun.com/document_detail/47664.html).
+//	The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations. Using the AccessKey pair to perform operations is highly risky. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The RAM user must have permissions for Operation logs and EPS resources. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - The information that is required to query logs is obtained. The information includes the name of the project to which the logs belong and the region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html)
+// - The name and region of the project to which the logs you want to query belong are determined. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - UpdateMaxComputeExportRequest
 //
@@ -46922,25 +56200,25 @@ func (client *Client) UpdateMaxComputeExport(project *string, mcExportName *stri
 
 // Summary:
 //
-// Updates the configuration of an existing Metricstore. A Metricstore is used to store metrics.
+// Updates the configurations of an existing Metricstore. A Metricstore is used to store time series data.
 //
 // Description:
 //
-// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
+// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
 //
-// - The Metricstore that you want to update must already exist.
+// - You must specify an existing Metricstore for this operation.
 //
-// - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify a project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has full permissions for all API operations, which poses a security risk. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\\&M). The RAM user must be granted only the permissions required to access Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+// The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization and access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You must know the name and region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - The name and region of the project to which the logs belong are identified. For more information about how to query the information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
-// - You can create a maximum of 200 Logstores or Metricstores in a project.
+// - You can create up to 200 Logstores or Metricstores in a project.
 //
-// - Metrics are deleted after their retention period expires.
+// - Time series data is deleted after the specified data retention period expires.
 //
 // @param request - UpdateMetricStoreRequest
 //
@@ -46963,6 +56241,10 @@ func (client *Client) UpdateMetricStoreWithOptions(project *string, name *string
 
 	if !tea.BoolValue(util.IsUnset(request.AutoSplit)) {
 		body["autoSplit"] = request.AutoSplit
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.EncryptConf)) {
+		body["encryptConf"] = request.EncryptConf
 	}
 
 	if !tea.BoolValue(util.IsUnset(request.HotTtl)) {
@@ -47016,25 +56298,25 @@ func (client *Client) UpdateMetricStoreWithOptions(project *string, name *string
 
 // Summary:
 //
-// Updates the configuration of an existing Metricstore. A Metricstore is used to store metrics.
+// Updates the configurations of an existing Metricstore. A Metricstore is used to store time series data.
 //
 // Description:
 //
-// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [metrics](https://help.aliyun.com/document_detail/174965.html).
+// A [Metricstore](https://help.aliyun.com/document_detail/171723.html) is used to store [time series data](https://help.aliyun.com/document_detail/174965.html).
 //
-// - The Metricstore that you want to update must already exist.
+// - You must specify an existing Metricstore for this operation.
 //
-// - The Host in the request syntax consists of a project name and a Simple Log Service endpoint. You must specify a project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - You must have an AccessKey pair. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - An AccessKey pair is created and obtained. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-// An AccessKey pair for an Alibaba Cloud account has full permissions for all API operations, which poses a security risk. We recommend that you use a RAM user to call API operations or perform routine operations and maintenance (O\\&M). The RAM user must be granted only the permissions required to access Simple Log Service resources. For more information, see [Create and authorize a RAM user](https://help.aliyun.com/document_detail/47664.html).
+// The AccessKey pair of an Alibaba Cloud account has access permissions to all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user to call API operations or perform routine O&M. The Resource Access Management (RAM) user must be granted authorization and access permissions for Operation logs and the Simple Log Service EPS resource. For more information, see [Create a Resource Access Management (RAM) user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You must know the name and region of the project. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - The name and region of the project to which the logs belong are identified. For more information about how to query the information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
-// - You can create a maximum of 200 Logstores or Metricstores in a project.
+// - You can create up to 200 Logstores or Metricstores in a project.
 //
-// - Metrics are deleted after their retention period expires.
+// - Time series data is deleted after the specified data retention period expires.
 //
 // @param request - UpdateMetricStoreRequest
 //
@@ -47053,21 +56335,21 @@ func (client *Client) UpdateMetricStore(project *string, name *string, request *
 
 // Summary:
 //
-// Updates the billing mode of a specified Metricstore.
+// Updates the billing method of a specified Metricstore.
 //
 // Description:
 //
-// Metricstore supports two billing modes: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
+// A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html) (billing based on data volume).
 //
-// - This operation requires a Metricstore that already exists.
+// - This operation requires you to specify an existing Metricstore.
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-//	An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user for API access or routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+// The AccessKey pair of an Alibaba Cloud account has access to all API operations, which poses high security risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must be granted the permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You have determined the name and region of the project to which the logs belong. To query this information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - UpdateMetricStoreMeteringModeRequest
 //
@@ -47115,21 +56397,21 @@ func (client *Client) UpdateMetricStoreMeteringModeWithOptions(project *string, 
 
 // Summary:
 //
-// Updates the billing mode of a specified Metricstore.
+// Updates the billing method of a specified Metricstore.
 //
 // Description:
 //
-// Metricstore supports two billing modes: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html).
+// A Metricstore supports two billing methods: [pay-by-feature](https://help.aliyun.com/document_detail/48220.html) and [pay-by-ingested-data](https://help.aliyun.com/document_detail/2365756.html) (billing based on data volume).
 //
-// - This operation requires a Metricstore that already exists.
+// - This operation requires you to specify an existing Metricstore.
 //
-// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. Specify the project in the Host.
+// - The Host in the request syntax consists of the project name and the Simple Log Service endpoint. You must specify the project in the Host.
 //
-// - An AccessKey pair has been created and obtained. For more information, see [AccessKey pair](https://help.aliyun.com/document_detail/29009.html).
+// - You have created and obtained an AccessKey pair. For more information, see [AccessKey pairs](https://help.aliyun.com/document_detail/29009.html).
 //
-//	An Alibaba Cloud account AccessKey pair has access permissions on all API operations, which poses high security risks. Create and use a Resource Access Management (RAM) user for API access or routine O&M. The RAM user must have permissions to perform operations on Simple Log Service resources. For more information, see [Create a RAM user and grant authorization](https://help.aliyun.com/document_detail/47664.html).
+// The AccessKey pair of an Alibaba Cloud account has access to all API operations, which poses high security risks. We strongly recommend that you create and use a RAM user to call API operations or perform routine O&M. The RAM user must be granted the permissions to manage Simple Log Service resources. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/47664.html).
 //
-// - You have determined the name and region of the project to which the logs belong. To query this information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
+// - You have identified the name and region of the project to which the logs you want to query belong. For more information, see [Manage a project](https://help.aliyun.com/document_detail/48984.html).
 //
 // @param request - UpdateMetricStoreMeteringModeRequest
 //
@@ -47148,7 +56430,7 @@ func (client *Client) UpdateMetricStoreMeteringMode(project *string, metricStore
 
 // Summary:
 //
-// Updates the ingest processor that is associated with a Metricstore.
+// Updates the write processor associated with a MetricStore.
 //
 // @param request - UpdateMetricStoreProcessorRequest
 //
@@ -47196,7 +56478,7 @@ func (client *Client) UpdateMetricStoreProcessorWithOptions(project *string, met
 
 // Summary:
 //
-// Updates the ingest processor that is associated with a Metricstore.
+// Updates the write processor associated with a MetricStore.
 //
 // @param request - UpdateMetricStoreProcessorRequest
 //
@@ -47215,7 +56497,7 @@ func (client *Client) UpdateMetricStoreProcessor(project *string, metricstore *s
 
 // Summary:
 //
-// Updates an Object Storage Service (OSS) data shipping job.
+// Updates a specified OSS data shipping job.
 //
 // @param request - UpdateOSSExportRequest
 //
@@ -47271,7 +56553,7 @@ func (client *Client) UpdateOSSExportWithOptions(project *string, ossExportName 
 
 // Summary:
 //
-// Updates an Object Storage Service (OSS) data shipping job.
+// Updates a specified OSS data shipping job.
 //
 // @param request - UpdateOSSExportRequest
 //
@@ -47290,7 +56572,7 @@ func (client *Client) UpdateOSSExport(project *string, ossExportName *string, re
 
 // Summary:
 //
-// Updates an OSS-HDFS data shipping job.
+// Updates a specified OSS-HDFS data shipping job.
 //
 // @param request - UpdateOSSHDFSExportRequest
 //
@@ -47346,7 +56628,7 @@ func (client *Client) UpdateOSSHDFSExportWithOptions(project *string, ossExportN
 
 // Summary:
 //
-// Updates an OSS-HDFS data shipping job.
+// Updates a specified OSS-HDFS data shipping job.
 //
 // @param request - UpdateOSSHDFSExportRequest
 //
@@ -47365,7 +56647,7 @@ func (client *Client) UpdateOSSHDFSExport(project *string, ossExportName *string
 
 // Summary:
 //
-// Updates the specified OSS import task.
+// Updates a specified OSS import job.
 //
 // @param request - UpdateOSSIngestionRequest
 //
@@ -47425,7 +56707,7 @@ func (client *Client) UpdateOSSIngestionWithOptions(project *string, ossIngestio
 
 // Summary:
 //
-// Updates the specified OSS import task.
+// Updates a specified OSS import job.
 //
 // @param request - UpdateOSSIngestionRequest
 //
@@ -47745,7 +57027,7 @@ func (client *Client) UpdateSavedSearch(project *string, savedsearchName *string
 
 // Summary:
 //
-// Updates a specified scheduled query.
+// Updates a specified scheduled query job.
 //
 // @param request - UpdateScheduledSQLRequest
 //
@@ -47805,7 +57087,7 @@ func (client *Client) UpdateScheduledSQLWithOptions(project *string, scheduledSQ
 
 // Summary:
 //
-// Updates a specified scheduled query.
+// Updates a specified scheduled query job.
 //
 // @param request - UpdateScheduledSQLRequest
 //
@@ -47974,11 +57256,91 @@ func (client *Client) UpdateStoreView(project *string, name *string, request *Up
 
 // Summary:
 //
-// Creates a log collection policy for a cloud service. This way, logs can be automatically collected from the service.
+// Modifies the title, status, and custom attributes of a specified thread under a DataAgent.
 //
 // Description:
 //
-// You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the operation.
+// You can use this operation to modify the title, status, and custom attributes of a thread. The Simple Log Service project and workspace (variables) associated with the thread during creation cannot be modified by using this operation. The message content in the thread cannot be modified here. To query historical messages, call GetThreadData. To delete a thread, call DeleteThread.
+//
+// @param request - UpdateThreadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateThreadResponse
+func (client *Client) UpdateThreadWithOptions(name *string, threadId *string, request *UpdateThreadRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpdateThreadResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Attributes)) {
+		body["attributes"] = request.Attributes
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Status)) {
+		body["status"] = request.Status
+	}
+
+	if !tea.BoolValue(util.IsUnset(request.Title)) {
+		body["title"] = request.Title
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpdateThread"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/dataagents/" + tea.StringValue(name) + "/threads/" + tea.StringValue(threadId)),
+		Method:      tea.String("PUT"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpdateThreadResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the title, status, and custom attributes of a specified thread under a DataAgent.
+//
+// Description:
+//
+// You can use this operation to modify the title, status, and custom attributes of a thread. The Simple Log Service project and workspace (variables) associated with the thread during creation cannot be modified by using this operation. The message content in the thread cannot be modified here. To query historical messages, call GetThreadData. To delete a thread, call DeleteThread.
+//
+// @param request - UpdateThreadRequest
+//
+// @return UpdateThreadResponse
+func (client *Client) UpdateThread(name *string, threadId *string, request *UpdateThreadRequest) (_result *UpdateThreadResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateThreadResponse{}
+	_body, _err := client.UpdateThreadWithOptions(name, threadId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a collection rule for cloud service log collection to enable automated collection of cloud service logs.
+//
+// Description:
+//
+// The endpoint for this API operation can only be China East 2 (Shanghai), Singapore, or Heyuan Dedicated Cloud for Automotive Compliance (cn-heyuan-acdr-1).
 //
 // @param request - UpsertCollectionPolicyRequest
 //
@@ -48055,11 +57417,11 @@ func (client *Client) UpsertCollectionPolicyWithOptions(request *UpsertCollectio
 
 // Summary:
 //
-// Creates a log collection policy for a cloud service. This way, logs can be automatically collected from the service.
+// Creates a collection rule for cloud service log collection to enable automated collection of cloud service logs.
 //
 // Description:
 //
-// You must use the Simple Log Service endpoint for the China (Shanghai) or Singapore region to call the operation.
+// The endpoint for this API operation can only be China East 2 (Shanghai), Singapore, or Heyuan Dedicated Cloud for Automotive Compliance (cn-heyuan-acdr-1).
 //
 // @param request - UpsertCollectionPolicyRequest
 //
@@ -48069,6 +57431,70 @@ func (client *Client) UpsertCollectionPolicy(request *UpsertCollectionPolicyRequ
 	headers := make(map[string]*string)
 	_result = &UpsertCollectionPolicyResponse{}
 	_body, _err := client.UpsertCollectionPolicyWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Writes or updates the semantic elements of a context model in batches.
+//
+// @param request - UpsertContextModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpsertContextModelResponse
+func (client *Client) UpsertContextModelWithOptions(name *string, request *UpsertContextModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpsertContextModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Elements)) {
+		body["elements"] = request.Elements
+	}
+
+	req := &openapi.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpsertContextModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/context-models/" + tea.StringValue(name) + "/upsert"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpsertContextModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Writes or updates the semantic elements of a context model in batches.
+//
+// @param request - UpsertContextModelRequest
+//
+// @return UpsertContextModelResponse
+func (client *Client) UpsertContextModel(name *string, request *UpsertContextModelRequest) (_result *UpsertContextModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpsertContextModelResponse{}
+	_body, _err := client.UpsertContextModelWithOptions(name, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -48133,6 +57559,73 @@ func (client *Client) UpsertResourceRecord(resourceName *string, request *Upsert
 	headers := make(map[string]*string)
 	_result = &UpsertResourceRecordResponse{}
 	_body, _err := client.UpsertResourceRecordWithOptions(resourceName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Writes or updates UModel content in batches.
+//
+// @param request - UpsertSourceModelRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpsertSourceModelResponse
+func (client *Client) UpsertSourceModelWithOptions(project *string, request *UpsertSourceModelRequest, headers map[string]*string, runtime *util.RuntimeOptions) (_result *UpsertSourceModelResponse, _err error) {
+	_err = util.ValidateModel(request)
+	if _err != nil {
+		return _result, _err
+	}
+	hostMap := make(map[string]*string)
+	hostMap["project"] = project
+	body := map[string]interface{}{}
+	if !tea.BoolValue(util.IsUnset(request.Elements)) {
+		body["elements"] = request.Elements
+	}
+
+	req := &openapi.OpenApiRequest{
+		HostMap: hostMap,
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapi.Params{
+		Action:      tea.String("UpsertSourceModel"),
+		Version:     tea.String("2020-12-30"),
+		Protocol:    tea.String("HTTPS"),
+		Pathname:    tea.String("/source-models/upsert"),
+		Method:      tea.String("POST"),
+		AuthType:    tea.String("AK"),
+		Style:       tea.String("ROA"),
+		ReqBodyType: tea.String("json"),
+		BodyType:    tea.String("json"),
+	}
+	_result = &UpsertSourceModelResponse{}
+	_body, _err := client.Execute(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = tea.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Writes or updates UModel content in batches.
+//
+// @param request - UpsertSourceModelRequest
+//
+// @return UpsertSourceModelResponse
+func (client *Client) UpsertSourceModel(project *string, request *UpsertSourceModelRequest) (_result *UpsertSourceModelResponse, _err error) {
+	runtime := &util.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpsertSourceModelResponse{}
+	_body, _err := client.UpsertSourceModelWithOptions(project, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
