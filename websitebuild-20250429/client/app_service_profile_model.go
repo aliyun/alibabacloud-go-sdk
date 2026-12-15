@@ -11,6 +11,8 @@ type iAppServiceProfile interface {
 	GoString() string
 	SetBizId(v string) *AppServiceProfile
 	GetBizId() *string
+	SetDesignDeliveryVersion(v string) *AppServiceProfile
+	GetDesignDeliveryVersion() *string
 	SetDesignType(v string) *AppServiceProfile
 	GetDesignType() *string
 	SetDesignTypeText(v string) *AppServiceProfile
@@ -32,6 +34,12 @@ type AppServiceProfile struct {
 	//
 	// WS20250801003834000003
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
+	// The delivery version recorded when the design service is ordered, such as V1.0 or V2.0. Subsequent changes to the site version do not change the original order record. Existing service orders that do not have this field recorded may not be returned.
+	//
+	// example:
+	//
+	// V2.0
+	DesignDeliveryVersion *string `json:"DesignDeliveryVersion,omitempty" xml:"DesignDeliveryVersion,omitempty"`
 	// The design type.
 	//
 	// example:
@@ -82,6 +90,10 @@ func (s *AppServiceProfile) GetBizId() *string {
 	return s.BizId
 }
 
+func (s *AppServiceProfile) GetDesignDeliveryVersion() *string {
+	return s.DesignDeliveryVersion
+}
+
 func (s *AppServiceProfile) GetDesignType() *string {
 	return s.DesignType
 }
@@ -108,6 +120,11 @@ func (s *AppServiceProfile) GetServiceSpecText() *string {
 
 func (s *AppServiceProfile) SetBizId(v string) *AppServiceProfile {
 	s.BizId = &v
+	return s
+}
+
+func (s *AppServiceProfile) SetDesignDeliveryVersion(v string) *AppServiceProfile {
+	s.DesignDeliveryVersion = &v
 	return s
 }
 

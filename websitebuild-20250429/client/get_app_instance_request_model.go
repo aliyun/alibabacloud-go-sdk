@@ -22,7 +22,7 @@ type GetAppInstanceRequest struct {
 	//
 	// WS20250801152639000005
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// Optional. Default value: false. If you set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for logon-free access to the console.
+	// Optional. Default value: false. If you set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for password-free logon access to the console.
 	IncludeInstanceLoginUrl *bool `json:"IncludeInstanceLoginUrl,omitempty" xml:"IncludeInstanceLoginUrl,omitempty"`
 }
 

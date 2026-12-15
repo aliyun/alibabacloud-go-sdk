@@ -2022,6 +2022,80 @@ func (client *Client) CreateAppTokenService(request *CreateAppTokenServiceReques
 
 // Summary:
 //
+// Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+//
+// @param request - CreateDesignLoginTicketForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDesignLoginTicketForPartnerResponse
+func (client *Client) CreateDesignLoginTicketForPartnerWithOptions(request *CreateDesignLoginTicketForPartnerRequest, runtime *dara.RuntimeOptions) (_result *CreateDesignLoginTicketForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DeliveryFlowId) {
+		query["DeliveryFlowId"] = request.DeliveryFlowId
+	}
+
+	if !dara.IsNil(request.DesignerId) {
+		query["DesignerId"] = request.DesignerId
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.ServiceBizId) {
+		query["ServiceBizId"] = request.ServiceBizId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDesignLoginTicketForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDesignLoginTicketForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+//
+// @param request - CreateDesignLoginTicketForPartnerRequest
+//
+// @return CreateDesignLoginTicketForPartnerResponse
+func (client *Client) CreateDesignLoginTicketForPartner(request *CreateDesignLoginTicketForPartnerRequest) (_result *CreateDesignLoginTicketForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateDesignLoginTicketForPartnerResponse{}
+	_body, _err := client.CreateDesignLoginTicketForPartnerWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Generates and distributes channel drafts.
 //
 // Description:
@@ -4508,11 +4582,11 @@ func (client *Client) GetAppInstanceEntitlement(request *GetAppInstanceEntitleme
 
 // Summary:
 //
-// Queries the application instance information.
+// Queries application instance information.
 //
 // Description:
 //
-// Queries the application instance information.
+// Queries application instance information.
 //
 // @param request - GetAppInstanceForAdminRequest
 //
@@ -4560,11 +4634,11 @@ func (client *Client) GetAppInstanceForAdminWithOptions(request *GetAppInstanceF
 
 // Summary:
 //
-// Queries the application instance information.
+// Queries application instance information.
 //
 // Description:
 //
-// Queries the application instance information.
+// Queries application instance information.
 //
 // @param request - GetAppInstanceForAdminRequest
 //
@@ -4586,7 +4660,7 @@ func (client *Client) GetAppInstanceForAdmin(request *GetAppInstanceForAdminRequ
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plug-in.
+// Retrieves the configuration information of the code generation plugin.
 //
 // @param request - GetAppInstanceForPartnerRequest
 //
@@ -4634,7 +4708,7 @@ func (client *Client) GetAppInstanceForPartnerWithOptions(request *GetAppInstanc
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plug-in.
+// Retrieves the configuration information of the code generation plugin.
 //
 // @param request - GetAppInstanceForPartnerRequest
 //
@@ -5432,6 +5506,72 @@ func (client *Client) GetAppSeoTrends(request *GetAppSeoTrendsRequest) (_result 
 
 // Summary:
 //
+// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+//
+// @param request - GetAppServiceForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAppServiceForPartnerResponse
+func (client *Client) GetAppServiceForPartnerWithOptions(request *GetAppServiceForPartnerRequest, runtime *dara.RuntimeOptions) (_result *GetAppServiceForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAppServiceForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAppServiceForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+//
+// @param request - GetAppServiceForPartnerRequest
+//
+// @return GetAppServiceForPartnerResponse
+func (client *Client) GetAppServiceForPartner(request *GetAppServiceForPartnerRequest) (_result *GetAppServiceForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetAppServiceForPartnerResponse{}
+	_body, _err := client.GetAppServiceForPartnerWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the sitemap.
 //
 // Description:
@@ -5842,6 +5982,68 @@ func (client *Client) GetAppTokenService() (_result *GetAppTokenServiceResponse,
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetAppTokenServiceResponse{}
 	_body, _err := client.GetAppTokenServiceWithOptions(runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the website requirement analysis details.
+//
+// @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+func (client *Client) GetAppWebsiteRequirementAnalysisForPartnerWithOptions(request *GetAppWebsiteRequirementAnalysisForPartnerRequest, runtime *dara.RuntimeOptions) (_result *GetAppWebsiteRequirementAnalysisForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAppWebsiteRequirementAnalysisForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAppWebsiteRequirementAnalysisForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the website requirement analysis details.
+//
+// @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
+//
+// @return GetAppWebsiteRequirementAnalysisForPartnerResponse
+func (client *Client) GetAppWebsiteRequirementAnalysisForPartner(request *GetAppWebsiteRequirementAnalysisForPartnerRequest) (_result *GetAppWebsiteRequirementAnalysisForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetAppWebsiteRequirementAnalysisForPartnerResponse{}
+	_body, _err := client.GetAppWebsiteRequirementAnalysisForPartnerWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7832,7 +8034,7 @@ func (client *Client) ListAppInstanceDomains(request *ListAppInstanceDomainsRequ
 
 // Summary:
 //
-// Queries application instances.
+// Queries a list of application instances.
 //
 // @param tmpReq - ListAppInstancesRequest
 //
@@ -7946,7 +8148,7 @@ func (client *Client) ListAppInstancesWithOptions(tmpReq *ListAppInstancesReques
 
 // Summary:
 //
-// Queries application instances.
+// Queries a list of application instances.
 //
 // @param request - ListAppInstancesRequest
 //
