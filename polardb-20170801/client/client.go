@@ -15928,7 +15928,7 @@ func (client *Client) DescribeAccounts(request *DescribeAccountsRequest) (_resul
 
 // Summary:
 //
-// Queries the list of PolarDB edge clusters.
+// Queries the list of PolarDB on ENS clusters.
 //
 // @param request - DescribeAccountsZonalRequest
 //
@@ -16012,7 +16012,7 @@ func (client *Client) DescribeAccountsZonalWithOptions(request *DescribeAccounts
 
 // Summary:
 //
-// Queries the list of PolarDB edge clusters.
+// Queries the list of PolarDB on ENS clusters.
 //
 // @param request - DescribeAccountsZonalRequest
 //
@@ -21267,6 +21267,80 @@ func (client *Client) DescribeDBClusterAvailableResources(request *DescribeDBClu
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeDBClusterAvailableResourcesResponse{}
 	_body, _err := client.DescribeDBClusterAvailableResourcesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the branch status and branch list of a PolarDB for MySQL cluster.
+//
+// @param request - DescribeDBClusterBranchesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeDBClusterBranchesResponse
+func (client *Client) DescribeDBClusterBranchesWithOptions(request *DescribeDBClusterBranchesRequest, runtime *dara.RuntimeOptions) (_result *DescribeDBClusterBranchesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBClusterId) {
+		query["DBClusterId"] = request.DBClusterId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.StatusOnly) {
+		query["StatusOnly"] = request.StatusOnly
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeDBClusterBranches"),
+		Version:     dara.String("2017-08-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeDBClusterBranchesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the branch status and branch list of a PolarDB for MySQL cluster.
+//
+// @param request - DescribeDBClusterBranchesRequest
+//
+// @return DescribeDBClusterBranchesResponse
+func (client *Client) DescribeDBClusterBranches(request *DescribeDBClusterBranchesRequest) (_result *DescribeDBClusterBranchesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeDBClusterBranchesResponse{}
+	_body, _err := client.DescribeDBClusterBranchesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

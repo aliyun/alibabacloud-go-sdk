@@ -1,3 +1,7 @@
+2026-12-15 Version: v10.5.0
+- Support API DescribeDBClusterBranches.
+
+
 2026-12-11 Version: v10.4.0
 - Support API DescribeModelClassList.
 - Update API CreateAIDBCluster: add request parameters ContainerEnv.

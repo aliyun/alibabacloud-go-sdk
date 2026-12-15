@@ -42,7 +42,7 @@ type DescribeAccountsZonalRequest struct {
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The cluster ID.
 	//
-	// > Note: Only the IDs of edge clusters (clusters created by setting the CloudProvider parameter to ENS when calling CreateDBCluster) are supported. If you specify the ID of common clusters, the CrossCloudOpenAPI.CallError error is returned.
+	// > Note: Only the IDs of edge clusters (clusters created by setting the CloudProvider parameter to ENS in the CreateDBCluster operation) are supported. If you specify the ID of common clusters, the CrossCloudOpenAPI.CallError error is returned.
 	//
 	// This parameter is required.
 	//
@@ -56,13 +56,13 @@ type DescribeAccountsZonalRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The query token. Set the value to the NextToken value returned in the last API call. If no subsequent query is required, do not specify this parameter.
+	// The query token. Set the value to the NextToken value returned from the previous API call. If no subsequent query is required, do not specify this parameter.
 	//
 	// example:
 	//
 	// 212db86sca4384811e0b5e8707e******
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The node type. This parameter is required when you query the accounts of PolarDB Search nodes. Valid values:
+	// The node type. This parameter is required when you query the accounts of PolarDB Search nodes.
 	//
 	// - Search
 	//
@@ -72,7 +72,7 @@ type DescribeAccountsZonalRequest struct {
 	NodeType     *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: integers greater than 0 and less than or equal to the maximum value of the Integer type. Default value: 1.
+	// The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.
 	//
 	// example:
 	//
