@@ -108,15 +108,15 @@ type UpdateDetectionRuleRequest struct {
 	AlertDescription *string `json:"AlertDescription,omitempty" xml:"AlertDescription,omitempty"`
 	// The threat level of the alert. Valid values:
 	//
-	// - 5: critical
+	// - 5: Critical.
 	//
-	// - 4: high
+	// - 4: High.
 	//
-	// - 3: medium
+	// - 3: Medium.
 	//
-	// - 2: low
+	// - 2: Low.
 	//
-	// - 1: informational
+	// - 1: Informational.
 	//
 	// example:
 	//
@@ -152,11 +152,11 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 10
 	AlertThresholdCount *int32 `json:"AlertThresholdCount,omitempty" xml:"AlertThresholdCount,omitempty"`
-	// The list of alert threshold fields, separated by commas (,).
+	// The list of alert threshold fields. The value is a JSON string array.
 	//
 	// example:
 	//
-	// alert_type,ip
+	// ["alert_type","ip"]
 	AlertThresholdGroup *string `json:"AlertThresholdGroup,omitempty" xml:"AlertThresholdGroup,omitempty"`
 	// The length of the alert threshold period.
 	//
@@ -164,13 +164,13 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 5m
 	AlertThresholdPeriod *string `json:"AlertThresholdPeriod,omitempty" xml:"AlertThresholdPeriod,omitempty"`
-	// The alerting type.
+	// The alert type.
 	//
 	// example:
 	//
 	// siem_rule_type_alert_storm
 	AlertType *string `json:"AlertType,omitempty" xml:"AlertType,omitempty"`
-	// The alerting type mapping.
+	// The alert type mapping.
 	//
 	// example:
 	//
@@ -254,11 +254,11 @@ type UpdateDetectionRuleRequest struct {
 	DetectionRuleTemplateVersion *string `json:"DetectionRuleTemplateVersion,omitempty" xml:"DetectionRuleTemplateVersion,omitempty"`
 	// The type of the detection rule. Valid values:
 	//
-	// - preset: preset detection rule
+	// - preset: Preset detection rule.
 	//
-	// - custom: custom detection rule
+	// - custom: Custom detection rule.
 	//
-	// - custom_template: rule template
+	// - custom_template: Rule template.
 	//
 	// This parameter is required.
 	//
@@ -272,23 +272,23 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// [{\"NormalizationSchemaId\":\"host\",\"NormalizationFieldMappings\":[{\"NormalizationFieldName\":\"uuid\",\"MappingFieldName\":\"host\",\"NormalizationFieldType\":\"varchar\"}]}]
 	EntityMappings *string `json:"EntityMappings,omitempty" xml:"EntityMappings,omitempty"`
-	// The event aggregation period configuration.
+	// The event aggregation epoch configuration.
 	//
 	// example:
 	//
 	// 60m
 	IncidentAggregationExpression *string `json:"IncidentAggregationExpression,omitempty" xml:"IncidentAggregationExpression,omitempty"`
-	// The event summaries type. Valid values:
+	// The event aggregation type. Valid values:
 	//
 	// - none: No events are generated.
 	//
-	// - graph_compute: graph computing (supported by preset rules)
+	// - graph_compute: Graph computing. Supported by preset rules.
 	//
-	// - expert: expert rule
+	// - expert: Expert rules.
 	//
-	// - passthrough: alerting pass-through (one-to-one)
+	// - passthrough: Alert pass-through (one-to-one).
 	//
-	// - window: homogeneous aggregation (window)
+	// - window: Similar aggregation (window).
 	//
 	// example:
 	//
@@ -336,11 +336,11 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 31568394-7a86-487c-b8ec-b3f42b59****
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:
+	// The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Select the region based on where your assets are deployed. Valid values:
 	//
-	// - cn-hangzhou: Assets are deployed in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are deployed outside the Chinese mainland.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
@@ -358,7 +358,7 @@ type UpdateDetectionRuleRequest struct {
 	//
 	// 1733269771123
 	ScheduleBeginTime *int64 `json:"ScheduleBeginTime,omitempty" xml:"ScheduleBeginTime,omitempty"`
-	// The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+	// The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
 	//
 	// example:
 	//
@@ -378,9 +378,9 @@ type UpdateDetectionRuleRequest struct {
 	ScheduleMaxTimeout *int32 `json:"ScheduleMaxTimeout,omitempty" xml:"ScheduleMaxTimeout,omitempty"`
 	// The scheduling type. Valid values:
 	//
-	// - fixed_rate: fixed interval
+	// - fixed_rate: Fixed interval.
 	//
-	// - cron: cron expression
+	// - cron: Cron expression.
 	//
 	// example:
 	//

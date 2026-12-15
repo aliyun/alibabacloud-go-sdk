@@ -18,7 +18,7 @@ type iListDataIngestionsResponseBody interface {
 type ListDataIngestionsResponseBody struct {
 	// The list of data ingestions.
 	DataIngestions []*ListDataIngestionsResponseBodyDataIngestions `json:"DataIngestions,omitempty" xml:"DataIngestions,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// 1733269771123
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The data ingestion ID.
+	// The ID of the data ingestion.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// ingested
 	DataIngestionState *string `json:"DataIngestionState,omitempty" xml:"DataIngestionState,omitempty"`
-	// The data ingestion exception status code.
+	// The status code for the abnormal data ingestion state.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// enabled
 	DataIngestionStatus *string `json:"DataIngestionStatus,omitempty" xml:"DataIngestionStatus,omitempty"`
-	// The data ingestion template ID.
+	// The ID of the data ingestion template.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// true
 	DataSourceEditable *bool `json:"DataSourceEditable,omitempty" xml:"DataSourceEditable,omitempty"`
-	// The data source ID.
+	// The ID of the data source.
 	//
 	// example:
 	//
@@ -168,19 +168,25 @@ type ListDataIngestionsResponseBodyDataIngestions struct {
 	//
 	// true
 	NormalizationRuleEditable *bool `json:"NormalizationRuleEditable,omitempty" xml:"NormalizationRuleEditable,omitempty"`
-	// The normalization rule ID.
+	// The ID of the normalization rule.
 	//
 	// example:
 	//
 	// nr-0aywiqdtaqdvwac7xkbjsf3a
 	NormalizationRuleId *string `json:"NormalizationRuleId,omitempty" xml:"NormalizationRuleId,omitempty"`
-	// The data source ID in real-time mode.
+	// The product ID.
+	//
+	// example:
+	//
+	// alibaba_cloud_sas
+	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// The ID of the data source in real-time mode.
 	//
 	// example:
 	//
 	// ds-scpfegri73oyoknbc90c
 	RealtimeDataSourceId *string `json:"RealtimeDataSourceId,omitempty" xml:"RealtimeDataSourceId,omitempty"`
-	// The data source ID in scan mode.
+	// The ID of the data source in scan mode.
 	//
 	// example:
 	//
@@ -266,6 +272,10 @@ func (s *ListDataIngestionsResponseBodyDataIngestions) GetNormalizationRuleEdita
 
 func (s *ListDataIngestionsResponseBodyDataIngestions) GetNormalizationRuleId() *string {
 	return s.NormalizationRuleId
+}
+
+func (s *ListDataIngestionsResponseBodyDataIngestions) GetProductId() *string {
+	return s.ProductId
 }
 
 func (s *ListDataIngestionsResponseBodyDataIngestions) GetRealtimeDataSourceId() *string {
@@ -356,6 +366,11 @@ func (s *ListDataIngestionsResponseBodyDataIngestions) SetNormalizationRuleEdita
 
 func (s *ListDataIngestionsResponseBodyDataIngestions) SetNormalizationRuleId(v string) *ListDataIngestionsResponseBodyDataIngestions {
 	s.NormalizationRuleId = &v
+	return s
+}
+
+func (s *ListDataIngestionsResponseBodyDataIngestions) SetProductId(v string) *ListDataIngestionsResponseBodyDataIngestions {
+	s.ProductId = &v
 	return s
 }
 

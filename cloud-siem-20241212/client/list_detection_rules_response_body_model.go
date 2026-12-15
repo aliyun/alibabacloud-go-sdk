@@ -28,7 +28,7 @@ type iListDetectionRulesResponseBody interface {
 type ListDetectionRulesResponseBody struct {
 	// The list of detection rules.
 	DetectionRules []*ListDetectionRulesResponseBodyDetectionRules `json:"DetectionRules,omitempty" xml:"DetectionRules,omitempty" type:"Repeated"`
-	// The maximum number of entries to return in the current request.
+	// The maximum number of data entries to return in this request.
 	//
 	// example:
 	//
@@ -199,13 +199,13 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	AlertName *string `json:"AlertName,omitempty" xml:"AlertName,omitempty"`
 	// The ID of the alert template for the detection rule. Valid values:
 	//
-	// - ALERT_ACTIVITY: Other alerts.
+	// - ALERT_ACTIVITY: other alerts
 	//
-	// - EDR_ALERT_ACTIVITY: Endpoint detection and response alerts.
+	// - EDR_ALERT_ACTIVITY: endpoint detection and response alerts
 	//
-	// - FIREWALL_ALERT_ACTIVITY: Firewall alerts.
+	// - FIREWALL_ALERT_ACTIVITY: firewall alerts
 	//
-	// - WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.
+	// - WAF_ALERT_ACTIVITY: Web Application Firewall alerts
 	//
 	// example:
 	//
@@ -223,11 +223,11 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// 10
 	AlertThresholdCount *int32 `json:"AlertThresholdCount,omitempty" xml:"AlertThresholdCount,omitempty"`
-	// The list of alert threshold fields, separated by commas.
+	// The list of alert threshold fields. The value is a JSON string array.
 	//
 	// example:
 	//
-	// alert_type,ip
+	// ["alert_type","ip"]
 	AlertThresholdGroup *string `json:"AlertThresholdGroup,omitempty" xml:"AlertThresholdGroup,omitempty"`
 	// The length of the alert threshold period.
 	//
@@ -311,11 +311,11 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	DetectionRuleName *string `json:"DetectionRuleName,omitempty" xml:"DetectionRuleName,omitempty"`
 	// The status of the detection rule. Valid values:
 	//
-	// - enabled: Enabled.
+	// - enabled: enabled
 	//
-	// - disabled: Disabled.
+	// - disabled: disabled
 	//
-	// - testing: Testing.
+	// - testing: testing
 	//
 	// example:
 	//
@@ -341,11 +341,11 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	DetectionRuleTemplateVersion *string `json:"DetectionRuleTemplateVersion,omitempty" xml:"DetectionRuleTemplateVersion,omitempty"`
 	// The type of the detection rule. Valid values:
 	//
-	// - preset: Preset detection rule.
+	// - preset: preset detection rule
 	//
-	// - custom: Custom detection rule.
+	// - custom: custom detection rule
 	//
-	// - custom_template: Rule template.
+	// - custom_template: rule template
 	//
 	// example:
 	//
@@ -361,15 +361,15 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	IncidentAggregationExpression *string `json:"IncidentAggregationExpression,omitempty" xml:"IncidentAggregationExpression,omitempty"`
 	// The event aggregation type. Valid values:
 	//
-	// - none: No events are generated.
+	// - none: no event generated
 	//
-	// - graph_compute: Graph computing (supported by predefined rules).
+	// - graph_compute: graph computing (supported by predefined rules)
 	//
-	// - expert: Expert rule.
+	// - expert: expert rules
 	//
-	// - passthrough: Alerting pass-through (one-to-one).
+	// - passthrough: alerting pass-through (one-to-one)
 	//
-	// - window: Same-type aggregation (window).
+	// - window: similar aggregation (window)
 	//
 	// example:
 	//
@@ -409,13 +409,13 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	//
 	// dde983ed-eb56-45ea-ac2e-3b12b2a9****
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The start time of the scheduling. The value is a 13-digit UNIX timestamp.
+	// The start time of the schedule. The value is a 13-digit UNIX timestamp.
 	//
 	// example:
 	//
 	// 1733269771123
 	ScheduleBeginTime *int64 `json:"ScheduleBeginTime,omitempty" xml:"ScheduleBeginTime,omitempty"`
-	// The Cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
+	// The cron expression for scheduling. This parameter is required when ScheduleType is set to cron.
 	//
 	// example:
 	//
@@ -435,9 +435,9 @@ type ListDetectionRulesResponseBodyDetectionRules struct {
 	ScheduleMaxTimeout *int32 `json:"ScheduleMaxTimeout,omitempty" xml:"ScheduleMaxTimeout,omitempty"`
 	// The scheduling type. Valid values:
 	//
-	// - fixed_rate: Fixed interval.
+	// - fixed_rate: fixed interval
 	//
-	// - cron: Cron expression.
+	// - cron: cron expression
 	//
 	// example:
 	//
@@ -936,7 +936,7 @@ func (s *ListDetectionRulesResponseBodyDetectionRulesEntityMappingsNormalization
 }
 
 type ListDetectionRulesResponseBodyDetectionRulesPlaybook struct {
-	// The input parameter configuration for calling the playbook.
+	// The input parameter configuration for invoking the playbook.
 	//
 	// example:
 	//

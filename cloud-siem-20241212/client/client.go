@@ -569,6 +569,132 @@ func (client *Client) CreateCopilotConversation(request *CreateCopilotConversati
 
 // Summary:
 //
+// Creates a data connector.
+//
+// Description:
+//
+// Notifications are subject to frequency and time limits.
+//
+// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+//
+// @param request - CreateDataConnectorRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDataConnectorResponse
+func (client *Client) CreateDataConnectorWithOptions(request *CreateDataConnectorRequest, runtime *dara.RuntimeOptions) (_result *CreateDataConnectorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AuthConfigId) {
+		body["AuthConfigId"] = request.AuthConfigId
+	}
+
+	if !dara.IsNil(request.AuthConfigProduct) {
+		body["AuthConfigProduct"] = request.AuthConfigProduct
+	}
+
+	if !dara.IsNil(request.AuthConfigVendor) {
+		body["AuthConfigVendor"] = request.AuthConfigVendor
+	}
+
+	if !dara.IsNil(request.DataConnectorConfig) {
+		body["DataConnectorConfig"] = request.DataConnectorConfig
+	}
+
+	if !dara.IsNil(request.DataConnectorStatus) {
+		body["DataConnectorStatus"] = request.DataConnectorStatus
+	}
+
+	if !dara.IsNil(request.DataConnectorType) {
+		body["DataConnectorType"] = request.DataConnectorType
+	}
+
+	if !dara.IsNil(request.DestDataSourceId) {
+		body["DestDataSourceId"] = request.DestDataSourceId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		body["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.LogProjectName) {
+		body["LogProjectName"] = request.LogProjectName
+	}
+
+	if !dara.IsNil(request.LogRegionId) {
+		body["LogRegionId"] = request.LogRegionId
+	}
+
+	if !dara.IsNil(request.LogStoreName) {
+		body["LogStoreName"] = request.LogStoreName
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RoleFor) {
+		body["RoleFor"] = request.RoleFor
+	}
+
+	if !dara.IsNil(request.SrcDataType) {
+		body["SrcDataType"] = request.SrcDataType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDataConnector"),
+		Version:     dara.String("2024-12-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDataConnectorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a data connector.
+//
+// Description:
+//
+// Notifications are subject to frequency and time limits.
+//
+// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+//
+// @param request - CreateDataConnectorRequest
+//
+// @return CreateDataConnectorResponse
+func (client *Client) CreateDataConnector(request *CreateDataConnectorRequest) (_result *CreateDataConnectorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateDataConnectorResponse{}
+	_body, _err := client.CreateDataConnectorWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a data ingestion policy.
 //
 // Description:
@@ -1970,6 +2096,80 @@ func (client *Client) CreateVendor(request *CreateVendorRequest) (_result *Creat
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateVendorResponse{}
 	_body, _err := client.CreateVendorWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a collector.
+//
+// @param request - DeleteDataConnectorRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDataConnectorResponse
+func (client *Client) DeleteDataConnectorWithOptions(request *DeleteDataConnectorRequest, runtime *dara.RuntimeOptions) (_result *DeleteDataConnectorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DataConnectorId) {
+		body["DataConnectorId"] = request.DataConnectorId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		body["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RoleFor) {
+		body["RoleFor"] = request.RoleFor
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteDataConnector"),
+		Version:     dara.String("2024-12-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteDataConnectorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a collector.
+//
+// @param request - DeleteDataConnectorRequest
+//
+// @return DeleteDataConnectorResponse
+func (client *Client) DeleteDataConnector(request *DeleteDataConnectorRequest) (_result *DeleteDataConnectorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteDataConnectorResponse{}
+	_body, _err := client.DeleteDataConnectorWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3944,6 +4144,174 @@ func (client *Client) GetDataBatchIngestion(request *GetDataBatchIngestionReques
 
 // Summary:
 //
+// Retrieves the details of a data connector.
+//
+// Description:
+//
+// Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+//
+// @param request - GetDataConnectorRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDataConnectorResponse
+func (client *Client) GetDataConnectorWithOptions(request *GetDataConnectorRequest, runtime *dara.RuntimeOptions) (_result *GetDataConnectorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DataConnectorId) {
+		body["DataConnectorId"] = request.DataConnectorId
+	}
+
+	if !dara.IsNil(request.DataConnectorName) {
+		body["DataConnectorName"] = request.DataConnectorName
+	}
+
+	if !dara.IsNil(request.Lang) {
+		body["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RoleFor) {
+		body["RoleFor"] = request.RoleFor
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDataConnector"),
+		Version:     dara.String("2024-12-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDataConnectorResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a data connector.
+//
+// Description:
+//
+// Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+//
+// @param request - GetDataConnectorRequest
+//
+// @return GetDataConnectorResponse
+func (client *Client) GetDataConnector(request *GetDataConnectorRequest) (_result *GetDataConnectorResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetDataConnectorResponse{}
+	_body, _err := client.GetDataConnectorWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries data ingestion details.
+//
+// Description:
+//
+// Queries data ingestion details based on the data ingestion ID.
+//
+// @param request - GetDataIngestionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDataIngestionResponse
+func (client *Client) GetDataIngestionWithOptions(request *GetDataIngestionRequest, runtime *dara.RuntimeOptions) (_result *GetDataIngestionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DataIngestionId) {
+		body["DataIngestionId"] = request.DataIngestionId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		body["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RoleFor) {
+		body["RoleFor"] = request.RoleFor
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDataIngestion"),
+		Version:     dara.String("2024-12-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDataIngestionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries data ingestion details.
+//
+// Description:
+//
+// Queries data ingestion details based on the data ingestion ID.
+//
+// @param request - GetDataIngestionRequest
+//
+// @return GetDataIngestionResponse
+func (client *Client) GetDataIngestion(request *GetDataIngestionRequest) (_result *GetDataIngestionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetDataIngestionResponse{}
+	_body, _err := client.GetDataIngestionWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of user logs in Log Management.
 //
 // Description:
@@ -5550,13 +5918,13 @@ func (client *Client) ListDataIngestionTemplates(request *ListDataIngestionTempl
 
 // Summary:
 //
-// Queries the list of data ingestion policies.
+// Retrieves a list of data ingestion policies.
 //
 // Description:
 //
-// Notifications are subject to frequency and time limits.
+// Notification delivery is subject to frequency and time limits.
 //
-// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
 //
 // @param tmpReq - ListDataIngestionsRequest
 //
@@ -5642,13 +6010,13 @@ func (client *Client) ListDataIngestionsWithOptions(tmpReq *ListDataIngestionsRe
 
 // Summary:
 //
-// Queries the list of data ingestion policies.
+// Retrieves a list of data ingestion policies.
 //
 // Description:
 //
-// Notifications are subject to frequency and time limits.
+// Notification delivery is subject to frequency and time limits.
 //
-// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
 //
 // @param request - ListDataIngestionsRequest
 //
@@ -6152,7 +6520,9 @@ func (client *Client) ListDataSources(request *ListDataSourcesRequest) (_result 
 //
 // Description:
 //
-// Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+// Notifications are subject to frequency and time limits.
+//
+// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
 //
 // @param tmpReq - ListDetectionRulesRequest
 //
@@ -6298,7 +6668,9 @@ func (client *Client) ListDetectionRulesWithOptions(tmpReq *ListDetectionRulesRe
 //
 // Description:
 //
-// Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
+// Notifications are subject to frequency and time limits.
+//
+// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
 //
 // @param request - ListDetectionRulesRequest
 //
@@ -10041,7 +10413,7 @@ func (client *Client) UpdateDataStorageTtl(request *UpdateDataStorageTtlRequest)
 //
 // Description:
 //
-// The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - UpdateDetectionRuleRequest
 //
@@ -10237,7 +10609,7 @@ func (client *Client) UpdateDetectionRuleWithOptions(request *UpdateDetectionRul
 //
 // Description:
 //
-// The JsonConfig request parameter is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+// The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
 //
 // @param request - UpdateDetectionRuleRequest
 //

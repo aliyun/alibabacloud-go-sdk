@@ -100,7 +100,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// demo_attck_mapping
 	AlertAttCkMapping *string `json:"AlertAttCkMapping,omitempty" xml:"AlertAttCkMapping,omitempty"`
-	// The alert description. You can use $$ to reference query output fields.
+	// The description of the alert. You can use $$ to reference query output fields.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// high
 	AlertLevelMapping *string `json:"AlertLevelMapping,omitempty" xml:"AlertLevelMapping,omitempty"`
-	// The alert name. You can use $$ to reference query output fields.
+	// The name of the alert. You can use $$ to reference query output fields.
 	//
 	// example:
 	//
@@ -160,11 +160,11 @@ type CreateDetectionRuleRequest struct {
 	//
 	// 10
 	AlertThresholdCount *int32 `json:"AlertThresholdCount,omitempty" xml:"AlertThresholdCount,omitempty"`
-	// The list of alert threshold fields, separated by commas.
+	// The list of alert threshold fields. The value is a JSON string array.
 	//
 	// example:
 	//
-	// alert_type,ip
+	// ["alert_type","ip"]
 	AlertThresholdGroup *string `json:"AlertThresholdGroup,omitempty" xml:"AlertThresholdGroup,omitempty"`
 	// The length of the alert threshold period.
 	//
@@ -184,7 +184,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// benign_type_mapping
 	AlertTypeMapping *string `json:"AlertTypeMapping,omitempty" xml:"AlertTypeMapping,omitempty"`
-	// The expression content of the detection rule.
+	// The content of the detection rule expression.
 	//
 	// example:
 	//
@@ -216,7 +216,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// )
 	DetectionExpressionContent *string `json:"DetectionExpressionContent,omitempty" xml:"DetectionExpressionContent,omitempty"`
-	// The expression type of the detection rule. Valid values:
+	// The type of the detection rule expression. Valid values:
 	//
 	// - sql: SQL
 	//
@@ -288,7 +288,7 @@ type CreateDetectionRuleRequest struct {
 	IncidentAggregationExpression *string `json:"IncidentAggregationExpression,omitempty" xml:"IncidentAggregationExpression,omitempty"`
 	// The event aggregation type. Valid values:
 	//
-	// - none: No events are generated.
+	// - none: no events are generated
 	//
 	// - graph_compute: graph computing, supported by predefined rules
 	//
@@ -346,7 +346,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// system_aliyun_clb_process_book
 	PlaybookUuid *string `json:"PlaybookUuid,omitempty" xml:"PlaybookUuid,omitempty"`
-	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
@@ -374,19 +374,19 @@ type CreateDetectionRuleRequest struct {
 	//
 	// 0/5 	- 	- 	- *
 	ScheduleExpression *string `json:"ScheduleExpression,omitempty" xml:"ScheduleExpression,omitempty"`
-	// The maximum number of retries upon timeout. Valid values: 1 to 100.
+	// The maximum number of retries after a timeout. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 1
 	ScheduleMaxRetries *int32 `json:"ScheduleMaxRetries,omitempty" xml:"ScheduleMaxRetries,omitempty"`
-	// The maximum timeout period. Unit: seconds. Valid values: 60 to 1800.
+	// The maximum timeout period in seconds. Valid values: 60 to 1800.
 	//
 	// example:
 	//
 	// 60
 	ScheduleMaxTimeout *int32 `json:"ScheduleMaxTimeout,omitempty" xml:"ScheduleMaxTimeout,omitempty"`
-	// The scheduling type. Valid values:
+	// The schedule type. Valid values:
 	//
 	// - fixed_rate: fixed interval
 	//
@@ -396,7 +396,7 @@ type CreateDetectionRuleRequest struct {
 	//
 	// fixed_rate
 	ScheduleType *string `json:"ScheduleType,omitempty" xml:"ScheduleType,omitempty"`
-	// The length of the scheduling window.
+	// The length of the schedule window.
 	//
 	// example:
 	//

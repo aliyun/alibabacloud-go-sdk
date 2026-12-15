@@ -134,13 +134,13 @@ type ListDetectionRulesShrinkRequest struct {
 	//
 	// - none: No events are generated.
 	//
-	// - graph_compute: Graph computing. Supported by preset rules.
+	// - graph_compute: Graph computing (supported by preset rules).
 	//
 	// - expert: Expert rules.
 	//
 	// - passthrough: alerting pass-through (one-to-one).
 	//
-	// - window: Similar event aggregation (window).
+	// - window: Similar aggregation (window).
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ type ListDetectionRulesShrinkRequest struct {
 	LogSchemaId *string `json:"LogSchemaId,omitempty" xml:"LogSchemaId,omitempty"`
 	// Filters detection rules by log schema IDs. You can specify multiple log schema IDs.
 	LogSchemaIdsShrink *string `json:"LogSchemaIds,omitempty" xml:"LogSchemaIds,omitempty"`
-	// The maximum number of entries to return in the current request.
+	// The maximum number of data entries to return in this request.
 	//
 	// example:
 	//
@@ -216,17 +216,17 @@ type ListDetectionRulesShrinkRequest struct {
 	//
 	// 100
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:
+	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Assets reside in the Chinese mainland.
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets reside outside the Chinese mainland.
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user whose perspective the administrator assumes.
+	// The ID of the user whose perspective the administrator switches to.
 	//
 	// example:
 	//
