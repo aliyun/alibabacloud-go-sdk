@@ -19,46 +19,48 @@ type iDescribeImageInstancesRequest interface {
 	GetPageSize() *int32
 	SetScanned(v bool) *DescribeImageInstancesRequest
 	GetScanned() *bool
+	SetSortField(v string) *DescribeImageInstancesRequest
+	GetSortField() *string
+	SetSortOrder(v string) *DescribeImageInstancesRequest
+	GetSortOrder() *string
 }
 
 type DescribeImageInstancesRequest struct {
-	// Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:
+	// Sets the conditions for searching assets. This parameter is in JSON format and includes the following fields:
 	//
-	// - **name**: The search criterion.
+	// - **name**: The search field.
 	//
-	// - **value**: The value of the search criterion.
+	// - **value**: The value of the search field.
 	//
-	// - **logicalExp**: The logical relationship among multiple search criterion values. Valid values:
+	// - **logicalExp**: The logical relationship between multiple values of the search field. Valid values:
 	//
-	//     - **OR**: indicates that the logical relationship among multiple search criterion values is **OR**.
+	//     - **OR**: The logical relationship between multiple values is OR.
 	//
-	//     - **AND**: indicates that the logical relationship among multiple search criterion values is **AND**.
+	//     - **AND**: The logical relationship between multiple values is AND.
 	//
-	// > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search criteria.
+	// > You can call the [DescribeImageCriteria](~~DescribeImageCriteria~~) operation to query the supported search conditions.
 	//
 	// example:
 	//
 	// [{"name":"instanceId","value":"390100182","logicalExp":"AND"}]
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// Specifies the page number of the page to return. Pages start from page **1**. Default value: **1**.
+	// The page number of the page to return. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Specifies the logical relationship among multiple search criteria. Valid values:
+	// Sets the logical relationship between multiple search conditions. Valid values:
 	//
-	// - **OR**: indicates that the logical relationship among multiple search criteria is **OR**.
+	// - **OR**: The logical relationship between multiple search conditions is OR.
 	//
-	// - **AND**: indicates that the logical relationship among multiple search criteria is **AND**.
+	// - **AND**: The logical relationship between multiple search conditions is AND.
 	//
 	// example:
 	//
 	// OR
 	LogicalExp *string `json:"LogicalExp,omitempty" xml:"LogicalExp,omitempty"`
-	// Specifies the maximum number of entries to return on each page in a paging query. The default number of entries returned per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.
-	//
-	// > Specify a value for this parameter.
+	// The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Do not leave this parameter empty.
 	//
 	// example:
 	//
@@ -66,14 +68,26 @@ type DescribeImageInstancesRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// Specifies whether the image has been scanned. Valid values:
 	//
-	// - **true**: The image has been scanned.
+	// - **true**: Scanned.
 	//
-	// - **false**: The image has not been scanned.
+	// - **false**: Not scanned.
 	//
 	// example:
 	//
 	// true
 	Scanned *bool `json:"Scanned,omitempty" xml:"Scanned,omitempty"`
+	// The sort field. Valid values: ALARM_COUNT, VUL_COUNT, HC_COUNT, and LAST_SUCCESSFUL_SCAN_TIME. If this parameter is not specified, the images are sorted in descending order of update time.
+	//
+	// example:
+	//
+	// LAST_SUCCESSFUL_SCAN_TIME
+	SortField *string `json:"SortField,omitempty" xml:"SortField,omitempty"`
+	// The sort order. Valid values: ASC and DESC. This parameter must be specified together with SortField. If SortField is specified and this parameter is not, the default value is DESC.
+	//
+	// example:
+	//
+	// DESC
+	SortOrder *string `json:"SortOrder,omitempty" xml:"SortOrder,omitempty"`
 }
 
 func (s DescribeImageInstancesRequest) String() string {
@@ -104,6 +118,14 @@ func (s *DescribeImageInstancesRequest) GetScanned() *bool {
 	return s.Scanned
 }
 
+func (s *DescribeImageInstancesRequest) GetSortField() *string {
+	return s.SortField
+}
+
+func (s *DescribeImageInstancesRequest) GetSortOrder() *string {
+	return s.SortOrder
+}
+
 func (s *DescribeImageInstancesRequest) SetCriteria(v string) *DescribeImageInstancesRequest {
 	s.Criteria = &v
 	return s
@@ -126,6 +148,16 @@ func (s *DescribeImageInstancesRequest) SetPageSize(v int32) *DescribeImageInsta
 
 func (s *DescribeImageInstancesRequest) SetScanned(v bool) *DescribeImageInstancesRequest {
 	s.Scanned = &v
+	return s
+}
+
+func (s *DescribeImageInstancesRequest) SetSortField(v string) *DescribeImageInstancesRequest {
+	s.SortField = &v
+	return s
+}
+
+func (s *DescribeImageInstancesRequest) SetSortOrder(v string) *DescribeImageInstancesRequest {
+	s.SortOrder = &v
 	return s
 }
 

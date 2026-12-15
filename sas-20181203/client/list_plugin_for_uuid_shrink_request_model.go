@@ -16,11 +16,11 @@ type iListPluginForUuidShrinkRequest interface {
 }
 
 type ListPluginForUuidShrinkRequest struct {
-	// The list of plugin types.
+	// The list of plug-in types.
 	TypesShrink *string `json:"Types,omitempty" xml:"Types,omitempty"`
 	// The UUID of the server.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

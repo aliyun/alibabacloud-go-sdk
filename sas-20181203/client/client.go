@@ -23725,7 +23725,7 @@ func (client *Client) DescribeImageBuildRiskList(request *DescribeImageBuildRisk
 
 // Summary:
 //
-// Retrieves the image search criteria.
+// Retrieves image search criteria.
 //
 // @param request - DescribeImageCriteriaRequest
 //
@@ -23740,6 +23740,10 @@ func (client *Client) DescribeImageCriteriaWithOptions(request *DescribeImageCri
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.CriteriaScene) {
+		query["CriteriaScene"] = request.CriteriaScene
+	}
+
 	if !dara.IsNil(request.Value) {
 		query["Value"] = request.Value
 	}
@@ -23769,7 +23773,7 @@ func (client *Client) DescribeImageCriteriaWithOptions(request *DescribeImageCri
 
 // Summary:
 //
-// Retrieves the image search criteria.
+// Retrieves image search criteria.
 //
 // @param request - DescribeImageCriteriaRequest
 //
@@ -24303,7 +24307,7 @@ func (client *Client) DescribeImageInfoList(request *DescribeImageInfoListReques
 
 // Summary:
 //
-// Retrieves a list of images.
+// Queries the list of images.
 //
 // @param request - DescribeImageInstancesRequest
 //
@@ -24338,6 +24342,14 @@ func (client *Client) DescribeImageInstancesWithOptions(request *DescribeImageIn
 		query["Scanned"] = request.Scanned
 	}
 
+	if !dara.IsNil(request.SortField) {
+		query["SortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -24363,7 +24375,7 @@ func (client *Client) DescribeImageInstancesWithOptions(request *DescribeImageIn
 
 // Summary:
 //
-// Retrieves a list of images.
+// Queries the list of images.
 //
 // @param request - DescribeImageInstancesRequest
 //
@@ -24858,6 +24870,14 @@ func (client *Client) DescribeImageRepoDetailListWithOptions(request *DescribeIm
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["SortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -42278,7 +42298,7 @@ func (client *Client) GetCommonSwitchConfig(request *GetCommonSwitchConfigReques
 
 // Summary:
 //
-// Retrieves the grayscale status of console feature modules.
+// Retrieves the canary release status of console feature modules.
 //
 // @param request - GetConsoleFuncGrayStatusRequest
 //
@@ -42299,6 +42319,10 @@ func (client *Client) GetConsoleFuncGrayStatusWithOptions(request *GetConsoleFun
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -42326,7 +42350,7 @@ func (client *Client) GetConsoleFuncGrayStatusWithOptions(request *GetConsoleFun
 
 // Summary:
 //
-// Retrieves the grayscale status of console feature modules.
+// Retrieves the canary release status of console feature modules.
 //
 // @param request - GetConsoleFuncGrayStatusRequest
 //
@@ -56274,7 +56298,7 @@ func (client *Client) ListOssScanConfig(request *ListOssScanConfigRequest) (_res
 
 // Summary:
 //
-// Query plugin information of an asset.
+// Queries the plug-in information of an asset.
 //
 // @param tmpReq - ListPluginForUuidRequest
 //
@@ -56328,7 +56352,7 @@ func (client *Client) ListPluginForUuidWithOptions(tmpReq *ListPluginForUuidRequ
 
 // Summary:
 //
-// Query plugin information of an asset.
+// Queries the plug-in information of an asset.
 //
 // @param request - ListPluginForUuidRequest
 //

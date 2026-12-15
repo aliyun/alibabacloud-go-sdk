@@ -17813,7 +17813,7 @@ func (client *Client) DescribeImageBuildRiskListWithContext(ctx context.Context,
 
 // Summary:
 //
-// Retrieves the image search criteria.
+// Retrieves image search criteria.
 //
 // @param request - DescribeImageCriteriaRequest
 //
@@ -17828,6 +17828,10 @@ func (client *Client) DescribeImageCriteriaWithContext(ctx context.Context, requ
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.CriteriaScene) {
+		query["CriteriaScene"] = request.CriteriaScene
+	}
+
 	if !dara.IsNil(request.Value) {
 		query["Value"] = request.Value
 	}
@@ -18265,7 +18269,7 @@ func (client *Client) DescribeImageInfoListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves a list of images.
+// Queries the list of images.
 //
 // @param request - DescribeImageInstancesRequest
 //
@@ -18298,6 +18302,14 @@ func (client *Client) DescribeImageInstancesWithContext(ctx context.Context, req
 
 	if !dara.IsNil(request.Scanned) {
 		query["Scanned"] = request.Scanned
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["SortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -18712,6 +18724,14 @@ func (client *Client) DescribeImageRepoDetailListWithContext(ctx context.Context
 
 	if !dara.IsNil(request.PageSize) {
 		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["SortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -31835,7 +31855,7 @@ func (client *Client) GetCommonSwitchConfigWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves the grayscale status of console feature modules.
+// Retrieves the canary release status of console feature modules.
 //
 // @param request - GetConsoleFuncGrayStatusRequest
 //
@@ -31856,6 +31876,10 @@ func (client *Client) GetConsoleFuncGrayStatusWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ResourceDirectoryAccountId) {
+		query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -42310,7 +42334,7 @@ func (client *Client) ListOssScanConfigWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Query plugin information of an asset.
+// Queries the plug-in information of an asset.
 //
 // @param tmpReq - ListPluginForUuidRequest
 //

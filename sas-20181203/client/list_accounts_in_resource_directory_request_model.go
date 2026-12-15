@@ -14,9 +14,9 @@ type iListAccountsInResourceDirectoryRequest interface {
 }
 
 type ListAccountsInResourceDirectoryRequest struct {
-	// The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+	// The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
 	//
-	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//

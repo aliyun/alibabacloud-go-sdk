@@ -9,12 +9,20 @@ type iDescribeImageCriteriaRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetCriteriaScene(v string) *DescribeImageCriteriaRequest
+	GetCriteriaScene() *string
 	SetValue(v string) *DescribeImageCriteriaRequest
 	GetValue() *string
 }
 
 type DescribeImageCriteriaRequest struct {
-	// The fuzzy match value used to query images.
+	// The filter scenario. When set to IMAGE_ASSET, returns the risk level and repository namespace filter options for the image asset list.
+	//
+	// example:
+	//
+	// IMAGE_ASSET
+	CriteriaScene *string `json:"CriteriaScene,omitempty" xml:"CriteriaScene,omitempty"`
+	// The fuzzy match value entered when querying images.
 	//
 	// > This parameter supports fuzzy queries for image IDs, image tags, image instance IDs, image repository names, image repository IDs, image repository namespaces, image regions, image digests, and image repository types.
 	//
@@ -32,8 +40,17 @@ func (s DescribeImageCriteriaRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DescribeImageCriteriaRequest) GetCriteriaScene() *string {
+	return s.CriteriaScene
+}
+
 func (s *DescribeImageCriteriaRequest) GetValue() *string {
 	return s.Value
+}
+
+func (s *DescribeImageCriteriaRequest) SetCriteriaScene(v string) *DescribeImageCriteriaRequest {
+	s.CriteriaScene = &v
+	return s
 }
 
 func (s *DescribeImageCriteriaRequest) SetValue(v string) *DescribeImageCriteriaRequest {
