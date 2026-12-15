@@ -11,6 +11,10 @@ type iWebSearchShrinkRequest interface {
 	GoString() string
 	SetAgentName(v string) *WebSearchShrinkRequest
 	GetAgentName() *string
+	SetIncludeOriginalUrl(v bool) *WebSearchShrinkRequest
+	GetIncludeOriginalUrl() *bool
+	SetIncludeScreenshot(v bool) *WebSearchShrinkRequest
+	GetIncludeScreenshot() *bool
 	SetMaxResults(v int32) *WebSearchShrinkRequest
 	GetMaxResults() *int32
 	SetQuery(v string) *WebSearchShrinkRequest
@@ -34,6 +38,18 @@ type WebSearchShrinkRequest struct {
 	//
 	// codex
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
+	// Specifies whether to return the original URLs of the search results on the search page. Default value: false. Currently, only Baidu search is supported. When set to true, the original URLs are returned in OriginalUrl if provided by the search engine.
+	//
+	// example:
+	//
+	// true
+	IncludeOriginalUrl *bool `json:"IncludeOriginalUrl,omitempty" xml:"IncludeOriginalUrl,omitempty"`
+	// Specifies whether to return screenshots of the search engine result pages. Default value: false. When set to true, you must use an engine that is available in the current region and supports screenshots. If the search is successful, the screenshots are returned in SearchPageScreenshots.
+	//
+	// example:
+	//
+	// true
+	IncludeScreenshot *bool `json:"IncludeScreenshot,omitempty" xml:"IncludeScreenshot,omitempty"`
 	// The maximum number of results to return. Default value: 10. Valid values: 1 to 50.
 	//
 	// example:
@@ -48,7 +64,7 @@ type WebSearchShrinkRequest struct {
 	//
 	// Spring Boot
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
-	// The region ID.
+	// The region ID. Supported regions include China North 2 (Beijing, `cn-beijing`) and Hong Kong (China) (`cn-hongkong`).
 	//
 	// This parameter is required.
 	//
@@ -56,25 +72,25 @@ type WebSearchShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Reserved for the system. You do not need to specify this parameter.
+	// This parameter is reserved. You do not need to specify it.
 	//
 	// example:
 	//
 	// {}
 	ReservedShrink *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The search engine to use. A value of baidu specifies Baidu Search. If this parameter is omitted, the current default search policy of the service is used.
+	// Specifies the search engine. Valid values vary by region. If this parameter is omitted, the default search policy of the current region is used.
 	//
 	// example:
 	//
 	// baidu
 	SearchEngine *string `json:"SearchEngine,omitempty" xml:"SearchEngine,omitempty"`
-	// A comma-separated list of domain names. The list can contain up to 100 domain names and be up to 20,480 characters in length. Subdomains are included by default.
+	// A comma-separated list of domain names. The list can contain up to 100 domain names and up to 20,480 characters in total. Subdomains are included by default.
 	//
 	// example:
 	//
 	// spring.io,docs.spring.io
 	UrlScopeDomains *string `json:"UrlScopeDomains,omitempty" xml:"UrlScopeDomains,omitempty"`
-	// The domain name scope mode. Valid values: allowOnly and deny. This parameter must be specified or omitted together with UrlScopeDomains.
+	// The domain name scope mode. Valid values: allowOnly and deny. This parameter and UrlScopeDomains must be both omitted or both specified.
 	//
 	// example:
 	//
@@ -92,6 +108,14 @@ func (s WebSearchShrinkRequest) GoString() string {
 
 func (s *WebSearchShrinkRequest) GetAgentName() *string {
 	return s.AgentName
+}
+
+func (s *WebSearchShrinkRequest) GetIncludeOriginalUrl() *bool {
+	return s.IncludeOriginalUrl
+}
+
+func (s *WebSearchShrinkRequest) GetIncludeScreenshot() *bool {
+	return s.IncludeScreenshot
 }
 
 func (s *WebSearchShrinkRequest) GetMaxResults() *int32 {
@@ -124,6 +148,16 @@ func (s *WebSearchShrinkRequest) GetUrlScopeMode() *string {
 
 func (s *WebSearchShrinkRequest) SetAgentName(v string) *WebSearchShrinkRequest {
 	s.AgentName = &v
+	return s
+}
+
+func (s *WebSearchShrinkRequest) SetIncludeOriginalUrl(v bool) *WebSearchShrinkRequest {
+	s.IncludeOriginalUrl = &v
+	return s
+}
+
+func (s *WebSearchShrinkRequest) SetIncludeScreenshot(v bool) *WebSearchShrinkRequest {
+	s.IncludeScreenshot = &v
 	return s
 }
 

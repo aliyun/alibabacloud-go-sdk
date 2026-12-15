@@ -19,8 +19,16 @@ type iWebFetchResponseBody interface {
 	GetErrorMessage() *string
 	SetHttpStatusCode(v int32) *WebFetchResponseBody
 	GetHttpStatusCode() *int32
+	SetImageBase64(v string) *WebFetchResponseBody
+	GetImageBase64() *string
+	SetImageContentType(v string) *WebFetchResponseBody
+	GetImageContentType() *string
 	SetRequestId(v string) *WebFetchResponseBody
 	GetRequestId() *string
+	SetScreenshotBase64(v string) *WebFetchResponseBody
+	GetScreenshotBase64() *string
+	SetScreenshotContentType(v string) *WebFetchResponseBody
+	GetScreenshotContentType() *string
 	SetSuccess(v bool) *WebFetchResponseBody
 	GetSuccess() *bool
 	SetTitle(v string) *WebFetchResponseBody
@@ -40,11 +48,11 @@ type WebFetchResponseBody struct {
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The actual output format. Valid values:
 	//
-	// - **markdown**: Markdown format.
+	// - **markdown**: Markdown format
 	//
-	// - **html**: HTML format.
+	// - **html**: HTML format
 	//
-	// - **text**: Plain text format.
+	// - **text**: plain text format
 	//
 	// example:
 	//
@@ -68,12 +76,36 @@ type WebFetchResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The Base64-encoded string of the original image. This parameter is returned when the input URL points to an image.
+	//
+	// example:
+	//
+	// iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=
+	ImageBase64 *string `json:"ImageBase64,omitempty" xml:"ImageBase64,omitempty"`
+	// The media type of the original image, such as image/png or image/jpeg.
+	//
+	// example:
+	//
+	// image/png
+	ImageContentType *string `json:"ImageContentType,omitempty" xml:"ImageContentType,omitempty"`
 	// The request ID.
 	//
 	// example:
 	//
 	// A30D0930-xxxx-xxxx-xxxx-C2C661CC8B58
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The Base64-encoded string of the web page screenshot.
+	//
+	// example:
+	//
+	// iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jZ1sAAAAASUVORK5CYII=
+	ScreenshotBase64 *string `json:"ScreenshotBase64,omitempty" xml:"ScreenshotBase64,omitempty"`
+	// The media type of the web page screenshot, such as image/jpeg.
+	//
+	// example:
+	//
+	// image/jpeg
+	ScreenshotContentType *string `json:"ScreenshotContentType,omitempty" xml:"ScreenshotContentType,omitempty"`
 	// Indicates whether the request is successful.
 	//
 	// example:
@@ -94,17 +126,17 @@ type WebFetchResponseBody struct {
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 	// The URL classification result. Valid values:
 	//
-	// - **static_html**: Static HTML pages.
+	// - **static_html**: static HTML page
 	//
-	// - **dynamic_js**: Single-page application (SPA) pages that require JavaScript rendering.
+	// - **dynamic_js**: SPA page that requires JavaScript rendering
 	//
-	// - **audio**: Audio files.
+	// - **audio**: audio file
 	//
-	// - **video**: Video files.
+	// - **video**: video file
 	//
-	// - **document**: Document files, such as PDF, Word, PPT, and Excel.
+	// - **document**: document file, such as PDF, Word, PPT, or Excel
 	//
-	// - **unknown**: Unrecognized.
+	// - **unknown**: unrecognized
 	//
 	// example:
 	//
@@ -140,8 +172,24 @@ func (s *WebFetchResponseBody) GetHttpStatusCode() *int32 {
 	return s.HttpStatusCode
 }
 
+func (s *WebFetchResponseBody) GetImageBase64() *string {
+	return s.ImageBase64
+}
+
+func (s *WebFetchResponseBody) GetImageContentType() *string {
+	return s.ImageContentType
+}
+
 func (s *WebFetchResponseBody) GetRequestId() *string {
 	return s.RequestId
+}
+
+func (s *WebFetchResponseBody) GetScreenshotBase64() *string {
+	return s.ScreenshotBase64
+}
+
+func (s *WebFetchResponseBody) GetScreenshotContentType() *string {
+	return s.ScreenshotContentType
 }
 
 func (s *WebFetchResponseBody) GetSuccess() *bool {
@@ -185,8 +233,28 @@ func (s *WebFetchResponseBody) SetHttpStatusCode(v int32) *WebFetchResponseBody 
 	return s
 }
 
+func (s *WebFetchResponseBody) SetImageBase64(v string) *WebFetchResponseBody {
+	s.ImageBase64 = &v
+	return s
+}
+
+func (s *WebFetchResponseBody) SetImageContentType(v string) *WebFetchResponseBody {
+	s.ImageContentType = &v
+	return s
+}
+
 func (s *WebFetchResponseBody) SetRequestId(v string) *WebFetchResponseBody {
 	s.RequestId = &v
+	return s
+}
+
+func (s *WebFetchResponseBody) SetScreenshotBase64(v string) *WebFetchResponseBody {
+	s.ScreenshotBase64 = &v
+	return s
+}
+
+func (s *WebFetchResponseBody) SetScreenshotContentType(v string) *WebFetchResponseBody {
+	s.ScreenshotContentType = &v
 	return s
 }
 

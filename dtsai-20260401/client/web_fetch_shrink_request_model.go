@@ -11,6 +11,8 @@ type iWebFetchShrinkRequest interface {
 	GoString() string
 	SetAgentName(v string) *WebFetchShrinkRequest
 	GetAgentName() *string
+	SetIncludeScreenshot(v bool) *WebFetchShrinkRequest
+	GetIncludeScreenshot() *bool
 	SetOutputFormat(v string) *WebFetchShrinkRequest
 	GetOutputFormat() *string
 	SetRegionId(v string) *WebFetchShrinkRequest
@@ -28,13 +30,19 @@ type WebFetchShrinkRequest struct {
 	//
 	// codex
 	AgentName *string `json:"AgentName,omitempty" xml:"AgentName,omitempty"`
+	// Specifies whether to return a screenshot of the web page. Default value: false. If you set this parameter to true to obtain a web page screenshot, you can read the screenshot by using ScreenshotBase64.
+	//
+	// example:
+	//
+	// true
+	IncludeScreenshot *bool `json:"IncludeScreenshot,omitempty" xml:"IncludeScreenshot,omitempty"`
 	// The output format. Valid values:
 	//
-	// - **markdown**: Markdown format.
+	// - **markdown**: Markdown format
 	//
-	// - **html**: HTML format.
+	// - **html**: HTML format
 	//
-	// - **text**: Plain text format.
+	// - **text**: plain text format
 	//
 	// example:
 	//
@@ -48,7 +56,7 @@ type WebFetchShrinkRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Reserved for system use. You do not need to specify this parameter.
+	// Reserved. You do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -76,6 +84,10 @@ func (s *WebFetchShrinkRequest) GetAgentName() *string {
 	return s.AgentName
 }
 
+func (s *WebFetchShrinkRequest) GetIncludeScreenshot() *bool {
+	return s.IncludeScreenshot
+}
+
 func (s *WebFetchShrinkRequest) GetOutputFormat() *string {
 	return s.OutputFormat
 }
@@ -94,6 +106,11 @@ func (s *WebFetchShrinkRequest) GetUrl() *string {
 
 func (s *WebFetchShrinkRequest) SetAgentName(v string) *WebFetchShrinkRequest {
 	s.AgentName = &v
+	return s
+}
+
+func (s *WebFetchShrinkRequest) SetIncludeScreenshot(v bool) *WebFetchShrinkRequest {
+	s.IncludeScreenshot = &v
 	return s
 }
 
