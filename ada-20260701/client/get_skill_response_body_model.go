@@ -17,6 +17,8 @@ type iGetSkillResponseBody interface {
 	GetCreatedAt() *int64
 	SetDescription(v string) *GetSkillResponseBody
 	GetDescription() *string
+	SetDisplayName(v string) *GetSkillResponseBody
+	GetDisplayName() *string
 	SetDownloadUrl(v string) *GetSkillResponseBody
 	GetDownloadUrl() *string
 	SetDownloadUrlNetwork(v string) *GetSkillResponseBody
@@ -42,19 +44,19 @@ type iGetSkillResponseBody interface {
 }
 
 type GetSkillResponseBody struct {
-	// Indicates whether the current caller can delete the skill.
+	// Specifies whether the current caller can delete the skill.
 	//
 	// example:
 	//
 	// true
 	CanDelete *bool `json:"CanDelete,omitempty" xml:"CanDelete,omitempty"`
-	// Indicates whether the current caller can modify the skill.
+	// Specifies whether the current caller can modify the skill.
 	//
 	// example:
 	//
 	// true
 	CanModify *bool `json:"CanModify,omitempty" xml:"CanModify,omitempty"`
-	// The creation time of the skill. The value is a UNIX timestamp in milliseconds.
+	// The time when the skill was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -64,9 +66,15 @@ type GetSkillResponseBody struct {
 	//
 	// example:
 	//
-	// A skill for performing code review and risk alerts
+	// A skill used to perform code reviews and provide risk alerts
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The download URL of the bundle. This field is returned when the network is specified, an accessible artifact exists, and presigning is successful.
+	// The display name.
+	//
+	// example:
+	//
+	// Code Review
+	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The download URL of the bundle. Returned when the network is specified, an accessible artifact exists, and presigning succeeds.
 	//
 	// example:
 	//
@@ -88,7 +96,7 @@ type GetSkillResponseBody struct {
 	//
 	// example:
 	//
-	// {"skillMd":"# Code Review\\nCheck code quality.","artifactId":"artifact_example003"}
+	// {"skillMd":"# Code Review\nCheck code quality.","artifactId":"artifact_example003"}
 	Metadata interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The name of the skill.
 	//
@@ -96,7 +104,7 @@ type GetSkillResponseBody struct {
 	//
 	// code-review
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Indicates whether the skill is an official skill.
+	// Specifies whether the skill is an official skill.
 	//
 	// example:
 	//
@@ -120,7 +128,7 @@ type GetSkillResponseBody struct {
 	//
 	// PUBLISHED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The update time of the skill. The value is a UNIX timestamp in milliseconds.
+	// The time when the skill was updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -156,6 +164,10 @@ func (s *GetSkillResponseBody) GetCreatedAt() *int64 {
 
 func (s *GetSkillResponseBody) GetDescription() *string {
 	return s.Description
+}
+
+func (s *GetSkillResponseBody) GetDisplayName() *string {
+	return s.DisplayName
 }
 
 func (s *GetSkillResponseBody) GetDownloadUrl() *string {
@@ -219,6 +231,11 @@ func (s *GetSkillResponseBody) SetCreatedAt(v int64) *GetSkillResponseBody {
 
 func (s *GetSkillResponseBody) SetDescription(v string) *GetSkillResponseBody {
 	s.Description = &v
+	return s
+}
+
+func (s *GetSkillResponseBody) SetDisplayName(v string) *GetSkillResponseBody {
+	s.DisplayName = &v
 	return s
 }
 

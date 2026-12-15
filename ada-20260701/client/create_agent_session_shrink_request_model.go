@@ -30,7 +30,7 @@ type CreateAgentSessionShrinkRequest struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The business parameter object. For nested fields, see the supplementary description of request parameters.
+	// The business parameter object. For nested fields, refer to the supplementary description of request parameters.
 	//
 	// This parameter is required.
 	//

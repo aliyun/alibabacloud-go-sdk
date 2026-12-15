@@ -40,7 +40,7 @@ type UpdateSkillResponseBody struct {
 	//
 	// skill_example123
 	SkillId *string `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
-	// Indicates whether the operation is successful. A value of `true` is returned when the skill update and optional bundle replacement are fully submitted and confirmed by read-back.
+	// Returns `true` if the skill update and optional bundle replacement are fully submitted and confirmed.
 	//
 	// example:
 	//

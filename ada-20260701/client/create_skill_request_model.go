@@ -11,6 +11,8 @@ type iCreateSkillRequest interface {
 	GoString() string
 	SetDescription(v string) *CreateSkillRequest
 	GetDescription() *string
+	SetDisplayName(v string) *CreateSkillRequest
+	GetDisplayName() *string
 	SetMetadata(v interface{}) *CreateSkillRequest
 	GetMetadata() interface{}
 	SetName(v string) *CreateSkillRequest
@@ -28,15 +30,21 @@ type CreateSkillRequest struct {
 	//
 	// A Skill for reviewing code quality, security risks, and coding standards.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The metadata of the skill, in JSON object format. One and only one content source must be provided. For specific fields, refer to the supplementary description of request parameters.
+	// The display name.
+	//
+	// example:
+	//
+	// Code Review
+	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The metadata of the skill, formatted as a JSON object. You must provide one and only one content source. For specific fields, see the supplementary description of request parameters.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// {"skillMd":"# Code Review\\nCheck code quality, security risks, and coding standards."}
+	// {"skillMd":"# Code Review\nChecks code quality, security risks, and coding standards."}
 	Metadata interface{} `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
-	// The unique identifier of the skill. Only letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.
+	// The unique identifier of the skill. Only English letters, digits, underscores, and hyphens are supported. The length cannot exceed 64 characters.
 	//
 	// This parameter is required.
 	//
@@ -64,6 +72,10 @@ func (s *CreateSkillRequest) GetDescription() *string {
 	return s.Description
 }
 
+func (s *CreateSkillRequest) GetDisplayName() *string {
+	return s.DisplayName
+}
+
 func (s *CreateSkillRequest) GetMetadata() interface{} {
 	return s.Metadata
 }
@@ -78,6 +90,11 @@ func (s *CreateSkillRequest) GetVisibility() *string {
 
 func (s *CreateSkillRequest) SetDescription(v string) *CreateSkillRequest {
 	s.Description = &v
+	return s
+}
+
+func (s *CreateSkillRequest) SetDisplayName(v string) *CreateSkillRequest {
+	s.DisplayName = &v
 	return s
 }
 

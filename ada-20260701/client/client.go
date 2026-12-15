@@ -154,7 +154,7 @@ func (client *Client) CancelAgentSession(request *CancelAgentSessionRequest) (_r
 //
 // Description:
 //
-// - Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
+// - `Name` is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
 //
 // - Each agent can be bound to only one knowledge base.
 //
@@ -232,7 +232,7 @@ func (client *Client) CreateAgentWithOptions(request *CreateAgentRequest, runtim
 //
 // Description:
 //
-// - Name is the unique identifier of the agent within the current tenant. It can contain only letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
+// - `Name` is the unique identifier of the agent within the current tenant. It can only contain English letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length. It cannot be modified after creation.
 //
 // - Each agent can be bound to only one knowledge base.
 //
@@ -258,7 +258,7 @@ func (client *Client) CreateAgent(request *CreateAgentRequest) (_result *CreateA
 //
 // Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save `JsonRpcResponse.result.sessionId` and use it as `Params.sessionId` for subsequent operations such as `PromptAgentSession` and `LoadAgentSession`.
 //
-// You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
+// You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
 //
 // @param tmpReq - CreateAgentSessionRequest
 //
@@ -322,7 +322,7 @@ func (client *Client) CreateAgentSessionWithOptions(tmpReq *CreateAgentSessionRe
 //
 // Before calling this operation, obtain the name of an agent accessible to the current identity. After the session is created, save `JsonRpcResponse.result.sessionId` and use it as `Params.sessionId` for subsequent operations such as `PromptAgentSession` and `LoadAgentSession`.
 //
-// You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. If it is not supported, an error is returned. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
+// You can set the approval mode during creation. If omitted, the mode defaults to `default`. The availability of `yolo` depends on the target agent. An error is returned if it is not supported. This mode does not change the caller\\"s permissions or replace business Q&A. To retry the same creation request, reuse the same `clientToken` and the same business parameters.
 //
 // @param request - CreateAgentSessionRequest
 //
@@ -354,7 +354,7 @@ func (client *Client) CreateAgentSession(request *CreateAgentSessionRequest) (_r
 //
 // - Content sources:
 //
-//   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description.
+//   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description respectively.
 //
 //   - `transitId`: Upload and confirm a ZIP file through Transit. The call sequence is as follows:
 //
@@ -366,7 +366,7 @@ func (client *Client) CreateAgentSession(request *CreateAgentSessionRequest) (_r
 //
 //     4. Call `CreateSkill` and pass the confirmed `TransitId` in `Metadata.transitId`.
 //
-//   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.
+//   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.
 //
 // @param request - CreateSkillRequest
 //
@@ -383,6 +383,10 @@ func (client *Client) CreateSkillWithOptions(request *CreateSkillRequest, runtim
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
 		body["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["DisplayName"] = request.DisplayName
 	}
 
 	if !dara.IsNil(request.Metadata) {
@@ -436,7 +440,7 @@ func (client *Client) CreateSkillWithOptions(request *CreateSkillRequest, runtim
 //
 // - Content sources:
 //
-//   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description.
+//   - `skillMd`: Directly enter the Markdown body. No YAML front matter is required. Use `Name` and `Description` for the name and description respectively.
 //
 //   - `transitId`: Upload and confirm a ZIP file through Transit. The call sequence is as follows:
 //
@@ -448,7 +452,7 @@ func (client *Client) CreateSkillWithOptions(request *CreateSkillRequest, runtim
 //
 //     4. Call `CreateSkill` and pass the confirmed `TransitId` in `Metadata.transitId`.
 //
-//   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads the file and saves it as an artifact. The original URL is not saved or echoed.
+//   - `bundleUrl`: Pass in a public HTTPS ZIP direct link. The platform downloads and saves it as an artifact. The original URL is not saved or echoed.
 //
 // @param request - CreateSkillRequest
 //
@@ -1074,19 +1078,19 @@ func (client *Client) GetAgentSessionModel(request *GetAgentSessionModelRequest)
 //
 //   - Queries by `Name`. Querying by `SkillId` is not supported.
 //
-//   - Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.
+//   - Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.
 //
-//   - If `SkillVersion` is omitted, the current skill is returned. This parameter is omitted by default.
+//   - Returns the current skill if `SkillVersion` is omitted. This parameter is omitted by default.
 //
 // - Download URL:
 //
 //   - `Network` supports `public` and `internal`. If omitted, no download URL is generated.
 //
-//   - If the skill has an accessible artifact, a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork` are returned.
+//   - If the skill has an accessible artifact, returns a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork`.
 //
-//   - If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.
+//   - If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.
 //
-//   - The original `bundleUrl` used during creation is not saved and will not be echoed back through this API.
+//   - The original `bundleUrl` used during creation is not saved and is not returned by this operation.
 //
 // @param request - GetSkillRequest
 //
@@ -1146,19 +1150,19 @@ func (client *Client) GetSkillWithOptions(request *GetSkillRequest, runtime *dar
 //
 //   - Queries by `Name`. Querying by `SkillId` is not supported.
 //
-//   - Prioritizes returning skills with the same name that are visible to the caller under the current tenant. If no visible records are found, it queries official skills with the same name.
+//   - Preferentially returns the skill with the same name that is visible to the caller in the current tenant. If no visible record is found, queries the official skill with the same name.
 //
-//   - If `SkillVersion` is omitted, the current skill is returned. This parameter is omitted by default.
+//   - Returns the current skill if `SkillVersion` is omitted. This parameter is omitted by default.
 //
 // - Download URL:
 //
 //   - `Network` supports `public` and `internal`. If omitted, no download URL is generated.
 //
-//   - If the skill has an accessible artifact, a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork` are returned.
+//   - If the skill has an accessible artifact, returns a temporary `DownloadUrl` and the corresponding `DownloadUrlNetwork`.
 //
-//   - If the artifact does not exist, access is denied, or URL generation fails, the skill query still succeeds, but the download URL-related fields may not be returned.
+//   - If the artifact does not exist, is inaccessible, or the URL generation fails, the skill query can still succeed, but the download URL-related fields may not be returned.
 //
-//   - The original `bundleUrl` used during creation is not saved and will not be echoed back through this API.
+//   - The original `bundleUrl` used during creation is not saved and is not returned by this operation.
 //
 // @param request - GetSkillRequest
 //
@@ -1278,11 +1282,11 @@ func (client *Client) GetTransitMeta(request *GetTransitMetaRequest) (_result *G
 
 // Summary:
 //
-// Queries the global workflow configurations.
+// Queries the global workflow configuration.
 //
 // Description:
 //
-// Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.
+// Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.
 //
 // @param request - GetWorkflowGlobalEnvRequest
 //
@@ -1319,11 +1323,11 @@ func (client *Client) GetWorkflowGlobalEnvWithOptions(request *GetWorkflowGlobal
 
 // Summary:
 //
-// Queries the global workflow configurations.
+// Queries the global workflow configuration.
 //
 // Description:
 //
-// Queries the global workflow configurations for a tenant and a region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.
+// Queries the global workflow configuration for a tenant and region. The content is sensitive information. In addition to the permissions required for this operation, the ada:DownloadFile permission is also required.
 //
 // @param request - GetWorkflowGlobalEnvRequest
 //
@@ -2397,7 +2401,7 @@ func (client *Client) UpdateAgent(request *UpdateAgentRequest) (_result *UpdateA
 //
 // - Content sources:
 //
-//   - When replacing the body or bundle, you must choose one and only one of `skillMd`, `transitId`, or `bundleUrl`.
+//   - When replacing the body or bundle, you must choose exactly one of `skillMd`, `transitId`, or `bundleUrl`.
 //
 //   - For the field formats of the three sources, the Transit upload confirmation process, and the `bundleUrl` restrictions, refer to CreateSkill. Pass the selected source in `UpdateSkill.Metadata`.
 //
@@ -2421,6 +2425,10 @@ func (client *Client) UpdateSkillWithOptions(request *UpdateSkillRequest, runtim
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
 		body["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["DisplayName"] = request.DisplayName
 	}
 
 	if !dara.IsNil(request.ExpectedVersion) {
@@ -2481,7 +2489,7 @@ func (client *Client) UpdateSkillWithOptions(request *UpdateSkillRequest, runtim
 //
 // - Content sources:
 //
-//   - When replacing the body or bundle, you must choose one and only one of `skillMd`, `transitId`, or `bundleUrl`.
+//   - When replacing the body or bundle, you must choose exactly one of `skillMd`, `transitId`, or `bundleUrl`.
 //
 //   - For the field formats of the three sources, the Transit upload confirmation process, and the `bundleUrl` restrictions, refer to CreateSkill. Pass the selected source in `UpdateSkill.Metadata`.
 //

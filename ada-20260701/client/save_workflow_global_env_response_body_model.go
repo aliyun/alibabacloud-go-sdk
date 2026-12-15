@@ -26,7 +26,7 @@ type SaveWorkflowGlobalEnvResponseBody struct {
 	//
 	// 01A0677A-49CB-1605-AC3A-26761045B614
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The number of UTF-8 bytes in the configuration content.
+	// The size of the configuration content in UTF-8 bytes.
 	//
 	// This parameter is required.
 	//
