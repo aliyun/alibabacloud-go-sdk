@@ -130,13 +130,13 @@ type ConvertMcpToFreeEditResponseBodyData struct {
 	Addresses []*string `json:"addresses,omitempty" xml:"addresses,omitempty" type:"Repeated"`
 	// The custom tags. Multiple tags are supported.
 	CustomTags []*string `json:"customTags,omitempty" xml:"customTags,omitempty" type:"Repeated"`
-	// The deployment configuration for the code-deployed MCP.
+	// The deployment configuration of the code-deployed MCP.
 	DeploymentConfig *ConvertMcpToFreeEditResponseBodyDataDeploymentConfig `json:"deploymentConfig,omitempty" xml:"deploymentConfig,omitempty" type:"Struct"`
 	// The description of the MCP service.
 	//
 	// example:
 	//
-	// MCP service used to query the knowledge base
+	// MCP service for querying the knowledge base
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The access endpoint of the MCP service.
 	//
@@ -150,7 +150,7 @@ type ConvertMcpToFreeEditResponseBodyData struct {
 	//
 	// agentcore-mcp-example
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
-	// The MCP source marketplace template.
+	// The source marketplace template for the MCP.
 	MarketSource *ConvertMcpToFreeEditResponseBodyDataMarketSource `json:"marketSource,omitempty" xml:"marketSource,omitempty" type:"Struct"`
 	// The MCP service ID.
 	//
@@ -164,7 +164,7 @@ type ConvertMcpToFreeEditResponseBodyData struct {
 	//
 	// my-mcp-server
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The official usage tag, which is managed by the server.
+	// The official usage tag managed by the server.
 	//
 	// example:
 	//
@@ -182,21 +182,21 @@ type ConvertMcpToFreeEditResponseBodyData struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The reason why the MCP service is in the current status.
+	// The reason for the current MCP service status.
 	//
 	// example:
 	//
-	// Code package deployment failed
+	// Code package deployment failure
 	StatusReason *string `json:"statusReason,omitempty" xml:"statusReason,omitempty"`
 	// The template version and input schema bound to the MCP.
 	Template *ConvertMcpToFreeEditResponseBodyDataTemplate `json:"template,omitempty" xml:"template,omitempty" type:"Struct"`
-	// The MCP type. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).
+	// The MCP type, which can be DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), or CODE_PACKAGE (code deployment).
 	//
 	// example:
 	//
 	// CODE_PACKAGE
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// Specifies whether the MCP is still constrained by the usage of the official template.
+	// Specifies whether the MCP is still subject to the usage constraints of the official template.
 	UsageActive *bool `json:"usageActive,omitempty" xml:"usageActive,omitempty"`
 }
 
@@ -372,7 +372,7 @@ func (s *ConvertMcpToFreeEditResponseBodyData) Validate() error {
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfig struct {
-	// The MCP entry access control configuration.
+	// The MCP entry access control.
 	AccessControl *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
 	// The agent identity configuration.
 	AgentIdentityConfiguration *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
@@ -610,15 +610,15 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfig) Validate() error 
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl struct {
-	// The ID of the AgentCore credential referenced when the mode is set to CREDENTIAL.
+	// References an AgentCore credential when the mode is set to CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// Specifies whether entry access control is enabled.
+	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The access control mode. A value of ANONYMOUS indicates anonymous access. A value of CREDENTIAL indicates authentication by using AgentCore credentials.
+	// ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
 	//
 	// example:
 	//
@@ -666,7 +666,7 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAccessControl) Vali
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfiguration struct {
-	// Specifies whether authorization is enabled.
+	// Specifies whether to enable authorization.
 	AuthorizationEnabled *bool `json:"authorizationEnabled,omitempty" xml:"authorizationEnabled,omitempty"`
 	// The credential provider ARN.
 	//
@@ -680,7 +680,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfigurat
 	//
 	// oauth2
 	CredentialProviderType *string `json:"credentialProviderType,omitempty" xml:"credentialProviderType,omitempty"`
-	// Specifies whether agent identity is enabled.
+	// Specifies whether to enable agent identity.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -733,7 +733,7 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigAgentIdentityConfig
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigCodeConfiguration struct {
-	// The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is completed.
+	// The temporary code package token returned by GetMcpCodePackageUploadUrl, which is used to create or update a code deployment after a presigned upload is completed.
 	//
 	// example:
 	//
@@ -805,7 +805,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfiguration 
 	//
 	// registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0
 	Image *string `json:"image,omitempty" xml:"image,omitempty"`
-	// The image repository type.
+	// The image registry type.
 	//
 	// example:
 	//
@@ -817,9 +817,9 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfiguration 
 	//
 	// SELF_HOSTED
 	McpRuntimeMode *string `json:"mcpRuntimeMode,omitempty" xml:"mcpRuntimeMode,omitempty"`
-	// The custom image repository configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pull.
+	// The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.
 	RegistryConfig *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig `json:"registryConfig,omitempty" xml:"registryConfig,omitempty" type:"Struct"`
-	// The container source type. Currently fixed to CONTAINER_IMAGE.
+	// The container source type, which is currently fixed to CONTAINER_IMAGE.
 	//
 	// example:
 	//
@@ -917,11 +917,11 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurat
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig struct {
-	// The image repository authentication configuration. Specify this when the image repository requires username and password authentication.
+	// The image registry authentication configuration. Specify this when the image registry requires username and password authentication.
 	AuthConfig *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty" type:"Struct"`
 	// The TLS certificate verification configuration for the image repository.
 	CertConfig *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig `json:"certConfig,omitempty" xml:"certConfig,omitempty" type:"Struct"`
-	// The network configuration for pulling images. Specify this field only when the image repository is accessible only within a VPC. Function Compute (FC) pulls images over this network.
+	// The network configuration used by Function Compute (FC) to pull images. Specify this parameter only when the image repository is accessible only within a VPC.
 	NetworkConfig *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
 }
 
@@ -980,7 +980,7 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurat
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig struct {
-	// The password for the image repository. The password is encrypted and stored on the server, and is not returned in queries. If this field is omitted during an update, the existing password is retained.
+	// The password for the image repository. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this field during an update, the existing password is retained.
 	//
 	// example:
 	//
@@ -1025,7 +1025,7 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurat
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig struct {
-	// Specifies whether to skip the verification of the TLS certificate for the image repository. A value of true indicates that the TLS certificate is not verified. Default value: false.
+	// Specifies whether to skip TLS certificate verification for the image repository. Default value: false.
 	//
 	// example:
 	//
@@ -1082,7 +1082,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurationR
 	//
 	// vsw-example
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// The ID of the VPC where the image repository resides.
+	// The ID of the VPC where the image repository is located.
 	//
 	// example:
 	//
@@ -1130,7 +1130,7 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigContainerConfigurat
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfiguration struct {
-	// The ordered list of hooks. The PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks are executed in the order of the array.
+	// Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.
 	Hooks []*ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurationHooks `json:"hooks,omitempty" xml:"hooks,omitempty" type:"Repeated"`
 }
 
@@ -1175,11 +1175,11 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurationHooks 
 	//
 	// example:
 	//
-	// Log MCP tool calls
+	// Log MCP tool invocations
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether the hook is enabled.
+	// Specifies whether to enable the hook.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The event that triggers the hook.
+	// The hook event.
 	//
 	// example:
 	//
@@ -1187,7 +1187,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigHookConfigurationHooks 
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
 	// The request headers of the hook.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
-	// The timeout period of the hook, in milliseconds.
+	// The timeout period in milliseconds.
 	//
 	// example:
 	//
@@ -1293,7 +1293,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigLogConfiguration struct
 	//
 	// mcp-logs
 	Logstore *string `json:"logstore,omitempty" xml:"logstore,omitempty"`
-	// The name of the Simple Log Service project.
+	// The name of the Log Service project.
 	//
 	// example:
 	//
@@ -1359,31 +1359,31 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigLogConfiguration) V
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigMcpConfiguration struct {
-	// The path of the MCP endpoint, such as /mcp or /sse.
+	// The MCP endpoint path, such as /mcp or /sse.
 	//
 	// example:
 	//
 	// /mcp
 	EndpointPath *string `json:"endpointPath,omitempty" xml:"endpointPath,omitempty"`
-	// The number of concurrent sessions per instance. Currently, this value is fixed at 1.
+	// The number of concurrent sessions per instance. The value is fixed to 1.
 	//
 	// example:
 	//
 	// 1
 	SessionConcurrencyPerInstance *int32 `json:"sessionConcurrencyPerInstance,omitempty" xml:"sessionConcurrencyPerInstance,omitempty"`
-	// The idle timeout period for a session. Unit: seconds. Default value: 1800.
+	// The session idle timeout period, in seconds. Default value: 1800.
 	//
 	// example:
 	//
 	// 1800
 	SessionIdleTimeoutSeconds *int32 `json:"sessionIdleTimeoutSeconds,omitempty" xml:"sessionIdleTimeoutSeconds,omitempty"`
-	// The maximum lifetime of a session. Unit: seconds. Default value: 21600.
+	// The maximum session lifetime, in seconds. Default value: 21600.
 	//
 	// example:
 	//
 	// 21600
 	SessionMaxLifetimeSeconds *int32 `json:"sessionMaxLifetimeSeconds,omitempty" xml:"sessionMaxLifetimeSeconds,omitempty"`
-	// The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If this parameter is omitted during an update, the original value is retained. A value of STATELESS disables FC session affinity, and the stdio gateway does not enable the stateful mode. Native HTTP services must support stateless MCP.
+	// The session mode. This parameter applies only to StreamableHTTP. Default value for creation: STATEFUL. If you omit this parameter during an update, the original value is retained. A value of STATELESS disables FC session affinity and prevents the stdio gateway from enabling the stateful mode. Native HTTP services must support stateless MCP.
 	//
 	// example:
 	//
@@ -1457,7 +1457,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfiguration struct
 	GroupId *int32 `json:"groupId,omitempty" xml:"groupId,omitempty"`
 	// The list of NAS mount points.
 	MountPoints []*ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfigurationMountPoints `json:"mountPoints,omitempty" xml:"mountPoints,omitempty" type:"Repeated"`
-	// The ID of the user that runs the function.
+	// The user ID.
 	//
 	// example:
 	//
@@ -1522,7 +1522,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigNasConfigurationMountPo
 	//
 	// /mnt/data
 	MountDir *string `json:"mountDir,omitempty" xml:"mountDir,omitempty"`
-	// The address of the NAS service.
+	// The NAS service address.
 	//
 	// example:
 	//
@@ -1682,13 +1682,13 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigOssMountConfigurationMo
 	//
 	// example-bucket
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The path in the OSS bucket.
+	// The path of the OSS bucket.
 	//
 	// example:
 	//
 	// /data
 	BucketPath *string `json:"bucketPath,omitempty" xml:"bucketPath,omitempty"`
-	// The endpoint of the OSS service.
+	// The OSS service endpoint.
 	//
 	// example:
 	//
@@ -1762,7 +1762,7 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigOssMountConfigurati
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigParameterTransformConfiguration struct {
-	// Specifies whether parameter transformation and result enhancement are enabled.
+	// Specifies whether to enable parameter transformation and result enhancement.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The reserved reference to the parameter transformation and result enhancement rule set.
 	//
@@ -1818,7 +1818,7 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigParameterTransformC
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigProxyConfiguration struct {
-	// Specifies whether the MCP proxy is enabled.
+	// Specifies whether to enable the MCP proxy.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -1844,13 +1844,13 @@ func (s *ConvertMcpToFreeEditResponseBodyDataDeploymentConfigProxyConfiguration)
 }
 
 type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfiguration struct {
-	// The CPU capacity. Unit: cores. Default value: 0.25.
+	// The CPU specification, in cores. Default value: 0.25.
 	//
 	// example:
 	//
 	// 0.25
 	Cpu *float64 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The size of the ephemeral disk. Unit: MB. Valid values: 512 and 10240.
+	// The ephemeral disk size, in MB. Valid values: 512 and 10240.
 	//
 	// example:
 	//
@@ -1864,13 +1864,13 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfiguration st
 	//
 	// acs:ram::1234567890123456:role/agentcore-mcp-execution
 	ExecutionRoleArn *string `json:"executionRoleArn,omitempty" xml:"executionRoleArn,omitempty"`
-	// The maximum number of concurrent requests that can be processed by a single instance. Default value: 200.
+	// The maximum number of concurrent requests per instance. Default value: 200.
 	//
 	// example:
 	//
 	// 200
 	InstanceConcurrency *int32 `json:"instanceConcurrency,omitempty" xml:"instanceConcurrency,omitempty"`
-	// The memory capacity. Unit: MB. Default value: 512.
+	// The memory specification, in MB. Default value: 512.
 	//
 	// example:
 	//
@@ -1882,7 +1882,7 @@ type ConvertMcpToFreeEditResponseBodyDataDeploymentConfigRuntimeConfiguration st
 	//
 	// 9000
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The timeout period for the function. Unit: seconds. Default value: 300.
+	// The function timeout period, in seconds. Default value: 300.
 	//
 	// example:
 	//
@@ -2029,7 +2029,7 @@ type ConvertMcpToFreeEditResponseBodyDataTemplate struct {
 	//
 	// {"type":"object","properties":{"addresses":{"type":"array","items":{"type":"string"}}}}
 	TemplateInputSchema *string `json:"templateInputSchema,omitempty" xml:"templateInputSchema,omitempty"`
-	// Specifies whether an updated template version is available.
+	// Specifies whether a template version update is available.
 	UpdateAvailable *bool `json:"updateAvailable,omitempty" xml:"updateAvailable,omitempty"`
 }
 

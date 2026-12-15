@@ -44,13 +44,13 @@ type DisableConnectorResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// request-123456
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -142,13 +142,13 @@ type DisableConnectorResponseBodyData struct {
 	//
 	// 2026-09-01T08:00:00Z
 	EnabledAt *string `json:"enabledAt,omitempty" xml:"enabledAt,omitempty"`
-	// The JSON string of the connector configuration before it was disabled. This is sensitive information.
+	// The JSON string of the connector configuration before disabling. This is sensitive information.
 	//
 	// example:
 	//
 	// {"site":"global","organizationId":"org-xxxx"}
 	Metadata *string `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// The name of the connector. Currently, the value is qodercli.
+	// The name of the connector. The current value is qodercli.
 	//
 	// example:
 	//

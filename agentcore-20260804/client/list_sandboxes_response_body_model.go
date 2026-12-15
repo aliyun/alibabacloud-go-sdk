@@ -211,7 +211,7 @@ type ListSandboxesResponseBodyItems struct {
 	//
 	// 2026-08-29T00:01:00Z
 	LastHeartbeatAt *string `json:"lastHeartbeatAt,omitempty" xml:"lastHeartbeatAt,omitempty"`
-	// Used to continue calling GetSandboxRebuildOperation to query the overall result after a page refresh. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
+	// Used to continue calling GetSandboxRebuildOperation to query the overall result after the page is refreshed. This parameter is empty if there is no historical rebuild. Do not use the ID of a subsequently created task instead.
 	//
 	// example:
 	//

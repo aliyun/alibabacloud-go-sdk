@@ -18,7 +18,7 @@ type iInstallWorkspacePluginRequest interface {
 type InstallWorkspacePluginRequest struct {
 	// The request body for installing the component.
 	Body *InstallWorkspacePluginRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// The client idempotency token.
+	// The client token.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *InstallWorkspacePluginRequest) Validate() error {
 }
 
 type InstallWorkspacePluginRequestBody struct {
-	// The component-specific configuration. The configuration structure is determined by the pluginName parameter. Currently, the collaboration component supports the network configuration.
+	// The component-specific configuration. The configuration structure is determined by `pluginName`. Currently, the `collaboration` component supports `network`.
 	Config *InstallWorkspacePluginRequestBodyConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
 }
 
@@ -124,9 +124,9 @@ func (s *InstallWorkspacePluginRequestBodyConfig) Validate() error {
 }
 
 type InstallWorkspacePluginRequestBodyConfigNetwork struct {
-	// Specifies whether the collaboration component is allowed to access the public network. This configuration only controls the public network access capability and does not expose the component service to the public network.
+	// Specifies whether the collaboration component is allowed to access the public network. This configuration only controls public network access capabilities and does not expose the component service to the public network.
 	Internet *InstallWorkspacePluginRequestBodyConfigNetworkInternet `json:"internet,omitempty" xml:"internet,omitempty" type:"Struct"`
-	// The user VPC and the list of vSwitches used to deploy the collaboration component. The zones corresponding to the vSwitches are queried by the server, so you do not need to specify the zones.
+	// The user VPC and the list of vSwitches used to deploy the collaboration component. The server automatically queries the zones corresponding to the vSwitches. You do not need to specify zones.
 	Vpc *InstallWorkspacePluginRequestBodyConfigNetworkVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 
@@ -171,7 +171,7 @@ func (s *InstallWorkspacePluginRequestBodyConfigNetwork) Validate() error {
 }
 
 type InstallWorkspacePluginRequestBodyConfigNetworkInternet struct {
-	// If set to true and no VPC is specified, PUB_NET is used. If set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC.
+	// Specifies whether to enable Internet access. If this parameter is set to true and no VPC is specified, PUB_NET is used. If this parameter is set to true and a VPC is specified, PRIVATE_PUBNET is used. If only a VPC is specified, PRIVATE_NET is used. You must configure at least one of Internet access and VPC access.
 	//
 	// example:
 	//
@@ -201,17 +201,17 @@ func (s *InstallWorkspacePluginRequestBodyConfigNetworkInternet) Validate() erro
 }
 
 type InstallWorkspacePluginRequestBodyConfigNetworkVpc struct {
-	// Explicitly specifies whether the collaboration component uses the VPC network. If set to false, vpcId and vSwitchIds are ignored. If set to true, you must provide both vpcId and at least two vSwitchIds.
+	// Specifies whether the collaboration component uses the VPC network. If this parameter is set to false, vpcId and vSwitchIds are ignored. If this parameter is set to true, you must provide a vpcId and at least two vSwitchIds.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The list of vSwitch IDs. The collaboration component requires that the vSwitches cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.
+	// The list of vSwitch IDs. The collaboration component requires the vSwitches to cover at least two different zones, and all vSwitches must belong to the VPC specified by vpcId.
 	//
 	// This parameter is required.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
-	// The user VPC ID.
+	// The ID of the user VPC.
 	//
 	// This parameter is required.
 	//

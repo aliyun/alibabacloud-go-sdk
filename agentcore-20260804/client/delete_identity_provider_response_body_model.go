@@ -136,17 +136,17 @@ type DeleteIdentityProviderResponseBodyData struct {
 	IdentityProviderType *string `json:"identityProviderType,omitempty" xml:"identityProviderType,omitempty"`
 	// The security summary of the expected configuration. It does not contain credentials. The original SAML fields and meanings are retained.
 	Oidc *DeleteIdentityProviderResponseBodyDataOidc `json:"oidc,omitempty" xml:"oidc,omitempty" type:"Struct"`
-	// Currently, only SAML is supported. This field is not returned when no valid configuration is saved. Initialization with an OIDC placeholder is not supported.
+	// Currently, only SAML is supported. This field may not be returned if no valid configuration is saved. Initialization with an OIDC placeholder is not supported.
 	//
 	// example:
 	//
 	// SAML
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted when not configured.
+	// The input supports either XML or full manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if it is not configured.
 	Saml *DeleteIdentityProviderResponseBodyDataSaml `json:"saml,omitempty" xml:"saml,omitempty" type:"Struct"`
 	// The status. Valid values:
 	//
-	// - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
+	// - CONFIGURED: The configuration is accepted and the system is waiting to activate the user pool.
 	//
 	// - SYNCING: Organization members are being synchronized.
 	//
@@ -160,9 +160,9 @@ type DeleteIdentityProviderResponseBodyData struct {
 	//
 	// - UPDATE_FAILED: The configuration update failed.
 	//
-	// - DISCONNECTING: The binding is being disconnected.
+	// - DISCONNECTING: The unbinding is in progress.
 	//
-	// - DISCONNECT_FAILED: The disconnection failed.
+	// - DISCONNECT_FAILED: The unbinding failed.
 	//
 	// example:
 	//
@@ -285,7 +285,7 @@ type DeleteIdentityProviderResponseBodyDataConfiguration struct {
 	//
 	// https://idp.example.com/sso
 	LoginUrl *string `json:"loginUrl,omitempty" xml:"loginUrl,omitempty"`
-	// The actual switch value is Enabled or Disabled, which differs from the expected loginEnabled value saved in the AC.
+	// The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
 	//
 	// example:
 	//
@@ -342,13 +342,13 @@ func (s *DeleteIdentityProviderResponseBodyDataConfiguration) Validate() error {
 }
 
 type DeleteIdentityProviderResponseBodyDataOidc struct {
-	// The absolute HTTPS URL required in manual entry mode. Do not enter this in discovery mode.
+	// The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/authorize
 	AuthorizationEndpoint *string `json:"authorizationEndpoint,omitempty" xml:"authorizationEndpoint,omitempty"`
-	// The default value is client_secret_post. If none is selected, PKCE must be enabled.
+	// The default value is client_secret_post. If the value is none, PKCE must be enabled.
 	//
 	// example:
 	//
@@ -372,37 +372,37 @@ type DeleteIdentityProviderResponseBodyDataOidc struct {
 	//
 	// https://idp.example.com
 	Issuer *string `json:"issuer,omitempty" xml:"issuer,omitempty"`
-	// The absolute HTTPS URL required in manual entry mode. Do not enter this in discovery mode.
+	// The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/jwks
 	JwksUri *string `json:"jwksUri,omitempty" xml:"jwksUri,omitempty"`
-	// Specifies whether PKCE is enabled. Default value: true. It must be true when client authentication is not used.
+	// Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when no client authentication is used.
 	//
 	// example:
 	//
 	// true
 	PkceRequired *bool `json:"pkceRequired,omitempty" xml:"pkceRequired,omitempty"`
-	// The string array. It must contain openid. The default values are openid, profile, and email.
+	// The string array, which must contain openid. Default values: openid, profile, and email.
 	//
 	// example:
 	//
 	// ["openid","profile","email"]
 	Scopes []*string `json:"scopes,omitempty" xml:"scopes,omitempty" type:"Repeated"`
-	// The claim name in the ID token used to match the SCIM externalId. If omitted during the first creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and contain no whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
+	// The claim name in the ID token used to match the SCIM externalId. If omitted during the initial creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can enter oid. It must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, and oidcConfiguration returns the actual upstream value, which may be empty.
 	//
 	// example:
 	//
 	// oid
 	SsoMappingClaim *string `json:"ssoMappingClaim,omitempty" xml:"ssoMappingClaim,omitempty"`
-	// The absolute HTTPS URL required in manual entry mode. Do not enter this in discovery mode.
+	// The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
 	// https://idp.example.com/token
 	TokenEndpoint *string `json:"tokenEndpoint,omitempty" xml:"tokenEndpoint,omitempty"`
-	// The optional absolute HTTPS URL in manual entry mode. Do not enter this in discovery mode.
+	// The optional absolute HTTPS URL for manual mode. Do not specify this parameter in discovery mode.
 	//
 	// example:
 	//
@@ -540,7 +540,7 @@ type DeleteIdentityProviderResponseBodyDataSaml struct {
 	//
 	// https://idp.example.com/sso
 	LoginUrl *string `json:"loginUrl,omitempty" xml:"loginUrl,omitempty"`
-	// Required for manual entry as a non-empty array. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
+	// Required for manual entry. It must be a non-empty array that uses PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
 	//
 	// example:
 	//

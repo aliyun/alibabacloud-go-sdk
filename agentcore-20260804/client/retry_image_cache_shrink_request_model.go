@@ -34,7 +34,7 @@ type RetryImageCacheShrinkRequest struct {
 	//
 	// 550e8400-e29b-41d4-a716-446655440000
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The product entry region. It is passed as a query parameter and must match the selected region endpoint and the workspace region.
+	// The product entry region. Pass this parameter as a query parameter. It must be consistent with the selected region endpoint and the workspace region.
 	//
 	// This parameter is required.
 	//

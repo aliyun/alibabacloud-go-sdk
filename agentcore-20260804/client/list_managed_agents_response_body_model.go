@@ -30,13 +30,13 @@ type iListManagedAgentsResponseBody interface {
 }
 
 type ListManagedAgentsResponseBody struct {
-	// The business status code. The value is SUCCESS if the request is successful.
+	// The business status code. A value of SUCCESS indicates success.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The HTTP status code. The value is 200 if the request is successful.
+	// The HTTP status code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListManagedAgentsResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The token for the next page. An empty value indicates that the last page is reached.
+	// The token for the next page. An empty value indicates that the end of the list is reached.
 	//
 	// example:
 	//
@@ -189,7 +189,7 @@ func (s *ListManagedAgentsResponseBody) Validate() error {
 }
 
 type ListManagedAgentsResponseBodyItems struct {
-	// The inbound access method.
+	// The inbound access mode.
 	//
 	// example:
 	//
@@ -491,7 +491,7 @@ func (s *ListManagedAgentsResponseBodyItemsHarness) Validate() error {
 }
 
 type ListManagedAgentsResponseBodyItemsHarnessConfiguration struct {
-	// The ID of the connector account key record bound to qodercli, which is not the original service account key.
+	// The ID of the connector account key record bound to qodercli, not the original service account key.
 	//
 	// example:
 	//

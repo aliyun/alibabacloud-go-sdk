@@ -132,7 +132,7 @@ type GetAgentCodePackageDownloadUrlResponseBodyData struct {
 	//
 	// 456
 	Crc64 *string `json:"crc64,omitempty" xml:"crc64,omitempty"`
-	// The time-limited read-only download URL for the code package.
+	// The time-limited read-only download URL of the code package.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type GetAgentCodePackageDownloadUrlResponseBodyData struct {
 	//
 	// zip
 	Format *string `json:"format,omitempty" xml:"format,omitempty"`
-	// The resource version ID corresponding to the currently saved configuration.
+	// The resource version ID that corresponds to the currently saved configuration.
 	//
 	// example:
 	//

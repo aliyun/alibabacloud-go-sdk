@@ -16,7 +16,7 @@ type iUpdateTeamRequest interface {
 }
 
 type UpdateTeamRequest struct {
-	// The request body for updating a team.
+	// The request body for updating the team.
 	Body *UpdateTeamRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
 	// Not supported.
 	//
@@ -68,7 +68,7 @@ type UpdateTeamRequestBody struct {
 	//
 	// example:
 	//
-	// Team responsible for intelligent customer service
+	// Team responsible for the intelligent customer service business
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The new list of user members, which replaces the existing user members based on full overwrite semantics. If this parameter is specified, it must contain exactly one member with the ADMIN role. If not specified, the list remains unchanged.
 	Users []*UpdateTeamRequestBodyUsers `json:"users,omitempty" xml:"users,omitempty" type:"Repeated"`

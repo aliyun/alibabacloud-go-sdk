@@ -24,7 +24,7 @@ type iDeleteManagedAgentResponseBody interface {
 }
 
 type DeleteManagedAgentResponseBody struct {
-	// The business status code. The value is SUCCESS for a successful request.
+	// The business status code. The value is SUCCESS if the request succeeds.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type DeleteManagedAgentResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The summary information of the managed Harness agent after deletion.
 	Data *DeleteManagedAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 for a successful request.
+	// The HTTP status code. The value is 200 if the request succeeds.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The message about the request processing result.
+	// The request processing result message.
 	//
 	// example:
 	//

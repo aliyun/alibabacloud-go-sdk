@@ -745,11 +745,11 @@ func (client *Client) CommitAgentFileUpload(workspaceId *string, agentId *string
 
 // Summary:
 //
-// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
 //
 // Description:
 //
-// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
 //
 // @param tmpReq - CompleteAssetUploadRequest
 //
@@ -802,11 +802,11 @@ func (client *Client) CompleteAssetUploadWithOptions(workspaceId *string, knowle
 
 // Summary:
 //
-// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
 //
 // Description:
 //
-// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved during acceptance, the server enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the server resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.
+// Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
 //
 // @param request - CompleteAssetUploadRequest
 //
@@ -825,11 +825,91 @@ func (client *Client) CompleteAssetUpload(workspaceId *string, knowledgeBaseId *
 
 // Summary:
 //
+// 提交受保护的知识库原件分片
+//
+// Description:
+//
+// 逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。
+//
+// @param tmpReq - CompleteProtectedOriginalUploadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CompleteProtectedOriginalUploadResponse
+func (client *Client) CompleteProtectedOriginalUploadWithOptions(workspaceId *string, knowledgeBaseId *string, assetId *string, tmpReq *CompleteProtectedOriginalUploadRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CompleteProtectedOriginalUploadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CompleteProtectedOriginalUploadShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CompleteProtectedOriginalUpload"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/original/complete"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CompleteProtectedOriginalUploadResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 提交受保护的知识库原件分片
+//
+// Description:
+//
+// 逐片解密后校验原件大小和 SHA-256，验证通过后才登记资产。可用相同参数重试，提交成功后单独发起加工。
+//
+// @param request - CompleteProtectedOriginalUploadRequest
+//
+// @return CompleteProtectedOriginalUploadResponse
+func (client *Client) CompleteProtectedOriginalUpload(workspaceId *string, knowledgeBaseId *string, assetId *string, request *CompleteProtectedOriginalUploadRequest) (_result *CompleteProtectedOriginalUploadResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CompleteProtectedOriginalUploadResponse{}
+	_body, _err := client.CompleteProtectedOriginalUploadWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Converts an MCP service to free-edit mode.
 //
 // Description:
 //
-// Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.
+// Converts an MCP service installed from a marketplace template to free-edit mode so that you can directly modify the service configuration. After the conversion, the original source and tag information are retained, and the template editing restrictions are removed. The service no longer appears on the use case page associated with the template.
 //
 // @param request - ConvertMcpToFreeEditRequest
 //
@@ -880,7 +960,7 @@ func (client *Client) ConvertMcpToFreeEditWithOptions(workspaceId *string, mcpSe
 //
 // Description:
 //
-// Converts an MCP service installed from a marketplace template to free-edit mode to allow direct modification of the service configuration. After the conversion, the original source and tag information is retained, and the editing restrictions of the template are removed. The service no longer appears on the use case page corresponding to the template.
+// Converts an MCP service installed from a marketplace template to free-edit mode so that you can directly modify the service configuration. After the conversion, the original source and tag information are retained, and the template editing restrictions are removed. The service no longer appears on the use case page associated with the template.
 //
 // @param request - ConvertMcpToFreeEditRequest
 //
@@ -1519,21 +1599,21 @@ func (client *Client) CreateAgentVersion(workspaceId *string, agentId *string, r
 //
 // ### Credential types
 //
-// - apiKey: credentialMetadata is a JSON string that contains only a non-empty apiKey. Do not submit resourceScope and resourceRefs.
+// - `apiKey`: `credentialMetadata` is a JSON string that contains only a non-empty `apiKey`. Do not submit `resourceScope` and `resourceRefs`.
 //
-// - mcpHeader: credentialMetadata is a JSON string that contains a non-empty headers array. Each item contains a non-empty name and value, which are used to configure MCP request headers.
+// - `mcpHeader`: `credentialMetadata` is a JSON string that contains a non-empty `headers` array. Each item contains a non-empty `name` and `value`, which are used to configure MCP request headers.
 //
 // ### MCP header scope
 //
-// You must specify resourceScope when creating an mcpHeader credential:
+// You must specify `resourceScope` when creating an `mcpHeader` credential:
 //
-// - ALL: Applies to all MCP services. Omit resourceRefs.
+// - `ALL`: Applies to all MCP services. Omit `resourceRefs`.
 //
-// - SPECIFIED: Applies to specified MCP services. resourceRefs must be a non-empty array. For each item, set resourceType=mcpServer and specify resourceId.
+// - `SPECIFIED`: Applies to specified MCP services. `resourceRefs` must be a non-empty array. For each item, set `resourceType=mcpServer` and specify `resourceId`.
 //
 // ### Subsequent queries
 //
-// Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For apiKey, a masked value is returned. For mcpHeader, only header names are returned, and header values are not returned.
+// Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For `apiKey`, a masked value is returned. For `mcpHeader`, only the header names are returned, and the header values are not returned.
 //
 // @param tmpReq - CreateCredentialRequest
 //
@@ -1600,21 +1680,21 @@ func (client *Client) CreateCredentialWithOptions(workspaceId *string, tmpReq *C
 //
 // ### Credential types
 //
-// - apiKey: credentialMetadata is a JSON string that contains only a non-empty apiKey. Do not submit resourceScope and resourceRefs.
+// - `apiKey`: `credentialMetadata` is a JSON string that contains only a non-empty `apiKey`. Do not submit `resourceScope` and `resourceRefs`.
 //
-// - mcpHeader: credentialMetadata is a JSON string that contains a non-empty headers array. Each item contains a non-empty name and value, which are used to configure MCP request headers.
+// - `mcpHeader`: `credentialMetadata` is a JSON string that contains a non-empty `headers` array. Each item contains a non-empty `name` and `value`, which are used to configure MCP request headers.
 //
 // ### MCP header scope
 //
-// You must specify resourceScope when creating an mcpHeader credential:
+// You must specify `resourceScope` when creating an `mcpHeader` credential:
 //
-// - ALL: Applies to all MCP services. Omit resourceRefs.
+// - `ALL`: Applies to all MCP services. Omit `resourceRefs`.
 //
-// - SPECIFIED: Applies to specified MCP services. resourceRefs must be a non-empty array. For each item, set resourceType=mcpServer and specify resourceId.
+// - `SPECIFIED`: Applies to specified MCP services. `resourceRefs` must be a non-empty array. For each item, set `resourceType=mcpServer` and specify `resourceId`.
 //
 // ### Subsequent queries
 //
-// Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For apiKey, a masked value is returned. For mcpHeader, only header names are returned, and header values are not returned.
+// Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For `apiKey`, a masked value is returned. For `mcpHeader`, only the header names are returned, and the header values are not returned.
 //
 // @param request - CreateCredentialRequest
 //
@@ -1633,15 +1713,15 @@ func (client *Client) CreateCredential(workspaceId *string, request *CreateCrede
 
 // Summary:
 //
-// Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.
+// Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
 //
 // Description:
 //
 // Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
 //
-// ### Before you begin
+// ### Preparations
 //
-// Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access your cloud resources.
+// Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.
 //
 // ### Select a deployment method
 //
@@ -1655,7 +1735,7 @@ func (client *Client) CreateCredential(workspaceId *string, request *CreateCrede
 //
 // | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
 //
-// artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If omitted, the default startup method of the image is used.
+// artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.
 //
 // ### Code package
 //
@@ -1663,15 +1743,15 @@ func (client *Client) CreateCredential(workspaceId *string, request *CreateCrede
 //
 // - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
 //
-// - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl). Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.
+// - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.
 //
-// - sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
+// - sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
 //
 // - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
 //
-// - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
+// - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
 //
-// Sample request body for a code package (the runtime environment is subject to the query results):
+// Sample request body for a code package (the runtime environment is subject to the query result):
 //
 // ```json
 //
@@ -1729,9 +1809,9 @@ func (client *Client) CreateCredential(workspaceId *string, request *CreateCrede
 //
 // | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
 //
-// If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
+// If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
 //
-// useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.
+// useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.
 //
 // ### Runtime configuration
 //
@@ -1751,23 +1831,23 @@ func (client *Client) CreateCredential(workspaceId *string, request *CreateCrede
 //
 // | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
 //
-// When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
+// If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
 //
-// When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.
+// If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.
 //
-// The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+// The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.
 //
-// File mounting allows the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to authorize the access point first.
+// File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to complete the access point authorization first.
 //
-// The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
+// The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.
 //
-// Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.
+// Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.
 //
 // ### Query results and retries
 //
-// A successful response indicates that the request is accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+// A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
 //
-// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
+// The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.
 //
 // @param tmpReq - CreateCustomAgentRequest
 //
@@ -1826,15 +1906,15 @@ func (client *Client) CreateCustomAgentWithOptions(workspaceId *string, tmpReq *
 
 // Summary:
 //
-// Creates a custom code or image agent in a specified workspace. Supports deployment through code packages, ACR images, and custom images, and executes the deployment asynchronously.
+// Creates a custom code or image agent in a specified workspace. Supports code package, ACR image, and custom image deployments, and executes the deployment asynchronously.
 //
 // Description:
 //
 // Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the "Custom Code / Image" creation method in the console.
 //
-// ### Before you begin
+// ### Preparations
 //
-// Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access your cloud resources.
+// Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access user cloud resources.
 //
 // ### Select a deployment method
 //
@@ -1848,7 +1928,7 @@ func (client *Client) CreateCustomAgentWithOptions(workspaceId *string, tmpReq *
 //
 // | Code package | artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code. |
 //
-// artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If omitted, the default startup method of the image is used.
+// artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using artifact.container.entrypoint. If this parameter is omitted, the default startup method of the image is used.
 //
 // ### Code package
 //
@@ -1856,15 +1936,15 @@ func (client *Client) CreateCustomAgentWithOptions(workspaceId *string, tmpReq *
 //
 // - Invoke [ListAgentCodeRuntimes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes) to query the active languageRuntime values.
 //
-// - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl). Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit sourceUri.
+// - For local files, first invoke [GetAgentCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl), upload the file directly based on the upload method, URL, and request headers in the response, and then commit sourceUri.
 //
-// - sourceUri supports oss:// or HTTPS object URLs with standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
+// - sourceUri supports oss:// or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must allow the workspace role to read them. You can invoke [GetAgentCodePackageOssRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl) to complete the authorization first.
 //
 // - Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.
 //
-// - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
+// - entrypoint is the startup command executed in the /code folder, such as python main.py. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
 //
-// Sample request body for a code package (the runtime environment is subject to the query results):
+// Sample request body for a code package (the runtime environment is subject to the query result):
 //
 // ```json
 //
@@ -1922,9 +2002,9 @@ func (client *Client) CreateCustomAgentWithOptions(workspaceId *string, tmpReq *
 //
 // | VPC | type=vpc. Specify vpcId, vSwitchId, and securityGroupId. |
 //
-// If repository authentication is required, provide both customImage.username and customImage.password. Omit both for anonymous access. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
+// If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.
 //
-// useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.
+// useImageCache=true applies only to ACR images. For custom images and code packages, set this parameter to false or omit it.
 //
 // ### Runtime configuration
 //
@@ -1944,23 +2024,23 @@ func (client *Client) CreateCustomAgentWithOptions(workspaceId *string, tmpReq *
 //
 // | sessionTtlSeconds | 600 | The maximum idle time for a session, in seconds. Valid values: 60 to 86400. |
 //
-// When sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
+// If sessionPolicy.type is ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.
 //
-// When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.
+// If network is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding enabled field.
 //
-// The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overrides.
+// The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath must be an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overwrites.
 //
-// File mounting allows the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to authorize the access point first.
+// File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl) to complete the access point authorization first.
 //
-// The path for OSS mounting must be a non-empty directory prefix in the bucket. The server for AgenticFS mounting is the AccessPoint domain name, without the protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, the default value is false.
+// The path for an OSS mount must be a non-empty directory prefix in a bucket. The server for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The path must be an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If readOnly is omitted, the default value is false.
 //
-// Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must provide port. Omitting the health check means no configuration is applied. When configuring logging.sls, provide both non-empty project and logstore.
+// Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no configuration is applied. When configuring logging.sls, specify both non-empty project and logstore.
 //
 // ### Query results and retries
 //
-// A successful response indicates that the request is accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+// A successful response indicates that the request has been accepted. Save the agentId and call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent). Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
 //
-// You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR images and code packages. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token to retry the same submission. The same parameters return the existing acceptance result. Use a new token for different submission content.
+// The clientToken query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. If the parameters are the same, the existing acceptance result is returned. Use a new token for different submission content.
 //
 // @param request - CreateCustomAgentRequest
 //
@@ -1979,7 +2059,7 @@ func (client *Client) CreateCustomAgent(workspaceId *string, request *CreateCust
 
 // Summary:
 //
-// Issues a local debugging token for a running high-code agent in a specified workspace. The latest configuration of the agent must be in effect. The workspace must have inbound access enabled for the selected network and debug routing configured. The token is valid for 1 hour from the time of issuance. After the token expires, you can call this operation again to obtain a new one.
+// Issues a local debugging token for a running high-code agent in a specified workspace. The latest configuration of the agent must be in effect. The workspace must have inbound access enabled for the selected network and debug routing prepared. The token is valid for 1 hour from the time of issuance. You can call this operation again to obtain a new token after the token expires.
 //
 // @param request - CreateCustomAgentDebugTokenRequest
 //
@@ -2026,7 +2106,7 @@ func (client *Client) CreateCustomAgentDebugTokenWithOptions(workspaceId *string
 
 // Summary:
 //
-// Issues a local debugging token for a running high-code agent in a specified workspace. The latest configuration of the agent must be in effect. The workspace must have inbound access enabled for the selected network and debug routing configured. The token is valid for 1 hour from the time of issuance. After the token expires, you can call this operation again to obtain a new one.
+// Issues a local debugging token for a running high-code agent in a specified workspace. The latest configuration of the agent must be in effect. The workspace must have inbound access enabled for the selected network and debug routing prepared. The token is valid for 1 hour from the time of issuance. You can call this operation again to obtain a new token after the token expires.
 //
 // @param request - CreateCustomAgentDebugTokenRequest
 //
@@ -2125,15 +2205,15 @@ func (client *Client) CreateEvents(workspaceId *string, memoryStoreName *string,
 
 // Summary:
 //
-// Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.
+// Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.
 //
 // Description:
 //
-// Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.
+// Registers an agent hosted in the user\\"s runtime environment, which corresponds to the "Managed Agent" in the console. After registration, you can continue to obtain onboarding information and complete the connection.
 //
 // ### Configure a managed agent
 //
-// Provide `name` and select the configuration based on the model source:
+// Provide `name`, and select the configuration based on the model source:
 //
 // | `modelSource` | Model configuration |
 //
@@ -2145,15 +2225,15 @@ func (client *Client) CreateEvents(workspaceId *string, memoryStoreName *string,
 //
 // If `modelSource` is omitted but `model` is provided, it is processed as `PLATFORM`. If both are omitted, the agent cannot be created.
 //
-// Configure instructions, Model Context Protocol (MCP) tools, and skills by using `instruction`, `tools`, and `skills`. You can also reference an agent template by using `template.aiRegistry`. External processes are deployed by the caller. This operation does not create a platform runtime instance.
+// Configure instructions, MCP tools, and skills through `instruction`, `tools`, and `skills`. You can also reference an agent template through `template.aiRegistry`. The external process is deployed by the caller. This operation does not create a platform runtime instance.
 //
-// ### Bootstrap sequence
+// ### Onboarding sequence
 //
 // **Step 1:*	- After creation, save the `agentId` and call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration processing result.
 //
-// **Step 2:*	- After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available bootstrap networks.
+// **Step 2:*	- After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available onboarding networks.
 //
-// **Step 3:*	- Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+// **Step 3:*	- Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
 //
 // `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
 //
@@ -2214,15 +2294,15 @@ func (client *Client) CreateExternalAgentWithOptions(workspaceId *string, tmpReq
 
 // Summary:
 //
-// Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.
+// Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.
 //
 // Description:
 //
-// Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.
+// Registers an agent hosted in the user\\"s runtime environment, which corresponds to the "Managed Agent" in the console. After registration, you can continue to obtain onboarding information and complete the connection.
 //
 // ### Configure a managed agent
 //
-// Provide `name` and select the configuration based on the model source:
+// Provide `name`, and select the configuration based on the model source:
 //
 // | `modelSource` | Model configuration |
 //
@@ -2234,15 +2314,15 @@ func (client *Client) CreateExternalAgentWithOptions(workspaceId *string, tmpReq
 //
 // If `modelSource` is omitted but `model` is provided, it is processed as `PLATFORM`. If both are omitted, the agent cannot be created.
 //
-// Configure instructions, Model Context Protocol (MCP) tools, and skills by using `instruction`, `tools`, and `skills`. You can also reference an agent template by using `template.aiRegistry`. External processes are deployed by the caller. This operation does not create a platform runtime instance.
+// Configure instructions, MCP tools, and skills through `instruction`, `tools`, and `skills`. You can also reference an agent template through `template.aiRegistry`. The external process is deployed by the caller. This operation does not create a platform runtime instance.
 //
-// ### Bootstrap sequence
+// ### Onboarding sequence
 //
 // **Step 1:*	- After creation, save the `agentId` and call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration processing result.
 //
-// **Step 2:*	- After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available bootstrap networks.
+// **Step 2:*	- After the latest configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to obtain the available onboarding networks.
 //
-// **Step 3:*	- Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+// **Step 3:*	- Select an available network and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
 //
 // `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
 //
@@ -2263,11 +2343,11 @@ func (client *Client) CreateExternalAgent(workspaceId *string, request *CreateEx
 
 // Summary:
 //
-// Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.
+// Issues a network access token for an active managed agent and returns the CMS configuration.
 //
 // Description:
 //
-// Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.
+// Issues an access token and connection configurations for a registered and active managed agent to complete onboarding in the runtime environment where the agent resides.
 //
 // ### Prerequisites and parameters
 //
@@ -2277,7 +2357,7 @@ func (client *Client) CreateExternalAgent(workspaceId *string, request *CreateEx
 //
 // ### Use the response
 //
-// Pass the `bootstrapToken` to the external runtime process to complete the access. The `tokenFingerprint` is used to identify the token and cannot be used as a substitute for the token. The `cms` field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.
+// Pass the `bootstrapToken` to the external runtime process to complete onboarding. The `tokenFingerprint` is used to identify the token and cannot be used as a substitute for the token. The `cms` field contains the observability reporting configuration for the corresponding network. Configure the endpoint, workspace, and license key as provided in the response.
 //
 // @param request - CreateExternalAgentBootstrapTokenRequest
 //
@@ -2324,11 +2404,11 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithOptions(workspaceId *
 
 // Summary:
 //
-// Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.
+// Issues a network access token for an active managed agent and returns the CMS configuration.
 //
 // Description:
 //
-// Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.
+// Issues an access token and connection configurations for a registered and active managed agent to complete onboarding in the runtime environment where the agent resides.
 //
 // ### Prerequisites and parameters
 //
@@ -2338,7 +2418,7 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithOptions(workspaceId *
 //
 // ### Use the response
 //
-// Pass the `bootstrapToken` to the external runtime process to complete the access. The `tokenFingerprint` is used to identify the token and cannot be used as a substitute for the token. The `cms` field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.
+// Pass the `bootstrapToken` to the external runtime process to complete onboarding. The `tokenFingerprint` is used to identify the token and cannot be used as a substitute for the token. The `cms` field contains the observability reporting configuration for the corresponding network. Configure the endpoint, workspace, and license key as provided in the response.
 //
 // @param request - CreateExternalAgentBootstrapTokenRequest
 //
@@ -2357,37 +2437,37 @@ func (client *Client) CreateExternalAgentBootstrapToken(workspaceId *string, age
 
 // Summary:
 //
-// Integrates an external identity provider such as DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.
+// Integrates DingTalk, Lark, or a custom identity provider into a workspace for enterprise account logon and user synchronization.
 //
 // Description:
 //
-// Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+// Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
 //
-// DingTalk, Lark, and custom identity sources (`CustomSSO`) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.
+// DingTalk, Lark, and custom identity providers (`CustomSSO`) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.
 //
 // ### Select an integration method
 //
-// | Integration method | Scenario | Operation performed by this API |
+// | Integration method | Scenario | Work completed by this operation |
 //
 // | --- | --- | --- |
 //
 // | DingTalk or Lark | The enterprise already uses DingTalk or Lark and wants to integrate enterprise accounts and the address book. | Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration. |
 //
-// | Custom identity source (`CustomSSO`) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
+// | Custom identity provider (`CustomSSO`) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
 //
-// The user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
+// The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
 //
 // ### Bind DingTalk or Lark
 //
-// Enter the enterprise application credentials in `metadata`: DingTalk requires `appKey`, `appSecret`, and `corpId`, while Lark requires `appId` and `appSecret`.
+// Fill in the enterprise application credentials in `metadata`: DingTalk requires `appKey`, `appSecret`, and `corpId`, while Lark requires `appId` and `appSecret`.
 //
-// Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set `syncOnBind` to `false`.
+// Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set `syncOnBind=false`.
 //
-// Subsequent address book change synchronization is controlled by `syncEnabled` and is disabled by default. When enabled, you must also provide `encryptKey` and `verificationToken`.
+// Subsequent address book change synchronization is controlled by `syncEnabled` and is disabled by default. When enabled, `encryptKey` and `verificationToken` must also be provided.
 //
-// ### Bind a custom identity source
+// ### Bind a custom identity provider
 //
-// When creating a `CustomSSO` binding, you only need to specify the identity source type:
+// When creating a `CustomSSO` binding, you only need to specify the identity provider type:
 //
 // ```http
 //
@@ -2397,15 +2477,15 @@ func (client *Client) CreateExternalAgentBootstrapToken(workspaceId *string, age
 //
 // ```
 //
-// This call only creates the user pool. Logon and user synchronization are disabled by default. Do not enter `metadata` or enable `loginEnabled` and `syncEnabled` during creation.
+// This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in `metadata` or enable `loginEnabled` and `syncEnabled` during creation.
 //
-// After creation, call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to query the progress. If `WAITING_CONFIGURATION` is returned, the user pool is created and you can proceed with the integration configuration:
+// After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of `WAITING_CONFIGURATION` indicates that the user pool has been created and you can continue to configure the integration:
 //
 // - **Integrate enterprise account logon**: Call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the SAML configuration of the enterprise identity system and enable logon as needed.
 //
-// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
+// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
 //
-// The two processes are independent of each other. You can select one or both based on your business requirements.
+// The two processes are independent of each other. You can select one or integrate both based on your business needs.
 //
 // @param tmpReq - CreateIdentityProviderRequest
 //
@@ -2458,37 +2538,37 @@ func (client *Client) CreateIdentityProviderWithOptions(workspaceId *string, tmp
 
 // Summary:
 //
-// Integrates an external identity provider such as DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.
+// Integrates DingTalk, Lark, or a custom identity provider into a workspace for enterprise account logon and user synchronization.
 //
 // Description:
 //
-// Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+// Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
 //
-// DingTalk, Lark, and custom identity sources (`CustomSSO`) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.
+// DingTalk, Lark, and custom identity providers (`CustomSSO`) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.
 //
 // ### Select an integration method
 //
-// | Integration method | Scenario | Operation performed by this API |
+// | Integration method | Scenario | Work completed by this operation |
 //
 // | --- | --- | --- |
 //
 // | DingTalk or Lark | The enterprise already uses DingTalk or Lark and wants to integrate enterprise accounts and the address book. | Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration. |
 //
-// | Custom identity source (`CustomSSO`) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
+// | Custom identity provider (`CustomSSO`) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
 //
-// The user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
+// The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
 //
 // ### Bind DingTalk or Lark
 //
-// Enter the enterprise application credentials in `metadata`: DingTalk requires `appKey`, `appSecret`, and `corpId`, while Lark requires `appId` and `appSecret`.
+// Fill in the enterprise application credentials in `metadata`: DingTalk requires `appKey`, `appSecret`, and `corpId`, while Lark requires `appId` and `appSecret`.
 //
-// Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set `syncOnBind` to `false`.
+// Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set `syncOnBind=false`.
 //
-// Subsequent address book change synchronization is controlled by `syncEnabled` and is disabled by default. When enabled, you must also provide `encryptKey` and `verificationToken`.
+// Subsequent address book change synchronization is controlled by `syncEnabled` and is disabled by default. When enabled, `encryptKey` and `verificationToken` must also be provided.
 //
-// ### Bind a custom identity source
+// ### Bind a custom identity provider
 //
-// When creating a `CustomSSO` binding, you only need to specify the identity source type:
+// When creating a `CustomSSO` binding, you only need to specify the identity provider type:
 //
 // ```http
 //
@@ -2498,15 +2578,15 @@ func (client *Client) CreateIdentityProviderWithOptions(workspaceId *string, tmp
 //
 // ```
 //
-// This call only creates the user pool. Logon and user synchronization are disabled by default. Do not enter `metadata` or enable `loginEnabled` and `syncEnabled` during creation.
+// This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in `metadata` or enable `loginEnabled` and `syncEnabled` during creation.
 //
-// After creation, call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to query the progress. If `WAITING_CONFIGURATION` is returned, the user pool is created and you can proceed with the integration configuration:
+// After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of `WAITING_CONFIGURATION` indicates that the user pool has been created and you can continue to configure the integration:
 //
 // - **Integrate enterprise account logon**: Call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the SAML configuration of the enterprise identity system and enable logon as needed.
 //
-// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
+// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
 //
-// The two processes are independent of each other. You can select one or both based on your business requirements.
+// The two processes are independent of each other. You can select one or integrate both based on your business needs.
 //
 // @param request - CreateIdentityProviderRequest
 //
@@ -2749,27 +2829,27 @@ func (client *Client) CreateIdentityProviderSyncJob(workspaceId *string, identit
 
 // Summary:
 //
-// Creates or reuses an image cache for ACR Enterprise Edition images in a workspace, and returns the cache status upon acceptance.
+// Creates or reuses a cache for an ACR Enterprise Edition image in a workspace, and returns the cache status upon acceptance.
 //
 // Description:
 //
-// Prepares or reuses an ACR Enterprise Edition image cache for custom code or image agents for subsequent deployment and startup.
+// Pre-builds or reuses an ACR Enterprise Edition image cache for custom code or image agents for subsequent deployment and startup.
 //
 // ### Request parameters
 //
-// `regionId`, `workspaceId`, and `clientToken` are passed as query parameters. The region must match the entry endpoint and the workspace.
+// regionId, workspaceId, and clientToken are passed as query parameters. The region must match the entry endpoint and the workspace.
 //
-// The JSON request body provides `acrInstanceId`, `namespace`, `repository`, and `tag`. For `repository`, specify only the repository name without repeating the namespace. The source repository must have pull authorization for the workspace resource role. You can obtain the authorization URL by calling [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl).
+// The JSON request body provides acrInstanceId, namespace, repository, and tag. For repository, specify only the repository name without repeating the namespace. The source repository must have pull authorization for the workspace resource role. You can obtain the authorization URL by calling [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl).
 //
 // ### Transfer network
 //
-// Both `accessInternet` and `accessVpc` must be provided, and at least one of them must be set to `true`. The server validates these parameters based on the network conditions of the workspace. These parameters control the source reading and transfer for the current operation and do not modify the runtime network of the agent.
+// Both accessInternet and accessVpc must be provided, and at least one must be set to true. The server validates this based on the workspace network conditions. These parameters control the source reading and transfer for the current operation and do not modify the runtime network of the agent.
 //
 // ### Acceptance and readiness
 //
-// A successful response returns the current cache snapshot. `PENDING` indicates that the cache is being prepared, `READY` indicates that the cache is ready, and `FAILED` indicates a failure. For failures, check the `error` field. Save the `imageId` and call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) to query subsequent results. If the image digest has not been parsed, `digest` may be empty.
+// A successful response returns the current cache snapshot. PENDING indicates that the cache is being prepared, READY indicates that the cache is ready, and FAILED indicates a failure. For failures, check the error field. Save the imageId and call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) to query subsequent results. The digest field may be empty if the image digest has not been parsed.
 //
-// Currently, `clientToken` is only validated to ensure it is not empty. It does not guarantee deduplication by this identifier or recovery of the original acceptance result. If the result is not confirmed, query the existing cache first.
+// Currently, clientToken is only validated to ensure it is not empty. It does not guarantee deduplication or recovery of the original acceptance result based on this token. If the result is not confirmed, query the existing cache first.
 //
 // @param tmpReq - CreateImageCacheRequest
 //
@@ -2836,27 +2916,27 @@ func (client *Client) CreateImageCacheWithOptions(tmpReq *CreateImageCacheReques
 
 // Summary:
 //
-// Creates or reuses an image cache for ACR Enterprise Edition images in a workspace, and returns the cache status upon acceptance.
+// Creates or reuses a cache for an ACR Enterprise Edition image in a workspace, and returns the cache status upon acceptance.
 //
 // Description:
 //
-// Prepares or reuses an ACR Enterprise Edition image cache for custom code or image agents for subsequent deployment and startup.
+// Pre-builds or reuses an ACR Enterprise Edition image cache for custom code or image agents for subsequent deployment and startup.
 //
 // ### Request parameters
 //
-// `regionId`, `workspaceId`, and `clientToken` are passed as query parameters. The region must match the entry endpoint and the workspace.
+// regionId, workspaceId, and clientToken are passed as query parameters. The region must match the entry endpoint and the workspace.
 //
-// The JSON request body provides `acrInstanceId`, `namespace`, `repository`, and `tag`. For `repository`, specify only the repository name without repeating the namespace. The source repository must have pull authorization for the workspace resource role. You can obtain the authorization URL by calling [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl).
+// The JSON request body provides acrInstanceId, namespace, repository, and tag. For repository, specify only the repository name without repeating the namespace. The source repository must have pull authorization for the workspace resource role. You can obtain the authorization URL by calling [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl).
 //
 // ### Transfer network
 //
-// Both `accessInternet` and `accessVpc` must be provided, and at least one of them must be set to `true`. The server validates these parameters based on the network conditions of the workspace. These parameters control the source reading and transfer for the current operation and do not modify the runtime network of the agent.
+// Both accessInternet and accessVpc must be provided, and at least one must be set to true. The server validates this based on the workspace network conditions. These parameters control the source reading and transfer for the current operation and do not modify the runtime network of the agent.
 //
 // ### Acceptance and readiness
 //
-// A successful response returns the current cache snapshot. `PENDING` indicates that the cache is being prepared, `READY` indicates that the cache is ready, and `FAILED` indicates a failure. For failures, check the `error` field. Save the `imageId` and call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) to query subsequent results. If the image digest has not been parsed, `digest` may be empty.
+// A successful response returns the current cache snapshot. PENDING indicates that the cache is being prepared, READY indicates that the cache is ready, and FAILED indicates a failure. For failures, check the error field. Save the imageId and call [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache) to query subsequent results. The digest field may be empty if the image digest has not been parsed.
 //
-// Currently, `clientToken` is only validated to ensure it is not empty. It does not guarantee deduplication by this identifier or recovery of the original acceptance result. If the result is not confirmed, query the existing cache first.
+// Currently, clientToken is only validated to ensure it is not empty. It does not guarantee deduplication or recovery of the original acceptance result based on this token. If the result is not confirmed, query the existing cache first.
 //
 // @param request - CreateImageCacheRequest
 //
@@ -2875,11 +2955,11 @@ func (client *Client) CreateImageCache(request *CreateImageCacheRequest) (_resul
 
 // Summary:
 //
-// Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+// Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous, and the response returns the resource status. Use GetKnowledgeBase or ListKnowledgeBases to query the status and lastError.
 //
 // Description:
 //
-// Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+// Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous, and the response returns the resource status. Use GetKnowledgeBase or ListKnowledgeBases to query the status and lastError.
 //
 // @param tmpReq - CreateKnowledgeBaseRequest
 //
@@ -2938,11 +3018,11 @@ func (client *Client) CreateKnowledgeBaseWithOptions(workspaceId *string, tmpReq
 
 // Summary:
 //
-// Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+// Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous, and the response returns the resource status. Use GetKnowledgeBase or ListKnowledgeBases to query the status and lastError.
 //
 // Description:
 //
-// Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+// Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous, and the response returns the resource status. Use GetKnowledgeBase or ListKnowledgeBases to query the status and lastError.
 //
 // @param request - CreateKnowledgeBaseRequest
 //
@@ -2969,7 +3049,7 @@ func (client *Client) CreateKnowledgeBase(workspaceId *string, request *CreateKn
 //
 // ### Required configurations
 //
-// Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.
+// Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.
 //
 // ### Harness and model
 //
@@ -2981,13 +3061,13 @@ func (client *Client) CreateKnowledgeBase(workspaceId *string, request *CreateKn
 //
 // | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
 //
-// `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
+// `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
 //
 // The harness type cannot be changed after creation.
 //
 // ### Instructions, templates, and skills
 //
-// `skills` uses the skill names in the workspace AI registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
+// `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
 //
 // For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
 //
@@ -3011,11 +3091,11 @@ func (client *Client) CreateKnowledgeBase(workspaceId *string, request *CreateKn
 //
 // | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 20 to 86400. |
 //
-// If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this parameter for other policies.
+// If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify `headerName`. Do not specify this parameter for other policies.
 //
 // If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
 //
-// The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
+// The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
 //
 // File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
 //
@@ -3025,7 +3105,7 @@ func (client *Client) CreateKnowledgeBase(workspaceId *string, request *CreateKn
 //
 // ### Query deployment results
 //
-// A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
+// A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and does not provide idempotence guarantees.
 //
 // @param tmpReq - CreateManagedAgentRequest
 //
@@ -3092,7 +3172,7 @@ func (client *Client) CreateManagedAgentWithOptions(workspaceId *string, tmpReq 
 //
 // ### Required configurations
 //
-// Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.
+// Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or a container image.
 //
 // ### Harness and model
 //
@@ -3104,13 +3184,13 @@ func (client *Client) CreateManagedAgentWithOptions(workspaceId *string, tmpReq 
 //
 // | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
 //
-// `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
+// `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if only one key record exists, but must be specified if multiple records exist. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
 //
 // The harness type cannot be changed after creation.
 //
 // ### Instructions, templates, and skills
 //
-// `skills` uses the skill names in the workspace AI registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
+// `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
 //
 // For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
 //
@@ -3134,11 +3214,11 @@ func (client *Client) CreateManagedAgentWithOptions(workspaceId *string, tmpReq 
 //
 // | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 20 to 86400. |
 //
-// If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this parameter for other policies.
+// If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must specify `headerName`. Do not specify this parameter for other policies.
 //
 // If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
 //
-// The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
+// The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. The path cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
 //
 // File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete the access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
 //
@@ -3148,7 +3228,7 @@ func (client *Client) CreateManagedAgentWithOptions(workspaceId *string, tmpReq 
 //
 // ### Query deployment results
 //
-// A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
+// A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and does not provide idempotence guarantees.
 //
 // @param request - CreateManagedAgentRequest
 //
@@ -3265,11 +3345,11 @@ func (client *Client) CreateMcp(workspaceId *string, request *CreateMcpRequest) 
 
 // Summary:
 //
-// Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
+// Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
 //
 // Description:
 //
-// Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
+// Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
 //
 // @param tmpReq - CreateMemoryRuleRequest
 //
@@ -3322,11 +3402,11 @@ func (client *Client) CreateMemoryRuleWithOptions(workspaceId *string, memorySto
 
 // Summary:
 //
-// Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
+// Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
 //
 // Description:
 //
-// Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
+// Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
 //
 // @param request - CreateMemoryRuleRequest
 //
@@ -3349,9 +3429,7 @@ func (client *Client) CreateMemoryRule(workspaceId *string, memoryStoreName *str
 //
 // Description:
 //
-// Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memory of an agent and its source sessions.
-//
-// After the memory store is created, you can use [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) to write messages or text, and use [SearchMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories) to retrieve memories by semantics.
+// Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) to write messages or text, and call [SearchMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories) to retrieve memories based on semantic search.
 //
 // @param tmpReq - CreateMemoryStoreRequest
 //
@@ -3414,9 +3492,7 @@ func (client *Client) CreateMemoryStoreWithOptions(workspaceId *string, tmpReq *
 //
 // Description:
 //
-// Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memory of an agent and its source sessions.
-//
-// After the memory store is created, you can use [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) to write messages or text, and use [SearchMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories) to retrieve memories by semantics.
+// Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) to write messages or text, and call [SearchMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories) to retrieve memories based on semantic search.
 //
 // @param request - CreateMemoryStoreRequest
 //
@@ -3697,7 +3773,7 @@ func (client *Client) CreatePermissionRules(workspaceId *string, request *Create
 //
 // Description:
 //
-// Creates a named service endpoint in a specified workspace that routes to a specific AgentVersion. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
+// Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
 //
 // @param tmpReq - CreateServiceEndpointRequest
 //
@@ -3760,7 +3836,7 @@ func (client *Client) CreateServiceEndpointWithOptions(workspaceId *string, tmpR
 //
 // Description:
 //
-// Creates a named service endpoint in a specified workspace that routes to a specific AgentVersion. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
+// Creates a named service endpoint that routes to a specific AgentVersion within a specified workspace. For the Router type that runs independently, specifying target.agentVersion registers the independent deployment of the service endpoint. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm the deployment status. Service endpoints for collaboration components are created internally by the platform.
 //
 // @param request - CreateServiceEndpointRequest
 //
@@ -3859,7 +3935,7 @@ func (client *Client) CreateSkillDraft(workspaceId *string, request *CreateSkill
 
 // Summary:
 //
-// Creates a team in a specified workspace and configures user members and agent members at the same time. The user members must include exactly one member with the ADMIN role, and agent members can only have the LEADER or WORKER role.
+// Creates a team in a specified workspace and configures user members and agent members at the same time. The user members must include exactly one member with the ADMIN role, and the agent members can only have the LEADER or WORKER role.
 //
 // Description:
 //
@@ -3922,7 +3998,7 @@ func (client *Client) CreateTeamWithOptions(workspaceId *string, tmpReq *CreateT
 
 // Summary:
 //
-// Creates a team in a specified workspace and configures user members and agent members at the same time. The user members must include exactly one member with the ADMIN role, and agent members can only have the LEADER or WORKER role.
+// Creates a team in a specified workspace and configures user members and agent members at the same time. The user members must include exactly one member with the ADMIN role, and the agent members can only have the LEADER or WORKER role.
 //
 // Description:
 //
@@ -3949,7 +4025,7 @@ func (client *Client) CreateTeam(workspaceId *string, request *CreateTeamRequest
 //
 // Description:
 //
-// Creates a user in a workspace for member collaboration and application access, which can be used to configure team members and user logons.
+// Creates a user in a workspace for member collaboration and application access, which is used for configuring team members and user logons.
 //
 // @param tmpReq - CreateUserRequest
 //
@@ -4012,7 +4088,7 @@ func (client *Client) CreateUserWithOptions(workspaceId *string, tmpReq *CreateU
 //
 // Description:
 //
-// Creates a user in a workspace for member collaboration and application access, which can be used to configure team members and user logons.
+// Creates a user in a workspace for member collaboration and application access, which is used for configuring team members and user logons.
 //
 // @param request - CreateUserRequest
 //
@@ -4209,11 +4285,11 @@ func (client *Client) CreateWorkspaceCrossAccountAcrConfig(workspaceId *string, 
 
 // Summary:
 //
-// Invokes a specified model through a published model connection to verify whether the model invocation pipeline is available.
+// Calls a specified model through a published model connection to verify whether the model invocation link is available.
 //
 // Description:
 //
-// Invokes a specified model through a published model connection to verify whether the model invocation pipeline is available.
+// Calls a specified model through a published model connection to verify whether the model invocation link is available.
 //
 // @param tmpReq - DebugModelRequest
 //
@@ -4266,11 +4342,11 @@ func (client *Client) DebugModelWithOptions(workspaceId *string, modelId *string
 
 // Summary:
 //
-// Invokes a specified model through a published model connection to verify whether the model invocation pipeline is available.
+// Calls a specified model through a published model connection to verify whether the model invocation link is available.
 //
 // Description:
 //
-// Invokes a specified model through a published model connection to verify whether the model invocation pipeline is available.
+// Calls a specified model through a published model connection to verify whether the model invocation link is available.
 //
 // @param request - DebugModelRequest
 //
@@ -4293,7 +4369,7 @@ func (client *Client) DebugModel(workspaceId *string, modelId *string, request *
 //
 // Description:
 //
-// Deletes a specified access application and removes its access configuration from the workspace.
+// Deletes a specified access application and removes the access configuration of the application from the workspace.
 //
 // @param request - DeleteAccessApplicationRequest
 //
@@ -4338,7 +4414,7 @@ func (client *Client) DeleteAccessApplicationWithOptions(workspaceId *string, ap
 //
 // Description:
 //
-// Deletes a specified access application and removes its access configuration from the workspace.
+// Deletes a specified access application and removes the access configuration of the application from the workspace.
 //
 // @param request - DeleteAccessApplicationRequest
 //
@@ -4740,11 +4816,11 @@ func (client *Client) DeleteAgentVersion(workspaceId *string, agentId *string, a
 
 // Summary:
 //
-// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
 //
 // Description:
 //
-// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
 //
 // @param request - DeleteAssetRequest
 //
@@ -4785,11 +4861,11 @@ func (client *Client) DeleteAssetWithOptions(workspaceId *string, knowledgeBaseI
 
 // Summary:
 //
-// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
 //
 // Description:
 //
-// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server first authenticates the request, verifies tenant and resource ownership, and identifies DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
+// Writes a deletion tombstone for an asset and initiates asynchronous cleanup. The server authenticates the request, verifies tenant and resource ownership, and checks for existing DELETING or DELETED tombstones. Duplicate requests for assets already in the deletion process return the current status without retriggering the deletion. For assets that are not yet deleted and are eligible for deletion, the control plane conditionally writes a tombstone. The response returns the registered processing status, which does not indicate that the physical data cleanup is complete.
 //
 // @param request - DeleteAssetRequest
 //
@@ -4808,13 +4884,13 @@ func (client *Client) DeleteAsset(workspaceId *string, knowledgeBaseId *string, 
 
 // Summary:
 //
-// Deletes a specified credential in a workspace and the ciphertext hosted in the credential service. After the deletion, agents bound to the credential can no longer obtain the 
+// Deletes a credential in a specified workspace and the ciphertext hosted in the credential service. After the credential is deleted, agents bound to the credential can no longer access its content.
 //
 // Description:
 //
-// Deletes access credentials that are no longer used in a workspace.
+// Deletes an access credential that is no longer used in a workspace.
 //
-// If a credential is still bound to an MCP service, dissociate it before deletion.
+// If the credential is still bound to an MCP service, dissociate it before deletion.
 //
 // @param request - DeleteCredentialRequest
 //
@@ -4861,13 +4937,13 @@ func (client *Client) DeleteCredentialWithOptions(workspaceId *string, credentia
 
 // Summary:
 //
-// Deletes a specified credential in a workspace and the ciphertext hosted in the credential service. After the deletion, agents bound to the credential can no longer obtain the credential content.
+// Deletes a credential in a specified workspace and the ciphertext hosted in the credential service. After the credential is deleted, agents bound to the credential can no longer access its content.
 //
 // Description:
 //
-// Deletes access credentials that are no longer used in a workspace.
+// Deletes an access credential that is no longer used in a workspace.
 //
-// If a credential is still bound to an MCP service, dissociate it before deletion.
+// If the credential is still bound to an MCP service, dissociate it before deletion.
 //
 // @param request - DeleteCredentialRequest
 //
@@ -4898,7 +4974,7 @@ func (client *Client) DeleteCredential(workspaceId *string, credentialId *string
 //
 // ### Deletion results
 //
-// A successful response indicates that the deletion request has been accepted, and the response summary is typically `status=Deleting`. If the agent is already being deleted, a subsequent request returns the current summary.
+// A successful response indicates that the deletion request has been accepted. The response summary is typically `status=Deleting`. If the agent is already being deleted, a subsequent request returns the current summary.
 //
 // Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the deletion progress. After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.
 //
@@ -4953,7 +5029,7 @@ func (client *Client) DeleteCustomAgentWithOptions(workspaceId *string, agentId 
 //
 // ### Deletion results
 //
-// A successful response indicates that the deletion request has been accepted, and the response summary is typically `status=Deleting`. If the agent is already being deleted, a subsequent request returns the current summary.
+// A successful response indicates that the deletion request has been accepted. The response summary is typically `status=Deleting`. If the agent is already being deleted, a subsequent request returns the current summary.
 //
 // Call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the deletion progress. After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.
 //
@@ -5054,11 +5130,11 @@ func (client *Client) DeleteEvents(workspaceId *string, memoryStoreName *string,
 
 // Summary:
 //
-// Deletes a managed agent from a specified workspace and asynchronously cleans up its associated platform resources.
+// Deletes a managed agent in a specified workspace and asynchronously cleans up its associated platform resources.
 //
 // Description:
 //
-// Deletes a managed agent from a specified workspace and asynchronously cleans up its associated platform resources.
+// Deletes a managed agent in a specified workspace and asynchronously cleans up its associated platform resources.
 //
 // ### Prerequisites
 //
@@ -5109,11 +5185,11 @@ func (client *Client) DeleteExternalAgentWithOptions(workspaceId *string, agentI
 
 // Summary:
 //
-// Deletes a managed agent from a specified workspace and asynchronously cleans up its associated platform resources.
+// Deletes a managed agent in a specified workspace and asynchronously cleans up its associated platform resources.
 //
 // Description:
 //
-// Deletes a managed agent from a specified workspace and asynchronously cleans up its associated platform resources.
+// Deletes a managed agent in a specified workspace and asynchronously cleans up its associated platform resources.
 //
 // ### Prerequisites
 //
@@ -5142,27 +5218,27 @@ func (client *Client) DeleteExternalAgent(workspaceId *string, agentId *string, 
 
 // Summary:
 //
-// Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding API operations.
+// Disconnects the identity source integration of a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.
 //
 // Description:
 //
-// Disconnects the workspace from the enterprise identity source to end identity federation, or clears the current attachment before attaching another identity source.
+// Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
 //
-// Disconnecting clears the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
+// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
 //
-// ### Preparations before disconnection
+// ### Preparations before disconnecting
 //
-// First, remove the references between the relevant users and collaboration teams. If any team still references these users, the API operation rejects the disconnection request.
+// Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
 //
-// If you only want to temporarily disable a specific capability, you can retain the identity source binding: disable logon by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), or disable SCIM synchronization by calling [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
+// If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) or disable SCIM synchronization by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
 //
 // ### Verify the disconnection result
 //
-// The disconnection is executed in the background. After the request is accepted, `DISCONNECTING` is returned. You can query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
+// The disconnection is executed in the background. After the request is accepted, the status `DISCONNECTING` is returned. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
 //
 // - If the query returns `IdentityProviderNotFound`, the binding has been removed and the disconnection is complete.
 //
-// - If `DISCONNECT_FAILED` is returned, the cleanup failed. Some resources may have already been cleaned up. You can initiate the disconnection again.
+// - If the query returns `DISCONNECT_FAILED`, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
 //
 // You can bind a new identity source to the workspace only after the disconnection is complete.
 //
@@ -5211,27 +5287,27 @@ func (client *Client) DeleteIdentityProviderWithOptions(workspaceId *string, ide
 
 // Summary:
 //
-// Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding API operations.
+// Disconnects the identity source integration of a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.
 //
 // Description:
 //
-// Disconnects the workspace from the enterprise identity source to end identity federation, or clears the current attachment before attaching another identity source.
+// Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
 //
-// Disconnecting clears the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
+// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
 //
-// ### Preparations before disconnection
+// ### Preparations before disconnecting
 //
-// First, remove the references between the relevant users and collaboration teams. If any team still references these users, the API operation rejects the disconnection request.
+// Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
 //
-// If you only want to temporarily disable a specific capability, you can retain the identity source binding: disable logon by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), or disable SCIM synchronization by calling [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
+// If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) or disable SCIM synchronization by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
 //
 // ### Verify the disconnection result
 //
-// The disconnection is executed in the background. After the request is accepted, `DISCONNECTING` is returned. You can query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
+// The disconnection is executed in the background. After the request is accepted, the status `DISCONNECTING` is returned. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
 //
 // - If the query returns `IdentityProviderNotFound`, the binding has been removed and the disconnection is complete.
 //
-// - If `DISCONNECT_FAILED` is returned, the cleanup failed. Some resources may have already been cleaned up. You can initiate the disconnection again.
+// - If the query returns `DISCONNECT_FAILED`, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
 //
 // You can bind a new identity source to the workspace only after the disconnection is complete.
 //
@@ -5442,11 +5518,11 @@ func (client *Client) DeleteImageCache(imageId *string, request *DeleteImageCach
 
 // Summary:
 //
-// Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+// Asynchronously deletes a knowledge base. It first verifies the trusted tenant identity, workspace ownership, and knowledge base access permissions. If the resource is already in the Deleting or Deleted state, a repeated deletion request returns the current state without initiating the cleanup process again. After the deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
 //
 // Description:
 //
-// Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+// Asynchronously deletes a knowledge base. It first verifies the trusted tenant identity, workspace ownership, and knowledge base access permissions. If the resource is already in the DELETING or DELETED state, a repeated deletion request returns the current state without initiating the cleanup process again. After the deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
 //
 // @param request - DeleteKnowledgeBaseRequest
 //
@@ -5487,11 +5563,11 @@ func (client *Client) DeleteKnowledgeBaseWithOptions(workspaceId *string, knowle
 
 // Summary:
 //
-// Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the Deleting or Deleted state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+// Asynchronously deletes a knowledge base. It first verifies the trusted tenant identity, workspace ownership, and knowledge base access permissions. If the resource is already in the Deleting or Deleted state, a repeated deletion request returns the current state without initiating the cleanup process again. After the deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
 //
 // Description:
 //
-// Asynchronously deletes a knowledge base. Verifies the trusted tenant identity, workspace ownership, and access permissions for the knowledge base. If the resource is already in the DELETING or DELETED state, repeated deletion requests return the current state without triggering redundant cleanup. After the deletion request is accepted, GetKnowledgeBase indicates that the resource does not exist, and ListKnowledgeBases no longer returns the resource. Physical data cleanup continues in the background.
+// Asynchronously deletes a knowledge base. It first verifies the trusted tenant identity, workspace ownership, and knowledge base access permissions. If the resource is already in the DELETING or DELETED state, a repeated deletion request returns the current state without initiating the cleanup process again. After the deletion is accepted, GetKnowledgeBase returns that the resource does not exist, and ListKnowledgeBases no longer displays the resource. The system continues to clean up physical data in the background.
 //
 // @param request - DeleteKnowledgeBaseRequest
 //
@@ -5516,15 +5592,15 @@ func (client *Client) DeleteKnowledgeBase(workspaceId *string, knowledgeBaseId *
 //
 // Deletes a managed Harness agent in a specified workspace and asynchronously cleans up its platform-associated resources.
 //
-// ### Call conditions
+// ### Prerequisites
 //
 // The workspace must be writable. If the agent is still associated with a team, dissociate it from the team first.
 //
 // ### Deletion results
 //
-// A successful response indicates that the deletion request has been accepted, and the response summary is typically `status=Deleting`. If the agent is already being deleted, subsequent requests return the current summary.
+// A successful response indicates that the deletion request has been accepted, and the response summary is typically `status=Deleting`. If the agent is already being deleted, a subsequent request returns the current summary.
 //
-// Use [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query the deletion progress. After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.
+// Query the deletion progress by calling [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent). After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.
 //
 // @param request - DeleteManagedAgentRequest
 //
@@ -5571,15 +5647,15 @@ func (client *Client) DeleteManagedAgentWithOptions(workspaceId *string, agentId
 //
 // Deletes a managed Harness agent in a specified workspace and asynchronously cleans up its platform-associated resources.
 //
-// ### Call conditions
+// ### Prerequisites
 //
 // The workspace must be writable. If the agent is still associated with a team, dissociate it from the team first.
 //
 // ### Deletion results
 //
-// A successful response indicates that the deletion request has been accepted, and the response summary is typically `status=Deleting`. If the agent is already being deleted, subsequent requests return the current summary.
+// A successful response indicates that the deletion request has been accepted, and the response summary is typically `status=Deleting`. If the agent is already being deleted, a subsequent request returns the current summary.
 //
-// Use [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query the deletion progress. After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.
+// Query the deletion progress by calling [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent). After the deletion is complete, a details query returns a resource not found error. Runtime resources are cleaned up in the background.
 //
 // @param request - DeleteManagedAgentRequest
 //
@@ -5888,11 +5964,11 @@ func (client *Client) DeleteMemorySession(workspaceId *string, memoryStoreName *
 
 // Summary:
 //
-// Asynchronously deletes a MemoryStore and all long-term memory within it.
+// Asynchronously deletes a MemoryStore and all its long-term memory.
 //
 // Description:
 //
-// Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.
+// Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.
 //
 // @param request - DeleteMemoryStoreRequest
 //
@@ -5933,11 +6009,11 @@ func (client *Client) DeleteMemoryStoreWithOptions(workspaceId *string, memorySt
 
 // Summary:
 //
-// Asynchronously deletes a MemoryStore and all long-term memory within it.
+// Asynchronously deletes a MemoryStore and all its long-term memory.
 //
 // Description:
 //
-// Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.
+// Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.
 //
 // @param request - DeleteMemoryStoreRequest
 //
@@ -5956,11 +6032,11 @@ func (client *Client) DeleteMemoryStore(workspaceId *string, memoryStoreName *st
 
 // Summary:
 //
-// Deletes a model from a specified workspace. Models in use cannot be deleted.
+// Deletes a model in a specified workspace. Models that are in use cannot be deleted.
 //
 // Description:
 //
-// Deletes a model from a specified workspace. Models in use cannot be deleted.
+// Deletes a model in a specified workspace. Models that are in use cannot be deleted.
 //
 // @param request - DeleteModelRequest
 //
@@ -6007,11 +6083,11 @@ func (client *Client) DeleteModelWithOptions(workspaceId *string, modelId *strin
 
 // Summary:
 //
-// Deletes a model from a specified workspace. Models in use cannot be deleted.
+// Deletes a model in a specified workspace. Models that are in use cannot be deleted.
 //
 // Description:
 //
-// Deletes a model from a specified workspace. Models in use cannot be deleted.
+// Deletes a model in a specified workspace. Models that are in use cannot be deleted.
 //
 // @param request - DeleteModelRequest
 //
@@ -6108,7 +6184,7 @@ func (client *Client) DeleteModelConnection(workspaceId *string, connectionId *s
 //
 // Description:
 //
-// Deletes an access rule in a workspace and revokes the configuration of the rule. Repeated deletion requests still return a success response.
+// Deletes an access rule in a workspace and revokes the configuration of the rule. Repeated deletions still return a success response.
 //
 // @param request - DeletePermissionRuleRequest
 //
@@ -6159,7 +6235,7 @@ func (client *Client) DeletePermissionRuleWithOptions(workspaceId *string, permi
 //
 // Description:
 //
-// Deletes an access rule in a workspace and revokes the configuration of the rule. Repeated deletion requests still return a success response.
+// Deletes an access rule in a workspace and revokes the configuration of the rule. Repeated deletions still return a success response.
 //
 // @param request - DeletePermissionRuleRequest
 //
@@ -6616,7 +6692,7 @@ func (client *Client) DeleteWorkspaceCrossAccountAcrConfig(workspaceId *string, 
 
 // Summary:
 //
-// Disables the QoderCLI connector in a specified workspace. The connector can be disabled only if no agents are using it. After the connector is disabled, the connector and its service account key configuration are removed.
+// Disables the QoderCLI connector in a specified workspace. The connector can be disabled only when no agents are using it. After it is disabled, the connector and its service account key configuration are removed.
 //
 // Description:
 //
@@ -6661,7 +6737,7 @@ func (client *Client) DisableConnectorWithOptions(workspaceId *string, connector
 
 // Summary:
 //
-// Disables the QoderCLI connector in a specified workspace. The connector can be disabled only if no agents are using it. After the connector is disabled, the connector and its service account key configuration are removed.
+// Disables the QoderCLI connector in a specified workspace. The connector can be disabled only when no agents are using it. After it is disabled, the connector and its service account key configuration are removed.
 //
 // Description:
 //
@@ -6749,6 +6825,142 @@ func (client *Client) DownloadAgentSpecViaOss(workspaceId *string, agentSpecName
 	headers := make(map[string]*string)
 	_result = &DownloadAgentSpecViaOssResponse{}
 	_body, _err := client.DownloadAgentSpecViaOssWithOptions(workspaceId, agentSpecName, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 下载受保护的知识库原件
+//
+// Description:
+//
+// 使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。
+//
+// @param request - DownloadProtectedOriginalRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DownloadProtectedOriginalResponse
+func (client *Client) DownloadProtectedOriginalWithOptions(workspaceId *string, knowledgeBaseId *string, assetId *string, request *DownloadProtectedOriginalRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DownloadProtectedOriginalResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DownloadProtectedOriginal"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/original/content"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DownloadProtectedOriginalResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 下载受保护的知识库原件
+//
+// Description:
+//
+// 使用知识库绑定的客户密钥读取并解封原件。返回前核对当前授权和原件版本。
+//
+// @param request - DownloadProtectedOriginalRequest
+//
+// @return DownloadProtectedOriginalResponse
+func (client *Client) DownloadProtectedOriginal(workspaceId *string, knowledgeBaseId *string, assetId *string, request *DownloadProtectedOriginalRequest) (_result *DownloadProtectedOriginalResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DownloadProtectedOriginalResponse{}
+	_body, _err := client.DownloadProtectedOriginalWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Downloads a part of a protected original file from a knowledge base.
+//
+// Description:
+//
+// Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.
+//
+// @param request - DownloadProtectedOriginalPartRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DownloadProtectedOriginalPartResponse
+func (client *Client) DownloadProtectedOriginalPartWithOptions(workspaceId *string, knowledgeBaseId *string, assetId *string, partNumber *string, request *DownloadProtectedOriginalPartRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DownloadProtectedOriginalPartResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DownloadProtectedOriginalPart"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/original/parts/" + dara.PercentEncode(dara.StringValue(partNumber))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DownloadProtectedOriginalPartResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Downloads a part of a protected original file from a knowledge base.
+//
+// Description:
+//
+// Re-verifies the authorization for the original file on each read. Verifies the SHA-256 hash of the complete file after concatenating the parts in sequence.
+//
+// @param request - DownloadProtectedOriginalPartRequest
+//
+// @return DownloadProtectedOriginalPartResponse
+func (client *Client) DownloadProtectedOriginalPart(workspaceId *string, knowledgeBaseId *string, assetId *string, partNumber *string, request *DownloadProtectedOriginalPartRequest) (_result *DownloadProtectedOriginalPartResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DownloadProtectedOriginalPartResponse{}
+	_body, _err := client.DownloadProtectedOriginalPartWithOptions(workspaceId, knowledgeBaseId, assetId, partNumber, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7120,7 +7332,7 @@ func (client *Client) ForcePublishSkillVersion(workspaceId *string, skillName *s
 //
 // Description:
 //
-// Queries the configuration of an access application in a workspace to view the application access information and user source settings.
+// Queries the configuration of an access application in a workspace to view the application integration information and user source settings.
 //
 // The query result does not include the plaintext of the application secret. The secret is returned only when the application is created.
 //
@@ -7167,7 +7379,7 @@ func (client *Client) GetAccessApplicationWithOptions(workspaceId *string, appli
 //
 // Description:
 //
-// Queries the configuration of an access application in a workspace to view the application access information and user source settings.
+// Queries the configuration of an access application in a workspace to view the application integration information and user source settings.
 //
 // The query result does not include the plaintext of the application secret. The secret is returned only when the application is created.
 //
@@ -7188,23 +7400,23 @@ func (client *Client) GetAccessApplication(workspaceId *string, applicationId *s
 
 // Summary:
 //
-// Retrieves the time-limited read-only download URL for the currently saved fixed code package of a custom code or image agent.
+// Retrieves the time-limited read-only download URL of the currently saved fixed code package for a custom code or image agent.
 //
 // Description:
 //
-// Retrieves the download URL for the currently saved code package of a custom code or image agent, which can be used to download, inspect, or reuse the fixed code package.
+// Retrieves the download URL of the currently saved code package for a custom code or image agent. You can use the URL to download, inspect, or reuse the fixed code package.
 //
 // ### Download scope
 //
-// Locates the fixed code package referenced by the currently saved configuration by using `workspaceId` and `agentId`. This applies to code packages uploaded locally or imported from OSS. Arbitrary bucket names, object keys, or historical version parameters are not accepted.
+// Locates the fixed code package referenced by the currently saved configuration by using `workspaceId` and `agentId`. This applies to code packages uploaded from a local machine or imported from OSS. Arbitrary bucket names, object keys, or historical version parameters are not accepted.
 //
-// The current configuration must be deployed as a code package and the fixed package must be available. You do not need to wait for the running instance to be ready. An error is returned if the object has changed, is missing, or is unreadable.
+// The current configuration must be deployed as a code package and the fixed package must be available. You do not need to wait for the running instance to be ready. An error is returned if the object has been changed, is missing, or is unreadable.
 //
 // ### Use the response
 //
-// Use `downloadUrl` to download the file. The `fileName`, `fileSize`, `format`, `etag`, and `crc64` fields describe the corresponding fixed package. The `fileSize` is measured in bytes. The `resourceVersionId` identifies the saved configuration version corresponding to this download.
+// Use `downloadUrl` to download the file. The `fileName`, `fileSize`, `format`, `etag`, and `crc64` fields describe the corresponding fixed package. The `fileSize` is measured in bytes. The `resourceVersionId` identifies the saved configuration version that corresponds to this download.
 //
-// The URL is valid for up to 10 minutes and does not exceed the validity period of the underlying credentials, subject to `expiresAt`. Retrieve a new URL after it expires.
+// The URL is valid for up to 10 minutes and does not exceed the validity period of the underlying credentials. The exact expiration time is specified by `expiresAt`. Retrieve a new URL after the current one expires.
 //
 // @param request - GetAgentCodePackageDownloadUrlRequest
 //
@@ -7245,23 +7457,23 @@ func (client *Client) GetAgentCodePackageDownloadUrlWithOptions(workspaceId *str
 
 // Summary:
 //
-// Retrieves the time-limited read-only download URL for the currently saved fixed code package of a custom code or image agent.
+// Retrieves the time-limited read-only download URL of the currently saved fixed code package for a custom code or image agent.
 //
 // Description:
 //
-// Retrieves the download URL for the currently saved code package of a custom code or image agent, which can be used to download, inspect, or reuse the fixed code package.
+// Retrieves the download URL of the currently saved code package for a custom code or image agent. You can use the URL to download, inspect, or reuse the fixed code package.
 //
 // ### Download scope
 //
-// Locates the fixed code package referenced by the currently saved configuration by using `workspaceId` and `agentId`. This applies to code packages uploaded locally or imported from OSS. Arbitrary bucket names, object keys, or historical version parameters are not accepted.
+// Locates the fixed code package referenced by the currently saved configuration by using `workspaceId` and `agentId`. This applies to code packages uploaded from a local machine or imported from OSS. Arbitrary bucket names, object keys, or historical version parameters are not accepted.
 //
-// The current configuration must be deployed as a code package and the fixed package must be available. You do not need to wait for the running instance to be ready. An error is returned if the object has changed, is missing, or is unreadable.
+// The current configuration must be deployed as a code package and the fixed package must be available. You do not need to wait for the running instance to be ready. An error is returned if the object has been changed, is missing, or is unreadable.
 //
 // ### Use the response
 //
-// Use `downloadUrl` to download the file. The `fileName`, `fileSize`, `format`, `etag`, and `crc64` fields describe the corresponding fixed package. The `fileSize` is measured in bytes. The `resourceVersionId` identifies the saved configuration version corresponding to this download.
+// Use `downloadUrl` to download the file. The `fileName`, `fileSize`, `format`, `etag`, and `crc64` fields describe the corresponding fixed package. The `fileSize` is measured in bytes. The `resourceVersionId` identifies the saved configuration version that corresponds to this download.
 //
-// The URL is valid for up to 10 minutes and does not exceed the validity period of the underlying credentials, subject to `expiresAt`. Retrieve a new URL after it expires.
+// The URL is valid for up to 10 minutes and does not exceed the validity period of the underlying credentials. The exact expiration time is specified by `expiresAt`. Retrieve a new URL after the current one expires.
 //
 // @param request - GetAgentCodePackageDownloadUrlRequest
 //
@@ -7280,11 +7492,11 @@ func (client *Client) GetAgentCodePackageDownloadUrl(workspaceId *string, agentI
 
 // Summary:
 //
-// Generates a RAM authorization URL for a specified code package source bucket for the workspace resource role.
+// Generates a RAM authorization link for a specified code package source bucket for the workspace resource role.
 //
 // Description:
 //
-// Generates an authorization URL for the workspace resource role to read the code package source bucket, which is used to complete authorization before deploying an existing OSS code package.
+// Generates an authorization link for the workspace resource role to read the code package source bucket, which is used to complete authorization before deploying an existing OSS code package.
 //
 // ### Authorization steps
 //
@@ -7345,11 +7557,11 @@ func (client *Client) GetAgentCodePackageOssRamAuthorizeUrlWithOptions(workspace
 
 // Summary:
 //
-// Generates a RAM authorization URL for a specified code package source bucket for the workspace resource role.
+// Generates a RAM authorization link for a specified code package source bucket for the workspace resource role.
 //
 // Description:
 //
-// Generates an authorization URL for the workspace resource role to read the code package source bucket, which is used to complete authorization before deploying an existing OSS code package.
+// Generates an authorization link for the workspace resource role to read the code package source bucket, which is used to complete authorization before deploying an existing OSS code package.
 //
 // ### Authorization steps
 //
@@ -8150,11 +8362,11 @@ func (client *Client) GetAgentVersion(workspaceId *string, agentId *string, agen
 
 // Summary:
 //
-// Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+// Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
 //
 // Description:
 //
-// Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+// Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
 //
 // @param request - GetAssetRequest
 //
@@ -8195,11 +8407,11 @@ func (client *Client) GetAssetWithOptions(workspaceId *string, knowledgeBaseId *
 
 // Summary:
 //
-// Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+// Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
 //
 // Description:
 //
-// Queries the asset management properties and current processing status. Poll the status parameter of this API until it returns COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept a clientToken and does not return receipts for chunkUpdate or historical modifications. If a deletion request is accepted, the API returns a resource not found error.
+// Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
 //
 // @param request - GetAssetRequest
 //
@@ -8286,11 +8498,11 @@ func (client *Client) GetAssetDownloadUrl(workspaceId *string, knowledgeBaseId *
 
 // Summary:
 //
-// Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+// Queries a chunk in the currently published generation by its 1-based logical sequence number within the asset and verifies the ownership relationship between the chunk and the asset.
 //
 // Description:
 //
-// Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+// Queries a chunk in the currently published generation by its 1-based logical sequence number within the asset and verifies the ownership relationship between the chunk and the asset.
 //
 // @param request - GetChunkRequest
 //
@@ -8331,11 +8543,11 @@ func (client *Client) GetChunkWithOptions(workspaceId *string, knowledgeBaseId *
 
 // Summary:
 //
-// Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+// Queries a chunk in the currently published generation by its 1-based logical sequence number within the asset and verifies the ownership relationship between the chunk and the asset.
 //
 // Description:
 //
-// Queries a chunk in the currently published generation based on its 1-based logical sequence number within the asset, and verifies the ownership relationship between the chunk and the asset.
+// Queries a chunk in the currently published generation by its 1-based logical sequence number within the asset and verifies the ownership relationship between the chunk and the asset.
 //
 // @param request - GetChunkRequest
 //
@@ -8354,15 +8566,15 @@ func (client *Client) GetChunk(workspaceId *string, knowledgeBaseId *string, ass
 
 // Summary:
 //
-// Queries the details of a specified credential and returns a list of agents bound to the credential. The credential content is returned in a masked format.
+// Queries the details of a specified credential and returns the list of agents bound to the credential. The credential content is returned in a masked format.
 //
 // Description:
 //
-// Queries the details of a specified credential and returns a list of agents bound to the credential.
+// Queries the details of a specified credential and returns the list of agents bound to the credential.
 //
 // ### Response content
 //
-// Queries the credential type, description, application scope, and binding information. The `apiKey` and `mcpHeader` types are supported.
+// Queries the credential type, description, scope of application, and binding information. The `apiKey` and `mcpHeader` types are supported.
 //
 // - `apiKey`: The key value is returned in a masked format.
 //
@@ -8409,15 +8621,15 @@ func (client *Client) GetCredentialWithOptions(workspaceId *string, credentialId
 
 // Summary:
 //
-// Queries the details of a specified credential and returns a list of agents bound to the credential. The credential content is returned in a masked format.
+// Queries the details of a specified credential and returns the list of agents bound to the credential. The credential content is returned in a masked format.
 //
 // Description:
 //
-// Queries the details of a specified credential and returns a list of agents bound to the credential.
+// Queries the details of a specified credential and returns the list of agents bound to the credential.
 //
 // ### Response content
 //
-// Queries the credential type, description, application scope, and binding information. The `apiKey` and `mcpHeader` types are supported.
+// Queries the credential type, description, scope of application, and binding information. The `apiKey` and `mcpHeader` types are supported.
 //
 // - `apiKey`: The key value is returned in a masked format.
 //
@@ -8446,11 +8658,11 @@ func (client *Client) GetCredential(workspaceId *string, credentialId *string, r
 //
 // Description:
 //
-// Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of a creation or update.
+// Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.
 //
 // ### Query configuration processing results
 //
-// After creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.
+// After creation or update, you can poll this operation. The returned configuration corresponds to the latest submitted version and may not yet be in effect.
 //
 // | Field | Description |
 //
@@ -8462,21 +8674,21 @@ func (client *Client) GetCredential(workspaceId *string, credentialId *string, r
 //
 // | `latestVersionStatus` | The processing status of the latest expected version. |
 //
-// | `latestExecutionError` | The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled. |
+// | `latestExecutionError` | The reason why the latest version is waiting for retry or execution failed, and whether automatic retry is enabled. |
 //
 // | `status` | The overall status of the agent. |
 //
 // | `sandboxPhaseCounts` | The snapshot of the number of running instances in each phase. |
 //
-// `pending`, `processing`, and `waiting_retry` indicate that processing is continuing. `succeeded` indicates that the configuration is processed successfully. If the value is `failed`, troubleshoot the issue based on `latestExecutionError`. The instance status and configuration processing status are queried separately.
+// `pending`, `processing`, and `waiting_retry` indicate that processing is ongoing. `succeeded` indicates that the configuration is processed successfully. If the status is `failed`, troubleshoot the issue based on `latestExecutionError`. Instance status and configuration processing status are queried separately.
 //
 // ### Code packages and images
 //
 // In code package mode, `artifact.code.sourceUri` is the saved fixed package address, and `codePackageInfo` provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
 //
-// In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. The two may be different. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the current custom image. `imageCachePreparation.statusAtAcceptance` only indicates the cache status at the time of acceptance.
+// In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. The two may be different. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the custom image. `imageCachePreparation.statusAtAcceptance` only indicates the cache status at the time of acceptance.
 //
-// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
+// The response does not return the image repository password. A resource not found error is returned if you query an agent that does not exist, has been deleted, or does not belong to the specified workspace.
 //
 // @param request - GetCustomAgentRequest
 //
@@ -8521,11 +8733,11 @@ func (client *Client) GetCustomAgentWithOptions(workspaceId *string, agentId *st
 //
 // Description:
 //
-// Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of a creation or update.
+// Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.
 //
 // ### Query configuration processing results
 //
-// After creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not have taken effect.
+// After creation or update, you can poll this operation. The returned configuration corresponds to the latest submitted version and may not yet be in effect.
 //
 // | Field | Description |
 //
@@ -8537,21 +8749,21 @@ func (client *Client) GetCustomAgentWithOptions(workspaceId *string, agentId *st
 //
 // | `latestVersionStatus` | The processing status of the latest expected version. |
 //
-// | `latestExecutionError` | The reason why the latest version is waiting for a retry or failed to execute, and whether automatic retry is enabled. |
+// | `latestExecutionError` | The reason why the latest version is waiting for retry or execution failed, and whether automatic retry is enabled. |
 //
 // | `status` | The overall status of the agent. |
 //
 // | `sandboxPhaseCounts` | The snapshot of the number of running instances in each phase. |
 //
-// `pending`, `processing`, and `waiting_retry` indicate that processing is continuing. `succeeded` indicates that the configuration is processed successfully. If the value is `failed`, troubleshoot the issue based on `latestExecutionError`. The instance status and configuration processing status are queried separately.
+// `pending`, `processing`, and `waiting_retry` indicate that processing is ongoing. `succeeded` indicates that the configuration is processed successfully. If the status is `failed`, troubleshoot the issue based on `latestExecutionError`. Instance status and configuration processing status are queried separately.
 //
 // ### Code packages and images
 //
 // In code package mode, `artifact.code.sourceUri` is the saved fixed package address, and `codePackageInfo` provides the package information. To download the current fixed package, call [GetAgentCodePackageDownloadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl).
 //
-// In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. The two may be different. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the current custom image. `imageCachePreparation.statusAtAcceptance` only indicates the cache status at the time of acceptance.
+// In image mode, `customImage` is the most recently saved custom source, and `currentImage` is the image source of the effective version. The two may be different. You can use `imagePreparation.preparationId` to call [GetCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation) to query the preparation and deployment phases of the custom image. `imageCachePreparation.statusAtAcceptance` only indicates the cache status at the time of acceptance.
 //
-// The response does not return the image repository password. If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
+// The response does not return the image repository password. A resource not found error is returned if you query an agent that does not exist, has been deleted, or does not belong to the specified workspace.
 //
 // @param request - GetCustomAgentRequest
 //
@@ -8574,35 +8786,35 @@ func (client *Client) GetCustomAgent(workspaceId *string, agentId *string, reque
 //
 // Description:
 //
-// Queries the processing progress, such as image checking, copying, and starting, by preparation task ID to track the result of the current custom image submission.
+// Queries the processing progress of image checking, copying, and starting by preparation task ID to track the results of the current custom image submission.
 //
 // ### Obtain the task identifier
 //
-// Pass the value of `imagePreparation.preparationId` from the response of creating or updating a custom code or image agent as the `preparationId` parameter without modification. It identifies the task for the current submission, not the running instance ID.
+// Pass the value of imagePreparation.preparationId from the response of creating or updating a custom code or image agent as is for preparationId. It identifies the task of the current submission, not the running instance ID.
 //
 // ### Determine completion
 //
-// | `phase` | Meaning |
+// | phase | Meaning |
 //
 // | --- | --- |
 //
-// | `QUEUED`, `CHECKING` | Queued or checking the source. |
+// | QUEUED, CHECKING | Queued or checking the source. |
 //
-// | `COPYING` | Copying the image. |
+// | COPYING | Copying the image. |
 //
-// | `STARTING` | Starting the target version. |
+// | STARTING | Starting the target version. |
 //
-// | `HEALTH_CHECKING` | Waiting for the target version instance to be ready. |
+// | HEALTH_CHECKING | Waiting for the target version instance to be ready. |
 //
-// | `SUCCEEDED` | The target version is deployed successfully. |
+// | SUCCEEDED | The target version is deployed successfully in this submission. |
 //
-// | `FAILED` | The preparation or deployment failed. Check `failedPhase` and `error`. |
+// | FAILED | The preparation or deployment failed in this submission. Check failedPhase and error. |
 //
-// | `CANCELLED` | The target version has been replaced by a subsequent configuration or canceled. |
+// | CANCELLED | The target version in this submission has been replaced by a subsequent configuration or canceled. |
 //
-// The query only reads the status and does not recreate the copy task. `SUCCEEDED` applies to the current target version. Seeing only old instances running does not indicate that the current submission is complete. If the configuration version is replaced by a subsequent submission, the current task may return `CANCELLED`.
+// The query only reads the status and does not recreate the copy task. SUCCEEDED applies to the target version in this submission. Seeing only old instances running does not indicate that the current submission is complete. If the configuration version is replaced by a subsequent submission, the current task may return CANCELLED.
 //
-// If the create or update response is lost, you can call [FindCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/FindCustomAgentImagePreparation) with the `clientToken` used at that time to retrieve the preparation task.
+// If the create or update response is lost, you can call [FindCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/FindCustomAgentImagePreparation) with the clientToken used at that time to retrieve the preparation task.
 //
 // @param request - GetCustomAgentImagePreparationRequest
 //
@@ -8647,35 +8859,35 @@ func (client *Client) GetCustomAgentImagePreparationWithOptions(workspaceId *str
 //
 // Description:
 //
-// Queries the processing progress, such as image checking, copying, and starting, by preparation task ID to track the result of the current custom image submission.
+// Queries the processing progress of image checking, copying, and starting by preparation task ID to track the results of the current custom image submission.
 //
 // ### Obtain the task identifier
 //
-// Pass the value of `imagePreparation.preparationId` from the response of creating or updating a custom code or image agent as the `preparationId` parameter without modification. It identifies the task for the current submission, not the running instance ID.
+// Pass the value of imagePreparation.preparationId from the response of creating or updating a custom code or image agent as is for preparationId. It identifies the task of the current submission, not the running instance ID.
 //
 // ### Determine completion
 //
-// | `phase` | Meaning |
+// | phase | Meaning |
 //
 // | --- | --- |
 //
-// | `QUEUED`, `CHECKING` | Queued or checking the source. |
+// | QUEUED, CHECKING | Queued or checking the source. |
 //
-// | `COPYING` | Copying the image. |
+// | COPYING | Copying the image. |
 //
-// | `STARTING` | Starting the target version. |
+// | STARTING | Starting the target version. |
 //
-// | `HEALTH_CHECKING` | Waiting for the target version instance to be ready. |
+// | HEALTH_CHECKING | Waiting for the target version instance to be ready. |
 //
-// | `SUCCEEDED` | The target version is deployed successfully. |
+// | SUCCEEDED | The target version is deployed successfully in this submission. |
 //
-// | `FAILED` | The preparation or deployment failed. Check `failedPhase` and `error`. |
+// | FAILED | The preparation or deployment failed in this submission. Check failedPhase and error. |
 //
-// | `CANCELLED` | The target version has been replaced by a subsequent configuration or canceled. |
+// | CANCELLED | The target version in this submission has been replaced by a subsequent configuration or canceled. |
 //
-// The query only reads the status and does not recreate the copy task. `SUCCEEDED` applies to the current target version. Seeing only old instances running does not indicate that the current submission is complete. If the configuration version is replaced by a subsequent submission, the current task may return `CANCELLED`.
+// The query only reads the status and does not recreate the copy task. SUCCEEDED applies to the target version in this submission. Seeing only old instances running does not indicate that the current submission is complete. If the configuration version is replaced by a subsequent submission, the current task may return CANCELLED.
 //
-// If the create or update response is lost, you can call [FindCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/FindCustomAgentImagePreparation) with the `clientToken` used at that time to retrieve the preparation task.
+// If the create or update response is lost, you can call [FindCustomAgentImagePreparation](https://api.aliyun.com/document/AgentCore/2026-08-04/FindCustomAgentImagePreparation) with the clientToken used at that time to retrieve the preparation task.
 //
 // @param request - GetCustomAgentImagePreparationRequest
 //
@@ -8694,21 +8906,21 @@ func (client *Client) GetCustomAgentImagePreparation(workspaceId *string, prepar
 
 // Summary:
 //
-// Queries the configuration, model source, version processing status, and external running status of a managed agent.
+// Queries the configuration, model source, version processing status, and external runtime status of a managed agent.
 //
 // Description:
 //
-// Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.
+// Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify onboarding and configuration effectiveness.
 //
-// ### Configuration processing and running status
+// ### Configuration processing and runtime status
 //
-// latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+// `latestSpecVersion` and `latestVersionStatus` indicate the latest submitted configuration and its processing status. `status` represents the platform resource status, and `externalAgentStatus` represents the external runtime status. A successfully accepted configuration does not indicate that the external process is connected.
 //
-// When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.
+// `modelSource=PLATFORM` indicates that the returned model configuration is used. `RUNTIME` indicates that the model is managed by the external environment. `configuredSkills` indicates explicit skill configurations, and `skills` represents the aggregated skill information.
 //
-// ### External access
+// ### External onboarding
 //
-// After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.
+// After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain onboarding information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.
 //
 // @param request - GetExternalAgentRequest
 //
@@ -8749,21 +8961,21 @@ func (client *Client) GetExternalAgentWithOptions(workspaceId *string, agentId *
 
 // Summary:
 //
-// Queries the configuration, model source, version processing status, and external running status of a managed agent.
+// Queries the configuration, model source, version processing status, and external runtime status of a managed agent.
 //
 // Description:
 //
-// Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.
+// Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify onboarding and configuration effectiveness.
 //
-// ### Configuration processing and running status
+// ### Configuration processing and runtime status
 //
-// latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+// `latestSpecVersion` and `latestVersionStatus` indicate the latest submitted configuration and its processing status. `status` represents the platform resource status, and `externalAgentStatus` represents the external runtime status. A successfully accepted configuration does not indicate that the external process is connected.
 //
-// When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.
+// `modelSource=PLATFORM` indicates that the returned model configuration is used. `RUNTIME` indicates that the model is managed by the external environment. `configuredSkills` indicates explicit skill configurations, and `skills` represents the aggregated skill information.
 //
-// ### External access
+// ### External onboarding
 //
-// After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.
+// After the configuration takes effect, call [GetExternalAgentBootstrapOptions](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions) to query available networks, and then call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain onboarding information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.
 //
 // @param request - GetExternalAgentRequest
 //
@@ -8782,19 +8994,19 @@ func (client *Client) GetExternalAgent(workspaceId *string, agentId *string, req
 
 // Summary:
 //
-// Queries the available internal network and Internet access options for a managed agent.
+// Queries the available internal and public network access options for a managed agent.
 //
 // Description:
 //
-// Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.
+// Queries the available public and internal network access methods for a managed agent to select the network for subsequent connections.
 //
 // ### Prerequisites
 //
-// The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) first.
+// The managed agent must be in the running state, and the latest desired configuration must have taken effect. If the configuration is still being created, updated, or has not fully taken effect, query the status first by calling [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
 //
 // ### Select an access network
 //
-// In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
+// In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
 //
 // @param request - GetExternalAgentBootstrapOptionsRequest
 //
@@ -8835,19 +9047,19 @@ func (client *Client) GetExternalAgentBootstrapOptionsWithOptions(workspaceId *s
 
 // Summary:
 //
-// Queries the available internal network and Internet access options for a managed agent.
+// Queries the available internal and public network access options for a managed agent.
 //
 // Description:
 //
-// Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.
+// Queries the available public and internal network access methods for a managed agent to select the network for subsequent connections.
 //
 // ### Prerequisites
 //
-// The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) first.
+// The managed agent must be in the running state, and the latest desired configuration must have taken effect. If the configuration is still being created, updated, or has not fully taken effect, query the status first by calling [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent).
 //
 // ### Select an access network
 //
-// In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
+// In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is true and call [CreateExternalAgentBootstrapToken](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken) to obtain the corresponding access information.
 //
 // @param request - GetExternalAgentBootstrapOptionsRequest
 //
@@ -8866,35 +9078,35 @@ func (client *Client) GetExternalAgentBootstrapOptions(workspaceId *string, agen
 
 // Summary:
 //
-// Queries the binding and expected configuration of a specified identity provider. When SAML is configured for CustomSSO, this operation reads back the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.
+// Queries the binding and expected configuration of a specified identity provider. If SAML is configured for CustomSSO, this operation retrieves the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.
 //
 // Description:
 //
-// Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+// Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
 //
-// For custom identity providers (`CustomSSO`), this API operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
+// For a custom identity provider (`CustomSSO`), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
 //
 // ### How to interpret the query results
 //
-// | Field | Purpose |
+// | Information | Purpose |
 //
 // | --- | --- |
 //
-// | `identityProviderType` | Indicates whether DingTalk, Lark, or a custom identity provider is currently integrated. |
+// | `identityProviderType` | The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider. |
 //
 // | `loginEnabled` | Indicates whether enterprise account logon is enabled. |
 //
-// | `saml` | The saved SAML configuration of the enterprise identity system, used for backfilling when editing the configuration. |
+// | `saml` | The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration. |
 //
 // | `configuration` | The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect. |
 //
 // | `status` | The processing progress of the identity provider attachment or logon configuration. |
 //
-// When `CustomSSO` returns `WAITING_CONFIGURATION`, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information for AgentCore and continue configuring enterprise single sign-on.
+// When `CustomSSO` returns `WAITING_CONFIGURATION`, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
 //
-// After you save the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
+// After saving the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
 //
-// ### Query the user synchronization status
+// ### Query user synchronization status
 //
 // SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the receiver configuration and synchronization task results.
 //
@@ -8937,35 +9149,35 @@ func (client *Client) GetIdentityProviderWithOptions(workspaceId *string, identi
 
 // Summary:
 //
-// Queries the binding and expected configuration of a specified identity provider. When SAML is configured for CustomSSO, this operation reads back the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.
+// Queries the binding and expected configuration of a specified identity provider. If SAML is configured for CustomSSO, this operation retrieves the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.
 //
 // Description:
 //
-// Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+// Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
 //
-// For custom identity providers (`CustomSSO`), this API operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
+// For a custom identity provider (`CustomSSO`), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
 //
 // ### How to interpret the query results
 //
-// | Field | Purpose |
+// | Information | Purpose |
 //
 // | --- | --- |
 //
-// | `identityProviderType` | Indicates whether DingTalk, Lark, or a custom identity provider is currently integrated. |
+// | `identityProviderType` | The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider. |
 //
 // | `loginEnabled` | Indicates whether enterprise account logon is enabled. |
 //
-// | `saml` | The saved SAML configuration of the enterprise identity system, used for backfilling when editing the configuration. |
+// | `saml` | The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration. |
 //
 // | `configuration` | The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect. |
 //
 // | `status` | The processing progress of the identity provider attachment or logon configuration. |
 //
-// When `CustomSSO` returns `WAITING_CONFIGURATION`, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information for AgentCore and continue configuring enterprise single sign-on.
+// When `CustomSSO` returns `WAITING_CONFIGURATION`, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
 //
-// After you save the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
+// After saving the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
 //
-// ### Query the user synchronization status
+// ### Query user synchronization status
 //
 // SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the receiver configuration and synchronization task results.
 //
@@ -8994,7 +9206,7 @@ func (client *Client) GetIdentityProvider(workspaceId *string, identityProviderT
 //
 // SCIM is a user provisioning protocol. The enterprise identity system sends user information to the user pool through the receiving URL and access token. After AgentCore user synchronization is enabled, users in the user pool are imported into the workspace.
 //
-// ### How to interpret the query results
+// ### How to interpret query results
 //
 // | Field | Business meaning |
 //
@@ -9004,7 +9216,7 @@ func (client *Client) GetIdentityProvider(workspaceId *string, identityProviderT
 //
 // | `syncEnabled` | The expected switch for AgentCore user synchronization. |
 //
-// | `operationStatus` | The execute result of the most recent operation to enable or disable synchronization. An empty character string `""` is returned if no historical nodes exist. |
+// | `operationStatus` | The execution result of the most recent operation to enable or disable synchronization. An empty string "" is returned if no historical tasks exist. |
 //
 // | `status` | The SCIM accessed state derived from the accept endpoint configuration, credentials, and operation results. |
 //
@@ -9075,7 +9287,7 @@ func (client *Client) GetIdentityProviderSCIMWithOptions(workspaceId *string, re
 //
 // SCIM is a user provisioning protocol. The enterprise identity system sends user information to the user pool through the receiving URL and access token. After AgentCore user synchronization is enabled, users in the user pool are imported into the workspace.
 //
-// ### How to interpret the query results
+// ### How to interpret query results
 //
 // | Field | Business meaning |
 //
@@ -9085,7 +9297,7 @@ func (client *Client) GetIdentityProviderSCIMWithOptions(workspaceId *string, re
 //
 // | `syncEnabled` | The expected switch for AgentCore user synchronization. |
 //
-// | `operationStatus` | The execute result of the most recent operation to enable or disable synchronization. An empty character string `""` is returned if no historical nodes exist. |
+// | `operationStatus` | The execution result of the most recent operation to enable or disable synchronization. An empty string "" is returned if no historical tasks exist. |
 //
 // | `status` | The SCIM accessed state derived from the accept endpoint configuration, credentials, and operation results. |
 //
@@ -9276,31 +9488,31 @@ func (client *Client) GetIdentityProviderServiceProvider(workspaceId *string, id
 
 // Summary:
 //
-// Queries an identity provider synchronization task.
+// Queries an identity source synchronization task.
 //
 // Description:
 //
-// Queries the progress, number of processed users, and failure causes of a user synchronization task to track whether a manual synchronization is complete.
+// Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
 //
-// Use the `taskId` returned by [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) and keep the same workspace and identity provider.
+// Use the `taskId` returned by [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) and keep the same workspace and identity source.
 //
 // ### Determine synchronization results
 //
-// | `status` | Meaning and what to do next |
+// | `status` | Meaning and What to do next |
 //
 // | --- | --- |
 //
-// | `PENDING`, `RUNNING` | The node is not yet complete. You can continue to query the status. |
+// | `PENDING`, `RUNNING` | The task is not completed. You can continue to query the task. |
 //
-// | `PAUSED` | The node is paused and has not ended. |
+// | `PAUSED` | The task is paused and has not ended. |
 //
-// | `SUCCESS` | The synchronization is complete. You can view the workspace users. |
+// | `SUCCESS` | The synchronization is completed. You can view the workspace users. |
 //
-// | `FAILED` | The synchronization failed. Check the `failureReason`. |
+// | `FAILED` | The synchronization failed. Check `failureReason`. |
 //
-// | `CANCELED` | The node is canceled. |
+// | `CANCELED` | The task is canceled. |
 //
-// `syncedUserCount` is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, `null` is returned.
+// `syncedUserCount` is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, `null` is returned.
 //
 // @param request - GetIdentityProviderSyncJobRequest
 //
@@ -9341,31 +9553,31 @@ func (client *Client) GetIdentityProviderSyncJobWithOptions(workspaceId *string,
 
 // Summary:
 //
-// Queries an identity provider synchronization task.
+// Queries an identity source synchronization task.
 //
 // Description:
 //
-// Queries the progress, number of processed users, and failure causes of a user synchronization task to track whether a manual synchronization is complete.
+// Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
 //
-// Use the `taskId` returned by [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) and keep the same workspace and identity provider.
+// Use the `taskId` returned by [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) and keep the same workspace and identity source.
 //
 // ### Determine synchronization results
 //
-// | `status` | Meaning and what to do next |
+// | `status` | Meaning and What to do next |
 //
 // | --- | --- |
 //
-// | `PENDING`, `RUNNING` | The node is not yet complete. You can continue to query the status. |
+// | `PENDING`, `RUNNING` | The task is not completed. You can continue to query the task. |
 //
-// | `PAUSED` | The node is paused and has not ended. |
+// | `PAUSED` | The task is paused and has not ended. |
 //
-// | `SUCCESS` | The synchronization is complete. You can view the workspace users. |
+// | `SUCCESS` | The synchronization is completed. You can view the workspace users. |
 //
-// | `FAILED` | The synchronization failed. Check the `failureReason`. |
+// | `FAILED` | The synchronization failed. Check `failureReason`. |
 //
-// | `CANCELED` | The node is canceled. |
+// | `CANCELED` | The task is canceled. |
 //
-// `syncedUserCount` is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, `null` is returned.
+// `syncedUserCount` is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, `null` is returned.
 //
 // @param request - GetIdentityProviderSyncJobRequest
 //
@@ -9614,11 +9826,11 @@ func (client *Client) GetImageCache(imageId *string, request *GetImageCacheReque
 
 // Summary:
 //
-// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. You can use the status and lastError fields to track the creation and deletion progress and identify failure causes.
 //
 // Description:
 //
-// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. You can use the status and lastError fields to track the creation and deletion progress and identify failure causes.
 //
 // @param request - GetKnowledgeBaseRequest
 //
@@ -9659,11 +9871,11 @@ func (client *Client) GetKnowledgeBaseWithOptions(workspaceId *string, knowledge
 
 // Summary:
 //
-// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. You can use the status and lastError fields to track the creation and deletion progress and identify failure causes.
 //
 // Description:
 //
-// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+// Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. You can use the status and lastError fields to track the creation and deletion progress and identify failure causes.
 //
 // @param request - GetKnowledgeBaseRequest
 //
@@ -9696,23 +9908,23 @@ func (client *Client) GetKnowledgeBase(workspaceId *string, knowledgeBaseId *str
 //
 // | --- | --- |
 //
-// | `latestSpecVersion` | The latest submitted expected configuration version. |
+// | `latestSpecVersion` | The latest submitted desired configuration version. |
 //
-// | `latestVersionStatus` | The processing status of the expected version. |
+// | `latestVersionStatus` | The processing status of the desired version. |
 //
 // | `status` | The overall status of the agent. |
 //
 // | `sandboxPhaseCounts` | The current snapshot of the number of instances in each phase. |
 //
-// Successful configuration processing does not mean that all previous instances have been replaced. To view specific instances or active sessions, call [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes) and [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions).
+// Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes) and [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions), respectively.
 //
 // ### Harness and skill versions
 //
-// `harness.type` indicates the runtime framework determined at creation. The `connectorServiceAccountKey` of qodercli returns the ID of the bound account key record, not the original key.
+// `harness.type` indicates the runtime framework determined at creation. For qodercli, `connectorServiceAccountKey` returns the ID of the bound account key record, not the original key.
 //
-// `configuredSkills` are explicitly configured skills. `skills` includes the aggregated results of templates and explicit configurations. `resolvedVersion` is the current target version, and `appliedVersion` is the version that has taken effect at runtime. These two may differ during an update. `fromTemplate=true` indicates that the skill comes from a template.
+// `configuredSkills` refers to explicitly configured skills. `skills` includes the aggregated results of template and explicit configurations. `resolvedVersion` is the current target version, and `appliedVersion` is the version that has taken effect at runtime. The two may differ during an update. `fromTemplate=true` indicates that the skill comes from a template.
 //
-// If the queried agent does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
+// If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
 //
 // @param request - GetManagedAgentRequest
 //
@@ -9767,23 +9979,23 @@ func (client *Client) GetManagedAgentWithOptions(workspaceId *string, agentId *s
 //
 // | --- | --- |
 //
-// | `latestSpecVersion` | The latest submitted expected configuration version. |
+// | `latestSpecVersion` | The latest submitted desired configuration version. |
 //
-// | `latestVersionStatus` | The processing status of the expected version. |
+// | `latestVersionStatus` | The processing status of the desired version. |
 //
 // | `status` | The overall status of the agent. |
 //
 // | `sandboxPhaseCounts` | The current snapshot of the number of instances in each phase. |
 //
-// Successful configuration processing does not mean that all previous instances have been replaced. To view specific instances or active sessions, call [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes) and [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions).
+// Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes) and [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions), respectively.
 //
 // ### Harness and skill versions
 //
-// `harness.type` indicates the runtime framework determined at creation. The `connectorServiceAccountKey` of qodercli returns the ID of the bound account key record, not the original key.
+// `harness.type` indicates the runtime framework determined at creation. For qodercli, `connectorServiceAccountKey` returns the ID of the bound account key record, not the original key.
 //
-// `configuredSkills` are explicitly configured skills. `skills` includes the aggregated results of templates and explicit configurations. `resolvedVersion` is the current target version, and `appliedVersion` is the version that has taken effect at runtime. These two may differ during an update. `fromTemplate=true` indicates that the skill comes from a template.
+// `configuredSkills` refers to explicitly configured skills. `skills` includes the aggregated results of template and explicit configurations. `resolvedVersion` is the current target version, and `appliedVersion` is the version that has taken effect at runtime. The two may differ during an update. `fromTemplate=true` indicates that the skill comes from a template.
 //
-// If the queried agent does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
+// If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.
 //
 // @param request - GetManagedAgentRequest
 //
@@ -10254,7 +10466,7 @@ func (client *Client) GetMemoryStore(workspaceId *string, memoryStoreName *strin
 //
 // Description:
 //
-// Uses the `taskId` returned by [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) during asynchronous writes to query the progress and results of a memory extraction task.
+// Queries the progress and results of a memory extraction task by using the `taskId` returned from the asynchronous write operation of [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories).
 //
 // @param request - GetMemoryTaskRequest
 //
@@ -10299,7 +10511,7 @@ func (client *Client) GetMemoryTaskWithOptions(workspaceId *string, memoryStoreN
 //
 // Description:
 //
-// Uses the `taskId` returned by [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) during asynchronous writes to query the progress and results of a memory extraction task.
+// Queries the progress and results of a memory extraction task by using the `taskId` returned from the asynchronous write operation of [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories).
 //
 // @param request - GetMemoryTaskRequest
 //
@@ -10454,11 +10666,11 @@ func (client *Client) GetModelConnection(workspaceId *string, connectionId *stri
 
 // Summary:
 //
-// Queries the overall result of a specified sandbox rebuild task. Always use the initial operationId returned by RebuildSandbox, without tracking the rebuild task and subsequent creation tasks separately. Only a status of SUCCEEDED indicates completion. UNKNOWN, missing status, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted.
+// Queries the overall result of a specified sandbox rebuild task. Always use the initial operationId returned by RebuildSandbox without tracking the rebuild task and subsequent creation tasks separately. Only the SUCCEEDED status indicates completion. Do not treat UNKNOWN, a missing status, or query exceptions as success, and do not automatically resubmit the rebuild request.
 //
 // Description:
 //
-// Always use the initial operationId returned by RebuildSandbox for the query. Magic aggregates and returns the rebuildOutcome result from Runtime Manager, so the frontend does not need to track Claim tasks. Only SUCCEEDED indicates overall completion. UNKNOWN, missing fields, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted. You can specify the endpoint runtime version by using serviceEndpointId. If omitted, the default latest runtime identity is used.
+// Always use the initial operationId returned by RebuildSandbox for the query. Magic aggregates and returns the rebuildOutcome result from Runtime Manager, so the frontend does not need to track Claim tasks. Only SUCCEEDED indicates overall completion. Do not treat UNKNOWN, missing fields, or query exceptions as success, and do not automatically resubmit the rebuild. You can specify the endpoint runtime version by using serviceEndpointId. If omitted, the default latest runtime identity is used.
 //
 // @param request - GetSandboxRebuildOperationRequest
 //
@@ -10505,11 +10717,11 @@ func (client *Client) GetSandboxRebuildOperationWithOptions(workspaceId *string,
 
 // Summary:
 //
-// Queries the overall result of a specified sandbox rebuild task. Always use the initial operationId returned by RebuildSandbox, without tracking the rebuild task and subsequent creation tasks separately. Only a status of SUCCEEDED indicates completion. UNKNOWN, missing status, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted.
+// Queries the overall result of a specified sandbox rebuild task. Always use the initial operationId returned by RebuildSandbox without tracking the rebuild task and subsequent creation tasks separately. Only the SUCCEEDED status indicates completion. Do not treat UNKNOWN, a missing status, or query exceptions as success, and do not automatically resubmit the rebuild request.
 //
 // Description:
 //
-// Always use the initial operationId returned by RebuildSandbox for the query. Magic aggregates and returns the rebuildOutcome result from Runtime Manager, so the frontend does not need to track Claim tasks. Only SUCCEEDED indicates overall completion. UNKNOWN, missing fields, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted. You can specify the endpoint runtime version by using serviceEndpointId. If omitted, the default latest runtime identity is used.
+// Always use the initial operationId returned by RebuildSandbox for the query. Magic aggregates and returns the rebuildOutcome result from Runtime Manager, so the frontend does not need to track Claim tasks. Only SUCCEEDED indicates overall completion. Do not treat UNKNOWN, missing fields, or query exceptions as success, and do not automatically resubmit the rebuild. You can specify the endpoint runtime version by using serviceEndpointId. If omitted, the default latest runtime identity is used.
 //
 // @param request - GetSandboxRebuildOperationRequest
 //
@@ -10600,11 +10812,11 @@ func (client *Client) GetServiceEndpoint(workspaceId *string, serviceEndpointId 
 
 // Summary:
 //
-// Queries the currently effective API key and its invocation method for a service endpoint in a specified workspace.
+// Queries the currently active API key and its invocation method for a service endpoint in a specified workspace.
 //
 // Description:
 //
-// Retrieves the currently effective API key and invocation method for a service endpoint to allow external applications to access the endpoint.
+// Retrieves the currently active API key and invocation method for a service endpoint to allow external applications to access the endpoint.
 //
 // The endpoint must have API_KEY authentication enabled and access credentials ready. Keep the returned API key secure.
 //
@@ -10647,11 +10859,11 @@ func (client *Client) GetServiceEndpointApiKeyWithOptions(workspaceId *string, s
 
 // Summary:
 //
-// Queries the currently effective API key and its invocation method for a service endpoint in a specified workspace.
+// Queries the currently active API key and its invocation method for a service endpoint in a specified workspace.
 //
 // Description:
 //
-// Retrieves the currently effective API key and invocation method for a service endpoint to allow external applications to access the endpoint.
+// Retrieves the currently active API key and invocation method for a service endpoint to allow external applications to access the endpoint.
 //
 // The endpoint must have API_KEY authentication enabled and access credentials ready. Keep the returned API key secure.
 //
@@ -11090,13 +11302,13 @@ func (client *Client) GetVirtualMcpToolValidation(workspaceId *string, validatio
 
 // Summary:
 //
-// Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI Registry namespace, and current network policies.
+// Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.
 //
 // Description:
 //
-// Queries the basic information, associated resources, and network configurations of a workspace to view the status or verify configurations.
+// Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
 //
-// The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.
+// The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.
 //
 // @param request - GetWorkspaceRequest
 //
@@ -11137,13 +11349,13 @@ func (client *Client) GetWorkspaceWithOptions(workspaceId *string, request *GetW
 
 // Summary:
 //
-// Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI Registry namespace, and current network policies.
+// Queries the details of a workspace by workspace ID, including the lifecycle status, CMS workspace, AI registry namespace, and current network policies.
 //
 // Description:
 //
-// Queries the basic information, associated resources, and network configurations of a workspace to view the status or verify configurations.
+// Queries the basic information, associated resources, and network configurations of a workspace to check the status or verify the configurations.
 //
-// The returned information includes the lifecycle status, associated observability workspace, AI Registry namespace, and current network policies.
+// The response includes the lifecycle status, associated observability workspace, AI registry namespace, and current network policies.
 //
 // @param request - GetWorkspaceRequest
 //
@@ -11162,19 +11374,19 @@ func (client *Client) GetWorkspace(workspaceId *string, request *GetWorkspaceReq
 
 // Summary:
 //
-// Generates a RAM authorization link for a workspace resource role to pull images from a specified ACR Enterprise Edition repository.
+// Generates a RAM authorization link for the workspace resource role to pull images from a specified ACR Enterprise Edition repository.
 //
 // Description:
 //
-// Generates an authorization link for a workspace resource role to pull images from a specified ACR Enterprise Edition repository. This link is used to complete access authorization before image deployment.
+// Generates an authorization link for the workspace resource role to pull images from a specified ACR Enterprise Edition repository, allowing you to complete access authorization before image deployment.
 //
 // ### Request parameters
 //
-// workspaceId identifies the workspace. acrInstanceId, namespace, and repository are passed as query parameters. repository is the repository name without the namespace.
+// `workspaceId` identifies the workspace. `acrInstanceId`, `namespace`, and `repository` are passed as query parameters. `repository` is the repository name without the namespace.
 //
 // ### Complete authorization
 //
-// Open the authorizeUrl in the response and confirm the authorization. Then, call [VerifyWorkspaceAcrRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAcrRamAuthorization) to check the binding status. The role is selected by the server. roleName and roleSource indicate the selected role and its source, which does not mean that the authorization is complete.
+// Open the `authorizeUrl` in the response and confirm the authorization. Then, call [VerifyWorkspaceAcrRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAcrRamAuthorization) to check the binding status. The role is selected by the server. `roleName` and `roleSource` indicate the selected role and its source, but do not indicate that the authorization is complete.
 //
 // This authorization is used for ACR image deployment of custom agents and reading image cache sources. Obtaining the link itself does not pull images or create caches.
 //
@@ -11231,19 +11443,19 @@ func (client *Client) GetWorkspaceAcrRamAuthorizeUrlWithOptions(workspaceId *str
 
 // Summary:
 //
-// Generates a RAM authorization link for a workspace resource role to pull images from a specified ACR Enterprise Edition repository.
+// Generates a RAM authorization link for the workspace resource role to pull images from a specified ACR Enterprise Edition repository.
 //
 // Description:
 //
-// Generates an authorization link for a workspace resource role to pull images from a specified ACR Enterprise Edition repository. This link is used to complete access authorization before image deployment.
+// Generates an authorization link for the workspace resource role to pull images from a specified ACR Enterprise Edition repository, allowing you to complete access authorization before image deployment.
 //
 // ### Request parameters
 //
-// workspaceId identifies the workspace. acrInstanceId, namespace, and repository are passed as query parameters. repository is the repository name without the namespace.
+// `workspaceId` identifies the workspace. `acrInstanceId`, `namespace`, and `repository` are passed as query parameters. `repository` is the repository name without the namespace.
 //
 // ### Complete authorization
 //
-// Open the authorizeUrl in the response and confirm the authorization. Then, call [VerifyWorkspaceAcrRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAcrRamAuthorization) to check the binding status. The role is selected by the server. roleName and roleSource indicate the selected role and its source, which does not mean that the authorization is complete.
+// Open the `authorizeUrl` in the response and confirm the authorization. Then, call [VerifyWorkspaceAcrRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAcrRamAuthorization) to check the binding status. The role is selected by the server. `roleName` and `roleSource` indicate the selected role and its source, but do not indicate that the authorization is complete.
 //
 // This authorization is used for ACR image deployment of custom agents and reading image cache sources. Obtaining the link itself does not pull images or create caches.
 //
@@ -11264,27 +11476,27 @@ func (client *Client) GetWorkspaceAcrRamAuthorizeUrl(workspaceId *string, reques
 
 // Summary:
 //
-// Retrieves the RAM page URL to authorize the workspace resource role to access a specified AgenticFS access point before configuring NAS storage mounting for an agent.
+// Retrieves the RAM authorization page URL to grant the workspace resource role access to a specified AgenticFS access point before configuring NAS storage mounting for an agent.
 //
 // Description:
 //
-// Retrieves the AgenticFS mount authorization link to enable agents in the workspace to access a specified file space.
+// Retrieves the AgenticFS mount authorization URL to enable agents in a workspace to access a specified file space.
 //
-// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage class of File Storage NAS designed for AI agents, which can be used to persistently store files used by agents. AgenticSpace is the file space within it, and an access point provides the mount entry.
+// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage type of Apsara File Storage NAS designed for AI agents. It persistently stores files used by agents. AgenticSpace is the file space within AgenticFS, and an access point provides the mount entry.
 //
-// ### Authorization and mount steps
+// ### Authorization and mounting steps
 //
 // **Step 1:*	- Prepare a file system, an AgenticSpace, and an access point in NAS, and obtain the file system ID, access point ID, and domain name.
 //
-// **Step 2:*	- Submit `fileSystemId`, `accessPointId`, and `server` as query parameters. For `server`, enter the access point domain name returned by the NAS `ListAccessPoints` operation, without the protocol, port, or path.
+// **Step 2:*	- Submit `fileSystemId`, `accessPointId`, and `server` as query parameters. For `server`, enter the access point domain name returned by the NAS `ListAccessPoints` operation, excluding the protocol, port, or path.
 //
 // **Step 3:*	- Open the returned `authorizeUrl` to complete the authorization for the workspace resource role.
 //
 // **Step 4:*	- Check the authorization status by calling [VerifyWorkspaceAgenticFsMountRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAgenticFsMountRamAuthorization).
 //
-// **Step 5:*	- When creating or updating a custom code/image agent or a managed Harness agent, enter the access point domain name, the relative directory `path`, and the container mount path `mountPath` in `agenticFsMounts`.
+// **Step 5:*	- When creating or updating a custom code or image agent, or a managed Harness agent, specify the access point domain name, the relative directory `path`, and the container mount path `mountPath` in `agenticFsMounts`.
 //
-// The access point must be located in the VPC associated with the workspace, and VPC access must be enabled for the agent. The mount directory must already exist. Use a non-empty relative directory within the access point for `path`, and use an absolute path within the container for `mountPath`.
+// The access point must reside in the VPC associated with the workspace, and VPC access must be enabled for the agent. The mount directory must already exist. Use a non-empty relative directory within the access point for `path`, and use an absolute path within the container for `mountPath`.
 //
 // @param request - GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest
 //
@@ -11339,27 +11551,27 @@ func (client *Client) GetWorkspaceAgenticFsMountRamAuthorizeUrlWithOptions(works
 
 // Summary:
 //
-// Retrieves the RAM page URL to authorize the workspace resource role to access a specified AgenticFS access point before configuring NAS storage mounting for an agent.
+// Retrieves the RAM authorization page URL to grant the workspace resource role access to a specified AgenticFS access point before configuring NAS storage mounting for an agent.
 //
 // Description:
 //
-// Retrieves the AgenticFS mount authorization link to enable agents in the workspace to access a specified file space.
+// Retrieves the AgenticFS mount authorization URL to enable agents in a workspace to access a specified file space.
 //
-// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage class of File Storage NAS designed for AI agents, which can be used to persistently store files used by agents. AgenticSpace is the file space within it, and an access point provides the mount entry.
+// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage type of Apsara File Storage NAS designed for AI agents. It persistently stores files used by agents. AgenticSpace is the file space within AgenticFS, and an access point provides the mount entry.
 //
-// ### Authorization and mount steps
+// ### Authorization and mounting steps
 //
 // **Step 1:*	- Prepare a file system, an AgenticSpace, and an access point in NAS, and obtain the file system ID, access point ID, and domain name.
 //
-// **Step 2:*	- Submit `fileSystemId`, `accessPointId`, and `server` as query parameters. For `server`, enter the access point domain name returned by the NAS `ListAccessPoints` operation, without the protocol, port, or path.
+// **Step 2:*	- Submit `fileSystemId`, `accessPointId`, and `server` as query parameters. For `server`, enter the access point domain name returned by the NAS `ListAccessPoints` operation, excluding the protocol, port, or path.
 //
 // **Step 3:*	- Open the returned `authorizeUrl` to complete the authorization for the workspace resource role.
 //
 // **Step 4:*	- Check the authorization status by calling [VerifyWorkspaceAgenticFsMountRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyWorkspaceAgenticFsMountRamAuthorization).
 //
-// **Step 5:*	- When creating or updating a custom code/image agent or a managed Harness agent, enter the access point domain name, the relative directory `path`, and the container mount path `mountPath` in `agenticFsMounts`.
+// **Step 5:*	- When creating or updating a custom code or image agent, or a managed Harness agent, specify the access point domain name, the relative directory `path`, and the container mount path `mountPath` in `agenticFsMounts`.
 //
-// The access point must be located in the VPC associated with the workspace, and VPC access must be enabled for the agent. The mount directory must already exist. Use a non-empty relative directory within the access point for `path`, and use an absolute path within the container for `mountPath`.
+// The access point must reside in the VPC associated with the workspace, and VPC access must be enabled for the agent. The mount directory must already exist. Use a non-empty relative directory within the access point for `path`, and use an absolute path within the container for `mountPath`.
 //
 // @param request - GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest
 //
@@ -11378,13 +11590,13 @@ func (client *Client) GetWorkspaceAgenticFsMountRamAuthorizeUrl(workspaceId *str
 
 // Summary:
 //
-// Queries the activation status and configuration of a specified component in a workspace. The collaboration value corresponds to the Collaboration component displayed in the console.
+// Queries the activation status and configuration of a specified workspace component. The collaboration value corresponds to the Collaboration component displayed in the console.
 //
 // Description:
 //
-// Queries the status and configuration of the collaboration component in a workspace to check whether the component is activated and whether the configuration takes effect.
+// Queries the status and configuration of the workspace collaboration component to check whether the component is activated and whether the configuration has taken effect.
 //
-// To specify the collaboration component, set `pluginName` to `collaboration`. To activate the component, call [InstallWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/InstallWorkspacePlugin).
+// Use `pluginName=collaboration` to specify the collaboration component. To activate the component, call [InstallWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/InstallWorkspacePlugin).
 //
 // @param request - GetWorkspacePluginRequest
 //
@@ -11425,13 +11637,13 @@ func (client *Client) GetWorkspacePluginWithOptions(workspaceId *string, pluginN
 
 // Summary:
 //
-// Queries the activation status and configuration of a specified component in a workspace. The collaboration value corresponds to the Collaboration component displayed in the console.
+// Queries the activation status and configuration of a specified workspace component. The collaboration value corresponds to the Collaboration component displayed in the console.
 //
 // Description:
 //
-// Queries the status and configuration of the collaboration component in a workspace to check whether the component is activated and whether the configuration takes effect.
+// Queries the status and configuration of the workspace collaboration component to check whether the component is activated and whether the configuration has taken effect.
 //
-// To specify the collaboration component, set `pluginName` to `collaboration`. To activate the component, call [InstallWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/InstallWorkspacePlugin).
+// Use `pluginName=collaboration` to specify the collaboration component. To activate the component, call [InstallWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/InstallWorkspacePlugin).
 //
 // @param request - GetWorkspacePluginRequest
 //
@@ -11544,13 +11756,13 @@ func (client *Client) InstallMcpMarketItem(workspaceId *string, marketItemId *st
 
 // Summary:
 //
-// Enables a component for a workspace, which corresponds to the operation of enabling the collaboration component in the console. After the component is enabled, you can query its status and current configurations.
+// Enables a component for a workspace. This operation corresponds to enabling the collaboration component in the console. After the component is enabled, you can query its status and current configuration.
 //
 // Description:
 //
 // Enables the collaboration component for a workspace and configures initial settings such as the network.
 //
-// Use pluginName=collaboration to specify the collaboration component. The enabling process is executed asynchronously. After submission, use [GetWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspacePlugin) to check the component status and processing result.
+// Set `pluginName` to `collaboration` to specify the collaboration component. The enabling process is executed asynchronously. After you submit the request, call [GetWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspacePlugin) to check the component status and processing result.
 //
 // @param tmpReq - InstallWorkspacePluginRequest
 //
@@ -11609,13 +11821,13 @@ func (client *Client) InstallWorkspacePluginWithOptions(workspaceId *string, plu
 
 // Summary:
 //
-// Enables a component for a workspace, which corresponds to the operation of enabling the collaboration component in the console. After the component is enabled, you can query its status and current configurations.
+// Enables a component for a workspace. This operation corresponds to enabling the collaboration component in the console. After the component is enabled, you can query its status and current configuration.
 //
 // Description:
 //
 // Enables the collaboration component for a workspace and configures initial settings such as the network.
 //
-// Use pluginName=collaboration to specify the collaboration component. The enabling process is executed asynchronously. After submission, use [GetWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspacePlugin) to check the component status and processing result.
+// Set `pluginName` to `collaboration` to specify the collaboration component. The enabling process is executed asynchronously. After you submit the request, call [GetWorkspacePlugin](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspacePlugin) to check the component status and processing result.
 //
 // @param request - InstallWorkspacePluginRequest
 //
@@ -11634,21 +11846,21 @@ func (client *Client) InstallWorkspacePlugin(workspaceId *string, pluginName *st
 
 // Summary:
 //
-// Queries the identity, name, and architecture of language runtime environments currently available for code package deployment.
+// Queries the identity, names, and architectures of language runtime environments active for code package deployment by paged query with paging.
 //
 // Description:
 //
-// Queries the available runtime environments for code package deployment of custom code or image agents, which is used to specify `artifact.code.languageRuntime`.
+// Queries the available runtime environments for code package deployment of custom code or image agents, which are used to populate artifact.code.`languageRuntime`.
 //
 // ### Select a runtime environment
 //
-// Pass the `languageRuntime` value from the response exactly as is to the `artifact.code.languageRuntime` parameter in [CreateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent) or [UpdateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent). The catalog is dynamically provided by the current platform version, and internal base image addresses are not returned.
+// Copy the `languageRuntime` from the response exactly as is into the `artifact.code.languageRuntime` parameter of [CreateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent) or [UpdateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent). The catalog is dynamically provided by the current platform version and does not return internal base image addresses.
 //
 // ### Pagination rules
 //
-// If `maxResults` is omitted or set to `0`, the default value is 10. If the value is greater than 100, it is processed as 100. The value cannot be negative. Omit `nextToken` for the first request. For subsequent requests, use the token returned in the previous response and keep the workspace unchanged. An empty token indicates that the query is complete. If the token becomes invalid due to changes in the runtime environment catalog, restart the query from the first page.
+// If `maxResults` is omitted or set to `0`, the default value is 10. If it is greater than 100, it is processed as 100. It cannot be a negative number. Omit `nextToken` for the first request. For subsequent requests, use the token returned in the previous response and keep the workspace unchanged. An empty token indicates that the query is complete. If the token becomes invalid due to changes in the runtime environment catalog, restart the query from the first page.
 //
-// For regular updates, restarts, and scale-outs of existing agents, their saved runtime images are still used. When you create an agent or switch the language runtime environment, the catalog currently returned by this operation prevails.
+// Regular updates, restarts, and scaling of existing agents continue to use their saved runtime images. When creating an agent or switching the language runtime environment, use the catalog currently returned by this operation.
 //
 // @param request - ListAgentCodeRuntimesRequest
 //
@@ -11699,21 +11911,21 @@ func (client *Client) ListAgentCodeRuntimesWithOptions(workspaceId *string, requ
 
 // Summary:
 //
-// Queries the identity, name, and architecture of language runtime environments currently available for code package deployment.
+// Queries the identity, names, and architectures of language runtime environments active for code package deployment by paged query with paging.
 //
 // Description:
 //
-// Queries the available runtime environments for code package deployment of custom code or image agents, which is used to specify `artifact.code.languageRuntime`.
+// Queries the available runtime environments for code package deployment of custom code or image agents, which are used to populate artifact.code.`languageRuntime`.
 //
 // ### Select a runtime environment
 //
-// Pass the `languageRuntime` value from the response exactly as is to the `artifact.code.languageRuntime` parameter in [CreateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent) or [UpdateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent). The catalog is dynamically provided by the current platform version, and internal base image addresses are not returned.
+// Copy the `languageRuntime` from the response exactly as is into the `artifact.code.languageRuntime` parameter of [CreateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateCustomAgent) or [UpdateCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCustomAgent). The catalog is dynamically provided by the current platform version and does not return internal base image addresses.
 //
 // ### Pagination rules
 //
-// If `maxResults` is omitted or set to `0`, the default value is 10. If the value is greater than 100, it is processed as 100. The value cannot be negative. Omit `nextToken` for the first request. For subsequent requests, use the token returned in the previous response and keep the workspace unchanged. An empty token indicates that the query is complete. If the token becomes invalid due to changes in the runtime environment catalog, restart the query from the first page.
+// If `maxResults` is omitted or set to `0`, the default value is 10. If it is greater than 100, it is processed as 100. It cannot be a negative number. Omit `nextToken` for the first request. For subsequent requests, use the token returned in the previous response and keep the workspace unchanged. An empty token indicates that the query is complete. If the token becomes invalid due to changes in the runtime environment catalog, restart the query from the first page.
 //
-// For regular updates, restarts, and scale-outs of existing agents, their saved runtime images are still used. When you create an agent or switch the language runtime environment, the catalog currently returned by this operation prevails.
+// Regular updates, restarts, and scaling of existing agents continue to use their saved runtime images. When creating an agent or switching the language runtime environment, use the catalog currently returned by this operation.
 //
 // @param request - ListAgentCodeRuntimesRequest
 //
@@ -12106,7 +12318,7 @@ func (client *Client) ListAgentTeams(workspaceId *string, request *ListAgentTeam
 //
 // Description:
 //
-// Queries the saved fixed versions of a specified managed or custom agent by using paging. The results are returned in descending order of creation time and do not include the system-maintained latest version. The list items do not include the configuration. To view the configuration, call GetAgentVersion.
+// Performs a paging query for saved fixed versions of a specified managed or custom agent. The results are returned in descending order of creation time and do not include the latest version for system maintenance. The list items do not return the configuration. To view the configuration, call GetAgentVersion.
 //
 // @param request - ListAgentVersionsRequest
 //
@@ -12161,7 +12373,7 @@ func (client *Client) ListAgentVersionsWithOptions(workspaceId *string, agentId 
 //
 // Description:
 //
-// Queries the saved fixed versions of a specified managed or custom agent by using paging. The results are returned in descending order of creation time and do not include the system-maintained latest version. The list items do not include the configuration. To view the configuration, call GetAgentVersion.
+// Performs a paging query for saved fixed versions of a specified managed or custom agent. The results are returned in descending order of creation time and do not include the latest version for system maintenance. The list items do not return the configuration. To view the configuration, call GetAgentVersion.
 //
 // @param request - ListAgentVersionsRequest
 //
@@ -12180,11 +12392,11 @@ func (client *Client) ListAgentVersions(workspaceId *string, agentId *string, re
 
 // Summary:
 //
-// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then in descending order by asset ID for assets with the same upload time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. An overwrite upload updates it, but idempotent token replays or source deduplicate reuse keep it unchanged. It does not represent the processing time. The list index is updated asynchronously and may experience a short delay. The total count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. Paging stops only when the nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
 //
 // Description:
 //
-// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then in descending order by asset ID for assets with the same upload time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. An overwrite upload updates it, but idempotent token replays or source deduplicate reuse keep it unchanged. It does not represent the processing time. The list index is updated asynchronously and may experience a short delay. The total count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. Paging stops only when the nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
 //
 // @param request - ListAssetsRequest
 //
@@ -12243,11 +12455,11 @@ func (client *Client) ListAssetsWithOptions(workspaceId *string, knowledgeBaseId
 
 // Summary:
 //
-// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then in descending order by asset ID for assets with the same upload time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. An overwrite upload updates it, but idempotent token replays or source deduplicate reuse keep it unchanged. It does not represent the processing time. The list index is updated asynchronously and may experience a short delay. The total count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. Paging stops only when the nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
 //
 // Description:
 //
-// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for assets with the same upload time. The upload time refers to the acceptance time of the latest new upload initiated by BeginAssetUpload. It is updated when you overwrite an upload, but remains unchanged for token replay or when you deduplicate sources. It does not represent the processing time. The list index is updated asynchronously and may experience slight delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, which may result in brief staleness. Paging operations stop only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned, and a newly created knowledge base is required.
+// Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then in descending order by asset ID for assets with the same upload time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. An overwrite upload updates it, but idempotent token replays or source deduplicate reuse keep it unchanged. It does not represent the processing time. The list index is updated asynchronously and may experience a short delay. The total count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. Paging stops only when the nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
 //
 // @param request - ListAssetsRequest
 //
@@ -12520,17 +12732,17 @@ func (client *Client) ListConnectors(workspaceId *string, request *ListConnector
 
 // Summary:
 //
-// Queries credentials in a specified workspace with paging. Filters credentials by type using credentialType, performs fuzzy matching on credential names using nameLike, specifies the maximum number of records per page using maxResults, and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
+// Performs a paged query for credentials in a specified workspace. Filters credentials by type using credentialType and by name using fuzzy match with nameLike. Specifies the maximum number of records per page using maxResults and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
 //
 // Description:
 //
-// Queries credentials in a specified workspace with paging.
+// Performs a paged query for credentials in a specified workspace.
 //
 // ### Query and paging
 //
-// Filter credentials by `apiKey` or `mcpHeader` type using `credentialType`, and perform fuzzy matching on names using `nameLike`.
+// Filters by `apiKey` or `mcpHeader` type using `credentialType`, and performs fuzzy filtering by name using `nameLike`.
 //
-// Use `maxResults` to specify the number of records per page, and use `nextToken` in the response to retrieve the next page. The returned credential content is masked. To query the details of a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
+// Uses `maxResults` to specify the number of records per page and uses `nextToken` in the response to retrieve the next page. The returned credential content is desensitized. To query the details of a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
 //
 // @param request - ListCredentialsRequest
 //
@@ -12593,17 +12805,17 @@ func (client *Client) ListCredentialsWithOptions(workspaceId *string, request *L
 
 // Summary:
 //
-// Queries credentials in a specified workspace with paging. Filters credentials by type using credentialType, performs fuzzy matching on credential names using nameLike, specifies the maximum number of records per page using maxResults, and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
+// Performs a paged query for credentials in a specified workspace. Filters credentials by type using credentialType and by name using fuzzy match with nameLike. Specifies the maximum number of records per page using maxResults and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
 //
 // Description:
 //
-// Queries credentials in a specified workspace with paging.
+// Performs a paged query for credentials in a specified workspace.
 //
 // ### Query and paging
 //
-// Filter credentials by `apiKey` or `mcpHeader` type using `credentialType`, and perform fuzzy matching on names using `nameLike`.
+// Filters by `apiKey` or `mcpHeader` type using `credentialType`, and performs fuzzy filtering by name using `nameLike`.
 //
-// Use `maxResults` to specify the number of records per page, and use `nextToken` in the response to retrieve the next page. The returned credential content is masked. To query the details of a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
+// Uses `maxResults` to specify the number of records per page and uses `nextToken` in the response to retrieve the next page. The returned credential content is desensitized. To query the details of a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
 //
 // @param request - ListCredentialsRequest
 //
@@ -12622,19 +12834,19 @@ func (client *Client) ListCredentials(workspaceId *string, request *ListCredenti
 
 // Summary:
 //
-// Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+// Performs a paging query to retrieve the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
 //
 // Description:
 //
-// Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+// Performs a paging query to retrieve the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
 //
-// ### Paging
+// ### Paging query
 //
-// If `maxResults` is omitted or set to `0`, the default value is 20 and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.
+// When using paging, if `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.
 //
 // ### Response content
 //
-// This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query code packages, image sources, version execution results, and running instance statuses.
+// This operation returns the summary for the current page and does not return the complete deployment configurations or the errors that occur when you execute the latest configurations. Use `items[].agentId` to invoke [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the code packages, image sources, version execution results, and the status of running instances.
 //
 // @param request - ListCustomAgentsRequest
 //
@@ -12685,19 +12897,19 @@ func (client *Client) ListCustomAgentsWithOptions(workspaceId *string, request *
 
 // Summary:
 //
-// Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+// Performs a paging query to retrieve the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
 //
 // Description:
 //
-// Queries the identity, deployment methods, and status summary of custom code or image agents in a workspace by using paging.
+// Performs a paging query to retrieve the identifiers, deployment methods, and status summaries of custom code or image agents in a workspace.
 //
-// ### Paging
+// ### Paging query
 //
-// If `maxResults` is omitted or set to `0`, the default value is 20 and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages exist.
+// When using paging, if `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token from the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.
 //
 // ### Response content
 //
-// This operation returns the summary for the current page. It does not return the complete deployment configurations or execution errors of the latest configurations. Use `items[].agentId` to call [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query code packages, image sources, version execution results, and running instance statuses.
+// This operation returns the summary for the current page and does not return the complete deployment configurations or the errors that occur when you execute the latest configurations. Use `items[].agentId` to invoke [GetCustomAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent) to query the code packages, image sources, version execution results, and the status of running instances.
 //
 // @param request - ListCustomAgentsRequest
 //
@@ -12816,9 +13028,9 @@ func (client *Client) ListEvents(workspaceId *string, memoryStoreName *string, r
 //
 // Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.
 //
-// ### Paging
+// ### Paging query
 //
-// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.
+// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.
 //
 // ### Response content
 //
@@ -12879,9 +13091,9 @@ func (client *Client) ListExternalAgentsWithOptions(workspaceId *string, request
 //
 // Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.
 //
-// ### Paging
+// ### Paging query
 //
-// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.
+// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.
 //
 // ### Response content
 //
@@ -12904,27 +13116,27 @@ func (client *Client) ListExternalAgents(workspaceId *string, request *ListExter
 
 // Summary:
 //
-// Performs a paging query on the departments of an identity provider.
+// Performs a paged query for the departments of an identity provider by using paging.
 //
 // Description:
 //
-// Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.
+// Performs a paged query for the list of DingTalk or Lark departments by parent department and paging. Use this operation when selecting or adjusting the user synchronization scope.
 //
 // ### Prerequisites
 //
-// The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.
+// The workspace is bound to a DingTalk or Lark identity provider. The user pool, application credentials, and address book read permissions are configured.
 //
 // ### Query methods
 //
-// - Omit `parentDepartmentId` to query the root level. Pass a department ID to query its direct child departments.
+// - Omit parentDepartmentId to query the root level, or specify a department ID to query its direct child departments.
 //
-// - `hasChildren` indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.
+// - hasChildren indicates whether a department can be expanded. After expanding a department, use its ID to query the next level.
 //
-// - `nextToken` is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.
+// - nextToken is used to retrieve the next page under the same parent department. An empty string indicates that no subsequent pages exist.
 //
 // ### Total count and pagination
 //
-// This operation does not calculate the total number of departments. Currently, `totalCount` returns JSON `null`, which does not mean the number of departments is 0. Use `nextToken` to determine whether to continue pagination.
+// This operation does not calculate the total number of departments. totalCount currently returns JSON null, which does not mean the department count is 0. Use nextToken to determine whether to continue pagination.
 //
 // ### Request example
 //
@@ -12936,7 +13148,7 @@ func (client *Client) ListExternalAgents(workspaceId *string, request *ListExter
 //
 // ### Response example
 //
-// The following shows the response structure of an empty directory page. `totalCount` retains the `null` value actually returned by the operation.
+// The following example shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.
 //
 // ```json
 //
@@ -12966,7 +13178,7 @@ func (client *Client) ListExternalAgents(workspaceId *string, request *ListExter
 //
 // ### What to do next
 //
-// After selecting the departments to be synchronized, save the synchronization scope by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate synchronization as needed.
+// After selecting the departments to synchronize, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the synchronization scope, and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate the synchronization as needed.
 //
 // @param request - ListIdentityProviderDepartmentsRequest
 //
@@ -13021,27 +13233,27 @@ func (client *Client) ListIdentityProviderDepartmentsWithOptions(workspaceId *st
 
 // Summary:
 //
-// Performs a paging query on the departments of an identity provider.
+// Performs a paged query for the departments of an identity provider by using paging.
 //
 // Description:
 //
-// Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.
+// Performs a paged query for the list of DingTalk or Lark departments by parent department and paging. Use this operation when selecting or adjusting the user synchronization scope.
 //
 // ### Prerequisites
 //
-// The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.
+// The workspace is bound to a DingTalk or Lark identity provider. The user pool, application credentials, and address book read permissions are configured.
 //
 // ### Query methods
 //
-// - Omit `parentDepartmentId` to query the root level. Pass a department ID to query its direct child departments.
+// - Omit parentDepartmentId to query the root level, or specify a department ID to query its direct child departments.
 //
-// - `hasChildren` indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.
+// - hasChildren indicates whether a department can be expanded. After expanding a department, use its ID to query the next level.
 //
-// - `nextToken` is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.
+// - nextToken is used to retrieve the next page under the same parent department. An empty string indicates that no subsequent pages exist.
 //
 // ### Total count and pagination
 //
-// This operation does not calculate the total number of departments. Currently, `totalCount` returns JSON `null`, which does not mean the number of departments is 0. Use `nextToken` to determine whether to continue pagination.
+// This operation does not calculate the total number of departments. totalCount currently returns JSON null, which does not mean the department count is 0. Use nextToken to determine whether to continue pagination.
 //
 // ### Request example
 //
@@ -13053,7 +13265,7 @@ func (client *Client) ListIdentityProviderDepartmentsWithOptions(workspaceId *st
 //
 // ### Response example
 //
-// The following shows the response structure of an empty directory page. `totalCount` retains the `null` value actually returned by the operation.
+// The following example shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.
 //
 // ```json
 //
@@ -13083,7 +13295,7 @@ func (client *Client) ListIdentityProviderDepartmentsWithOptions(workspaceId *st
 //
 // ### What to do next
 //
-// After selecting the departments to be synchronized, save the synchronization scope by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate synchronization as needed.
+// After selecting the departments to synchronize, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the synchronization scope, and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to initiate the synchronization as needed.
 //
 // @param request - ListIdentityProviderDepartmentsRequest
 //
@@ -13102,27 +13314,27 @@ func (client *Client) ListIdentityProviderDepartments(workspaceId *string, ident
 
 // Summary:
 //
-// Queries the complete summary list of up to two SCIM credentials in a shared user pool. Plaintext tokens are not returned, and pagination is not supported.
+// Queries the complete summary list of up to two SCIM credentials in a shared user pool. The plaintext token is not returned and pagination is not supported.
 //
 // Description:
 //
-// Queries the list of SCIM access credentials to check which tokens are still valid, when they expire, and to select credentials for revocation.
+// Queries the list of SCIM access credentials to check which tokens are still valid, when they expire, and to select credentials that need to be revoked.
 //
-// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to the user pool. This operation returns credential summaries, including the credential ID, status, creation time, and expiration time. Plaintext tokens are returned only upon creation.
+// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to the user pool. This operation returns credential summaries, including the credential ID, status, creation time, and expiration time. The plaintext token is only returned upon creation.
 //
 // ### How to use the query results
 //
-// - Credentials with the `Enabled` status that have not expired can continue to be used.
+// - Credentials with the Enabled status that have not expired can continue to be used.
 //
 // - To obtain a new token, call [CreateIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential).
 //
-// - To revoke a token, pass the target `credentialId` to [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential).
+// - To revoke a token, pass the target credentialId to [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential).
 //
-// A single user pool can retain up to two SCIM credentials. The list may include expired or disabled credentials. Clean up unused credentials before creating a new token.
+// A single user pool can retain up to two SCIM credentials. The list may contain expired or disabled credentials. Clean up unused credentials before creating a new token.
 //
 // ### Return method
 //
-// This operation returns the complete array of credentials at once without using pagination parameters. If no credentials exist, the following response is returned:
+// This operation returns the complete array of credentials at once without using pagination parameters. If no credentials exist, the following is returned:
 //
 // ```json
 //
@@ -13169,27 +13381,27 @@ func (client *Client) ListIdentityProviderSCIMCredentialsWithOptions(workspaceId
 
 // Summary:
 //
-// Queries the complete summary list of up to two SCIM credentials in a shared user pool. Plaintext tokens are not returned, and pagination is not supported.
+// Queries the complete summary list of up to two SCIM credentials in a shared user pool. The plaintext token is not returned and pagination is not supported.
 //
 // Description:
 //
-// Queries the list of SCIM access credentials to check which tokens are still valid, when they expire, and to select credentials for revocation.
+// Queries the list of SCIM access credentials to check which tokens are still valid, when they expire, and to select credentials that need to be revoked.
 //
-// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to the user pool. This operation returns credential summaries, including the credential ID, status, creation time, and expiration time. Plaintext tokens are returned only upon creation.
+// SCIM tokens are used to authorize enterprise identity systems to send user provisioning requests to the user pool. This operation returns credential summaries, including the credential ID, status, creation time, and expiration time. The plaintext token is only returned upon creation.
 //
 // ### How to use the query results
 //
-// - Credentials with the `Enabled` status that have not expired can continue to be used.
+// - Credentials with the Enabled status that have not expired can continue to be used.
 //
 // - To obtain a new token, call [CreateIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential).
 //
-// - To revoke a token, pass the target `credentialId` to [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential).
+// - To revoke a token, pass the target credentialId to [DeleteIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/DeleteIdentityProviderSCIMCredential).
 //
-// A single user pool can retain up to two SCIM credentials. The list may include expired or disabled credentials. Clean up unused credentials before creating a new token.
+// A single user pool can retain up to two SCIM credentials. The list may contain expired or disabled credentials. Clean up unused credentials before creating a new token.
 //
 // ### Return method
 //
-// This operation returns the complete array of credentials at once without using pagination parameters. If no credentials exist, the following response is returned:
+// This operation returns the complete array of credentials at once without using pagination parameters. If no credentials exist, the following is returned:
 //
 // ```json
 //
@@ -13470,11 +13682,11 @@ func (client *Client) ListImageCaches(request *ListImageCachesRequest) (_result 
 
 // Summary:
 //
-// Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+// Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion operations and identify the causes of failures.
 //
 // Description:
 //
-// Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+// Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion operations and identify the causes of failures.
 //
 // @param request - ListKnowledgeBasesRequest
 //
@@ -13525,11 +13737,11 @@ func (client *Client) ListKnowledgeBasesWithOptions(workspaceId *string, request
 
 // Summary:
 //
-// Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+// Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion operations and identify the causes of failures.
 //
 // Description:
 //
-// Queries knowledge bases in a specified workspace of the current tenant by using paging. Each item returns the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion and identify the causes of failures.
+// Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion operations and identify the causes of failures.
 //
 // @param request - ListKnowledgeBasesRequest
 //
@@ -13548,15 +13760,15 @@ func (client *Client) ListKnowledgeBases(workspaceId *string, request *ListKnowl
 
 // Summary:
 //
-// Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.
+// Queries the identity, Harness, configuration version, and status summary of managed Harness agents in a workspace by using paging.
 //
 // Description:
 //
-// Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.
+// Queries the identity, Harness, configuration version, and status summary of managed Harness agents in a workspace by using paging.
 //
-// ### Paging
+// ### Paged query
 //
-// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.
+// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.
 //
 // ### Response content
 //
@@ -13611,15 +13823,15 @@ func (client *Client) ListManagedAgentsWithOptions(workspaceId *string, request 
 
 // Summary:
 //
-// Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.
+// Queries the identity, Harness, configuration version, and status summary of managed Harness agents in a workspace by using paging.
 //
 // Description:
 //
-// Performs a paging query to retrieve the identity, harness, configuration version, and status summary of managed Harness agents in a workspace.
+// Queries the identity, Harness, configuration version, and status summary of managed Harness agents in a workspace by using paging.
 //
-// ### Paging
+// ### Paged query
 //
-// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that there are no more pages.
+// If `maxResults` is omitted or set to `0`, the default value is 20, and the maximum value is 100. Omit `nextToken` in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.
 //
 // ### Response content
 //
@@ -14108,11 +14320,11 @@ func (client *Client) ListMemories(workspaceId *string, memoryStoreName *string,
 
 // Summary:
 //
-// Performs a paged query of the extraction rules in a memory store. Supports paging, filtering by name and enabled status, and returns the rule configurations.
+// Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.
 //
 // Description:
 //
-// Performs a paged query of the extraction rules in a memory store. Supports paging, filtering by name and enabled status, and returns the rule configurations.
+// Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.
 //
 // @param request - ListMemoryRulesRequest
 //
@@ -14171,11 +14383,11 @@ func (client *Client) ListMemoryRulesWithOptions(workspaceId *string, memoryStor
 
 // Summary:
 //
-// Performs a paged query of the extraction rules in a memory store. Supports paging, filtering by name and enabled status, and returns the rule configurations.
+// Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.
 //
 // Description:
 //
-// Performs a paged query of the extraction rules in a memory store. Supports paging, filtering by name and enabled status, and returns the rule configurations.
+// Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.
 //
 // @param request - ListMemoryRulesRequest
 //
@@ -14382,7 +14594,7 @@ func (client *Client) ListMemorySessions(workspaceId *string, memoryStoreName *s
 //
 // Description:
 //
-// Queries long-term memory stores (MemoryStores) in a workspace by using paging to select or manage memory stores.
+// Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.
 //
 // @param request - ListMemoryStoresRequest
 //
@@ -14437,7 +14649,7 @@ func (client *Client) ListMemoryStoresWithOptions(workspaceId *string, request *
 //
 // Description:
 //
-// Queries long-term memory stores (MemoryStores) in a workspace by using paging to select or manage memory stores.
+// Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.
 //
 // @param request - ListMemoryStoresRequest
 //
@@ -14456,11 +14668,11 @@ func (client *Client) ListMemoryStores(workspaceId *string, request *ListMemoryS
 
 // Summary:
 //
-// Performs a paged query for memory extraction nodes of a specified rule. The ruleId parameter is required. You can further filter the nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned. Paging is supported.
+// Performs a paging query on memory extraction nodes for a specified rule. The ruleId parameter is required. You can further filter nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned.
 //
 // Description:
 //
-// Performs a paged query for memory extraction nodes of a specified rule. The ruleId parameter is required. You can further filter the nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned. Paging is supported.
+// Performs a paging query on memory extraction nodes for a specified rule. The ruleId parameter is required. You can further filter nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned.
 //
 // @param request - ListMemoryTasksRequest
 //
@@ -14519,11 +14731,11 @@ func (client *Client) ListMemoryTasksWithOptions(workspaceId *string, memoryStor
 
 // Summary:
 //
-// Performs a paged query for memory extraction nodes of a specified rule. The ruleId parameter is required. You can further filter the nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned. Paging is supported.
+// Performs a paging query on memory extraction nodes for a specified rule. The ruleId parameter is required. You can further filter nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned.
 //
 // Description:
 //
-// Performs a paged query for memory extraction nodes of a specified rule. The ruleId parameter is required. You can further filter the nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned. Paging is supported.
+// Performs a paging query on memory extraction nodes for a specified rule. The ruleId parameter is required. You can further filter nodes by status. If the specified rule does not exist or is deleted, a success response with an empty list is returned.
 //
 // @param request - ListMemoryTasksRequest
 //
@@ -14542,15 +14754,15 @@ func (client *Client) ListMemoryTasks(workspaceId *string, memoryStoreName *stri
 
 // Summary:
 //
-// Queries model connections in a specified workspace by using paging, and supports filtering by name, provider type, and invocation protocol.
+// Performs a paged query for model connections in a specified workspace, supporting paging and filtering by name, provider type, and invoke protocol.
 //
 // Description:
 //
-// Queries model connections in a workspace by using paging to view configured model services.
+// Performs a paged query for model connections in a workspace to view configured model services with paging support.
 //
 // - Use `Name` to filter by name and `SearchType` to specify exact match or fuzzy match.
 //
-// - You can filter by model provider type and invocation protocol.
+// - You can filter by model provider type and invoke protocol.
 //
 // @param request - ListModelConnectionsRequest
 //
@@ -14621,15 +14833,15 @@ func (client *Client) ListModelConnectionsWithOptions(workspaceId *string, reque
 
 // Summary:
 //
-// Queries model connections in a specified workspace by using paging, and supports filtering by name, provider type, and invocation protocol.
+// Performs a paged query for model connections in a specified workspace, supporting paging and filtering by name, provider type, and invoke protocol.
 //
 // Description:
 //
-// Queries model connections in a workspace by using paging to view configured model services.
+// Performs a paged query for model connections in a workspace to view configured model services with paging support.
 //
 // - Use `Name` to filter by name and `SearchType` to specify exact match or fuzzy match.
 //
-// - You can filter by model provider type and invocation protocol.
+// - You can filter by model provider type and invoke protocol.
 //
 // @param request - ListModelConnectionsRequest
 //
@@ -14648,11 +14860,11 @@ func (client *Client) ListModelConnections(workspaceId *string, request *ListMod
 
 // Summary:
 //
-// Performs a paged query for models in a specified workspace and supports filtering by model connection and model name during paging.
+// Queries models in a specified workspace by using paging and supports filtering by model connection and model name.
 //
 // Description:
 //
-// Performs a paged query for models in a specified workspace and supports filtering by model connection and model name during paging.
+// Queries models in a specified workspace by using paging and supports filtering by model connection and model name.
 //
 // @param request - ListModelsRequest
 //
@@ -14711,11 +14923,11 @@ func (client *Client) ListModelsWithOptions(workspaceId *string, request *ListMo
 
 // Summary:
 //
-// Performs a paged query for models in a specified workspace and supports filtering by model connection and model name during paging.
+// Queries models in a specified workspace by using paging and supports filtering by model connection and model name.
 //
 // Description:
 //
-// Performs a paged query for models in a specified workspace and supports filtering by model connection and model name during paging.
+// Queries models in a specified workspace by using paging and supports filtering by model connection and model name.
 //
 // @param request - ListModelsRequest
 //
@@ -14738,7 +14950,7 @@ func (client *Client) ListModels(workspaceId *string, request *ListModelsRequest
 //
 // Description:
 //
-// Performs a paged query of access rules by resource, using paging to check existing rules and their sources.
+// Performs a paging query of access rules by resource to check existing rules and their sources.
 //
 // @param request - ListPermissionRulesRequest
 //
@@ -14821,7 +15033,7 @@ func (client *Client) ListPermissionRulesWithOptions(workspaceId *string, reques
 //
 // Description:
 //
-// Performs a paged query of access rules by resource, using paging to check existing rules and their sources.
+// Performs a paging query of access rules by resource to check existing rules and their sources.
 //
 // @param request - ListPermissionRulesRequest
 //
@@ -14976,7 +15188,85 @@ func (client *Client) ListPredefinedModels(providerType *string, request *ListPr
 
 // Summary:
 //
-// Performs a paging query to retrieve the current active sessions and their sources in a specified agent instance.
+// Lists the protected knowledge base assets.
+//
+// Description:
+//
+// Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.
+//
+// @param request - ListProtectedKnowledgeBaseAssetsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListProtectedKnowledgeBaseAssetsResponse
+func (client *Client) ListProtectedKnowledgeBaseAssetsWithOptions(workspaceId *string, knowledgeBaseId *string, request *ListProtectedKnowledgeBaseAssetsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListProtectedKnowledgeBaseAssetsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListProtectedKnowledgeBaseAssets"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/protected-assets"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListProtectedKnowledgeBaseAssetsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the protected knowledge base assets.
+//
+// Description:
+//
+// Paginates by original asset ID. Verifies the customer key and current authorization before returning results. Returns the registration and processing status of the original assets and indicates whether published results are available.
+//
+// @param request - ListProtectedKnowledgeBaseAssetsRequest
+//
+// @return ListProtectedKnowledgeBaseAssetsResponse
+func (client *Client) ListProtectedKnowledgeBaseAssets(workspaceId *string, knowledgeBaseId *string, request *ListProtectedKnowledgeBaseAssetsRequest) (_result *ListProtectedKnowledgeBaseAssetsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListProtectedKnowledgeBaseAssetsResponse{}
+	_body, _err := client.ListProtectedKnowledgeBaseAssetsWithOptions(workspaceId, knowledgeBaseId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the current active sessions and their sources in a specified agent instance by using paging.
 //
 // Description:
 //
@@ -14984,15 +15274,15 @@ func (client *Client) ListPredefinedModels(providerType *string, request *ListPr
 //
 // ### Query scope
 //
-// Locates the instance by using `workspaceId`, `agentId`, and `sandboxId`. You can obtain the `sandboxId` from [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes). This operation queries the current active sessions.
+// Locates the instance by using workspaceId, agentId, and sandboxId. You can obtain the sandboxId from [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes). This operation queries the current active sessions.
 //
 // ### Pagination
 //
-// The default value of `maxResults` is 20. Valid values: 1 to 100. Omit `nextToken` in the first request. For subsequent requests, use the returned token as is, and keep the workspace, agent, instance, and page size unchanged. An empty token indicates that no more pages are available.
+// The default value of maxResults is 20. Valid values: 1 to 100. Omit nextToken in the first request. For subsequent requests, use the returned token as is and keep the workspace, agent, instance, and page size unchanged. An empty token indicates that no more pages are available.
 //
 // ### Session sources
 //
-// The source can be `API`, `CONSOLE_DEBUG`, `EXTERNAL_CHANNEL`, or `UNKNOWN`. For external channels, the channel type is additionally returned. If no source information is provided, `UNKNOWN` is returned.
+// The source can be API, CONSOLE_DEBUG, EXTERNAL_CHANNEL, or UNKNOWN. For external channels, the channel type is also returned. If no source information is provided, UNKNOWN is returned.
 //
 // @param request - ListSandboxSessionsRequest
 //
@@ -15047,7 +15337,7 @@ func (client *Client) ListSandboxSessionsWithOptions(workspaceId *string, agentI
 
 // Summary:
 //
-// Performs a paging query to retrieve the current active sessions and their sources in a specified agent instance.
+// Queries the current active sessions and their sources in a specified agent instance by using paging.
 //
 // Description:
 //
@@ -15055,15 +15345,15 @@ func (client *Client) ListSandboxSessionsWithOptions(workspaceId *string, agentI
 //
 // ### Query scope
 //
-// Locates the instance by using `workspaceId`, `agentId`, and `sandboxId`. You can obtain the `sandboxId` from [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes). This operation queries the current active sessions.
+// Locates the instance by using workspaceId, agentId, and sandboxId. You can obtain the sandboxId from [ListSandboxes](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes). This operation queries the current active sessions.
 //
 // ### Pagination
 //
-// The default value of `maxResults` is 20. Valid values: 1 to 100. Omit `nextToken` in the first request. For subsequent requests, use the returned token as is, and keep the workspace, agent, instance, and page size unchanged. An empty token indicates that no more pages are available.
+// The default value of maxResults is 20. Valid values: 1 to 100. Omit nextToken in the first request. For subsequent requests, use the returned token as is and keep the workspace, agent, instance, and page size unchanged. An empty token indicates that no more pages are available.
 //
 // ### Session sources
 //
-// The source can be `API`, `CONSOLE_DEBUG`, `EXTERNAL_CHANNEL`, or `UNKNOWN`. For external channels, the channel type is additionally returned. If no source information is provided, `UNKNOWN` is returned.
+// The source can be API, CONSOLE_DEBUG, EXTERNAL_CHANNEL, or UNKNOWN. For external channels, the channel type is also returned. If no source information is provided, UNKNOWN is returned.
 //
 // @param request - ListSandboxSessionsRequest
 //
@@ -15082,7 +15372,7 @@ func (client *Client) ListSandboxSessions(workspaceId *string, agentId *string, 
 
 // Summary:
 //
-// Performs a paging query on the running instances of an agent and supports filtering by sandbox ID and current valid session ID fragments.
+// Performs a paging query on the running instances of an agent, and supports filtering by Sandbox ID and current valid session ID fragments.
 //
 // Description:
 //
@@ -15090,13 +15380,15 @@ func (client *Client) ListSandboxSessions(workspaceId *string, agentId *string, 
 //
 // ### Filter instances
 //
-// `searchText` matches sandbox ID fragments, and `sessionId` matches current valid session ID fragments. Both are case-insensitive. If both are submitted, they are combined for filtering.
+// searchText matches Sandbox ID fragments, and sessionId matches current valid session ID fragments. Both are case-insensitive. If both are submitted at the same time, they are combined for filtering.
 //
 // ### Pagination and status
 //
-// The default value of `maxResults` is 20, and the valid values are 1 to 100. Omit `nextToken` for the first request. For subsequent requests, use the response token as is, and keep `workspaceId`, `agentId`, filter conditions, and `maxResults` unchanged. An empty token indicates that the query is complete.
+// The default value of maxResults is 20, and the valid values are 1 to 100. Omit nextToken for the first request. For subsequent requests, use the response token as is, and keep workspaceId, agentId, filter conditions, and maxResults unchanged. An empty token indicates that the query is complete.
 //
-// `phase` indicates the instance phase, `activeSessionCount` indicates the number of current active sessions, and `maxConcurrentSessions` indicates the configured concurrency limit for a single instance. You can query the active sessions of an instance by calling [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions).
+// phase indicates the instance phase, activeSessionCount indicates the number of current active sessions, and maxConcurrentSessions indicates the configured concurrency limit for a single instance. You can query the active sessions of an instance by calling ListSandboxSessions.
+//
+// [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions)
 //
 // @param request - ListSandboxesRequest
 //
@@ -15159,7 +15451,7 @@ func (client *Client) ListSandboxesWithOptions(workspaceId *string, agentId *str
 
 // Summary:
 //
-// Performs a paging query on the running instances of an agent and supports filtering by sandbox ID and current valid session ID fragments.
+// Performs a paging query on the running instances of an agent, and supports filtering by Sandbox ID and current valid session ID fragments.
 //
 // Description:
 //
@@ -15167,13 +15459,15 @@ func (client *Client) ListSandboxesWithOptions(workspaceId *string, agentId *str
 //
 // ### Filter instances
 //
-// `searchText` matches sandbox ID fragments, and `sessionId` matches current valid session ID fragments. Both are case-insensitive. If both are submitted, they are combined for filtering.
+// searchText matches Sandbox ID fragments, and sessionId matches current valid session ID fragments. Both are case-insensitive. If both are submitted at the same time, they are combined for filtering.
 //
 // ### Pagination and status
 //
-// The default value of `maxResults` is 20, and the valid values are 1 to 100. Omit `nextToken` for the first request. For subsequent requests, use the response token as is, and keep `workspaceId`, `agentId`, filter conditions, and `maxResults` unchanged. An empty token indicates that the query is complete.
+// The default value of maxResults is 20, and the valid values are 1 to 100. Omit nextToken for the first request. For subsequent requests, use the response token as is, and keep workspaceId, agentId, filter conditions, and maxResults unchanged. An empty token indicates that the query is complete.
 //
-// `phase` indicates the instance phase, `activeSessionCount` indicates the number of current active sessions, and `maxConcurrentSessions` indicates the configured concurrency limit for a single instance. You can query the active sessions of an instance by calling [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions).
+// phase indicates the instance phase, activeSessionCount indicates the number of current active sessions, and maxConcurrentSessions indicates the configured concurrency limit for a single instance. You can query the active sessions of an instance by calling ListSandboxSessions.
+//
+// [ListSandboxSessions](https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions)
 //
 // @param request - ListSandboxesRequest
 //
@@ -15192,17 +15486,17 @@ func (client *Client) ListSandboxes(workspaceId *string, agentId *string, reques
 
 // Summary:
 //
-// Performs a paging query of service endpoints in a specified workspace and supports filtering by target type, agent, collaboration component, and status.
+// Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.
 //
 // Description:
 //
-// Performs a paging query of service endpoints in a workspace to find the access endpoints of agents or collaboration components.
+// Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.
 //
-// - Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter the results.
+// - Use `targetType`, `agentId`, `agentVersion`, `resourceBindingId`, `collaborationComponent`, and `status` to filter results.
 //
-// - Use maxResults to set the page size. If this parameter is not specified, the default value is 20.
+// - Use `maxResults` to specify the Settings for the number of items per page. If omitted, the default value is 20.
 //
-// - Use the returned nextToken to query the next page.
+// - Use the returned `nextToken` to continue paging and query the next page.
 //
 // @param request - ListServiceEndpointsRequest
 //
@@ -15277,17 +15571,17 @@ func (client *Client) ListServiceEndpointsWithOptions(workspaceId *string, reque
 
 // Summary:
 //
-// Performs a paging query of service endpoints in a specified workspace and supports filtering by target type, agent, collaboration component, and status.
+// Performs a paged query of service endpoints in a specified workspace. This paging operation supports filtering by target type, agent, collaboration component, and status.
 //
 // Description:
 //
-// Performs a paging query of service endpoints in a workspace to find the access endpoints of agents or collaboration components.
+// Performs a paged query of service endpoints in a workspace. This paging operation helps find access entries for agents or collaboration components.
 //
-// - Use targetType, agentId, agentVersion, resourceBindingId, collaborationComponent, and status to filter the results.
+// - Use `targetType`, `agentId`, `agentVersion`, `resourceBindingId`, `collaborationComponent`, and `status` to filter results.
 //
-// - Use maxResults to set the page size. If this parameter is not specified, the default value is 20.
+// - Use `maxResults` to specify the Settings for the number of items per page. If omitted, the default value is 20.
 //
-// - Use the returned nextToken to query the next page.
+// - Use the returned `nextToken` to continue paging and query the next page.
 //
 // @param request - ListServiceEndpointsRequest
 //
@@ -15400,11 +15694,11 @@ func (client *Client) ListSkillReferences(workspaceId *string, skillName *string
 
 // Summary:
 //
-// Performs a paged query for skills in a specified workspace and returns the basic information, version status, and paging information of the skills.
+// Performs a paged query for skills in a specified workspace and returns the basic information, version statuses, and paging information of the skills.
 //
 // Description:
 //
-// Performs a paged query for skills in a specified workspace and returns the basic information, version status, and paging information of the skills.
+// Performs a paged query for skills in a specified workspace and returns the basic information, version statuses, and paging information of the skills.
 //
 // @param request - ListSkillsRequest
 //
@@ -15483,11 +15777,11 @@ func (client *Client) ListSkillsWithOptions(workspaceId *string, request *ListSk
 
 // Summary:
 //
-// Performs a paged query for skills in a specified workspace and returns the basic information, version status, and paging information of the skills.
+// Performs a paged query for skills in a specified workspace and returns the basic information, version statuses, and paging information of the skills.
 //
 // Description:
 //
-// Performs a paged query for skills in a specified workspace and returns the basic information, version status, and paging information of the skills.
+// Performs a paged query for skills in a specified workspace and returns the basic information, version statuses, and paging information of the skills.
 //
 // @param request - ListSkillsRequest
 //
@@ -15506,11 +15800,11 @@ func (client *Client) ListSkills(workspaceId *string, request *ListSkillsRequest
 
 // Summary:
 //
-// Queries teams in a specified workspace with paging. You can use nameLike to filter teams by fuzzy match on the team name, maxResults to specify the maximum number of records per page, and nextToken to obtain the next page. If maxResults is not specified, the server returns 10 records by default. The member information in the list includes only the member identifier, name, and team role.
+// Performs a paging query for teams in a specified workspace. You can use nameLike to filter teams by fuzzy matching the team name, maxResults to specify the maximum number of records per page, and nextToken to retrieve the next page. If maxResults is not specified, the server returns 10 records by default. The member information in the list includes only the member identity, name, and team role.
 //
 // Description:
 //
-// Queries teams in a specified workspace with paging.
+// Performs a paging query for teams in a specified workspace.
 //
 // @param request - ListTeamsRequest
 //
@@ -15565,11 +15859,11 @@ func (client *Client) ListTeamsWithOptions(workspaceId *string, request *ListTea
 
 // Summary:
 //
-// Queries teams in a specified workspace with paging. You can use nameLike to filter teams by fuzzy match on the team name, maxResults to specify the maximum number of records per page, and nextToken to obtain the next page. If maxResults is not specified, the server returns 10 records by default. The member information in the list includes only the member identifier, name, and team role.
+// Performs a paging query for teams in a specified workspace. You can use nameLike to filter teams by fuzzy matching the team name, maxResults to specify the maximum number of records per page, and nextToken to retrieve the next page. If maxResults is not specified, the server returns 10 records by default. The member information in the list includes only the member identity, name, and team role.
 //
 // Description:
 //
-// Queries teams in a specified workspace with paging.
+// Performs a paging query for teams in a specified workspace.
 //
 // @param request - ListTeamsRequest
 //
@@ -15588,7 +15882,7 @@ func (client *Client) ListTeams(workspaceId *string, request *ListTeamsRequest) 
 
 // Summary:
 //
-// Performs a paged query for users in a specified workspace. You can use nameLike to filter users by fuzzy match on the username, maxResults to specify the maximum number of records per page, and nextToken to retrieve the next page during paging. If maxResults is not specified, the server returns 10 records by default.
+// Performs a paging query for users in a specified workspace. You can use nameLike to filter users by fuzzy matching the username, maxResults to specify the maximum number of records per page, and nextToken to retrieve the next page. If maxResults is not specified, the server returns 10 records by default.
 //
 // Description:
 //
@@ -15655,7 +15949,7 @@ func (client *Client) ListUsersWithOptions(workspaceId *string, request *ListUse
 
 // Summary:
 //
-// Performs a paged query for users in a specified workspace. You can use nameLike to filter users by fuzzy match on the username, maxResults to specify the maximum number of records per page, and nextToken to retrieve the next page during paging. If maxResults is not specified, the server returns 10 records by default.
+// Performs a paging query for users in a specified workspace. You can use nameLike to filter users by fuzzy matching the username, maxResults to specify the maximum number of records per page, and nextToken to retrieve the next page. If maxResults is not specified, the server returns 10 records by default.
 //
 // Description:
 //
@@ -15838,19 +16132,19 @@ func (client *Client) ListWorkspaceCrossAccountAcrConfigs(workspaceId *string, r
 
 // Summary:
 //
-// Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
+// Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
 //
 // Description:
 //
-// Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+// Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.
 //
 // - Use `nameLike` to filter workspaces by name using fuzzy match.
 //
-// - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+// - Use `maxResults` to specify the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
 //
-// - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+// - Use `nextToken` to query the next page in the paging sequence, or use `skip` to skip a specified number of workspaces.
 //
-// The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
+// The list is sorted by creation order. By default, deleted (`Deleted`) workspaces are not returned.
 //
 // @param request - ListWorkspacesRequest
 //
@@ -15909,19 +16203,19 @@ func (client *Client) ListWorkspacesWithOptions(request *ListWorkspacesRequest, 
 
 // Summary:
 //
-// Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.
+// Performs a paged query for the workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.
 //
 // Description:
 //
-// Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.
+// Performs a paged query for the workspaces accessible to the current account for workspace selection or workspace overview.
 //
 // - Use `nameLike` to filter workspaces by name using fuzzy match.
 //
-// - Use `maxResults` to set the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
+// - Use `maxResults` to specify the Settings for the number of entries per page. If this parameter is omitted or set to `0`, the default value is 20.
 //
-// - Use `nextToken` to query the next page, or use `skip` to skip a specified number of workspaces.
+// - Use `nextToken` to query the next page in the paging sequence, or use `skip` to skip a specified number of workspaces.
 //
-// The list is sorted by creation time. By default, deleted workspaces with the `Deleted` status are not returned.
+// The list is sorted by creation order. By default, deleted (`Deleted`) workspaces are not returned.
 //
 // @param request - ListWorkspacesRequest
 //
@@ -16184,31 +16478,31 @@ func (client *Client) PrecheckSkillUploadViaOss(workspaceId *string, request *Pr
 
 // Summary:
 //
-// Prepares the SCIM receiving configuration and returns the provisioning URL and credential summary. Issues a token if no available credentials exist and returns the plaintext only in the current response without automatically enabling user synchronization in AgentCore.
+// Prepares the SCIM receiving configuration and returns the provisioning URL and credential summary. Issues a token if no available credentials exist and returns the plaintext only in the current response, without automatically enabling AgentCore user synchronization.
 //
 // Description:
 //
-// Prepares the receiving endpoint and access token for integrating SCIM user synchronization with an enterprise identity system. The enterprise identity system uses this information to provision users to the shared user pool of AgentCore.
+// Prepares the receiving endpoint and access token for integrating an enterprise identity system with SCIM user synchronization. The enterprise identity system uses this information to provision users to the shared user pool of AgentCore.
 //
-// SCIM is a user provisioning protocol. The enterprise identity system first sends users to the receiving endpoint, and then AgentCore synchronizes the users from the user pool to the workspace.
+// SCIM is a user provisioning protocol. The enterprise identity system sends users to the receiving endpoint first, and then AgentCore synchronizes the users from the user pool to the workspace.
 //
 // ### Before you begin
 //
-// A `CustomSSO` binding has been created by calling [CreateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProvider), and the shared user pool is ready. SCIM integration can be performed independently of SAML logon configuration.
+// A `CustomSSO` binding has been created by calling [CreateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProvider), and the shared user pool is ready. SCIM integration can be performed independently of the SAML logon configuration.
 //
 // ### What this operation prepares
 //
-// This operation enables the SCIM receiving endpoint and returns the receiving URL and credential summary:
+// This operation enables the SCIM receiving endpoint and returns the receiving URL and 
 //
 // | Current credential status | Return result |
 //
 // | --- | --- |
 //
-// | An unexpired credential with the status of `Enabled` already exists | Reuses the existing credential. The `token` field returns an empty string `""`. Use the previously saved token. |
+// | Valid credentials that are not expired and have the status of `Enabled` exist | Reuses the existing credentials. The `token` field returns an empty string `""`. Use the previously saved token. |
 //
 // | No available credentials exist | Creates a new credential. The `token` field returns the plaintext of the new token, which is returned only in the current response. |
 //
-// The plaintext of an existing token cannot be queried again. If the token is lost, you can create a new token by calling [CreateIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential). A single user pool can retain a maximum of two credentials. When the limit is reached, you must delete unused credentials first.
+// The plaintext of an existing token cannot be queried again. If the token is lost, you can create a new token by calling [CreateIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential). A single user pool can retain a maximum of two credentials. If the limit is reached, you must delete unused credentials first.
 //
 // ### What to do next
 //
@@ -16257,17 +16551,17 @@ func (client *Client) PrepareIdentityProviderSCIMWithOptions(workspaceId *string
 
 // Summary:
 //
-// Prepares the SCIM receiving configuration and returns the provisioning URL and credential summary. Issues a token if no available credentials exist and returns the plaintext only in the current response without automatically enabling user synchronization in AgentCore.
+// Prepares the SCIM receiving configuration and returns the provisioning URL and credential summary. Issues a token if no available credentials exist and returns the plaintext only in the current response, without automatically enabling AgentCore user synchronization.
 //
 // Description:
 //
-// Prepares the receiving endpoint and access token for integrating SCIM user synchronization with an enterprise identity system. The enterprise identity system uses this information to provision users to the shared user pool of AgentCore.
+// Prepares the receiving endpoint and access token for integrating an enterprise identity system with SCIM user synchronization. The enterprise identity system uses this information to provision users to the shared user pool of AgentCore.
 //
-// SCIM is a user provisioning protocol. The enterprise identity system first sends users to the receiving endpoint, and then AgentCore synchronizes the users from the user pool to the workspace.
+// SCIM is a user provisioning protocol. The enterprise identity system sends users to the receiving endpoint first, and then AgentCore synchronizes the users from the user pool to the workspace.
 //
 // ### Before you begin
 //
-// A `CustomSSO` binding has been created by calling [CreateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProvider), and the shared user pool is ready. SCIM integration can be performed independently of SAML logon configuration.
+// A `CustomSSO` binding has been created by calling [CreateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProvider), and the shared user pool is ready. SCIM integration can be performed independently of the SAML logon configuration.
 //
 // ### What this operation prepares
 //
@@ -16277,11 +16571,11 @@ func (client *Client) PrepareIdentityProviderSCIMWithOptions(workspaceId *string
 //
 // | --- | --- |
 //
-// | An unexpired credential with the status of `Enabled` already exists | Reuses the existing credential. The `token` field returns an empty string `""`. Use the previously saved token. |
+// | Valid credentials that are not expired and have the status of `Enabled` exist | Reuses the existing credentials. The `token` field returns an empty string `""`. Use the previously saved token. |
 //
 // | No available credentials exist | Creates a new credential. The `token` field returns the plaintext of the new token, which is returned only in the current response. |
 //
-// The plaintext of an existing token cannot be queried again. If the token is lost, you can create a new token by calling [CreateIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential). A single user pool can retain a maximum of two credentials. When the limit is reached, you must delete unused credentials first.
+// The plaintext of an existing token cannot be queried again. If the token is lost, you can create a new token by calling [CreateIdentityProviderSCIMCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSCIMCredential). A single user pool can retain a maximum of two credentials. If the limit is reached, you must delete unused credentials first.
 //
 // ### What to do next
 //
@@ -16388,6 +16682,74 @@ func (client *Client) ProbeMcpOrigin(workspaceId *string, request *ProbeMcpOrigi
 
 // Summary:
 //
+// 加工受保护的知识库原件
+//
+// Description:
+//
+// 验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。
+//
+// @param request - ProcessProtectedOriginalRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ProcessProtectedOriginalResponse
+func (client *Client) ProcessProtectedOriginalWithOptions(workspaceId *string, knowledgeBaseId *string, assetId *string, request *ProcessProtectedOriginalRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ProcessProtectedOriginalResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ProcessProtectedOriginal"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/original/process"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ProcessProtectedOriginalResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 加工受保护的知识库原件
+//
+// Description:
+//
+// 验证用钥后按已保存原件派发受保护加工。任务异步执行；查询资产的 publishedResultAvailable 确认结果已发布。
+//
+// @param request - ProcessProtectedOriginalRequest
+//
+// @return ProcessProtectedOriginalResponse
+func (client *Client) ProcessProtectedOriginal(workspaceId *string, knowledgeBaseId *string, assetId *string, request *ProcessProtectedOriginalRequest) (_result *ProcessProtectedOriginalResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ProcessProtectedOriginalResponse{}
+	_body, _err := client.ProcessProtectedOriginalWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Publishes a specified skill version and sets its status to published.
 //
 // Description:
@@ -16472,7 +16834,7 @@ func (client *Client) PublishSkillVersion(workspaceId *string, skillName *string
 //
 // Description:
 //
-// Submits a single sandbox image rebuild for a specified managed agent. Existing sessions may be interrupted. An HTTP 200 response only indicates that the request is successfully submitted and accepted. You must use the returned operationId to call GetSandboxRebuildOperation. Only an overall SUCCEEDED status indicates completion. Do not automatically resubmit the request if the query times out, returns UNKNOWN, or the result is unclear. You can specify the endpoint runtime version by using serviceEndpointId. If this parameter is omitted, the default latest runtime identity is used.
+// Submits a single sandbox image rebuild for a specified managed agent. Existing sessions may be interrupted. An HTTP 200 response only indicates that the request is accepted. You must use the returned operationId to call GetSandboxRebuildOperation. Only an overall SUCCEEDED status indicates completion. Do not automatically resubmit the request if the query times out, returns UNKNOWN, or the result is unclear. You can specify the endpoint runtime version by using serviceEndpointId. If this parameter is omitted, the default latest runtime identity is used.
 //
 // @param request - RebuildSandboxRequest
 //
@@ -16523,7 +16885,7 @@ func (client *Client) RebuildSandboxWithOptions(workspaceId *string, agentId *st
 //
 // Description:
 //
-// Submits a single sandbox image rebuild for a specified managed agent. Existing sessions may be interrupted. An HTTP 200 response only indicates that the request is successfully submitted and accepted. You must use the returned operationId to call GetSandboxRebuildOperation. Only an overall SUCCEEDED status indicates completion. Do not automatically resubmit the request if the query times out, returns UNKNOWN, or the result is unclear. You can specify the endpoint runtime version by using serviceEndpointId. If this parameter is omitted, the default latest runtime identity is used.
+// Submits a single sandbox image rebuild for a specified managed agent. Existing sessions may be interrupted. An HTTP 200 response only indicates that the request is accepted. You must use the returned operationId to call GetSandboxRebuildOperation. Only an overall SUCCEEDED status indicates completion. Do not automatically resubmit the request if the query times out, returns UNKNOWN, or the result is unclear. You can specify the endpoint runtime version by using serviceEndpointId. If this parameter is omitted, the default latest runtime identity is used.
 //
 // @param request - RebuildSandboxRequest
 //
@@ -16784,13 +17146,13 @@ func (client *Client) ResetUserPassword(workspaceId *string, request *ResetUserP
 //
 // ### Scope
 //
-// Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
+// Pass regionId, workspaceId, and clientToken as query parameters, and use imageId to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
 //
 // ### Query retry results
 //
-// A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
+// A successful response indicates that a retry acceptance snapshot is returned, which does not mean the creation is complete. Query through [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). READY indicates that the cache is ready. If the status is FAILED, check error.
 //
-// Currently, `clientToken` is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
+// Currently, clientToken is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
 //
 // @param tmpReq - RetryImageCacheRequest
 //
@@ -16865,13 +17227,13 @@ func (client *Client) RetryImageCacheWithOptions(imageId *string, tmpReq *RetryI
 //
 // ### Scope
 //
-// Pass `regionId`, `workspaceId`, and `clientToken` as query parameters, and use `imageId` to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
+// Pass regionId, workspaceId, and clientToken as query parameters, and use imageId to locate the cache. This operation targets ACR-sourced caches and revalidates the source repository authorization before submission.
 //
 // ### Query retry results
 //
-// A successful response indicates that a retry acceptance snapshot has been returned, but it does not mean that the creation is complete. Query the status by using [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). `READY` indicates that the cache is ready. If the status is `FAILED`, check the `error` field.
+// A successful response indicates that a retry acceptance snapshot is returned, which does not mean the creation is complete. Query through [GetImageCache](https://api.aliyun.com/document/AgentCore/2026-08-04/GetImageCache). READY indicates that the cache is ready. If the status is FAILED, check error.
 //
-// Currently, `clientToken` is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
+// Currently, clientToken is only validated to ensure it is not empty. It does not provide deduplication based on this identifier or guarantee the restoration of the original acceptance result.
 //
 // @param request - RetryImageCacheRequest
 //
@@ -16890,11 +17252,11 @@ func (client *Client) RetryImageCache(imageId *string, request *RetryImageCacheR
 
 // Summary:
 //
-// Retries a failed memory task by reusing the original task ID, input, and extraction configuration. Only tasks in the FAILED state support retries. After a retry, you can query the progress by calling GetMemoryTask.
+// Retries a failed memory task by reusing the original task ID, input, and extraction configuration. Only tasks in the FAILED state can be retried. After the retry, you can query the progress by calling GetMemoryTask.
 //
 // Description:
 //
-// Retries a failed memory task by reusing the original task ID, input, and extraction configuration. Only tasks in the FAILED state support retries. After a retry, you can query the progress by calling GetMemoryTask.
+// Only tasks in the FAILED state can be retried. In most cases, the original task ID is reused. If the previous failure was caused by an unavailable customer key, retrying after restoring authorization retains the failure record and returns a new task ID. Use the returned taskId to call GetMemoryTask and query the progress.
 //
 // @param request - RetryMemoryTaskRequest
 //
@@ -16935,11 +17297,11 @@ func (client *Client) RetryMemoryTaskWithOptions(workspaceId *string, memoryStor
 
 // Summary:
 //
-// Retries a failed memory task by reusing the original task ID, input, and extraction configuration. Only tasks in the FAILED state support retries. After a retry, you can query the progress by calling GetMemoryTask.
+// Retries a failed memory task by reusing the original task ID, input, and extraction configuration. Only tasks in the FAILED state can be retried. After the retry, you can query the progress by calling GetMemoryTask.
 //
 // Description:
 //
-// Retries a failed memory task by reusing the original task ID, input, and extraction configuration. Only tasks in the FAILED state support retries. After a retry, you can query the progress by calling GetMemoryTask.
+// Only tasks in the FAILED state can be retried. In most cases, the original task ID is reused. If the previous failure was caused by an unavailable customer key, retrying after restoring authorization retains the failure record and returns a new task ID. Use the returned taskId to call GetMemoryTask and query the progress.
 //
 // @param request - RetryMemoryTaskRequest
 //
@@ -17190,7 +17552,9 @@ func (client *Client) SearchMemories(workspaceId *string, memoryStoreName *strin
 //
 // Description:
 //
-// Submits a specified draft version of an agent template for review. If no release pipeline is configured, the version is directly published online.
+// Submits a specified draft version of an agent template for review.
+//
+// If no release pipeline is configured, the version is directly published online.
 //
 // @param tmpReq - SubmitAgentSpecVersionRequest
 //
@@ -17247,7 +17611,9 @@ func (client *Client) SubmitAgentSpecVersionWithOptions(workspaceId *string, age
 //
 // Description:
 //
-// Submits a specified draft version of an agent template for review. If no release pipeline is configured, the version is directly published online.
+// Submits a specified draft version of an agent template for review.
+//
+// If no release pipeline is configured, the version is directly published online.
 //
 // @param request - SubmitAgentSpecVersionRequest
 //
@@ -17686,11 +18052,11 @@ func (client *Client) UpdateAgentSpec(workspaceId *string, agentSpecName *string
 
 // Summary:
 //
-// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization remains valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
 //
 // Description:
 //
-// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization remains valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
 //
 // @param tmpReq - UpdateAssetRequest
 //
@@ -17743,11 +18109,11 @@ func (client *Client) UpdateAssetWithOptions(workspaceId *string, knowledgeBaseI
 
 // Summary:
 //
-// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization remains valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
 //
 // Description:
 //
-// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+// Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization remains valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
 //
 // @param request - UpdateAssetRequest
 //
@@ -17766,11 +18132,11 @@ func (client *Client) UpdateAsset(workspaceId *string, knowledgeBaseId *string, 
 
 // Summary:
 //
-// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
 //
 // Description:
 //
-// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
 //
 // @param tmpReq - UpdateChunkRequest
 //
@@ -17829,11 +18195,11 @@ func (client *Client) UpdateChunkWithOptions(workspaceId *string, knowledgeBaseI
 
 // Summary:
 //
-// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
 //
 // Description:
 //
-// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, the system synchronously writes to OTS after reading the currently published results, validating the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including PENDING, PROCESSING, and FAILED states, without waiting for Function Compute. During this period, newly published results are not followed, rolled back, or appended to avoid version conflicts. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. Target vectors are calculated asynchronously and complete results are published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+// Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
 //
 // @param request - UpdateChunkRequest
 //
@@ -18026,7 +18392,7 @@ func (client *Client) UpdateConnector(workspaceId *string, connectorName *string
 //
 // You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit `credentialMetadata` or `description`.
 //
-// - Omit `credentialMetadata`: The original credential content is retained. If provided, submit a JSON string according to the original credential type.
+// - Omit `credentialMetadata`: The original credential content is retained. If provided, submit a JSON string based on the original credential type.
 //
 // - Omit `description`: The original description is retained.
 //
@@ -18115,7 +18481,7 @@ func (client *Client) UpdateCredentialWithOptions(workspaceId *string, credentia
 //
 // You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit `credentialMetadata` or `description`.
 //
-// - Omit `credentialMetadata`: The original credential content is retained. If provided, submit a JSON string according to the original credential type.
+// - Omit `credentialMetadata`: The original credential content is retained. If provided, submit a JSON string based on the original credential type.
 //
 // - Omit `description`: The original description is retained.
 //
@@ -18564,19 +18930,19 @@ func (client *Client) UpdateCustomAgent(workspaceId *string, agentId *string, re
 //
 // Description:
 //
-// Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.
+// Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.
 //
 // ### Update rules
 //
-// Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.
+// Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description to null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit lists.
 //
-// ### Switch model source
+// ### Switch model sources
 //
-// - To switch to `PLATFORM`, provide `modelSource=PLATFORM` and a valid `model` configuration that includes the model connection ID and model name.
+// - To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.
 //
-// - To switch to `RUNTIME`, set the Settings to `modelSource=RUNTIME` and do not commit the platform `model`. The original platform model configuration is removed upon the source switch.
+// - To switch to RUNTIME, change the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
 //
-// When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The `clientToken` parameter does not currently provide idempotency guarantees.
+// When a template is used, configurations such as instructions that belong to the template are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The clientToken parameter does not provide idempotency guarantees at this time.
 //
 // @param tmpReq - UpdateExternalAgentRequest
 //
@@ -18639,19 +19005,19 @@ func (client *Client) UpdateExternalAgentWithOptions(workspaceId *string, agentI
 //
 // Description:
 //
-// Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.
+// Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.
 //
 // ### Update rules
 //
-// Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.
+// Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description to null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit lists.
 //
-// ### Switch model source
+// ### Switch model sources
 //
-// - To switch to `PLATFORM`, provide `modelSource=PLATFORM` and a valid `model` configuration that includes the model connection ID and model name.
+// - To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.
 //
-// - To switch to `RUNTIME`, set the Settings to `modelSource=RUNTIME` and do not commit the platform `model`. The original platform model configuration is removed upon the source switch.
+// - To switch to RUNTIME, change the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
 //
-// When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The `clientToken` parameter does not currently provide idempotency guarantees.
+// When a template is used, configurations such as instructions that belong to the template are read from the template. A successful update indicates that the request is accepted. Invoke [GetExternalAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent) to query the configuration version and external accessed state. The clientToken parameter does not provide idempotency guarantees at this time.
 //
 // @param request - UpdateExternalAgentRequest
 //
@@ -18670,11 +19036,11 @@ func (client *Client) UpdateExternalAgent(workspaceId *string, agentId *string, 
 
 // Summary:
 //
-// Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support login switches, address book synchronization switches, application configurations, and synchronization scopes. CustomSSO supports SAML or OIDC login configurations and login switches. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.
+// Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Lark support the logon switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC logon configuration and the logon switch. SCIM-based user synchronization is configured independently. Updates take effect asynchronously. You can call GetIdentityProvider to query the status.
 //
 // Description:
 //
-// Modifies the login or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).
+// Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.
 //
 // ### Select the configuration to modify
 //
@@ -18682,27 +19048,27 @@ func (client *Client) UpdateExternalAgent(workspaceId *string, agentId *string, 
 //
 // | --- | --- |
 //
-// | DingTalk, Feishu | Enterprise application credentials metadata, login switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. At least one item must be submitted. |
+// | DingTalk (DingTalk), Lark (Feishu) | Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item. |
 //
-// | Custom identity provider (CustomSSO) | SAML protocol, login configuration saml, and login switch loginEnabled. SCIM user synchronization is configured independently by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
+// | Custom identity provider (CustomSSO) | SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
 //
-// ### Update DingTalk or Feishu
+// ### Update DingTalk or Lark
 //
-// metadata is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+// The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
 //
 // To adjust synchronized departments:
 //
-// **Step 1:*	- Query and select departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments).
+// **Step 1:*	- Call [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) to query and select departments.
 //
-// **Step 2:*	- Save syncScope by calling this operation. If you omit this field or pass null, the current scope is retained.
+// **Step 2:*	- Call this operation to save syncScope. If you omit this field or pass `null`, the current scope is retained.
 //
-// **Step 3:*	- Wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
+// **Step 3:*	- Call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to wait for the configuration processing to complete, and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
 //
-// Saving the scope does not automatically trigger a full synchronization. syncEnabled controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
+// Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
 //
 // ### Configure custom single sign-on
 //
-// CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) and configure it in the enterprise identity system. Then, fill in the enterprise-side information in saml.
+// CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
 //
 // Choose one of the following two methods:
 //
@@ -18712,17 +19078,17 @@ func (client *Client) UpdateExternalAgent(workspaceId *string, agentId *string, 
 //
 // | Import metadata | metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path. |
 //
-// | Manual entry | Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS login URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates. |
+// | Manual entry | Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates. |
 //
-// The entityId cannot be changed after it is saved. If the XML contains both binding methods, HTTP-POST and its corresponding URL take precedence.
+// The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.
 //
-// After saving the configuration, set loginEnabled=true to enable login. You can also enable it when submitting a valid SAML configuration. Setting it to false disables login and retains the existing configuration.
+// After saving the configuration, set loginEnabled to `true` to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to `false` disables logon and retains the existing configuration.
 //
 // ### Confirm that the configuration takes effect
 //
-// After the request is accepted, UPDATING is usually returned. Query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). READY indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+// After the request is accepted, the UPDATING status is usually returned. Call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
 //
-// If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
+// If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the processing result of SCIM.
 //
 // @param tmpReq - UpdateIdentityProviderRequest
 //
@@ -18775,11 +19141,11 @@ func (client *Client) UpdateIdentityProviderWithOptions(workspaceId *string, ide
 
 // Summary:
 //
-// Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support login switches, address book synchronization switches, application configurations, and synchronization scopes. CustomSSO supports SAML or OIDC login configurations and login switches. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.
+// Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Lark support the logon switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC logon configuration and the logon switch. SCIM-based user synchronization is configured independently. Updates take effect asynchronously. You can call GetIdentityProvider to query the status.
 //
 // Description:
 //
-// Modifies the login or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).
+// Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.
 //
 // ### Select the configuration to modify
 //
@@ -18787,27 +19153,27 @@ func (client *Client) UpdateIdentityProviderWithOptions(workspaceId *string, ide
 //
 // | --- | --- |
 //
-// | DingTalk, Feishu | Enterprise application credentials metadata, login switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. At least one item must be submitted. |
+// | DingTalk (DingTalk), Lark (Feishu) | Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item. |
 //
-// | Custom identity provider (CustomSSO) | SAML protocol, login configuration saml, and login switch loginEnabled. SCIM user synchronization is configured independently by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
+// | Custom identity provider (CustomSSO) | SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
 //
-// ### Update DingTalk or Feishu
+// ### Update DingTalk or Lark
 //
-// metadata is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+// The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
 //
 // To adjust synchronized departments:
 //
-// **Step 1:*	- Query and select departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments).
+// **Step 1:*	- Call [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) to query and select departments.
 //
-// **Step 2:*	- Save syncScope by calling this operation. If you omit this field or pass null, the current scope is retained.
+// **Step 2:*	- Call this operation to save syncScope. If you omit this field or pass `null`, the current scope is retained.
 //
-// **Step 3:*	- Wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
+// **Step 3:*	- Call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to wait for the configuration processing to complete, and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
 //
-// Saving the scope does not automatically trigger a full synchronization. syncEnabled controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
+// Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
 //
 // ### Configure custom single sign-on
 //
-// CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) and configure it in the enterprise identity system. Then, fill in the enterprise-side information in saml.
+// CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
 //
 // Choose one of the following two methods:
 //
@@ -18817,17 +19183,17 @@ func (client *Client) UpdateIdentityProviderWithOptions(workspaceId *string, ide
 //
 // | Import metadata | metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path. |
 //
-// | Manual entry | Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS login URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates. |
+// | Manual entry | Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates. |
 //
-// The entityId cannot be changed after it is saved. If the XML contains both binding methods, HTTP-POST and its corresponding URL take precedence.
+// The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.
 //
-// After saving the configuration, set loginEnabled=true to enable login. You can also enable it when submitting a valid SAML configuration. Setting it to false disables login and retains the existing configuration.
+// After saving the configuration, set loginEnabled to `true` to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to `false` disables logon and retains the existing configuration.
 //
 // ### Confirm that the configuration takes effect
 //
-// After the request is accepted, UPDATING is usually returned. Query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). READY indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+// After the request is accepted, the UPDATING status is usually returned. Call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
 //
-// If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
+// If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the processing result of SCIM.
 //
 // @param request - UpdateIdentityProviderRequest
 //
@@ -18846,19 +19212,19 @@ func (client *Client) UpdateIdentityProvider(workspaceId *string, identityProvid
 
 // Summary:
 //
-// Enables or disables SCIM-based user synchronization independently. When enabled, an initial full import is executed asynchronously. You can query the result by calling GetIdentityProviderSCIM. The SAML logon configuration is retained.
+// Enables or disables SCIM user synchronization. When enabled, the system asynchronously performs the initial full import. You can query the results by calling GetIdentityProviderSCIM. The SAML logon configuration is retained.
 //
 // Description:
 //
-// Enables or disables SCIM-based user synchronization for AgentCore. When enabled, all existing users in the shared user pool are fully imported into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
+// Enables or disables SCIM user synchronization for AgentCore. When enabled, the system performs a full import of existing users from the shared user pool into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
 //
-// ### Preparations before enabling
+// ### Preparations
 //
-// **Step 1:*	- Enable the receiving endpoint by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the receiving URL and a valid token.
+// **Step 1:*	- Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to enable the receiving endpoint and obtain the receiving URL and a valid token.
 //
 // **Step 2:*	- Complete the SCIM configuration, connection test, and user assignment in the enterprise identity system.
 //
-// **Step 3:*	- Call this operation and set syncEnabled to true.
+// **Step 3:*	- Call this operation and set `syncEnabled` to `true`.
 //
 // ```http
 //
@@ -18868,25 +19234,25 @@ func (client *Client) UpdateIdentityProvider(workspaceId *string, identityProvid
 //
 // ```
 //
-// When the enabling task is executed, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If no users are provisioned in the enterprise identity system, the initial import may succeed but contain no user records.
+// When the enablement task runs, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If the enterprise identity system has not provisioned any users, the initial import may succeed but contain no user records.
 //
-// ### Impact after disabling
+// ### Impact of disabling
 //
-// Setting syncEnabled to false disables user synchronization and the upstream SCIM receiving endpoint. The imported users, existing credentials, and SAML logon configuration are retained.
+// Setting `syncEnabled` to `false` disables user synchronization and the upstream SCIM receiving endpoint. Imported users, existing credentials, and the SAML logon configuration are retained.
 //
-// To re-enable synchronization later, call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint first, and then enable synchronization.
+// To re-enable the feature later, call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint before you enable synchronization.
 //
-// ### Confirm the operation result
+// ### Verify operation results
 //
-// After this operation accepts the request, it executes the enabling or disabling task in the background. You can query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
+// After this operation accepts the request, it runs the enablement or disablement task in the background. You can query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
 //
-// - syncEnabled indicates whether synchronization is expected to be enabled or disabled.
+// - `syncEnabled`: Indicates whether synchronization is expected to be enabled or disabled.
 //
-// - operationStatus indicates the execution result of the most recent operation.
+// - `operationStatus`: Indicates the execution result of the most recent operation.
 //
-// - The status field in the query operation comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
+// - The `status` field in the query response comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
 //
-// If the operation fails, the saved syncEnabled value is not automatically rolled back. Verify the configuration based on the operation result and determine the subsequent actions.
+// If the operation fails, the saved `syncEnabled` value is not automatically rolled back. Check the configuration based on the operation results before you decide on subsequent actions.
 //
 // @param tmpReq - UpdateIdentityProviderSCIMRequest
 //
@@ -18939,19 +19305,19 @@ func (client *Client) UpdateIdentityProviderSCIMWithOptions(workspaceId *string,
 
 // Summary:
 //
-// Enables or disables SCIM-based user synchronization independently. When enabled, an initial full import is executed asynchronously. You can query the result by calling GetIdentityProviderSCIM. The SAML logon configuration is retained.
+// Enables or disables SCIM user synchronization. When enabled, the system asynchronously performs the initial full import. You can query the results by calling GetIdentityProviderSCIM. The SAML logon configuration is retained.
 //
 // Description:
 //
-// Enables or disables SCIM-based user synchronization for AgentCore. When enabled, all existing users in the shared user pool are fully imported into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
+// Enables or disables SCIM user synchronization for AgentCore. When enabled, the system performs a full import of existing users from the shared user pool into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
 //
-// ### Preparations before enabling
+// ### Preparations
 //
-// **Step 1:*	- Enable the receiving endpoint by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the receiving URL and a valid token.
+// **Step 1:*	- Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to enable the receiving endpoint and obtain the receiving URL and a valid token.
 //
 // **Step 2:*	- Complete the SCIM configuration, connection test, and user assignment in the enterprise identity system.
 //
-// **Step 3:*	- Call this operation and set syncEnabled to true.
+// **Step 3:*	- Call this operation and set `syncEnabled` to `true`.
 //
 // ```http
 //
@@ -18961,25 +19327,25 @@ func (client *Client) UpdateIdentityProviderSCIMWithOptions(workspaceId *string,
 //
 // ```
 //
-// When the enabling task is executed, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If no users are provisioned in the enterprise identity system, the initial import may succeed but contain no user records.
+// When the enablement task runs, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If the enterprise identity system has not provisioned any users, the initial import may succeed but contain no user records.
 //
-// ### Impact after disabling
+// ### Impact of disabling
 //
-// Setting syncEnabled to false disables user synchronization and the upstream SCIM receiving endpoint. The imported users, existing credentials, and SAML logon configuration are retained.
+// Setting `syncEnabled` to `false` disables user synchronization and the upstream SCIM receiving endpoint. Imported users, existing credentials, and the SAML logon configuration are retained.
 //
-// To re-enable synchronization later, call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint first, and then enable synchronization.
+// To re-enable the feature later, call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint before you enable synchronization.
 //
-// ### Confirm the operation result
+// ### Verify operation results
 //
-// After this operation accepts the request, it executes the enabling or disabling task in the background. You can query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
+// After this operation accepts the request, it runs the enablement or disablement task in the background. You can query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
 //
-// - syncEnabled indicates whether synchronization is expected to be enabled or disabled.
+// - `syncEnabled`: Indicates whether synchronization is expected to be enabled or disabled.
 //
-// - operationStatus indicates the execution result of the most recent operation.
+// - `operationStatus`: Indicates the execution result of the most recent operation.
 //
-// - The status field in the query operation comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
+// - The `status` field in the query response comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
 //
-// If the operation fails, the saved syncEnabled value is not automatically rolled back. Verify the configuration based on the operation result and determine the subsequent actions.
+// If the operation fails, the saved `syncEnabled` value is not automatically rolled back. Check the configuration based on the operation results before you decide on subsequent actions.
 //
 // @param request - UpdateIdentityProviderSCIMRequest
 //
@@ -19084,7 +19450,7 @@ func (client *Client) UpdateKnowledgeBase(workspaceId *string, knowledgeBaseId *
 
 // Summary:
 //
-// Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configurations.
+// Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.
 //
 // Description:
 //
@@ -19092,25 +19458,25 @@ func (client *Client) UpdateKnowledgeBase(workspaceId *string, knowledgeBaseId *
 //
 // ### Update rules
 //
-// At least one updatable field must be provided. Omitted top-level fields retain their original configurations. You can set description=null to clear the description.
+// At least one updatable field must be provided. Omitted top-level fields retain their original configuration. You can set `description=null` to clear the description.
 //
 // | Configuration | Update method |
 //
 // | --- | --- |
 //
-// | harness | The type cannot be changed. When updating the qodercli account binding, keep the original type and submit the corresponding configuration. |
+// | `harness` | The type cannot be changed. When updating the qodercli account binding, keep the original `type` and submit the corresponding `configuration`. |
 //
-// | model | Provide a model configuration that matches the current Harness. For qwenpaw, specify the model connection ID and model name. For qodercli, use the available model identifier of the connector. |
+// | `model` | Provide a model configuration that matches the current Harness. For qwenpaw, specify the model connection ID and model name. For qodercli, use the available model identifier of the connector. |
 //
-// | runtime | Specify both compute and sessionPolicy when submitting. Omitting the entire object retains the original runtime configuration. |
+// | `runtime` | Specify both `compute` and `sessionPolicy` when submitting. Omitting the entire object retains the original runtime configuration. |
 //
-// | tools, skills, promptVariables, subAgents | The corresponding lists are entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit lists. |
+// | `tools`, `skills`, `promptVariables`, `subAgents` | The corresponding list is entirely replaced upon submission and must include the items to be retained. Pass `[]` to clear the corresponding explicit list. |
 //
-// | environment | The variable list and credential reference list are entirely replaced respectively. Submit the items to be retained together. |
+// | `environment` | The variable list and credential reference list are entirely replaced respectively. Submit the items to be retained together. |
 //
-// | network | Specify both accessInternet.enabled and accessVpc.enabled when submitting. |
+// | `network` | Specify both `accessInternet.enabled` and `accessVpc.enabled` when submitting. |
 //
-// | ossMounts, agenticFsMounts | Entirely replaced respectively. Pass [] to clear the corresponding lists. agenticFsMounts does not accept null. |
+// | `ossMounts`, `agenticFsMounts` | Entirely replaced respectively. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
 //
 // ### Harness, templates, and skills
 //
@@ -19118,47 +19484,47 @@ func (client *Client) UpdateKnowledgeBase(workspaceId *string, knowledgeBaseId *
 //
 // | --- | --- |
 //
-// | qwenpaw | This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and model.modelName to the name of a model created under this connection. |
+// | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and `model.modelName` to the name of the model created under this connection. |
 //
-// | qodercli | The qodercli Connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by [ListConnectorModels](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels). model.modelName can be omitted. |
+// | `qodercli` | The qodercli Connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by [ListConnectorModels](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels). `model.modelName` can be omitted. |
 //
-// harness is an object, such as {"type":"qwenpaw"}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by [ListConnectors](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors), not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.
+// `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by [ListConnectors](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors), not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
 //
-// skills uses the Skill names in the workspace AI Registry. If sourceType=REFERENCE, the version is referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.
+// `skills` uses the Skill names in the workspace AI Registry. If `sourceType=REFERENCE`, the version is referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
 //
-// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.
+// For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in this request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through `configuredSkills` and `skills`.
 //
 // ### Elasticity and instances
 //
-// If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa.
+// If `runtime` is committed but `hpa` or some of its fields are omitted, the following default values are used for the unspecified items. To retain the existing elastic policy, commit the complete `hpa`.
 //
 // | Field | Default value | Value and meaning |
 //
 // | --- | --- | --- |
 //
-// | enabled | false | Specifies whether elastic scaling is enabled. |
+// | `enabled` | `false` | Specifies whether to enable elastic scaling. |
 //
-// | minSandboxCount | 1 | The minimum number of instances. Valid values: 0 to 100. |
+// | `minSandboxCount` | `1` | The lower limit of the number of instances. Valid values: 0 to 100. |
 //
-// | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
+// | `maxSandboxCount` | `10` | The upper limit of the number of instances. Valid values: 0 to 100. The value cannot be less than the lower limit. |
 //
-// | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
+// | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
 //
-// | sessionTtlSeconds | 600 | The maximum idle time of a session, in seconds. Valid values: 60 to 86400. |
+// | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 60 to 86400. |
 //
-// When you only modify instructions, models, or skills, you can omit the entire runtime to keep the original runtime configuration unchanged. The upper and lower limits of the instance count are configuration borders. You can query the actual count through sandboxPhaseCounts.
+// If you only modify the instructions, model, or skills, you can omit the entire `runtime` and the original runtime configuration remains unchanged. The upper and lower limits of the number of instances are configuration borders. You can query the actual number through `sandboxPhaseCounts`.
 //
 // ### Environment and mounts
 //
-// Omitting the entire environment retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
+// Omitting the entire `environment` retains the original configuration. Submitting `environment={}` or `environment=null` clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
 //
-// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
+// The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overwrites.
 //
-// The path for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, server is the AccessPoint domain name, without a protocol, port, or path. path is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. If readOnly is omitted, the default value is false.
+// The `path` for OSS mounts must be a non-empty directory prefix in the bucket. For AgenticFS mounts, `server` is the AccessPoint domain name, without a protocol, port, or path. `path` is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If `readOnly` is omitted, the default value is `false`.
 //
 // ### Query update results
 //
-// A successful response indicates that the update request has been accepted. Call [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken currently does not provide idempotency guarantees.
+// A successful response indicates that the update request has been accepted. Call [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query `latestSpecVersion`, `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` does not currently provide idempotency guarantees.
 //
 // @param tmpReq - UpdateManagedAgentRequest
 //
@@ -19217,7 +19583,7 @@ func (client *Client) UpdateManagedAgentWithOptions(workspaceId *string, agentId
 
 // Summary:
 //
-// Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configurations.
+// Updates the model, instructions, skills, and runtime configuration of a managed Harness agent and executes the update asynchronously. Omitted top-level fields retain their original configuration.
 //
 // Description:
 //
@@ -19225,25 +19591,25 @@ func (client *Client) UpdateManagedAgentWithOptions(workspaceId *string, agentId
 //
 // ### Update rules
 //
-// At least one updatable field must be provided. Omitted top-level fields retain their original configurations. You can set description=null to clear the description.
+// At least one updatable field must be provided. Omitted top-level fields retain their original configuration. You can set `description=null` to clear the description.
 //
 // | Configuration | Update method |
 //
 // | --- | --- |
 //
-// | harness | The type cannot be changed. When updating the qodercli account binding, keep the original type and submit the corresponding configuration. |
+// | `harness` | The type cannot be changed. When updating the qodercli account binding, keep the original `type` and submit the corresponding `configuration`. |
 //
-// | model | Provide a model configuration that matches the current Harness. For qwenpaw, specify the model connection ID and model name. For qodercli, use the available model identifier of the connector. |
+// | `model` | Provide a model configuration that matches the current Harness. For qwenpaw, specify the model connection ID and model name. For qodercli, use the available model identifier of the connector. |
 //
-// | runtime | Specify both compute and sessionPolicy when submitting. Omitting the entire object retains the original runtime configuration. |
+// | `runtime` | Specify both `compute` and `sessionPolicy` when submitting. Omitting the entire object retains the original runtime configuration. |
 //
-// | tools, skills, promptVariables, subAgents | The corresponding lists are entirely replaced upon submission and must include the items to be retained. Pass [] to clear the corresponding explicit lists. |
+// | `tools`, `skills`, `promptVariables`, `subAgents` | The corresponding list is entirely replaced upon submission and must include the items to be retained. Pass `[]` to clear the corresponding explicit list. |
 //
-// | environment | The variable list and credential reference list are entirely replaced respectively. Submit the items to be retained together. |
+// | `environment` | The variable list and credential reference list are entirely replaced respectively. Submit the items to be retained together. |
 //
-// | network | Specify both accessInternet.enabled and accessVpc.enabled when submitting. |
+// | `network` | Specify both `accessInternet.enabled` and `accessVpc.enabled` when submitting. |
 //
-// | ossMounts, agenticFsMounts | Entirely replaced respectively. Pass [] to clear the corresponding lists. agenticFsMounts does not accept null. |
+// | `ossMounts`, `agenticFsMounts` | Entirely replaced respectively. Pass `[]` to clear the corresponding list. `agenticFsMounts` does not accept `null`. |
 //
 // ### Harness, templates, and skills
 //
@@ -19251,47 +19617,47 @@ func (client *Client) UpdateManagedAgentWithOptions(workspaceId *string, agentId
 //
 // | --- | --- |
 //
-// | qwenpaw | This type is used by default if harness is omitted during creation. Set model.modelConnectionId to the workspace model connection ID, and model.modelName to the name of a model created under this connection. |
+// | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and `model.modelName` to the name of the model created under this connection. |
 //
-// | qodercli | The qodercli Connector must be enabled in the workspace. Set model.modelConnectionId to the model identifier returned by [ListConnectorModels](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels). model.modelName can be omitted. |
+// | `qodercli` | The qodercli Connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by [ListConnectorModels](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectorModels). `model.modelName` can be omitted. |
 //
-// harness is an object, such as {"type":"qwenpaw"}. For qodercli, set harness.configuration.connectorServiceAccountKey to the account key record ID returned by [ListConnectors](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors), not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. connectorServiceAccountName is the account name. Do not specify these two binding fields for qwenpaw.
+// `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by [ListConnectors](https://api.aliyun.com/document/AgentCore/2026-08-04/ListConnectors), not the original Service Account Key. This field can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
 //
-// skills uses the Skill names in the workspace AI Registry. If sourceType=REFERENCE, the version is referenced by versionSelector: use LABEL with a tag name, or VERSION with a specific version number. If the selector is omitted, LABEL/latest is used. If sourceType=STATIC, static files bundled with the package are used, and no version selector is provided.
+// `skills` uses the Skill names in the workspace AI Registry. If `sourceType=REFERENCE`, the version is referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
 //
-// For template.aiRegistry, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, instruction, promptVariables, and subAgents are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through configuredSkills and skills.
+// For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in this request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through `configuredSkills` and `skills`.
 //
 // ### Elasticity and instances
 //
-// If you commit runtime but omit hpa or some of its fields, the following default values are used for unspecified items. To retain the existing elastic policy, commit the complete hpa.
+// If `runtime` is committed but `hpa` or some of its fields are omitted, the following default values are used for the unspecified items. To retain the existing elastic policy, commit the complete `hpa`.
 //
 // | Field | Default value | Value and meaning |
 //
 // | --- | --- | --- |
 //
-// | enabled | false | Specifies whether elastic scaling is enabled. |
+// | `enabled` | `false` | Specifies whether to enable elastic scaling. |
 //
-// | minSandboxCount | 1 | The minimum number of instances. Valid values: 0 to 100. |
+// | `minSandboxCount` | `1` | The lower limit of the number of instances. Valid values: 0 to 100. |
 //
-// | maxSandboxCount | 10 | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
+// | `maxSandboxCount` | `10` | The upper limit of the number of instances. Valid values: 0 to 100. The value cannot be less than the lower limit. |
 //
-// | maxConcurrentSessionsPerSandbox | 20 | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
+// | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 20. |
 //
-// | sessionTtlSeconds | 600 | The maximum idle time of a session, in seconds. Valid values: 60 to 86400. |
+// | `sessionTtlSeconds` | `600` | The maximum idle time of a session, in seconds. Valid values: 60 to 86400. |
 //
-// When you only modify instructions, models, or skills, you can omit the entire runtime to keep the original runtime configuration unchanged. The upper and lower limits of the instance count are configuration borders. You can query the actual count through sandboxPhaseCounts.
+// If you only modify the instructions, model, or skills, you can omit the entire `runtime` and the original runtime configuration remains unchanged. The upper and lower limits of the number of instances are configuration borders. You can query the actual number through `sandboxPhaseCounts`.
 //
 // ### Environment and mounts
 //
-// Omitting the entire environment retains the original configuration. Submitting environment={} or environment=null clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
+// Omitting the entire `environment` retains the original configuration. Submitting `environment={}` or `environment=null` clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
 //
-// The total number of ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path within the container, such as /data/train. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
+// The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overwrites.
 //
-// The path for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, server is the AccessPoint domain name, without a protocol, port, or path. path is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. If readOnly is omitted, the default value is false.
+// The `path` for OSS mounts must be a non-empty directory prefix in the bucket. For AgenticFS mounts, `server` is the AccessPoint domain name, without a protocol, port, or path. `path` is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If `readOnly` is omitted, the default value is `false`.
 //
 // ### Query update results
 //
-// A successful response indicates that the update request has been accepted. Call [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query latestSpecVersion, latestVersionStatus, status, and sandboxPhaseCounts to confirm the configuration processing and instance status. clientToken currently does not provide idempotency guarantees.
+// A successful response indicates that the update request has been accepted. Call [GetManagedAgent](https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent) to query `latestSpecVersion`, `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` does not currently provide idempotency guarantees.
 //
 // @param request - UpdateManagedAgentRequest
 //
@@ -19574,11 +19940,11 @@ func (client *Client) UpdateMemory(workspaceId *string, memoryStoreName *string,
 
 // Summary:
 //
-// Updates the name, description, enabling status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided remain unchanged.
+// Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.
 //
 // Description:
 //
-// Updates the name, description, enabling status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided remain unchanged.
+// Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.
 //
 // @param tmpReq - UpdateMemoryRuleRequest
 //
@@ -19631,11 +19997,11 @@ func (client *Client) UpdateMemoryRuleWithOptions(workspaceId *string, memorySto
 
 // Summary:
 //
-// Updates the name, description, enabling status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided remain unchanged.
+// Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.
 //
 // Description:
 //
-// Updates the name, description, enabling status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided remain unchanged.
+// Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.
 //
 // @param request - UpdateMemoryRuleRequest
 //
@@ -19740,23 +20106,23 @@ func (client *Client) UpdateMemoryStore(workspaceId *string, memoryStoreName *st
 
 // Summary:
 //
-// Updates the description, context token limit, maximum output token count, or capability configurations of a specified model.
+// Updates the description, context token limit, maximum output token count, or capability configuration of a specified model.
 //
 // Description:
 //
-// Updates the description, context length, maximum output length, or capability configurations of a model.
+// Updates the description, context length, maximum output length, or capability configuration of a model.
 //
 // ### Update rules
 //
-// - Provide at least one non-`null` field among description, contextSize, maxTokens, and capabilities.
+// - Provide at least one non-`null` field among `description`, `contextSize`, `maxTokens`, and `capabilities`.
 //
 // - Omitted fields or fields passed as `null` retain their original values.
 //
-// - The capabilities object is replaced as a whole. Unsubmitted capabilities within the object are treated as `false`.
+// - The `capabilities` object is replaced as a whole. Unsubmitted capabilities within the object are treated as `false`.
 //
 // ### Impact on agents
 //
-// After contextSize, maxTokens, or capabilities actually change, the platform asynchronously refreshes the managed Harness agents that reference this model, as well as the managed agents that use platform models (`modelSource=PLATFORM`). Modifying only the description or repeatedly submitting the same configuration does not trigger a refresh.
+// After `contextSize`, `maxTokens`, or `capabilities` actually change, the platform asynchronously refreshes the managed Harness agents that reference this model, as well as the managed agents that use platform models (`modelSource=PLATFORM`). Modifying only the description or repeatedly submitting the same configuration does not trigger a refresh.
 //
 // A successful response indicates that the model configuration has been saved. Verify the configuration by calling [GetModel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetModel), and then check whether the configuration takes effect by calling the corresponding agent details API operation.
 //
@@ -19817,23 +20183,23 @@ func (client *Client) UpdateModelWithOptions(workspaceId *string, modelId *strin
 
 // Summary:
 //
-// Updates the description, context token limit, maximum output token count, or capability configurations of a specified model.
+// Updates the description, context token limit, maximum output token count, or capability configuration of a specified model.
 //
 // Description:
 //
-// Updates the description, context length, maximum output length, or capability configurations of a model.
+// Updates the description, context length, maximum output length, or capability configuration of a model.
 //
 // ### Update rules
 //
-// - Provide at least one non-`null` field among description, contextSize, maxTokens, and capabilities.
+// - Provide at least one non-`null` field among `description`, `contextSize`, `maxTokens`, and `capabilities`.
 //
 // - Omitted fields or fields passed as `null` retain their original values.
 //
-// - The capabilities object is replaced as a whole. Unsubmitted capabilities within the object are treated as `false`.
+// - The `capabilities` object is replaced as a whole. Unsubmitted capabilities within the object are treated as `false`.
 //
 // ### Impact on agents
 //
-// After contextSize, maxTokens, or capabilities actually change, the platform asynchronously refreshes the managed Harness agents that reference this model, as well as the managed agents that use platform models (`modelSource=PLATFORM`). Modifying only the description or repeatedly submitting the same configuration does not trigger a refresh.
+// After `contextSize`, `maxTokens`, or `capabilities` actually change, the platform asynchronously refreshes the managed Harness agents that reference this model, as well as the managed agents that use platform models (`modelSource=PLATFORM`). Modifying only the description or repeatedly submitting the same configuration does not trigger a refresh.
 //
 // A successful response indicates that the model configuration has been saved. Verify the configuration by calling [GetModel](https://api.aliyun.com/document/AgentCore/2026-08-04/GetModel), and then check whether the configuration takes effect by calling the corresponding agent details API operation.
 //
@@ -19854,11 +20220,11 @@ func (client *Client) UpdateModel(workspaceId *string, modelId *string, request 
 
 // Summary:
 //
-// Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+// Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
 //
 // Description:
 //
-// Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+// Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
 //
 // The request body must contain at least one non-null update field. Omitted fields or fields set to null retain their original values. When apiKeys is submitted, the provided list completely replaces all existing keys.
 //
@@ -19919,11 +20285,11 @@ func (client *Client) UpdateModelConnectionWithOptions(workspaceId *string, conn
 
 // Summary:
 //
-// Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+// Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
 //
 // Description:
 //
-// Updates the mutable configurations of a specified model connection and resubmits the publish task. The invocation protocol cannot be modified after creation.
+// Updates the mutable configurations of a specified model connection and resubmits the publishing task. The invocation protocol cannot be modified after creation.
 //
 // The request body must contain at least one non-null update field. Omitted fields or fields set to null retain their original values. When apiKeys is submitted, the provided list completely replaces all existing keys.
 //
@@ -19948,7 +20314,7 @@ func (client *Client) UpdateModelConnection(workspaceId *string, connectionId *s
 //
 // Description:
 //
-// Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or modifying the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace where the original gateway runtime instance resides. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity inherits the configuration of the bound version. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or the retry of a failed task. A successful response does not indicate that the deployment is complete. You must verify the deployment status based on the status of the service endpoint.
+// Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.
 //
 // @param tmpReq - UpdateServiceEndpointRequest
 //
@@ -20011,7 +20377,7 @@ func (client *Client) UpdateServiceEndpointWithOptions(workspaceId *string, serv
 //
 // Description:
 //
-// Updates the name, bound version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to rebind the runtime source of the service endpoint. Router service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Rebinding or modifying the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support rebinding the agentVersion to switch to the target version within the namespace where the original gateway runtime instance resides. If the original gateway runtime instance is unavailable, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity inherits the configuration of the bound version. When a DEFAULT service endpoint is rebound from latest to another version, if the same agent still has a service endpoint bound to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit submission can trigger initial initialization or the retry of a failed task. A successful response does not indicate that the deployment is complete. You must verify the deployment status based on the status of the service endpoint.
+// Updates the name, attached version, authentication method, or elastic policy of a service endpoint. The top-level agentVersion is used to reattach the runtime source of the service endpoint. Router-type service endpoints and DEFAULT service endpoints of the GATEWAY_API_WITH_VPC_INGRESS or GATEWAY_API_WITH_PUBLIC_INGRESS type support independent operation. Reattaching or changing the elasticity triggers an independent deployment of the service endpoint. DEFAULT service endpoints of the GATEWAY_API type support reattaching agentVersion to switch to the target version within the namespace of the original gateway runtime instance. If the original gateway runtime instance is not active, ServiceEndpointTargetNotReady is returned. This type does not support elasticity updates. If updateElasticity is set to true, InvalidParameter is returned, and the elasticity configuration of the attached version is retained. When a DEFAULT service endpoint is reattached from latest to another version, if the same agent still has a service endpoint attached to latest that is not running independently, Operation.Conflict is returned. Runtimes with the same target and normalized configuration are not repeatedly published. An explicit commit can trigger initial initialization or retry of a failed node. A successful response does not indicate that the deployment is complete. You must check the status of the service endpoint to confirm.
 //
 // @param request - UpdateServiceEndpointRequest
 //
@@ -20270,7 +20636,7 @@ func (client *Client) UpdateSkillScope(workspaceId *string, skillName *string, r
 
 // Summary:
 //
-// Updates the description and members of a specified team. When users or agents are provided, the corresponding member list is replaced based on full overwrite semantics. Member lists that are not provided remain unchanged. The team name cannot be modified after creation.
+// Updates the description and members of a specified team. When users or agents are passed, the corresponding member list is replaced based on full overwrite semantics. Member lists that are not passed remain unchanged. The team name cannot be modified after creation.
 //
 // Description:
 //
@@ -20333,7 +20699,7 @@ func (client *Client) UpdateTeamWithOptions(workspaceId *string, teamId *string,
 
 // Summary:
 //
-// Updates the description and members of a specified team. When users or agents are provided, the corresponding member list is replaced based on full overwrite semantics. Member lists that are not provided remain unchanged. The team name cannot be modified after creation.
+// Updates the description and members of a specified team. When users or agents are passed, the corresponding member list is replaced based on full overwrite semantics. Member lists that are not passed remain unchanged. The team name cannot be modified after creation.
 //
 // Description:
 //
@@ -20442,13 +20808,13 @@ func (client *Client) UpdateUser(workspaceId *string, agentCoreUserId *string, r
 
 // Summary:
 //
-// Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
+// Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
 //
 // Description:
 //
 // Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
 //
-// The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+// The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true`, and provide both `VpcId` and at least one `VSwitchIds`.
 //
 // @param tmpReq - UpdateWorkspaceRequest
 //
@@ -20511,13 +20877,13 @@ func (client *Client) UpdateWorkspaceWithOptions(workspaceId *string, tmpReq *Up
 
 // Summary:
 //
-// Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.
+// Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.
 //
 // Description:
 //
 // Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
 //
-// The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true` and provide both `VpcId` and at least one `VSwitchIds`.
+// The workspace must be in the `Initialized` state. To enable VPC networking, set `Enabled` in the network configuration to `true`, and provide both `VpcId` and at least one `VSwitchIds`.
 //
 // @param request - UpdateWorkspaceRequest
 //
@@ -20687,6 +21053,166 @@ func (client *Client) UploadAgentSpecViaOss(workspaceId *string, request *Upload
 	headers := make(map[string]*string)
 	_result = &UploadAgentSpecViaOssResponse{}
 	_body, _err := client.UploadAgentSpecViaOssWithOptions(workspaceId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 上传受保护的知识库原件
+//
+// Description:
+//
+// 验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。
+//
+// @param tmpReq - UploadProtectedOriginalRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UploadProtectedOriginalResponse
+func (client *Client) UploadProtectedOriginalWithOptions(workspaceId *string, knowledgeBaseId *string, assetId *string, tmpReq *UploadProtectedOriginalRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UploadProtectedOriginalResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UploadProtectedOriginalShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UploadProtectedOriginal"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/original/content"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UploadProtectedOriginalResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 上传受保护的知识库原件
+//
+// Description:
+//
+// 验证客户密钥及当前授权，使用绑定密钥封套加密后提交原件。相同资产 ID 只允许重放相同文件。上传受理不会自动加工。
+//
+// @param request - UploadProtectedOriginalRequest
+//
+// @return UploadProtectedOriginalResponse
+func (client *Client) UploadProtectedOriginal(workspaceId *string, knowledgeBaseId *string, assetId *string, request *UploadProtectedOriginalRequest) (_result *UploadProtectedOriginalResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UploadProtectedOriginalResponse{}
+	_body, _err := client.UploadProtectedOriginalWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 上传受保护的知识库原件分片
+//
+// Description:
+//
+// 对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。
+//
+// @param tmpReq - UploadProtectedOriginalPartRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UploadProtectedOriginalPartResponse
+func (client *Client) UploadProtectedOriginalPartWithOptions(workspaceId *string, knowledgeBaseId *string, assetId *string, tmpReq *UploadProtectedOriginalPartRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UploadProtectedOriginalPartResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UploadProtectedOriginalPartShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Body) {
+		request.BodyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Body, dara.String("body"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BodyShrink) {
+		body["body"] = request.BodyShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UploadProtectedOriginalPart"),
+		Version:     dara.String("2026-08-04"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/workspaces/" + dara.PercentEncode(dara.StringValue(workspaceId)) + "/knowledge-bases/" + dara.PercentEncode(dara.StringValue(knowledgeBaseId)) + "/assets/" + dara.PercentEncode(dara.StringValue(assetId)) + "/original/parts"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UploadProtectedOriginalPartResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 上传受保护的知识库原件分片
+//
+// Description:
+//
+// 对每片独立鉴权并加密暂存。全部分片上传后调用 CompleteProtectedOriginalUpload。
+//
+// @param request - UploadProtectedOriginalPartRequest
+//
+// @return UploadProtectedOriginalPartResponse
+func (client *Client) UploadProtectedOriginalPart(workspaceId *string, knowledgeBaseId *string, assetId *string, request *UploadProtectedOriginalPartRequest) (_result *UploadProtectedOriginalPartResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UploadProtectedOriginalPartResponse{}
+	_body, _err := client.UploadProtectedOriginalPartWithOptions(workspaceId, knowledgeBaseId, assetId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21046,19 +21572,19 @@ func (client *Client) VerifyConnector(workspaceId *string, connectorName *string
 
 // Summary:
 //
-// Queries the authorization status of a workspace resource role for a specified ACR Enterprise Edition repository.
+// Queries the authorization status of a workspace resource role for a specified Container Registry Enterprise Edition repository.
 //
 // Description:
 //
-// Queries the authorization status of a workspace resource role for a specified ACR Enterprise Edition image repository to determine whether to proceed with image preparation or grant additional authorizations.
+// Queries the authorization status of a workspace resource role for a specified Container Registry Enterprise Edition image repository to determine whether to proceed with image preparation or grant additional authorizations.
 //
 // ### Request parameters
 //
-// The acrInstanceId, namespace, and repository parameters use query parameters and must be consistent with the target used when obtaining the authorization URL.
+// The `acrInstanceId`, `namespace`, and `repository` parameters use Query parameters and must be consistent with the target used when obtaining the authorization URL.
 //
 // ### Authorization and deployment
 //
-// authorizationStatus=AUTHORIZED indicates that the target authorization for the selected role is satisfied, and UNAUTHORIZED indicates that it is not yet satisfied. If authorization is required, call [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl) and confirm on the RAM page.
+// `authorizationStatus=AUTHORIZED` indicates that the target authorization for the selected role is satisfied, and `UNAUTHORIZED` indicates that it is not yet satisfied. If authorization is required, call [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl) and confirm on the RAM page.
 //
 // The authorization status is checked separately from whether the specific image tag exists and whether the pull network is reachable.
 //
@@ -21115,19 +21641,19 @@ func (client *Client) VerifyWorkspaceAcrRamAuthorizationWithOptions(workspaceId 
 
 // Summary:
 //
-// Queries the authorization status of a workspace resource role for a specified ACR Enterprise Edition repository.
+// Queries the authorization status of a workspace resource role for a specified Container Registry Enterprise Edition repository.
 //
 // Description:
 //
-// Queries the authorization status of a workspace resource role for a specified ACR Enterprise Edition image repository to determine whether to proceed with image preparation or grant additional authorizations.
+// Queries the authorization status of a workspace resource role for a specified Container Registry Enterprise Edition image repository to determine whether to proceed with image preparation or grant additional authorizations.
 //
 // ### Request parameters
 //
-// The acrInstanceId, namespace, and repository parameters use query parameters and must be consistent with the target used when obtaining the authorization URL.
+// The `acrInstanceId`, `namespace`, and `repository` parameters use Query parameters and must be consistent with the target used when obtaining the authorization URL.
 //
 // ### Authorization and deployment
 //
-// authorizationStatus=AUTHORIZED indicates that the target authorization for the selected role is satisfied, and UNAUTHORIZED indicates that it is not yet satisfied. If authorization is required, call [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl) and confirm on the RAM page.
+// `authorizationStatus=AUTHORIZED` indicates that the target authorization for the selected role is satisfied, and `UNAUTHORIZED` indicates that it is not yet satisfied. If authorization is required, call [GetWorkspaceAcrRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAcrRamAuthorizeUrl) and confirm on the RAM page.
 //
 // The authorization status is checked separately from whether the specific image tag exists and whether the pull network is reachable.
 //
@@ -21148,27 +21674,27 @@ func (client *Client) VerifyWorkspaceAcrRamAuthorization(workspaceId *string, re
 
 // Summary:
 //
-// Queries whether the workspace resource role has been granted access to the target NAS (AgenticFS) access point for subsequent Agent mount configurations.
+// Queries whether the workspace resource role has been granted access to the specified NAS (AgenticFS) access point for subsequent agent mount configurations.
 //
 // Description:
 //
-// Checks whether the workspace has been granted access to the specified AgenticFS access point for subsequent Agent file mount configurations.
+// Checks whether the workspace has been granted access to the specified AgenticFS access point for subsequent agent file mount configurations.
 //
-// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage type of Apsara File Storage NAS designed for AI agents. Access points provide mount entries for file spaces.
+// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage type of File Storage NAS designed for AI agents. Access points provide mount entries for file spaces.
 //
 // ### Query and what to do next
 //
-// For the `server` query parameter, enter the access point domain name without the protocol, port, or path. Keep it consistent with the value used when obtaining the authorization link.
+// For the `server` query parameter, specify the access point domain name without the protocol, port, or path. Keep it consistent with the value used when obtaining the authorization link.
 //
 // | `authorizationStatus` | What to do next |
 //
 // | --- | --- |
 //
-// | `AUTHORIZED` | Authorization is completed. You can continue to configure `agenticFsMounts` for the Agent. |
+// | `AUTHORIZED` | Authorization is complete. You can continue to configure `agenticFsMounts` for the agent. |
 //
-// | `UNAUTHORIZED` | Obtain the link through [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl), complete the authorization, and then query again. |
+// | `UNAUTHORIZED` | Obtain the link by calling [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl), complete the authorization, and then query again. |
 //
-// After authorization is completed, you must still commit the mount configuration in the Agent and check the configuration processing result through the Agent details. The mount folder must already exist, the access point must be located in the VPC associated with the workspace, and VPC access must be enabled for the Agent.
+// After the authorization is complete, you must still commit the mount configuration in the agent and check the configuration processing result in the agent details. The mount folder must already exist, the access point must be in the VPC associated with the workspace, and VPC access must be enabled for the agent.
 //
 // @param request - VerifyWorkspaceAgenticFsMountRamAuthorizationRequest
 //
@@ -21215,27 +21741,27 @@ func (client *Client) VerifyWorkspaceAgenticFsMountRamAuthorizationWithOptions(w
 
 // Summary:
 //
-// Queries whether the workspace resource role has been granted access to the target NAS (AgenticFS) access point for subsequent Agent mount configurations.
+// Queries whether the workspace resource role has been granted access to the specified NAS (AgenticFS) access point for subsequent agent mount configurations.
 //
 // Description:
 //
-// Checks whether the workspace has been granted access to the specified AgenticFS access point for subsequent Agent file mount configurations.
+// Checks whether the workspace has been granted access to the specified AgenticFS access point for subsequent agent file mount configurations.
 //
-// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage type of Apsara File Storage NAS designed for AI agents. Access points provide mount entries for file spaces.
+// [AgenticFS](https://www.alibabacloud.com/help/en/nas/product-overview/agenticfs-overview) is a storage type of File Storage NAS designed for AI agents. Access points provide mount entries for file spaces.
 //
 // ### Query and what to do next
 //
-// For the `server` query parameter, enter the access point domain name without the protocol, port, or path. Keep it consistent with the value used when obtaining the authorization link.
+// For the `server` query parameter, specify the access point domain name without the protocol, port, or path. Keep it consistent with the value used when obtaining the authorization link.
 //
 // | `authorizationStatus` | What to do next |
 //
 // | --- | --- |
 //
-// | `AUTHORIZED` | Authorization is completed. You can continue to configure `agenticFsMounts` for the Agent. |
+// | `AUTHORIZED` | Authorization is complete. You can continue to configure `agenticFsMounts` for the agent. |
 //
-// | `UNAUTHORIZED` | Obtain the link through [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl), complete the authorization, and then query again. |
+// | `UNAUTHORIZED` | Obtain the link by calling [GetWorkspaceAgenticFsMountRamAuthorizeUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl), complete the authorization, and then query again. |
 //
-// After authorization is completed, you must still commit the mount configuration in the Agent and check the configuration processing result through the Agent details. The mount folder must already exist, the access point must be located in the VPC associated with the workspace, and VPC access must be enabled for the Agent.
+// After the authorization is complete, you must still commit the mount configuration in the agent and check the configuration processing result in the agent details. The mount folder must already exist, the access point must be in the VPC associated with the workspace, and VPC access must be enabled for the agent.
 //
 // @param request - VerifyWorkspaceAgenticFsMountRamAuthorizationRequest
 //
@@ -21272,9 +21798,9 @@ func (client *Client) VerifyWorkspaceAgenticFsMountRamAuthorization(workspaceId 
 //
 // ### Return status
 //
-// `AUTHORIZED` indicates that authorization is granted, `UNAUTHORIZED` indicates that authorization is not granted, and `NOT_REQUIRED` indicates that authorization is not required. The authorization status does not indicate whether the specific mount directory exists or whether the instance has completed the mount.
+// `AUTHORIZED` indicates authorized, `UNAUTHORIZED` indicates unauthorized, and `NOT_REQUIRED` indicates no authorization required. The authorization status does not indicate whether the specific mount directory exists or the instance has completed the mount.
 //
-// If the goal is to read from a code package source, use [VerifyAgentCodePackageOssRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyAgentCodePackageOssRamAuthorization). Do not mix code package verification with runtime directory mounting.
+// If the target is to read from a code package source, use [VerifyAgentCodePackageOssRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyAgentCodePackageOssRamAuthorization). Do not mix code package verification with runtime directory mounting.
 //
 // @param request - VerifyWorkspaceOssMountRamAuthorizationRequest
 //
@@ -21339,9 +21865,9 @@ func (client *Client) VerifyWorkspaceOssMountRamAuthorizationWithOptions(workspa
 //
 // ### Return status
 //
-// `AUTHORIZED` indicates that authorization is granted, `UNAUTHORIZED` indicates that authorization is not granted, and `NOT_REQUIRED` indicates that authorization is not required. The authorization status does not indicate whether the specific mount directory exists or whether the instance has completed the mount.
+// `AUTHORIZED` indicates authorized, `UNAUTHORIZED` indicates unauthorized, and `NOT_REQUIRED` indicates no authorization required. The authorization status does not indicate whether the specific mount directory exists or the instance has completed the mount.
 //
-// If the goal is to read from a code package source, use [VerifyAgentCodePackageOssRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyAgentCodePackageOssRamAuthorization). Do not mix code package verification with runtime directory mounting.
+// If the target is to read from a code package source, use [VerifyAgentCodePackageOssRamAuthorization](https://api.aliyun.com/document/AgentCore/2026-08-04/VerifyAgentCodePackageOssRamAuthorization). Do not mix code package verification with runtime directory mounting.
 //
 // @param request - VerifyWorkspaceOssMountRamAuthorizationRequest
 //

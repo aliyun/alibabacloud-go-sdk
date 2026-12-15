@@ -22,7 +22,7 @@ type iListSkillsResponseBody interface {
 type ListSkillsResponseBody struct {
 	// The returned data.
 	Data *ListSkillsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The maximum number of items to return per page.
+	// The maximum number of entries to return per page.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type ListSkillsResponseBodyDataPageItems struct {
 	//
 	// example:
 	//
-	// Sample description used to illustrate the purpose of the resource
+	// A sample description used to explain the purpose of the resource
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The total number of downloads.
 	//
@@ -194,7 +194,7 @@ type ListSkillsResponseBodyDataPageItems struct {
 	//
 	// 10
 	DownloadCount *int64 `json:"downloadCount,omitempty" xml:"downloadCount,omitempty"`
-	// The draft mode. Valid values: HEAD (the skill has a persistent draft) and VERSIONED (a versioned draft is created for each edit). This value is determined by the server and used by the caller to render the status column.
+	// The draft mode. A value of HEAD indicates that the skill has a persistent draft. A value of VERSIONED indicates that a versioned draft is created for each edit. This is determined by the server, and the caller renders the status column accordingly.
 	//
 	// example:
 	//
@@ -202,7 +202,7 @@ type ListSkillsResponseBodyDataPageItems struct {
 	DraftMode *string `json:"draftMode,omitempty" xml:"draftMode,omitempty"`
 	// Specifies whether the page item is editable.
 	Editable *bool `json:"editable,omitempty" xml:"editable,omitempty"`
-	// The version being edited. The value is HEAD in HEAD draft mode.
+	// The version being edited. In HEAD draft mode, the value is HEAD.
 	//
 	// example:
 	//
@@ -230,13 +230,13 @@ type ListSkillsResponseBodyDataPageItems struct {
 	//
 	// 1
 	OnlineCnt *int32 `json:"onlineCnt,omitempty" xml:"onlineCnt,omitempty"`
-	// The resource owner.
+	// The owner of the resource.
 	//
 	// example:
 	//
 	// alice
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The version under review. The value is HEAD in HEAD draft mode.
+	// The version under review. In HEAD draft mode, the value is HEAD.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type ListSkillsResponseBodyDataPageItems struct {
 	//
 	// 1787671022000
 	UpdateTime *int64 `json:"updateTime,omitempty" xml:"updateTime,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace.
 	//
 	// example:
 	//

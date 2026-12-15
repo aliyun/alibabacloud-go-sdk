@@ -38,7 +38,7 @@ type GetWorkspacePluginResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The response message. An error description is returned if the request fails.
+	// The response message. Returns an error description when the request fails.
 	//
 	// example:
 	//
@@ -397,7 +397,7 @@ func (s *GetWorkspacePluginResponseBodyDataConfigNetworkInternet) Validate() err
 }
 
 type GetWorkspacePluginResponseBodyDataConfigNetworkVpc struct {
-	// Indicates whether the VPC network is currently enabled for the collaboration component.
+	// Indicates whether VPC network access is enabled for the collaboration component.
 	//
 	// example:
 	//

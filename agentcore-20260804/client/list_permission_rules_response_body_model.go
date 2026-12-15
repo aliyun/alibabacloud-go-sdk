@@ -44,7 +44,7 @@ type ListPermissionRulesResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list of permission rules.
 	Items []*ListPermissionRulesResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of results returned in this response.
+	// The maximum number of entries returned in the current request.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListPermissionRulesResponseBody struct {
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of rules that match the criteria.
+	// The total number of rules that meet the conditions.
 	//
 	// example:
 	//
@@ -241,7 +241,7 @@ type ListPermissionRulesResponseBodyItems struct {
 	//
 	// AgentCore
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The rule source details.
+	// The details of the rule source.
 	//
 	// example:
 	//

@@ -60,7 +60,7 @@ type CreateImageCacheResponseBody struct {
 	//
 	// req-example
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request is successful. This does not mean that the cache creation is complete.
+	// Indicates whether the request is successful. A successful request does not mean that the cache creation is complete.
 	//
 	// This parameter is required.
 	//
@@ -227,7 +227,7 @@ type CreateImageCacheResponseBodyData struct {
 	//
 	// example-registry.cn-hangzhou.cr.aliyuncs.com
 	Registry *string `json:"registry,omitempty" xml:"registry,omitempty"`
-	// The path of the source image repository.
+	// The repository path of the source image.
 	//
 	// This parameter is required.
 	//
@@ -419,7 +419,7 @@ type CreateImageCacheResponseBodyDataError struct {
 	//
 	// example:
 	//
-	// The image cache creation failed. Please try again
+	// Image cache creation failed. Try again
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 }
 

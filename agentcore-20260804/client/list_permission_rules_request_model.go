@@ -30,7 +30,7 @@ type iListPermissionRulesRequest interface {
 }
 
 type ListPermissionRulesRequest struct {
-	// The maximum number of results to return per page.
+	// The maximum number of entries to return per page.
 	//
 	// example:
 	//

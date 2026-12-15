@@ -24,7 +24,7 @@ type iCreateCustomAgentDebugTokenResponseBody interface {
 }
 
 type CreateCustomAgentDebugTokenResponseBody struct {
-	// The business status code. SUCCESS is returned if the call succeeds.
+	// The business status code. SUCCESS is returned if the call is successful.
 	//
 	// example:
 	//
@@ -38,19 +38,19 @@ type CreateCustomAgentDebugTokenResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The description of the request result.
+	// The description of the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier of the request. You can use the ID to troubleshoot issues.
+	// The unique identifier of the request, which can be used for troubleshooting.
 	//
 	// example:
 	//
 	// F2B17684-703A-4F29-9D14-30C334A85162
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type CreateCustomAgentDebugTokenResponseBodyData struct {
 	//
 	// INTERNET
 	NetworkType *string `json:"networkType,omitempty" xml:"networkType,omitempty"`
-	// The fingerprint used to identify the issued token. You can use the fingerprint to troubleshoot issuance records.
+	// The fingerprint used to identify the issued token, which can be used to troubleshoot issuance records.
 	//
 	// example:
 	//

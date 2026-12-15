@@ -136,7 +136,7 @@ type GetCustomAgentImagePreparationResponseBodyData struct {
 	//
 	// agent-example
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The error details. This parameter is returned only when the task fails. Otherwise, the value is null.
+	// The security error. This parameter is returned only when the task fails. Otherwise, the value is null.
 	Error *GetCustomAgentImagePreparationResponseBodyDataError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
 	// The phase where the failure occurred. This parameter is returned only when the phase is FAILED. Otherwise, the value is null.
 	//
@@ -144,13 +144,13 @@ type GetCustomAgentImagePreparationResponseBodyData struct {
 	//
 	// COPYING
 	FailedPhase *string `json:"failedPhase,omitempty" xml:"failedPhase,omitempty"`
-	// The current phase. Only SUCCEEDED indicates that the target version is deployed successfully.
+	// The current phase. Only SUCCEEDED indicates that the target version is deployed successfully in this submission.
 	//
 	// example:
 	//
 	// FAILED
 	Phase *string `json:"phase,omitempty" xml:"phase,omitempty"`
-	// The console task ID for the current submission.
+	// The Console task ID of the current submission.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type GetCustomAgentImagePreparationResponseBodyDataError struct {
 	//
 	// ImageSyncFailed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The specific cause of the failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
+	// The specific cause of the current failure. It may include underlying errors such as image not found, authentication failure, network timeout, or certificate verification error. Passwords, tokens, or authentication headers are not returned. If the underlying system does not provide a cause, a general description is returned.
 	//
 	// example:
 	//

@@ -126,7 +126,7 @@ func (s *UpdateExternalAgentResponseBody) Validate() error {
 }
 
 type UpdateExternalAgentResponseBodyData struct {
-	// The runtime selected during onboarding. This field may be omitted in historical records.
+	// The runtime selected during adoption. This field may be omitted in historical records.
 	//
 	// example:
 	//
@@ -168,11 +168,11 @@ type UpdateExternalAgentResponseBodyData struct {
 	//
 	// example:
 	//
-	// A code review agent running in the user environment
+	// A code review agent that runs in the user environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The credential binding configuration.
 	Environment *UpdateExternalAgentResponseBodyDataEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
-	// The runtime status information reported by the managed agent.
+	// The running status information reported by the managed agent.
 	ExternalAgentStatus *UpdateExternalAgentResponseBodyDataExternalAgentStatus `json:"externalAgentStatus,omitempty" xml:"externalAgentStatus,omitempty" type:"Struct"`
 	// The agent instruction, which is used to guide the behavior of the agent.
 	//
@@ -206,7 +206,7 @@ type UpdateExternalAgentResponseBodyData struct {
 	//
 	// my-external-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.
+	// The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.
 	//
 	// example:
 	//
@@ -549,13 +549,13 @@ type UpdateExternalAgentResponseBodyDataConfiguredSkills struct {
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The legacy compatibility field. Use sourceType and versionSelector for new requests.
+	// The legacy compatibility field. Use sourceType and versionSelector in new requests.
 	//
 	// example:
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 
@@ -658,7 +658,7 @@ func (s *UpdateExternalAgentResponseBodyDataConfiguredSkillsVersionSelector) Val
 }
 
 type UpdateExternalAgentResponseBodyDataEnvironment struct {
-	// When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
+	// This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced in its entirety. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Pass only the credential ID, not the actual key.
 	CredentialReferences []*UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences `json:"credentialReferences,omitempty" xml:"credentialReferences,omitempty" type:"Repeated"`
 }
 
@@ -723,13 +723,7 @@ func (s *UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences) Val
 }
 
 type UpdateExternalAgentResponseBodyDataExternalAgentStatus struct {
-	// The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:
-	//
-	// - ONLINE: Online.
-	//
-	// - STALE: Heartbeat expired.
-	//
-	// - UNKNOWN: Unknown.
+	// The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE (Online), STALE (Heartbeat expired), and UNKNOWN (Unknown).
 	//
 	// example:
 	//
@@ -831,7 +825,7 @@ type UpdateExternalAgentResponseBodyDataModel struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.
+	// The model token quota configuration and the quota usage status for the current cycle. This field is empty if no quota is configured.
 	Quota *UpdateExternalAgentResponseBodyDataModelQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 }
 
@@ -880,7 +874,7 @@ func (s *UpdateExternalAgentResponseBodyDataModel) Validate() error {
 }
 
 type UpdateExternalAgentResponseBodyDataModelQuota struct {
-	// Indicates whether the quota is enabled. This field is not returned if no quota is configured.
+	// Specifies whether the quota is enabled. This field is not returned if no quota is configured.
 	//
 	// example:
 	//
@@ -892,7 +886,7 @@ type UpdateExternalAgentResponseBodyDataModelQuota struct {
 	//
 	// token
 	LimitType *string `json:"limitType,omitempty" xml:"limitType,omitempty"`
-	// Indicates whether the quota is exceeded in the current period. This field is read-only and returned by the backend.
+	// Specifies whether the quota is exceeded in the current cycle. This field is read-only and returned by the backend.
 	//
 	// example:
 	//
@@ -910,13 +904,13 @@ type UpdateExternalAgentResponseBodyDataModelQuota struct {
 	//
 	// ACTIVE
 	RuleStatus *string `json:"ruleStatus,omitempty" xml:"ruleStatus,omitempty"`
-	// The maximum number of tokens allowed to be consumed in a single period.
+	// The maximum number of tokens allowed to be consumed in a single cycle.
 	//
 	// example:
 	//
 	// 1000000
 	UsageLimit *int64 `json:"usageLimit,omitempty" xml:"usageLimit,omitempty"`
-	// The number of tokens consumed in the current period. This field is read-only and returned by the backend.
+	// The number of tokens consumed in the current cycle. This field is read-only and returned by the backend.
 	//
 	// example:
 	//
@@ -1000,7 +994,7 @@ func (s *UpdateExternalAgentResponseBodyDataModelQuota) Validate() error {
 }
 
 type UpdateExternalAgentResponseBodyDataSkills struct {
-	// The effective runtime version. This field is read-only.
+	// The effective version in the runtime. This field is read-only.
 	//
 	// example:
 	//
@@ -1036,7 +1030,7 @@ type UpdateExternalAgentResponseBodyDataSkills struct {
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *UpdateExternalAgentResponseBodyDataSkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 

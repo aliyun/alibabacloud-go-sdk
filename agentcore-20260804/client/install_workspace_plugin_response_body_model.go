@@ -44,7 +44,7 @@ type InstallWorkspacePluginResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -136,19 +136,19 @@ type InstallWorkspacePluginResponseBodyData struct {
 	//
 	// false
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The component name.
+	// The name of the component.
 	//
 	// example:
 	//
 	// collaboration
 	PluginName *string `json:"pluginName,omitempty" xml:"pluginName,omitempty"`
-	// The component status. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
+	// The status of the component. Valid values: DISABLED, ENABLING, ENABLED, ENABLE_FAILED, DISABLING, and DISABLE_FAILED.
 	//
 	// example:
 	//
 	// ENABLING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace.
 	//
 	// example:
 	//

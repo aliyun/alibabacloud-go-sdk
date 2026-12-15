@@ -30,7 +30,7 @@ type GetModelResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The detailed information about the model.
+	// The detailed information of the model.
 	Data *GetModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code. A value of 200 indicates success.
 	//
@@ -126,7 +126,7 @@ func (s *GetModelResponseBody) Validate() error {
 }
 
 type GetModelResponseBodyData struct {
-	// The capability configurations of the model.
+	// The model capability configurations.
 	Capabilities *GetModelResponseBodyDataCapabilities `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Struct"`
 	// The model connection ID.
 	//
@@ -134,7 +134,7 @@ type GetModelResponseBodyData struct {
 	//
 	// mc-1
 	ConnectionId *string `json:"connectionId,omitempty" xml:"connectionId,omitempty"`
-	// The context window size of the model, in tokens. The value must be a positive integer.
+	// The context window size of the model, in tokens. It must be a positive integer.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type GetModelResponseBodyData struct {
 	//
 	// 2026-08-09T00:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The model description, which can be up to 255 characters in length.
+	// The model description, up to 255 characters in length.
 	//
 	// example:
 	//
@@ -311,7 +311,7 @@ type GetModelResponseBodyDataCapabilities struct {
 	Audio *bool `json:"audio,omitempty" xml:"audio,omitempty"`
 	// Indicates whether the model supports document input.
 	Document *bool `json:"document,omitempty" xml:"document,omitempty"`
-	// Specifies whether the model is able to invoke multiple tool calling operations in a single response.
+	// Indicates whether the model supports multiple tool calling operations in a single response.
 	MultiToolCall *bool `json:"multiToolCall,omitempty" xml:"multiToolCall,omitempty"`
 	// Indicates whether the model supports reasoning capabilities.
 	Reasoning *bool `json:"reasoning,omitempty" xml:"reasoning,omitempty"`

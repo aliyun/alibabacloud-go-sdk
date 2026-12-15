@@ -42,9 +42,9 @@ type ListCredentialsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The list of credentials.
+	// The credential list.
 	Items []*ListCredentialsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The actual maximum number of records returned per page in the current query.
+	// The maximum number of records per page that takes effect in the current query.
 	//
 	// example:
 	//
@@ -181,13 +181,13 @@ func (s *ListCredentialsResponseBody) Validate() error {
 }
 
 type ListCredentialsResponseBodyItems struct {
-	// The number of agents bound to the credential.
+	// The number of agents to which the credential is bound.
 	//
 	// example:
 	//
 	// 2
 	BoundAgentsCounts *int32 `json:"boundAgentsCounts,omitempty" xml:"boundAgentsCounts,omitempty"`
-	// The creation time in UTC, formatted according to RFC 3339.
+	// The creation time. The time is in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//
@@ -199,7 +199,7 @@ type ListCredentialsResponseBodyItems struct {
 	//
 	// cred-123456
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// The masked credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the header value is not returned.
+	// The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type ListCredentialsResponseBodyItems struct {
 	//
 	// API key used to call model services in the production environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. You cannot use runtime reserved names.
+	// The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
 	//
 	// example:
 	//
@@ -231,13 +231,13 @@ type ListCredentialsResponseBodyItems struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The list of MCP services to which the credential applies.
 	ResourceRefs []*ListCredentialsResponseBodyItemsResourceRefs `json:"resourceRefs,omitempty" xml:"resourceRefs,omitempty" type:"Repeated"`
-	// The applicable scope of the credential. A value of ALL indicates all scopes. A value of SPECIFIED indicates specified MCP services.
+	// The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
 	//
 	// example:
 	//
 	// ALL
 	ResourceScope *string `json:"resourceScope,omitempty" xml:"resourceScope,omitempty"`
-	// The time of the last modification in UTC, formatted according to RFC 3339.
+	// The time of the last modification. The time is in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//

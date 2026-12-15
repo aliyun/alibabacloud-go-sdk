@@ -11,6 +11,8 @@ type iListMemoryStoresResponseBody interface {
 	GoString() string
 	SetCode(v string) *ListMemoryStoresResponseBody
 	GetCode() *string
+	SetCustomerManagedEncryptionAvailable(v bool) *ListMemoryStoresResponseBody
+	GetCustomerManagedEncryptionAvailable() *bool
 	SetHttpStatusCode(v int32) *ListMemoryStoresResponseBody
 	GetHttpStatusCode() *int32
 	SetItems(v []*ListMemoryStoresResponseBodyItems) *ListMemoryStoresResponseBody
@@ -36,6 +38,12 @@ type ListMemoryStoresResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// Indicates whether the current workspace allows the creation of Memory V2 instances that use customer-managed keys.
+	//
+	// example:
+	//
+	// true
+	CustomerManagedEncryptionAvailable *bool `json:"customerManagedEncryptionAvailable,omitempty" xml:"customerManagedEncryptionAvailable,omitempty"`
 	// The HTTP status code.
 	//
 	// example:
@@ -94,6 +102,10 @@ func (s *ListMemoryStoresResponseBody) GetCode() *string {
 	return s.Code
 }
 
+func (s *ListMemoryStoresResponseBody) GetCustomerManagedEncryptionAvailable() *bool {
+	return s.CustomerManagedEncryptionAvailable
+}
+
 func (s *ListMemoryStoresResponseBody) GetHttpStatusCode() *int32 {
 	return s.HttpStatusCode
 }
@@ -128,6 +140,11 @@ func (s *ListMemoryStoresResponseBody) GetTotalCount() *int64 {
 
 func (s *ListMemoryStoresResponseBody) SetCode(v string) *ListMemoryStoresResponseBody {
 	s.Code = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBody) SetCustomerManagedEncryptionAvailable(v bool) *ListMemoryStoresResponseBody {
+	s.CustomerManagedEncryptionAvailable = &v
 	return s
 }
 
@@ -185,7 +202,7 @@ func (s *ListMemoryStoresResponseBody) Validate() error {
 }
 
 type ListMemoryStoresResponseBodyItems struct {
-	// The creation time in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
@@ -195,13 +212,15 @@ type ListMemoryStoresResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Used to store long-term user preferences
+	// Used to save long-term user preferences
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
+	// The encryption mode and verified coverage of the current memory store.
+	Encryption *ListMemoryStoresResponseBodyItemsEncryption `json:"encryption,omitempty" xml:"encryption,omitempty" type:"Struct"`
 	// The custom extraction instructions.
 	//
 	// example:
 	//
-	// Extract only long-term preferences explicitly expressed by users
+	// Extract only long-term preferences explicitly expressed by the user
 	ExtractInstructions *string `json:"extractInstructions,omitempty" xml:"extractInstructions,omitempty"`
 	// The MemoryStore ID.
 	//
@@ -215,13 +234,13 @@ type ListMemoryStoresResponseBodyItems struct {
 	//
 	// customer-memory
 	MemoryStoreName *string `json:"memoryStoreName,omitempty" xml:"memoryStoreName,omitempty"`
-	// The lifecycle state of the MemoryStore.
+	// The lifecycle status of the MemoryStore.
 	//
 	// example:
 	//
 	// Ready
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last update time in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
@@ -249,6 +268,10 @@ func (s *ListMemoryStoresResponseBodyItems) GetCreatedAt() *string {
 
 func (s *ListMemoryStoresResponseBodyItems) GetDescription() *string {
 	return s.Description
+}
+
+func (s *ListMemoryStoresResponseBodyItems) GetEncryption() *ListMemoryStoresResponseBodyItemsEncryption {
+	return s.Encryption
 }
 
 func (s *ListMemoryStoresResponseBodyItems) GetExtractInstructions() *string {
@@ -285,6 +308,11 @@ func (s *ListMemoryStoresResponseBodyItems) SetDescription(v string) *ListMemory
 	return s
 }
 
+func (s *ListMemoryStoresResponseBodyItems) SetEncryption(v *ListMemoryStoresResponseBodyItemsEncryption) *ListMemoryStoresResponseBodyItems {
+	s.Encryption = v
+	return s
+}
+
 func (s *ListMemoryStoresResponseBodyItems) SetExtractInstructions(v string) *ListMemoryStoresResponseBodyItems {
 	s.ExtractInstructions = &v
 	return s
@@ -316,5 +344,100 @@ func (s *ListMemoryStoresResponseBodyItems) SetWorkspaceId(v string) *ListMemory
 }
 
 func (s *ListMemoryStoresResponseBodyItems) Validate() error {
+	if s.Encryption != nil {
+		if err := s.Encryption.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListMemoryStoresResponseBodyItemsEncryption struct {
+	// The version of the verified coverage list.
+	//
+	// example:
+	//
+	// memory-common-pool-memories-ots-v1
+	CoverageVersion *string `json:"coverageVersion,omitempty" xml:"coverageVersion,omitempty"`
+	// The authorization and availability status of the customer key. Refer to the details for the real-time status.
+	//
+	// example:
+	//
+	// AVAILABLE
+	KeyStatus *string `json:"keyStatus,omitempty" xml:"keyStatus,omitempty"`
+	// The masked identifier of the customer-managed key.
+	//
+	// example:
+	//
+	// ****abcdef
+	MaskedKeyId *string `json:"maskedKeyId,omitempty" xml:"maskedKeyId,omitempty"`
+	// The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+	//
+	// example:
+	//
+	// NONE
+	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
+	// The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
+	//
+	// example:
+	//
+	// OTS_BASE_TABLES
+	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
+}
+
+func (s ListMemoryStoresResponseBodyItemsEncryption) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMemoryStoresResponseBodyItemsEncryption) GoString() string {
+	return s.String()
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) GetCoverageVersion() *string {
+	return s.CoverageVersion
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) GetKeyStatus() *string {
+	return s.KeyStatus
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) GetMaskedKeyId() *string {
+	return s.MaskedKeyId
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) GetMode() *string {
+	return s.Mode
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) GetScope() *string {
+	return s.Scope
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) SetCoverageVersion(v string) *ListMemoryStoresResponseBodyItemsEncryption {
+	s.CoverageVersion = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) SetKeyStatus(v string) *ListMemoryStoresResponseBodyItemsEncryption {
+	s.KeyStatus = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) SetMaskedKeyId(v string) *ListMemoryStoresResponseBodyItemsEncryption {
+	s.MaskedKeyId = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) SetMode(v string) *ListMemoryStoresResponseBodyItemsEncryption {
+	s.Mode = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) SetScope(v string) *ListMemoryStoresResponseBodyItemsEncryption {
+	s.Scope = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsEncryption) Validate() error {
 	return dara.Validate(s)
 }

@@ -219,6 +219,12 @@ type ListMemoryTasksResponseBodyItems struct {
 	//
 	// This parameter is required.
 	Memories []*ListMemoryTasksResponseBodyItemsMemories `json:"memories,omitempty" xml:"memories,omitempty" type:"Repeated"`
+	// When a retry occurs, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+	//
+	// example:
+	//
+	// task-7bd1e45fa9114e2f
+	RetryOf *string `json:"retryOf,omitempty" xml:"retryOf,omitempty"`
 	// startedAt
 	//
 	// example:
@@ -291,6 +297,10 @@ func (s *ListMemoryTasksResponseBodyItems) GetMemories() []*ListMemoryTasksRespo
 	return s.Memories
 }
 
+func (s *ListMemoryTasksResponseBodyItems) GetRetryOf() *string {
+	return s.RetryOf
+}
+
 func (s *ListMemoryTasksResponseBodyItems) GetStartedAt() *string {
 	return s.StartedAt
 }
@@ -343,6 +353,11 @@ func (s *ListMemoryTasksResponseBodyItems) SetInputTokenCount(v int64) *ListMemo
 
 func (s *ListMemoryTasksResponseBodyItems) SetMemories(v []*ListMemoryTasksResponseBodyItemsMemories) *ListMemoryTasksResponseBodyItems {
 	s.Memories = v
+	return s
+}
+
+func (s *ListMemoryTasksResponseBodyItems) SetRetryOf(v string) *ListMemoryTasksResponseBodyItems {
+	s.RetryOf = &v
 	return s
 }
 
@@ -534,7 +549,7 @@ func (s *ListMemoryTasksResponseBodyItemsMemories) Validate() error {
 }
 
 type ListMemoryTasksResponseBodyItemsStrategyConfig struct {
-	// The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+	// Strategy-level instructions. These take effect together with store-level instructions. In case of a conflict, this field takes precedence.
 	//
 	// example:
 	//

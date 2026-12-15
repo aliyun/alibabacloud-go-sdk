@@ -44,7 +44,7 @@ type ListSandboxSessionsResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list of active sessions for the sandbox.
 	Items []*ListSandboxSessionsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of records per page for this query.
+	// The maximum number of records per page for the current query.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type ListSandboxSessionsResponseBody struct {
 	//
 	// 1a2b3c4d-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request is successful. A value of true indicates success. A value of false indicates failure.
+	// Indicates whether the request is successful. A value of true indicates success, and a value of false indicates failure.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 	// The total number of records that meet the query conditions.
 	//
@@ -181,7 +181,7 @@ func (s *ListSandboxSessionsResponseBody) Validate() error {
 }
 
 type ListSandboxSessionsResponseBodyItems struct {
-	// The external channel type, such as DINGTALK, FEISHU, or WECOM. This parameter is empty for non-external channels.
+	// The type of the external channel, such as DINGTALK, FEISHU, or WECOM. This parameter is empty for non-external channels.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type ListSandboxSessionsResponseBodyItems struct {
 	//
 	// sess-2
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The source type of the session. A value of API indicates an API call. A value of CONSOLE_DEBUG indicates console debugging. A value of EXTERNAL_CHANNEL indicates an external channel. A value of UNKNOWN indicates an unknown source.
+	// The source type of the session. A value of API indicates an API call, CONSOLE_DEBUG indicates console debugging, EXTERNAL_CHANNEL indicates an external channel, and UNKNOWN indicates an unknown source.
 	//
 	// example:
 	//

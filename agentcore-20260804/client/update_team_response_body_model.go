@@ -138,9 +138,9 @@ type UpdateTeamResponseBodyData struct {
 	//
 	// example:
 	//
-	// Team responsible for intelligent customer service
+	// Team responsible for the intelligent customer service business
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 128 characters in length.
+	// The team name. It can only contain lowercase letters, digits, and hyphens, must start and end with a lowercase letter or a digit, and must be 1 to 128 characters in length.
 	//
 	// example:
 	//

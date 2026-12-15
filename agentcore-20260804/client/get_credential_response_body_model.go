@@ -38,7 +38,7 @@ type GetCredentialResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The response message. An error description is returned if the request fails.
+	// The response message. An error description is returned when the request fails.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ func (s *GetCredentialResponseBody) Validate() error {
 type GetCredentialResponseBodyData struct {
 	// The list of agents bound to the credential.
 	BoundAgents []*GetCredentialResponseBodyDataBoundAgents `json:"boundAgents,omitempty" xml:"boundAgents,omitempty" type:"Repeated"`
-	// The creation time in UTC format based on RFC 3339.
+	// The creation time. The time is in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type GetCredentialResponseBodyData struct {
 	//
 	// cred-123456
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// The masked credential content. For the apiKey type, the masked key is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+	// The masked result of the credential content. For the apiKey type, the key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
 	//
 	// example:
 	//
@@ -152,13 +152,13 @@ type GetCredentialResponseBodyData struct {
 	//
 	// apiKey
 	CredentialType *string `json:"credentialType,omitempty" xml:"credentialType,omitempty"`
-	// The credential description. It can be up to 256 characters in length.
+	// The credential description. The length cannot exceed 256 characters.
 	//
 	// example:
 	//
 	// API key used to call the model service in the production environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+	// The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
 	//
 	// example:
 	//
@@ -170,15 +170,15 @@ type GetCredentialResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The list of MCP services applicable to the credential.
+	// The list of MCP services to which the credential applies.
 	ResourceRefs []*GetCredentialResponseBodyDataResourceRefs `json:"resourceRefs,omitempty" xml:"resourceRefs,omitempty" type:"Repeated"`
-	// The application scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specific MCP services.
+	// The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
 	//
 	// example:
 	//
 	// ALL
 	ResourceScope *string `json:"resourceScope,omitempty" xml:"resourceScope,omitempty"`
-	// The last modification time in UTC format based on RFC 3339.
+	// The time of the last modification. The time is in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//
@@ -388,7 +388,7 @@ type GetCredentialResponseBodyDataResourceRefs struct {
 	//
 	// my-mcp-service
 	ResourceName *string `json:"resourceName,omitempty" xml:"resourceName,omitempty"`
-	// The resource type. Currently, the value is mcpServer, which indicates an MCP service.
+	// The resource type. The current value is mcpServer, which indicates an MCP service.
 	//
 	// example:
 	//

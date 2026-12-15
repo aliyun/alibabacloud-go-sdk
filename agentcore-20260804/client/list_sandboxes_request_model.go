@@ -34,7 +34,7 @@ type ListSandboxesRequest struct {
 	//
 	// next-token-1
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// Performs a case-insensitive fuzzy search by sandbox ID fragment.
+	// Performs a case-insensitive fuzzy search by Sandbox ID fragment.
 	//
 	// example:
 	//

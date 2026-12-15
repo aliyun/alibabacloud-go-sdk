@@ -20,13 +20,13 @@ type iListMemoryTasksRequest interface {
 }
 
 type ListMemoryTasksRequest struct {
-	// The maximum number of results per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token returned for the same resource and filter conditions.
+	// The cursor returned for the same resource and filter conditions.
 	//
 	// example:
 	//

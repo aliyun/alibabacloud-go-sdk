@@ -16,11 +16,11 @@ type iUpdateChunkRequest interface {
 }
 
 type UpdateChunkRequest struct {
-	// The chunkToken must be provided, and at least one of content or enabled must be specified.
+	// You must provide the chunkToken and at least one of the content or enabled parameters.
 	//
 	// This parameter is required.
 	Body *UpdateChunkRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// Required when modifying the content. Used for idempotent retries of asynchronous editing. This parameter is not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. This parameter can be omitted when only the enabled status is modified, and no asynchronous receipt is created.
+	// Required when modifying the content. Used for idempotent retries of asynchronous editing. Not used as a query parameter for GetAsset. If the same token is used with different parameters, IdempotencyConflict is returned. Can be omitted when only modifying the enabled status, and no asynchronous receipt is created.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ func (s *UpdateChunkRequest) Validate() error {
 }
 
 type UpdateChunkRequestBody struct {
-	// The chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase. Pass this token back as is without parsing or generating it. If the token has expired at the beginning of the request, Chunk.VersionConflict is returned.
+	// Pass back the chunkToken returned by GetChunk, ListChunks, or SearchKnowledgeBase as is. Do not parse or generate it yourself. If the token has expired at the beginning of the request, Chunk.VersionConflict is returned.
 	//
 	// This parameter is required.
 	//
@@ -72,13 +72,13 @@ type UpdateChunkRequestBody struct {
 	//
 	// ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 	ChunkToken *string `json:"chunkToken,omitempty" xml:"chunkToken,omitempty"`
-	// The content to replace the chunk content. Maximum length is 32,768 characters. Affected vectors are regenerated before the new generation is published. If omitted, the original content is retained.
+	// Replaces the chunk content. The maximum length is 32,768 characters. Affected vectors are regenerated before the new generation is published. If omitted, the original content is retained.
 	//
 	// example:
 	//
 	// Welcome to the product
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// Specifies whether to enable the chunk. Valid values: true: Enabled. false: Disabled. Enabling or disabling only modifies the published results determined at the beginning of the request, and does not follow new results during the process. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. If omitted, the original enabled status is retained.
+	// Specifies whether to enable the chunk. A value of true indicates that the chunk is enabled, and a value of false indicates that the chunk is disabled. A pure enable or disable operation only modifies the published result determined at the beginning of the request, and does not follow new results during the process. Indexes are synchronized asynchronously, and retrieval may experience brief delays. If omitted, the original enabled status is retained.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 

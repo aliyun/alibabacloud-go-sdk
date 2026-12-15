@@ -16,7 +16,7 @@ type iUpdateModelShrinkRequest interface {
 }
 
 type UpdateModelShrinkRequest struct {
-	// The model update request body. At least one non-null parameter among description, contextSize, maxTokens, and capabilities must be provided.
+	// The model update request body. At least one of the description, contextSize, maxTokens, and capabilities parameters must be non-null.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
 	// The client token used for idempotence. This parameter is not supported.
 	//

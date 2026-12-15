@@ -15,6 +15,10 @@ type iSubmitAgentSpecVersionRequest interface {
 
 type SubmitAgentSpecVersionRequest struct {
 	// The request body.
+	//
+	// example:
+	//
+	// {}
 	Body *SubmitAgentSpecVersionRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
 }
 

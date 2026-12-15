@@ -38,7 +38,7 @@ type GetExternalAgentBootstrapOptionsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The message about the request result.
+	// The message about the request processing result.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ func (s *GetExternalAgentBootstrapOptionsResponseBodyData) Validate() error {
 type GetExternalAgentBootstrapOptionsResponseBodyDataNetworkOptions struct {
 	// Indicates whether the access network is available.
 	Available *bool `json:"available,omitempty" xml:"available,omitempty"`
-	// The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)
+	// The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).
 	//
 	// example:
 	//

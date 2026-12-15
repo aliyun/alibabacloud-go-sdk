@@ -30,7 +30,7 @@ type iListSkillsRequest interface {
 }
 
 type ListSkillsRequest struct {
-	// The maximum number of items to return per page.
+	// The maximum number of entries to return per page.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type ListSkillsRequest struct {
 	//
 	// next-page-token
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The field used for sorting. Supported value: download_count. Default value: gmt_modified.
+	// The field used to sort the results. Valid value: download_count. Default value: gmt_modified.
 	//
 	// example:
 	//
 	// download_count
 	OrderBy *string `json:"orderBy,omitempty" xml:"orderBy,omitempty"`
-	// The owner used to filter results.
+	// The owner used to filter skills.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type ListSkillsRequest struct {
 	//
 	// 1
 	PageNo *int32 `json:"pageNo,omitempty" xml:"pageNo,omitempty"`
-	// The number of items per page. Default value: 10. Maximum value: 50.
+	// The number of entries per page. Default value: 10. Maximum value: 50.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The visibility used to filter results. Valid values: PUBLIC and PRIVATE.
+	// The visibility used to filter skills. Valid values: PUBLIC and PRIVATE.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListSkillsRequest struct {
 	//
 	// blur
 	Search *string `json:"search,omitempty" xml:"search,omitempty"`
-	// The filter keyword.
+	// The keyword used to filter skills.
 	//
 	// example:
 	//

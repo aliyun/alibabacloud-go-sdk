@@ -24,7 +24,7 @@ type iUpdateModelResponseBody interface {
 }
 
 type UpdateModelResponseBody struct {
-	// The business status code. The value is SUCCESS if the request is successful.
+	// The business status code. A value of SUCCESS indicates success.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type UpdateModelResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The updated model information.
 	Data *UpdateModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 if the request is successful.
+	// The HTTP status code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *UpdateModelResponseBody) Validate() error {
 }
 
 type UpdateModelResponseBodyData struct {
-	// The model capability configurations.
+	// The model capability configuration.
 	Capabilities *UpdateModelResponseBodyDataCapabilities `json:"capabilities,omitempty" xml:"capabilities,omitempty" type:"Struct"`
 	// The model connection ID.
 	//

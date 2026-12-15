@@ -54,7 +54,7 @@ type ListExternalAgentsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The message about the request processing result.
+	// The request processing result message.
 	//
 	// example:
 	//
@@ -195,7 +195,7 @@ type ListExternalAgentsResponseBodyItems struct {
 	//
 	// codex
 	AdoptRuntime *string `json:"adoptRuntime,omitempty" xml:"adoptRuntime,omitempty"`
-	// The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.
+	// The adoption mode. Valid values: CONNECTED and COLLECTION_ONLY. This value is determined by the server.
 	//
 	// example:
 	//

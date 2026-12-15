@@ -90,7 +90,7 @@ type CreateUserRequestBody struct {
 	//
 	// Agent operations team member
 	Note *string `json:"note,omitempty" xml:"note,omitempty"`
-	// The initial password of the user. The password must be 8 to 32 characters in length and must contain uppercase letters, lowercase letters, digits, and special characters. It cannot contain the username. If this parameter is not specified, the server generates a random password and returns it in the initialPassword field of the response.
+	// The initial password of the user. The password must be 8 to 32 characters in length, and must contain uppercase letters, lowercase letters, digits, and special characters. It cannot contain the username. If this parameter is not specified, the server generates a random password and returns it in the initialPassword field of the response.
 	//
 	// example:
 	//

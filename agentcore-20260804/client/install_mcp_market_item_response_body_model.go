@@ -136,7 +136,7 @@ type InstallMcpMarketItemResponseBodyData struct {
 	//
 	// example:
 	//
-	// MCP service for querying the knowledge base
+	// MCP service used to query the knowledge base
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The MCP service endpoint.
 	//
@@ -144,13 +144,13 @@ type InstallMcpMarketItemResponseBodyData struct {
 	//
 	// https://example.com/mcp
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The name of the Function Compute function corresponding to the code-deployed MCP.
+	// The Function Compute function name for the code-deployed MCP.
 	//
 	// example:
 	//
 	// agentcore-mcp-example
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
-	// The marketplace template source of the MCP.
+	// The MCP source marketplace template.
 	MarketSource *InstallMcpMarketItemResponseBodyDataMarketSource `json:"marketSource,omitempty" xml:"marketSource,omitempty" type:"Struct"`
 	// The MCP service ID.
 	//
@@ -164,7 +164,7 @@ type InstallMcpMarketItemResponseBodyData struct {
 	//
 	// my-mcp-server
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The official usage tag managed by the server.
+	// The official usage tag, which is managed by the server.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ type InstallMcpMarketItemResponseBodyData struct {
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The reason for the current status of the MCP service.
+	// The reason why the MCP service is in the current status.
 	//
 	// example:
 	//
@@ -190,13 +190,13 @@ type InstallMcpMarketItemResponseBodyData struct {
 	StatusReason *string `json:"statusReason,omitempty" xml:"statusReason,omitempty"`
 	// The template version and input schema bound to the MCP.
 	Template *InstallMcpMarketItemResponseBodyDataTemplate `json:"template,omitempty" xml:"template,omitempty" type:"Struct"`
-	// The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP to MCP), and CODE_PACKAGE (code deployment).
+	// The type of the MCP service. Valid values: DIRECT_PROXY (direct proxy), HTTP_TO_MCP (HTTP-to-MCP), and CODE_PACKAGE (code deployment).
 	//
 	// example:
 	//
 	// CODE_PACKAGE
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// Indicates whether the MCP is still subject to the usage constraints of the official template.
+	// Specifies whether the MCP is still subject to the usage constraints of the official template.
 	UsageActive *bool `json:"usageActive,omitempty" xml:"usageActive,omitempty"`
 }
 
@@ -372,9 +372,9 @@ func (s *InstallMcpMarketItemResponseBodyData) Validate() error {
 }
 
 type InstallMcpMarketItemResponseBodyDataDeploymentConfig struct {
-	// The MCP ingress access control.
+	// The MCP entry access control.
 	AccessControl *InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl `json:"accessControl,omitempty" xml:"accessControl,omitempty" type:"Struct"`
-	// The Agent Identity configuration.
+	// The agent identity configuration.
 	AgentIdentityConfiguration *InstallMcpMarketItemResponseBodyDataDeploymentConfigAgentIdentityConfiguration `json:"agentIdentityConfiguration,omitempty" xml:"agentIdentityConfiguration,omitempty" type:"Struct"`
 	// The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.
 	//
@@ -610,13 +610,13 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfig) Validate() error 
 }
 
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl struct {
-	// References an AgentCore credential when mode is set to CREDENTIAL.
+	// References an AgentCore credential when the mode is CREDENTIAL.
 	//
 	// example:
 	//
 	// credential-id
 	CredentialId *string `json:"credentialId,omitempty" xml:"credentialId,omitempty"`
-	// Specifies whether to enable ingress access control.
+	// Specifies whether to enable entry access control.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
 	//
@@ -668,19 +668,19 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigAccessControl) Vali
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigAgentIdentityConfiguration struct {
 	// Specifies whether to enable authorization.
 	AuthorizationEnabled *bool `json:"authorizationEnabled,omitempty" xml:"authorizationEnabled,omitempty"`
-	// The credential provider ARN.
+	// The ARN of the credential provider.
 	//
 	// example:
 	//
 	// acs:agentidentity:cn-hangzhou:1234567890123456:provider/example
 	CredentialProviderArn *string `json:"credentialProviderArn,omitempty" xml:"credentialProviderArn,omitempty"`
-	// The credential provider type.
+	// The type of the credential provider.
 	//
 	// example:
 	//
 	// oauth2
 	CredentialProviderType *string `json:"credentialProviderType,omitempty" xml:"credentialProviderType,omitempty"`
-	// Specifies whether to enable Agent Identity.
+	// Specifies whether to enable agent identity.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -733,7 +733,7 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigAgentIdentityConfig
 }
 
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigCodeConfiguration struct {
-	// The temporary code package token returned by GetMcpCodePackageUploadUrl, which is used to create or update a code deployment after the presigned upload is completed.
+	// The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is complete.
 	//
 	// example:
 	//
@@ -797,7 +797,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfiguration 
 	AcrInstanceId *string `json:"acrInstanceId,omitempty" xml:"acrInstanceId,omitempty"`
 	// The startup command.
 	Command []*string `json:"command,omitempty" xml:"command,omitempty" type:"Repeated"`
-	// The entrypoint parameters of the container.
+	// The entrypoint arguments for the container.
 	Entrypoint []*string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty" type:"Repeated"`
 	// The URL of the container image.
 	//
@@ -811,15 +811,15 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfiguration 
 	//
 	// ACR
 	ImageRegistryType *string `json:"imageRegistryType,omitempty" xml:"imageRegistryType,omitempty"`
-	// The MCP runtime mode for custom containers. Currently, custom containers must expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
+	// The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set this parameter to SELF_HOSTED.
 	//
 	// example:
 	//
 	// SELF_HOSTED
 	McpRuntimeMode *string `json:"mcpRuntimeMode,omitempty" xml:"mcpRuntimeMode,omitempty"`
-	// The configuration of the custom image registry. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for pulling images.
+	// The custom image registry configuration. This parameter takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
 	RegistryConfig *InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig `json:"registryConfig,omitempty" xml:"registryConfig,omitempty" type:"Struct"`
-	// The source type of the container. Currently, this parameter is fixed to CONTAINER_IMAGE.
+	// The container source type. Currently, this parameter is fixed to CONTAINER_IMAGE.
 	//
 	// example:
 	//
@@ -921,7 +921,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationR
 	AuthConfig *InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty" type:"Struct"`
 	// The TLS certificate verification configuration for the image registry.
 	CertConfig *InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig `json:"certConfig,omitempty" xml:"certConfig,omitempty" type:"Struct"`
-	// The network configuration for pulling images. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
+	// The network configuration for image pulling. Specify this parameter when the image registry is accessible only within a VPC. Function Compute pulls images through this network.
 	NetworkConfig *InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig `json:"networkConfig,omitempty" xml:"networkConfig,omitempty" type:"Struct"`
 }
 
@@ -980,7 +980,7 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurat
 }
 
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig struct {
-	// The password for the image registry. The password is encrypted and stored on the server, and is not returned during queries. If you omit this field during an update, the existing password is retained.
+	// The password for the image registry. The password is encrypted and stored on the server, and is not returned in query responses. If you omit this parameter during an update, the existing password is retained.
 	//
 	// example:
 	//
@@ -1027,9 +1027,9 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurat
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig struct {
 	// Specifies whether to skip the verification of the TLS certificate for the image registry. Valid values:
 	//
-	// - true: Skips the verification.
+	// - true: The verification is skipped.
 	//
-	// - false: Verifies the certificate.
+	// - false: The verification is performed.
 	//
 	// Default value: false.
 	//
@@ -1088,7 +1088,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigContainerConfigurationR
 	//
 	// vsw-example
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// The ID of the VPC where the image registry is located.
+	// The ID of the VPC where the image registry resides.
 	//
 	// example:
 	//
@@ -1171,13 +1171,13 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigHookConfiguration) 
 }
 
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigHookConfigurationHooks struct {
-	// The hook API version.
+	// The API version of the hook.
 	//
 	// example:
 	//
 	// 1.0
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
-	// The hook description.
+	// The description of the hook.
 	//
 	// example:
 	//
@@ -1191,7 +1191,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigHookConfigurationHooks 
 	//
 	// PRE_CALL_TOOL
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
-	// The hook request headers.
+	// The request headers of the hook.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	// The timeout period in milliseconds.
 	//
@@ -1199,7 +1199,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigHookConfigurationHooks 
 	//
 	// 3000
 	Timeout *int32 `json:"timeout,omitempty" xml:"timeout,omitempty"`
-	// The hook callback URL.
+	// The callback URL of the hook.
 	//
 	// example:
 	//
@@ -1287,7 +1287,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigLogConfiguration struct
 	EnableInstanceMetrics *bool `json:"enableInstanceMetrics,omitempty" xml:"enableInstanceMetrics,omitempty"`
 	// Specifies whether to collect request metrics.
 	EnableRequestMetrics *bool `json:"enableRequestMetrics,omitempty" xml:"enableRequestMetrics,omitempty"`
-	// The Function Compute log splitting start rule.
+	// The start rule for Function Compute log splitting.
 	//
 	// example:
 	//
@@ -1365,31 +1365,31 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigLogConfiguration) V
 }
 
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigMcpConfiguration struct {
-	// The endpoint path, such as /mcp or /sse.
+	// For example, /mcp or /sse.
 	//
 	// example:
 	//
 	// /mcp
 	EndpointPath *string `json:"endpointPath,omitempty" xml:"endpointPath,omitempty"`
-	// The session concurrency per instance. Currently fixed at 1.
+	// Currently fixed at 1.
 	//
 	// example:
 	//
 	// 1
 	SessionConcurrencyPerInstance *int32 `json:"sessionConcurrencyPerInstance,omitempty" xml:"sessionConcurrencyPerInstance,omitempty"`
-	// The session idle timeout in seconds. Default value: 1800.
+	// Unit: seconds. Default value: 1800.
 	//
 	// example:
 	//
 	// 1800
 	SessionIdleTimeoutSeconds *int32 `json:"sessionIdleTimeoutSeconds,omitempty" xml:"sessionIdleTimeoutSeconds,omitempty"`
-	// The maximum session lifetime in seconds. Default value: 21600.
+	// Unit: seconds. Default value: 21600.
 	//
 	// example:
 	//
 	// 21600
 	SessionMaxLifetimeSeconds *int32 `json:"sessionMaxLifetimeSeconds,omitempty" xml:"sessionMaxLifetimeSeconds,omitempty"`
-	// Applicable only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
+	// Only applicable to StreamableHTTP. The default value is STATEFUL when created. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP themselves.
 	//
 	// example:
 	//
@@ -1582,7 +1582,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigNetworkConfiguration st
 	//
 	// PUBLIC
 	NetworkMode *string `json:"networkMode,omitempty" xml:"networkMode,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -1590,7 +1590,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigNetworkConfiguration st
 	SecurityGroupId *string `json:"securityGroupId,omitempty" xml:"securityGroupId,omitempty"`
 	// The list of vSwitch IDs.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
-	// The VPC ID.
+	// The ID of the virtual private cloud (VPC).
 	//
 	// example:
 	//
@@ -1694,7 +1694,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigOssMountConfigurationMo
 	//
 	// /data
 	BucketPath *string `json:"bucketPath,omitempty" xml:"bucketPath,omitempty"`
-	// The OSS endpoint.
+	// The OSS service endpoint.
 	//
 	// example:
 	//
@@ -1770,13 +1770,13 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigOssMountConfigurati
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigParameterTransformConfiguration struct {
 	// Specifies whether to enable parameter transformation and result enhancement.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The reserved reference for the parameter transformation and result enhancement rule set.
+	// The reserved reference to the parameter transformation and result enhancement rule set.
 	//
 	// example:
 	//
 	// rules-1
 	RuleSetId *string `json:"ruleSetId,omitempty" xml:"ruleSetId,omitempty"`
-	// The transformation rule version.
+	// The version of the transformation rule.
 	//
 	// example:
 	//
@@ -1850,13 +1850,13 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigProxyConfiguration)
 }
 
 type InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfiguration struct {
-	// The CPU specifications. Unit: cores. Default value: 0.25.
+	// The CPU specification, in cores. Default value: 0.25.
 	//
 	// example:
 	//
 	// 0.25
 	Cpu *float64 `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The size of the temporary disk. Unit: MB. Valid values: 512 and 10240.
+	// The size of the temporary disk, in MB. Valid values: 512 and 10240.
 	//
 	// example:
 	//
@@ -1864,7 +1864,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfiguration st
 	DiskSize *int32 `json:"diskSize,omitempty" xml:"diskSize,omitempty"`
 	// The environment variables.
 	EnvironmentVariables map[string]*string `json:"environmentVariables,omitempty" xml:"environmentVariables,omitempty"`
-	// The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.
+	// The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.
 	//
 	// example:
 	//
@@ -1876,7 +1876,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfiguration st
 	//
 	// 200
 	InstanceConcurrency *int32 `json:"instanceConcurrency,omitempty" xml:"instanceConcurrency,omitempty"`
-	// The memory specifications. Unit: MB. Default value: 512.
+	// The memory size, in MB. Default value: 512.
 	//
 	// example:
 	//
@@ -1888,7 +1888,7 @@ type InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfiguration st
 	//
 	// 9000
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The timeout period of the function. Unit: seconds. Default value: 300.
+	// The function timeout period, in seconds. Default value: 300.
 	//
 	// example:
 	//
@@ -1981,7 +1981,7 @@ func (s *InstallMcpMarketItemResponseBodyDataDeploymentConfigRuntimeConfiguratio
 }
 
 type InstallMcpMarketItemResponseBodyDataMarketSource struct {
-	// The ID of the MCP marketplace template.
+	// The MCP marketplace template ID.
 	//
 	// example:
 	//
@@ -2035,7 +2035,7 @@ type InstallMcpMarketItemResponseBodyDataTemplate struct {
 	//
 	// {"type":"object","properties":{"addresses":{"type":"array","items":{"type":"string"}}}}
 	TemplateInputSchema *string `json:"templateInputSchema,omitempty" xml:"templateInputSchema,omitempty"`
-	// Indicates whether an updated template version is available.
+	// Specifies whether an update is available for the template version.
 	UpdateAvailable *bool `json:"updateAvailable,omitempty" xml:"updateAvailable,omitempty"`
 }
 

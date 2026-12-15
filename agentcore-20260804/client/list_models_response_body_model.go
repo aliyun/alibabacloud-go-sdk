@@ -44,7 +44,7 @@ type ListModelsResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list of models.
 	Items []*ListModelsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value is 10.
+	// The maximum number of entries to return on each page. Valid values: 0 to 100. If this parameter is not specified or is set to 0, the default value 10 is used.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListModelsResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The pagination token. Pass the token returned by the previous query in the request. An empty value in the response indicates that no more pages are available.
+	// The pagination token. Pass the token returned from the previous query in the request. An empty response indicates that no more pages are available.
 	//
 	// example:
 	//
@@ -225,7 +225,7 @@ type ListModelsResponseBodyItems struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. If this field is omitted, no level information is available.
+	// The explicit thinking levels supported by the model. An empty list indicates that only the default setting is supported. A missing field indicates that no level information is available.
 	SupportedThinkingLevels []*string `json:"supportedThinkingLevels,omitempty" xml:"supportedThinkingLevels,omitempty" type:"Repeated"`
 	// The time when the resource was last updated. The time is in RFC 3339 UTC format.
 	//
@@ -366,7 +366,7 @@ type ListModelsResponseBodyItemsCapabilities struct {
 	MultiToolCall *bool `json:"multiToolCall,omitempty" xml:"multiToolCall,omitempty"`
 	// Specifies whether the model supports reasoning capabilities.
 	Reasoning *bool `json:"reasoning,omitempty" xml:"reasoning,omitempty"`
-	// Specifies whether the model is able to invoke tool calling in a streaming manner.
+	// Specifies whether the model is able to invoke streaming tool calling.
 	StreamToolCall *bool `json:"streamToolCall,omitempty" xml:"streamToolCall,omitempty"`
 	// Specifies whether the model supports tool calling.
 	ToolCall *bool `json:"toolCall,omitempty" xml:"toolCall,omitempty"`

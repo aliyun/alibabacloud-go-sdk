@@ -62,7 +62,7 @@ type ListWorkspacesResponseBody struct {
 	//
 	// d29ya3NwYWNlLW9mZnNldDo0MA
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ListWorkspacesResponseBody struct {
 	//
 	// true
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// The total number of workspaces that match the query conditions.
+	// The total number of workspaces that meet the query conditions.
 	//
 	// example:
 	//
@@ -185,13 +185,13 @@ func (s *ListWorkspacesResponseBody) Validate() error {
 }
 
 type ListWorkspacesResponseBodyItems struct {
-	// The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The creation time. The time follows the RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
 	// 2026-08-06T03:56:56Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The workspace name.
+	// The name of the workspace.
 	//
 	// example:
 	//
@@ -199,17 +199,19 @@ type ListWorkspacesResponseBodyItems struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *ListWorkspacesResponseBodyItemsNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The ID of the region where the workspace is located.
+	// The ID of the region where the workspace resides.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
+	// The ID of the resource group to which the workspace belongs.
+	//
 	// example:
 	//
 	// rg-acfm1234567890
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
+	// The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.
 	//
 	// example:
 	//
@@ -221,7 +223,7 @@ type ListWorkspacesResponseBodyItems struct {
 	//
 	// tenant-123456
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace.
 	//
 	// example:
 	//
@@ -325,19 +327,19 @@ type ListWorkspacesResponseBodyItemsNetworkConfiguration struct {
 	//
 	// true
 	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+	// The returned value is the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the change failed in the current round. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. After this feature is disabled, the public ingress for all agent endpoints in the workspace is closed. After it is re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+	// The returned value is the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. If disabled, the public ingress of all agent endpoints in the workspace is closed. If re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
 	//
 	// example:
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The network configuration of the user VPC.
+	// The VPC network configuration of the user.
 	Vpc *ListWorkspacesResponseBodyItemsNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 

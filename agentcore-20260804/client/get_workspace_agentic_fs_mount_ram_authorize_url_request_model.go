@@ -18,7 +18,7 @@ type iGetWorkspaceAgenticFsMountRamAuthorizeUrlRequest interface {
 }
 
 type GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest struct {
-	// The ID of the target NAS access point. This parameter corresponds to the server and fileSystemId parameters.
+	// The ID of the target NAS access point. This ID corresponds to the server and fileSystemId parameters.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest struct {
 	//
 	// ap-0123456789abcdef0
 	AccessPointId *string `json:"accessPointId,omitempty" xml:"accessPointId,omitempty"`
-	// The ID of the NAS file system to which the target access point belongs. This parameter corresponds to the server and accessPointId parameters.
+	// The ID of the NAS file system to which the target access point belongs. This ID corresponds to the server and accessPointId parameters.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type GetWorkspaceAgenticFsMountRamAuthorizeUrlRequest struct {
 	//
 	// 0123456789
 	FileSystemId *string `json:"fileSystemId,omitempty" xml:"fileSystemId,omitempty"`
-	// The domain name of the target access point. Use the DomainName returned by the NAS ListAccessPoints operation. Do not include the protocol, port, or path.
+	// The domain name of the target access point. Obtain this value from the DomainName field returned by the NAS ListAccessPoints operation. Do not include the protocol, port, or path.
 	//
 	// This parameter is required.
 	//

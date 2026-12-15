@@ -24,7 +24,7 @@ type iDeleteExternalAgentResponseBody interface {
 }
 
 type DeleteExternalAgentResponseBody struct {
-	// The business status code. A value of SUCCESS indicates success.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type DeleteExternalAgentResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The summary information of the deleted managed agent.
 	Data *DeleteExternalAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. A value of 200 indicates success.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The request result message.
+	// The message about the request processing result.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type DeleteExternalAgentResponseBodyData struct {
 	//
 	// ALL
 	AccessScope *string `json:"accessScope,omitempty" xml:"accessScope,omitempty"`
-	// The ID of the managed agent.
+	// The managed agent ID.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type DeleteExternalAgentResponseBodyData struct {
 	//
 	// Code review agent running in the user environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The latest specification version.
+	// The latest specification version number.
 	//
 	// example:
 	//

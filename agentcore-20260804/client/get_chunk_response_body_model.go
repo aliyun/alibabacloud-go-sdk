@@ -38,7 +38,7 @@ type GetChunkResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The description of the data masking result.
+	// The description of the desensitization result.
 	//
 	// example:
 	//
@@ -138,13 +138,13 @@ type GetChunkResponseBodyData struct {
 	//
 	// 1
 	ChunkSeq *int32 `json:"chunkSeq,omitempty" xml:"chunkSeq,omitempty"`
-	// The number of UTF-16 code units in the chunk content, following the EB ChunkSize metric.
+	// The number of UTF-16 code units in the chunk content, following the ChunkSize metric of EB.
 	//
 	// example:
 	//
 	// 512
 	ChunkSize *int32 `json:"chunkSize,omitempty" xml:"chunkSize,omitempty"`
-	// The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if the token has expired. After a pure enable or disable operation starts, the token does not follow new results of concurrent publishing. Do not parse or generate the token manually.
+	// The opaque token to be passed back as-is during updates. It is verified against the current published result at the beginning of the request. An error is reported if it has expired. After a simple enable or disable operation starts, it does not follow new results from concurrent publishing. Do not parse or generate it manually.
 	//
 	// example:
 	//
@@ -156,13 +156,13 @@ type GetChunkResponseBodyData struct {
 	//
 	// Welcome to the product
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The creation time in ISO 8601 UTC format.
+	// The time in ISO 8601 UTC format.
 	//
 	// example:
 	//
 	// 2026-10-27T02:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Indicates whether the chunk is enabled. Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
+	// Disabled chunks do not participate in retrieval. Administrative permissions are still required for chunk O&M queries.
 	//
 	// example:
 	//
@@ -174,19 +174,19 @@ type GetChunkResponseBodyData struct {
 	//
 	// guide.pdf
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// The location in the original file, following the EB positioning format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for spreadsheets. The previous location is not returned when manual editing invalidates the mapping.
+	// The location in the original file, following the EB format, such as p.3 for PDF, s.2 for PPT, or the worksheet name for tables. The old location is not returned if manual editing invalidates the mapping.
 	//
 	// example:
 	//
 	// p.3
 	SourceLocation *string `json:"sourceLocation,omitempty" xml:"sourceLocation,omitempty"`
-	// The hierarchical title path where the chunk is located. This parameter is not returned if the location cannot be determined.
+	// The hierarchical title path where the chunk is located. This field is not returned if the location cannot be determined.
 	//
 	// example:
 	//
 	// Product Guide > Configuration
 	TitlePath *string `json:"titlePath,omitempty" xml:"titlePath,omitempty"`
-	// The creation time in ISO 8601 UTC format.
+	// The time in ISO 8601 UTC format.
 	//
 	// example:
 	//

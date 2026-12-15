@@ -193,7 +193,7 @@ type ListMemoryRulesResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Extract long-term preferences explicitly expressed by the user
+	// Extracts long-term preferences explicitly expressed by users
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// enabled
 	//
@@ -327,11 +327,11 @@ func (s *ListMemoryRulesResponseBodyItems) Validate() error {
 }
 
 type ListMemoryRulesResponseBodyItemsStrategy struct {
-	// The strategy-level instruction. It takes effect together with the store-level instruction. This field takes precedence in case of conflicts.
+	// The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
 	//
 	// example:
 	//
-	// Retain only long-term preferences explicitly expressed by the user
+	// Retain only long-term preferences explicitly expressed by users
 	Instruction *string `json:"instruction,omitempty" xml:"instruction,omitempty"`
 	// type
 	//

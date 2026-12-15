@@ -30,13 +30,13 @@ type iListModelConnectionsResponseBody interface {
 }
 
 type ListModelConnectionsResponseBody struct {
-	// The business status code. A value of SUCCESS indicates success.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The HTTP status code. A value of 200 indicates success.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListModelConnectionsResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The list of model connections.
 	Items []*ListModelConnectionsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.
+	// The maximum number of entries to return on a single page. Valid values: 0 to 100. Default value: 10. If this parameter is not specified or is set to 0, the default value is used.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListModelConnectionsResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The pagination token. Pass the token returned in the previous response to query the next page. If the response is empty, no more pages are available.
+	// The pagination token. Pass the token returned in the previous request to retrieve the next page. An empty response indicates that no more pages are available.
 	//
 	// example:
 	//
@@ -213,15 +213,15 @@ type ListModelConnectionsResponseBodyItems struct {
 	//
 	// https://dashscope.aliyuncs.com/compatible-mode/v1
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The list of model summaries associated with the model connection.
+	// The list of summaries of models associated with the model connection.
 	Models []*ListModelConnectionsResponseBodyItemsModels `json:"models,omitempty" xml:"models,omitempty" type:"Repeated"`
-	// The name of the model connection. The name must be 1 to 128 non-whitespace characters in length.
+	// The name of the model connection. The name must be 1 to 128 characters in length and cannot contain whitespace characters.
 	//
 	// example:
 	//
 	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The model invocation protocol. Currently, only OpenAI/v1 is supported. If this parameter is not specified when you create a model connection, this default value is used.
+	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
 	//
 	// example:
 	//
@@ -239,7 +239,7 @@ type ListModelConnectionsResponseBodyItems struct {
 	//
 	// Active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The failure summary returned when the model connection fails to be published, or when deletion fails but the status remains Deleting. This field is empty for other statuses.
+	// The failure summary returned when the model connection fails to be published, or when deletion fails but the connection remains in the deleting state. This field is empty in other states.
 	//
 	// example:
 	//

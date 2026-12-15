@@ -30,7 +30,7 @@ type CreateMemoryStoreResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The details of the memory store.
+	// The memory store details.
 	Data *CreateMemoryStoreResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -136,9 +136,11 @@ type CreateMemoryStoreResponseBodyData struct {
 	//
 	// example:
 	//
-	// Used to store the long-term preferences of users
+	// Saves long-term user preferences
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The number of events. You can query this value by calling GetMemoryStore.
+	// The encryption mode and verified coverage of the current memory store.
+	Encryption *CreateMemoryStoreResponseBodyDataEncryption `json:"encryption,omitempty" xml:"encryption,omitempty" type:"Struct"`
+	// The number of events. You can call GetMemoryStore to query this value.
 	//
 	// example:
 	//
@@ -148,9 +150,9 @@ type CreateMemoryStoreResponseBodyData struct {
 	//
 	// example:
 	//
-	// Extract only long-term preferences explicitly expressed by users
+	// Extract only long-term preferences explicitly expressed by the user
 	ExtractInstructions *string `json:"extractInstructions,omitempty" xml:"extractInstructions,omitempty"`
-	// The number of valid memories. You can query this value by calling GetMemoryStore.
+	// The number of valid memories. You can call GetMemoryStore to query this value.
 	//
 	// example:
 	//
@@ -174,7 +176,7 @@ type CreateMemoryStoreResponseBodyData struct {
 	//
 	// Ready
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
@@ -202,6 +204,10 @@ func (s *CreateMemoryStoreResponseBodyData) GetCreatedAt() *string {
 
 func (s *CreateMemoryStoreResponseBodyData) GetDescription() *string {
 	return s.Description
+}
+
+func (s *CreateMemoryStoreResponseBodyData) GetEncryption() *CreateMemoryStoreResponseBodyDataEncryption {
+	return s.Encryption
 }
 
 func (s *CreateMemoryStoreResponseBodyData) GetEventCount() *int64 {
@@ -246,6 +252,11 @@ func (s *CreateMemoryStoreResponseBodyData) SetDescription(v string) *CreateMemo
 	return s
 }
 
+func (s *CreateMemoryStoreResponseBodyData) SetEncryption(v *CreateMemoryStoreResponseBodyDataEncryption) *CreateMemoryStoreResponseBodyData {
+	s.Encryption = v
+	return s
+}
+
 func (s *CreateMemoryStoreResponseBodyData) SetEventCount(v int64) *CreateMemoryStoreResponseBodyData {
 	s.EventCount = &v
 	return s
@@ -287,5 +298,100 @@ func (s *CreateMemoryStoreResponseBodyData) SetWorkspaceId(v string) *CreateMemo
 }
 
 func (s *CreateMemoryStoreResponseBodyData) Validate() error {
+	if s.Encryption != nil {
+		if err := s.Encryption.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateMemoryStoreResponseBodyDataEncryption struct {
+	// The version of the verified coverage list.
+	//
+	// example:
+	//
+	// memory-common-pool-memories-ots-v1
+	CoverageVersion *string `json:"coverageVersion,omitempty" xml:"coverageVersion,omitempty"`
+	// The authorization and availability status of the customer key. For the real-time status, refer to the details.
+	//
+	// example:
+	//
+	// AVAILABLE
+	KeyStatus *string `json:"keyStatus,omitempty" xml:"keyStatus,omitempty"`
+	// The masked ID of the customer-managed key.
+	//
+	// example:
+	//
+	// ****abcdef
+	MaskedKeyId *string `json:"maskedKeyId,omitempty" xml:"maskedKeyId,omitempty"`
+	// The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.
+	//
+	// example:
+	//
+	// NONE
+	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
+	// This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.
+	//
+	// example:
+	//
+	// OTS_BASE_TABLES
+	Scope *string `json:"scope,omitempty" xml:"scope,omitempty"`
+}
+
+func (s CreateMemoryStoreResponseBodyDataEncryption) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMemoryStoreResponseBodyDataEncryption) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) GetCoverageVersion() *string {
+	return s.CoverageVersion
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) GetKeyStatus() *string {
+	return s.KeyStatus
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) GetMaskedKeyId() *string {
+	return s.MaskedKeyId
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) GetMode() *string {
+	return s.Mode
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) GetScope() *string {
+	return s.Scope
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) SetCoverageVersion(v string) *CreateMemoryStoreResponseBodyDataEncryption {
+	s.CoverageVersion = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) SetKeyStatus(v string) *CreateMemoryStoreResponseBodyDataEncryption {
+	s.KeyStatus = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) SetMaskedKeyId(v string) *CreateMemoryStoreResponseBodyDataEncryption {
+	s.MaskedKeyId = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) SetMode(v string) *CreateMemoryStoreResponseBodyDataEncryption {
+	s.Mode = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) SetScope(v string) *CreateMemoryStoreResponseBodyDataEncryption {
+	s.Scope = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataEncryption) Validate() error {
 	return dara.Validate(s)
 }

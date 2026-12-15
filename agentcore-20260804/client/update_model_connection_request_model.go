@@ -62,7 +62,7 @@ func (s *UpdateModelConnectionRequest) Validate() error {
 }
 
 type UpdateModelConnectionRequestBody struct {
-	// The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If omitted or set to null, the original key list is retained.
+	// The list of API keys used to access the upstream model service. The list must contain at least one non-empty value. When submitted, the provided list completely replaces all existing keys. If this parameter is omitted or set to null, the original key list is retained.
 	ApiKeys []*string `json:"apiKeys,omitempty" xml:"apiKeys,omitempty" type:"Repeated"`
 	// The description of the model connection. The maximum length is 255 characters.
 	//
@@ -76,24 +76,24 @@ type UpdateModelConnectionRequestBody struct {
 	//
 	// https://dashscope.aliyuncs.com/compatible-mode/v1
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled parameter of each policy controls whether the policy is enabled or disabled. When config is provided, it completely replaces the parameters of the policy.
+	// The model governance configurations. Only the policies provided in this request are updated. Omitted policies remain unchanged. The enabled property of each policy controls whether it is started or stopped. When the config property is provided, it completely replaces the parameters of the policy.
 	//
 	// if can be null:
 	// false
 	Governance *UpdateModelConnectionRequestBodyGovernance `json:"governance,omitempty" xml:"governance,omitempty" type:"Struct"`
-	// The name of the model connection. The length is 1 to 128 non-whitespace characters.
+	// The name of the model connection, which must be 1 to 128 non-whitespace characters in length.
 	//
 	// example:
 	//
 	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not provided during model creation for the connection, this default value is used.
+	// The model invoke protocol. Currently, only OpenAI/v1 is supported. If the Settings are not specified during model creation, this default value is used.
 	//
 	// example:
 	//
 	// OpenAI/v1
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The model provider type. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). Custom, anthropic, and gemini are also supported.
+	// The type of the model provider. You can query predefined providers by calling [ListPredefinedModelProviders](https://api.aliyun.com/document/AgentCore/2026-08-04/ListPredefinedModelProviders). The custom, anthropic, and gemini types are also supported.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type UpdateModelConnectionRequestBodyGovernanceFallback struct {
 	// if can be null:
 	// false
 	Config *UpdateModelConnectionRequestBodyGovernanceFallbackConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Specifies whether the fallback policy is enabled. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
+	// The enablement switch. If disabled, the parameters are retained. If enabled and the target is empty, the fallback is not executed.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -290,7 +290,7 @@ func (s *UpdateModelConnectionRequestBodyGovernanceFallback) Validate() error {
 }
 
 type UpdateModelConnectionRequestBodyGovernanceFallbackConfig struct {
-	// The fallback target. A value of null clears the target but retains the switch status.
+	// The fallback target. A value of null indicates that the target is cleared, but the switch is retained.
 	//
 	// if can be null:
 	// true
@@ -345,7 +345,7 @@ type UpdateModelConnectionRequestBodyGovernanceFallbackConfigTarget struct {
 	//
 	// mc-2
 	ConnectionId *string `json:"connectionId,omitempty" xml:"connectionId,omitempty"`
-	// The model ID in the fallback connection.
+	// The ID of the model in the fallback connection.
 	//
 	// example:
 	//
@@ -389,7 +389,7 @@ type UpdateModelConnectionRequestBodyGovernanceRetry struct {
 	// if can be null:
 	// false
 	Config *UpdateModelConnectionRequestBodyGovernanceRetryConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+	// The switch. If this parameter is missing, the original value is retained.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -429,7 +429,7 @@ func (s *UpdateModelConnectionRequestBodyGovernanceRetry) Validate() error {
 }
 
 type UpdateModelConnectionRequestBodyGovernanceRetryConfig struct {
-	// The maximum number of retries. Valid values: 1 to 10. This number does not include the initial call.
+	// The number of retries. Valid values: 1 to 10. This number does not include the initial call.
 	//
 	// example:
 	//
@@ -464,7 +464,7 @@ type UpdateModelConnectionRequestBodyGovernanceTimeout struct {
 	// if can be null:
 	// false
 	Config *UpdateModelConnectionRequestBodyGovernanceTimeoutConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Specifies whether the timeout policy is enabled. If this parameter is missing, the original value is retained.
+	// The switch. If this parameter is missing, the original value is retained.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 }
 
@@ -504,7 +504,7 @@ func (s *UpdateModelConnectionRequestBodyGovernanceTimeout) Validate() error {
 }
 
 type UpdateModelConnectionRequestBodyGovernanceTimeoutConfig struct {
-	// The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit.
+	// The timeout period in seconds. The value must be a non-negative integer. A value of 0 indicates no limit for this item.
 	//
 	// example:
 	//

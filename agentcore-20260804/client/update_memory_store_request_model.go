@@ -64,13 +64,13 @@ func (s *UpdateMemoryStoreRequest) Validate() error {
 }
 
 type UpdateMemoryStoreRequestBody struct {
-	// The description of the memory store. Maximum length: 1,024 characters.
+	// The description of the memory store. Maximum length: 1024 characters.
 	//
 	// example:
 	//
-	// Memory store used to save long-term customer preferences
+	// A memory store used to save long-term customer preferences
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The custom memory extraction instructions. Maximum length: 4,096 characters.
+	// Custom memory extraction instructions. Maximum length: 4096 characters.
 	//
 	// example:
 	//

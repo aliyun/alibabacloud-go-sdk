@@ -126,6 +126,12 @@ func (s *RetryMemoryTaskResponseBody) Validate() error {
 }
 
 type RetryMemoryTaskResponseBodyData struct {
+	// During a retry, retryOf points to the original failed task, and taskId identifies the new task created for this retry.
+	//
+	// example:
+	//
+	// task-7bd1e45fa9114e2f
+	RetryOf *string `json:"retryOf,omitempty" xml:"retryOf,omitempty"`
 	// status
 	//
 	// This parameter is required.
@@ -152,12 +158,21 @@ func (s RetryMemoryTaskResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *RetryMemoryTaskResponseBodyData) GetRetryOf() *string {
+	return s.RetryOf
+}
+
 func (s *RetryMemoryTaskResponseBodyData) GetStatus() *string {
 	return s.Status
 }
 
 func (s *RetryMemoryTaskResponseBodyData) GetTaskId() *string {
 	return s.TaskId
+}
+
+func (s *RetryMemoryTaskResponseBodyData) SetRetryOf(v string) *RetryMemoryTaskResponseBodyData {
+	s.RetryOf = &v
+	return s
 }
 
 func (s *RetryMemoryTaskResponseBodyData) SetStatus(v string) *RetryMemoryTaskResponseBodyData {

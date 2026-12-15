@@ -138,7 +138,7 @@ type GetUserResponseBodyData struct {
 	//
 	// password
 	AuthMethod *string `json:"authMethod,omitempty" xml:"authMethod,omitempty"`
-	// The creation time in UTC format based on RFC 3339.
+	// The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type GetUserResponseBodyData struct {
 	//
 	// example:
 	//
-	// Zhang San
+	// John Doe
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The email address of the user. It can be up to 256 characters in length.
 	//
@@ -162,7 +162,7 @@ type GetUserResponseBodyData struct {
 	//
 	// user-01
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The note for the user. It can be up to 1,024 characters in length.
+	// The remarks for the user. It can be up to 1,024 characters in length.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type GetUserResponseBodyData struct {
 	//
 	// Active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last update time in UTC format based on RFC 3339.
+	// The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//

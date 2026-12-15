@@ -62,7 +62,7 @@ func (s *UpdateExternalAgentRequest) Validate() error {
 }
 
 type UpdateExternalAgentRequestBody struct {
-	// The managed runtime. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation. After the saved value and the request are merged, both the operating system and the runtime must be specified.
+	// The managed runtime. If this field is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation. After the saved value and the request are merged, both the operating system and the runtime must be specified.
 	//
 	// if can be null:
 	// true
@@ -75,9 +75,9 @@ type UpdateExternalAgentRequestBody struct {
 	//
 	// example:
 	//
-	// A code review agent running in the user environment
+	// A code review agent that runs in the user environment
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// If this parameter is not passed, the original binding is retained. When an object is passed, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. An empty list or a null environment clears the binding. Empty objects and objects containing only common environment variables are invalid.
+	// If this parameter is not passed, the original binding is retained. When an object is passed, you must explicitly provide a non-null credentialReferences list, and the list is replaced in its entirety. If the list is empty or environment is null, the binding is cleared. Empty objects and objects that contain only common environment variables are invalid.
 	Environment *UpdateExternalAgentRequestBodyEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
 	// The agent instruction, which is used to guide the behavior of the agent.
 	//
@@ -99,7 +99,7 @@ type UpdateExternalAgentRequestBody struct {
 	//
 	// my-external-agent
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The managed operating system, which can be updated to linux-macos or windows. If this parameter is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation.
+	// The managed operating system. You can update this field to linux-macos or windows. If this field is omitted, the saved value is retained. An explicit null or empty string is rejected by business validation.
 	//
 	// if can be null:
 	// true
@@ -261,7 +261,7 @@ func (s *UpdateExternalAgentRequestBody) Validate() error {
 }
 
 type UpdateExternalAgentRequestBodyEnvironment struct {
-	// When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.
+	// This list must be explicitly provided and cannot be null when the environment object is passed. The list is replaced in its entirety. If environment is not passed during an update, the original binding is retained. If an empty list is passed or environment is null, the binding is cleared. Pass only the credential ID, not the actual key.
 	CredentialReferences []*UpdateExternalAgentRequestBodyEnvironmentCredentialReferences `json:"credentialReferences,omitempty" xml:"credentialReferences,omitempty" type:"Repeated"`
 }
 
@@ -480,13 +480,13 @@ type UpdateExternalAgentRequestBodySkills struct {
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.
+	// The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
 	//
 	// example:
 	//
 	// 1.0.0
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
+	// The skill reference version selector, which supports LABEL tags and VERSION specific versions. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.
 	VersionSelector *UpdateExternalAgentRequestBodySkillsVersionSelector `json:"versionSelector,omitempty" xml:"versionSelector,omitempty" type:"Struct"`
 }
 

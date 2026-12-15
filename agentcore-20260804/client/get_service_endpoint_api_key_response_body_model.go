@@ -30,7 +30,7 @@ type GetServiceEndpointApiKeyResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The information about the currently effective API key for the service endpoint.
+	// The information about the currently active API key for the service endpoint.
 	Data *GetServiceEndpointApiKeyResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code. The value is 200 if the request is successful.
 	//
@@ -126,7 +126,7 @@ func (s *GetServiceEndpointApiKeyResponseBody) Validate() error {
 }
 
 type GetServiceEndpointApiKeyResponseBodyData struct {
-	// The currently effective API key for the service endpoint. The service reads this value in real time from the gateway consumer, and AgentCore does not persist the plaintext. When calling the service endpoint, place this value in the request header specified by apiKeyName. Do not log this value or expose it in public configurations.
+	// The currently active API key for the service endpoint. The service reads this value in real time from the gateway consumer. AgentCore does not persist this plaintext value. When calling the service endpoint, place this value in the request header specified by apiKeyName. Do not log this value or expose it in public configurations.
 	//
 	// example:
 	//
@@ -138,19 +138,19 @@ type GetServiceEndpointApiKeyResponseBodyData struct {
 	//
 	// b2520bf19231
 	ApiKeyFingerprint *string `json:"apiKeyFingerprint,omitempty" xml:"apiKeyFingerprint,omitempty"`
-	// The name of the HTTP request header used to deliver the API key. The value is fixed to x-api-key.
+	// The name of the HTTP request header used to deliver the API key. Currently, this is fixed to x-api-key.
 	//
 	// example:
 	//
 	// x-api-key
 	ApiKeyName *string `json:"apiKeyName,omitempty" xml:"apiKeyName,omitempty"`
-	// The delivery location of the API key. The value is fixed to Header, which indicates that the API key is delivered through an HTTP request header.
+	// The delivery location of the API key. Currently, this is fixed to Header, which indicates that the API key is delivered through an HTTP request header.
 	//
 	// example:
 	//
 	// Header
 	ApiKeySource *string `json:"apiKeySource,omitempty" xml:"apiKeySource,omitempty"`
-	// The authentication type of the service endpoint. Valid values: NONE (authentication is not enabled) and API_KEY (API key authentication is used). This operation is successful only when the authentication type is API_KEY. Therefore, a successful response always returns API_KEY.
+	// The authentication type of the service endpoint. Valid values: NONE (authentication is not enabled) and API_KEY (API key authentication is used). This operation succeeds only when the authentication type is API_KEY. Therefore, a successful response always returns API_KEY.
 	//
 	// example:
 	//

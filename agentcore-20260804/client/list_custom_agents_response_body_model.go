@@ -42,7 +42,7 @@ type ListCustomAgentsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call GetCustomAgent.
+	// The summary list of custom code or image agents on the current page. To query the complete configuration and the execution results of the latest version, call the GetCustomAgent operation.
 	Items []*ListCustomAgentsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The maximum number of entries returned per page for this query.
 	//
@@ -50,7 +50,7 @@ type ListCustomAgentsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The message that describes the processing result of the request. The value is success when the request succeeds.
+	// The message that describes the processing result of the request. The value is success if the request is successful.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type ListCustomAgentsResponseBody struct {
 	//
 	// djE6YWdlbnRjb3JlLmFnZW50Lmxpc3QuY3VzdG9tOjIw
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The unique identifier of the request, used to locate and troubleshoot issues.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
 	// 550E8400-E29B-41D4-A716-446655440000
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Specifies whether the request was processed successfully. A value of true indicates that the request was processed successfully. A successful creation, update, or deletion does not mean that the background operation is complete.
+	// Indicates whether the request was processed successfully. A value of true indicates that the request was processed successfully. However, a successful creation, update, or deletion does not mean that the background operation is complete.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 	// The total number of custom code or image agents that meet the query conditions in the specified workspace.
 	//
@@ -181,7 +181,7 @@ func (s *ListCustomAgentsResponseBody) Validate() error {
 }
 
 type ListCustomAgentsResponseBodyItems struct {
-	// The inbound access method.
+	// The inbound access mode.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type ListCustomAgentsResponseBodyItems struct {
 	//
 	// ALL
 	AccessScope *string `json:"accessScope,omitempty" xml:"accessScope,omitempty"`
-	// The unique identifier of the custom code or image agent. You can obtain this ID from the response of CreateCustomAgent or ListCustomAgents.
+	// The unique identifier of the custom code or image agent. You can obtain this ID from the response of the CreateCustomAgent or ListCustomAgents operation.
 	//
 	// example:
 	//
@@ -203,25 +203,25 @@ type ListCustomAgentsResponseBodyItems struct {
 	Artifact *ListCustomAgentsResponseBodyItemsArtifact `json:"artifact,omitempty" xml:"artifact,omitempty" type:"Struct"`
 	// The current saved code package information.
 	CodePackageInfo *ListCustomAgentsResponseBodyItemsCodePackageInfo `json:"codePackageInfo,omitempty" xml:"codePackageInfo,omitempty" type:"Struct"`
-	// The agent creation method. CUSTOM is returned for custom code or image agents.
+	// The creation method of the agent. Returns CUSTOM for custom code or image agents.
 	//
 	// example:
 	//
 	// CUSTOM
 	CreateMode *string `json:"createMode,omitempty" xml:"createMode,omitempty"`
-	// The time when the agent was created. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+	// The time when the agent was created, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
 	//
 	// example:
 	//
 	// 2026-10-10T06:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The agent deployment method. MANAGED is returned for custom code or image agents deployed and managed by the platform.
+	// The deployment method of the agent. Returns MANAGED for custom code or image agents that are deployed and managed by the platform.
 	//
 	// example:
 	//
 	// MANAGED
 	DeployType *string `json:"deployType,omitempty" xml:"deployType,omitempty"`
-	// The description of the agent\"s purpose.
+	// The description of the agent.
 	//
 	// example:
 	//
@@ -261,13 +261,13 @@ type ListCustomAgentsResponseBodyItems struct {
 	//
 	// - Deleted: The agent is deleted.
 	//
-	// To query the execution progress of the latest configuration, call GetCustomAgent.
+	// To query the execution progress of the latest configuration, call the GetCustomAgent operation.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the agent was last updated. The time follows the ISO 8601 format. A trailing Z indicates the UTC time zone, and fractional seconds may be included.
+	// The time when the agent was last updated, in ISO 8601 format. The trailing Z indicates the UTC time zone, and fractional seconds may be included.
 	//
 	// example:
 	//
@@ -457,7 +457,7 @@ func (s *ListCustomAgentsResponseBodyItems) Validate() error {
 }
 
 type ListCustomAgentsResponseBodyItemsArtifact struct {
-	// The code package deployment configuration. This parameter is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
+	// The code package deployment configuration, which is mutually exclusive with container. The code package uses the ZIP or TAR.GZ format. Dependencies are packaged by the user. The platform does not install dependencies or perform online builds.
 	Code *ListCustomAgentsResponseBodyItemsArtifactCode `json:"code,omitempty" xml:"code,omitempty" type:"Struct"`
 	// The container image deployment configuration.
 	Container *ListCustomAgentsResponseBodyItemsArtifactContainer `json:"container,omitempty" xml:"container,omitempty" type:"Struct"`
@@ -521,7 +521,7 @@ func (s *ListCustomAgentsResponseBodyItemsArtifact) Validate() error {
 }
 
 type ListCustomAgentsResponseBodyItemsArtifactCode struct {
-	// The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escapes are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
+	// The startup command for the code package. This parameter is required in code package mode. The working directory is the root directory of the extracted code, which is /code. Example: python main.py. Quotes and escape characters are supported. Environment variables, pipes, and logical operations are not automatically expanded. For complex commands, use a script within the package.
 	//
 	// This parameter is required.
 	//
@@ -529,7 +529,7 @@ type ListCustomAgentsResponseBodyItemsArtifactCode struct {
 	//
 	// python main.py
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
-	// The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the directory does not automatically change the existing configuration.
+	// The identifier of the code runtime environment for the current saved configuration. The runtime image uses a saved snapshot. Adding a new version to the catalog does not automatically change the existing configuration.
 	//
 	// This parameter is required.
 	//
@@ -537,7 +537,7 @@ type ListCustomAgentsResponseBodyItemsArtifactCode struct {
 	//
 	// python3.12
 	LanguageRuntime *string `json:"languageRuntime,omitempty" xml:"languageRuntime,omitempty"`
-	// The fixed oss:// address of the platform code package referenced by the current saved configuration. This address does not include the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call GetAgentCodePackageDownloadUrl.
+	// The fixed oss:// address of the platform code package referenced by the current saved configuration, excluding the signature parameters of the source HTTPS link. You can use this address to reuse an existing code package. To download the content, call the GetAgentCodePackageDownloadUrl operation.
 	//
 	// This parameter is required.
 	//
@@ -593,13 +593,13 @@ type ListCustomAgentsResponseBodyItemsArtifactContainer struct {
 	//
 	// other
 	AccountType *string `json:"accountType,omitempty" xml:"accountType,omitempty"`
-	// The custom container startup command and parameters. If not specified, the default startup method of the image is used.
+	// The custom container startup command and parameters. If not configured, the default startup method of the image is used.
 	//
 	// example:
 	//
 	// python main.py
 	Entrypoint *string `json:"entrypoint,omitempty" xml:"entrypoint,omitempty"`
-	// The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal>, omitting the protocol prefix. Both address formats support direct pulling and caching.
+	// The original image address for cross-account ACR. This parameter is required when explicitly submitting the source. Specify the address in the registry/namespace/repo:tag or registry/namespace/repo@sha256:<64-bit lowercase hexadecimal> format, omitting the protocol prefix. Both address formats support direct pulling and caching.
 	//
 	// example:
 	//
@@ -629,13 +629,7 @@ type ListCustomAgentsResponseBodyItemsArtifactContainer struct {
 	//
 	// v1
 	Tag *string `json:"tag,omitempty" xml:"tag,omitempty"`
-	// The source type of the image. Valid values:
-	//
-	// - acr: ACR image.
-	//
-	// - custom: Custom image source.
-	//
-	// For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
+	// The source type of the image. A value of acr indicates an ACR image, and a value of custom indicates a custom image source. For the corresponding source configurations, refer to the descriptions of artifact.container and customImage.
 	//
 	// This parameter is required.
 	//
@@ -742,7 +736,7 @@ type ListCustomAgentsResponseBodyItemsCodePackageInfo struct {
 	//
 	// fixed-etag
 	Etag *string `json:"etag,omitempty" xml:"etag,omitempty"`
-	// The original code package file name.
+	// The name of the original code package file.
 	//
 	// example:
 	//
@@ -820,17 +814,17 @@ func (s *ListCustomAgentsResponseBodyItemsCodePackageInfo) Validate() error {
 }
 
 type ListCustomAgentsResponseBodyItemsProtocol struct {
-	// The request header configuration for the current protocol. The key is the header name and the value is a string.
+	// The request header configuration for the current protocol, where the key is the header name and the value is a string.
 	Headers map[string]*string `json:"headers,omitempty" xml:"headers,omitempty"`
 	// The list of API paths corresponding to the current protocol.
 	Paths []*ListCustomAgentsResponseBodyItemsProtocolPaths `json:"paths,omitempty" xml:"paths,omitempty" type:"Repeated"`
 	// The invoke Protocol Type. Valid values:
 	//
-	// - agui: AG-UI protocol.
+	// - agui: The AG-UI protocol.
 	//
-	// - openai-chat-completion: OpenAI Chat Completions compatible protocol.
+	// - openai-chat-completion: The OpenAI Chat Completions compatible protocol.
 	//
-	// - custom: Custom protocol.
+	// - custom: A custom protocol.
 	//
 	// This parameter is required.
 	//
@@ -889,7 +883,7 @@ func (s *ListCustomAgentsResponseBodyItemsProtocol) Validate() error {
 }
 
 type ListCustomAgentsResponseBodyItemsProtocolPaths struct {
-	// The purpose description of the current API path.
+	// The description of the purpose of the current API path.
 	//
 	// example:
 	//

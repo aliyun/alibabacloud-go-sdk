@@ -126,7 +126,7 @@ func (s *VerifyWorkspaceOssMountRamAuthorizationResponseBody) Validate() error {
 }
 
 type VerifyWorkspaceOssMountRamAuthorizationResponseBodyData struct {
-	// The OSS storage authorization status.
+	// The authorization status of the OSS storage.
 	//
 	// example:
 	//

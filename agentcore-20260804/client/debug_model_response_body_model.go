@@ -30,7 +30,7 @@ type DebugModelResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The model test result.
+	// The model debugging result.
 	Data *DebugModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code. The value is 200 if the request is successful.
 	//
@@ -38,7 +38,7 @@ type DebugModelResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The request processing result message.
+	// The message about the request processing result.
 	//
 	// example:
 	//
@@ -132,27 +132,27 @@ type DebugModelResponseBodyData struct {
 	//
 	// mc-1
 	ConnectionId *string `json:"connectionId,omitempty" xml:"connectionId,omitempty"`
-	// Indicates whether the model test is successful.
+	// Indicates whether the model debugging is successful.
 	DebugSuccess *bool `json:"debugSuccess,omitempty" xml:"debugSuccess,omitempty"`
-	// The error code for a test failure.
+	// The error code for debugging failure.
 	//
 	// example:
 	//
 	// UPSTREAM_MODEL_ERROR
 	ErrorCode *string `json:"errorCode,omitempty" xml:"errorCode,omitempty"`
-	// The error description for a test failure.
+	// The error description for debugging failure.
 	//
 	// example:
 	//
 	// The model endpoint rejected the debug request.
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The number of input tokens consumed by the model test request.
+	// The number of input tokens consumed by this model debugging request.
 	//
 	// example:
 	//
 	// 3
 	InputTokens *int64 `json:"inputTokens,omitempty" xml:"inputTokens,omitempty"`
-	// The duration of the model test call, in milliseconds.
+	// The duration of this model debugging call, in milliseconds.
 	//
 	// example:
 	//
@@ -164,19 +164,19 @@ type DebugModelResponseBodyData struct {
 	//
 	// model-1
 	ModelId *string `json:"modelId,omitempty" xml:"modelId,omitempty"`
-	// The number of output tokens consumed by the model test response.
+	// The number of output tokens consumed by this model debugging response.
 	//
 	// example:
 	//
 	// 2
 	OutputTokens *int64 `json:"outputTokens,omitempty" xml:"outputTokens,omitempty"`
-	// The text response returned by the model when the model test succeeds. This field is empty if the test fails.
+	// The text response returned by the model when model debugging succeeds. This field is empty if debugging fails.
 	//
 	// example:
 	//
 	// ok
 	Response *string `json:"response,omitempty" xml:"response,omitempty"`
-	// The test result status.
+	// The debugging result status.
 	//
 	// example:
 	//

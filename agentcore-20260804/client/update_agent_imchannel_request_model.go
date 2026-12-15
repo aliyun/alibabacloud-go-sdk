@@ -62,10 +62,16 @@ func (s *UpdateAgentIMChannelRequest) Validate() error {
 }
 
 type UpdateAgentIMChannelRequestBody struct {
-	// The channel behavior configuration. This configuration is fully replaced when passed. An empty object indicates that the default values are restored.
+	// The channel behavior configuration. If provided, it fully replaces the existing configuration. An empty object restores the default values.
 	ChannelConfig *UpdateAgentIMChannelRequestBodyChannelConfig `json:"channelConfig,omitempty" xml:"channelConfig,omitempty" type:"Struct"`
 	// Specifies whether to enable the IM channel. Default value: true.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+	//
+	// example:
+	//
+	// OPENAI_CHAT_COMPLETIONS
+	ProtocolType *string `json:"protocolType,omitempty" xml:"protocolType,omitempty"`
 	// The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, and must be ready and have a public address.
 	//
 	// example:
@@ -90,6 +96,10 @@ func (s *UpdateAgentIMChannelRequestBody) GetEnabled() *bool {
 	return s.Enabled
 }
 
+func (s *UpdateAgentIMChannelRequestBody) GetProtocolType() *string {
+	return s.ProtocolType
+}
+
 func (s *UpdateAgentIMChannelRequestBody) GetServiceEndpointId() *string {
 	return s.ServiceEndpointId
 }
@@ -101,6 +111,11 @@ func (s *UpdateAgentIMChannelRequestBody) SetChannelConfig(v *UpdateAgentIMChann
 
 func (s *UpdateAgentIMChannelRequestBody) SetEnabled(v bool) *UpdateAgentIMChannelRequestBody {
 	s.Enabled = &v
+	return s
+}
+
+func (s *UpdateAgentIMChannelRequestBody) SetProtocolType(v string) *UpdateAgentIMChannelRequestBody {
+	s.ProtocolType = &v
 	return s
 }
 

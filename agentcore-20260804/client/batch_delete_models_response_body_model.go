@@ -24,7 +24,7 @@ type iBatchDeleteModelsResponseBody interface {
 }
 
 type BatchDeleteModelsResponseBody struct {
-	// The business status code. The value is SUCCESS if the request succeeds.
+	// The business status code. The value is SUCCESS if the request is successful.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type BatchDeleteModelsResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The batch deletion results.
 	Data *BatchDeleteModelsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code. The value is 200 if the request succeeds.
+	// The HTTP status code. The value is 200 if the request is successful.
 	//
 	// example:
 	//

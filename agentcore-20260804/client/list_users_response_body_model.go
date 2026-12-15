@@ -44,7 +44,7 @@ type ListUsersResponseBody struct {
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
 	// The user list.
 	Items []*ListUsersResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The maximum number of records per page that takes effect in this query.
+	// The maximum number of records per page that takes effect for the current query.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type ListUsersResponseBodyItems struct {
 	//
 	// password
 	AuthMethod *string `json:"authMethod,omitempty" xml:"authMethod,omitempty"`
-	// The time when the user was created. The time is displayed in UTC and follows the RFC 3339 format.
+	// The creation time. The time is displayed in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//
@@ -203,25 +203,25 @@ type ListUsersResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Zhang San
+	// John Doe
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The email address of the user. The address can be up to 256 characters in length.
+	// The email address of the user. The value can be up to 256 characters in length.
 	//
 	// example:
 	//
 	// user-01@example.com
 	Email *string `json:"email,omitempty" xml:"email,omitempty"`
-	// The username. The name must be unique within the workspace, can contain only lowercase letters, digits, and hyphens, must start and end with a lowercase letter or digit, and must be 1 to 32 characters in length.
+	// The username. The name must be unique within the workspace, contain only lowercase letters, digits, and hyphens, start and end with a lowercase letter or digit, and be 1 to 32 characters in length.
 	//
 	// example:
 	//
 	// user-01
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The remarks of the user. The remarks can be up to 1,024 characters in length.
+	// The user note. The value can be up to 1,024 characters in length.
 	//
 	// example:
 	//
-	// Agent operation team member
+	// Agent operations team member
 	Note *string `json:"note,omitempty" xml:"note,omitempty"`
 	// The region ID of the resource.
 	//
@@ -229,13 +229,13 @@ type ListUsersResponseBodyItems struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The status of the user. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
+	// The user status. Valid values: Creating, Active, Updating, Deleting, Failed, and DeleteFailed.
 	//
 	// example:
 	//
 	// Active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The time when the user was last modified. The time is displayed in UTC and follows the RFC 3339 format.
+	// The last update time. The time is displayed in UTC and follows the RFC 3339 format.
 	//
 	// example:
 	//

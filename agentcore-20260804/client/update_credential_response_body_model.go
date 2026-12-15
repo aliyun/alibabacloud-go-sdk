@@ -126,7 +126,7 @@ func (s *UpdateCredentialResponseBody) Validate() error {
 }
 
 type UpdateCredentialResponseBodyData struct {
-	// The creation time in UTC format compliant with RFC 3339.
+	// The creation time, in UTC format compliant with RFC 3339.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type UpdateCredentialResponseBodyData struct {
 	//
 	// ALL
 	ResourceScope *string `json:"resourceScope,omitempty" xml:"resourceScope,omitempty"`
-	// The time of the last modification in UTC format compliant with RFC 3339.
+	// The time of the last modification, in UTC format compliant with RFC 3339.
 	//
 	// example:
 	//
@@ -317,13 +317,13 @@ type UpdateCredentialResponseBodyDataResourceRefs struct {
 	//
 	// mcp-example
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The resource name. This field is empty if the resource is deleted.
+	// The resource name. This field is empty if the resource has been deleted.
 	//
 	// example:
 	//
 	// my-mcp-service
 	ResourceName *string `json:"resourceName,omitempty" xml:"resourceName,omitempty"`
-	// The resource type. The current value is mcpServer, which indicates an MCP service.
+	// The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
 	//
 	// example:
 	//

@@ -20,9 +20,9 @@ type iListMemoryRulesRequest interface {
 }
 
 type ListMemoryRulesRequest struct {
-	// Filters by the enabled status.
+	// Filters the rules by enabled status.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The maximum number of entries per page.
+	// The maximum number of records per page.
 	//
 	// example:
 	//

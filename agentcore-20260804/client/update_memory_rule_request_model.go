@@ -61,7 +61,7 @@ type UpdateMemoryRuleRequestBody struct {
 	//
 	// Long-term preferences
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The extraction strategy. Uses partial merging, where omitted fields retain their original values.
+	// Performs a partial merge. Omitted fields retain their original values.
 	Strategy *UpdateMemoryRuleRequestBodyStrategy `json:"strategy,omitempty" xml:"strategy,omitempty" type:"Struct"`
 }
 
@@ -119,7 +119,7 @@ func (s *UpdateMemoryRuleRequestBody) Validate() error {
 }
 
 type UpdateMemoryRuleRequestBodyStrategy struct {
-	// The custom extraction instruction. If omitted, the original value is retained. An empty string clears the value.
+	// If omitted, the original value is retained. An empty string clears the value.
 	//
 	// example:
 	//

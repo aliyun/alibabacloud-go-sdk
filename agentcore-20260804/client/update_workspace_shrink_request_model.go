@@ -18,15 +18,15 @@ type iUpdateWorkspaceShrinkRequest interface {
 }
 
 type UpdateWorkspaceShrinkRequest struct {
-	// 工作空间所在的地域 ID。
+	// The ID of the region where the workspace resides.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The update workspace request body.
+	// The request body for updating a workspace.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The client idempotency token.
+	// The client token used to ensure idempotence.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iGetSandboxRebuildOperationResponseBody interface {
 }
 
 type GetSandboxRebuildOperationResponseBody struct {
-	// The result code of this API request. SUCCESS is returned for successful requests. Query the asynchronous task result separately.
+	// The result code of the API request. A successful request returns SUCCESS. Query the asynchronous task result separately.
 	//
 	// example:
 	//
@@ -32,25 +32,25 @@ type GetSandboxRebuildOperationResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The overall result of the rebuild task.
 	Data *GetSandboxRebuildOperationResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code corresponding to this API request.
+	// The HTTP status code corresponding to the API request.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The result description of this API request, which does not indicate that the asynchronous rebuild task is completed.
+	// The result message of the API request. This does not indicate that the asynchronous rebuild task is complete.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID, which is used to locate this API call.
+	// The request ID, used to trace the API call.
 	//
 	// example:
 	//
 	// 01A1BE93-46A7-1A2A-BD62-159FCDAA****
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether this API request is successful. A value of true does not mean that the sandbox rebuild is completed.
+	// Indicates whether the API request is successful. A value of true does not indicate that the sandbox rebuild is complete.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
 
@@ -126,9 +126,9 @@ func (s *GetSandboxRebuildOperationResponseBody) Validate() error {
 }
 
 type GetSandboxRebuildOperationResponseBodyData struct {
-	// The publicly displayable task error. Returned when the task fails, is canceled, or an override by subsequent operations occurs. This field can be empty in other states.
+	// The publicly displayable node error. This is returned when the node fails, is canceled, or is subject to override by What to do next. It can be empty in other states.
 	Error *GetSandboxRebuildOperationResponseBodyDataError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result subsequently, without switching to the ID of subsequent creation tasks.
+	// The initial rebuild task ID. Use the operationId returned by RebuildSandbox. Always use this ID to query the overall result. You do not need to switch to the ID of a subsequent creation task.
 	//
 	// example:
 	//
@@ -140,23 +140,7 @@ type GetSandboxRebuildOperationResponseBodyData struct {
 	//
 	// 01a1b56a-b00f-7aa3-bacf-cc9d04b0****
 	SandboxId *string `json:"sandboxId,omitempty" xml:"sandboxId,omitempty"`
-	// The overall rebuild status. Valid values:
-	//
-	// - PENDING: Waiting to be processed.
-	//
-	// - RUNNING: The task continues to execute.
-	//
-	// - SUCCEEDED: Overall success.
-	//
-	// - FAILED: Failed.
-	//
-	// - CANCELED: Canceled.
-	//
-	// - SUPERSEDED: A subsequent operation will override this task.
-	//
-	// - UNKNOWN: Unable to confirm.
-	//
-	// Only SUCCEEDED indicates completion. UNKNOWN, missing status, or query exceptions must not be treated as success, and the rebuild must not be automatically resubmitted.
+	// The overall rebuild status. PENDING: waiting to be processed. RUNNING: execute. SUCCEEDED: overall success. FAILED: failed. CANCELED: canceled. SUPERSEDED: override by What to do next. UNKNOWN: unconfirmed. Only SUCCEEDED indicates completion. Do not treat UNKNOWN, a missing status, or query exceptions as success, and do not automatically recommit the rebuild.
 	//
 	// example:
 	//
@@ -224,7 +208,7 @@ type GetSandboxRebuildOperationResponseBodyDataError struct {
 	//
 	// SandboxRebuild.Failed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The publicly displayable task error description. Retain the task ID for troubleshooting.
+	// The publicly displayable task error message. Keep the task ID for troubleshooting.
 	//
 	// example:
 	//

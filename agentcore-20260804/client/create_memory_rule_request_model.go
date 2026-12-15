@@ -51,7 +51,7 @@ type CreateMemoryRuleRequestBody struct {
 	//
 	// example:
 	//
-	// Extract long-term preferences explicitly expressed by users
+	// Extract long-term preferences explicitly expressed by the user
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// enabled
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
@@ -127,7 +127,7 @@ type CreateMemoryRuleRequestBodyStrategy struct {
 	//
 	// example:
 	//
-	// Retain only long-term preferences explicitly expressed by users
+	// Retain only long-term preferences explicitly expressed by the user
 	Instruction *string `json:"instruction,omitempty" xml:"instruction,omitempty"`
 	// type
 	//

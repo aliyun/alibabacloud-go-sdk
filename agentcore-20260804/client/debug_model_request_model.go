@@ -45,7 +45,7 @@ func (s *DebugModelRequest) Validate() error {
 }
 
 type DebugModelRequestBody struct {
-	// The prompt used to verify the model invocation pipeline.
+	// The prompt used to verify the model invocation link.
 	//
 	// This parameter is required.
 	//
