@@ -25,19 +25,19 @@ type iDescribeDedicatedHostsResponseBody interface {
 
 type DescribeDedicatedHostsResponseBody struct {
 	DedicatedHosts *DescribeDedicatedHostsResponseBodyDedicatedHosts `json:"DedicatedHosts,omitempty" xml:"DedicatedHosts,omitempty" type:"Struct"`
-	// The pagination token returned by the current call. If you use MaxResults and NextToken for pagination and this value is empty, no more data is available.
+	// The query token returned when you invoke the operation. If you use the MaxResults and NextToken parameters for a paged query and this parameter is empty, no more data is returned.
 	//
 	// example:
 	//
 	// e71d8a535bd9cc11
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number of the dedicated host list.
+	// The page number of the dedicated hosts.
 	//
 	// example:
 	//
 	// 5
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page specified in the request.
+	// The number of entries returned per page.
 	//
 	// example:
 	//

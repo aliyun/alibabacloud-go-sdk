@@ -40,23 +40,23 @@ type iStartTerminalSessionShrinkRequest interface {
 }
 
 type StartTerminalSessionShrinkRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken*	- value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The **ClientToken*	- parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The command to be executed after the session is initiated. The command cannot exceed 512 characters in length.
+	// The command to execute after the session is initiated. The command cannot exceed 512 characters in length.
 	//
-	// > After CommandLine is specified, you cannot specify PortNumber or TargetServer.
+	// > If you specify `CommandLine`, you cannot specify `PortNumber` or `TargetServer`.
 	//
 	// example:
 	//
 	// ssh root@192.168.0.246
 	CommandLine *string `json:"CommandLine,omitempty" xml:"CommandLine,omitempty"`
-	// The network type of the WebSocket URL required for a remote connection to the instance. Valid values:
+	// The network type of the WebSocket URL required for a remote connection to the instance.
 	//
-	// - Internet: the Internet. This is the default value.
+	// - Internet: the Internet (default).
 	//
 	// - Intranet: the internal network.
 	//
@@ -66,29 +66,29 @@ type StartTerminalSessionShrinkRequest struct {
 	ConnectionType *string `json:"ConnectionType,omitempty" xml:"ConnectionType,omitempty"`
 	// The session encryption configurations.
 	EncryptionOptionsShrink *string `json:"EncryptionOptions,omitempty" xml:"EncryptionOptions,omitempty"`
-	// The list of instance IDs.
+	// The instance IDs.
 	//
 	// This parameter is required.
 	InstanceId   []*string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Repeated"`
 	OwnerAccount *string   `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64    `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The name of the user password used when Session Manager is used on a Windows instance. The name cannot exceed 255 characters in length.
+	// The name of the user password when you use Session Manager on a Windows instance. The name cannot exceed 255 characters in length.
 	//
-	// If you want to use Session Manager on a Windows instance as a non-default user (System), you must specify both the Username parameter and this parameter. To reduce the risk of password leakage, the plaintext password must be hosted in the operations management parameter repository, and only the password name is passed here. For more information, see [Encrypted parameters](https://help.aliyun.com/document_detail/186828.html).
+	// If you want to use Session Manager on a Windows instance as a user other than the default user (System), you must specify both Username and this parameter. To reduce the risk of password leakage, you must store the plaintext password in the parameter repository of the operations management system and specify only the password name here. For more information, see [Encrypted parameters](https://help.aliyun.com/document_detail/186828.html).
 	//
 	// example:
 	//
 	// axtSecretPassword
 	PasswordName *string `json:"PasswordName,omitempty" xml:"PasswordName,omitempty"`
-	// The port number of the ECS instance, which is used for data forwarding. After this parameter is specified, data forwarding of Cloud Assistant Agent is directed to the specified port number for port forwarding. For example, SSH uses port 22.
+	// The port number of the ECS instance for port forwarding. If you specify this parameter, the Cloud Assistant agent forwards data to the specified port. For example, SSH uses port 22.
 	//
-	// Default value: null, which indicates that the port number for data forwarding is not specified.
+	// This parameter is empty by default, which indicates that the port number for port forwarding is not specified.
 	//
 	// example:
 	//
 	// 22
 	PortNumber *int32 `json:"PortNumber,omitempty" xml:"PortNumber,omitempty"`
-	// The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to view the latest list of Alibaba Cloud regions.
+	// The region ID of the instance. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -98,15 +98,15 @@ type StartTerminalSessionShrinkRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The destination service address in the VPC that is accessed through the instance.
+	// The destination service address in the VPC to access through the instance.
 	//
-	// > When this parameter is not empty, PortNumber specifies the port number of the destination service in the VPC that is accessed through the managed instance.
+	// > If this parameter is not empty, `PortNumber` specifies the port number of the destination service in the VPC to access through the managed instance.
 	//
 	// example:
 	//
 	// 192.168.0.246
 	TargetServer *string `json:"TargetServer,omitempty" xml:"TargetServer,omitempty"`
-	// The username used for the connection.
+	// The username for the connection.
 	//
 	// example:
 	//

@@ -176,7 +176,7 @@ type DescribeNetworkInterfaceAttributeResponseBody struct {
 	//
 	// example:
 	//
-	// ``10.1.**.**``
+	// `10.1.**.**`
 	PrivateIpAddress *string                                                     `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
 	PrivateIpSets    *DescribeNetworkInterfaceAttributeResponseBodyPrivateIpSets `json:"PrivateIpSets,omitempty" xml:"PrivateIpSets,omitempty" type:"Struct"`
 	// The QoS throttling settings.
@@ -725,7 +725,7 @@ type DescribeNetworkInterfaceAttributeResponseBodyAssociatedPublicIp struct {
 	//
 	// example:
 	//
-	// ``116.62.**.**``
+	// `116.62.**.**`
 	PublicIpAddress *string `json:"PublicIpAddress,omitempty" xml:"PublicIpAddress,omitempty"`
 }
 

@@ -20,7 +20,7 @@ type AllocatePublicIpAddressResponseBody struct {
 	//
 	// example:
 	//
-	// ``112.124.**.**``
+	// `112.124.**.**`
 	IpAddress *string `json:"IpAddress,omitempty" xml:"IpAddress,omitempty"`
 	// The request ID.
 	//

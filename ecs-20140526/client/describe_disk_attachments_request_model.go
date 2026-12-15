@@ -24,7 +24,7 @@ type iDescribeDiskAttachmentsRequest interface {
 }
 
 type DescribeDiskAttachmentsRequest struct {
-	// The disk ID.
+	// The cloud disk ID.
 	//
 	// This parameter is required.
 	//
@@ -38,14 +38,14 @@ type DescribeDiskAttachmentsRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter in the first call.
+	// The pagination token. Obtain the value from the NextToken response parameter of the previous call. Do not specify this parameter for the first call.
 	//
 	// example:
 	//
 	// AAAAAdDWBF2****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerId   *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID.
+	// The region ID of the cloud disk.
 	//
 	// This parameter is required.
 	//

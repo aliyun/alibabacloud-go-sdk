@@ -26,7 +26,7 @@ type StartTerminalSessionResponseBody struct {
 	//
 	// EB5173B0-8E80-564E-AAD1-3135412*****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The security token that is attached to the request header of the WebSocket and used by the system to verify the request.
+	// The security token that is appended to the WebSocket request header and used by the system to verify the request.
 	//
 	// example:
 	//

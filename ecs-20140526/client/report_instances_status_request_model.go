@@ -46,23 +46,23 @@ type ReportInstancesStatusRequest struct {
 	//
 	// The local disk is unavailable, access to the mount point is denied, and files cannot be loaded
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The device names of the attached disks that have the same exception. You can specify up to 100 device names. If you use ECS Bare Metal instances, specify the slot information of the disk devices.
+	// The device names of the disks that are attached to the instance and have the same exception. You can specify up to 100 device names. If you are using ECS bare metal instances, specify the slot information of the disk devices.
 	//
-	// > For ECS Bare Metal instances, this parameter is required when the Reason parameter is set to abnormal-local-disk or abnormal-cloud-disk, or when the IssueCategory parameter is set to hardware-disk-error.
+	// > For ECS bare metal instances, this parameter is required when Reason is set to abnormal-local-disk or abnormal-cloud-disk, or when IssueCategory is set to hardware-disk-error.
 	//
 	// example:
 	//
-	// /dev/xvdb
+	// ["/dev/xvdb"]
 	Device []*string `json:"Device,omitempty" xml:"Device,omitempty" type:"Repeated"`
-	// The IDs of the disks that have the same exception. You can specify up to 100 disk IDs. If you use ECS Bare Metal instances, specify the serial numbers (SNs) of the disk devices.
+	// The IDs of the disks that have the same exception. You can specify up to 100 disk IDs. If you are using ECS bare metal instances, specify the serial numbers (SNs) of the disk devices.
 	//
-	// > This parameter is required when the Reason parameter is set to abnormal-local-disk or abnormal-cloud-disk, or when the IssueCategory parameter is set to hardware-disk-error.
+	// > This parameter is required when Reason is set to abnormal-local-disk or abnormal-cloud-disk, or when IssueCategory is set to hardware-disk-error.
 	//
 	// example:
 	//
-	// d-bp1aeljlfad7x6u1****
+	// ["d-bp1aeljlfad7x6u1****"]
 	DiskId []*string `json:"DiskId,omitempty" xml:"DiskId,omitempty" type:"Repeated"`
-	// The end time of the instance failures. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The end time of the instance exception. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -74,27 +74,27 @@ type ReportInstancesStatusRequest struct {
 	//
 	// example:
 	//
-	// i-bp165p6xk2tmdhj0****
+	// ["i-bp165p6xk2tmdhj0****"]
 	InstanceId []*string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Repeated"`
-	// The category of the exception. This parameter is applicable only to ECS Bare Metal instances. Valid values:
+	// The category of the exception. This parameter is applicable only to ECS bare metal instances. Valid values:
 	//
-	// - hardware-cpu-error: CPU failure
+	// - hardware-cpu-error: CPU failure.
 	//
-	// - hardware-motherboard-error: Motherboard failure
+	// - hardware-motherboard-error: Motherboard failure.
 	//
-	// - hardware-mem-error: Memory failure
+	// - hardware-mem-error: Memory failure.
 	//
-	// - hardware-power-error: Power supply failure
+	// - hardware-power-error: Power supply failure.
 	//
-	// - hardware-disk-error: Disk failure
+	// - hardware-disk-error: Disk failure.
 	//
-	// - hardware-networkcard-error: Network interface controller (NIC) failure
+	// - hardware-networkcard-error: Network interface controller (NIC) failure.
 	//
-	// - hardware-raidcard-error: SAS/RAID card failure
+	// - hardware-raidcard-error: SAS or RAID card failure.
 	//
-	// - hardware-fan-error: Fan failure
+	// - hardware-fan-error: Fan failure.
 	//
-	// - others: Other exceptions
+	// - others: Other.
 	//
 	// example:
 	//
@@ -110,11 +110,11 @@ type ReportInstancesStatusRequest struct {
 	//
 	// - abnormal-network: A network exception occurs on the ECS instance.
 	//
-	// - abnormal-local-disk: An exception occurs on the local disk attached to the ECS instance.
+	// - abnormal-local-disk: An exception occurs on a local disk attached to the ECS instance.
 	//
-	// - abnormal-cloud-disk: An exception occurs on the disk or Shared Block Storage attached to the ECS instance.
+	// - abnormal-cloud-disk: An exception occurs on a cloud disk or Shared Block Storage device attached to the ECS instance.
 	//
-	// - others: Other exception types. If none of the preceding impact types apply, you can set Reason to others and provide more information in Description.
+	// - others: Other exception types. If none of the preceding impact types apply, set Reason to others and provide more information in Description.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type ReportInstancesStatusRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The start time of the instance failures. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The start time of the instance exception. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//

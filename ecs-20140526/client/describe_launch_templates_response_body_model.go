@@ -29,7 +29,7 @@ type DescribeLaunchTemplatesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page set for the paged query. This is the paging settings value.
+	// The Settings for the number of entries returned per page during paging in a paged query.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type DescribeLaunchTemplatesResponseBody struct {
 	//
 	// 04F0F334-1335-436C-A1D7-6C044FE12CBA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of launch templates.
+	// The total number of instance launch templates.
 	//
 	// example:
 	//

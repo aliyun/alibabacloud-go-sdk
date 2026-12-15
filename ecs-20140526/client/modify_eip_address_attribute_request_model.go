@@ -26,7 +26,7 @@ type iModifyEipAddressAttributeRequest interface {
 }
 
 type ModifyEipAddressAttributeRequest struct {
-	// The ID of the EIP.
+	// The ID of the EIP that you want to modify.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ModifyEipAddressAttributeRequest struct {
 	//
 	// eip-2zeerraiwb7uj6i0d****
 	AllocationId *string `json:"AllocationId,omitempty" xml:"AllocationId,omitempty"`
-	// The maximum bandwidth of the EIP. Unit: Mbit/s.
+	// The peak bandwidth of the EIP that you want to modify. Unit: Mbit/s.
 	//
 	// This parameter is required.
 	//

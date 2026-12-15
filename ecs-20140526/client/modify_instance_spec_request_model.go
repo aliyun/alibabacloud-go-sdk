@@ -46,27 +46,27 @@ type iModifyInstanceSpecRequest interface {
 type ModifyInstanceSpecRequest struct {
 	SystemDisk *ModifyInstanceSpecRequestSystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
 	Temporary  *ModifyInstanceSpecRequestTemporary  `json:"Temporary,omitempty" xml:"Temporary,omitempty" type:"Struct"`
-	// Specifies whether to allow cross-cluster network type upgrades. Valid values:
+	// Specifies whether to allow cross-cluster instance type upgrades. Valid values:
 	//
-	// - true: Yes.
+	// - true: yes.
 	//
-	// - false: No.
+	// - false: no.
 	//
 	// Default value: false.
 	//
-	// When the `AllowMigrateAcrossZone` parameter is set to true, take note of the following precautions after you upgrade the instance based on the returned information:
+	// If you set the `AllowMigrateAcrossZone` parameter to true and upgrade the server based on the returned information, take note of the following precautions:
 	//
-	// Classic network instances:
-	//
-	//
-	//
-	// 	- For [phased-out network types](https://help.aliyun.com/document_detail/55263.html), when a non-I/O optimized instance is changed to an I/O optimized instance, the private IP address, disk device names, and software license codes of the instance change. For Linux instances, basic cloud disks (`cloud`) are identified as **xvda*	- or **xvdb**, and ultra cloud disks (`cloud_efficiency`) and standard SSDs (`cloud_ssd`) are identified as **vda*	- or **vdb**.
+	// Instances of the classic network type:
 	//
 	//
 	//
-	// 	- For [available instance families](https://help.aliyun.com/document_detail/25378.html), the private IP address of the instance changes.
+	// 	- For [retired instance types](https://help.aliyun.com/document_detail/55263.html), when a non-I/O optimized instance is upgraded to an I/O optimized instance, the private IP address, disk device names, and software authorization codes of the instance change. For Linux instances, basic disks (`cloud`) are identified as **xvda*	- or **xvdb**, and ultra disks (`cloud_efficiency`) and standard SSDs (`cloud_ssd`) are identified as **vda*	- or **vdb**.
 	//
-	// VPC instances: For [phased-out network types](https://help.aliyun.com/document_detail/55263.html), when a non-I/O optimized instance is changed to an I/O optimized instance, the disk device names and software license codes of the instance change. For Linux instances, basic cloud disks (`cloud`) are identified as **xvda*	- or **xvdb**, and ultra cloud disks (`cloud_efficiency`) and standard SSDs (`cloud_ssd`) are identified as **vda*	- or **vdb**.
+	//
+	//
+	// 	- For [available instance family](https://help.aliyun.com/document_detail/25378.html), the private IP address of the instance changes.
+	//
+	// Instances of the VPC network type: For [retired instance types](https://help.aliyun.com/document_detail/55263.html), when a non-I/O optimized instance is upgraded to an I/O optimized instance, the server disk device names and software authorization codes change. For Linux instances, basic disks (`cloud`) are identified as **xvda*	- or **xvdb**, and ultra disks (`cloud_efficiency`) and standard SSDs (`cloud_ssd`) are identified as **vda*	- or **vdb**.
 	//
 	// example:
 	//
@@ -74,9 +74,9 @@ type ModifyInstanceSpecRequest struct {
 	AllowMigrateAcrossZone *bool `json:"AllowMigrateAcrossZone,omitempty" xml:"AllowMigrateAcrossZone,omitempty"`
 	// Specifies whether to submit an asynchronous request. Valid values:
 	//
-	// - true: Yes.
+	// - true: yes.
 	//
-	// - false: No.
+	// - false: no.
 	//
 	// Default value: false.
 	//
@@ -84,7 +84,7 @@ type ModifyInstanceSpecRequest struct {
 	//
 	// false
 	Async *bool `json:"Async,omitempty" xml:"Async,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken*	- value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The **ClientToken*	- parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -92,17 +92,17 @@ type ModifyInstanceSpecRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// > This parameter is not available.
 	Disk []*ModifyInstanceSpecRequestDisk `json:"Disk,omitempty" xml:"Disk,omitempty" type:"Repeated"`
-	// Specifies whether to perform only a dry run on the request. Valid values:
+	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - true: performs a dry run and does not modify the instance type or Internet bandwidth of the instance. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+	// - true: The request is prechecked but not executed. The instance type and public bandwidth of the instance are not modified. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
 	//
-	// - false (default): sends a normal request. After the check succeeds, the instance type and Internet bandwidth of the instance are directly modified.
+	// - false (default): The request is prechecked and executed. If the check succeeds, the instance type and public bandwidth of the instance are modified.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +110,7 @@ type ModifyInstanceSpecRequest struct {
 	//
 	// i-bp67acfmxazb4p****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The target instance type of the instance. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the latest instance type list.
+	// The target instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html). You can also call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the latest instance family list.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type ModifyInstanceSpecRequest struct {
 	//
 	// - If the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of `InternetMaxBandwidthOut`. Default value: the value of `InternetMaxBandwidthOut`.
 	//
-	// > The peak inbound and outbound bandwidth values in the **pay-by-traffic*	- billing mode are upper limits and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- billing mode.
+	// > In the **pay-by-traffic*	- billing method, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- billing method.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type ModifyInstanceSpecRequest struct {
 	InternetMaxBandwidthIn *int32 `json:"InternetMaxBandwidthIn,omitempty" xml:"InternetMaxBandwidthIn,omitempty"`
 	// The maximum outbound public bandwidth. Unit: Mbit/s. Valid values: 0 to 100.
 	//
-	// > The peak inbound and outbound bandwidth values in the **pay-by-traffic*	- billing mode are upper limits and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- billing mode.
+	// > In the **pay-by-traffic*	- billing method, the peak inbound and outbound bandwidth values are the upper limits of bandwidth and are not guaranteed service level indicators. When resource contention occurs, the peak bandwidth values may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- billing method.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type ModifyInstanceSpecRequest struct {
 	//
 	// example:
 	//
-	// null
+	// Offline
 	ModifyMode           *string `json:"ModifyMode,omitempty" xml:"ModifyMode,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
@@ -324,13 +324,13 @@ func (s *ModifyInstanceSpecRequest) Validate() error {
 }
 
 type ModifyInstanceSpecRequestSystemDisk struct {
-	// The new category of the system cloud disk. Valid values:
+	// The category of the new system disk. Valid values:
 	//
-	// - cloud_efficiency: ultra cloud disk
+	// - cloud_efficiency: ultra disk
 	//
 	// - cloud_ssd: standard SSD
 	//
-	// > This parameter is valid only when you upgrade a [phased-out instance type](https://help.aliyun.com/document_detail/55263.html) to an [available instance family](https://help.aliyun.com/document_detail/25378.html) and change a non-I/O optimized instance type to an I/O optimized instance type.
+	// > This parameter is valid only when you upgrade from a [retired instance type](https://help.aliyun.com/document_detail/55263.html) to an [available instance family](https://help.aliyun.com/document_detail/25378.html) and change a non-I/O optimized instance type to an I/O optimized instance type.
 	//
 	// example:
 	//
@@ -370,7 +370,7 @@ type ModifyInstanceSpecRequestTemporary struct {
 	//
 	// example:
 	//
-	// null
+	// 10
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
 	// > This parameter is in invitational preview and is not available.
 	//

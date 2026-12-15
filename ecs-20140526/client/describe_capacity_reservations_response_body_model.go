@@ -29,7 +29,7 @@ type DescribeCapacityReservationsResponseBody struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next capacity reservation query.
+	// The pagination token for the next query.
 	//
 	// example:
 	//

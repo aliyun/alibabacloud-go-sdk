@@ -28,27 +28,27 @@ type iDescribeInstanceMaintenanceAttributesRequest interface {
 }
 
 type DescribeInstanceMaintenanceAttributesRequest struct {
-	// The list of instance IDs. You can specify up to 100 instance IDs.
+	// The IDs of the instances. You can specify up to 100 instance IDs.
 	//
 	// example:
 	//
-	// i-bp67acfmxazb4p****
+	// ["i-bp67acfmxazb4p****"]
 	InstanceId   []*string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Repeated"`
 	OwnerAccount *string   `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64    `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The page number of the maintenance attribute list.
 	//
-	// Minimum value: 1
+	// Starting value: 1.
 	//
-	// Default value: 1
+	// Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: 1 to 100.
+	// The number of entries returned per page. Valid values: 1 to 100.
 	//
-	// Default value: 10
+	// Default value: 10.
 	//
 	// example:
 	//

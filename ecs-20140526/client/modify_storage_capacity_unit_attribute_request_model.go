@@ -28,21 +28,21 @@ type iModifyStorageCapacityUnitAttributeRequest interface {
 }
 
 type ModifyStorageCapacityUnitAttributeRequest struct {
-	// The new description of the SCU. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
+	// The new description of the storage capacity unit.
 	//
 	// example:
 	//
-	// testNewScuDescription
+	// This is description.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The new name of the SCU. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The new name of the storage capacity unit.
 	//
 	// example:
 	//
-	// testNewScuName
+	// testName
 	Name         *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the SCU. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+	// The region ID of the SCU.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type ModifyStorageCapacityUnitAttributeRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The SCU ID.
+	// The ID of the storage capacity unit (SCU).
 	//
 	// This parameter is required.
 	//

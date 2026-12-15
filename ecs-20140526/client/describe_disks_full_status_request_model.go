@@ -43,43 +43,43 @@ type iDescribeDisksFullStatusRequest interface {
 
 type DescribeDisksFullStatusRequest struct {
 	EventTime *DescribeDisksFullStatusRequestEventTime `json:"EventTime,omitempty" xml:"EventTime,omitempty" type:"Struct"`
-	// The block storage ID. Valid values of N: 1 to 100.
+	// The ID of the block storage device. Valid values of N: 1 to 100.
 	//
 	// example:
 	//
-	// d-bp67acfmxazb4p****
+	// ["d-bp67acfmxazb4p****"]
 	DiskId []*string `json:"DiskId,omitempty" xml:"DiskId,omitempty" type:"Repeated"`
-	// The event ID. Valid values of N: 1 to 100.
+	// The ID of the event. Valid values of N: 1 to 100.
 	//
 	// example:
 	//
-	// e-bp67acfmxazb4p****
+	// ["e-bp67acfmxazb4p****"]
 	EventId []*string `json:"EventId,omitempty" xml:"EventId,omitempty" type:"Repeated"`
-	// The event type of the block storage device. Valid values:
+	// Specifies the event type of the block storage device. Valid values:
 	//
-	// - Degraded: The block storage performance is degraded.
+	// - Degraded: Storage performance of the block storage device is degraded.
 	//
-	// - SeverelyDegraded: The block storage performance is severely degraded.
+	// - SeverelyDegraded: Storage performance of the block storage device is severely degraded.
 	//
-	// - Stalled: The block storage performance is severely impacted.
+	// - Stalled: Storage performance of the block storage device is severely affected.
 	//
-	// - ErrorDetected: A local disk is damaged.
+	// - ErrorDetected: The local disk is damaged.
 	//
 	// example:
 	//
 	// Stalled
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The health status of the block storage device. Valid values:
+	// Specifies the health status of the block storage device. Valid values:
 	//
-	// - Impaired: temporarily unreadable and unwritable.
+	// - Impaired: The disk is temporarily unreadable and unwritable.
 	//
-	// - Warning: degraded service.
+	// - Warning: The service is degraded.
 	//
-	// - Initializing: being initialized.
+	// - Initializing: The disk is being initialized.
 	//
-	// - InsufficientData: insufficient data.
+	// - InsufficientData: Data is insufficient.
 	//
-	// - NotApplicable: not applicable.
+	// - NotApplicable: Not applicable.
 	//
 	// example:
 	//
@@ -103,7 +103,7 @@ type DescribeDisksFullStatusRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the block storage device. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	// The region ID of the block storage device. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -111,7 +111,7 @@ type DescribeDisksFullStatusRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
+	// The ID of the resource group to which the block storage resource belongs. When you use this parameter to filter resources, the number of resources cannot exceed 1,000.
 	//
 	// example:
 	//
@@ -119,25 +119,25 @@ type DescribeDisksFullStatusRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The lifecycle status of the block storage device. For more information, see [Disk states](https://help.aliyun.com/document_detail/25689.html). Valid values:
+	// Specifies the lifecycle status of the block storage device. For more information, see [Disk status table](https://help.aliyun.com/document_detail/25689.html). Valid values:
 	//
-	// - In_use: in use.
+	// - In_use: The disk is in use.
 	//
-	// - Available: to be attached.
+	// - Available: The disk is unattached.
 	//
-	// - Attaching: being attached.
+	// - Attaching: The disk is being attached.
 	//
-	// - Detaching: being detached.
+	// - Detaching: The disk is being detached.
 	//
-	// - Creating: being created.
+	// - Creating: The disk is being created.
 	//
-	// - ReIniting: being initialized.
+	// - ReIniting: The disk is being initialized.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tag []*DescribeDisksFullStatusRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -303,17 +303,21 @@ func (s *DescribeDisksFullStatusRequest) Validate() error {
 }
 
 type DescribeDisksFullStatusRequestEventTime struct {
-	// The end of the time range during which to query events.
+	// The end time of the event occurrence time to query.
 	//
-	// Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	//
+	// [ISO8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
 	// 2018-05-08T02:48:52Z
 	End *string `json:"End,omitempty" xml:"End,omitempty"`
-	// The start of the time range during which to query events.
+	// The start time of the event occurrence time to query.
 	//
-	// Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	//
+	// [ISO8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
@@ -352,15 +356,15 @@ func (s *DescribeDisksFullStatusRequestEventTime) Validate() error {
 }
 
 type DescribeDisksFullStatusRequestTag struct {
-	// The tag key attached to the block storage resource. N specifies that you can set one or more tag keys. The value of N in this parameter corresponds to the value of N in the `Tag.N.Value` parameter to form a key-value pair. Valid values of N: 1 to 20.
+	// The tag key bound to the block storage resource. N indicates that you can specify one or more tag keys, and the value of N corresponds to the value of N in the `Tag.N.Value` parameter to form a key-value pair. Valid values of N: 1 to 20.
 	//
-	// If you use a single tag to filter resources, the resource count with that tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources that are attached to all specified tags cannot exceed 1,000.
+	// When you use a single tag to filter resources, the number of resources under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the number of resources that are bound to all the specified tags cannot exceed 1,000.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value attached to the block storage resource. N specifies that you can set one or more tag values. The value of N in this parameter corresponds to the value of N in the `Tag.N.Key` parameter to form a key-value pair. Valid values of N: 1 to 20.
+	// The tag value bound to the block storage resource. N indicates that you can specify one or more tag values, and the value of N corresponds to the value of N in the `Tag.N.Key` parameter to form a key-value pair. Valid values of N: 1 to 20.
 	//
 	// example:
 	//

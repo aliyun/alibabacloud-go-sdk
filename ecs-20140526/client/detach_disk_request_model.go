@@ -26,21 +26,21 @@ type iDetachDiskRequest interface {
 }
 
 type DetachDiskRequest struct {
-	// The Settings for the automatic release property when uninstalling a system disk or data disk. Specifies whether the system disk or data disk is released when the ECS instance is released.
+	// Specifies the Settings of the automatic release property when uninstalling a system disk or data disk. This parameter indicates whether the system disk or data disk is released when the ECS instance is released.
 	//
 	// - true: The disk is released.
 	//
-	// - false: The disk is not released. The disk is retained and transformed to a pay-as-you-go data disk.
+	// - false: The disk is not released. The cloud disk is retained and transformed to a pay-as-you-go data disk.
 	//
 	// Default value: true.
 	//
 	// Take note of the following items:
 	//
-	// - This parameter cannot be configured for disks that have the multi-attach attribute enabled.
+	// - This parameter is not supported for cloud disks that have the multi-attach attribute enabled.
 	//
-	// - If you uninstall a data disk, the default value is `false`.
+	// - If the disk to be uninstalled is a data disk, the default value is `false`.
 	//
-	// - If the disk to be uninstalled is an elastic ephemeral disk, you must set the `DeleteWithInstance` parameter to `true`.
+	// - If the target disk to be uninstalled is an `elastic ephemeral disk`, you must set the `DeleteWithInstance` parameter to `true`.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DetachDiskRequest struct {
 	//
 	// d-bp67acfmxazb4p****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// The ECS instance ID to which the disk to be uninstalled is attached.
+	// The instance ID of the ECS instance to which the disk to be uninstalled is attached.
 	//
 	// This parameter is required.
 	//

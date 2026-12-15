@@ -24,13 +24,13 @@ type iCreateDiagnosticReportShrinkRequest interface {
 }
 
 type CreateDiagnosticReportShrinkRequest struct {
-	// The extended parameters in JSON format.
+	// The additional options in JSON format.
 	//
 	// example:
 	//
 	// {"key":"value"}
 	AdditionalOptionsShrink *string `json:"AdditionalOptions,omitempty" xml:"AdditionalOptions,omitempty"`
-	// The end time. The time follows the ISO 8601 standard and is displayed in UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
+	// The end time in ISO 8601 format. The time zone is UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreateDiagnosticReportShrinkRequest struct {
 	//
 	// dms-uf6i0tv2refv8wz*****
 	MetricSetId *string `json:"MetricSetId,omitempty" xml:"MetricSetId,omitempty"`
-	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to view the latest list of Alibaba Cloud regions.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type CreateDiagnosticReportShrinkRequest struct {
 	//
 	// i-uf6i0tv2refv8wz*****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The start time. The time follows the ISO 8601 standard and is displayed in UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
+	// The start time in ISO 8601 format. The time zone is UTC. This parameter takes effect only for diagnostic metrics that do not require Cloud Assistant commands to be executed in the guest OS.
 	//
 	// example:
 	//

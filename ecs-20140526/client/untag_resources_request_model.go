@@ -30,11 +30,11 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:
+	// Specifies whether to remove all tags from the resource. This parameter is valid only when TagKey.N is not specified in the request. Valid values:
 	//
-	// - true
+	// - true: Removes all tags.
 	//
-	// - false
+	// - false: Does not remove all tags.
 	//
 	// Default value: false.
 	//
@@ -58,7 +58,7 @@ type UntagResourcesRequest struct {
 	//
 	// example:
 	//
-	// i-bp67acfmxazb4ph****
+	// ["i-bp67acfmxazb4ph****"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -104,11 +104,11 @@ type UntagResourcesRequest struct {
 	//
 	// instance
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of tag keys of the resources. You can specify up to 20 tag keys.
+	// The list of tag keys of the resource. You can specify up to 20 tag keys.
 	//
 	// example:
 	//
-	// TestKey
+	// ["TestKey"]
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

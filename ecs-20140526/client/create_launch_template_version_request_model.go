@@ -433,7 +433,7 @@ type CreateLaunchTemplateVersionRequest struct {
 	//
 	// example:
 	//
-	// ``10.1.**.**``
+	// `10.1.**.**`
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
 	// The name of the instance RAM role. You can call the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
 	//
@@ -1719,7 +1719,7 @@ type CreateLaunchTemplateVersionRequestNetworkInterface struct {
 	//
 	// example:
 	//
-	// ``192.168.**.**``
+	// `192.168.**.**`
 	PrimaryIpAddress *string `json:"PrimaryIpAddress,omitempty" xml:"PrimaryIpAddress,omitempty"`
 	// The ID of the security group to which the secondary elastic network interface controller (NIC) belongs. The security group of the secondary elastic network interface controller (NIC) and the security group of the instance must be in the same VPC. The value of N in `NetworkInterface.N` cannot be greater than 1.
 	//

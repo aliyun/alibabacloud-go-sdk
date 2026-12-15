@@ -23,7 +23,7 @@ type iDescribeDisksFullStatusResponseBody interface {
 
 type DescribeDisksFullStatusResponseBody struct {
 	DiskFullStatusSet *DescribeDisksFullStatusResponseBodyDiskFullStatusSet `json:"DiskFullStatusSet,omitempty" xml:"DiskFullStatusSet,omitempty" type:"Struct"`
-	// The page number.
+	// The page number of the returned list.
 	//
 	// example:
 	//

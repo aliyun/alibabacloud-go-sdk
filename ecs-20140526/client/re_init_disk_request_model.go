@@ -32,9 +32,9 @@ type iReInitDiskRequest interface {
 type ReInitDiskRequest struct {
 	// Specifies whether to automatically start the instance after the disk is reinitialized. Valid values:
 	//
-	// - true: automatically starts the instance.
+	// - true: Automatically starts the instance.
 	//
-	// - false: does not automatically start the instance.
+	// - false: Does not automatically start the instance.
 	//
 	// Default value: false.
 	//
@@ -42,7 +42,7 @@ type ReInitDiskRequest struct {
 	//
 	// true
 	AutoStartInstance *bool `json:"AutoStartInstance,omitempty" xml:"AutoStartInstance,omitempty"`
-	// The ID of the disk to be reinitialized. The instance to which the disk is attached must have been started at least once and must currently be in the Stopped state.
+	// The ID of the disk to be reinitialized. The instance to which the disk is attached must have been started at least once and must be in the Stopped state.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type ReInitDiskRequest struct {
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
 	// The name of the key pair.
 	//
-	// > This parameter is applicable only to Linux instances. When you reinitialize the system disk, you can bind an SSH key pair to the ECS instance as the logon credential. After an SSH key pair is used, the password logon method is disabled.
+	// > This parameter is applicable only to Linux instances. When you reinitialize the system disk, you can bind an SSH key pair to the ECS instance as the logon credential. After an SSH key pair is used, the username and password logon method is disabled.
 	//
 	// example:
 	//
@@ -60,17 +60,17 @@ type ReInitDiskRequest struct {
 	KeyPairName  *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to reset the logon password of the ECS instance when you reinitialize the system disk. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters include:
+	// Specifies whether to reset the logon password of the ECS instance when you reinitialize the system disk. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:
 	//
 	// ```
 	//
-	// ()`~!@#$%^&*-_+=|{}[]:;\\"<>,.?/
+	// ()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/
 	//
 	// ```
 	//
 	// For Windows instances, the password cannot start with a forward slash (/).
 	//
-	// > If you specify the `Password` parameter, send requests over HTTPS to prevent password leaks.
+	// > If you specify the `Password` parameter, send the request over HTTPS to prevent password leaks.
 	//
 	// example:
 	//
@@ -82,9 +82,9 @@ type ReInitDiskRequest struct {
 	//
 	//
 	//
-	// - Active: enables Security Center. This value is supported only for public images.
+	// - Active: Uses Security Center. This value is supported only for public images.
 	//
-	// - Deactive: disables Security Center. This value is supported for all images.
+	// - Deactive: Does not use Security Center. This value is supported for all images.
 	//
 	// Default value: Deactive.
 	//

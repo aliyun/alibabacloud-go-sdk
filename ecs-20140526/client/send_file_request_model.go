@@ -66,7 +66,7 @@ type SendFileRequest struct {
 	//
 	// example:
 	//
-	// #!/bin/bash  echo "Current User is :"  echo $(ps | grep "$$" | awk \\"{print $2}\\")  --------  oss://bucketName/objectName
+	// #!/bin/bash  echo "Current User is :"  echo $(ps | grep "$$" | awk \"{print $2}\")  --------  oss://bucketName/objectName
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The content type of the file. Valid values:
 	//

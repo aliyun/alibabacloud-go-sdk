@@ -18,7 +18,7 @@ type iDescribeVscsResponseBody interface {
 }
 
 type DescribeVscsResponseBody struct {
-	// The query token. Set the value to the NextToken value returned by the previous API call.
+	// The query token. The value is the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
@@ -97,7 +97,7 @@ type DescribeVscsResponseBodyVscs struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The ID of the resource group. If you use this parameter to filter resources, the resource count cannot exceed 1,000.
 	//
-	// > You cannot filter resources by the default resource group.
+	// > Filtering by the default resource group is not supported.
 	//
 	// example:
 	//
@@ -105,21 +105,21 @@ type DescribeVscsResponseBodyVscs struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The status of the VSC. Valid values:
 	//
-	// - In_use: In use.
+	// - In_use: The VSC is in use.
 	//
-	// - Attaching: Being attached.
+	// - Attaching: The VSC is being attached.
 	//
-	// - Detaching: Being detached.
+	// - Detaching: The VSC is being detached.
 	//
-	// - AttachFailed: Attachment failed.
+	// - AttachFailed: The VSC failed to be attached.
 	//
-	// - DetachFailed: Detachment failed.
+	// - DetachFailed: The VSC failed to be detached.
 	//
 	// example:
 	//
 	// In_use
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tag keys of the snapshots in the snapshot consistency group. The default values of Key and Value provide the snapshot source information.
+	// The tag keys of the snapshots in the snapshot-consistent group. The default values of Key and Value provide the snapshot source information.
 	Tags []*DescribeVscsResponseBodyVscsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The VSC ID.
 	//

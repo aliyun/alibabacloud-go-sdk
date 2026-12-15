@@ -96,13 +96,13 @@ type DeregisterManagedInstanceResponseBodyInstance struct {
 	//
 	// example:
 	//
-	// ``47.8.**.**``
+	// `47.8.**.**`
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
 	// The internal IP address of the managed instance.
 	//
 	// example:
 	//
-	// ``10.0.**.**``
+	// `10.0.**.**`
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The number of Cloud Assistant tasks executed on the managed instance.
 	//

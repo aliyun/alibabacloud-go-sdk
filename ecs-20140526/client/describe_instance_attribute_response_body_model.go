@@ -86,7 +86,7 @@ type iDescribeInstanceAttributeResponseBody interface {
 type DescribeInstanceAttributeResponseBody struct {
 	// The ID of the cluster to which the instance belongs.
 	//
-	// > This parameter will be deprecated. To improve compatibility, use other parameters.
+	// > This parameter will be deprecated. To improve compatibility, use other parameters instead.
 	//
 	// example:
 	//
@@ -104,11 +104,11 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// 2017-12-10T04:04Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The running mode of the burstable instance. Valid values:
+	// The operating pattern of the burstable instance. Valid values:
 	//
-	// - Standard: standard mode. For more information about instance performance, see [Performance modes](~~59977#section-svb-w9d-dju~~).
+	// - Standard: Standard pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
 	//
-	// - Unlimited: unlimited mode. For more information about instance performance, see [Performance modes](~~59977#section-svb-w9d-dju~~).
+	// - Unlimited: Unlimited pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// testDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The Elastic IP Address (EIP) information.
+	// The Elastic IP Address (EIP) binding information.
 	EipAddress *DescribeInstanceAttributeResponseBodyEipAddress `json:"EipAddress,omitempty" xml:"EipAddress,omitempty" type:"Struct"`
-	// Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:
+	// Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:
 	//
-	// - true: The feature is enabled.
+	// - true: Enabled.
 	//
-	// - false: The feature is disabled.
+	// - false: Disabled.
 	//
 	// For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
 	//
@@ -136,11 +136,11 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// false
 	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
-	// Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
+	// Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
 	//
-	// - true: The feature is enabled.
+	// - true: Enabled.
 	//
-	// - false: The feature is disabled.
+	// - false: Disabled.
 	//
 	// > This parameter is in invitational preview and is not available for public use.
 	//
@@ -169,9 +169,9 @@ type DescribeInstanceAttributeResponseBody struct {
 	InnerIpAddress *DescribeInstanceAttributeResponseBodyInnerIpAddress `json:"InnerIpAddress,omitempty" xml:"InnerIpAddress,omitempty" type:"Struct"`
 	// The billing method of the instance. Valid values:
 	//
-	// - PrePaid: subscription.
+	// - PrePaid: Subscription.
 	//
-	// - PostPaid: pay-as-you-go.
+	// - PostPaid: Pay-as-you-go.
 	//
 	// example:
 	//
@@ -195,7 +195,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// - vpc: Virtual Private Cloud (VPC).
 	//
-	// - classic: classic network. The classic network is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
+	// - classic: Classic network. The classic network feature is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
 	//
 	// example:
 	//
@@ -209,11 +209,11 @@ type DescribeInstanceAttributeResponseBody struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The billing method for public bandwidth. Valid values:
 	//
-	// - PayByBandwidth: pay-by-bandwidth.
+	// - PayByBandwidth: Pay-by-bandwidth.
 	//
-	// - PayByTraffic: pay-by-traffic.
+	// - PayByTraffic: Pay-by-traffic.
 	//
-	// > In the **pay-by-traffic*	- mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- mode.
+	// > In the **pay-by-traffic*	- pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- pattern.
 	//
 	// example:
 	//
@@ -231,7 +231,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// 5
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	// Indicates whether the instance is I/O optimized. Valid values:
+	// Specifies whether the instance is I/O optimized. Valid values:
 	//
 	// - optimized: The instance is I/O optimized.
 	//
@@ -264,7 +264,8 @@ type DescribeInstanceAttributeResponseBody struct {
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3****
 	RequestId        *string                                                `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	SecurityGroupIds *DescribeInstanceAttributeResponseBodySecurityGroupIds `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Struct"`
-	SecurityOptions  *DescribeInstanceAttributeResponseBodySecurityOptions  `json:"SecurityOptions,omitempty" xml:"SecurityOptions,omitempty" type:"Struct"`
+	// The security configuration options of the instance.
+	SecurityOptions *DescribeInstanceAttributeResponseBodySecurityOptions `json:"SecurityOptions,omitempty" xml:"SecurityOptions,omitempty" type:"Struct"`
 	// The serial number of the instance.
 	//
 	// example:
@@ -279,7 +280,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// - Starting: The instance is starting.
 	//
-	// - Stopping: The instance is being stopped.
+	// - Stopping: The instance is stopping.
 	//
 	// - Stopped: The instance is stopped.
 	//
@@ -287,11 +288,11 @@ type DescribeInstanceAttributeResponseBody struct {
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the instance continues to be billed after it is stopped. Valid values:
+	// Specifies whether the instance continues to be billed after it is stopped. Valid values:
 	//
-	// - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved.
+	// - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.
 	//
-	// - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be restarted depends on the availability of resources in the current region.
+	// - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.
 	//
 	// - Not-applicable: The instance does not support the economical mode.
 	//
@@ -301,7 +302,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	StoppedMode *string `json:"StoppedMode,omitempty" xml:"StoppedMode,omitempty"`
 	// The VLAN ID of the instance.
 	//
-	// > This parameter will be deprecated. To improve compatibility, use other parameters.
+	// > This parameter will be deprecated. To improve compatibility, use other parameters instead.
 	//
 	// example:
 	//
@@ -309,7 +310,7 @@ type DescribeInstanceAttributeResponseBody struct {
 	VlanId *string `json:"VlanId,omitempty" xml:"VlanId,omitempty"`
 	// The VPC attributes.
 	VpcAttributes *DescribeInstanceAttributeResponseBodyVpcAttributes `json:"VpcAttributes,omitempty" xml:"VpcAttributes,omitempty" type:"Struct"`
-	// The zone of the instance.
+	// The zone to which the instance belongs.
 	//
 	// example:
 	//
@@ -699,7 +700,7 @@ func (s *DescribeInstanceAttributeResponseBody) Validate() error {
 }
 
 type DescribeInstanceAttributeResponseBodyDedicatedHostAttribute struct {
-	// The ID of the dedicated host.
+	// The dedicated host ID.
 	//
 	// example:
 	//
@@ -744,13 +745,13 @@ func (s *DescribeInstanceAttributeResponseBodyDedicatedHostAttribute) Validate()
 }
 
 type DescribeInstanceAttributeResponseBodyEipAddress struct {
-	// The ID of the EIP.
+	// The EIP ID.
 	//
 	// example:
 	//
 	// eip-wz9uilio26dfscamm****
 	AllocationId *string `json:"AllocationId,omitempty" xml:"AllocationId,omitempty"`
-	// The Internet bandwidth limit of the EIP. Unit: Mbit/s.
+	// The public bandwidth limit of the EIP. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -758,11 +759,11 @@ type DescribeInstanceAttributeResponseBodyEipAddress struct {
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
 	// The billing method for public bandwidth. Valid values:
 	//
-	// - PayByBandwidth: pay-by-bandwidth.
+	// - PayByBandwidth: Pay-by-bandwidth.
 	//
-	// - PayByTraffic: pay-by-traffic.
+	// - PayByTraffic: Pay-by-traffic.
 	//
-	// > In the **pay-by-traffic*	- mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- mode.
+	// > In the **pay-by-traffic*	- pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth*	- pattern.
 	//
 	// example:
 	//
@@ -772,7 +773,7 @@ type DescribeInstanceAttributeResponseBodyEipAddress struct {
 	//
 	// example:
 	//
-	// ``30.21.**.**``
+	// `30.21.**.**`
 	IpAddress *string `json:"IpAddress,omitempty" xml:"IpAddress,omitempty"`
 }
 
@@ -852,17 +853,17 @@ func (s *DescribeInstanceAttributeResponseBodyInnerIpAddress) Validate() error {
 type DescribeInstanceAttributeResponseBodyNetworkOptions struct {
 	// The bandwidth weight.
 	//
-	// The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weight values for the current instance type.
+	// The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weights for the current instance type.
 	//
 	// example:
 	//
 	// Vpc-L1
 	BandwidthWeighting *string `json:"BandwidthWeighting,omitempty" xml:"BandwidthWeighting,omitempty"`
-	// Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
+	// Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
 	//
-	// - true: The feature is enabled.
+	// - true: Enabled.
 	//
-	// - false: The feature is disabled.
+	// - false: Disabled.
 	//
 	// For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
 	//
@@ -870,11 +871,11 @@ type DescribeInstanceAttributeResponseBodyNetworkOptions struct {
 	//
 	// false
 	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
-	// Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
+	// Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
 	//
-	// - true: The feature is enabled.
+	// - true: Enabled.
 	//
-	// - false: The feature is disabled.
+	// - false: Disabled.
 	//
 	// example:
 	//
@@ -1031,7 +1032,7 @@ func (s *DescribeInstanceAttributeResponseBodySecurityGroupIds) Validate() error
 }
 
 type DescribeInstanceAttributeResponseBodySecurityOptions struct {
-	// Indicates whether UEFI Secure Boot is enabled.
+	// Specifies whether UEFI Secure Boot is enabled.
 	//
 	// example:
 	//
@@ -1061,11 +1062,11 @@ func (s *DescribeInstanceAttributeResponseBodySecurityOptions) Validate() error 
 }
 
 type DescribeInstanceAttributeResponseBodyVpcAttributes struct {
-	// The IP address of the cloud service, which is used for network communication between cloud services in the VPC.
+	// The IP address of the cloud service, which is used for network connectivity between cloud services in the VPC.
 	//
 	// example:
 	//
-	// ``172.17.**.**``
+	// `172.17.**.**`
 	NatIpAddress     *string                                                             `json:"NatIpAddress,omitempty" xml:"NatIpAddress,omitempty"`
 	PrivateIpAddress *DescribeInstanceAttributeResponseBodyVpcAttributesPrivateIpAddress `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty" type:"Struct"`
 	// The vSwitch ID.

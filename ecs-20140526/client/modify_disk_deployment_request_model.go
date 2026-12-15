@@ -30,9 +30,9 @@ type iModifyDiskDeploymentRequest interface {
 }
 
 type ModifyDiskDeploymentRequest struct {
-	// The new disk type. This parameter is valid only during disk migration between different dedicated block storage clusters. Only cloud_essd (ESSD) is supported.
+	// The new disk category. This parameter is valid only during migration between different dedicated block storage clusters. Currently, only cloud_essd (ESSD) is supported.
 	//
-	// Default value: empty, which indicates that the disk type is not changed.
+	// Default value: empty. An empty value indicates that the disk category is not changed.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type ModifyDiskDeploymentRequest struct {
 	//
 	// d-bp131n0q38u3a4zi****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// Specifies whether to perform a dry run. Valid values:
+	// Specifies whether to only perform a dry run for this request. Valid values:
 	//
-	// - true: performs a dry run without executing the request. The system checks whether required parameters are specified, the request format is valid, service limits are met, and ECS resources are sufficient. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.
+	// - true: sends a dry run request. The system checks whether required parameters are specified, the request format is valid, and business limits and ECS inventory are met. If the dry run fails, the system returns the corresponding error. If the dry run succeeds, the system returns the DryRunOperation error code.
 	//
-	// - false: executes the request. If the request passes the check, a 2xx HTTP status code is returned and the disk is migrated.
+	// - false: sends a normal request. If the request passes the dry run, the system returns a 2XX HTTP status code and directly performs disk migration.
 	//
 	// Default value: false.
 	//
@@ -60,13 +60,13 @@ type ModifyDiskDeploymentRequest struct {
 	DryRun       *bool   `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The new ESSD performance level. This parameter is valid only during disk migration between different dedicated block storage clusters. Valid values:
+	// The new ESSD performance level. This parameter is valid only during migration between different dedicated block storage clusters. Valid values:
 	//
-	// - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
+	// - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.
+	// - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
 	//
-	// Default value: empty, which indicates that the performance level is not changed.
+	// Default value: empty. An empty value indicates that the ESSD performance level is not changed.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type ModifyDiskDeploymentRequest struct {
 	//
 	// - To migrate a disk to a public cloud block storage cluster, you must leave `StorageClusterId` empty.
 	//
-	// Default value: empty, which indicates that the disk is migrated to a public cloud block storage cluster.
+	// Default value: empty. An empty value indicates that the disk is migrated to a public cloud block storage cluster.
 	//
 	// example:
 	//

@@ -48,9 +48,7 @@ type CreateDeploymentSetRequest struct {
 	//
 	// 3
 	Affinity *int64 `json:"Affinity,omitempty" xml:"Affinity,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests.
-	//
-	// The **ClientToken*	- parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -80,23 +78,23 @@ type CreateDeploymentSetRequest struct {
 	//
 	// null
 	Granularity *string `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
-	// The number of groups for the high availability strategy of deployment set groups. Valid values: 1 to 7.
+	// The number of groups for the high availability strategy for deployment set groups. Valid values: 1 to 7.
 	//
 	// Default value: 3.
 	//
-	// > This parameter takes effect only when `Strategy` is set to `AvailabilityGroup`.
+	// > This parameter takes effect only when Strategy is set to AvailabilityGroup.
 	//
 	// example:
 	//
 	// 1
 	GroupCount *int64 `json:"GroupCount,omitempty" xml:"GroupCount,omitempty"`
-	// The emergency plan used when an instance in the deployment set is migrated due to a host failure and there is insufficient instance inventory for dispersion. Valid values:
+	// The emergency response plan when instance inventory is insufficient for distribution after an instance in the deployment set undergoes downtime migration. Valid values:
 	//
 	//
 	//
-	// - CancelMembershipAndStart: Removes the instance from the deployment set and starts the instance immediately after the migration.
+	// - CancelMembershipAndStart: removes the instance from the deployment set and starts the instance immediately after the downtime migration.
 	//
-	// - KeepStopped: Retains the deployment set attributes of the instance and keeps the instance in the stopped state.
+	// - KeepStopped: retains the deployment set attributes of the instance and keeps the instance in the stopped state.
 	//
 	// Default value: CancelMembershipAndStart.
 	//
@@ -118,11 +116,11 @@ type CreateDeploymentSetRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The deployment strategy. Valid values:
 	//
-	// - Availability: high availability strategy
+	// - Availability: the high availability strategy.
 	//
-	// - AvailabilityGroup: high availability strategy for deployment set groups
+	// - AvailabilityGroup: the high availability strategy for deployment set groups.
 	//
-	// - LowLatency: low network latency strategy
+	// - LowLatency: the low network latency strategy.
 	//
 	// Default value: Availability.
 	//
@@ -132,11 +130,11 @@ type CreateDeploymentSetRequest struct {
 	Strategy *string `json:"Strategy,omitempty" xml:"Strategy,omitempty"`
 	// The deployment type. Valid values:
 	//
-	// - host: physical machine
+	// - host: physical machine.
 	//
-	// - sw: vSwitch
+	// - sw: vSwitch.
 	//
-	// - rack: rack
+	// - rack: rack.
 	//
 	// Default value: host.
 	//

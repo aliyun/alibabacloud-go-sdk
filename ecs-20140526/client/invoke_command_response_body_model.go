@@ -16,7 +16,7 @@ type iInvokeCommandResponseBody interface {
 }
 
 type InvokeCommandResponseBody struct {
-	// The command execution ID.
+	// The ID of the command execution.
 	//
 	// example:
 	//

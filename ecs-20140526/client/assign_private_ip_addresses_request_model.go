@@ -72,7 +72,7 @@ type AssignPrivateIpAddressesRequest struct {
 	//
 	// example:
 	//
-	// ["``10.1.**.**``"]
+	// ["`10.1.**.**`"]
 	PrivateIpAddress []*string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty" type:"Repeated"`
 	// The region ID of the Elastic Network Interface (ENI). You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//

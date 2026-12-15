@@ -38,9 +38,9 @@ type DescribeImagePipelinesRequest struct {
 	//
 	// example:
 	//
-	// ip-2ze5tsl5bp6nf2b3****
+	// ["ip-2ze5tsl5bp6nf2b3****"]
 	ImagePipelineId []*string `json:"ImagePipelineId,omitempty" xml:"ImagePipelineId,omitempty" type:"Repeated"`
-	// The maximum number of entries to return per page in a paging query. Valid values: 1 to 500.
+	// The number of entries per page for paging. Valid values: 1 to 500.
 	//
 	// Default value: 50.
 	//
@@ -54,7 +54,7 @@ type DescribeImagePipelinesRequest struct {
 	//
 	// testImagePipeline
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The query token. The value is the `NextToken` parameter value returned by the previous call to this operation. You do not need to specify this parameter for the first call.
+	// The query token. Set the value to the `NextToken` value returned by the previous call to this operation. You do not need to specify this parameter when you call this operation for the first time.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type DescribeImagePipelinesRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest Alibaba Cloud region list.
 	//
 	// This parameter is required.
 	//

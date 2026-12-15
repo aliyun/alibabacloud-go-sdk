@@ -24,17 +24,17 @@ type iCancelSimulatedSystemEventsRequest interface {
 }
 
 type CancelSimulatedSystemEventsRequest struct {
-	// The list of system event IDs. You can specify up to 100 event IDs.
+	// The IDs of the system events. You can specify up to 100 event IDs.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// e-xhskHun1256****
+	// ["e-bp1h****7in2"]
 	EventId      []*string `json:"EventId,omitempty" xml:"EventId,omitempty" type:"Repeated"`
 	OwnerAccount *string   `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64    `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//

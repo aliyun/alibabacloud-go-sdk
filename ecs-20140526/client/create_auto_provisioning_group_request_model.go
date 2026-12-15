@@ -87,7 +87,7 @@ type iCreateAutoProvisioningGroupRequest interface {
 
 type CreateAutoProvisioningGroupRequest struct {
 	LaunchConfiguration *CreateAutoProvisioningGroupRequestLaunchConfiguration `json:"LaunchConfiguration,omitempty" xml:"LaunchConfiguration,omitempty" type:"Struct"`
-	// The name of the auto-provisioning group. The name must be 2 to 128 characters in length. It must start with an uppercase or lowercase letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the auto provisioning group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -95,11 +95,11 @@ type CreateAutoProvisioningGroupRequest struct {
 	AutoProvisioningGroupName *string `json:"AutoProvisioningGroupName,omitempty" xml:"AutoProvisioningGroupName,omitempty"`
 	// The delivery type of the auto provisioning group. Valid values:
 	//
-	// - request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry if the scheduling fails.
+	// - request: one-time asynchronous delivery. The auto provisioning group asynchronously delivers the instance cluster only at startup and does not retry after a scheduling failure.
 	//
-	// - instant: one-time synchronization delivery. The auto provisioning group creates instances in synchronization only at startup and returns the list of successfully created instances and the reasons why the creation failed in the response.
+	// - instant: one-time synchronous delivery. The auto provisioning group synchronously creates instances only at startup and returns the list of successfully created instances and the causes of creation failures in the response.
 	//
-	// - maintain: continuous delivery. The auto provisioning group attempts to deliver the instance cluster at startup, performs monitoring on the real-time capacity, and continues to create ECS instances if the target capacity is not reached.
+	// - maintain: continuous delivery. The auto provisioning group attempts to deliver the instance cluster at startup, monitors the real-time capacity, and continues to create ECS instances if the target capacity is not reached.
 	//
 	// Default value: maintain.
 	//
@@ -109,7 +109,7 @@ type CreateAutoProvisioningGroupRequest struct {
 	AutoProvisioningGroupType *string `json:"AutoProvisioningGroupType,omitempty" xml:"AutoProvisioningGroupType,omitempty"`
 	// The configuration options when AutoProvisioningGroupType is set to candidate.
 	CandidateOptions *CreateAutoProvisioningGroupRequestCandidateOptions `json:"CandidateOptions,omitempty" xml:"CandidateOptions,omitempty" type:"Struct"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that the token is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -135,11 +135,11 @@ type CreateAutoProvisioningGroupRequest struct {
 	//
 	// testDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to release the instances that are removed during a scale-down event when the real-time capacity of the auto provisioning group exceeds the target capacity and trigger a scale-down. Valid values:
+	// Specifies whether to release the instances that are removed during scale-in when the real-time capacity of the auto provisioning group exceeds the target capacity and triggers scale-in. Valid values:
 	//
-	// - termination: releases the instances.
+	// - termination: releases the instances that are removed during scale-in.
 	//
-	// - no-termination: only removes the instances from the auto provisioning group.
+	// - no-termination: only removes the instances from the auto provisioning group during scale-in.
 	//
 	// Default value: no-termination.
 	//
@@ -147,7 +147,18 @@ type CreateAutoProvisioningGroupRequest struct {
 	//
 	// termination
 	ExcessCapacityTerminationPolicy *string `json:"ExcessCapacityTerminationPolicy,omitempty" xml:"ExcessCapacityTerminationPolicy,omitempty"`
-	ExecutionMode                   *string `json:"ExecutionMode,omitempty" xml:"ExecutionMode,omitempty"`
+	// The execution mode of auto provisioning. Valid values:
+	//
+	// - None: Not specified. Normal scaling is performed.
+	//
+	// - PlanOnly: Scaling is not triggered. Only elastic planning is executed, and the planning results are returned in the response, including information such as instance types, zone IDs, billing methods, and the number of instances to be created.
+	//
+	// 	Notice: This parameter is supported only for the instant type, and the total capacity TotalTargetCapacity must be less than or equal to 100.</notice>
+	//
+	// example:
+	//
+	// None
+	ExecutionMode *string `json:"ExecutionMode,omitempty" xml:"ExecutionMode,omitempty"`
 	// > This parameter is in invitational preview and is not available.
 	//
 	// example:
@@ -156,13 +167,13 @@ type CreateAutoProvisioningGroupRequest struct {
 	HibernationOptionsConfigured *bool `json:"HibernationOptionsConfigured,omitempty" xml:"HibernationOptionsConfigured,omitempty"`
 	// The extended launch templates.
 	LaunchTemplateConfig []*CreateAutoProvisioningGroupRequestLaunchTemplateConfig `json:"LaunchTemplateConfig,omitempty" xml:"LaunchTemplateConfig,omitempty" type:"Repeated"`
-	// The ID of the instance launch template associated with the auto provisioning group. You can invoke the [DescribeLaunchTemplates](https://help.aliyun.com/document_detail/73759.html) operation to query active instance launch templates. If you specify both a launch template and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.
+	// The ID of the launch template associated with the auto provisioning group. You can call the [DescribeLaunchTemplates](https://help.aliyun.com/document_detail/73759.html) operation to query active launch templates. If you specify both a launch template and launch configuration information (`LaunchConfiguration.*`), the launch template is preferentially used.
 	//
 	// example:
 	//
 	// lt-bp1fgzds4bdogu03****
 	LaunchTemplateId *string `json:"LaunchTemplateId,omitempty" xml:"LaunchTemplateId,omitempty"`
-	// The version of the instance launch template associated with the auto provisioning group. You can invoke the [DescribeLaunchTemplateVersions](https://help.aliyun.com/document_detail/73761.html) operation to query active instance launch template versions.
+	// The version of the launch template associated with the auto provisioning group. You can call the [DescribeLaunchTemplateVersions](https://help.aliyun.com/document_detail/73761.html) operation to query active launch template versions.
 	//
 	// Default value: the default version of the launch template.
 	//
@@ -172,7 +183,7 @@ type CreateAutoProvisioningGroupRequest struct {
 	LaunchTemplateVersion *string `json:"LaunchTemplateVersion,omitempty" xml:"LaunchTemplateVersion,omitempty"`
 	// The maximum price of spot instances in the auto provisioning group.
 	//
-	// > If both MaxSpotPrice and LaunchTemplateConfig.N.MaxPrice are Settings, the lower value is used.
+	// > If both MaxSpotPrice and LaunchTemplateConfig.N.MaxPrice are specified, the lower value prevails.
 	//
 	// example:
 	//
@@ -180,13 +191,13 @@ type CreateAutoProvisioningGroupRequest struct {
 	MaxSpotPrice *float32 `json:"MaxSpotPrice,omitempty" xml:"MaxSpotPrice,omitempty"`
 	// The minimum target capacity of the auto provisioning group. Valid values: positive integers.
 	//
-	// When you specify this parameter, take note of the following items:
+	// Note the following when you configure this parameter:
 	//
 	// - This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).
 	//
 	// - If the instance inventory in the current region is less than the value of this parameter, the API call fails and no instances are created.
 	//
-	// - If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other specified parameters.
+	// - If the instance inventory in the current region is greater than the value of this parameter, instances are created based on the values of other configured parameters.
 	//
 	// example:
 	//
@@ -194,11 +205,11 @@ type CreateAutoProvisioningGroupRequest struct {
 	MinTargetCapacity *string `json:"MinTargetCapacity,omitempty" xml:"MinTargetCapacity,omitempty"`
 	OwnerAccount      *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId           *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The strategy for creating pay-as-you-go instances. Valid values:
+	// The policy for creating pay-as-you-go instances. Valid values:
 	//
-	// - lowest-price: the cost optimization strategy. The instance type with the lowest price is selected.
+	// - lowest-price: cost optimization policy. Selects the instance type with the lowest price.
 	//
-	// - prioritized: the priority-based strategy. Instances are created based on the priorities specified by LaunchTemplateConfig.N.Priority.
+	// - prioritized: priority policy. Creates instances based on the priority specified by LaunchTemplateConfig.N.Priority.
 	//
 	// Default value: lowest-price.
 	//
@@ -206,7 +217,7 @@ type CreateAutoProvisioningGroupRequest struct {
 	//
 	// prioritized
 	PayAsYouGoAllocationStrategy *string `json:"PayAsYouGoAllocationStrategy,omitempty" xml:"PayAsYouGoAllocationStrategy,omitempty"`
-	// The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: an integer less than or equal to the parameter value of TotalTargetCapacity.
+	// The target capacity of pay-as-you-go instances in the auto provisioning group. Valid values: less than or equal to the value of TotalTargetCapacity.
 	//
 	// example:
 	//
@@ -214,7 +225,7 @@ type CreateAutoProvisioningGroupRequest struct {
 	PayAsYouGoTargetCapacity *string `json:"PayAsYouGoTargetCapacity,omitempty" xml:"PayAsYouGoTargetCapacity,omitempty"`
 	// The detailed capacity configurations for subscription instances.
 	PrePaidOptions *CreateAutoProvisioningGroupRequestPrePaidOptions `json:"PrePaidOptions,omitempty" xml:"PrePaidOptions,omitempty" type:"Struct"`
-	// The region ID of the auto provisioning group. You can invoke the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+	// The ID of the region where the auto provisioning group resides. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -230,19 +241,19 @@ type CreateAutoProvisioningGroupRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The resource pool policy used when creating instances. When you specify this parameter, take note of the following items:
+	// The resource pool policy used when creating instances. Note the following when you configure this parameter:
 	//
 	// - This parameter takes effect only when you create pay-as-you-go instances.
 	//
 	// - This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).
 	ResourcePoolOptions *CreateAutoProvisioningGroupRequestResourcePoolOptions `json:"ResourcePoolOptions,omitempty" xml:"ResourcePoolOptions,omitempty" type:"Struct"`
-	// The strategy for creating spot instances. Valid values:
+	// The policy for creating spot instances. Valid values:
 	//
-	// - lowest-price: the cost optimization strategy. The instance type with the lowest price is selected.
+	// - lowest-price: cost optimization policy. Selects the instance type with the lowest price.
 	//
-	// - diversified: the balanced zone distribution strategy. Instances are created in the zones specified by the extended launch template and evenly distributed across the zones.
+	// - diversified: zone distribution balancing policy. Creates instances in the zones specified by the extended launch template and evenly distributes them across the zones.
 	//
-	// - capacity-optimized: the capacity optimization distribution strategy. The optimal instance type and zone are selected based on inventory availability.
+	// - capacity-optimized: capacity optimization policy. Selects the optimal instance type and zone for creation based on inventory.
 	//
 	// Default value: lowest-price.
 	//
@@ -250,11 +261,11 @@ type CreateAutoProvisioningGroupRequest struct {
 	//
 	// diversified
 	SpotAllocationStrategy *string `json:"SpotAllocationStrategy,omitempty" xml:"SpotAllocationStrategy,omitempty"`
-	// The behavior of spot instances when they are interrupted. Valid values:
+	// The behavior when a spot instance is interrupted. Valid values:
 	//
-	// - stop: stops the instances.
+	// - stop: stops the instance.
 	//
-	// - terminate: releases the instances.
+	// - terminate: releases the instance.
 	//
 	// Default value: terminate.
 	//
@@ -262,15 +273,15 @@ type CreateAutoProvisioningGroupRequest struct {
 	//
 	// terminate
 	SpotInstanceInterruptionBehavior *string `json:"SpotInstanceInterruptionBehavior,omitempty" xml:"SpotInstanceInterruptionBehavior,omitempty"`
-	// The number of instance types with the lowest price that are selected by the auto provisioning group to create instances. This parameter takes effect only when SpotAllocationStrategy is set to lowest-price.
+	// Takes effect when SpotAllocationStrategy is set to lowest-price. Specifies the number of instance types with the lowest prices that the auto provisioning group selects to create instances.
 	//
-	// Valid values: an integer less than the value of N in LaunchTemplateConfig.N.
+	// Valid values: less than the value of N in LaunchTemplateConfig.N.
 	//
 	// example:
 	//
 	// 2
 	SpotInstancePoolsToUseCount *int32 `json:"SpotInstancePoolsToUseCount,omitempty" xml:"SpotInstancePoolsToUseCount,omitempty"`
-	// The target capacity of spot instances in the auto provisioning group. Valid values: an integer less than or equal to the parameter value of TotalTargetCapacity.
+	// The target capacity of spot instances in the auto provisioning group. Valid values: less than or equal to the value of TotalTargetCapacity.
 	//
 	// example:
 	//
@@ -314,25 +325,21 @@ type CreateAutoProvisioningGroupRequest struct {
 	//
 	// 60
 	TotalTargetCapacity *string `json:"TotalTargetCapacity,omitempty" xml:"TotalTargetCapacity,omitempty"`
-	// The time when the auto provisioning group starts. This parameter and ValidUntil determine the validity period.
+	// The start time of the auto provisioning group. This parameter and ValidUntil determine the validity period.
 	//
-	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// Default value: the UNIX timestamp when the API operation takes effect.
-	//
-	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
 	// 2019-04-01T15:10:20Z
 	ValidFrom *string `json:"ValidFrom,omitempty" xml:"ValidFrom,omitempty"`
-	// The time when the auto provisioning group expires. This parameter and ValidFrom determine the validity period.
+	// The expiration time of the auto provisioning group. This parameter and ValidFrom determine the validity period.
 	//
-	// Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// Default value: 2099-12-31T23:59:59Z.
-	//
-	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
@@ -744,13 +751,15 @@ func (s *CreateAutoProvisioningGroupRequest) Validate() error {
 type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	// > This parameter is in invitational preview and is not supported.
 	Arn []*CreateAutoProvisioningGroupRequestLaunchConfigurationArn `json:"Arn,omitempty" xml:"Arn,omitempty" type:"Repeated"`
-	// The automatic release time of the pay-as-you-go instance. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+	// The automatic release time of the pay-as-you-go instance. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
-	// - If the value of seconds (ss) is not 00, the release time is automatically rounded down to the current minute (mm).
+	// - If the value of the seconds (ss) is not 00, the time is automatically rounded down to the current minute (mm).
 	//
-	// - The earliest release time is half an hour after the current time.
+	// - The release time must be at least 30 minutes later than the current time.
 	//
-	// - The latest release time cannot be more than three years after the current time.
+	// - The release time cannot be more than three years later than the current time.
+	//
+	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
@@ -758,19 +767,19 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	AutoReleaseTime *string `json:"AutoReleaseTime,omitempty" xml:"AutoReleaseTime,omitempty"`
 	// The running mode of the burstable instance. Valid values:
 	//
-	// - Standard: standard mode. For more information about instance performance, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - Standard: standard mode. For more information about instance performance, see the "Standard mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
 	//
-	// - Unlimited: unlimited mode. For more information about instance performance, see the "Unlimited mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - Unlimited: unlimited mode. For more information about instance performance, see the "Unlimited mode" section in [What are burstable instances?](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// Default value: null.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// Standard
 	CreditSpecification *string `json:"CreditSpecification,omitempty" xml:"CreditSpecification,omitempty"`
-	// The extended list of disk configurations for the launch template.
+	// The list of extended launch template disk configurations.
 	DataDisk []*CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk `json:"DataDisk,omitempty" xml:"DataDisk,omitempty" type:"Repeated"`
 	// The ID of the deployment set.
 	//
@@ -780,15 +789,15 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	DeploymentSetId *string `json:"DeploymentSetId,omitempty" xml:"DeploymentSetId,omitempty"`
 	// The hostname of the instance. Limits:
 	//
-	// - The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
+	// - Periods (.) and hyphens (-) cannot be used as the first or last characters and cannot be used consecutively.
 	//
-	// - For Windows instances: The hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain letters, digits, and hyphens (-).
+	// - Windows instances: The hostname must be 2 to 15 characters in length. Periods (.) are not supported, and the hostname cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
-	// - For other instances such as Linux instances: The hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The string between two consecutive periods is a segment, which can contain letters, digits, and hyphens (-).
+	// - Other instances such as Linux instances: The hostname must be 2 to 64 characters in length. Multiple periods (.) are supported. The characters between two periods form a segment, and each segment can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
 	// - You cannot specify both LaunchConfiguration.HostName and LaunchConfiguration.HostNames.N at the same time. Otherwise, an error is returned.
 	//
-	// - If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// - If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -800,9 +809,9 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// - N indicates the number of instances. Valid values of N: 1 to 1000. The value of N must be the same as the value of the TotalTargetCapacity parameter.
 	//
-	// - Periods (.) and hyphens (-) cannot be used as the first or last characters and cannot be used consecutively.
+	// - The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
 	//
-	// - If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// - When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -814,25 +823,25 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// hangzhou-daily-update
 	ImageFamily *string `json:"ImageFamily,omitempty" xml:"ImageFamily,omitempty"`
-	// The image ID. The image used to create the instance. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query available images. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// The ID of the image. The image resource selected when the instance is started. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query available image resources. If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// m-bp1g7004ksh0oeuc****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// Instance_Description
 	InstanceDescription *string `json:"InstanceDescription,omitempty" xml:"InstanceDescription,omitempty"`
-	// The name of the instance. The name must be 2 to 128 characters in length. It must start with an uppercase or lowercase letter or a Chinese character and cannot start with `http://` or `https://`. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
+	// The instance name. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
 	//
-	// Default value: the `InstanceId` of the instance.
+	// Default value: the InstanceId of the instance.
 	//
-	// When you create multiple ECS instances, you can specify sequential instance names in batches. For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+	// When you create multiple ECS instances, you can batch specify sequential instance names. For more information, see [Batch specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
 	//
-	// If you specify both a launch template and launch configurations, the launch template takes precedence.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -844,9 +853,9 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// - PayByTraffic: pay-by-traffic.
 	//
-	// > In pay-by-traffic mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.
+	// > In pay-by-traffic mode, the peak inbound and outbound bandwidths are upper limits and not guaranteed service metrics. During resource contention, the peak bandwidths may be limited. If your business requires guaranteed bandwidth, use the pay-by-bandwidth mode.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -858,7 +867,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// - When the outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of LaunchConfiguration.InternetMaxBandwidthOut. Default value: the value of LaunchConfiguration.InternetMaxBandwidthOut.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -868,7 +877,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// Default value: 0.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -876,61 +885,61 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
 	// Specifies whether the instance is an I/O optimized instance. Valid values:
 	//
-	// - none: The instance is not I/O optimization.
+	// - none: non-I/O optimization.
 	//
-	// - optimized: The instance is I/O optimization.
+	// - optimized: I/O optimization.
 	//
 	// The default value is none for retired instance types and optimized for other instance types.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// optimized
 	IoOptimized *string `json:"IoOptimized,omitempty" xml:"IoOptimized,omitempty"`
-	// The name of the SSH key pair.
+	// The name of the key pair.
 	//
-	// - For Windows instances, this parameter is ignored and is empty by default.
+	// - For Windows instances, this parameter is ignored. Default value: null.
 	//
 	// - For Linux instances, password logon is disabled by default.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// KeyPair_Name
 	KeyPairName *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
-	// The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The special characters can be:
+	// The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include:
 	//
-	// ``()`~!@#$%^&*-_+=|{}`[]`:;\\"<>,.?/``
+	// ``()`~!@#$%^&*-_+=|{}`[]`:;\"<>,.?/``
 	//
 	// For Windows instances, the password cannot start with a forward slash (/).
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// EcsV587!
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// Specifies whether to use the password preset in the image. Valid values:
+	// Specifies whether to use the preset password of the image. Valid values:
 	//
 	// - true: uses the preset password.
 	//
 	// - false: does not use the preset password.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// true
 	PasswordInherit *bool `json:"PasswordInherit,omitempty" xml:"PasswordInherit,omitempty"`
-	// The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created. If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// RAM_Name
 	RamRoleName *string `json:"RamRoleName,omitempty" xml:"RamRoleName,omitempty"`
-	// The ID of the enterprise resource group to which the instance belongs. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// The ID of the enterprise resource group to which the instance belongs. If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -938,11 +947,11 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// Specifies whether to enable security hardening. Valid values:
 	//
-	// - Active: enables security hardening. This value is applicable only to public images.
+	// - Active: enables security hardening. This value takes effect only for public images.
 	//
-	// - Deactive: disables security hardening. This value is applicable to all image types.
+	// - Deactive: disables security hardening. This value takes effect for all image types.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -956,7 +965,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	// The list of security groups to which the instance belongs.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The system disk configuration of the instance. If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// The system disk configuration of the instance. When both the launch template and launch configurations are specified, the launch template takes precedence.
 	SystemDisk *CreateAutoProvisioningGroupRequestLaunchConfigurationSystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
 	// The category of the system disk. Valid values:
 	//
@@ -968,9 +977,9 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// - cloud: basic disk.
 	//
-	// The default value is cloud for retired instance types that are not I/O optimization instances, and cloud_efficiency for other instance types.
+	// The default value is cloud for retired instance types that do not support I/O optimization, and cloud_efficiency for other instance types.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -978,35 +987,35 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	SystemDiskCategory *string `json:"SystemDiskCategory,omitempty" xml:"SystemDiskCategory,omitempty"`
 	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// SystemDisk_Description
 	SystemDiskDescription *string `json:"SystemDiskDescription,omitempty" xml:"SystemDiskDescription,omitempty"`
-	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).
+	// The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).
 	//
-	// Default value: empty.
+	// Default value: null.
 	//
-	// If both a launch template and launch configurations are specified, the launch template takes precedence.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// cloud_ssdSystem
 	SystemDiskName *string `json:"SystemDiskName,omitempty" xml:"SystemDiskName,omitempty"`
-	// Settings for the performance level of the enterprise SSD used as the system disk. Valid values:
+	// Settings for the performance level of the enterprise SSD when it is used as the system disk. Valid values:
 	//
-	// - PL0 (default): A single enterprise SSD can deliver up to 10,000 random read/write IOPS.
+	// - PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1: A single enterprise SSD can deliver up to 50,000 random read/write IOPS.
+	// - PL1 (default): A single enterprise SSD can deliver up to 50,000 random read/write IOPS.
 	//
 	// - PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.
 	//
 	// - PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// For more information about how to select a standard SSD performance level, see [standard SSD](https://help.aliyun.com/document_detail/122389.html).
+	// For more information about how to select the performance level of an enterprise SSD, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
@@ -1016,25 +1025,25 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// Default value: max{40, the size of the image specified by LaunchConfiguration.ImageId}.
 	//
-	// If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// 40
 	SystemDiskSize *int32 `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
-	// The extended list of tags for the launch template.
+	// The list of extended launch template tags.
 	Tag []*CreateAutoProvisioningGroupRequestLaunchConfigurationTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// Instance user data of the instance. Instance user data must be encoded in Base64. The maximum size of the raw data is 32 KB. If you specify both a launch template and launch configurations, the system preferentially uses the launch template.
+	// The instance user data. The data must be encoded in Base64. The maximum size of the raw data is 32 KB. If you specify both a launch template and launch configuration information, the launch template is preferentially used.
 	//
 	// example:
 	//
 	// ZWNobyBoZWxsbyBlY3Mh
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// Specifies whether to enable auto-renewal. This parameter takes effect when you create subscription instances. Valid values:
+	// Specifies whether to enable auto-renewal. This parameter takes effect when you create a subscription instance. Valid values:
 	//
 	// - true: Auto-renewal is enabled.
 	//
-	// - false (default): Auto-renewal is disabled.
+	// - false: Auto-renewal is disabled. This is the default value.
 	//
 	// example:
 	//
@@ -1064,11 +1073,11 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	CpuOptions *CreateAutoProvisioningGroupRequestLaunchConfigurationCpuOptions `json:"CpuOptions,omitempty" xml:"CpuOptions,omitempty" type:"Struct"`
 	// The image properties.
 	//
-	// When you specify this parameter, take note of the following items:
+	// Note the following when you configure this parameter:
 	//
 	// - This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).
 	ImageOptions *CreateAutoProvisioningGroupRequestLaunchConfigurationImageOptions `json:"ImageOptions,omitempty" xml:"ImageOptions,omitempty" type:"Struct"`
-	// The subscription period of the resource. The unit is specified by PeriodUnit. This parameter is required and takes effect only when you create subscription instances. Valid values:
+	// The subscription period of the resource. The unit is specified by PeriodUnit. This parameter is required and takes effect only when you create a subscription instance. Valid values:
 	//
 	// <props="china">
 	//
@@ -1086,17 +1095,17 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The billing unit for subscription. Valid values:
+	// The unit of the billing period for subscription billing methods. Valid values:
 	//
 	// <props="china">
 	//
 	// - Week.
 	//
-	// - Month (default).
+	// - Month. This is the default value.
 	//
 	//
 	//
-	// <props="intl">Month (default).
+	// <props="intl">Month. This is the default value.
 	//
 	// example:
 	//
@@ -1108,13 +1117,13 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	SecurityOptions *CreateAutoProvisioningGroupRequestLaunchConfigurationSecurityOptions `json:"SecurityOptions,omitempty" xml:"SecurityOptions,omitempty" type:"Struct"`
 	// The protection period of the spot instance. Unit: hours. Default value: 1. Valid values:
 	//
-	// - 1: Alibaba Cloud guarantees that no automatic release occurs within 1 hour after the instance is created. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
+	// - 1: Alibaba Cloud guarantees that the instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
 	//
-	// - 0: Alibaba Cloud does not guarantee that the instance runs for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
+	// - 0: Alibaba Cloud does not guarantee that the instance is retained for 1 hour after it is created. The system automatically compares your bid with the marketplace price and checks resource inventory to determine whether to retain or revoke the instance.
 	//
-	// Alibaba Cloud sends you a notification through an ECS system event 5 minutes before the instance is revoked. Spot instances use billing by the second. We recommend that you select an appropriate protection period based on the execution duration of your tasks.
+	// Alibaba Cloud sends you a notification by using an ECS system event 5 minutes before the instance is revoked. Spot instances are billed by the second. We recommend that you select an appropriate protection period based on the time required to execute your specific task.
 	//
-	// When you configure the settings for this parameter, take note of the following items:
+	// Note the following when you configure the settings for this parameter:
 	//
 	// - This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).
 	//
@@ -1126,13 +1135,13 @@ type CreateAutoProvisioningGroupRequestLaunchConfiguration struct {
 	//
 	// - Terminate: The instance is released.
 	//
-	// - Stop: The instance enters economical mode.
+	// - Stop: The instance enters the economical mode.
 	//
-	// For more information about economical mode, see [economical mode](https://help.aliyun.com/document_detail/63353.html).
+	// For more information about the economical mode, see [Economical mode](https://help.aliyun.com/document_detail/63353.html).
 	//
 	// Default value: Terminate.
 	//
-	// When you configure the settings for this parameter, take note of the following items:
+	// Note the following when you configure the settings for this parameter:
 	//
 	// - This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).
 	//
@@ -1638,7 +1647,7 @@ func (s *CreateAutoProvisioningGroupRequestLaunchConfigurationArn) Validate() er
 type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	// The ID of the automatic snapshot policy applied to the data disk.
 	//
-	// When you specify this parameter, take note of the following items:
+	// Note the following when you configure this parameter:
 	//
 	// - This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).
 	//
@@ -1668,9 +1677,9 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	//
 	// - cloud: basic disk.
 	//
-	// For an I/O optimized instance, the default value is cloud_efficiency. For a non-I/O optimized instance, the default value is cloud.
+	// For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -1684,19 +1693,19 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	//
 	// Default value: true.
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
 	// true
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://. If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
 	// DataDisk_Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The mount point of the data disk. If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// The mount point of the data disk. When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -1704,9 +1713,9 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
 	// The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).
 	//
-	// Default value: null.
+	// Default value: empty.
 	//
-	// If both a launch template and a launch configuration are specified, the launch template takes precedence.
+	// If both a launch template and launch configuration are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -1726,7 +1735,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	//
 	// Default value: false.
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -1738,27 +1747,28 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KmsKeyId *string `json:"KmsKeyId,omitempty" xml:"KmsKeyId,omitempty"`
-	// The performance level settings of the ESSD when it is used as a data disk. The value of N must be the same as the value of N in LaunchConfiguration.DataDisk.N.Category. Valid values:
+	// When you create an enterprise SSD for use as a data disk, configure the settings for the performance level of the disk. The value of N must be the same as the value of N in LaunchConfiguration.DataDisk.N.Category. Valid values:
 	//
-	// - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+	// - PL0: A single enterprise SSD can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1 (default): A single disk can deliver up to 50,000 random read/write IOPS.
+	// - PL1: A single enterprise SSD can deliver up to 50,000 random read/write IOPS. This is the default value.
 	//
-	// - PL2: A single disk can deliver up to 100,000 random read/write IOPS.
+	// - PL2: A single enterprise SSD can deliver up to 100,000 random read/write IOPS.
 	//
-	// - PL3: A single disk can deliver up to 1,000,000 random read/write IOPS.
+	// - PL3: A single enterprise SSD can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// For more information about how to select the performance level of an ESSD, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+	// For more information about how to select the performance level of an enterprise SSD, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
 	// PL1
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// The number of provisioned read/write IOPS for the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Disk capacity - Baseline performance}.
+	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.
 	//
-	// Baseline performance = min{1,800 + 50 × Disk capacity, 50,000}.
+	// Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
+	//
 	//
 	// > This parameter is supported only when the DiskCategory parameter is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
@@ -1772,7 +1782,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	//
 	// - cloud_ssd: 20 to 32768.
 	//
-	// - cloud_essd: The valid values are subject to the value of LaunchConfiguration.DataDisk.N.PerformanceLevel.
+	// - cloud_essd: The valid values vary based on the value of LaunchConfiguration.DataDisk.N.PerformanceLevel.
 	//
 	//     - PL0: 40 to 32768.
 	//
@@ -1786,7 +1796,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	//
 	// > The value of this parameter must be greater than or equal to the size of the snapshot specified by the LaunchConfiguration.DataDisk.N.SnapshotId parameter.
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -1796,7 +1806,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk struct {
 	//
 	// If this parameter is specified, the LaunchConfiguration.DataDisk.N.Size parameter is ignored, and the size of the created disk is equal to the size of the specified snapshot. You cannot use snapshots that were created on or before July 15, 2013. Otherwise, the request is rejected and an error is returned.
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -1945,7 +1955,7 @@ func (s *CreateAutoProvisioningGroupRequestLaunchConfigurationDataDisk) Validate
 type CreateAutoProvisioningGroupRequestLaunchConfigurationSystemDisk struct {
 	// The ID of the automatic snapshot policy applied to the system disk.
 	//
-	// When you specify this parameter, take note of the following items:
+	// Note the following when you configure this parameter:
 	//
 	// - This parameter takes effect only when you create an auto provisioning group of the one-time synchronous delivery type (AutoProvisioningGroupType=instant).
 	//
@@ -1973,7 +1983,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationSystemDisk struct {
 	//
 	// Default value: aes-256.
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// > This parameter is not available.
 	//
@@ -1989,7 +1999,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationSystemDisk struct {
 	//
 	// Default value: false.
 	//
-	// If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -2003,9 +2013,9 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationSystemDisk struct {
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The number of provisioned read/write IOPS for the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Disk capacity - Baseline performance}.
+	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50,000, 1000 × Capacity - Baseline performance}.
 	//
-	// Baseline performance = min{1,800 + 50 × Disk capacity, 50,000}.
+	// Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
 	//
 	// > This parameter is supported only when the SystemDisk.Category parameter is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html).
 	//
@@ -2082,13 +2092,13 @@ func (s *CreateAutoProvisioningGroupRequestLaunchConfigurationSystemDisk) Valida
 }
 
 type CreateAutoProvisioningGroupRequestLaunchConfigurationTag struct {
-	// The tag key of the instance. Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://. If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// The tag key of the instance. Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the instance. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with acs:, and cannot contain http:// or https://. If both the launch template and the launch configurations are specified, the launch template takes precedence.
+	// The tag value of the instance. Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot start with acs:. It cannot contain http:// or https://. When both the launch template and launch configurations are specified, the launch template takes precedence.
 	//
 	// example:
 	//
@@ -2141,7 +2151,7 @@ type CreateAutoProvisioningGroupRequestLaunchConfigurationCpuOptions struct {
 	//
 	// Only specific instance types support the configuration of the number of threads per core.
 	//
-	// For the valid values and default value, see [Customize CPU options](https://www.alibabacloud.com/help/en/ecs/user-guide/specify-and-view-cpu-options).
+	// Valid values and default value: For more information, see [Customize CPU options](https://www.alibabacloud.com/help/en/ecs/user-guide/specify-and-view-cpu-options).
 	//
 	// example:
 	//
@@ -2180,7 +2190,7 @@ func (s *CreateAutoProvisioningGroupRequestLaunchConfigurationCpuOptions) Valida
 }
 
 type CreateAutoProvisioningGroupRequestLaunchConfigurationImageOptions struct {
-	// Specifies whether the instance that uses this image supports logons by using the ecs-user user. Valid values:
+	// Specifies whether the instance that uses this image supports logons by using the ecs-user account. Valid values:
 	//
 	// - true: yes.
 	//
@@ -2289,9 +2299,9 @@ func (s *CreateAutoProvisioningGroupRequestLaunchConfigurationSecurityOptions) V
 }
 
 type CreateAutoProvisioningGroupRequestCandidateOptions struct {
-	// Specifies whether to only evaluate the success rate of delivering the target capacity by using candidate instance types in the current request. If this parameter is set to true, no scale-out is performed. The system only evaluates the delivery success rate and returns the result in the LaunchResult.CandidateEvaluateLevel response parameter. Default value: false.
+	// Specifies whether to only evaluate the success rate of candidate delivery for the target capacity in the current request. If this parameter is set to true, no scale-out is performed. The system only evaluates the delivery success rate and returns the result in the LaunchResult.CandidateEvaluateLevel field of the response. Default value: false.
 	Evaluate *bool `json:"Evaluate,omitempty" xml:"Evaluate,omitempty"`
-	// The timeout period for the auto provisioning group to scale out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.
+	// The timeout period for the auto provisioning group to attempt to scale out instances to the target capacity. After the timeout period expires, no further scale-out attempts are made. Unit: minutes.
 	//
 	// example:
 	//
@@ -2330,7 +2340,7 @@ func (s *CreateAutoProvisioningGroupRequestCandidateOptions) Validate() error {
 }
 
 type CreateAutoProvisioningGroupRequestDataDiskConfig struct {
-	// The data disk category of the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:
+	// The data disk type of the instance. You can specify multiple candidate disk types by using this parameter. The specified order determines the priority of the disk types. If a specified disk type is not active, the system automatically switches to the next active disk type. Valid values:
 	//
 	// -   cloud_efficiency: ultra disk.
 	//
@@ -2368,11 +2378,11 @@ func (s *CreateAutoProvisioningGroupRequestDataDiskConfig) Validate() error {
 }
 
 type CreateAutoProvisioningGroupRequestLaunchTemplateConfig struct {
-	// The list of architecture types for the instance types.
+	// The list of architecture types to which the instance types belong.
 	Architectures []*string `json:"Architectures,omitempty" xml:"Architectures,omitempty" type:"Repeated"`
 	// Specifies whether the instance type is a burstable instance type. Valid values:
 	//
-	// - Exclude: excludes burstable instance types.
+	// - Exclude: does not include burstable instance types.
 	//
 	// - Include: includes burstable instance types.
 	//
@@ -2386,9 +2396,9 @@ type CreateAutoProvisioningGroupRequestLaunchTemplateConfig struct {
 	BurstablePerformance *string `json:"BurstablePerformance,omitempty" xml:"BurstablePerformance,omitempty"`
 	// The list of vCPU counts for the instance types.
 	Cores []*int32 `json:"Cores,omitempty" xml:"Cores,omitempty" type:"Repeated"`
-	// The list of instance types to exclude.
+	// The list of instance types to be excluded.
 	ExcludedInstanceTypes []*string `json:"ExcludedInstanceTypes,omitempty" xml:"ExcludedInstanceTypes,omitempty" type:"Repeated"`
-	// The image ID. You can use this parameter to specify the image used by the current resource pool. If this parameter is not specified, the image specified by LaunchConfiguration.ImageId or in the launch template is used by default. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query available images.
+	// The ID of the image. You can use this parameter to specify the image used by the current resource pool. If this parameter is not specified, the image specified by LaunchConfiguration.ImageId or in the launch template is used by default. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query available image resources.
 	//
 	// Note: This parameter is supported only when AutoProvisioningGroupType is set to instant.
 	//
@@ -2396,13 +2406,13 @@ type CreateAutoProvisioningGroupRequestLaunchTemplateConfig struct {
 	//
 	// aliyun_3_x64_20G_alibase_20210425.vhd
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The level of the instance family. This parameter is used to filter instance types that meet the requirements. Valid values:
+	// The level of the instance family, which is used to filter the instance types that meet the requirements. Valid values:
 	//
-	// - EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but do not guarantee stable computing performance. They are suitable for scenarios with low CPU utilization. For more information, see [Shared instance families](https://help.aliyun.com/document_detail/108489.html).
+	// - EntryLevel: entry-level, which refers to shared instance types. These instance types are more cost-effective but do not guarantee stable computing performance. They are suitable for business scenarios with low CPU utilization. For more information, see [Shared instance families](https://help.aliyun.com/document_detail/108489.html).
 	//
-	// - EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for scenarios that require high stability. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
+	// - EnterpriseLevel: enterprise-level. These instance types provide stable performance and dedicated resources, and are suitable for business scenarios that require high stability. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
-	// - CreditEntryLevel: credit entry-level, which refers to burstable instances. These instance types use CPU credits to ensure computing performance and are suitable for scenarios with low CPU utilization but occasional CPU usage spikes. For more information, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - CreditEntryLevel: credit entry-level, which refers to burstable instances. These instances use CPU credits to ensure computing performance and are suitable for scenarios where CPU utilization is usually low but occasionally bursts. For more information, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// Valid values of N: 1 to 10.
 	//
@@ -2410,13 +2420,13 @@ type CreateAutoProvisioningGroupRequestLaunchTemplateConfig struct {
 	//
 	// EnterpriseLevel
 	InstanceFamilyLevel *string `json:"InstanceFamilyLevel,omitempty" xml:"InstanceFamilyLevel,omitempty"`
-	// The instance type specified in the extension launch template. Valid values of N: 1 to 20. For more information about valid instance family, see [Instance family](https://help.aliyun.com/document_detail/25378.html).
+	// The instance type corresponding to the extended launch template. Valid values of N: 1 to 20. For valid values of this parameter, see [Instance families](https://help.aliyun.com/document_detail/25378.html).
 	//
 	// example:
 	//
 	// ecs.g5.large
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The maximum price of spot instances in the extended launch template.
+	// The maximum price of the spot instance in the extended launch template.
 	//
 	// > After LaunchTemplateConfig is specified, LaunchTemplateConfig.N.MaxPrice is required.
 	//
@@ -2428,7 +2438,7 @@ type CreateAutoProvisioningGroupRequestLaunchTemplateConfig struct {
 	//
 	// example:
 	//
-	// false
+	// 1
 	MaxQuantity *int32 `json:"MaxQuantity,omitempty" xml:"MaxQuantity,omitempty"`
 	// The list of memory sizes for the instance types.
 	Memories []*float32 `json:"Memories,omitempty" xml:"Memories,omitempty" type:"Repeated"`
@@ -2450,9 +2460,9 @@ type CreateAutoProvisioningGroupRequestLaunchTemplateConfig struct {
 	//
 	// You can determine the weight based on the computing power of the specified instance type and the minimum computing power of a single node in the cluster. For example, if the minimum computing power of a single node is 8 vCPUs and 60 GiB of memory:
 	//
-	// - You can set the weight to 1 for an instance type that provides 8 vCPUs and 60 GiB of memory.
+	// - You can set the weight to 1 for an instance type with 8 vCPUs and 60 GiB of memory.
 	//
-	// - You can set the weight to 2 for an instance type that provides 16 vCPUs and 120 GiB of memory.
+	// - You can set the weight to 2 for an instance type with 16 vCPUs and 120 GiB of memory.
 	//
 	// example:
 	//
@@ -2625,11 +2635,11 @@ func (s *CreateAutoProvisioningGroupRequestPrePaidOptions) Validate() error {
 }
 
 type CreateAutoProvisioningGroupRequestPrePaidOptionsSpecifyCapacityDistribution struct {
-	// The set of instance types. Duplicate values are not allowed, and the instance types must be within the scope of LaunchTemplateConfig.InstanceType.
+	// The set of instance types. Duplicate instance types are not allowed, and the instance types must be within the scope of LaunchTemplateConfig.InstanceType.
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
 	// The minimum number of instances to be delivered within the scope of InstanceTypes.
 	//
-	// > sum(MinTargetCapacity) <= TotalTargetCapacity. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If the MinTargetCapacity requirement for any instance type set cannot be met due to insufficient inventory or other reasons, the entire request fails to create instances.
+	// > sum(MinTargetCapacity) <= TotalTargetCapacity. The sum of MinTargetCapacity for all instance type sets cannot exceed TotalTargetCapacity. If any instance type set fails to meet the MinTargetCapacity requirement due to inventory or other reasons, the entire request fails.
 	//
 	// example:
 	//
@@ -2670,11 +2680,11 @@ func (s *CreateAutoProvisioningGroupRequestPrePaidOptionsSpecifyCapacityDistribu
 type CreateAutoProvisioningGroupRequestResourcePoolOptions struct {
 	// The list of private pool IDs. You can specify 1 to 20 IDs.
 	PrivatePoolIds []*string `json:"PrivatePoolIds,omitempty" xml:"PrivatePoolIds,omitempty" type:"Repeated"`
-	// Resource pools include private pools generated after the Resource Assurance or Capacity Reservation service takes effect, as well as the public pool. You can select a resource pool when you start an instance. Valid values:
+	// The resource pool policy. Resource pools include private pools generated after the Resource Assurance or Capacity Reservation service takes effect, as well as the public pool. Valid values:
 	//
-	// - PrivatePoolFirst: Private pools take precedence. If you select this policy and specify ResourcePoolOptions.PrivatePoolIds, the specified private pools are used first. If no private pools are specified or the specified private pools have insufficient capacity, the system automatically matches open private pools. If no eligible private pools are available, the public pool is used to create instances.
+	// - PrivatePoolFirst: Private pools are used first. If ResourcePoolOptions.PrivatePoolIds is specified, the specified private pools are used first. If no private pool is specified or the specified private pools do not have sufficient capacity, the system automatically matches open private pools. If no eligible private pool is available, the public pool is used to create instances.
 	//
-	// - PrivatePoolOnly: Only private pools are used. If you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pools have insufficient capacity, the instance fails to start.
+	// - PrivatePoolOnly: Only private pools are used. If you select this policy, you must specify ResourcePoolOptions.PrivatePoolIds. If the specified private pools do not have sufficient capacity, the instances fail to start.
 	//
 	//
 	//
@@ -2719,7 +2729,7 @@ func (s *CreateAutoProvisioningGroupRequestResourcePoolOptions) Validate() error
 }
 
 type CreateAutoProvisioningGroupRequestSystemDiskConfig struct {
-	// The system disk category of the instance. You can use this parameter to specify multiple candidate disk categories. The specified order determines the priority of the disk categories. If a disk category is not active, the system automatically switches to the next disk category. Valid values:
+	// The system disk type of the instance. You can specify multiple candidate disk types by using this parameter. The specified order determines the priority of the disk types. If a specified disk type is not active, the system automatically switches to the next active disk type. Valid values:
 	//
 	// -   cloud_efficiency: ultra disk.
 	//
@@ -2759,7 +2769,7 @@ func (s *CreateAutoProvisioningGroupRequestSystemDiskConfig) Validate() error {
 type CreateAutoProvisioningGroupRequestTag struct {
 	// The tag key of the auto provisioning group.
 	//
-	// Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
+	// Valid values of N: 1 to 20. If this parameter is specified, it cannot be left empty. The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
 	//
 	// example:
 	//
@@ -2767,7 +2777,7 @@ type CreateAutoProvisioningGroupRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the auto provisioning group.
 	//
-	// Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot contain http:// or https://.
+	// Valid values of N: 1 to 20. If this parameter is specified, it can be left empty. The tag value can be up to 128 characters in length and cannot contain http:// or https://.
 	//
 	// example:
 	//

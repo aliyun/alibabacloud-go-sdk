@@ -30,13 +30,13 @@ type DescribeSnapshotsResponseBody struct {
 	//
 	// caeba0bbb2be03f84eb48b699f0a4883
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+	// > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// > This parameter will soon be deprecated. Use NextToken and MaxResults for pagination.
+	// > This parameter will soon be deprecated. Use NextToken and MaxResults to perform paged queries.
 	//
 	// example:
 	//
@@ -51,7 +51,7 @@ type DescribeSnapshotsResponseBody struct {
 	Snapshots *DescribeSnapshotsResponseBodySnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Struct"`
 	// The total number of snapshots.
 	//
-	// > When you use the MaxResults and NextToken parameters for pagination, the returned TotalCount value is invalid.
+	// > When you use the MaxResults and NextToken parameters for paged queries, the returned TotalCount value is invalid.
 	//
 	// example:
 	//

@@ -25,7 +25,7 @@ type iDescribeInstancesResponseBody interface {
 
 type DescribeInstancesResponseBody struct {
 	Instances *DescribeInstancesResponseBodyInstances `json:"Instances,omitempty" xml:"Instances,omitempty" type:"Struct"`
-	// The pagination token returned by this call.
+	// The query token returned by the current call.
 	//
 	// example:
 	//
@@ -49,9 +49,9 @@ type DescribeInstancesResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of instances returned.
+	// The total number of instances queried.
 	//
-	// > When you use the `MaxResults` and `NextToken` parameters for paging in a paged query, the returned value of the `TotalCount` parameter is meaningless.
+	// > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
 	//
 	// example:
 	//

@@ -48,7 +48,7 @@ type AttachNetworkInterfaceRequest struct {
 	//
 	// 0
 	NetworkCardIndex *int32 `json:"NetworkCardIndex,omitempty" xml:"NetworkCardIndex,omitempty"`
-	// The ID of the Elastic Network Interface (ENI) network interface controller (NIC).
+	// The ID of the Elastic Network Interface (ENI).
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type AttachNetworkInterfaceRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The ID of the trunk ENI.
 	//
-	// > This parameter is not available.
+	// > This parameter is not yet available and is not supported.
 	//
 	// example:
 	//

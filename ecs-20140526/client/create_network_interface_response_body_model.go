@@ -56,7 +56,7 @@ type iCreateNetworkInterfaceResponseBody interface {
 }
 
 type CreateNetworkInterfaceResponseBody struct {
-	// The description of the Elastic Network Interface (ENI).
+	// The description of the ENI.
 	//
 	// example:
 	//
@@ -65,35 +65,35 @@ type CreateNetworkInterfaceResponseBody struct {
 	Ipv4PrefixSets *CreateNetworkInterfaceResponseBodyIpv4PrefixSets `json:"Ipv4PrefixSets,omitempty" xml:"Ipv4PrefixSets,omitempty" type:"Struct"`
 	Ipv6PrefixSets *CreateNetworkInterfaceResponseBodyIpv6PrefixSets `json:"Ipv6PrefixSets,omitempty" xml:"Ipv6PrefixSets,omitempty" type:"Struct"`
 	Ipv6Sets       *CreateNetworkInterfaceResponseBodyIpv6Sets       `json:"Ipv6Sets,omitempty" xml:"Ipv6Sets,omitempty" type:"Struct"`
-	// The MAC address of the Elastic Network Interface (ENI).
+	// The MAC address of the ENI.
 	//
 	// example:
 	//
 	// 00:16:3e:12:**:**
 	MacAddress *string `json:"MacAddress,omitempty" xml:"MacAddress,omitempty"`
-	// The ID of the Elastic Network Interface (ENI).
+	// The ID of the ENI.
 	//
 	// example:
 	//
 	// eni-bp14v2sdd3v8htln****
 	NetworkInterfaceId *string `json:"NetworkInterfaceId,omitempty" xml:"NetworkInterfaceId,omitempty"`
-	// The name of the Elastic Network Interface (ENI).
+	// The name of the ENI.
 	//
 	// example:
 	//
 	// my-eni-name
 	NetworkInterfaceName *string `json:"NetworkInterfaceName,omitempty" xml:"NetworkInterfaceName,omitempty"`
-	// The ID of the account to which the Elastic Network Interface (ENI) belongs.
+	// The ID of the account that owns the ENI.
 	//
 	// example:
 	//
 	// 123456****
 	OwnerId *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The private IP address of the Elastic Network Interface (ENI).
+	// The private IP address of the ENI.
 	//
 	// example:
 	//
-	// ``172.17.**.**``
+	// `172.17.**.**`
 	PrivateIpAddress *string                                          `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
 	PrivateIpSets    *CreateNetworkInterfaceResponseBodyPrivateIpSets `json:"PrivateIpSets,omitempty" xml:"PrivateIpSets,omitempty" type:"Struct"`
 	// The request ID.
@@ -109,32 +109,32 @@ type CreateNetworkInterfaceResponseBody struct {
 	// rg-2ze88m67qx5z****
 	ResourceGroupId  *string                                             `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	SecurityGroupIds *CreateNetworkInterfaceResponseBodySecurityGroupIds `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Struct"`
-	// The ID of the Virtual Network Operator (VNO) corresponding to the Elastic Network Interface (ENI).
+	// The ID of the virtual network operator (VNO) associated with the ENI.
 	//
 	// example:
 	//
 	// 12345678910
 	ServiceID *int64 `json:"ServiceID,omitempty" xml:"ServiceID,omitempty"`
-	// Indicates whether the user of the Elastic Network Interface (ENI) is a cloud service or a VNO.
+	// Specifies whether the ENI is used by a cloud service or a virtual network operator (VNO).
 	//
 	// example:
 	//
 	// true
 	ServiceManaged *bool `json:"ServiceManaged,omitempty" xml:"ServiceManaged,omitempty"`
-	// > This parameter is in invitational preview and is not yet available.
+	// > This parameter is in invitational preview and is not available.
 	//
 	// example:
 	//
 	// false
 	SourceDestCheck *bool `json:"SourceDestCheck,omitempty" xml:"SourceDestCheck,omitempty"`
-	// The status of the elastic network interface (ENI).
+	// The status of the Elastic Network Interface (ENI).
 	//
 	// example:
 	//
 	// Available
 	Status *string                                 `json:"Status,omitempty" xml:"Status,omitempty"`
 	Tags   *CreateNetworkInterfaceResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The type of the Elastic Network Interface (ENI).
+	// The type of the ENI.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type CreateNetworkInterfaceResponseBody struct {
 	//
 	// vsw-bp16usj2p27htro3****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of the VPC to which the ENI belongs.
+	// The ID of the virtual private cloud (VPC) to which the ENI belongs.
 	//
 	// example:
 	//

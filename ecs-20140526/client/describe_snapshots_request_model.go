@@ -63,17 +63,17 @@ type iDescribeSnapshotsRequest interface {
 
 type DescribeSnapshotsRequest struct {
 	Filter []*DescribeSnapshotsRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Repeated"`
-	// The snapshot category. Valid values:
+	// The category of the snapshot. Valid values:
 	//
-	// - Standard: Standard snapshot.
+	// - Standard: standard snapshot
 	//
-	// - Flash: Local snapshot. This value will soon be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:
+	// - Flash: local snapshot. This parameter value will be deprecated. Local snapshots are replaced by the snapshot instant access feature. The parameter description is as follows:
 	//
-	//   - If you used local snapshots before December 14, 2020, you can use this parameter normally.
+	//   - If you used local snapshots before December 14, 2020, you can use this parameter.
 	//
 	//   - If you did not use local snapshots before December 14, 2020, you cannot use this parameter.
 	//
-	// - archive: Archive snapshot.
+	// - archive: archive snapshot
 	//
 	//
 	//
@@ -89,11 +89,11 @@ type DescribeSnapshotsRequest struct {
 	//
 	// d-bp67acfmxazb4p****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// Specifies whether to only perform a dry run for this request.
+	// Specifies whether to perform a dry run. Valid values:
 	//
-	// - true: The system sends a check request without querying resources. The check items include whether the AccessKey pair is valid, the authorization of Resource Access Management (RAM) users, and whether required parameters are specified. If the check fails, the system returns an error. If the check succeeds, the system returns the error code DryRunOperation.
+	// - true: sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the check fails, an error message is returned. If the check succeeds, the error code DryRunOperation is returned.
 	//
-	// - false (default): The system sends a normal request. If the request passes the check, the system returns an HTTP status code 2xx and queries resources.
+	// - false (default): sends a Normal request. If the check succeeds, a 2xx HTTP status code is returned and resources are queried.
 	//
 	// example:
 	//
@@ -105,19 +105,19 @@ type DescribeSnapshotsRequest struct {
 	//
 	// false
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The specified instance ID. This parameter specifies the instance whose disk snapshots you want to query.
+	// The instance ID. Specify this parameter to query the snapshots of the disks attached to the instance.
 	//
 	// example:
 	//
 	// i-bp67acfmxazb4p****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the KMS key that corresponds to the data disk.
+	// The ID of the Key Management Service (KMS) key used for the data disk.
 	//
 	// example:
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The number of entries per page for a paged query. Maximum value: 100.
+	// The number of entries per page for paging. Maximum value: 100.
 	//
 	// Default value: 10.
 	//
@@ -133,13 +133,13 @@ type DescribeSnapshotsRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// > This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.
+	// > This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// > This parameter will be deprecated soon. We recommend that you use the NextToken and MaxResults parameters to perform a paged query.
+	// > This parameter will be taken offline. We recommend that you use the NextToken and MaxResults parameters for paging.
 	//
 	// example:
 	//
@@ -155,7 +155,7 @@ type DescribeSnapshotsRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The ID of the resource group. When you use this parameter to filter resources, the resource count cannot exceed 1,000.
 	//
-	// > Filtering by the default resource group is not supported.
+	// > You cannot use the default resource group for filtering.
 	//
 	// example:
 	//
@@ -163,7 +163,7 @@ type DescribeSnapshotsRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The snapshot IDs. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).
+	// The IDs of the snapshots. The value can be a JSON array that consists of up to 100 snapshot IDs. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// sl-bp1grgphbcc9brb5****
 	SnapshotLinkId *string `json:"SnapshotLinkId,omitempty" xml:"SnapshotLinkId,omitempty"`
-	// The snapshot name.
+	// The name of the snapshot.
 	//
 	// example:
 	//
@@ -189,19 +189,19 @@ type DescribeSnapshotsRequest struct {
 	//
 	// - user: The snapshot is manually created.
 	//
-	// - all (default): All automatic creation types.
+	// - all: All automatic creation types. This is the default value.
 	//
 	// example:
 	//
 	// all
 	SnapshotType *string `json:"SnapshotType,omitempty" xml:"SnapshotType,omitempty"`
-	// The type of the source disk from which the snapshot is created. Valid values:
+	// The type of the source disk. Valid values:
 	//
 	//
 	//
-	// - system: System disk.
+	// - system: system disk
 	//
-	// - data: Data disk.
+	// - data: data disk
 	//
 	// > The values are not case-sensitive.
 	//
@@ -209,7 +209,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// system
 	SourceDiskType *string `json:"SourceDiskType,omitempty" xml:"SourceDiskType,omitempty"`
-	// The snapshot status. Valid values:
+	// The status of the snapshot. Valid values:
 	//
 	//
 	//
@@ -219,7 +219,7 @@ type DescribeSnapshotsRequest struct {
 	//
 	// - failed: The snapshot fails to be created.
 	//
-	// - all (default): All snapshot statuses.
+	// - all: All snapshot statuses. This is the default value.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type DescribeSnapshotsRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The list of tags.
 	Tag []*DescribeSnapshotsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The usage of the snapshot. Valid values:
+	// Specifies whether the snapshot is used to create an image or a disk. Valid values:
 	//
 	// - image: The snapshot is used to create a custom image.
 	//
@@ -499,13 +499,13 @@ func (s *DescribeSnapshotsRequest) Validate() error {
 }
 
 type DescribeSnapshotsRequestFilter struct {
-	// The filter key used when querying resources. The value must be `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query the resources created after the specified point in time.
+	// The filter key used to query resources. Set the value to `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query the resources created after the specified point in time.
 	//
 	// example:
 	//
 	// CreationStartTime
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The filter value used when querying resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format and use the UTC+0 time zone.
+	// The filter value used to query resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
 	//
 	// example:
 	//

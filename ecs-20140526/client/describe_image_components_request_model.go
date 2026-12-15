@@ -54,7 +54,7 @@ type DescribeImageComponentsRequest struct {
 	//
 	// Build
 	ComponentType *string `json:"ComponentType,omitempty" xml:"ComponentType,omitempty"`
-	// The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (\\*) to replace one part for fuzzy matching.
+	// The component version number in the major.minor.patch format. Each part must be a non-negative integer. You can also use the wildcard character (\*) to replace one part for fuzzy matching.
 	//
 	// >This parameter takes effect only when Name is specified.
 	//

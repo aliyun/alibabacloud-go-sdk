@@ -16,7 +16,7 @@ type iDescribePriceResponseBody interface {
 }
 
 type DescribePriceResponseBody struct {
-	// The price information, including the price and discount rules.
+	// The price information, including prices and discount rules.
 	PriceInfo *DescribePriceResponseBodyPriceInfo `json:"PriceInfo,omitempty" xml:"PriceInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -126,7 +126,7 @@ func (s *DescribePriceResponseBodyPriceInfo) Validate() error {
 type DescribePriceResponseBodyPriceInfoPrice struct {
 	// The currency unit.
 	//
-	// China site: CNY.
+	// Chinese site: CNY.
 	//
 	// International site: USD.
 	//
@@ -406,7 +406,7 @@ func (s *DescribePriceResponseBodyPriceInfoPriceDetailInfosDetailInfoSubRulesRul
 }
 
 type DescribePriceResponseBodyPriceInfoRelatedPrice struct {
-	// The Alibaba Cloud Marketplace image price.
+	// The price of the Alibaba Cloud Marketplace image.
 	MarketplaceImagePrice *DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice `json:"MarketplaceImagePrice,omitempty" xml:"MarketplaceImagePrice,omitempty" type:"Struct"`
 }
 
@@ -439,7 +439,7 @@ func (s *DescribePriceResponseBodyPriceInfoRelatedPrice) Validate() error {
 type DescribePriceResponseBodyPriceInfoRelatedPriceMarketplaceImagePrice struct {
 	// The currency unit.
 	//
-	// China site: CNY.
+	// Chinese site: CNY.
 	//
 	// International site: USD.
 	//

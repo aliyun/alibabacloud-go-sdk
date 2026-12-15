@@ -51,15 +51,15 @@ type ModifyPrepayInstanceSpecRequest struct {
 	//
 	// - true: enables automatic payment.
 	//
-	// - false: generates the order without deducting fees.
+	// - false: generates an order without deducting fees.
 	//
 	// Default value: true.
 	//
-	// > - When automatic payment is enabled, you must ensure that your payment method balance is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
+	// > - If you set this parameter to true, make sure that the balance of your payment method is sufficient. Otherwise, an abnormal order is generated and can only be canceled.
 	//
-	// > - If your payment method balance is insufficient, you can set `AutoPay` to `false` to generate an unpaid order. Then, you can log on to the ECS console to complete the payment.
+	// > - If the balance of your payment method is insufficient, set `AutoPay` to `false`. An unpaid order is generated, and you can log on to the ECS console to pay for the order.
 	//
-	// > - If the `OperatorType` parameter is set to `downgrade`, the `AutoPay` parameter is ignored.
+	// > - If `OperatorType` is set to `downgrade`, the `AutoPay` parameter is ignored.
 	//
 	// example:
 	//
@@ -97,7 +97,7 @@ type ModifyPrepayInstanceSpecRequest struct {
 	//
 	// ecs.g5.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Specifies whether to allow cross-cluster instance type upgrade. Valid values:
+	// Specifies whether to allow cross-cluster instance type upgrades. Valid values:
 	//
 	// - true: yes.
 	//
@@ -105,7 +105,7 @@ type ModifyPrepayInstanceSpecRequest struct {
 	//
 	// Default value: false.
 	//
-	// If the `MigrateAcrossZone` parameter is set to `true` and you upgrade the ECS instance based on the returned information, take note of the following items:
+	// When the `MigrateAcrossZone` parameter is set to `true` and you upgrade the ECS instance based on the returned information, take note of the following items:
 	//
 	// VPC-connected instances: For [retired instance types](https://help.aliyun.com/document_detail/55263.html), when you upgrade a non-I/O optimized instance to an I/O optimized instance, the disk device names and software authorization codes of the ECS instance change. For Linux instances, basic disks (cloud) are identified as xvda or xvdb, and ultra disks (cloud_efficiency) and standard SSDs (cloud_ssd) are identified as vda or vdb.
 	//
@@ -117,17 +117,17 @@ type ModifyPrepayInstanceSpecRequest struct {
 	//
 	// example:
 	//
-	// null
+	// Offline
 	ModifyMode *string `json:"ModifyMode,omitempty" xml:"ModifyMode,omitempty"`
 	// The operation type. Valid values:
 	//
 	// >You do not need to specify this parameter. The system automatically determines whether to upgrade or downgrade the instance type. If you specify this parameter, follow these rules:
 	//
-	// - upgrade: upgrades the instance type. Make sure that your payment method balance is sufficient.
+	// - upgrade: upgrades the instance type. Make sure that the balance of your payment method is sufficient.
 	//
-	// - downgrade: downgrades the instance type. If the instance type specified by `InstanceType` is lower than the current instance type, set `OperatorType` to `downgrade`.
+	// - downgrade: downgrades the instance type. When the instance type specified in `InstanceType` is lower than the current instance type, set `OperatorType` to `downgrade`.
 	//
-	// >For precautions about upgrading or downgrading instance types, see the preceding operation description section.
+	// >For precautions on upgrading or downgrading the instance type, see the preceding operation description section.
 	//
 	// example:
 	//
@@ -151,7 +151,7 @@ type ModifyPrepayInstanceSpecRequest struct {
 	//
 	// Default value: false.
 	//
-	// > If the instance is in the **Stopped*	- state, it remains in the Stopped state and no action is performed even if you set `RebootWhenFinished` to `true`.
+	// > If the instance is in the **Stopped*	- state, it remains in this state and no operations are performed even if you set RebootWhenFinished to true.
 	//
 	// example:
 	//
@@ -355,7 +355,7 @@ type ModifyPrepayInstanceSpecRequestSystemDisk struct {
 	//
 	// - cloud_ssd: standard SSD.
 	//
-	// >This parameter is valid only when you upgrade from a [retired instance type](https://help.aliyun.com/document_detail/55263.html) to a [normally sold instance family](https://help.aliyun.com/document_detail/25378.html) and upgrade a non-I/O optimized instance type to an I/O optimized instance type.
+	// >This parameter is valid only when you upgrade from a [retired instance type](https://help.aliyun.com/document_detail/55263.html) to an [instance family that is normally sold](https://help.aliyun.com/document_detail/25378.html) and change a non-I/O optimized instance type to an I/O optimized instance type.
 	//
 	// example:
 	//

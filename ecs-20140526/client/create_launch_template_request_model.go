@@ -125,11 +125,11 @@ type CreateLaunchTemplateRequest struct {
 	SystemDisk *CreateLaunchTemplateRequestSystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
 	// The automatic release time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
-	// - If the `ss` value is not `00`, the time is automatically rounded down to the current minute (`mm`).
+	// - If the value of seconds (ss) is not 00, the time is automatically rounded down to the current minute (mm).
 	//
-	// - The earliest release time is half an hour after the current time.
+	// - The shortest release time is half an hour after the current time.
 	//
-	// - The latest release time cannot be more than three years after the current time.
+	// - The longest release time cannot exceed three years from the current time.
 	//
 	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
@@ -139,9 +139,9 @@ type CreateLaunchTemplateRequest struct {
 	AutoReleaseTime *string `json:"AutoReleaseTime,omitempty" xml:"AutoReleaseTime,omitempty"`
 	// Specifies whether to enable auto-renewal. Valid values:
 	//
-	// - true: Auto-renewal is enabled.
+	// - true: enables auto-renewal.
 	//
-	// - false: Auto-renewal is disabled.
+	// - false: disables auto-renewal.
 	//
 	// Default value: false.
 	//
@@ -157,13 +157,13 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// <props="china">
 	//
-	// - If `PeriodUnit` is set to `Week`: 1, 2, and 3.
+	// - When `PeriodUnit` is set to `Week`: 1, 2, and 3.
 	//
-	// - If `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+	// - When `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
 	//
 	//
 	//
-	// <props="intl">If `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
+	// <props="intl">When `PeriodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60.
 	//
 	// Default value: 1.
 	//
@@ -171,7 +171,7 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// 1
 	AutoRenewPeriod *int32 `json:"AutoRenewPeriod,omitempty" xml:"AutoRenewPeriod,omitempty"`
-	// The running mode of the burstable instance. Valid values:
+	// The operating mode of the burstable instance. Valid values:
 	//
 	// - Standard: standard mode. For more information about the instance performance, see the "Standard mode" section in [Overview of burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
@@ -181,17 +181,17 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// Standard
 	CreditSpecification *string `json:"CreditSpecification,omitempty" xml:"CreditSpecification,omitempty"`
-	// The data disks.
+	// The list of data disks.
 	DataDisk []*CreateLaunchTemplateRequestDataDisk `json:"DataDisk,omitempty" xml:"DataDisk,omitempty" type:"Repeated"`
 	// The release protection attribute of the instance. It specifies whether the instance can be released by using the console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation. Valid values:
 	//
-	// - true: Release protection is enabled.
+	// - true: enables release protection for the instance.
 	//
-	// - false: Release protection is disabled.
+	// - false: disables release protection for the instance.
 	//
 	// Default value: false.
 	//
-	// > This attribute applies only to pay-as-you-go instances. It restricts only manual release operations and does not take effect for system release operations.
+	// > This attribute applies only to pay-as-you-go instances. It restricts only manual release operations and does not take effect on system release operations.
 	//
 	// example:
 	//
@@ -203,7 +203,7 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// ds-bp1brhwhoqinyjd6****
 	DeploymentSetId *string `json:"DeploymentSetId,omitempty" xml:"DeploymentSetId,omitempty"`
-	// The instance description. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The instance description. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -211,19 +211,19 @@ type CreateLaunchTemplateRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Specifies whether to enable the operating system configuration of the instance.
 	//
-	// > This parameter is about to be deprecated. To improve compatibility, we recommend that you use other parameters.
+	// > This parameter is about to be deprecated. To improve compatibility, use other parameters instead.
 	//
 	// example:
 	//
 	// false
 	EnableVmOsConfig *bool `json:"EnableVmOsConfig,omitempty" xml:"EnableVmOsConfig,omitempty"`
-	// The hostname of the Elastic Compute Service server.
+	// The hostname of the ECS instance.
 	//
-	// - The hostname cannot start or end with a period (.) or a hyphen (-). It cannot contain consecutive periods (.) or hyphens (-).
+	// - The hostname cannot start or end with a period (.) or a hyphen (-), and cannot contain consecutive periods (.) or hyphens (-).
 	//
-	// - For Windows instances, the hostname must be 2 to 15 characters in length. It cannot contain periods (.) and cannot contain only digits. It can contain letters, digits, and hyphens (-).
+	// - For Windows instances, the hostname must be 2 to 15 characters in length, cannot contain periods (.), and cannot contain only digits. It can contain uppercase and lowercase letters, digits, and hyphens (-).
 	//
-	// - For other instances such as Linux instances, the hostname must be 2 to 64 characters in length. It can contain multiple periods (.). The characters between two consecutive periods form a segment. Each segment can contain letters, digits, and hyphens (-).
+	// - For other operating systems such as Linux, the hostname must be 2 to 64 characters in length. It can contain multiple periods (.), and the characters between two consecutive periods (.) can be uppercase and lowercase letters, digits, and hyphens (-).
 	//
 	// example:
 	//
@@ -231,9 +231,9 @@ type CreateLaunchTemplateRequest struct {
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
 	// Specifies whether to enable the access channel for instance metadata. Valid values:
 	//
-	// - enabled: The access channel is enabled.
+	// - enabled: enables the access channel.
 	//
-	// - disabled: The access channel is disabled.
+	// - disabled: disables the access channel.
 	//
 	// Default value: enabled.
 	//
@@ -249,11 +249,11 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// 3
 	HttpPutResponseHopLimit *int32 `json:"HttpPutResponseHopLimit,omitempty" xml:"HttpPutResponseHopLimit,omitempty"`
-	// Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:
+	// Specifies whether to forcibly use the security hardening mode (IMDSv2) when you access instance metadata. Valid values:
 	//
-	// - optional: The security hardening mode is not forcibly used.
+	// - optional: does not forcibly use the security hardening mode.
 	//
-	// - required: The security hardening mode is forcibly used. If you set this parameter to `required`, you cannot access instance metadata in normal mode.
+	// - required: forcibly uses the security hardening mode. After this value is set, you cannot access instance metadata in normal mode.
 	//
 	// Default value: optional.
 	//
@@ -263,23 +263,23 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// optional
 	HttpTokens *string `json:"HttpTokens,omitempty" xml:"HttpTokens,omitempty"`
-	// The image ID. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query the available images.
+	// The image ID. This is the image resource selected when the instance is started. You can call the [DescribeImages](https://help.aliyun.com/document_detail/25534.html) operation to query the available image resources.
 	//
 	// example:
 	//
 	// win2008r2_64_ent_sp1_en-us_40G_alibase_20170915.vhd
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image attribute information.
+	// The image-related attribute information.
 	ImageOptions *CreateLaunchTemplateRequestImageOptions `json:"ImageOptions,omitempty" xml:"ImageOptions,omitempty" type:"Struct"`
 	// The source of the image. Valid values:
 	//
 	// - system: public images provided by Alibaba Cloud.
 	//
-	// - self: custom images that you create.
+	// - self: custom images that you created.
 	//
 	// - others: shared images from other Alibaba Cloud accounts.
 	//
-	// - marketplace: images from <props="china"><ph>[Alibaba Cloud Marketplace](https://market.aliyun.com/)</ph><props="intl"><ph>[Alibaba Cloud Marketplace](https://marketplace.alibabacloud.com/)</ph>. You can directly use the Alibaba Cloud Marketplace images that you find without the need to subscribe in advance. You must pay attention to the billing details of the images.
+	// - marketplace: images provided by <props="china"><ph>[Alibaba Cloud Marketplace](https://market.aliyun.com/)</ph><props="intl"><ph>[Alibaba Cloud Marketplace](https://marketplace.alibabacloud.com/)</ph>. You can use the Alibaba Cloud Marketplace image that you find directly without the need to subscribe in advance. You must pay attention to the billing details of the Alibaba Cloud Marketplace image.
 	//
 	// example:
 	//
@@ -287,7 +287,7 @@ type CreateLaunchTemplateRequest struct {
 	ImageOwnerAlias *string `json:"ImageOwnerAlias,omitempty" xml:"ImageOwnerAlias,omitempty"`
 	// The billing method of the instance. Valid values:
 	//
-	// - PrePaid: subscription. If you select this billing method, <props="china"><ph>you must confirm that your account supports balance payment and credit payment</ph><props="intl"><ph>you must confirm that your account supports credit payment</ph>. Otherwise, an `InvalidPayMethod` fault is returned.
+	// - PrePaid: subscription. If you select this billing method, <props="china"><ph>you must confirm that your account supports balance payment and credit payment</ph><props="intl"><ph>you must confirm that your account supports credit payment</ph>. Otherwise, an InvalidPayMethod fault is returned.
 	//
 	// - PostPaid: pay-as-you-go.
 	//
@@ -295,15 +295,15 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// PrePaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
-	// The instance name. The name must be 2 to 128 characters in length. It can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). The default value is the `InstanceId` of the instance.
+	// The instance name. The name must be 2 to 128 characters in length and can contain Unicode letters, including English letters, Chinese characters, and digits. It can contain colons (:), underscores (_), periods (.), and hyphens (-). The default value is the InstanceId of the instance.
 	//
-	// When you create multiple ECS instances, you can batch specify sequential instance names, which can contain square brackets ([]) and commas (,). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+	// When you create multiple ECS instances, you can batch specify sequential instance names, which can include brackets ([]) and commas (,). For more information, see [Specify sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
 	//
 	// example:
 	//
 	// k8s-node-[1,4]-alibabacloud
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The instance type. For more information, see [instance family](https://help.aliyun.com/document_detail/25378.html). You can also invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the most recent instance type list.
+	// The instance type. For more information, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the most recent instance type list.
 	//
 	// example:
 	//
@@ -325,7 +325,7 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// - When the purchased outbound public bandwidth is less than or equal to 10 Mbit/s: 1 to 10. Default value: 10.
 	//
-	// - When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of `InternetMaxBandwidthOut`. Default value: the value of `InternetMaxBandwidthOut`.
+	// - When the purchased outbound public bandwidth is greater than 10 Mbit/s: 1 to the value of InternetMaxBandwidthOut. Default value: the value of InternetMaxBandwidthOut.
 	//
 	// example:
 	//
@@ -337,11 +337,11 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// 10
 	InternetMaxBandwidthOut *int32 `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	// Specifies whether the instance is an I/O optimization instance. Valid values:
+	// Specifies whether the instance is an I/O optimized instance. Valid values:
 	//
-	// - none: The instance is not an I/O optimization instance.
+	// - none: The instance is not I/O optimized.
 	//
-	// - optimized: The instance is an I/O optimization instance.
+	// - optimized: The instance is I/O optimized.
 	//
 	// example:
 	//
@@ -355,7 +355,7 @@ type CreateLaunchTemplateRequest struct {
 	Ipv6AddressCount *int32 `json:"Ipv6AddressCount,omitempty" xml:"Ipv6AddressCount,omitempty"`
 	// The name of the key pair.
 	//
-	// - For Windows instances, this parameter is ignored. Even if you specify this parameter, only the `Password` parameter takes effect.
+	// - For Windows instances, this parameter is ignored. Even if this parameter is specified, only the Password parameter takes effect.
 	//
 	// - For Linux instances, password logon is disabled by default.
 	//
@@ -363,7 +363,7 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// testKeyPairName
 	KeyPairName *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
-	// The name of the launch template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the launch template. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -371,11 +371,11 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// testLaunchTemplateName
 	LaunchTemplateName *string `json:"LaunchTemplateName,omitempty" xml:"LaunchTemplateName,omitempty"`
-	// The elastic network interface controller (NIC) information.
+	// The Elastic Network Interface (ENI) information.
 	NetworkInterface []*CreateLaunchTemplateRequestNetworkInterface `json:"NetworkInterface,omitempty" xml:"NetworkInterface,omitempty" type:"Repeated"`
 	// The network type of the instance. Valid values:
 	//
-	// - classic: classic network. This network type is phased out. For more information, see [Phasing-out notice](https://help.aliyun.com/document_detail/2833134.html).
+	// - classic: classic network. This feature is offline. For more information, see [Offline announcement](https://help.aliyun.com/document_detail/2833134.html).
 	//
 	// - vpc: VPC.
 	//
@@ -385,27 +385,27 @@ type CreateLaunchTemplateRequest struct {
 	NetworkType  *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// Specifies whether to use the password preset in the image.
+	// Specifies whether to use the preset password of the image.
 	//
-	// > When you specify this parameter, leave the Password parameter empty and make sure that a password is preset in the image.
+	// > When you use this parameter, leave the Password parameter empty and make sure that a password is preset for the image.
 	//
 	// example:
 	//
 	// false
 	PasswordInherit *bool `json:"PasswordInherit,omitempty" xml:"PasswordInherit,omitempty"`
-	// The subscription period of the instance. Unit: months. This parameter is required and takes effect only when `InstanceChargeType` is set to `PrePaid`. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+	// The subscription period of the resource. Unit: months. This parameter is valid and required only when the InstanceChargeType parameter is set to PrePaid. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
 	//
 	// example:
 	//
 	// 1
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The unit of the subscription billing method. Valid values:
+	// The unit of the subscription Billable methods. Valid values:
 	//
 	// <props="china">
 	//
-	// - Week
+	// - Week.
 	//
-	// - Month (default)
+	// - Month (default).
 	//
 	//
 	//
@@ -417,13 +417,13 @@ type CreateLaunchTemplateRequest struct {
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
 	// The private IP address of the instance.
 	//
-	// When you assign a private IP address to an ECS instance in a VPC, the IP address must be selected from the idle CIDR block of the vSwitch specified by `VSwitchId`.
+	// When you specify a private IP address for a VPC-type ECS instance, the IP address must be selected from the idle CIDR block of the vSwitch specified by VSwitchId.
 	//
 	// example:
 	//
-	// ``10.1.**.**``
+	// `10.1.**.**`
 	PrivateIpAddress *string `json:"PrivateIpAddress,omitempty" xml:"PrivateIpAddress,omitempty"`
-	// The name of the instance RAM role. You can call the [ListRoles](https://help.aliyun.com/document_detail/28713.html) operation provided by RAM to query the instance RAM roles that you have created.
+	// The name of the instance RAM role. You can use the RAM API operation [ListRoles](https://help.aliyun.com/document_detail/28713.html) to query the instance RAM roles that you have created.
 	//
 	// example:
 	//
@@ -437,7 +437,7 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the enterprise resource group to which the instance, block storage, and ENIs belong.
+	// The ID of the enterprise resource group to which the instance, block storage, and Elastic Network Interface (ENI) belong.
 	//
 	// example:
 	//
@@ -455,49 +455,49 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// Deactive
 	SecurityEnhancementStrategy *string `json:"SecurityEnhancementStrategy,omitempty" xml:"SecurityEnhancementStrategy,omitempty"`
-	// The ID of the security group to which to assign the new instance. Instances in the same security group can access each other. A security group can manage up to 1,000 instances.
+	// The ID of the security group to which the new instance belongs. Instances in the same security group can access each other. A security group can manage up to 1,000 instances.
 	//
-	// > You cannot specify both `SecurityGroupId` and `SecurityGroupIds.N`.
+	// > You cannot specify both SecurityGroupId and SecurityGroupIds.N at the same time.
 	//
 	// example:
 	//
 	// sg-bp15ed6xe1yxeycg****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The IDs of one or more security groups to which the instance belongs. The valid values of N depend on the quota of security groups to which the instance can be added. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
+	// The IDs of one or more security groups to which the instance belongs. The valid values of N depend on the quota of security groups that an instance can join. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
 	//
 	// > You cannot specify both `SecurityGroupId` and `SecurityGroupIds.N` at the same time.
 	//
 	// example:
 	//
-	// sg-bp15ed6xe1yxeycg7****
+	// ["sg-bp1example0000000000"]
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
 	// The security options.
 	SecurityOptions *CreateLaunchTemplateRequestSecurityOptions `json:"SecurityOptions,omitempty" xml:"SecurityOptions,omitempty" type:"Struct"`
 	// The protection period of the preemptible instance. Unit: hours. Default value: 1. Valid values:
 	//
-	// - 1: Alibaba Cloud guarantees that the spot instance will not undergo automatic release within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.
+	// - 1: Alibaba Cloud guarantees that the spot instance is not subject to automatic release within 1 hour after it is created. After 1 hour, the system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.
 	//
 	// - 0: Alibaba Cloud does not guarantee that the spot instance is retained for 1 hour after it is created. The system automatically compares the bid price with the marketplace price and checks the resource inventory to determine whether to retain or revoke the spot instance.
 	//
-	// Alibaba Cloud sends you a notification by using an ECS system event 5 minutes before the spot instance is revoked. Preemptible instances use billing by second. We recommend that you select an appropriate protection period based on the execution duration of your tasks.
+	// Alibaba Cloud sends you a notification by using an ECS system event 5 minutes before the spot instance is revoked. Preemptible instances use billing by second. We recommend that you select an appropriate protection period based on the execution duration of your specific tasks.
 	//
-	// > This parameter takes effect when SpotStrategy is set to SpotWithPriceLimit or SpotAsPriceGo.
+	// > This parameter takes effect only when SpotStrategy is set to SpotWithPriceLimit or SpotAsPriceGo.
 	//
 	// example:
 	//
 	// 1
 	SpotDuration *int32 `json:"SpotDuration,omitempty" xml:"SpotDuration,omitempty"`
-	// The maximum hourly price of the instance. The value can be accurate to three decimal places. This parameter takes effect when `SpotStrategy` is set to `SpotWithPriceLimit`.
+	// The maximum hourly price of the instance. The value can be accurate to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.
 	//
 	// example:
 	//
 	// 0.97
 	SpotPriceLimit *float32 `json:"SpotPriceLimit,omitempty" xml:"SpotPriceLimit,omitempty"`
-	// The preemption policy for the pay-as-you-go instance. This parameter takes effect when `InstanceChargeType` is set to `PostPaid`. Valid values:
+	// The preemption policy for the pay-as-you-go instance. This parameter takes effect only when the InstanceChargeType parameter is set to PostPaid. Valid values:
 	//
 	// - NoSpot: Spot instance is a regular pay-as-you-go instance.
 	//
-	// - SpotWithPriceLimit: Spot instance is a preemptible instance with a user-defined maximum hourly price.
+	// - SpotWithPriceLimit: Spot instance is a preemptible instance with a maximum hourly price.
 	//
 	// - SpotAsPriceGo: Spot instance is a preemptible instance for which the market price is automatically used as the bid price.
 	//
@@ -505,13 +505,13 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// NoSpot
 	SpotStrategy *string `json:"SpotStrategy,omitempty" xml:"SpotStrategy,omitempty"`
-	// The tag information of the instances, disks, and primary ENIs created by using this template version.
+	// The tag information of the instances, cloud disks, and primary ENIs created by using this version of the template.
 	//
 	// <details>
 	//
 	// <summary>Scenarios</summary>
 	//
-	// After you create a template by calling the CreateLaunchTemplate operation and use the automatically generated default version to create instances, these tags are used to tag the instances, disks, and primary ENIs.
+	// After you call the CreateLaunchTemplate operation to create a template and use the automatically generated default version to create instances, these tags are used to tag the instances, cloud disks, and primary ENIs.
 	//
 	// </details>
 	Tag []*CreateLaunchTemplateRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
@@ -531,13 +531,13 @@ type CreateLaunchTemplateRequest struct {
 	//
 	// ZWNobyBoZWxsbyBlY3Mh
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// The ID of the vSwitch. This parameter is required when you create a VPC instance.
+	// The ID of the vSwitch. This parameter is required when you create a VPC-type instance.
 	//
 	// example:
 	//
 	// vsw-bp1s5fnvk4gn2tws0****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The description of the instance launch template version. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The description of the launch template version. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -1124,9 +1124,9 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitempty" xml:"AutoSnapshotPolicyId,omitempty"`
 	// Specifies whether to enable the performance burst feature. Valid values:
 	//
-	// - true: enables the feature.
+	// - true: Yes.
 	//
-	// - false: disables the feature.
+	// - false: No.
 	//
 	// example:
 	//
@@ -1140,13 +1140,13 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	//
 	// - cloud_ssd: standard SSD.
 	//
-	// - cloud_essd: ESSD. You can use the `SystemDisk.PerformanceLevel` parameter to set the performance level of the disk.
+	// - cloud_essd: enterprise SSD. You can use the SystemDisk.PerformanceLevel parameter to configure the performance level of the disk.
 	//
 	// - cloud_auto: ESSD AutoPL disk.
 	//
 	// - cloud_essd_entry: ESSD Entry disk.
 	//
-	// For retired instance types and non-I/O optimization instances, the default value is cloud. Otherwise, the default value is cloud_efficiency.
+	// For retired instance types and non-I/O optimized instances, the default value is cloud. Otherwise, the default value is cloud_efficiency.
 	//
 	// example:
 	//
@@ -1154,9 +1154,9 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// Specifies whether to release the system disk when the instance is released. Valid values:
 	//
-	// - true: releases the system disk when the instance is released.
+	// - true: Release the system disk when the instance is released.
 	//
-	// - false: does not release the system disk when the instance is released.
+	// - false: Do not release the system disk when the instance is released.
 	//
 	// Default value: true.
 	//
@@ -1164,13 +1164,13 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	//
 	// true
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// testSystemDiskDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the system disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -1190,11 +1190,11 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	//
 	// false
 	Encrypted *string `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// > This parameter is in invitational preview and is not available.
+	// > This parameter is in invitational preview and is not available for public use.
 	//
 	// example:
 	//
-	// null
+	// 3000
 	Iops *int32 `json:"Iops,omitempty" xml:"Iops,omitempty"`
 	// The KMS key ID of the system disk.
 	//
@@ -1202,7 +1202,7 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level of the ESSD that is used as the system disk. Valid values:
+	// When you create an ESSD as the system disk, use this parameter to configure the performance level of the disk. Valid values:
 	//
 	// - PL0 (default): A single ESSD can deliver up to 10,000 random read/write IOPS.
 	//
@@ -1212,7 +1212,7 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	//
 	// - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// For more information about how to select the performance level of an ESSD, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+	// For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
@@ -1220,9 +1220,9 @@ type CreateLaunchTemplateRequestSystemDisk struct {
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
 	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
 	//
-	// Baseline performance = min{1800 + 50 × Capacity, 50000}.
+	// Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
 	//
-	// > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned performance of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
+	// > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned information of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
 	//
 	// example:
 	//
@@ -1371,9 +1371,9 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	AutoSnapshotPolicyId *string `json:"AutoSnapshotPolicyId,omitempty" xml:"AutoSnapshotPolicyId,omitempty"`
 	// Specifies whether to enable the performance burst feature. Valid values:
 	//
-	// - true: enables the feature.
+	// - true: Yes.
 	//
-	// - false: disables the feature.
+	// - false: No.
 	//
 	// example:
 	//
@@ -1385,7 +1385,7 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	//
 	// - cloud_ssd: standard SSD.
 	//
-	// - cloud_essd: ESSD.
+	// - cloud_essd: enterprise SSD.
 	//
 	// - cloud: basic disk.
 	//
@@ -1395,19 +1395,19 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	//
 	// - cloud_essd_entry: ESSD Entry disk.
 	//
-	//   > This parameter can be set to `cloud_essd_entry` only when `InstanceType` is set to an instance type in the `ecs.u1` or `ecs.e` instance family.
+	//   > This parameter supports cloud_essd_entry only when InstanceType is specified as the ecs.u1 or ecs.e instance family.
 	//
 	// - elastic_ephemeral_disk_standard: standard elastic ephemeral disk.
 	//
-	// - elastic_ephemeral_disk_premium: Premium Edition elastic ephemeral disk.
+	// - elastic_ephemeral_disk_premium: elastic ephemeral disk - Premium Edition.
 	//
 	// For I/O optimized instances, the default value is cloud_efficiency. For non-I/O optimized instances, the default value is cloud.
 	//
 	// Default value description:
 	//
-	// - If the instance type is retired and not I/O optimized, the default value is `cloud`.
+	// - If the instance type is retired and not I/O optimized, the default value is cloud.
 	//
-	// - In other cases, the default value is `cloud_efficiency`. <props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more details, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For more details, see [Announcement](https://www.aliyun.com/notice/117844).
+	// - In other cases, the default value is cloud_efficiency.<props="china">After January 30, 2026, if the I/O optimized instance type does not support cloud_auto, the default value is cloud_efficiency. Otherwise, the default value is cloud_auto, and the performance burst feature is enabled by default (which incurs additional fees. For more details, see [Billing examples](~~368372#p_75k_2hp_7gp~~)). For more details, see [Announcement](https://www.aliyun.com/notice/117844).
 	//
 	// example:
 	//
@@ -1415,9 +1415,9 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// Specifies whether to release the data disk when the instance is released. Valid values:
 	//
-	// - true: releases the data disk when the instance is released.
+	// - true: Release the data disk when the instance is released.
 	//
-	// - false: does not release the data disk when the instance is released.
+	// - false: Do not release the data disk when the instance is released.
 	//
 	// Default value: true.
 	//
@@ -1425,25 +1425,25 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	//
 	// true
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// The description of the data disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The description of the data disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// testDataDiskDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The mount point of the data disk. The naming conventions for mount points vary based on the number of attached data disks:
+	// The mount point of the data disk. The naming convention for mount points varies based on the number of attached data disks:
 	//
-	// - 1 to 25 data disks: /dev/xvd`[b-z]`.
+	// - 1 to 25 data disks: /dev/xvd[b-z].
 	//
-	// - More than 25 data disks: /dev/xvd`[aa-zz]`. For example, the 26th data disk is named /dev/xvdaa, and the 27th data disk is named /dev/xvdab.
+	// - More than 25 data disks: /dev/xvd[aa-zz]. For example, the 26th data disk is named /dev/xvdaa, and the 27th data disk is named /dev/xvdab.
 	//
-	// > This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image, and modify the `DataDisk.N.Size` and `DataDisk.N.Category` parameters to change the category and size of the data disk in the full image.
+	// > This parameter is applicable only to full images. You can set this parameter to the mount point of the data disk in the full image, and modify the DataDisk.N.Size and DataDisk.N.Category parameters to change the category and size of the data disk in the full image.
 	//
 	// example:
 	//
 	// /dev/xvdb
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
-	// The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the data disk. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -1461,7 +1461,7 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	//
 	// 0e478b7a-4262-4802-b8cb-00d****
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level of the ESSD that is used as the data disk. The value of N must be the same as the value of N in `DataDisk.N.Category=cloud_essd`. Valid values:
+	// When you create an ESSD as the data disk, use this parameter to configure the performance level of the disk. The value of N must be the same as the value of N in DataDisk.N.Category=cloud_essd. Valid values:
 	//
 	// - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
 	//
@@ -1471,7 +1471,7 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	//
 	// - PL3: A single ESSD can deliver up to 1,000,000 random read/write IOPS.
 	//
-	// For more information about how to select the performance level of an ESSD, see [ESSD](https://help.aliyun.com/document_detail/122389.html).
+	// For more information about how to select the performance level of an ESSD, see [ESSDs](https://help.aliyun.com/document_detail/122389.html).
 	//
 	// example:
 	//
@@ -1479,9 +1479,9 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
 	// The provisioned read/write IOPS of the ESSD AutoPL disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
 	//
-	// Baseline performance = min{1800 + 50 × Capacity, 50000}.
+	// Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
 	//
-	// > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned performance of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
+	// > This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL disks](https://help.aliyun.com/document_detail/368372.html) and [Modify the provisioned information of an ESSD AutoPL disk](https://help.aliyun.com/document_detail/413275.html).
 	//
 	// example:
 	//
@@ -1495,7 +1495,7 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	//
 	// - cloud_ssd: 20 to 32768.
 	//
-	// - cloud_essd: The valid values are subject to the value of `DataDisk.N.PerformanceLevel`.
+	// - cloud_essd: The valid values depend on the value of DataDisk.N.PerformanceLevel.
 	//
 	//     - PL0: 1 to 32768.
 	//
@@ -1509,13 +1509,13 @@ type CreateLaunchTemplateRequestDataDisk struct {
 	//
 	// - cloud_essd_entry: 10 to 32768.
 	//
-	// The value of this parameter must be greater than or equal to the size of the snapshot specified by the `SnapshotId` parameter.
+	// The value of this parameter must be greater than or equal to the size of the snapshot specified by the SnapshotId parameter.
 	//
 	// example:
 	//
 	// 2000
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16. If you specify `DataDisk.N.SnapshotId`, the `DataDisk.N.Size` parameter is ignored. The actual size of the created disk is the size of the specified snapshot.
+	// The ID of the snapshot used to create data disk N. Valid values of N: 1 to 16. If the DataDisk.N.SnapshotId parameter is specified, the DataDisk.N.Size parameter is ignored, and the size of the created disk is the same as the size of the specified snapshot.
 	//
 	// > You cannot use snapshots created on or before July 15, 2013. Otherwise, the request is rejected.
 	//
@@ -1655,13 +1655,11 @@ func (s *CreateLaunchTemplateRequestDataDisk) Validate() error {
 }
 
 type CreateLaunchTemplateRequestImageOptions struct {
-	// Specifies whether the instance that uses this image supports logon as the ecs-user user.
+	// Specifies whether instances that use this image support logon as the `ecs-user` user. Valid values:
 	//
-	// Valid values:
+	// - true: yes.
 	//
-	// - true: Yes.
-	//
-	// - false: No.
+	// - false: no.
 	//
 	// example:
 	//
@@ -1711,13 +1709,13 @@ type CreateLaunchTemplateRequestNetworkInterface struct {
 	//
 	// testEniDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The type of the elastic network interface controller (NIC). Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+	// The type of the ENI. Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
 	//
 	// Valid values of the parameter:
 	//
-	// - Primary: primary ENI.
+	// - Primary: the primary ENI.
 	//
-	// - Secondary: secondary ENI.
+	// - Secondary: the secondary ENI.
 	//
 	// Default value: Secondary.
 	//
@@ -1725,13 +1723,13 @@ type CreateLaunchTemplateRequestNetworkInterface struct {
 	//
 	// Secondary
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The name of the elastic network interface controller (NIC).
+	// The name of the ENI.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+	// - Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to specify this parameter.
+	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you do not need to set this parameter.
 	//
 	// example:
 	//
@@ -1739,7 +1737,7 @@ type CreateLaunchTemplateRequestNetworkInterface struct {
 	NetworkInterfaceName *string `json:"NetworkInterfaceName,omitempty" xml:"NetworkInterfaceName,omitempty"`
 	// The communication mode of the primary ENI. Valid values:
 	//
-	// - Standard: TCP communication mode.
+	// - Standard: uses the TCP communication mode.
 	//
 	// - HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
 	//
@@ -1747,65 +1745,65 @@ type CreateLaunchTemplateRequestNetworkInterface struct {
 	//
 	// Standard
 	NetworkInterfaceTrafficMode *string `json:"NetworkInterfaceTrafficMode,omitempty" xml:"NetworkInterfaceTrafficMode,omitempty"`
-	// Adds one elastic network interface controller (NIC) and specifies the primary IP address.
+	// Adds an ENI and sets the primary IP address.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - Valid values of N: 1 and 2.
+	// - Valid values of N: 1 to 2:
 	//
-	//     - When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. If the `Amount` parameter is set to a value greater than 1, and you configure a primary ENI and specify this parameter, consecutive primary IP addresses are allocated to multiple ECS instances starting from the specified primary IP address when the instances are created in batches. Note that you cannot bind a secondary ENI to the instances in this case.
+	//     - When you set one ENI, you can set one primary ENI or one secondary ENI. If the `Amount` parameter is set to a value greater than 1, and you set a primary ENI and specify this parameter, consecutive primary IP addresses are allocated to multiple ECS instances starting from the specified primary IP address when you batch create ECS instances. Note that you cannot bind secondary ENIs to the instances in this case.
 	//
-	//     - When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time. Note that if the `Amount` parameter is set to a value greater than 1 and you have specified this parameter for the primary ENI, you cannot configure a secondary ENI. This means you cannot set `NetworkInterface.2.InstanceType` to `Secondary`.
+	//     - When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time. Note that if the `Amount` parameter is set to a value greater than 1 and you have specified this parameter for the primary ENI, you cannot set a secondary ENI. This means you cannot set `NetworkInterface.2.InstanceType` to `Secondary`.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot specify both this parameter and `PrivateIpAddress` at the same time.
+	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter serves the same purpose as `PrivateIpAddress`, but you cannot specify both `PrivateIpAddress` and this parameter at the same time.
 	//
 	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter specifies the primary IP address for the secondary ENI. By default, an IP address is randomly selected from the vSwitch CIDR block to which the network interface controller (NIC) belongs.
 	//
-	// > When you create an ECS instance, you can add only one secondary ENI. After the instance is created, you can invoke the [CreateNetworkInterface](https://help.aliyun.com/document_detail/58504.html) and [AttachNetworkInterface](https://help.aliyun.com/document_detail/58515.html) operations to add more secondary ENIs.
+	// > When you create an ECS instance, you can add at most one secondary ENI. After the instance is created, you can invoke the [CreateNetworkInterface](https://help.aliyun.com/document_detail/58504.html) and [AttachNetworkInterface](https://help.aliyun.com/document_detail/58515.html) operations to add more secondary ENIs.
 	//
 	// example:
 	//
-	// ``192.168.**.**``
+	// `192.168.**.**`
 	PrimaryIpAddress *string `json:"PrimaryIpAddress,omitempty" xml:"PrimaryIpAddress,omitempty"`
-	// The ID of the security group to which the elastic network interface controller (NIC) belongs.
+	// The ID of the security group to which the ENI belongs.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+	// - Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N` at the same time.
+	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter is required. In this case, this parameter serves the same purpose as `SecurityGroupId`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupIds.N` at the same time.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the ID of the security group to which the ECS instance belongs.
+	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
 	//
 	// example:
 	//
 	// sg-bp15ed6xe1yxeycg****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The IDs of one or more security groups to which the elastic network interface controller (NIC) belongs.
+	// The IDs of one or more security groups to which the ENI belongs.
 	//
-	// - Valid values of the first N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+	// - Valid values of the first N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
 	//
-	// - The second N specifies one or more security group IDs. The valid values of N depend on the quota of security groups to which the instance can be added. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
+	// - The second N specifies one or more security group IDs. The valid values of N depend on the quota of security groups that an instance can join. For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must specify this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId` at the same time.
+	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must set this parameter or `NetworkInterface.N.SecurityGroupId`. In this case, this parameter serves the same purpose as `SecurityGroupIds.N`, but you cannot specify `SecurityGroupId`, `SecurityGroupIds.N`, or `NetworkInterface.N.SecurityGroupId` at the same time.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the ID of the security group to which the ECS instance belongs.
+	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the security group to which the ECS instance belongs.
 	//
 	// example:
 	//
-	// sg-bp67acfmxazb4p****
+	// ["sg-bp1example0000000000"]
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The ID of the vSwitch to which the elastic network interface controller (NIC) belongs.
+	// The ID of the vSwitch to which the ENI belongs.
 	//
-	// Take note of the following items:
+	// Note:
 	//
-	// - Valid values of N: 1 and 2. When configuring one elastic network interface controller (NIC), you can configure one primary ENI or one secondary ENI. When configuring two elastic network interface controllers (NICs), you can configure only one primary ENI and one secondary ENI at the same time.
+	// - Valid values of N: 1 to 2. When you set one ENI, you can set one primary ENI or one secondary ENI. When you set two ENIs, you can set only one primary ENI and one secondary ENI at the same time.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, you must specify this parameter. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot specify both this parameter and `VSwitchId` at the same time.
+	// - If `NetworkInterface.N.InstanceType` is set to `Primary`, this parameter is required. In this case, this parameter serves the same purpose as `VSwitchId`, but you cannot specify both `VSwitchId` and this parameter at the same time.
 	//
-	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the ID of the vSwitch to which the ECS instance belongs.
+	// - If `NetworkInterface.N.InstanceType` is set to `Secondary` or left empty, this parameter is optional. The default value is the vSwitch to which the ECS instance belongs.
 	//
 	// example:
 	//
@@ -1907,11 +1905,11 @@ func (s *CreateLaunchTemplateRequestNetworkInterface) Validate() error {
 }
 
 type CreateLaunchTemplateRequestSecurityOptions struct {
-	// Specifies whether to enable or disable UEFI Secure Boot. Valid values:
+	// Enables or disables UEFI secure boot. Valid values:
 	//
-	// - true: UEFI Secure Boot is enabled.
+	// - true: enables UEFI secure boot.
 	//
-	// - false: UEFI Secure Boot is disabled.
+	// - false: disables UEFI secure boot.
 	//
 	// Default value: false.
 	//
@@ -1919,23 +1917,23 @@ type CreateLaunchTemplateRequestSecurityOptions struct {
 	//
 	// false
 	EnableSecureBoot *bool `json:"EnableSecureBoot,omitempty" xml:"EnableSecureBoot,omitempty"`
-	// The trusted system mode. Valid value: vTPM.
+	// The trusted system pattern. Valid value: vTPM.
 	//
-	// Currently, the trusted system mode supports the following instance types and instance families:
+	// Currently, the trusted system pattern supports the following instance families:
 	//
 	// - g7, c7, and r7.
 	//
-	// - Security-enhanced enhanced instance families (g7t, c7t, and r7t).
+	// - security-enhanced instance family (g7t, c7t, and r7t).
 	//
-	// When you create an ECS instance of the preceding instance families, you must specify this parameter. Take note of the following items:
+	// When you create an ECS instance of the preceding instance families, you must set this parameter. Details:
 	//
-	// - If you use the Alibaba Cloud trusted system, configure this parameter as vTPM. This allows the Alibaba Cloud trusted system to perform trusted verification when the instance starts.
+	// - If you use the Alibaba Cloud trusted system, set this parameter to vTPM. This allows the Alibaba Cloud trusted system to perform trusted verification when the instance starts.
 	//
-	// - If you do not use the Alibaba Cloud trusted system, you can leave this parameter empty. However, if the ECS instance you create uses the Enclave-based confidential computing mode (`SecurityOptions.ConfidentialComputingMode=Enclave`), the trusted system is also enabled for the instance.
+	// - If you do not use the Alibaba Cloud trusted system, you can leave this parameter empty. However, if the ECS instance you create uses the Enclave-based confidential computing pattern (`SecurityOptions.ConfidentialComputingMode=Enclave`), the trusted system is also enabled for the instance.
 	//
-	// - To create a trusted ECS instance by calling an API operation, you can only invoke the `RunInstances` operation. The `CreateInstance` operation does not support specifying the `SecurityOptions.TrustedSystemMode` parameter.
+	// - To create a trusted ECS instance by invoking an API operation, you can only invoke the `RunInstances` operation. The `CreateInstance` operation does not support the `SecurityOptions.TrustedSystemMode` parameter.
 	//
-	// > If you specify an instance as a trusted instance when you create it, you can only use an image that supports the trusted system when you replace the system disk.
+	// > If you specify an instance as a trusted instance when you create it, you can only use images that support the trusted system when you replace the system disk.
 	//
 	// For more information about the trusted system, see [Overview of the trusted feature for security-enhanced instance families](https://help.aliyun.com/document_detail/201394.html).
 	//
@@ -1976,13 +1974,13 @@ func (s *CreateLaunchTemplateRequestSecurityOptions) Validate() error {
 }
 
 type CreateLaunchTemplateRequestTag struct {
-	// The tag key of the instances, disks, and primary ENIs created by using this template version. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key of the instances, cloud disks, and primary ENIs created by using this version of the template. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the instances, disks, and primary ENIs created by using this template version. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
+	// The tag value of the instances, cloud disks, and primary ENIs created by using this version of the template. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -2021,13 +2019,13 @@ func (s *CreateLaunchTemplateRequestTag) Validate() error {
 }
 
 type CreateLaunchTemplateRequestTemplateTag struct {
-	// The tag key of the launch template. Valid values of N: 1 to 20. The tag key cannot be an empty string. It can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag key of the launch template. Valid values of N: 1 to 20. If this parameter is specified, it cannot be an empty string. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//
 	// TestKey
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the launch template. Valid values of N: 1 to 20. The tag value can be an empty string. It can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+	// The tag value of the launch template. Valid values of N: 1 to 20. If this parameter is specified, it can be an empty string. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//

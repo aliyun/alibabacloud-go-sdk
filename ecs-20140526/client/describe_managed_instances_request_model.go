@@ -74,7 +74,7 @@ type DescribeManagedInstancesRequest struct {
 	//
 	// example:
 	//
-	// ``192.168.**.**``
+	// `192.168.**.**`
 	InstanceIp *string `json:"InstanceIp,omitempty" xml:"InstanceIp,omitempty"`
 	// The name of the managed instance.
 	//
@@ -88,15 +88,15 @@ type DescribeManagedInstancesRequest struct {
 	//
 	// ```
 	//
-	// aliyun-service --register \\
+	// aliyun-service --register \
 	//
-	//   --RegionId=cn-hangznou \\
+	//   --RegionId=cn-hangznou \
 	//
-	//   --ActivationId=xxxxxxxxxxx \\
+	//   --ActivationId=xxxxxxxxxxx \
 	//
-	//   --ActivationCode=xxxxxxxxx \\
+	//   --ActivationCode=xxxxxxxxx \
 	//
-	//   --MachineId=xxxxxx \\ # Optional parameter. The unique identifier of the machine.
+	//   --MachineId=xxxxxx \ # Optional parameter. The unique identifier of the machine.
 	//
 	//   --ForceResue
 	//

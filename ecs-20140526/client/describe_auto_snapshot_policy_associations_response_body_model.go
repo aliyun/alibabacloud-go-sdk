@@ -19,7 +19,7 @@ type iDescribeAutoSnapshotPolicyAssociationsResponseBody interface {
 
 type DescribeAutoSnapshotPolicyAssociationsResponseBody struct {
 	AutoSnapshotPolicyAssociations *DescribeAutoSnapshotPolicyAssociationsResponseBodyAutoSnapshotPolicyAssociations `json:"AutoSnapshotPolicyAssociations,omitempty" xml:"AutoSnapshotPolicyAssociations,omitempty" type:"Struct"`
-	// The query token returned by the current call.
+	// The pagination token returned from this call.
 	//
 	// example:
 	//

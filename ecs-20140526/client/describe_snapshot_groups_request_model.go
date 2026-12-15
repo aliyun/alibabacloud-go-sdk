@@ -44,7 +44,7 @@ type DescribeSnapshotGroupsRequest struct {
 	//
 	// example:
 	//
-	// hide
+	// ["hide"]
 	AdditionalAttributes []*string `json:"AdditionalAttributes,omitempty" xml:"AdditionalAttributes,omitempty" type:"Repeated"`
 	// The instance ID.
 	//
@@ -52,7 +52,7 @@ type DescribeSnapshotGroupsRequest struct {
 	//
 	// i-j6ca469urv8ei629****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The number of entries to return per page in a paging query.
+	// The number of entries to return per page for paging in a paged query.
 	//
 	// Maximum value: 100.
 	//
@@ -68,7 +68,7 @@ type DescribeSnapshotGroupsRequest struct {
 	//
 	// testName
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The query token. The value is the NextToken value returned from the previous API call.
+	// The query token. Set the value to the NextToken value returned in the last API call.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type DescribeSnapshotGroupsRequest struct {
 	//
 	// example:
 	//
-	// ssg-j6ciyh3k52qp7ovm****
+	// ["ssg-j6ciyh3k52qp7ovm****"]
 	SnapshotGroupId []*string `json:"SnapshotGroupId,omitempty" xml:"SnapshotGroupId,omitempty" type:"Repeated"`
 	// The status of snapshot-consistent group N. Valid values of N: 1 to 3. Valid values:
 	//
@@ -104,11 +104,11 @@ type DescribeSnapshotGroupsRequest struct {
 	//
 	// - accomplished: The snapshot-consistent group is created.
 	//
-	// - failed: The snapshot-consistent group fails to be created.
+	// - failed: The snapshot-consistent group failed to be created.
 	//
 	// example:
 	//
-	// accomplished
+	// ["accomplished"]
 	Status []*string `json:"Status,omitempty" xml:"Status,omitempty" type:"Repeated"`
 	// The tags of the snapshot-consistent group.
 	Tag []*DescribeSnapshotGroupsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`

@@ -42,7 +42,7 @@ type AllocatePublicIpAddressRequest struct {
 	//
 	// example:
 	//
-	// ``112.124.**.**``
+	// `112.124.**.**`
 	IpAddress            *string `json:"IpAddress,omitempty" xml:"IpAddress,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

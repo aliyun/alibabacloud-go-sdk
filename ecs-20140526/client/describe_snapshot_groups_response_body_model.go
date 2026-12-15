@@ -18,7 +18,7 @@ type iDescribeSnapshotGroupsResponseBody interface {
 }
 
 type DescribeSnapshotGroupsResponseBody struct {
-	// The pagination token for the next query.
+	// The token for the next query.
 	//
 	// > If this value is empty, no more data is returned.
 	//

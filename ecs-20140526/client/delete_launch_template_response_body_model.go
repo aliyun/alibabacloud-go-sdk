@@ -20,15 +20,12 @@ type iDeleteLaunchTemplateResponseBody interface {
 type DeleteLaunchTemplateResponseBody struct {
 	// The ID of the launch template. For more information, see [DescribeLaunchTemplates](https://help.aliyun.com/document_detail/73759.html).
 	//
-	// When you use a launch template to create instances, you must specify `LaunchTemplateId` or `LaunchTemplateName` to determine the launch template.
+	// When you create an instance by using a launch template, you must specify LaunchTemplateId or LaunchTemplateName to identify the launch template.
 	//
 	// example:
 	//
 	// lt-bp1apo0bbbkuy0rj****
-	LaunchTemplateId *string `json:"LaunchTemplateId,omitempty" xml:"LaunchTemplateId,omitempty"`
-	// example:
-	//
-	// [3,2,1]
+	LaunchTemplateId             *string                                                       `json:"LaunchTemplateId,omitempty" xml:"LaunchTemplateId,omitempty"`
 	LaunchTemplateVersionNumbers *DeleteLaunchTemplateResponseBodyLaunchTemplateVersionNumbers `json:"LaunchTemplateVersionNumbers,omitempty" xml:"LaunchTemplateVersionNumbers,omitempty" type:"Struct"`
 	// The request ID.
 	//

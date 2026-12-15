@@ -180,13 +180,13 @@ type DescribeManagedInstancesResponseBodyInstances struct {
 	//
 	// example:
 	//
-	// ``40.65.**.**``
+	// `40.65.**.**`
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
 	// The internal IP address of the managed instance.
 	//
 	// example:
 	//
-	// ``10.0.**.**``
+	// `10.0.**.**`
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
 	// The number of times the managed instance executed Cloud Assistant tasks.
 	//

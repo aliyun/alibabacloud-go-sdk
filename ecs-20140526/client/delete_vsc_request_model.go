@@ -34,11 +34,11 @@ type DeleteVscRequest struct {
 	//
 	// 123e4567-e89b-1**3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to perform only a dry run on the request. Valid values:
+	// Specifies whether to only perform a dry run for the request. Valid values:
 	//
-	// - true: performs a dry run and does not query the resource status. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - true: sends a dry run request and does not query the resource status. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
 	//
-	// - false: sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the resource status is queried.
+	// - false: sends a normal request. If the request passes the dry run, a 2XX HTTP status code is returned and the resource status is queried.
 	//
 	// Default value: false.
 	//

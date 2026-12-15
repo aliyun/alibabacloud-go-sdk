@@ -44,7 +44,7 @@ type iPurchaseStorageCapacityUnitRequest interface {
 }
 
 type PurchaseStorageCapacityUnitRequest struct {
-	// The number of SCUs that you want to purchase. Valid values: 1 to 20.
+	// The number of SCUs to purchase. Valid values: 1 to 20.
 	//
 	// Default value: 1.
 	//
@@ -72,13 +72,13 @@ type PurchaseStorageCapacityUnitRequest struct {
 	//
 	// ScuPurchaseDemo
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The source of the request. Default value: OpenAPI. You do not need to specify this parameter.
+	// The source of the request. Default value: OpenAPI. You do not need to manually set this parameter.
 	//
 	// example:
 	//
 	// OpenAPI
 	FromApp *string `json:"FromApp,omitempty" xml:"FromApp,omitempty"`
-	// The name of the SCU. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
+	// The name of the storage capacity unit (SCU). The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type PurchaseStorageCapacityUnitRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The effective period of the SCU. The effective period cannot be more than 180 days after the creation time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHHZ format. The time must be in UTC.
 	//
-	// Default value: none, which indicates that the SCU takes effect from the creation time.
+	// Default value: none, which indicates that the effective period of the SCU starts from the creation time.
 	//
 	// example:
 	//

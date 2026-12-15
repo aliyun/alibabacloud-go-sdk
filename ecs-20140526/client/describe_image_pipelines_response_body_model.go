@@ -23,13 +23,13 @@ type iDescribeImagePipelinesResponseBody interface {
 
 type DescribeImagePipelinesResponseBody struct {
 	ImagePipeline *DescribeImagePipelinesResponseBodyImagePipeline `json:"ImagePipeline,omitempty" xml:"ImagePipeline,omitempty" type:"Struct"`
-	// The number of rows returned per page during paging in a paged query.
+	// The number of entries returned per page in a paging query.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token returned by the current request. For more information, see the operation description.
+	// The query token returned by this call. For more information, see the operation description.
 	//
 	// example:
 	//
@@ -157,19 +157,25 @@ type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet struct {
 	// Deprecated
 	ImageFamily *string `json:"ImageFamily,omitempty" xml:"ImageFamily,omitempty"`
 	// Deprecated
-	ImageName               *string                                                                              `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	ImageOptions            *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageOptions         `json:"ImageOptions,omitempty" xml:"ImageOptions,omitempty" type:"Struct"`
-	ImagePipelineId         *string                                                                              `json:"ImagePipelineId,omitempty" xml:"ImagePipelineId,omitempty"`
-	ImageSecurityOptions    *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageSecurityOptions `json:"ImageSecurityOptions,omitempty" xml:"ImageSecurityOptions,omitempty" type:"Struct"`
-	ImportImageOptions      *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions   `json:"ImportImageOptions,omitempty" xml:"ImportImageOptions,omitempty" type:"Struct"`
-	InstanceType            *string                                                                              `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	InternetMaxBandwidthOut *int32                                                                               `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
-	Name                    *string                                                                              `json:"Name,omitempty" xml:"Name,omitempty"`
+	ImageName                 *string                                                                                   `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
+	ImageOptions              *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageOptions              `json:"ImageOptions,omitempty" xml:"ImageOptions,omitempty" type:"Struct"`
+	ImagePipelineId           *string                                                                                   `json:"ImagePipelineId,omitempty" xml:"ImagePipelineId,omitempty"`
+	ImageSecurityOptions      *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageSecurityOptions      `json:"ImageSecurityOptions,omitempty" xml:"ImageSecurityOptions,omitempty" type:"Struct"`
+	ImportImageOptions        *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions        `json:"ImportImageOptions,omitempty" xml:"ImportImageOptions,omitempty" type:"Struct"`
+	InstanceType              *string                                                                                   `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
+	InstanceTypeFamilyOptions *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions `json:"InstanceTypeFamilyOptions,omitempty" xml:"InstanceTypeFamilyOptions,omitempty" type:"Struct"`
+	InternetMaxBandwidthOut   *int32                                                                                    `json:"InternetMaxBandwidthOut,omitempty" xml:"InternetMaxBandwidthOut,omitempty"`
+	Name                      *string                                                                                   `json:"Name,omitempty" xml:"Name,omitempty"`
 	// Deprecated
-	NvmeSupport     *string                                                                     `json:"NvmeSupport,omitempty" xml:"NvmeSupport,omitempty"`
-	RepairItems     *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems `json:"RepairItems,omitempty" xml:"RepairItems,omitempty" type:"Struct"`
-	RepairMode      *string                                                                     `json:"RepairMode,omitempty" xml:"RepairMode,omitempty"`
-	ResourceGroupId *string                                                                     `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	NvmeSupport              *string                                                                                  `json:"NvmeSupport,omitempty" xml:"NvmeSupport,omitempty"`
+	RepairItems              *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems              `json:"RepairItems,omitempty" xml:"RepairItems,omitempty" type:"Struct"`
+	RepairMode               *string                                                                                  `json:"RepairMode,omitempty" xml:"RepairMode,omitempty"`
+	ResourceGroupId          *string                                                                                  `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	ResourceRetentionOptions *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions `json:"ResourceRetentionOptions,omitempty" xml:"ResourceRetentionOptions,omitempty" type:"Struct"`
+	// example:
+	//
+	// sg-bp1xxxxxxx
+	SecurityGroupId *string                                                                     `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	SystemDiskSize  *int32                                                                      `json:"SystemDiskSize,omitempty" xml:"SystemDiskSize,omitempty"`
 	Tags            *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetTags        `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
 	TestContent     *string                                                                     `json:"TestContent,omitempty" xml:"TestContent,omitempty"`
@@ -245,6 +251,10 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetIns
 	return s.InstanceType
 }
 
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetInstanceTypeFamilyOptions() *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions {
+	return s.InstanceTypeFamilyOptions
+}
+
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetInternetMaxBandwidthOut() *int32 {
 	return s.InternetMaxBandwidthOut
 }
@@ -267,6 +277,14 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetRep
 
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetResourceGroupId() *string {
 	return s.ResourceGroupId
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetResourceRetentionOptions() *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions {
+	return s.ResourceRetentionOptions
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetSecurityGroupId() *string {
+	return s.SecurityGroupId
 }
 
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) GetSystemDiskSize() *int32 {
@@ -364,6 +382,11 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) SetIns
 	return s
 }
 
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) SetInstanceTypeFamilyOptions(v *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet {
+	s.InstanceTypeFamilyOptions = v
+	return s
+}
+
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) SetInternetMaxBandwidthOut(v int32) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet {
 	s.InternetMaxBandwidthOut = &v
 	return s
@@ -391,6 +414,16 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) SetRep
 
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) SetResourceGroupId(v string) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet {
 	s.ResourceGroupId = &v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) SetResourceRetentionOptions(v *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet {
+	s.ResourceRetentionOptions = v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) SetSecurityGroupId(v string) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet {
+	s.SecurityGroupId = &v
 	return s
 }
 
@@ -445,8 +478,18 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSet) Valida
 			return err
 		}
 	}
+	if s.InstanceTypeFamilyOptions != nil {
+		if err := s.InstanceTypeFamilyOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.RepairItems != nil {
 		if err := s.RepairItems.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.ResourceRetentionOptions != nil {
+		if err := s.ResourceRetentionOptions.Validate(); err != nil {
 			return err
 		}
 	}
@@ -489,8 +532,12 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAddAccou
 }
 
 type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions struct {
-	ImageNameSuffix      *string `json:"ImageNameSuffix,omitempty" xml:"ImageNameSuffix,omitempty"`
-	RetainCloudAssistant *bool   `json:"RetainCloudAssistant,omitempty" xml:"RetainCloudAssistant,omitempty"`
+	// example:
+	//
+	// true
+	CompleteOnImageInstantAccess *bool   `json:"CompleteOnImageInstantAccess,omitempty" xml:"CompleteOnImageInstantAccess,omitempty"`
+	ImageNameSuffix              *string `json:"ImageNameSuffix,omitempty" xml:"ImageNameSuffix,omitempty"`
+	RetainCloudAssistant         *bool   `json:"RetainCloudAssistant,omitempty" xml:"RetainCloudAssistant,omitempty"`
 }
 
 func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions) String() string {
@@ -501,12 +548,21 @@ func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedO
 	return s.String()
 }
 
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions) GetCompleteOnImageInstantAccess() *bool {
+	return s.CompleteOnImageInstantAccess
+}
+
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions) GetImageNameSuffix() *string {
 	return s.ImageNameSuffix
 }
 
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions) GetRetainCloudAssistant() *bool {
 	return s.RetainCloudAssistant
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions) SetCompleteOnImageInstantAccess(v bool) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions {
+	s.CompleteOnImageInstantAccess = &v
+	return s
 }
 
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions) SetImageNameSuffix(v string) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetAdvancedOptions {
@@ -718,19 +774,21 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImageSec
 }
 
 type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions struct {
-	Architecture        *string                                                                                              `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
-	BootMode            *string                                                                                              `json:"BootMode,omitempty" xml:"BootMode,omitempty"`
-	Description         *string                                                                                              `json:"Description,omitempty" xml:"Description,omitempty"`
-	DiskDeviceMappings  *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsDiskDeviceMappings `json:"DiskDeviceMappings,omitempty" xml:"DiskDeviceMappings,omitempty" type:"Struct"`
-	Features            *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsFeatures           `json:"Features,omitempty" xml:"Features,omitempty" type:"Struct"`
-	ImageName           *string                                                                                              `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	ImportImageTags     *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsImportImageTags    `json:"ImportImageTags,omitempty" xml:"ImportImageTags,omitempty" type:"Struct"`
-	LicenseType         *string                                                                                              `json:"LicenseType,omitempty" xml:"LicenseType,omitempty"`
-	OSType              *string                                                                                              `json:"OSType,omitempty" xml:"OSType,omitempty"`
-	Platform            *string                                                                                              `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	RetainImportedImage *bool                                                                                                `json:"RetainImportedImage,omitempty" xml:"RetainImportedImage,omitempty"`
-	RetentionStrategy   *string                                                                                              `json:"RetentionStrategy,omitempty" xml:"RetentionStrategy,omitempty"`
-	RoleName            *string                                                                                              `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
+	Architecture       *string                                                                                              `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
+	BootMode           *string                                                                                              `json:"BootMode,omitempty" xml:"BootMode,omitempty"`
+	Description        *string                                                                                              `json:"Description,omitempty" xml:"Description,omitempty"`
+	DiskDeviceMappings *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsDiskDeviceMappings `json:"DiskDeviceMappings,omitempty" xml:"DiskDeviceMappings,omitempty" type:"Struct"`
+	Features           *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsFeatures           `json:"Features,omitempty" xml:"Features,omitempty" type:"Struct"`
+	ImageName          *string                                                                                              `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
+	ImportImageTags    *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptionsImportImageTags    `json:"ImportImageTags,omitempty" xml:"ImportImageTags,omitempty" type:"Struct"`
+	LicenseType        *string                                                                                              `json:"LicenseType,omitempty" xml:"LicenseType,omitempty"`
+	OSType             *string                                                                                              `json:"OSType,omitempty" xml:"OSType,omitempty"`
+	Platform           *string                                                                                              `json:"Platform,omitempty" xml:"Platform,omitempty"`
+	// Deprecated
+	RetainImportedImage *bool `json:"RetainImportedImage,omitempty" xml:"RetainImportedImage,omitempty"`
+	// Deprecated
+	RetentionStrategy *string `json:"RetentionStrategy,omitempty" xml:"RetentionStrategy,omitempty"`
+	RoleName          *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
 }
 
 func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportImageOptions) String() string {
@@ -1070,6 +1128,141 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetImportIm
 	return dara.Validate(s)
 }
 
+type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions struct {
+	CpuCores             *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores             `json:"CpuCores,omitempty" xml:"CpuCores,omitempty" type:"Struct"`
+	InstanceTypeFamilies *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies `json:"InstanceTypeFamilies,omitempty" xml:"InstanceTypeFamilies,omitempty" type:"Struct"`
+	MemorySizes          *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes          `json:"MemorySizes,omitempty" xml:"MemorySizes,omitempty" type:"Struct"`
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) GetCpuCores() *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores {
+	return s.CpuCores
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) GetInstanceTypeFamilies() *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies {
+	return s.InstanceTypeFamilies
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) GetMemorySizes() *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes {
+	return s.MemorySizes
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) SetCpuCores(v *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions {
+	s.CpuCores = v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) SetInstanceTypeFamilies(v *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions {
+	s.InstanceTypeFamilies = v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) SetMemorySizes(v *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions {
+	s.MemorySizes = v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptions) Validate() error {
+	if s.CpuCores != nil {
+		if err := s.CpuCores.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.InstanceTypeFamilies != nil {
+		if err := s.InstanceTypeFamilies.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.MemorySizes != nil {
+		if err := s.MemorySizes.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores struct {
+	CpuCore []*int32 `json:"CpuCore,omitempty" xml:"CpuCore,omitempty" type:"Repeated"`
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores) GetCpuCore() []*int32 {
+	return s.CpuCore
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores) SetCpuCore(v []*int32) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores {
+	s.CpuCore = v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsCpuCores) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies struct {
+	InstanceTypeFamily []*string `json:"InstanceTypeFamily,omitempty" xml:"InstanceTypeFamily,omitempty" type:"Repeated"`
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies) GetInstanceTypeFamily() []*string {
+	return s.InstanceTypeFamily
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies) SetInstanceTypeFamily(v []*string) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies {
+	s.InstanceTypeFamily = v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsInstanceTypeFamilies) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes struct {
+	MemorySize []*float32 `json:"MemorySize,omitempty" xml:"MemorySize,omitempty" type:"Repeated"`
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes) GetMemorySize() []*float32 {
+	return s.MemorySize
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes) SetMemorySize(v []*float32) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes {
+	s.MemorySize = v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetInstanceTypeFamilyOptionsMemorySizes) Validate() error {
+	return dara.Validate(s)
+}
+
 type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems struct {
 	RepairItem []*string `json:"RepairItem,omitempty" xml:"RepairItem,omitempty" type:"Repeated"`
 }
@@ -1092,6 +1285,34 @@ func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairIt
 }
 
 func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetRepairItems) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions struct {
+	// example:
+	//
+	// RetainOnlyFailed
+	ImportImageRetentionStrategy *string `json:"ImportImageRetentionStrategy,omitempty" xml:"ImportImageRetentionStrategy,omitempty"`
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions) GetImportImageRetentionStrategy() *string {
+	return s.ImportImageRetentionStrategy
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions) SetImportImageRetentionStrategy(v string) *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions {
+	s.ImportImageRetentionStrategy = &v
+	return s
+}
+
+func (s *DescribeImagePipelinesResponseBodyImagePipelineImagePipelineSetResourceRetentionOptions) Validate() error {
 	return dara.Validate(s)
 }
 

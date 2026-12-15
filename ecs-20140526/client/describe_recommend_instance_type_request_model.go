@@ -52,9 +52,9 @@ type iDescribeRecommendInstanceTypeRequest interface {
 }
 
 type DescribeRecommendInstanceTypeRequest struct {
-	// The number of vCPUs of the ECS instance.
+	// The number of vCPUs for the ECS instance.
 	//
-	// > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU and memory requirements.
+	// > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU count and memory size.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type DescribeRecommendInstanceTypeRequest struct {
 	Cores *int32 `json:"Cores,omitempty" xml:"Cores,omitempty"`
 	// The billing method of the ECS instance. For details, see [Billing overview](https://help.aliyun.com/document_detail/25398.html). Valid values:
 	//
-	// - PrePaid: subscription
+	// - PrePaid: Subscription.
 	//
-	// - PostPaid: pay-as-you-go
+	// - PostPaid: Pay-as-you-go.
 	//
 	// Default value: PostPaid.
 	//
@@ -74,17 +74,17 @@ type DescribeRecommendInstanceTypeRequest struct {
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
 	// The level of the instance family. Valid values:
 	//
-	// - EntryLevel: entry level.
+	// - EntryLevel: Entry-level.
 	//
-	// - EnterpriseLevel: enterprise level.
+	// - EnterpriseLevel: Enterprise-level.
 	//
-	// - CreditEntryLevel: credit-based entry level. For details, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
+	// - CreditEntryLevel: Credit entry-level. For details, see [Burstable instances](https://help.aliyun.com/document_detail/59977.html).
 	//
 	// example:
 	//
 	// EnterpriseLevel
 	InstanceFamilyLevel *string `json:"InstanceFamilyLevel,omitempty" xml:"InstanceFamilyLevel,omitempty"`
-	// The specified instance type. For details, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the most recent instance type list.
+	// The specified instance type. For details, see [Instance families](https://help.aliyun.com/document_detail/25378.html). You can also invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to obtain the latest instance type list.
 	//
 	// > If you specify InstanceType, you cannot specify Cores or Memory.
 	//
@@ -92,19 +92,19 @@ type DescribeRecommendInstanceTypeRequest struct {
 	//
 	// ecs.hfg6.large
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The set of alternative instance families from which alternative instance types are selected. You can specify up to 10 instance families.
+	// Settings for the alternative instance family set. Alternative instance types are selected from the instance families specified by this parameter. You can specify up to 10 instance families.
 	//
 	// example:
 	//
-	// ecs.hfg6
+	// ["ecs.hfg6"]
 	InstanceTypeFamily []*string `json:"InstanceTypeFamily,omitempty" xml:"InstanceTypeFamily,omitempty" type:"Repeated"`
-	// Specifies whether the instance is I/O optimized. If the instance type supports only non-I/O optimized instances, you cannot set the IoOptimized parameter. Valid values:
+	// Specifies whether the instance is I/O optimized. If the instance type only supports non-I/O optimized instances, you cannot set the IoOptimized parameter. Valid values:
 	//
-	// - optimized: I/O optimized
+	// - optimized: I/O optimized.
 	//
-	// - none: non-I/O optimized
+	// - none: Non-I/O optimized.
 	//
-	// Default value: optimized
+	// Default value: optimized.
 	//
 	// If you specify a retired instance type, the default value is none.
 	//
@@ -112,9 +112,9 @@ type DescribeRecommendInstanceTypeRequest struct {
 	//
 	// optimized
 	IoOptimized *string `json:"IoOptimized,omitempty" xml:"IoOptimized,omitempty"`
-	// The maximum hourly price for pay-as-you-go or spot instances.
+	// The maximum acceptable hourly price for a pay-as-you-go or spot instance.
 	//
-	// > When you set the maximum price for a spot instance, SpotStrategy must be set to SpotWithPriceLimit.
+	// > When you set the maximum unit price for a spot instance, SpotStrategy must be set to SpotWithPriceLimit.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type DescribeRecommendInstanceTypeRequest struct {
 	MaxPrice *float32 `json:"MaxPrice,omitempty" xml:"MaxPrice,omitempty"`
 	// The memory size of the ECS instance. Unit: GiB.
 	//
-	// > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU and memory requirements.
+	// > If you specify both the Cores and Memory parameters, the system matches all instance types that meet the specified vCPU count and memory size.
 	//
 	// example:
 	//
@@ -130,9 +130,9 @@ type DescribeRecommendInstanceTypeRequest struct {
 	Memory *float32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
 	// The network type of the ECS instance. Valid values:
 	//
-	// - vpc: virtual private cloud (VPC).
+	// - vpc: Virtual Private Cloud (VPC).
 	//
-	// - classic: classic network. The classic network is no longer available. For more information, see [Discontinuation notice](https://help.aliyun.com/document_detail/2833134.html).
+	// - classic: Classic network. The classic network feature has been discontinued. For more information, see [Discontinuation announcement](https://help.aliyun.com/document_detail/2833134.html).
 	//
 	// Default value: vpc.
 	//
@@ -144,13 +144,13 @@ type DescribeRecommendInstanceTypeRequest struct {
 	NetworkType  *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The priority-based recommendation strategy. Valid values:
+	// The priority recommendation strategy. Valid values:
 	//
-	// - InventoryFirst: inventory first.
+	// - InventoryFirst: Inventory first.
 	//
-	// - PriceFirst: price first. Instance types are sorted by the hourly price per vCPU in ascending order.
+	// - PriceFirst: Price first. Instance types are sorted by hourly vCPU unit price in ascending order.
 	//
-	// - NewProductFirst: newest product first.
+	// - NewProductFirst: Newest product first.
 	//
 	// Default value: InventoryFirst.
 	//
@@ -158,7 +158,7 @@ type DescribeRecommendInstanceTypeRequest struct {
 	//
 	// PriceFirst
 	PriorityStrategy *string `json:"PriorityStrategy,omitempty" xml:"PriorityStrategy,omitempty"`
-	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to view the latest Alibaba Cloud region list.
 	//
 	// This parameter is required.
 	//
@@ -168,11 +168,11 @@ type DescribeRecommendInstanceTypeRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The scenario in which instance types are recommended. Valid values:
+	// The scenario in which to recommend instance types. Valid values:
 	//
-	// - UPGRADE: upgrade or downgrade an instance type.
+	// - UPGRADE: Upgrade or downgrade the instance type.
 	//
-	// - CREATE: create an instance.
+	// - CREATE: Create an instance.
 	//
 	// Default value: CREATE.
 	//
@@ -182,13 +182,13 @@ type DescribeRecommendInstanceTypeRequest struct {
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
 	// The bidding policy for the spot instance. Valid values:
 	//
-	// - NoSpot: a pay-as-you-go instance.
+	// - NoSpot: Regular pay-as-you-go instance.
 	//
-	// - SpotWithPriceLimit: a spot instance with a maximum hourly price.
+	// - SpotWithPriceLimit: Spot instance with a maximum price limit.
 	//
-	// - SpotAsPriceGo: a spot instance for which the system automatically bids at up to the pay-as-you-go price.
+	// - SpotAsPriceGo: The system automatically places a bid, up to the maximum pay-as-you-go price.
 	//
-	// > When you use SpotStrategy, InstanceChargerType must be set to PostPaid.
+	// > When you use SpotStrategy, InstanceChargeType must be set to PostPaid.
 	//
 	// Default value: NoSpot.
 	//
@@ -198,15 +198,15 @@ type DescribeRecommendInstanceTypeRequest struct {
 	SpotStrategy *string `json:"SpotStrategy,omitempty" xml:"SpotStrategy,omitempty"`
 	// The category of the system disk. Valid values:
 	//
-	// - cloud_efficiency: ultra disk
+	// - cloud_efficiency: Ultra disk.
 	//
-	// - cloud_ssd: standard SSD
+	// - cloud_ssd: Standard SSD.
 	//
-	// - cloud_essd: enterprise SSD (ESSD)
+	// - cloud_essd: Enterprise SSD.
 	//
-	// - cloud: basic disk
+	// - cloud: Basic disk.
 	//
-	// Default value for non-I/O optimized instances: cloud
+	// Default value for non-I/O optimized instances: cloud.
 	//
 	// Default value for I/O optimized instances: cloud_efficiency.
 	//
@@ -214,9 +214,9 @@ type DescribeRecommendInstanceTypeRequest struct {
 	//
 	// cloud_ssd
 	SystemDiskCategory *string `json:"SystemDiskCategory,omitempty" xml:"SystemDiskCategory,omitempty"`
-	// The zone ID. You can call [DescribeZones](https://help.aliyun.com/document_detail/25610.html) to query the most recent zone list.
+	// The zone ID. You can call the [DescribeZones](https://help.aliyun.com/document_detail/25610.html) operation to view the latest Alibaba Cloud zone list.
 	//
-	// Set ZoneMatchMode to Include (default value) to preferentially recommend instance types in the zone specified by ZoneId and also list instance types in other zones within the same region.
+	// Set ZoneMatchMode to Include (the default value) to prioritize instance types in the specified zone and list instance types in other zones within the same region.
 	//
 	// example:
 	//
@@ -224,12 +224,11 @@ type DescribeRecommendInstanceTypeRequest struct {
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 	// Specifies whether to recommend only instance types in the zone specified by ZoneId. Valid values:
 	//
-	// - Strict: recommends only instance types in the zone specified by ZoneId.
+	// - Strict: Recommends only instance types in the zone specified by ZoneId.
 	//
-	// - Include: recommends instance types in other zones within the same region.
+	// - Include: Recommends instance types in other zones within the same region.
 	//
-	//
-	// When ZoneId is specified, the default value of this parameter is Strict, which indicates that only instance types in the zone specified by ZoneId are recommended.
+	// When ZoneId is specified, the default value is Strict, which indicates that only instance types in the specified zone are recommended.
 	//
 	// example:
 	//

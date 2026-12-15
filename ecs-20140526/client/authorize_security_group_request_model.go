@@ -58,7 +58,7 @@ type iAuthorizeSecurityGroupRequest interface {
 }
 
 type AuthorizeSecurityGroupRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type AuthorizeSecurityGroupRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.Description to specify the description of the security group rule.
+	// **[Deprecated]*	- Use `Permissions.N.Description` to specify the description of the security group rule.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type AuthorizeSecurityGroupRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.DestCidrIp to specify the destination IPv4 CIDR block.
+	// **[Deprecated]*	- Use `Permissions.N.DestCidrIp` to specify the destination IPv4 CIDR block.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type AuthorizeSecurityGroupRequest struct {
 	DestCidrIp *string `json:"DestCidrIp,omitempty" xml:"DestCidrIp,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.IpProtocol to specify the protocol type.
+	// **[Deprecated]*	- Use `Permissions.N.IpProtocol` to specify the protocol type.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type AuthorizeSecurityGroupRequest struct {
 	IpProtocol *string `json:"IpProtocol,omitempty" xml:"IpProtocol,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.Ipv6DestCidrIp to specify the destination IPv6 CIDR block.
+	// **[Deprecated]*	- Use `Permissions.N.Ipv6DestCidrIp` to specify the destination IPv6 CIDR block.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type AuthorizeSecurityGroupRequest struct {
 	Ipv6DestCidrIp *string `json:"Ipv6DestCidrIp,omitempty" xml:"Ipv6DestCidrIp,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.Ipv6SourceCidrIp to specify the source IPv6 CIDR block.
+	// **[Deprecated]*	- Use `Permissions.N.Ipv6SourceCidrIp` to specify the source IPv6 CIDR block.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type AuthorizeSecurityGroupRequest struct {
 	Ipv6SourceCidrIp *string `json:"Ipv6SourceCidrIp,omitempty" xml:"Ipv6SourceCidrIp,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.NicType to specify the NIC type.
+	// **[Deprecated]*	- Use `Permissions.N.NicType` to specify the NIC type.
 	//
 	// example:
 	//
@@ -114,11 +114,11 @@ type AuthorizeSecurityGroupRequest struct {
 	NicType      *string `json:"NicType,omitempty" xml:"NicType,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The array of security group rules. Valid values for the array length: 1 to 100.
+	// The array of security group rules. Array length: 1 to 100.
 	Permissions []*AuthorizeSecurityGroupRequestPermissions `json:"Permissions,omitempty" xml:"Permissions,omitempty" type:"Repeated"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.Policy for access permission settings.
+	// **[Deprecated]*	- Use `Permissions.N.Policy` for the access permissions settings.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type AuthorizeSecurityGroupRequest struct {
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.PortRange to specify the port range.
+	// **[Deprecated]*	- Use `Permissions.N.PortRange` to specify the port range.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ type AuthorizeSecurityGroupRequest struct {
 	PortRange *string `json:"PortRange,omitempty" xml:"PortRange,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.Priority to specify the priority of the security group rule.
+	// **[Deprecated]*	- Use `Permissions.N.Priority` to specify the priority of the security group rule.
 	//
 	// example:
 	//
@@ -160,7 +160,7 @@ type AuthorizeSecurityGroupRequest struct {
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.SourceCidrIp to specify the source IPv4 CIDR block.
+	// **[Deprecated]*	- Use `Permissions.N.SourceCidrIp` to specify the source IPv4 CIDR block.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type AuthorizeSecurityGroupRequest struct {
 	SourceCidrIp *string `json:"SourceCidrIp,omitempty" xml:"SourceCidrIp,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.SourceGroupId to specify the source security group ID.
+	// **[Deprecated]*	- Use `Permissions.N.SourceGroupId` to specify the source security group ID.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type AuthorizeSecurityGroupRequest struct {
 	SourceGroupId *string `json:"SourceGroupId,omitempty" xml:"SourceGroupId,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.SourceGroupOwnerAccount to specify the Alibaba Cloud account that owns the source security group.
+	// **[Deprecated]*	- Use `Permissions.N.SourceGroupOwnerAccount` to specify the Alibaba Cloud account that owns the source security group.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type AuthorizeSecurityGroupRequest struct {
 	SourceGroupOwnerAccount *string `json:"SourceGroupOwnerAccount,omitempty" xml:"SourceGroupOwnerAccount,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.SourceGroupOwnerId to specify the ID of the Alibaba Cloud account that owns the source security group.
+	// **[Deprecated]*	- Use `Permissions.N.SourceGroupOwnerId` to specify the ID of the Alibaba Cloud account that owns the source security group.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type AuthorizeSecurityGroupRequest struct {
 	SourceGroupOwnerId *int64 `json:"SourceGroupOwnerId,omitempty" xml:"SourceGroupOwnerId,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.SourcePortRange to specify the source port range.
+	// **[Deprecated]*	- Use `Permissions.N.SourcePortRange` to specify the source port range.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type AuthorizeSecurityGroupRequest struct {
 	SourcePortRange *string `json:"SourcePortRange,omitempty" xml:"SourcePortRange,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use Permissions.N.SourcePrefixListId to specify the source prefix list ID.
+	// **[Deprecated]*	- Use `Permissions.N.SourcePrefixListId` to specify the source prefix list ID.
 	//
 	// example:
 	//
@@ -443,7 +443,7 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// This is description.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The destination IPv4 CIDR block. Both CIDR format and IPv4 format address ranges are supported.
+	// The destination IPv4 CIDR block. Both CIDR blocks and IPv4 address ranges are supported.
 	//
 	// This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
 	//
@@ -465,7 +465,7 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// - ALL: all protocols.
 	//
-	// 2. IANA-standard protocol numbers, which are integers from 0 to 255. This is available in the following regions:
+	// 2. IANA-standard protocol numbers, which are integers from 0 to 255. Supported regions:
 	//
 	// - Philippines
 	//
@@ -485,33 +485,33 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// ALL
 	IpProtocol *string `json:"IpProtocol,omitempty" xml:"IpProtocol,omitempty"`
-	// The destination IPv6 CIDR block. Both CIDR format and IPv6 format address ranges are supported.
+	// The destination IPv6 CIDR block. Both CIDR blocks and IPv6 address ranges are supported.
 	//
 	// This parameter is used to support quintuple rules. For more information, see [Quintuple rules for security groups](https://help.aliyun.com/document_detail/97439.html).
 	//
-	// > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the DestCidrIp parameter in the same settings.
+	// > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the `DestCidrIp` parameter.
 	//
 	// example:
 	//
 	// 2001:250:6000::***
 	Ipv6DestCidrIp *string `json:"Ipv6DestCidrIp,omitempty" xml:"Ipv6DestCidrIp,omitempty"`
-	// The source IPv6 CIDR block for access permission settings. Both CIDR format and IPv6 format address ranges are supported.
+	// The source IPv6 CIDR block for the access permissions settings. Supports the CIDR format and IPv6 format IP address ranges.
 	//
-	// > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the SourceCidrIp parameter in the same settings.
+	// > This parameter is valid only for VPC-type ECS instances that support IPv6. You cannot specify both this parameter and the `SourceCidrIp` parameter.
 	//
 	// example:
 	//
 	// 2001:250:6000::***
 	Ipv6SourceCidrIp *string `json:"Ipv6SourceCidrIp,omitempty" xml:"Ipv6SourceCidrIp,omitempty"`
-	// The NIC type for security group rules in the classic network. Valid values:
+	// The network interface controller (NIC) type for security group rules in the classic network type. Valid values:
 	//
 	// - internet: public NIC.
 	//
-	// - intranet: internal NIC.
+	// - intranet: internal network NIC.
 	//
-	// No NIC type settings are required for security group rules in a VPC. The default value is intranet, and it can only be set to intranet.
+	// You do not need to specify the NIC type for security group rules in a VPC. The default value is intranet, and it can only be intranet.
 	//
-	// When you configure mutual access between security groups, which means only the DestGroupId parameter is specified, this parameter can only be set to intranet.
+	// When you configure the mutual access settings between security groups, which means only the DestGroupId parameter is specified, the value can only be intranet.
 	//
 	// Default value: internet.
 	//
@@ -519,11 +519,11 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// intranet
 	NicType *string `json:"NicType,omitempty" xml:"NicType,omitempty"`
-	// The access permission settings. Valid values:
+	// The access permissions settings. Valid values:
 	//
 	// - accept: allows access.
 	//
-	// - drop: denies access without returning a rejection message. The initiator experiences a request timeout or a connection failure.
+	// - drop: deny access without returning a rejection message. The initiator experiences a request timeout or a connection failure.
 	//
 	// Default value: accept.
 	//
@@ -531,7 +531,7 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// accept
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The destination port range for the specified protocol opened in the security group. Valid values:
+	// The destination port range for the protocol specified in the security group rule. Valid values:
 	//
 	// - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the stop port. Example: 1/200.
 	//
@@ -541,7 +541,7 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// - ALL: -1/-1.
 	//
-	// For more information about common scenarios, see [Common ports used by typical applications](https://help.aliyun.com/document_detail/40724.html).
+	// For more information about common scenarios for ports, see [Common ports used by typical applications](https://help.aliyun.com/document_detail/40724.html).
 	//
 	// example:
 	//
@@ -549,9 +549,9 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	PortRange *string `json:"PortRange,omitempty" xml:"PortRange,omitempty"`
 	// The ID of the port list.
 	//
-	// You can call the DescribePortRangeLists operation to query available port list IDs.
+	// You can call the `DescribePortRangeLists` operation to query available port list IDs.
 	//
-	// - If you specify the Permissions.N.PortRange parameter, this parameter is ignored.
+	// - If you specify the `Permissions.N.PortRange` parameter, this parameter is ignored.
 	//
 	// - Port lists are not supported when the network type of the security group is classic network. For more information about the limits on security groups and port lists, see [Security group limits](~~25412#SecurityGroupQuota1~~).
 	//
@@ -567,45 +567,45 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// 1
 	Priority *string `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The source IPv4 CIDR block for access permission settings. Both CIDR format and IPv4 format address ranges are supported.
+	// The source IPv4 CIDR block for the access permissions settings. Supports the CIDR format and IPv4 format IP address ranges.
 	//
 	// example:
 	//
 	// 10.0.0.0/8
 	SourceCidrIp *string `json:"SourceCidrIp,omitempty" xml:"SourceCidrIp,omitempty"`
-	// The ID of the source security group for access permission settings.
+	// The ID of the source security group for the access permissions settings.
 	//
-	// - You must specify at least one of the following parameters: SourceGroupId, SourceCidrIp, Ipv6SourceCidrIp, and SourcePrefixListId.
+	// - You must specify at least one of the following parameters: `SourceGroupId`, `SourceCidrIp`, `Ipv6SourceCidrIp`, and `SourcePrefixListId`.
 	//
-	// - If you specify SourceGroupId but do not specify SourceCidrIp or Ipv6SourceCidrIp, you must set NicType to intranet.
+	// - If you specify `SourceGroupId` but do not specify `SourceCidrIp` or `Ipv6SourceCidrIp`, you must set `NicType` to `intranet`.
 	//
-	// - If you specify both SourceGroupId and SourceCidrIp, SourceCidrIp takes precedence by default.
+	// - If you specify both `SourceGroupId` and `SourceCidrIp`, `SourceCidrIp` takes precedence by default.
 	//
 	// example:
 	//
 	// sg-bp67acfmxazb4p****
 	SourceGroupId *string `json:"SourceGroupId,omitempty" xml:"SourceGroupId,omitempty"`
-	// The Alibaba Cloud account that owns the source security group for cross-account security group rule settings.
+	// The Alibaba Cloud account that owns the source security group when you configure security group rules across accounts.
 	//
-	// - If neither SourceGroupOwnerAccount nor SourceGroupOwnerId is specified, the rule applies to the access permission settings for your other security groups.
+	// - If neither `SourceGroupOwnerAccount` nor `SourceGroupOwnerId` is specified, the rule is considered to configure the access permissions settings for your other security groups to access.
 	//
-	// - If SourceCidrIp is specified, the SourceGroupOwnerAccount parameter is invalid.
+	// - If the `SourceCidrIp` parameter is specified, `SourceGroupOwnerAccount` is invalid.
 	//
 	// example:
 	//
 	// test@aliyun.com
 	SourceGroupOwnerAccount *string `json:"SourceGroupOwnerAccount,omitempty" xml:"SourceGroupOwnerAccount,omitempty"`
-	// The ID of the Alibaba Cloud account that owns the source security group for cross-account security group rule settings.
+	// The ID of the Alibaba Cloud account that owns the source security group when you configure security group rules across accounts.
 	//
-	// - If neither SourceGroupOwnerAccount nor SourceGroupOwnerId is specified, the rule applies to the access permission settings for your other security groups.
+	// - If neither `SourceGroupOwnerAccount` nor `SourceGroupOwnerId` is specified, the rule is considered to configure the access permissions settings for your other security groups to access.
 	//
-	// - If SourceCidrIp is specified, the SourceGroupOwnerAccount parameter is invalid.
+	// - If the `SourceCidrIp` parameter is specified, `SourceGroupOwnerAccount` is invalid.
 	//
 	// example:
 	//
 	// 1234567890
 	SourceGroupOwnerId *int64 `json:"SourceGroupOwnerId,omitempty" xml:"SourceGroupOwnerId,omitempty"`
-	// The source port range for the specified protocol. Valid values:
+	// The source port range for the protocol specified in the security group rule. Valid values:
 	//
 	// - TCP or UDP: 1 to 65535. Use a forward slash (/) to separate the start port and the end port. Example: 1/200.
 	//
@@ -621,11 +621,11 @@ type AuthorizeSecurityGroupRequestPermissions struct {
 	//
 	// 7000/8000
 	SourcePortRange *string `json:"SourcePortRange,omitempty" xml:"SourcePortRange,omitempty"`
-	// The ID of the source prefix list for access permission settings. You can call the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query available prefix list IDs.
+	// The ID of the source prefix list for the access permissions settings. You can invoke the [DescribePrefixLists](https://help.aliyun.com/document_detail/205046.html) operation to query available prefix list IDs.
 	//
 	// Precautions:
 	//
-	// If you specify SourceCidrIp, Ipv6SourceCidrIp, or SourceGroupId, this parameter is ignored.
+	// If you specify `SourceCidrIp`, `Ipv6SourceCidrIp`, or `SourceGroupId`, this parameter is ignored.
 	//
 	// For more information, see [Security group limits](~~25412#SecurityGroupQuota1~~).
 	//

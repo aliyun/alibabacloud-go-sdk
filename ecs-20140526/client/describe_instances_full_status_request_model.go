@@ -48,7 +48,7 @@ type DescribeInstancesFullStatusRequest struct {
 	//
 	// example:
 	//
-	// e-bp1hygp5b04o56l0****
+	// ["e-bp1hygp5b04o56l0****"]
 	EventId []*string `json:"EventId,omitempty" xml:"EventId,omitempty" type:"Repeated"`
 	// The type of the event. The EventType parameter is valid only when the InstanceEventType.N parameter is not specified. Valid values:
 	//
@@ -72,7 +72,7 @@ type DescribeInstancesFullStatusRequest struct {
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
 	// The health status of the instance. Valid values:
 	//
-	// - Impaired: The service is damaged.
+	// - Impaired: The service is impaired.
 	//
 	// - Warning: A warning is issued. Instance performance may be degraded due to maintenance.
 	//
@@ -94,13 +94,13 @@ type DescribeInstancesFullStatusRequest struct {
 	//
 	// example:
 	//
-	// InstanceExpiration.Stop
+	// ["InstanceExpiration.Stop"]
 	InstanceEventType []*string `json:"InstanceEventType,omitempty" xml:"InstanceEventType,omitempty" type:"Repeated"`
 	// The list of instance IDs. You can specify up to 100 instance IDs.
 	//
 	// example:
 	//
-	// i-bp67acfmxazb4p****
+	// ["i-bp67acfmxazb4p****"]
 	InstanceId   []*string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Repeated"`
 	OwnerAccount *string   `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64    `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
@@ -302,17 +302,13 @@ func (s *DescribeInstancesFullStatusRequest) Validate() error {
 }
 
 type DescribeInstancesFullStatusRequestEventPublishTime struct {
-	// The end time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-	//
-	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+	// The end time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2017-12-07T00:00:00Z
 	End *string `json:"End,omitempty" xml:"End,omitempty"`
-	// The start time of the event publication time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-	//
-	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+	// The start time of the event publish time. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
@@ -351,17 +347,13 @@ func (s *DescribeInstancesFullStatusRequestEventPublishTime) Validate() error {
 }
 
 type DescribeInstancesFullStatusRequestNotBefore struct {
-	// The end time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-	//
-	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+	// The end time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2017-11-30T00:00:00Z
 	End *string `json:"End,omitempty" xml:"End,omitempty"`
-	// The start time of the scheduled execution time of the event. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
-	//
-	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
+	// The start time of the scheduled execution time of the event. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//

@@ -31,13 +31,13 @@ type DescribeDisksResponseBody struct {
 	//
 	// AAAAAdDWBF2****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters for pagination.
+	// > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters to perform paged queries.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters for pagination.
+	// > This parameter will be deprecated soon. Use the `NextToken` and `MaxResults` parameters to perform paged queries.
 	//
 	// example:
 	//
@@ -51,7 +51,7 @@ type DescribeDisksResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The total number of queried entries.
 	//
-	// > When you use the `MaxResults` and `NextToken` parameters for pagination, the returned value of the `TotalCount` parameter is invalid.
+	// > When you use the `MaxResults` and `NextToken` parameters for paged queries, the returned value of the `TotalCount` parameter is invalid.
 	//
 	// example:
 	//

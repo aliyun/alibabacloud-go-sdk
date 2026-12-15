@@ -25,23 +25,23 @@ type iDescribeNetworkInterfacesResponseBody interface {
 
 type DescribeNetworkInterfacesResponseBody struct {
 	NetworkInterfaceSets *DescribeNetworkInterfacesResponseBodyNetworkInterfaceSets `json:"NetworkInterfaceSets,omitempty" xml:"NetworkInterfaceSets,omitempty" type:"Struct"`
-	// The pagination token returned by the current request.
+	// The pagination token returned by this call.
 	//
 	// example:
 	//
 	// AAAAAdDWBF2****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number for paged queries.
+	// The paging query parameter.
 	//
-	// > This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.
+	// > This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size for paged queries.
+	// The paging query parameter.
 	//
-	// > This parameter will be deprecated soon. Use NextToken and MaxResults for pagination.
+	// > This parameter will be taken offline soon. Use NextToken and MaxResults to complete the paging query.
 	//
 	// example:
 	//
@@ -53,9 +53,9 @@ type DescribeNetworkInterfacesResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of returned ENIs.
+	// The total number of elastic network interface controllers (NIC) returned.
 	//
-	// > When you use the `MaxResults` and `NextToken` parameters for pagination, the returned value of the `TotalCount` parameter is meaningless.
+	// > When you use the `MaxResults` and `NextToken` parameters for a paging query, the returned value of the `TotalCount` parameter is meaningless.
 	//
 	// example:
 	//

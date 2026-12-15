@@ -62,7 +62,7 @@ func (s *DescribeImageFromFamilyResponseBody) Validate() error {
 }
 
 type DescribeImageFromFamilyResponseBodyImage struct {
-	// The system architecture type of the image. Valid values:
+	// The system architecture of the image. Valid values:
 	//
 	// - i386
 	//
@@ -72,7 +72,7 @@ type DescribeImageFromFamilyResponseBodyImage struct {
 	//
 	// x86_64
 	Architecture *string `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
-	// The time when the image was created. The time follows the ISO 8601 standard in UTC.
+	// The time when the image was created. The time follows the ISO 8601 standard and is displayed in UTC.
 	//
 	// example:
 	//
@@ -105,13 +105,13 @@ type DescribeImageFromFamilyResponseBodyImage struct {
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
 	// The alias of the image owner. Valid values:
 	//
-	// - system: public image.
+	// - system: public images.
 	//
-	// - self: your custom image.
+	// - self: your custom images.
 	//
-	// - others: public image of another user.
+	// - others: images shared by other users.
 	//
-	// - marketplace: Alibaba Cloud Marketplace image.
+	// - marketplace: Alibaba Cloud Marketplace images.
 	//
 	// example:
 	//
@@ -123,43 +123,43 @@ type DescribeImageFromFamilyResponseBodyImage struct {
 	//
 	// 2
 	ImageVersion *string `json:"ImageVersion,omitempty" xml:"ImageVersion,omitempty"`
-	// Indicates whether the image is a copy of another image.
+	// Indicates whether the image is a copied image.
 	//
 	// example:
 	//
 	// false
 	IsCopied *bool `json:"IsCopied,omitempty" xml:"IsCopied,omitempty"`
-	// Indicates whether the custom image has been shared with other users.
+	// Indicates whether the custom image was shared with other users.
 	//
 	// example:
 	//
 	// true
 	IsSelfShared *string `json:"IsSelfShared,omitempty" xml:"IsSelfShared,omitempty"`
-	// Indicates whether you have subscribed to the Terms of Service for the image product that corresponds to the product code.
+	// Indicates whether you have subscribed to the terms of service for the image product associated with the product code.
 	//
 	// example:
 	//
 	// false
 	IsSubscribed *bool `json:"IsSubscribed,omitempty" xml:"IsSubscribed,omitempty"`
-	// Indicates whether cloud-init is supported.
+	// Indicates whether the image supports cloud-init.
 	//
 	// example:
 	//
 	// true
 	IsSupportCloudinit *bool `json:"IsSupportCloudinit,omitempty" xml:"IsSupportCloudinit,omitempty"`
-	// Indicates whether the image can be used on I/O optimized instances.
+	// Indicates whether the image can run on I/O optimized instances.
 	//
 	// example:
 	//
 	// true
 	IsSupportIoOptimized *bool `json:"IsSupportIoOptimized,omitempty" xml:"IsSupportIoOptimized,omitempty"`
-	// The China-locale display name of the operating system.
+	// The Chinese display name of the operating system.
 	//
 	// example:
 	//
 	// Alibaba Cloud Linux 2.1903
 	OSName *string `json:"OSName,omitempty" xml:"OSName,omitempty"`
-	// The type of the operating system. Valid values:
+	// The operating system type. Valid values:
 	//
 	// - windows
 	//
@@ -181,7 +181,7 @@ type DescribeImageFromFamilyResponseBodyImage struct {
 	//
 	// jxsc00****
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The image creation progress, in percent.
+	// The image creation progress, in percentage.
 	//
 	// example:
 	//
@@ -195,24 +195,24 @@ type DescribeImageFromFamilyResponseBodyImage struct {
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
 	// The status of the image. Valid values:
 	//
-	// - UnAvailable: unavailable
+	// - UnAvailable: The image is unavailable.
 	//
-	// - Available: available
+	// - Available: The image is available.
 	//
-	// - Creating: being created
+	// - Creating: The image is being created.
 	//
-	// - CreateFailed: failed to be created
+	// - CreateFailed: The image failed to be created.
 	//
 	// example:
 	//
 	// Available
 	Status *string                                       `json:"Status,omitempty" xml:"Status,omitempty"`
 	Tags   *DescribeImageFromFamilyResponseBodyImageTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The type of resource to which the image is associated. Valid values:
+	// The type of the resource that references the image. Valid values:
 	//
-	// - instance: one or more ECS instances have been created from the image.
+	// - instance: One or more ECS instances were created from the image.
 	//
-	// - none: no ECS instances have been created from the image.
+	// - none: No ECS instances were created from the image.
 	//
 	// example:
 	//

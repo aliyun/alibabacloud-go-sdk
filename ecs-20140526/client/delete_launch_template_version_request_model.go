@@ -28,13 +28,13 @@ type iDeleteLaunchTemplateVersionRequest interface {
 }
 
 type DeleteLaunchTemplateVersionRequest struct {
-	// The version numbers of the template to be deleted.
+	// The version numbers of the launch template to delete.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 2
+	// [2]
 	DeleteVersion []*int64 `json:"DeleteVersion,omitempty" xml:"DeleteVersion,omitempty" type:"Repeated"`
 	// The ID of the launch template to delete. For more information, see [DescribeLaunchTemplates](https://help.aliyun.com/document_detail/73759.html).
 	//
