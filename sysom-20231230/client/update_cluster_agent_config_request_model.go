@@ -34,7 +34,7 @@ type UpdateClusterAgentConfigRequest struct {
 	//
 	// c8b90bc1b2ef0436f81213c032b75c5f3
 	ClusterId *string `json:"clusterId,omitempty" xml:"clusterId,omitempty"`
-	// The ID of the component configuration to be installed on the cluster.
+	// The ID of the component configuration to install on the cluster.
 	//
 	// This parameter is required.
 	//

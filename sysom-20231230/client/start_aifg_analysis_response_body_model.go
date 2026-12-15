@@ -96,7 +96,7 @@ func (s *StartAifgAnalysisResponseBody) Validate() error {
 }
 
 type StartAifgAnalysisResponseBodyData struct {
-	// The identifier.
+	// The identifier ID.
 	//
 	// example:
 	//

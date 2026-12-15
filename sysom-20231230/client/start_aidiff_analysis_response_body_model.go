@@ -22,15 +22,15 @@ type iStartAIDiffAnalysisResponseBody interface {
 type StartAIDiffAnalysisResponseBody struct {
 	// The status code.
 	//
-	// - If code is Success, the authorization is successful.
+	// - If `code == Success`, the authorization succeeds.
 	//
-	// - Other status codes indicate that the authorization has failed. Check the message field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The AI differential analysis result data.
+	// The result data of the AI differential analysis.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type StartAIDiffAnalysisResponseBody struct {
 	//
 	//       time_perc_diff: "-54%",  # Time percentage difference
 	//
-	//       before_count: 1, # Total call count of the former
+	//       before_count: 1, # Total calls of the former
 	//
-	//       after_count: 2,  # Total call count of the latter
+	//       after_count: 2,  # Total calls of the latter
 	//
-	//       count_diff: 1,   # Call count difference
+	//       count_diff: 1,   # Call difference
 	//
 	//       before_count_perc: "56%", # Total call percentage of the former
 	//
@@ -70,7 +70,7 @@ type StartAIDiffAnalysisResponseBody struct {
 	//
 	// ]"
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// The error code description. This field is empty if no error occurs.
+	// The error code description. This field is empty if no errors occur.
 	//
 	// example:
 	//

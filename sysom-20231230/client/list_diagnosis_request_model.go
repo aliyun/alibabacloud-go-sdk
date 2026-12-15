@@ -28,17 +28,17 @@ type ListDiagnosisRequest struct {
 	//
 	// 1
 	Current *int64 `json:"current,omitempty" xml:"current,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The diagnostic parameters. Different diagnostic types require different diagnostic parameters. You can use this field to filter records whose parameters match the specified values.
+	// The diagnostic parameters. Different diagnostic types require different parameters. You can use this field to filter records that match specific parameter values.
 	//
 	// example:
 	//
-	// [{\\"key\\":\\"region\\",\\"value\\":\\"cn-beijing\\"}]
+	// [{\"key\":\"region\",\"value\":\"cn-beijing\"}]
 	Params *string `json:"params,omitempty" xml:"params,omitempty"`
 	// The diagnostic type.
 	//
@@ -46,9 +46,7 @@ type ListDiagnosisRequest struct {
 	//
 	// memgraph
 	ServiceName *string `json:"service_name,omitempty" xml:"service_name,omitempty"`
-	// The execution status of the diagnostic task.
-	//
-	// Valid values:
+	// The execution status of the diagnostic task. Valid values:
 	//
 	// - **Ready**: Ready.
 	//

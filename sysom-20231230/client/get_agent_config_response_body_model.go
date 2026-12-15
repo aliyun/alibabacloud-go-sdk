@@ -34,7 +34,7 @@ type GetAgentConfigResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the error message of the request.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type GetAgentConfigResponseBodyData struct {
 	//
 	// Configuration-x
 	ConfigName *string `json:"configName,omitempty" xml:"configName,omitempty"`
-	// The type of the configuration.
+	// The configuration type.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type GetAgentConfigResponseBodyData struct {
 	//
 	// example:
 	//
-	// The specific content of the copilot reply
+	// The specific content of the Copilot reply
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
 	// The creation time.
 	//

@@ -28,15 +28,15 @@ type InstallAgentResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *InstallAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -104,9 +104,7 @@ func (s *InstallAgentResponseBody) Validate() error {
 }
 
 type InstallAgentResponseBodyData struct {
-	// The task ID.
-	//
-	// You can use this task ID to call the GetAgentTask operation to query the task execution status.
+	// The task ID. You can use this task ID to call the GetAgentTask operation to query the execution status of the task.
 	//
 	// example:
 	//

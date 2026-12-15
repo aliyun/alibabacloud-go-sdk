@@ -96,8 +96,26 @@ func (s *GetHotspotPidListResponseBody) Validate() error {
 }
 
 type GetHotspotPidListResponseBodyData struct {
-	// The list of field names.
+	// The name of the pod to query.
+	//
+	// example:
+	//
+	// sm-20--ee233716-be50-4fe5-83fb-b75ab0476105
+	Cgroup *string `json:"cgroup,omitempty" xml:"cgroup,omitempty"`
+	// The list of column names.
 	Columns []*string `json:"columns,omitempty" xml:"columns,omitempty" type:"Repeated"`
+	// The scope of the pod query.
+	//
+	// example:
+	//
+	// all
+	PodScope *string `json:"podScope,omitempty" xml:"podScope,omitempty"`
+	// The name of the table to query.
+	//
+	// example:
+	//
+	// prof_atp_java
+	Table *string `json:"table,omitempty" xml:"table,omitempty"`
 	// The list of process information.
 	Values [][]*string `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
 }
@@ -110,16 +128,43 @@ func (s GetHotspotPidListResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *GetHotspotPidListResponseBodyData) GetCgroup() *string {
+	return s.Cgroup
+}
+
 func (s *GetHotspotPidListResponseBodyData) GetColumns() []*string {
 	return s.Columns
+}
+
+func (s *GetHotspotPidListResponseBodyData) GetPodScope() *string {
+	return s.PodScope
+}
+
+func (s *GetHotspotPidListResponseBodyData) GetTable() *string {
+	return s.Table
 }
 
 func (s *GetHotspotPidListResponseBodyData) GetValues() [][]*string {
 	return s.Values
 }
 
+func (s *GetHotspotPidListResponseBodyData) SetCgroup(v string) *GetHotspotPidListResponseBodyData {
+	s.Cgroup = &v
+	return s
+}
+
 func (s *GetHotspotPidListResponseBodyData) SetColumns(v []*string) *GetHotspotPidListResponseBodyData {
 	s.Columns = v
+	return s
+}
+
+func (s *GetHotspotPidListResponseBodyData) SetPodScope(v string) *GetHotspotPidListResponseBodyData {
+	s.PodScope = &v
+	return s
+}
+
+func (s *GetHotspotPidListResponseBodyData) SetTable(v string) *GetHotspotPidListResponseBodyData {
+	s.Table = &v
 	return s
 }
 

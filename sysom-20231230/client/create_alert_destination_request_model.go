@@ -28,21 +28,21 @@ type iCreateAlertDestinationRequest interface {
 }
 
 type CreateAlertDestinationRequest struct {
-	// The ID of the IM bot.
+	// The ID of the IM chatbot.
 	//
 	// example:
 	//
 	// 0ab724ba952448eab4b5ed7ebe1d51ab
 	AppId *string `json:"app_id,omitempty" xml:"app_id,omitempty"`
-	// The secret key of the IM bot.
+	// The secret key of the IM chatbot.
 	//
 	// example:
 	//
 	// cmxjamd2a2MwbzAweHgqZ2U4TH55RjNOP0RUOy8tVVo
 	AppSecret *string `json:"app_secret,omitempty" xml:"app_secret,omitempty"`
-	// The ID of the group.
+	// The group ID.
 	GroupId []*string `json:"group_id,omitempty" xml:"group_id,omitempty" type:"Repeated"`
-	// Specifies whether the IM bot is enabled.
+	// Specifies whether the IM chatbot is enabled.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CreateAlertDestinationRequest struct {
 	//
 	// console
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The push target. Currently, only DingTalk bots are supported.
+	// The push target. Currently, only DingTalk chatbots are supported.
 	//
 	// example:
 	//
@@ -172,13 +172,13 @@ type CreateAlertDestinationRequestParams struct {
 	//
 	// 1xxx
 	Phone *string `json:"phone,omitempty" xml:"phone,omitempty"`
-	// The secret key of the bot.
+	// The secret key of the chatbot.
 	//
 	// example:
 	//
 	// SECxxx
 	Sec *string `json:"sec,omitempty" xml:"sec,omitempty"`
-	// The webhook URL of the bot.
+	// The webhook URL of the chatbot.
 	//
 	// example:
 	//

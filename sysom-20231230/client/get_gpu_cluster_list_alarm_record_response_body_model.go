@@ -30,7 +30,7 @@ type GetGpuClusterListAlarmRecordResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The list of alert data.
 	Data []*GetGpuClusterListAlarmRecordResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The error message returned when the code is not Success.
+	// The error message returned when the response code is not Success.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *GetGpuClusterListAlarmRecordResponseBody) Validate() error {
 }
 
 type GetGpuClusterListAlarmRecordResponseBodyData struct {
-	// The cluster where the alert is triggered.
+	// The cluster where the alert occurred.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	// task job id
 	AlarmTask *string `json:"alarmTask,omitempty" xml:"alarmTask,omitempty"`
-	// The date and time when the alert is triggered.
+	// The time when the alert was triggered.
 	//
 	// example:
 	//
@@ -189,7 +189,7 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	//                       "value": "1",
 	//
-	//                       "key": "Gpu Number\\n"
+	//                       "key": "Gpu Number\n"
 	//
 	//                     }
 	//
@@ -201,7 +201,7 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	//                       "value": "50",
 	//
-	//                       "key": "gpu_util(%)\\n"
+	//                       "key": "gpu_util(%)\n"
 	//
 	//                     }
 	//
@@ -225,7 +225,7 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	//                 "style": {
 	//
-	//                   "fill": "#e94242\\n",
+	//                   "fill": "#e94242\n",
 	//
 	//                   "opacity": "0.1"
 	//
@@ -277,13 +277,13 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	//             },
 	//
-	//             "name": "i-xxxxxx\\n",
+	//             "name": "i-xxxxxx\n",
 	//
 	//             "style": {
 	//
 	//               "fillOpacity": "0.5",
 	//
-	//               "fill": "#e94242\\n"
+	//               "fill": "#e94242\n"
 	//
 	//             },
 	//
@@ -305,9 +305,9 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	//                 {
 	//
-	//                   "value": "v2.22.3\\n",
+	//                   "value": "v2.22.3\n",
 	//
-	//                   "key": "NCCL Version\\n"
+	//                   "key": "NCCL Version\n"
 	//
 	//                 }
 	//
@@ -347,7 +347,7 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	//               "lineWidth": "1",
 	//
-	//               "selectedStyle": "\\"{\\\\\\"opacity\\\\\\": 1, \\\\\\"lineWidth\\\\\\": 1}\\"\\n",
+	//               "selectedStyle": "\"{\\\"opacity\\\": 1, \\\"lineWidth\\\": 1}\"\n",
 	//
 	//               "stroke": "#e94242"
 	//
@@ -373,7 +373,7 @@ type GetGpuClusterListAlarmRecordResponseBodyData struct {
 	//
 	// running、blocking、restart、exited、failed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The UUID of the cloud account.
+	// The UUID of the Alibaba Cloud account.
 	//
 	// example:
 	//

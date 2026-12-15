@@ -32,7 +32,7 @@ type UninstallAgentForClusterRequest struct {
 	AgentVersion *string `json:"agent_version,omitempty" xml:"agent_version,omitempty"`
 	// The cluster ID.
 	//
-	// > This parameter must be set to the ID of an ACK cluster.
+	// > You must specify the ID of an ACK cluster.
 	//
 	// example:
 	//

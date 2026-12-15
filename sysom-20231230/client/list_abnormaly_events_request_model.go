@@ -40,7 +40,7 @@ type ListAbnormalyEventsRequest struct {
 	//
 	// 2d33d4be-bf54-4070-82ca-c1dc2d8b1562
 	Cluster *string `json:"cluster,omitempty" xml:"cluster,omitempty"`
-	// The current page number. This field exists when pagination is used.
+	// The current page number. This parameter is required when pagination is used.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListAbnormalyEventsRequest struct {
 	//
 	// example:
 	//
-	// Node root filesystem usage check
+	// Node root file system usage check
 	Event *string `json:"event,omitempty" xml:"event,omitempty"`
 	// The instance ID.
 	//
@@ -70,25 +70,25 @@ type ListAbnormalyEventsRequest struct {
 	//
 	// potential
 	Level *string `json:"level,omitempty" xml:"level,omitempty"`
-	// The namespace of the pod.
+	// The namespace of the Pod.
 	//
 	// example:
 	//
 	// default
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The number of entries per page. Default value: 5. Valid values: 1 to 100.
+	// The number of entries per page. Valid values: 1 to 100. Default value: 5.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The pod name.
+	// The Pod name.
 	//
 	// example:
 	//
 	// test-pod
 	Pod *string `json:"pod,omitempty" xml:"pod,omitempty"`
-	// Specifies whether to display anomaly events of the pod.
+	// Specifies whether to display the anomaly events of the Pod.
 	//
 	// example:
 	//

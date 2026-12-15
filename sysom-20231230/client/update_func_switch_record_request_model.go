@@ -193,19 +193,19 @@ func (s *UpdateFuncSwitchRecordRequestParams) Validate() error {
 }
 
 type UpdateFuncSwitchRecordRequestParamsArgs struct {
-	// The configuration process.
+	// The process to configure.
 	//
 	// example:
 	//
 	// java
 	AddCmd *string `json:"add_cmd,omitempty" xml:"add_cmd,omitempty"`
-	// The ONCPU tracing switch.
+	// The on-CPU tracing switch.
 	//
 	// example:
 	//
 	// true
 	Cpu *string `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// The start duration, in seconds (s).
+	// The duration, in seconds.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ type UpdateFuncSwitchRecordRequestParamsArgs struct {
 	//
 	// true
 	Locks *string `json:"locks,omitempty" xml:"locks,omitempty"`
-	// The tracing cycle.
+	// The tracing period.
 	//
 	// example:
 	//
@@ -235,7 +235,7 @@ type UpdateFuncSwitchRecordRequestParamsArgs struct {
 	//
 	// true
 	Mem *string `json:"mem,omitempty" xml:"mem,omitempty"`
-	// The process PID.
+	// The process ID.
 	//
 	// example:
 	//

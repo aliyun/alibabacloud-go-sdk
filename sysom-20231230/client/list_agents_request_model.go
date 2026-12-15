@@ -20,13 +20,13 @@ type iListAgentsRequest interface {
 }
 
 type ListAgentsRequest struct {
-	// The current page number. Pages start from page 1.
+	// The current page number. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	Current *int64 `json:"current,omitempty" xml:"current,omitempty"`
-	// Filters plug-ins by plug-in name.
+	// Filters plugins by name.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListAgentsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// Filters the list by Agent type. For example, set this parameter to control to retrieve all Agents of the control type.
+	// Filters the list by agent type. For example, set this parameter to control to retrieve all control agents.
 	//
 	// example:
 	//

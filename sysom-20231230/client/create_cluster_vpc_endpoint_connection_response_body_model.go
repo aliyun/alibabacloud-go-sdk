@@ -26,9 +26,9 @@ type CreateClusterVpcEndpointConnectionResponseBody struct {
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *CreateClusterVpcEndpointConnectionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The description of the error code. This parameter is empty if no error occurs.
+	// The error message. This parameter is empty if no error occurs.
 	//
 	// example:
 	//

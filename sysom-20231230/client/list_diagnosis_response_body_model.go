@@ -22,7 +22,7 @@ type iListDiagnosisResponseBody interface {
 }
 
 type ListDiagnosisResponseBody struct {
-	// The request ID, which can be used for end-to-end diagnostics.
+	// The request ID. It can be used for end-to-end diagnostics.
 	//
 	// example:
 	//
@@ -30,9 +30,9 @@ type ListDiagnosisResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code` is `Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Any other status code indicates that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type ListDiagnosisResponseBody struct {
 	Data []*ListDiagnosisResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If `code` is `Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type ListDiagnosisResponseBody struct {
 	//
 	// SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The total number of records.
+	// The total count.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ func (s *ListDiagnosisResponseBody) Validate() error {
 }
 
 type ListDiagnosisResponseBodyData struct {
-	// The diagnostic error code. A value of 0 indicates no error.
+	// The diagnostic error code. A value of 0 indicates no errors.
 	//
 	// example:
 	//
@@ -639,9 +639,7 @@ type ListDiagnosisResponseBodyData struct {
 	//
 	// memgraph
 	ServiceName *string `json:"service_name,omitempty" xml:"service_name,omitempty"`
-	// The execution status of the diagnostic task.
-	//
-	// Valid values:
+	// The execution status of the diagnostic task. Valid values:
 	//
 	// - **Ready**: Ready.
 	//
@@ -667,7 +665,7 @@ type ListDiagnosisResponseBodyData struct {
 	//
 	// 2024-12-25T15:08:19
 	UpdatedAt *string `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
-	// The URL of the diagnostic details.
+	// The URL for diagnostic details.
 	//
 	// example:
 	//

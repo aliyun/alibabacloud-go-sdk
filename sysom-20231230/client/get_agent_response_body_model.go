@@ -20,7 +20,7 @@ type iGetAgentResponseBody interface {
 }
 
 type GetAgentResponseBody struct {
-	// The request ID, which can be used for end-to-end diagnostics.
+	// The request ID. You can use this ID for end-to-end diagnostics.
 	//
 	// example:
 	//
@@ -28,9 +28,9 @@ type GetAgentResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetAgentResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the error information of the request.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type GetAgentResponseBodyData struct {
 	//
 	// 2024-09-14T20:46:08
 	CreatedAt *string `json:"created_at,omitempty" xml:"created_at,omitempty"`
-	// The description of the component.
+	// The component description.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type GetAgentResponseBodyData struct {
 	//
 	// 74a86327-3170-412c-8e67-da3389ec56a9
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the component.
+	// The component name.
 	//
 	// example:
 	//
 	// SysOM
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The supported architecture.
+	// The supported architectures.
 	//
 	// example:
 	//
@@ -140,13 +140,13 @@ type GetAgentResponseBodyData struct {
 	//
 	// control
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The time when the component was last updated.
+	// The update time.
 	//
 	// example:
 	//
 	// 2024-09-14T20:46:08
 	UpdatedAt *string `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
-	// The version information of the component.
+	// The component version information.
 	Versions []*GetAgentResponseBodyDataVersions `json:"versions,omitempty" xml:"versions,omitempty" type:"Repeated"`
 }
 
@@ -250,31 +250,31 @@ type GetAgentResponseBodyDataVersions struct {
 	//
 	// 2024-09-14T20:46:08
 	CreatedAt *string `json:"created_at,omitempty" xml:"created_at,omitempty"`
-	// The installation script for this agent version.
+	// The installation script for the agent version.
 	//
 	// example:
 	//
 	// sysom.sh install
 	InstallScript *string `json:"install_script,omitempty" xml:"install_script,omitempty"`
-	// The uninstallation script for this agent version.
+	// The uninstallation script for the agent version.
 	//
 	// example:
 	//
 	// sysom.sh uninstall
 	UninstallScript *string `json:"uninstall_script,omitempty" xml:"uninstall_script,omitempty"`
-	// The time when the agent version was last updated.
+	// The time when the agent version was updated.
 	//
 	// example:
 	//
 	// 2024-09-14T20:46:08
 	UpdatedAt *string `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
-	// The upgrade script for this agent version.
+	// The update script for the agent version.
 	//
 	// example:
 	//
 	// sysom.sh upgrade
 	UpgradeScript *string `json:"upgrade_script,omitempty" xml:"upgrade_script,omitempty"`
-	// The version number of the agent.
+	// The agent version number.
 	//
 	// example:
 	//

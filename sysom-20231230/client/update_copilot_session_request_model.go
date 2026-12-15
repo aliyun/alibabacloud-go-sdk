@@ -16,7 +16,7 @@ type iUpdateCopilotSessionRequest interface {
 }
 
 type UpdateCopilotSessionRequest struct {
-	// The session title. The length is 1 to 255 characters.
+	// The session title. The title must be 1 to 255 characters in length.
 	//
 	// example:
 	//

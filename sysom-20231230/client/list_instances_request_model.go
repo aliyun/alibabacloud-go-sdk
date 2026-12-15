@@ -28,15 +28,15 @@ type ListInstancesRequest struct {
 	//
 	// example:
 	//
-	// xxxxx
+	// 12345678-abcd-4abc-8def-1234567890ab
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The current page number. This field is present when pagination is used.
+	// The current page number for pagination.
 	//
 	// example:
 	//
 	// 1
 	Current *int64 `json:"current,omitempty" xml:"current,omitempty"`
-	// The ECS instance ID used to filter results.
+	// The ECS instance ID used to filter instances.
 	//
 	// example:
 	//
@@ -48,13 +48,13 @@ type ListInstancesRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// Filters instances by region.
+	// The region used to filter instances.
 	//
 	// example:
 	//
 	// cn-shenzhen
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// Filters instances by status.
+	// The instance status used to filter instances.
 	//
 	// example:
 	//

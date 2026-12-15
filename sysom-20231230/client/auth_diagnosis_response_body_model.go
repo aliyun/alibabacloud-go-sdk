@@ -22,15 +22,15 @@ type iAuthDiagnosisResponseBody interface {
 type AuthDiagnosisResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If the value is `Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// This operation does not return data.
+	// The response data. This operation does not return data.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type AuthDiagnosisResponseBody struct {
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If the value of `code` is `Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

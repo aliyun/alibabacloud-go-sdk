@@ -24,9 +24,9 @@ type iListVmcoreDiagnosisTaskResponseBody interface {
 type ListVmcoreDiagnosisTaskResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success`: The authorization is successful.
+	// - `code == Success` indicates that the authorization is successful.
 	//
-	// - Other status codes: The authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListVmcoreDiagnosisTaskResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

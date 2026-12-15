@@ -38,13 +38,13 @@ type GetConfigByNameRequest struct {
 	//
 	// attention
 	ConfigType *string `json:"configType,omitempty" xml:"configType,omitempty"`
-	// The entity ID. Default value: "default".
+	// The entity ID. Default value: default.
 	//
 	// example:
 	//
 	// i-bptest
 	EntityId *string `json:"entityId,omitempty" xml:"entityId,omitempty"`
-	// Specifies whether to use a global UID.
+	// Specifies whether to use the global UID.
 	//
 	// example:
 	//

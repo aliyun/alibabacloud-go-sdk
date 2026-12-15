@@ -38,7 +38,9 @@ type ListAifgJobsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination cursor. A non-empty value indicates that more data is available.
+	// The pagination cursor.
+	//
+	// > A non-empty value indicates that more data is available.
 	//
 	// example:
 	//

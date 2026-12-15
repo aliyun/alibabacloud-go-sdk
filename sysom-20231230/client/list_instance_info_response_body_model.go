@@ -30,9 +30,9 @@ type ListInstanceInfoResponseBody struct {
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The returned results.
 	Data []*ListInstanceInfoResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The maximum number of records returned in a single request.
+	// The maximum number of records returned per request.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListInstanceInfoResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the error message of the request.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

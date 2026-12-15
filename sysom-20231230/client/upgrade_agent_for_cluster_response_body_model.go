@@ -28,15 +28,15 @@ type UpgradeAgentForClusterResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *UpgradeAgentForClusterResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -106,7 +106,7 @@ func (s *UpgradeAgentForClusterResponseBody) Validate() error {
 type UpgradeAgentForClusterResponseBodyData struct {
 	// The task ID.
 	//
-	// You can use this task ID to call the GetAgentTask operation to check the execution status of the task.
+	// You can use this task ID to call the GetAgentTask operation to check the task execution status.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iGetDiagnosisResultRequest interface {
 }
 
 type GetDiagnosisResultRequest struct {
-	// The diagnostic task ID.
+	// The ID of the diagnostic task.
 	//
 	// This parameter is required.
 	//

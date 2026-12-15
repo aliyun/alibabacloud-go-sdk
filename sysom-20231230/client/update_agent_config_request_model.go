@@ -26,7 +26,7 @@ type UpdateAgentConfigRequest struct {
 	//
 	// 74a86327-3170-412c-8e67-da3389ec56a9
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The ID of the component configuration to update.
+	// The ID of the component configuration to be updated.
 	//
 	// This parameter is required.
 	//

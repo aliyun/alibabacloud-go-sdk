@@ -40,13 +40,13 @@ type iStartAIAnalysisRequest interface {
 }
 
 type StartAIAnalysisRequest struct {
-	// The analysis tool. This parameter does not need to be specified when you call this operation by using OpenAPI.
+	// The analysis tool. This parameter is not required when you call the operation by using OpenAPI.
 	//
 	// example:
 	//
 	// gp/pyki/analysis
 	AnalysisTool *string `json:"analysisTool,omitempty" xml:"analysisTool,omitempty"`
-	// The data richness.
+	// The data enrichment.
 	AnalysisParams []*string `json:"analysis_params,omitempty" xml:"analysis_params,omitempty" type:"Repeated"`
 	// The channel name.
 	//
@@ -54,13 +54,13 @@ type StartAIAnalysisRequest struct {
 	//
 	// ecs_sysom
 	Channel *string `json:"channel,omitempty" xml:"channel,omitempty"`
-	// The process name. This parameter is optional.
+	// The process names. This parameter is optional.
 	//
 	// example:
 	//
 	// python_test
 	Comms *string `json:"comms,omitempty" xml:"comms,omitempty"`
-	// The creator. This parameter does not need to be specified when you call this operation by using OpenAPI.
+	// The creator. This parameter is not required when you call the operation by using OpenAPI.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type StartAIAnalysisRequest struct {
 	//
 	// i-wz9dej066kii4goqxxxx
 	Instance *string `json:"instance,omitempty" xml:"instance,omitempty"`
-	// The instance type. This parameter does not need to be specified when you call this operation by using OpenAPI.
+	// The instance type. This parameter is not required when you call the operation by using OpenAPI.
 	//
 	// example:
 	//
@@ -90,9 +90,13 @@ type StartAIAnalysisRequest struct {
 	//
 	// a.b.module
 	IterationMod *string `json:"iteration_mod,omitempty" xml:"iteration_mod,omitempty"`
-	// The iteration range. The iteration count refers to the number of iterations when the data collection module is activated, which is independent of the AI job iteration count.
+	// The iteration range (the iteration count refers to the number of iterations when the data collection module is activated, which is independent of the iteration count of the AI job).
+	//
+	// example:
+	//
+	// [5,14]
 	IterationRange []*int32 `json:"iteration_range,omitempty" xml:"iteration_range,omitempty" type:"Repeated"`
-	// The process IDs (PIDs) of the AI job. Multiple PIDs are supported and separated by commas (,).
+	// The PIDs of the AI job processes. You can specify multiple PIDs separated by commas.
 	//
 	// example:
 	//
@@ -104,17 +108,13 @@ type StartAIAnalysisRequest struct {
 	//
 	// cn-shenzhen
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The AI Infra analysis duration.
-	//
-	// Unit: milliseconds.
-	//
-	// Default value: 2000.
+	// The AI infrastructure analysis duration. Unit: milliseconds. Default value: 2000.
 	//
 	// example:
 	//
 	// 2000
 	Timeout *int32 `json:"timeout,omitempty" xml:"timeout,omitempty"`
-	// The Alibaba Cloud account ID. This parameter does not need to be specified when you call this operation by using OpenAPI.
+	// The Alibaba Cloud user ID. This parameter is not required when you call the operation by using OpenAPI.
 	//
 	// example:
 	//

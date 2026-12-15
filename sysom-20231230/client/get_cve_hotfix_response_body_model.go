@@ -24,7 +24,7 @@ type GetCveHotfixResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type GetCveHotfixResponseBodyDataHotfix struct {
 	//
 	// kpatch_example
 	ModuleName *string `json:"moduleName,omitempty" xml:"moduleName,omitempty"`
-	// The list of published packages that meet the kernel conditions.
+	// The list of published packages that meet the kernel requirements.
 	Packages []*GetCveHotfixResponseBodyDataHotfixPackages `json:"packages,omitempty" xml:"packages,omitempty" type:"Repeated"`
 	// The version of the hotfix.
 	//
@@ -258,7 +258,7 @@ type GetCveHotfixResponseBodyDataHotfixPackages struct {
 	//
 	// x86_64
 	Arch *string `json:"arch,omitempty" xml:"arch,omitempty"`
-	// The distribution. The value is null if the distribution is not registered.
+	// The distribution. This value is null if the distribution is not registered.
 	//
 	// if can be null:
 	// true
@@ -267,7 +267,7 @@ type GetCveHotfixResponseBodyDataHotfixPackages struct {
 	//
 	// alinux3
 	Distro *string `json:"distro,omitempty" xml:"distro,omitempty"`
-	// The adapted full kernel version.
+	// The compatible full kernel version.
 	//
 	// example:
 	//

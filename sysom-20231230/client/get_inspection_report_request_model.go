@@ -14,7 +14,7 @@ type iGetInspectionReportRequest interface {
 }
 
 type GetInspectionReportRequest struct {
-	// The inspection report ID.
+	// The ID of the inspection report.
 	//
 	// example:
 	//

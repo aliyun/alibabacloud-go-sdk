@@ -18,7 +18,7 @@ type iUpdateInstanceAgentConfigRequest interface {
 }
 
 type UpdateInstanceAgentConfigRequest struct {
-	// The ID of the component whose configuration is to be updated.
+	// The ID of the agent corresponding to the configuration to update.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type UpdateInstanceAgentConfigRequest struct {
 	//
 	// 74a86327-3170-412c-8e67-da3389ec56a9
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The ID of the component configuration to be applied to the instance.
+	// The ID of the component configuration to apply to the instance.
 	//
 	// This parameter is required.
 	//

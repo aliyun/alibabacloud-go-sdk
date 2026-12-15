@@ -24,7 +24,7 @@ type DescribeMetricListResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message.
 	//
 	// example:
 	//
@@ -34,15 +34,15 @@ type DescribeMetricListResponseBody struct {
 	Data []*DescribeMetricListResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If the value of code is Success, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
 	// Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
 	//
-	// Analysis failed for machine i-bp164ns76pzirbwv0snt. Failure reason: Not get GPU trace data for \\"56dae746-ef55-4f77-8373-cb3594c41457\\" \\"[\\"93811\\"]\\"!
+	// The analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \"56dae746-ef55-4f77-8373-cb3594c41457\" \"[\"93811\"]\"!
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// Id of the request
 	//
@@ -110,13 +110,13 @@ func (s *DescribeMetricListResponseBody) Validate() error {
 }
 
 type DescribeMetricListResponseBodyData struct {
-	// The metric labels.
+	// The labels of the metric.
 	//
 	// example:
 	//
-	// {\\"taskExecName\\": \\"build-and-deploy\\", \\"pipelineName\\": \\"pipeline-run-1722909642357\\"}
+	// {\"taskExecName\": \"build-and-deploy\", \"pipelineName\": \"pipeline-run-1722909642357\"}
 	Labels *string `json:"labels,omitempty" xml:"labels,omitempty"`
-	// The metric name.
+	// The name of the metric.
 	//
 	// example:
 	//

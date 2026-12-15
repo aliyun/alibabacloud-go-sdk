@@ -66,19 +66,19 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+// Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
 //
 // Description:
 //
-//	Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
+//	Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
 //
-// Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
+// Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
 //
-// - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
+// - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
 //
-// - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
+// - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
 //
-// - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+// - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
 //
 // @param request - AuthDiagnosisRequest
 //
@@ -133,19 +133,19 @@ func (client *Client) AuthDiagnosisWithOptions(request *AuthDiagnosisRequest, he
 
 // Summary:
 //
-// Authorizes SysOM to diagnose ECS instances under the current account. You must call this operation to authorize diagnostics on a specific ECS instance before you can call the InvokeDiagnosis operation to initiate diagnostics on it.
+// Authorizes SysOM to diagnose ECS instances within the current account. You can call the InvokeDiagnosis operation to initiate a diagnosis for a specific ECS instance only after you call this operation to grant the authorization.
 //
 // Description:
 //
-//	Notice: The diagnostics feature requires a service-linked role to be created under the Resource Access Management (RAM) user. Invoking this operation automatically checks whether the service-linked role exists and creates it if it does not. The RAM user that invokes this operation must have the ram:CreateServiceLinkedRole permission.</notice>
+//	Notice: The diagnosis feature requires a service-linked role to be created for the Resource Access Management (RAM) user. When you call this operation, the system automatically checks whether the service-linked role is created. If the service-linked role does not exist, the system automatically creates it. This requires the RAM user that calls this operation to have the ram:CreateServiceLinkedRole permission.</notice>
 //
-// Note the following when you invoke this operation to authorize SysOM to diagnose ECS instances:
+// Take note of the following items when you call this operation to authorize SysOM to diagnose ECS instances:
 //
-// - Each authorization is valid for 7 days. After 7 days, the authorization expires and you must invoke this operation again to re-authorize.
+// - Each authorization is valid for 7 days. After 7 days, the authorization expires, and you must call this operation again to grant the authorization.
 //
-// - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you invoke this operation, automatic creation is performed. The Resource Access Management (RAM) user that invokes this operation must have the `ram:CreateServiceLinkedRole` permission.
+// - If the SysOM service-linked role (AliyunServiceRoleForSysom) does not exist when you call this operation to grant the authorization, the system automatically creates it. This requires the RAM user that calls this operation to have the `ram:CreateServiceLinkedRole` permission.
 //
-// - When you invoke this operation to authorize diagnostics on a specific instance, the label `sysom:diagnosis` is automatically associated with the target ECS instance. SysOM only allows diagnostics on instances that have this label.
+// - When you call this operation to authorize the diagnosis for a specific instance, the system automatically adds the `sysom:diagnosis` tag to the destination ECS instance. SysOM can diagnose only instances that have this tag.
 //
 // @param request - AuthDiagnosisRequest
 //
@@ -164,7 +164,7 @@ func (client *Client) AuthDiagnosis(request *AuthDiagnosisRequest) (_result *Aut
 
 // Summary:
 //
-// Checks whether resources such as clusters and nodes support the current configuration.
+// Checks whether resources (clusters and nodes) support the current configuration.
 //
 // Description:
 //
@@ -235,7 +235,7 @@ func (client *Client) CheckAgentConfigSupportedWithOptions(request *CheckAgentCo
 
 // Summary:
 //
-// Checks whether resources such as clusters and nodes support the current configuration.
+// Checks whether resources (clusters and nodes) support the current configuration.
 //
 // Description:
 //
@@ -258,11 +258,11 @@ func (client *Client) CheckAgentConfigSupported(request *CheckAgentConfigSupport
 
 // Summary:
 //
-// Checks whether target instances are supported by SysOM.
+// Checks whether the target instance is supported by SysOM.
 //
 // Description:
 //
-// The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - CheckInstanceSupportRequest
 //
@@ -313,11 +313,11 @@ func (client *Client) CheckInstanceSupportWithOptions(request *CheckInstanceSupp
 
 // Summary:
 //
-// Checks whether target instances are supported by SysOM.
+// Checks whether the target instance is supported by SysOM.
 //
 // Description:
 //
-// The instance list returned by this operation contains only instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list obtained by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - CheckInstanceSupportRequest
 //
@@ -336,7 +336,7 @@ func (client *Client) CheckInstanceSupport(request *CheckInstanceSupportRequest)
 
 // Summary:
 //
-// Invokes the CPU high agent streaming SSE interface.
+// Streams responses from the high CPU agent.
 //
 // @param request - CpuHighAgentStreamResponseRequest
 //
@@ -353,7 +353,7 @@ func (client *Client) CpuHighAgentStreamResponseWithSSE(request *CpuHighAgentStr
 
 // Summary:
 //
-// Invokes the CPU high agent streaming SSE interface.
+// Streams responses from the high CPU agent.
 //
 // @param request - CpuHighAgentStreamResponseRequest
 //
@@ -400,7 +400,7 @@ func (client *Client) CpuHighAgentStreamResponseWithOptions(request *CpuHighAgen
 
 // Summary:
 //
-// Invokes the CPU high agent streaming SSE interface.
+// Streams responses from the high CPU agent.
 //
 // @param request - CpuHighAgentStreamResponseRequest
 //
@@ -669,9 +669,9 @@ func (client *Client) CreateAlertStrategy(request *CreateAlertStrategyRequest) (
 //
 // Description:
 //
-// - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+// - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
 //
-// - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+// - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
 //
 // - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
 //
@@ -732,9 +732,9 @@ func (client *Client) CreateClusterVpcEndpointConnectionWithOptions(request *Cre
 //
 // Description:
 //
-// - Use this operation together with the call_sseapi operation in the aliyun-tea-openapi-inner package.
+// - Must be used with the call_sseapi operation in the aliyun-tea-openapi-inner package.
 //
-// - Populate the parameters based on the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
+// - Populate the parameters according to the input parameters of the general LLM service, convert the parameters to a string, and assign the string to llmParamString.
 //
 // - Convert the returned string to a dictionary before use. Refer to the response format of the general LLM service.
 //
@@ -923,7 +923,7 @@ func (client *Client) CreateInstanceInspection(request *CreateInstanceInspection
 
 // Summary:
 //
-// Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+// Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
 //
 // @param request - CreateVmcoreDiagnosisTaskRequest
 //
@@ -986,7 +986,7 @@ func (client *Client) CreateVmcoreDiagnosisTaskWithOptions(request *CreateVmcore
 
 // Summary:
 //
-// Creates an intelligent breakdown diagnostic node to diagnose the vmcore or dmesg log file specified in the input parameters.
+// Creates an intelligent breakdown diagnostic task to diagnose the vmcore or dmesg log files specified in the parameters.
 //
 // @param request - CreateVmcoreDiagnosisTaskRequest
 //
@@ -1141,7 +1141,7 @@ func (client *Client) DeleteAlertDestination(request *DeleteAlertDestinationRequ
 
 // Summary:
 //
-// Deletes an alert policy for push alerting.
+// Deletes an alert push policy.
 //
 // @param request - DeleteAlertStrategyRequest
 //
@@ -1188,7 +1188,7 @@ func (client *Client) DeleteAlertStrategyWithOptions(request *DeleteAlertStrateg
 
 // Summary:
 //
-// Deletes an alert policy for push alerting.
+// Deletes an alert push policy.
 //
 // @param request - DeleteAlertStrategyRequest
 //
@@ -1211,15 +1211,15 @@ func (client *Client) DeleteAlertStrategy(request *DeleteAlertStrategyRequest) (
 //
 // Description:
 //
-// - You can delete only the sessions of the current user.
+// - You can only delete sessions that belong to the current user.
 //
-// - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
+// - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
 //
-// - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
+// - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
 //
-// - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
+// - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
 //
-// - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+// - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
 //
 // @param request - DeleteCopilotSessionRequest
 //
@@ -1274,15 +1274,15 @@ func (client *Client) DeleteCopilotSessionWithOptions(request *DeleteCopilotSess
 //
 // Description:
 //
-// - You can delete only the sessions of the current user.
+// - You can only delete sessions that belong to the current user.
 //
-// - You cannot delete a session that has an ongoing execution. Call the GenerateCopilotStreamResponse operation and send action=stop to stop the execution before you delete the session.
+// - You cannot delete a session if it has an ongoing execution. Send `action=stop` by calling the GenerateCopilotStreamResponse operation first, and delete the session after you confirm that the execution has ended.
 //
-// - After a session is deleted, you can no longer retrieve the session or its history by calling the session query operation.
+// - After a session is deleted, you can no longer retrieve the session or its history by calling session query operations.
 //
-// - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed if you repeatedly delete the same session.
+// - An error is returned if the session does not exist or does not belong to the current user. Success is not guaranteed for repeated deletions of the same session.
 //
-// - Deleting a session does not roll back executed operations or delete the scheduled task that created the session.
+// - Deleting a session does not revoke executed operations or delete the scheduled task that created the session.
 //
 // @param request - DeleteCopilotSessionRequest
 //
@@ -1301,11 +1301,11 @@ func (client *Client) DeleteCopilotSession(request *DeleteCopilotSessionRequest)
 
 // Summary:
 //
-// Queries metric data.
+// Queries metrics.
 //
 // Description:
 //
-// The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - DescribeMetricListRequest
 //
@@ -1364,11 +1364,11 @@ func (client *Client) DescribeMetricListWithOptions(request *DescribeMetricListR
 
 // Summary:
 //
-// Queries metric data.
+// Queries metrics.
 //
 // Description:
 //
-// The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list obtained by this API operation contains only the machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - DescribeMetricListRequest
 //
@@ -1387,13 +1387,13 @@ func (client *Client) DescribeMetricList(request *DescribeMetricListRequest) (_r
 
 // Summary:
 //
-// Retrieves the response result from the Copilot service.
+// Retrieves the response from the Copilot service.
 //
 // Description:
 //
-// - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+// - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
 //
-// - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+// - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
 //
 // @param request - GenerateCopilotResponseRequest
 //
@@ -1440,13 +1440,13 @@ func (client *Client) GenerateCopilotResponseWithOptions(request *GenerateCopilo
 
 // Summary:
 //
-// Retrieves the response result from the Copilot service.
+// Retrieves the response from the Copilot service.
 //
 // Description:
 //
-// - Populate parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+// - Populate the parameters according to the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
 //
-// - Convert the returned data from a string to a dict before use. Refer to the standard LLM service response format.
+// - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
 //
 // @param request - GenerateCopilotResponseRequest
 //
@@ -1465,15 +1465,15 @@ func (client *Client) GenerateCopilotResponse(request *GenerateCopilotResponseRe
 
 // Summary:
 //
-// Provides a streaming SSE interface for the OS Copilot service.
+// Calls the streaming Copilot service API.
 //
 // Description:
 //
-// - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+// - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
 //
 // - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
 //
-// - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+// - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
 //
 // @param request - GenerateCopilotStreamResponseRequest
 //
@@ -1490,15 +1490,15 @@ func (client *Client) GenerateCopilotStreamResponseWithSSE(request *GenerateCopi
 
 // Summary:
 //
-// Provides a streaming SSE interface for the OS Copilot service.
+// Calls the streaming Copilot service API.
 //
 // Description:
 //
-// - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+// - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
 //
 // - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
 //
-// - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+// - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
 //
 // @param request - GenerateCopilotStreamResponseRequest
 //
@@ -1545,15 +1545,15 @@ func (client *Client) GenerateCopilotStreamResponseWithOptions(request *Generate
 
 // Summary:
 //
-// Provides a streaming SSE interface for the OS Copilot service.
+// Calls the streaming Copilot service API.
 //
 // Description:
 //
-// - Use this operation together with the call_sseapi interface in the aliyun-tea-openapi-inner package.
+// - Must be used in conjunction with the call_sseapi method of the aliyun-tea-openapi-inner package.
 //
 // - Populate the parameters based on the standard LLM service input parameters, convert them to a string, and assign the string to llmParamString.
 //
-// - Convert the returned string data to a dict before use. Refer to the standard LLM service response format.
+// - Convert the returned string data to a dictionary before use. Refer to the standard LLM service response format.
 //
 // @param request - GenerateCopilotStreamResponseRequest
 //
@@ -1572,7 +1572,7 @@ func (client *Client) GenerateCopilotStreamResponse(request *GenerateCopilotStre
 
 // Summary:
 //
-// Queries AI Infra analysis results.
+// Retrieves the AI Infra analysis results.
 //
 // @param request - GetAIQueryResultRequest
 //
@@ -1619,7 +1619,7 @@ func (client *Client) GetAIQueryResultWithOptions(request *GetAIQueryResultReque
 
 // Summary:
 //
-// Queries AI Infra analysis results.
+// Retrieves the AI Infra analysis results.
 //
 // @param request - GetAIQueryResultRequest
 //
@@ -1638,7 +1638,7 @@ func (client *Client) GetAIQueryResult(request *GetAIQueryResultRequest) (_resul
 
 // Summary:
 //
-// Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+// Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
 //
 // @param request - GetAbnormalEventsCountRequest
 //
@@ -1713,7 +1713,7 @@ func (client *Client) GetAbnormalEventsCountWithOptions(request *GetAbnormalEven
 
 // Summary:
 //
-// Retrieves the number of unprocessed (undiagnosed) abnormal events at different severity levels for a node or pod.
+// Retrieves the number of unhandled (undiagnosed) anomaly events at different levels for nodes or pods.
 //
 // @param request - GetAbnormalEventsCountRequest
 //
@@ -2024,11 +2024,11 @@ func (client *Client) GetAifgResult(request *GetAifgResultRequest) (_result *Get
 
 // Summary:
 //
-// Retrieves the URL for diagnostic results.
+// Retrieves the URL of the diagnostic result.
 //
 // Description:
 //
-// The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+// The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
 //
 // @param request - GetAifgUrlRequest
 //
@@ -2075,11 +2075,11 @@ func (client *Client) GetAifgUrlWithOptions(request *GetAifgUrlRequest, headers 
 
 // Summary:
 //
-// Retrieves the URL for diagnostic results.
+// Retrieves the URL of the diagnostic result.
 //
 // Description:
 //
-// The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status` is `Success`, the diagnosis is successful, and you can read the diagnostic results from `data.result`.
+// The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be in progress. You can check the `data.status` field in the response to determine the status. If `data.status == Success`, the diagnosis is successful, and you can read the diagnostic result from `data.result`.
 //
 // @param request - GetAifgUrlRequest
 //
@@ -2098,7 +2098,7 @@ func (client *Client) GetAifgUrl(request *GetAifgUrlRequest) (_result *GetAifgUr
 
 // Summary:
 //
-// Retrieves the information of a specified alert contact.
+// Retrieves the information about a specified alert contact.
 //
 // @param request - GetAlertDestinationRequest
 //
@@ -2145,7 +2145,7 @@ func (client *Client) GetAlertDestinationWithOptions(request *GetAlertDestinatio
 
 // Summary:
 //
-// Retrieves the information of a specified alert contact.
+// Retrieves the information about a specified alert contact.
 //
 // @param request - GetAlertDestinationRequest
 //
@@ -2164,7 +2164,7 @@ func (client *Client) GetAlertDestination(request *GetAlertDestinationRequest) (
 
 // Summary:
 //
-// Retrieves a user alert based on the policy ID.
+// Retrieves an alert policy for a user based on the policy ID.
 //
 // @param request - GetAlertStrategyRequest
 //
@@ -2211,7 +2211,7 @@ func (client *Client) GetAlertStrategyWithOptions(request *GetAlertStrategyReque
 
 // Summary:
 //
-// Retrieves a user alert based on the policy ID.
+// Retrieves an alert policy for a user based on the policy ID.
 //
 // @param request - GetAlertStrategyRequest
 //
@@ -2230,7 +2230,7 @@ func (client *Client) GetAlertStrategy(request *GetAlertStrategyRequest) (_resul
 
 // Summary:
 //
-// Retrieves configuration information by configuration name.
+// Retrieves the configuration information based on the configuration name.
 //
 // @param request - GetConfigByNameRequest
 //
@@ -2293,7 +2293,7 @@ func (client *Client) GetConfigByNameWithOptions(request *GetConfigByNameRequest
 
 // Summary:
 //
-// Retrieves configuration information by configuration name.
+// Retrieves the configuration information based on the configuration name.
 //
 // @param request - GetConfigByNameRequest
 //
@@ -2382,13 +2382,13 @@ func (client *Client) GetCopilotHistory(request *GetCopilotHistoryRequest) (_res
 //
 // Description:
 //
-// - You can query only the sessions of the current user, one session at a time.
+// - You can only query sessions of the current user, one session at a time.
 //
-// - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+// - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
 //
-// - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
+// - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
 //
-// - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+// - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
 //
 // - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
 //
@@ -2435,13 +2435,13 @@ func (client *Client) GetCopilotSessionWithOptions(sessionId *string, request *G
 //
 // Description:
 //
-// - You can query only the sessions of the current user, one session at a time.
+// - You can only query sessions of the current user, one session at a time.
 //
-// - Returns the session details and an execution summary, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
+// - Returns session details and execution summaries, but does not return chat content. To query historical messages and events, call ListCopilotSessionMessages.
 //
-// - The status of the session indicates whether it is archived. To determine whether an execution is in progress, read activeTurn.
+// - The status of the session indicates whether it is archived. To determine whether it is being executed, read activeTurn.
 //
-// - lastTurn indicates the most recent execution turn, which may not have ended. During execution, activeTurn and lastTurn can point to the same execution turn.
+// - lastTurn indicates the most recent execution, which may not have finished. During execution, activeTurn and lastTurn can point to the same execution turn.
 //
 // - An error is returned if the session does not exist, has been deleted, or does not belong to the current user.
 //
@@ -2462,11 +2462,11 @@ func (client *Client) GetCopilotSession(sessionId *string, request *GetCopilotSe
 
 // Summary:
 //
-// Queries hotfixes and compatible packages for CVEs.
+// Queries the hotfixes and compatible packages for CVEs.
 //
 // Description:
 //
-// Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+// Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
 //
 // @param request - GetCveHotfixRequest
 //
@@ -2517,11 +2517,11 @@ func (client *Client) GetCveHotfixWithOptions(request *GetCveHotfixRequest, head
 
 // Summary:
 //
-// Queries hotfixes and compatible packages for CVEs.
+// Queries the hotfixes and compatible packages for CVEs.
 //
 // Description:
 //
-// Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version number.
+// Queries published hotfixes in batches by CVE ID. You can filter the results by full kernel version.
 //
 // @param request - GetCveHotfixRequest
 //
@@ -2540,11 +2540,11 @@ func (client *Client) GetCveHotfix(request *GetCveHotfixRequest) (_result *GetCv
 
 // Summary:
 //
-// Retrieves diagnostic results.
+// Retrieves the diagnostic results.
 //
 // Description:
 //
-// The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+// The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
 //
 // @param request - GetDiagnosisResultRequest
 //
@@ -2591,11 +2591,11 @@ func (client *Client) GetDiagnosisResultWithOptions(request *GetDiagnosisResultR
 
 // Summary:
 //
-// Retrieves diagnostic results.
+// Retrieves the diagnostic results.
 //
 // Description:
 //
-// The diagnostic process is asynchronous. When you call this operation, the diagnosis may still be running. You can check the `data.status` field in the response to determine the status. When `data.status == Success`, the diagnosis is complete and you can read the diagnostic results from `data.result`.
+// The diagnostic process is asynchronous. Therefore, when you call this operation, the diagnosis may still be running. You can check the data.status field in the response to determine the status. If data.status is Success, the diagnosis is successful, and you can read the diagnostic results from data.result.
 //
 // @param request - GetDiagnosisResultRequest
 //
@@ -2618,11 +2618,11 @@ func (client *Client) GetDiagnosisResult(request *GetDiagnosisResultRequest) (_r
 //
 // Description:
 //
-// After you install the component for the target ACK cluster:
+// After the component is installed for the target ACK cluster:
 //
-// 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
 //
-// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
 //
 // @param request - GetGpuClusterArgsOptionsRequest
 //
@@ -2677,11 +2677,11 @@ func (client *Client) GetGpuClusterArgsOptionsWithOptions(request *GetGpuCluster
 //
 // Description:
 //
-// After you install the component for the target ACK cluster:
+// After the component is installed for the target ACK cluster:
 //
-// 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. Upon initial management of the cluster, the component is installed on all ECS instances currently in the cluster. If the cluster contains more than 50 nodes, only 50 nodes are processed in the first batch.
 //
-// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
 //
 // @param request - GetGpuClusterArgsOptionsRequest
 //
@@ -2700,15 +2700,15 @@ func (client *Client) GetGpuClusterArgsOptions(request *GetGpuClusterArgsOptions
 
 // Summary:
 //
-// Retrieves the list of GPU cluster alerts.
+// Retrieves a list of GPU cluster alerts.
 //
 // Description:
 //
-// After you install the component for the target ACK cluster:
+// After the component is installed for the target ACK cluster:
 //
-// 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
 //
-// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
 //
 // @param request - GetGpuClusterListAlarmRecordRequest
 //
@@ -2783,15 +2783,15 @@ func (client *Client) GetGpuClusterListAlarmRecordWithOptions(request *GetGpuClu
 
 // Summary:
 //
-// Retrieves the list of GPU cluster alerts.
+// Retrieves a list of GPU cluster alerts.
 //
 // Description:
 //
-// After you install the component for the target ACK cluster:
+// After the component is installed for the target ACK cluster:
 //
-// 1. When the cluster is managed for the first time, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. When the cluster is initially managed, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, the component is installed on only 50 nodes in the first batch.
 //
-// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on it without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. When new ECS instances are added to the cluster, the console automatically installs the component on them without user intervention.
 //
 // @param request - GetGpuClusterListAlarmRecordRequest
 //
@@ -2816,7 +2816,7 @@ func (client *Client) GetGpuClusterListAlarmRecord(request *GetGpuClusterListAla
 //
 // After you install the component for the target ACK cluster:
 //
-// 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
 //
 // 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
 //
@@ -2899,7 +2899,7 @@ func (client *Client) GetGpuClusterTopologyWithOptions(request *GetGpuClusterTop
 //
 // After you install the component for the target ACK cluster:
 //
-// 1. When the cluster is initially managed, the component is installed on all ECS instances currently in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
 //
 // 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
 //
@@ -2920,7 +2920,7 @@ func (client *Client) GetGpuClusterTopology(request *GetGpuClusterTopologyReques
 
 // Summary:
 //
-// Retrieves the health status distribution of nodes or pods over a specified time period.
+// Retrieves the proportion of node and Pod health statuses over a specified period.
 //
 // @param request - GetHealthPercentageRequest
 //
@@ -2979,7 +2979,7 @@ func (client *Client) GetHealthPercentageWithOptions(request *GetHealthPercentag
 
 // Summary:
 //
-// Retrieves the health status distribution of nodes or pods over a specified time period.
+// Retrieves the proportion of node and Pod health statuses over a specified period.
 //
 // @param request - GetHealthPercentageRequest
 //
@@ -2998,7 +2998,7 @@ func (client *Client) GetHealthPercentage(request *GetHealthPercentageRequest) (
 
 // Summary:
 //
-// Retrieves the number of nodes or node Pods in a cluster.
+// Retrieves the number of nodes or pods in a cluster.
 //
 // @param request - GetHostCountRequest
 //
@@ -3057,7 +3057,7 @@ func (client *Client) GetHostCountWithOptions(request *GetHostCountRequest, head
 
 // Summary:
 //
-// Retrieves the number of nodes or node Pods in a cluster.
+// Retrieves the number of nodes or pods in a cluster.
 //
 // @param request - GetHostCountRequest
 //
@@ -3076,7 +3076,7 @@ func (client *Client) GetHostCount(request *GetHostCountRequest) (_result *GetHo
 
 // Summary:
 //
-// Retrieves the list of a specific field under an instance.
+// Retrieves a list of fields for an instance.
 //
 // @param request - GetHotSpotUniqListRequest
 //
@@ -3143,7 +3143,7 @@ func (client *Client) GetHotSpotUniqListWithOptions(request *GetHotSpotUniqListR
 
 // Summary:
 //
-// Retrieves the list of a specific field under an instance.
+// Retrieves a list of fields for an instance.
 //
 // @param request - GetHotSpotUniqListRequest
 //
@@ -3236,7 +3236,7 @@ func (client *Client) GetHotfixTask(request *GetHotfixTaskRequest) (_result *Get
 
 // Summary:
 //
-// Retrieves hot spot analysis results.
+// Retrieves hotspot analysis results.
 //
 // @param request - GetHotspotAnalysisRequest
 //
@@ -3303,7 +3303,7 @@ func (client *Client) GetHotspotAnalysisWithOptions(request *GetHotspotAnalysisR
 
 // Summary:
 //
-// Retrieves hot spot analysis results.
+// Retrieves hotspot analysis results.
 //
 // @param request - GetHotspotAnalysisRequest
 //
@@ -3322,7 +3322,7 @@ func (client *Client) GetHotspotAnalysis(request *GetHotspotAnalysisRequest) (_r
 
 // Summary:
 //
-// Retrieves the results of a hot spot comparison trace.
+// Retrieves the hot spot comparison tracking results.
 //
 // @param request - GetHotspotCompareRequest
 //
@@ -3405,7 +3405,7 @@ func (client *Client) GetHotspotCompareWithOptions(request *GetHotspotCompareReq
 
 // Summary:
 //
-// Retrieves the results of a hot spot comparison trace.
+// Retrieves the hot spot comparison tracking results.
 //
 // @param request - GetHotspotCompareRequest
 //
@@ -3424,7 +3424,7 @@ func (client *Client) GetHotspotCompare(request *GetHotspotCompareRequest) (_res
 
 // Summary:
 //
-// Retrieves the list of hot spot instances.
+// Retrieves a list of hot spot instances.
 //
 // @param request - GetHotspotInstanceListRequest
 //
@@ -3479,7 +3479,7 @@ func (client *Client) GetHotspotInstanceListWithOptions(request *GetHotspotInsta
 
 // Summary:
 //
-// Retrieves the list of hot spot instances.
+// Retrieves a list of hot spot instances.
 //
 // @param request - GetHotspotInstanceListRequest
 //
@@ -3498,7 +3498,7 @@ func (client *Client) GetHotspotInstanceList(request *GetHotspotInstanceListRequ
 
 // Summary:
 //
-// Retrieves the PID list of a specified instance.
+// Retrieves the list of PIDs for an instance.
 //
 // @param request - GetHotspotPidListRequest
 //
@@ -3557,7 +3557,7 @@ func (client *Client) GetHotspotPidListWithOptions(request *GetHotspotPidListReq
 
 // Summary:
 //
-// Retrieves the PID list of a specified instance.
+// Retrieves the list of PIDs for an instance.
 //
 // @param request - GetHotspotPidListRequest
 //
@@ -3662,7 +3662,7 @@ func (client *Client) GetHotspotTracking(request *GetHotspotTrackingRequest) (_r
 
 // Summary:
 //
-// Retrieves a SysOM inspection report.
+// Retrieves the SysOM inspection report.
 //
 // @param request - GetInspectionReportRequest
 //
@@ -3709,7 +3709,7 @@ func (client *Client) GetInspectionReportWithOptions(request *GetInspectionRepor
 
 // Summary:
 //
-// Retrieves a SysOM inspection report.
+// Retrieves the SysOM inspection report.
 //
 // @param request - GetInspectionReportRequest
 //
@@ -3798,15 +3798,15 @@ func (client *Client) GetInstantScore(request *GetInstantScoreRequest) (_result 
 
 // Summary:
 //
-// Queries the list of GPU clusters.
+// Retrieves a list of GPU clusters.
 //
 // Description:
 //
-// After you install components for the target ACK cluster:
+// After you install the component for the target ACK cluster:
 //
-// 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
 //
-// 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
 //
 // @param request - GetListGpuClusterRequest
 //
@@ -3857,15 +3857,15 @@ func (client *Client) GetListGpuClusterWithOptions(request *GetListGpuClusterReq
 
 // Summary:
 //
-// Queries the list of GPU clusters.
+// Retrieves a list of GPU clusters.
 //
 // Description:
 //
-// After you install components for the target ACK cluster:
+// After you install the component for the target ACK cluster:
 //
-// 1. When the cluster is managed for the first time, the system installs components on all Elastic Compute Service (ECS) instances in the cluster. If the cluster has more than 50 nodes, only 50 nodes are installed in the first batch.
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
 //
-// 2. The Operating System console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the Operating System console automatically installs components without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
 //
 // @param request - GetListGpuClusterRequest
 //
@@ -3885,6 +3885,14 @@ func (client *Client) GetListGpuCluster(request *GetListGpuClusterRequest) (_res
 // Summary:
 //
 // Retrieves a list of AI Infra analysis records.
+//
+// Description:
+//
+// After you install the component for the target ACK cluster:
+//
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+//
+// 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
 //
 // @param request - GetListRecordRequest
 //
@@ -3949,6 +3957,14 @@ func (client *Client) GetListRecordWithOptions(request *GetListRecordRequest, he
 //
 // Retrieves a list of AI Infra analysis records.
 //
+// Description:
+//
+// After you install the component for the target ACK cluster:
+//
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
+//
+// 2. The operating system console periodically checks the scaling status of the managed cluster. If a new ECS instance is added to the cluster, the console automatically installs the component on the instance without user intervention.
+//
 // @param request - GetListRecordRequest
 //
 // @return GetListRecordResponse
@@ -3966,7 +3982,7 @@ func (client *Client) GetListRecord(request *GetListRecordRequest) (_result *Get
 
 // Summary:
 //
-// Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+// Queries the proportion of node or pod anomalies in a cluster within a specified time range.
 //
 // @param request - GetProblemPercentageRequest
 //
@@ -4025,7 +4041,7 @@ func (client *Client) GetProblemPercentageWithOptions(request *GetProblemPercent
 
 // Summary:
 //
-// Retrieves the proportion of anomaly issues for nodes in a cluster or pods in a node within a specified time range.
+// Queries the proportion of node or pod anomalies in a cluster within a specified time range.
 //
 // @param request - GetProblemPercentageRequest
 //
@@ -4196,7 +4212,7 @@ func (client *Client) GetResources(request *GetResourcesRequest) (_result *GetRe
 
 // Summary:
 //
-// Retrieves the feature module configuration.
+// Retrieves the configuration of feature modules.
 //
 // Description:
 //
@@ -4261,7 +4277,7 @@ func (client *Client) GetServiceFuncStatusWithOptions(tmpReq *GetServiceFuncStat
 
 // Summary:
 //
-// Retrieves the feature module configuration.
+// Retrieves the configuration of feature modules.
 //
 // Description:
 //
@@ -4284,7 +4300,7 @@ func (client *Client) GetServiceFuncStatus(request *GetServiceFuncStatusRequest)
 
 // Summary:
 //
-// Queries the execution status and diagnostic result of a diagnostic task by task ID.
+// Queries the execution status and diagnostic results of a task based on the task ID.
 //
 // @param request - GetVmcoreDiagnosisTaskRequest
 //
@@ -4331,7 +4347,7 @@ func (client *Client) GetVmcoreDiagnosisTaskWithOptions(request *GetVmcoreDiagno
 
 // Summary:
 //
-// Queries the execution status and diagnostic result of a diagnostic task by task ID.
+// Queries the execution status and diagnostic results of a task based on the task ID.
 //
 // @param request - GetVmcoreDiagnosisTaskRequest
 //
@@ -4354,13 +4370,13 @@ func (client *Client) GetVmcoreDiagnosisTask(request *GetVmcoreDiagnosisTaskRequ
 //
 // Description:
 //
-// Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
+// Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
 //
-// - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+// - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
 //
 // >
 //
-// > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+// > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
 //
 // @param request - InitialSysomRequest
 //
@@ -4415,13 +4431,13 @@ func (client *Client) InitialSysomWithOptions(request *InitialSysomRequest, head
 //
 // Description:
 //
-// Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Before using SysOM features, invoke this operation to perform initialization and ensure that the service-linked role has been created.
+// Some SysOM API operations require role assumption based on the `AliyunServiceRoleForSysom` service-linked role. Therefore, you must call this operation to perform initialization and ensure that the service-linked role is created before you use SysOM features.
 //
-// - `check_only`: If this parameter is set to True, only a check is performed to determine whether the service-linked role exists. The service-linked role is not created. If this parameter is set to False or left empty, automatic creation of the service-linked role is performed if it does not exist.
+// - `check_only`: If this parameter is set to true, the operation only checks whether the service-linked role exists and does not create it. If this parameter is set to false or left empty, the operation performs automatic creation of the service-linked role if it does not exist.
 //
 // >
 //
-// > Note: When you call this operation to initialize the role, you agree to the user agreement of the operating system console by default. For more information, see [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud Service Trial Terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
+// > Note: When you initialize the role by calling the API operation, you are deemed to have agreed to the user agreement of the operating system console by default. For more information, refer to [Operating system console overview](https://www.alibabacloud.com/help/en/alinux/product-overview/os-console-overview) and [Alibaba Cloud service trial terms](https://terms.aliyun.com/legal-agreement/terms/suit_bu1_ali_cloud/suit_bu1_ali_cloud202001091714_51956.html).
 //
 // @param request - InitialSysomRequest
 //
@@ -4440,11 +4456,11 @@ func (client *Client) InitialSysom(request *InitialSysomRequest) (_result *Initi
 
 // Summary:
 //
-// Installs an agent on a specified instance.
+// Installs an agent on specified instances.
 //
 // Description:
 //
-// Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+// Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - InstallAgentRequest
 //
@@ -4503,11 +4519,11 @@ func (client *Client) InstallAgentWithOptions(request *InstallAgentRequest, head
 
 // Summary:
 //
-// Installs an agent on a specified instance.
+// Installs an agent on specified instances.
 //
 // Description:
 //
-// Calling this operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
+// Calling this API operation to install an agent is asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - InstallAgentRequest
 //
@@ -4526,15 +4542,15 @@ func (client *Client) InstallAgent(request *InstallAgentRequest) (_result *Insta
 
 // Summary:
 //
-// Installs a component on an ACK cluster.
+// Installs a component for a cluster.
 //
 // Description:
 //
-// After you install a component on the target ACK cluster:
+// After you install a component for a target ACK cluster:
 //
-// 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
 //
-// 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
 //
 // @param request - InstallAgentForClusterRequest
 //
@@ -4597,15 +4613,15 @@ func (client *Client) InstallAgentForClusterWithOptions(request *InstallAgentFor
 
 // Summary:
 //
-// Installs a component on an ACK cluster.
+// Installs a component for a cluster.
 //
 // Description:
 //
-// After you install a component on the target ACK cluster:
+// After you install a component for a target ACK cluster:
 //
-// 1. First, when the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster contains more than 50 nodes, only 50 instances are included in the first batch.
+// 1. When the cluster is managed for the first time, the component is installed on all existing ECS instances in the cluster. If the cluster has more than 50 nodes, the component is installed on only 50 nodes in the first batch.
 //
-// 2. Then, the operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
+// 2. The operating system console periodically checks the scaling status of the managed cluster. When a new ECS instance is added to the cluster, the operating system console automatically installs the component on the instance without user intervention.
 //
 // @param request - InstallAgentForClusterRequest
 //
@@ -4628,7 +4644,7 @@ func (client *Client) InstallAgentForCluster(request *InstallAgentForClusterRequ
 //
 // Description:
 //
-// Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+// Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - InstallAgentWithTypeRequest
 //
@@ -4699,7 +4715,7 @@ func (client *Client) InstallAgentWithTypeWithOptions(request *InstallAgentWithT
 //
 // Description:
 //
-// Installs an agent asynchronously. After you call this operation, a task ID is returned. You can use the task ID to call the GetAgentTask operation to query the execution status of the task.
+// Installs an agent asynchronously. After the operation is called, a task ID is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - InstallAgentWithTypeRequest
 //
@@ -4718,11 +4734,11 @@ func (client *Client) InstallAgentWithType(request *InstallAgentWithTypeRequest)
 
 // Summary:
 //
-// Installs CVE hotfixes asynchronously on the specified instances.
+// Installs CVE hotfixes asynchronously on specified instances.
 //
 // Description:
 //
-// Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+// The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
 //
 // @param request - InstallHotfixRequest
 //
@@ -4773,11 +4789,11 @@ func (client *Client) InstallHotfixWithOptions(request *InstallHotfixRequest, he
 
 // Summary:
 //
-// Installs CVE hotfixes asynchronously on the specified instances.
+// Installs CVE hotfixes asynchronously on specified instances.
 //
 // Description:
 //
-// Calling this operation to install hotfixes is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+// The call to this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
 //
 // @param request - InstallHotfixRequest
 //
@@ -4796,7 +4812,7 @@ func (client *Client) InstallHotfix(request *InstallHotfixRequest) (_result *Ins
 
 // Summary:
 //
-// Initiates an anomaly diagnosis.
+// Initiates diagnostics for exception items.
 //
 // @param request - InvokeAnomalyDiagnosisRequest
 //
@@ -4843,7 +4859,7 @@ func (client *Client) InvokeAnomalyDiagnosisWithOptions(request *InvokeAnomalyDi
 
 // Summary:
 //
-// Initiates an anomaly diagnosis.
+// Initiates diagnostics for exception items.
 //
 // @param request - InvokeAnomalyDiagnosisRequest
 //
@@ -4862,19 +4878,19 @@ func (client *Client) InvokeAnomalyDiagnosis(request *InvokeAnomalyDiagnosisRequ
 
 // Summary:
 //
-// Initiates a diagnostic task.
+// Initiates a diagnosis.
 //
 // Description:
 //
-// The following requirements must be met to diagnose a target ECS instance:
+// The following requirements apply to diagnosing a target ECS instance:
 //
-// - The target ECS instance status must be Running.
+// - The target ECS instance must be in the Running state.
 //
-// - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
+// - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
 //
-// - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+// - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
 //
-// - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+// - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
 //
 // @param request - InvokeDiagnosisRequest
 //
@@ -4929,19 +4945,19 @@ func (client *Client) InvokeDiagnosisWithOptions(request *InvokeDiagnosisRequest
 
 // Summary:
 //
-// Initiates a diagnostic task.
+// Initiates a diagnosis.
 //
 // Description:
 //
-// The following requirements must be met to diagnose a target ECS instance:
+// The following requirements apply to diagnosing a target ECS instance:
 //
-// - The target ECS instance status must be Running.
+// - The target ECS instance must be in the Running state.
 //
-// - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) for installation.
+// - Cloud Assistant must be installed on the target ECS instance. If it is not installed, refer to [Install the Cloud Assistant Agent](https://www.alibabacloud.com/help/en/ecs/user-guide/install-the-cloud-assistant-agent) to install it.
 //
-// - You must invoke the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
+// - You must call the AuthDiagnosis operation to authorize SysOM to diagnose the target ECS instance. If authorization is not granted, this operation directly fails.
 //
-// - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the service-linked role does not exist, first invoke AuthDiagnosis to associate the authorization. That operation creates the aforementioned service-linked role.
+// - This operation depends on the SysOM service-linked role (AliyunServiceRoleForSysom) being created. This operation does not automatically create the service-linked role. If the role does not exist, you must first call AuthDiagnosis to grant authorization, which creates the service-linked role.
 //
 // @param request - InvokeDiagnosisRequest
 //
@@ -4960,7 +4976,7 @@ func (client *Client) InvokeDiagnosis(request *InvokeDiagnosisRequest) (_result 
 
 // Summary:
 //
-// Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+// Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
 //
 // @param request - ListAbnormalyEventsRequest
 //
@@ -5047,7 +5063,7 @@ func (client *Client) ListAbnormalyEventsWithOptions(request *ListAbnormalyEvent
 
 // Summary:
 //
-// Retrieves anomaly event information for a cluster, node, or pod within a specified time range.
+// Retrieves the anomaly event information of a cluster, node, or Pod within a specified time period.
 //
 // @param request - ListAbnormalyEventsRequest
 //
@@ -5066,7 +5082,7 @@ func (client *Client) ListAbnormalyEvents(request *ListAbnormalyEventsRequest) (
 
 // Summary:
 //
-// Lists the installation records of an Agent.
+// Lists the installation records of agents.
 //
 // @param request - ListAgentInstallRecordsRequest
 //
@@ -5137,7 +5153,7 @@ func (client *Client) ListAgentInstallRecordsWithOptions(request *ListAgentInsta
 
 // Summary:
 //
-// Lists the installation records of an Agent.
+// Lists the installation records of agents.
 //
 // @param request - ListAgentInstallRecordsRequest
 //
@@ -5156,7 +5172,7 @@ func (client *Client) ListAgentInstallRecords(request *ListAgentInstallRecordsRe
 
 // Summary:
 //
-// Retrieves a list of Agents.
+// Retrieves a list of agents.
 //
 // @param request - ListAgentsRequest
 //
@@ -5215,7 +5231,7 @@ func (client *Client) ListAgentsWithOptions(request *ListAgentsRequest, headers 
 
 // Summary:
 //
-// Retrieves a list of Agents.
+// Retrieves a list of agents.
 //
 // @param request - ListAgentsRequest
 //
@@ -5234,11 +5250,11 @@ func (client *Client) ListAgents(request *ListAgentsRequest) (_result *ListAgent
 
 // Summary:
 //
-// Retrieves the list of diagnostic tasks.
+// Queries a list of diagnostic tasks.
 //
 // Description:
 //
-// This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+// This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
 //
 // @param request - ListAifgJobsRequest
 //
@@ -5305,11 +5321,11 @@ func (client *Client) ListAifgJobsWithOptions(request *ListAifgJobsRequest, head
 
 // Summary:
 //
-// Retrieves the list of diagnostic tasks.
+// Queries a list of diagnostic tasks.
 //
 // Description:
 //
-// This operation retrieves the list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
+// This operation retrieves a list of regions where the current user has machines managed by SysOM. If a user has ECS instances in a region but they are not managed by SysOM, the region will not appear in the API response.
 //
 // @param request - ListAifgJobsRequest
 //
@@ -5328,7 +5344,7 @@ func (client *Client) ListAifgJobs(request *ListAifgJobsRequest) (_result *ListA
 
 // Summary:
 //
-// Retrieves a list of alert contacts.
+// Retrieves the list of alert contacts.
 //
 // @param request - ListAlertDestinationsRequest
 //
@@ -5391,7 +5407,7 @@ func (client *Client) ListAlertDestinationsWithOptions(request *ListAlertDestina
 
 // Summary:
 //
-// Retrieves a list of alert contacts.
+// Retrieves the list of alert contacts.
 //
 // @param request - ListAlertDestinationsRequest
 //
@@ -5460,7 +5476,7 @@ func (client *Client) ListAlertItems() (_result *ListAlertItemsResponse, _err er
 
 // Summary:
 //
-// Retrieves all alert policies for pushing alerts.
+// Retrieves all alert notification policies for the user.
 //
 // @param request - ListAlertStrategiesRequest
 //
@@ -5523,7 +5539,7 @@ func (client *Client) ListAlertStrategiesWithOptions(request *ListAlertStrategie
 
 // Summary:
 //
-// Retrieves all alert policies for pushing alerts.
+// Retrieves all alert notification policies for the user.
 //
 // @param request - ListAlertStrategiesRequest
 //
@@ -5542,7 +5558,7 @@ func (client *Client) ListAlertStrategies(request *ListAlertStrategiesRequest) (
 
 // Summary:
 //
-// Queries a list of managed and unmanaged instances along with their details.
+// Retrieves a list of managed and unmanaged instances along with their details.
 //
 // @param request - ListAllInstancesRequest
 //
@@ -5621,7 +5637,7 @@ func (client *Client) ListAllInstancesWithOptions(request *ListAllInstancesReque
 
 // Summary:
 //
-// Queries a list of managed and unmanaged instances along with their details.
+// Retrieves a list of managed and unmanaged instances along with their details.
 //
 // @param request - ListAllInstancesRequest
 //
@@ -5726,7 +5742,7 @@ func (client *Client) ListClusterAgentInstallRecords(request *ListClusterAgentIn
 
 // Summary:
 //
-// Retrieves all managed clusters for the current user.
+// Queries all managed clusters of the current user.
 //
 // @param request - ListClustersRequest
 //
@@ -5797,7 +5813,7 @@ func (client *Client) ListClustersWithOptions(request *ListClustersRequest, head
 
 // Summary:
 //
-// Retrieves all managed clusters for the current user.
+// Queries all managed clusters of the current user.
 //
 // @param request - ListClustersRequest
 //
@@ -5816,13 +5832,13 @@ func (client *Client) ListClusters(request *ListClustersRequest) (_result *ListC
 
 // Summary:
 //
-// Performs a paged query on the persisted history messages and events in a specified session with paging.
+// Performs a paging query for the persisted historical messages and events in a specified session.
 //
 // Description:
 //
-// - You can query only the sessions of the current user.
+// - Only sessions of the current user are supported.
 //
-// - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+// - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
 //
 // @param request - ListCopilotSessionMessagesRequest
 //
@@ -5889,13 +5905,13 @@ func (client *Client) ListCopilotSessionMessagesWithOptions(request *ListCopilot
 
 // Summary:
 //
-// Performs a paged query on the persisted history messages and events in a specified session with paging.
+// Performs a paging query for the persisted historical messages and events in a specified session.
 //
 // Description:
 //
-// - You can query only the sessions of the current user.
+// - Only sessions of the current user are supported.
 //
-// - History is returned in the chronological order of events. A record may be a user message, a text chunk, a thinking event, or a tool calling (invoke) event, and does not necessarily correspond to a complete chat message.
+// - The history is returned in chronological order of events. A record may be a user message, text chunk, thought, or an event to invoke a tool, and does not necessarily correspond to a complete chat message.
 //
 // @param request - ListCopilotSessionMessagesRequest
 //
@@ -5914,19 +5930,19 @@ func (client *Client) ListCopilotSessionMessages(request *ListCopilotSessionMess
 
 // Summary:
 //
-// Queries the sessions of the current user and supports filtering by session source or scheduled task.
+// Queries the sessions of the current user, and supports filtering by session source or scheduled task.
 //
 // Description:
 //
 // - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
 //
-// - If agentId is not specified, the aggregated session list of the current user is queried.
+// - If agentId is not specified, the system queries the aggregated sessions of the current user.
 //
-// - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
+// - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
 //
-// - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
+// - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
 //
-// - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+// - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
 //
 // @param request - ListCopilotSessionsRequest
 //
@@ -5989,19 +6005,19 @@ func (client *Client) ListCopilotSessionsWithOptions(request *ListCopilotSession
 
 // Summary:
 //
-// Queries the sessions of the current user and supports filtering by session source or scheduled task.
+// Queries the sessions of the current user, and supports filtering by session source or scheduled task.
 //
 // Description:
 //
 // - Sessions are returned in descending order of update time. If the update time is the same, sessions are returned in descending order of session ID.
 //
-// - If agentId is not specified, the aggregated session list of the current user is queried.
+// - If agentId is not specified, the system queries the aggregated sessions of the current user.
 //
-// - Filter conditions take effect before pagination. When you change the filter conditions, you must clear nextToken and query the first page again.
+// - Filters are applied before pagination. When you change the filters, clear nextToken and query the first page again.
 //
-// - The status of a session indicates whether the session is archived. To determine whether a session has an active execution, read activeTurn.
+// - The status of a session indicates whether it is archived. To determine whether a session has an active execution, read activeTurn.
 //
-// - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task and use scheduledTask.runId to distinguish each trigger.
+// - Each trigger of a scheduled task creates an independent session. You can use scheduledTask.taskId to associate the session with the task, and use scheduledTask.runId to distinguish each trigger.
 //
 // @param request - ListCopilotSessionsRequest
 //
@@ -6102,7 +6118,7 @@ func (client *Client) ListDiagnosis(request *ListDiagnosisRequest) (_result *Lis
 
 // Summary:
 //
-// Retrieves the health status list of cluster nodes or pods within a specified time range.
+// Retrieves the health status list of cluster nodes and pods within a specified time period.
 //
 // @param request - ListInstanceHealthRequest
 //
@@ -6169,7 +6185,7 @@ func (client *Client) ListInstanceHealthWithOptions(request *ListInstanceHealthR
 
 // Summary:
 //
-// Retrieves the health status list of cluster nodes or pods within a specified time range.
+// Retrieves the health status list of cluster nodes and pods within a specified time period.
 //
 // @param request - ListInstanceHealthRequest
 //
@@ -6188,7 +6204,7 @@ func (client *Client) ListInstanceHealth(request *ListInstanceHealthRequest) (_r
 
 // Summary:
 //
-// Retrieves all values of a specific type of instance information.
+// Retrieves all values of a specified instance information type.
 //
 // @param request - ListInstanceInfoRequest
 //
@@ -6259,7 +6275,7 @@ func (client *Client) ListInstanceInfoWithOptions(request *ListInstanceInfoReque
 
 // Summary:
 //
-// Retrieves all values of a specific type of instance information.
+// Retrieves all values of a specified instance information type.
 //
 // @param request - ListInstanceInfoRequest
 //
@@ -6282,7 +6298,7 @@ func (client *Client) ListInstanceInfo(request *ListInstanceInfoRequest) (_resul
 //
 // Description:
 //
-// Retrieves the list of machines managed by SysOM.
+// This operation retrieves the list of machines managed by SysOM.
 //
 // @param request - ListInstanceStatusRequest
 //
@@ -6349,7 +6365,7 @@ func (client *Client) ListInstanceStatusWithOptions(request *ListInstanceStatusR
 //
 // Description:
 //
-// Retrieves the list of machines managed by SysOM.
+// This operation retrieves the list of machines managed by SysOM.
 //
 // @param request - ListInstanceStatusRequest
 //
@@ -6368,11 +6384,11 @@ func (client *Client) ListInstanceStatus(request *ListInstanceStatusRequest) (_r
 
 // Summary:
 //
-// Retrieves the list of managed instances.
+// Retrieves a list of instances.
 //
 // Description:
 //
-// This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - ListInstancesRequest
 //
@@ -6439,11 +6455,11 @@ func (client *Client) ListInstancesWithOptions(request *ListInstancesRequest, he
 
 // Summary:
 //
-// Retrieves the list of managed instances.
+// Retrieves a list of instances.
 //
 // Description:
 //
-// This operation retrieves the list of instances that are already managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - ListInstancesRequest
 //
@@ -6462,11 +6478,11 @@ func (client *Client) ListInstances(request *ListInstancesRequest) (_result *Lis
 
 // Summary:
 //
-// Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+// Retrieves a list of ECS information, such as tags and public IP addresses.
 //
 // Description:
 //
-// The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - ListInstancesEcsInfoListRequest
 //
@@ -6529,11 +6545,11 @@ func (client *Client) ListInstancesEcsInfoListWithOptions(request *ListInstances
 
 // Summary:
 //
-// Retrieves ECS information lists for instances, such as tag lists and public IP address lists.
+// Retrieves a list of ECS information, such as tags and public IP addresses.
 //
 // Description:
 //
-// The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this API operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - ListInstancesEcsInfoListRequest
 //
@@ -6550,13 +6566,15 @@ func (client *Client) ListInstancesEcsInfoList(request *ListInstancesEcsInfoList
 	return _result, _err
 }
 
+// Deprecated: OpenAPI ListInstancesWithEcsInfo is deprecated
+//
 // Summary:
 //
-// Retrieves information about managed and unmanaged instances, including ECS information.
+// Retrieves information about managed and unmanaged instances, including ECS instance details.
 //
 // Description:
 //
-// The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param tmpReq - ListInstancesWithEcsInfoRequest
 //
@@ -6663,17 +6681,20 @@ func (client *Client) ListInstancesWithEcsInfoWithOptions(tmpReq *ListInstancesW
 	return _result, _err
 }
 
+// Deprecated: OpenAPI ListInstancesWithEcsInfo is deprecated
+//
 // Summary:
 //
-// Retrieves information about managed and unmanaged instances, including ECS information.
+// Retrieves information about managed and unmanaged instances, including ECS instance details.
 //
 // Description:
 //
-// The instance list returned by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this API contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - ListInstancesWithEcsInfoRequest
 //
 // @return ListInstancesWithEcsInfoResponse
+// Deprecated
 func (client *Client) ListInstancesWithEcsInfo(request *ListInstancesWithEcsInfoRequest) (_result *ListInstancesWithEcsInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	headers := make(map[string]*string)
@@ -6688,11 +6709,11 @@ func (client *Client) ListInstancesWithEcsInfo(request *ListInstancesWithEcsInfo
 
 // Summary:
 //
-// Retrieves the list of instances for plug-in installation, update, or uninstallation.
+// Queries the list of instances for plugin installation, update, or uninstallation.
 //
 // Description:
 //
-// The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - ListPluginsInstancesRequest
 //
@@ -6763,11 +6784,11 @@ func (client *Client) ListPluginsInstancesWithOptions(request *ListPluginsInstan
 
 // Summary:
 //
-// Retrieves the list of instances for plug-in installation, update, or uninstallation.
+// Queries the list of instances for plugin installation, update, or uninstallation.
 //
 // Description:
 //
-// The instance list retrieved by this operation contains only machines that are managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
+// The instance list retrieved by this operation contains only machines managed by SysOM. If an ECS instance exists but is not managed by SysOM, it does not appear in the list.
 //
 // @param request - ListPluginsInstancesRequest
 //
@@ -6786,7 +6807,7 @@ func (client *Client) ListPluginsInstances(request *ListPluginsInstancesRequest)
 
 // Summary:
 //
-// Retrieves the list of pods in a cluster or instance.
+// Queries the pods in a cluster or an instance.
 //
 // @param request - ListPodsOfInstanceRequest
 //
@@ -6845,7 +6866,7 @@ func (client *Client) ListPodsOfInstanceWithOptions(request *ListPodsOfInstanceR
 
 // Summary:
 //
-// Retrieves the list of pods in a cluster or instance.
+// Queries the pods in a cluster or an instance.
 //
 // @param request - ListPodsOfInstanceRequest
 //
@@ -6868,7 +6889,7 @@ func (client *Client) ListPodsOfInstance(request *ListPodsOfInstanceRequest) (_r
 //
 // Description:
 //
-// This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+// This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
 //
 // @param headers - map
 //
@@ -6905,7 +6926,7 @@ func (client *Client) ListRegionsWithOptions(headers map[string]*string, runtime
 //
 // Description:
 //
-// This operation retrieves the list of regions where the current user has instances managed by SysOM. If you have ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
+// This operation retrieves a list of regions where the current user has instances managed by SysOM. If the user has ECS instances in a region but they are not managed by SysOM, the region is not included in the response.
 //
 // @return ListRegionsResponse
 func (client *Client) ListRegions() (_result *ListRegionsResponse, _err error) {
@@ -6922,7 +6943,7 @@ func (client *Client) ListRegions() (_result *ListRegionsResponse, _err error) {
 
 // Summary:
 //
-// Queries the list of historical down diagnosis tasks.
+// Queries the list of historical downtime diagnostics.
 //
 // @param request - ListVmcoreDiagnosisTaskRequest
 //
@@ -6969,7 +6990,7 @@ func (client *Client) ListVmcoreDiagnosisTaskWithOptions(request *ListVmcoreDiag
 
 // Summary:
 //
-// Queries the list of historical down diagnosis tasks.
+// Queries the list of historical downtime diagnostics.
 //
 // @param request - ListVmcoreDiagnosisTaskRequest
 //
@@ -6992,7 +7013,7 @@ func (client *Client) ListVmcoreDiagnosisTask(request *ListVmcoreDiagnosisTaskRe
 //
 // Description:
 //
-// Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+// Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
 //
 // @param request - QueryHotfixStatusRequest
 //
@@ -7047,7 +7068,7 @@ func (client *Client) QueryHotfixStatusWithOptions(request *QueryHotfixStatusReq
 //
 // Description:
 //
-// Calling this API operation to install the agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
+// Calling this API operation to install the agent is asynchronous. After the operation is called, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the execution status of the task.
 //
 // @param request - QueryHotfixStatusRequest
 //
@@ -7184,11 +7205,11 @@ func (client *Client) StartAIAnalysis(request *StartAIAnalysisRequest) (_result 
 
 // Summary:
 //
-// Starts an AI Infra differential analysis.
+// Initiates AI Infra differential analysis.
 //
 // Description:
 //
-// Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+// Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
 //
 // @param request - StartAIDiffAnalysisRequest
 //
@@ -7239,11 +7260,11 @@ func (client *Client) StartAIDiffAnalysisWithOptions(request *StartAIDiffAnalysi
 
 // Summary:
 //
-// Starts an AI Infra differential analysis.
+// Initiates AI Infra differential analysis.
 //
 // Description:
 //
-// Currently, only comparative analysis of the same PID across different steps within the same AI Infra analysis record is supported.
+// Currently supports comparative analysis of the same process ID across different steps within a single AI Infra analysis record.
 //
 // @param request - StartAIDiffAnalysisRequest
 //
@@ -7348,11 +7369,11 @@ func (client *Client) StartAifgAnalysis(request *StartAifgAnalysisRequest) (_res
 
 // Summary:
 //
-// Uninstalls a specified version of a component.
+// Uninstalls a component of a specified version.
 //
 // Description:
 //
-// Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - UninstallAgentRequest
 //
@@ -7407,11 +7428,11 @@ func (client *Client) UninstallAgentWithOptions(request *UninstallAgentRequest, 
 
 // Summary:
 //
-// Uninstalls a specified version of a component.
+// Uninstalls a component of a specified version.
 //
 // Description:
 //
-// Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// Calling this API operation to uninstall an agent is an asynchronous process. After the call, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - UninstallAgentRequest
 //
@@ -7504,11 +7525,11 @@ func (client *Client) UninstallAgentForCluster(request *UninstallAgentForCluster
 
 // Summary:
 //
-// Uninstalls a specified version of a component.
+// Uninstalls the specified version of a component.
 //
 // Description:
 //
-// Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - UninstallAgentWithTypeRequest
 //
@@ -7567,11 +7588,11 @@ func (client *Client) UninstallAgentWithTypeWithOptions(request *UninstallAgentW
 
 // Summary:
 //
-// Uninstalls a specified version of a component.
+// Uninstalls the specified version of a component.
 //
 // Description:
 //
-// Calling this operation to uninstall an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// Uninstalling an agent by calling this operation is asynchronous. A task ID is returned after the call. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - UninstallAgentWithTypeRequest
 //
@@ -7590,11 +7611,11 @@ func (client *Client) UninstallAgentWithType(request *UninstallAgentWithTypeRequ
 
 // Summary:
 //
-// Asynchronously uninstalls a CVE hotfix from a specified instance.
+// Asynchronously uninstalls CVE hotfixes from specified instances.
 //
 // Description:
 //
-// Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+// Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
 //
 // @param request - UninstallHotfixRequest
 //
@@ -7645,11 +7666,11 @@ func (client *Client) UninstallHotfixWithOptions(request *UninstallHotfixRequest
 
 // Summary:
 //
-// Asynchronously uninstalls a CVE hotfix from a specified instance.
+// Asynchronously uninstalls CVE hotfixes from specified instances.
 //
 // Description:
 //
-// Calling this API to install the agent is asynchronous. After you call this API, a task_id is returned. You can use this ID to call the GetHotfixTask API to obtain the execution status of the task.
+// Calls to this API operation to install the agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetHotfixTask operation to query the task execution status.
 //
 // @param request - UninstallHotfixRequest
 //
@@ -7668,11 +7689,11 @@ func (client *Client) UninstallHotfix(request *UninstallHotfixRequest) (_result 
 
 // Summary:
 //
-// Updates the configuration of a component.
+// Updates the component configuration.
 //
 // Description:
 //
-// After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+// After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
 //
 // @param request - UpdateAgentConfigRequest
 //
@@ -7727,11 +7748,11 @@ func (client *Client) UpdateAgentConfigWithOptions(request *UpdateAgentConfigReq
 
 // Summary:
 //
-// Updates the configuration of a component.
+// Updates the component configuration.
 //
 // Description:
 //
-// After the configuration is updated, the new configuration is delivered to all resources to which the configuration is applied.
+// After the configuration is updated, the new configuration is delivered to all resources that use this configuration.
 //
 // @param request - UpdateAgentConfigRequest
 //
@@ -7751,6 +7772,10 @@ func (client *Client) UpdateAgentConfig(request *UpdateAgentConfigRequest) (_res
 // Summary:
 //
 // Updates an alert contact.
+//
+// Description:
+//
+// 、
 //
 // @param request - UpdateAlertDestinationRequest
 //
@@ -7831,6 +7856,10 @@ func (client *Client) UpdateAlertDestinationWithOptions(request *UpdateAlertDest
 //
 // Updates an alert contact.
 //
+// Description:
+//
+// 、
+//
 // @param request - UpdateAlertDestinationRequest
 //
 // @return UpdateAlertDestinationResponse
@@ -7848,7 +7877,7 @@ func (client *Client) UpdateAlertDestination(request *UpdateAlertDestinationRequ
 
 // Summary:
 //
-// Updates the status of a push alert policy.
+// Updates the status of an alert push policy.
 //
 // @param request - UpdateAlertEnabledRequest
 //
@@ -7899,7 +7928,7 @@ func (client *Client) UpdateAlertEnabledWithOptions(request *UpdateAlertEnabledR
 
 // Summary:
 //
-// Updates the status of a push alert policy.
+// Updates the status of an alert push policy.
 //
 // @param request - UpdateAlertEnabledRequest
 //
@@ -8080,7 +8109,7 @@ func (client *Client) UpdateClusterAgentConfig(request *UpdateClusterAgentConfig
 //
 // - Only sessions of the current user can be modified.
 //
-// - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+// - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
 //
 // - You can modify the title when an active execution is in progress, but you cannot modify the session status.
 //
@@ -8141,7 +8170,7 @@ func (client *Client) UpdateCopilotSessionWithOptions(sessionId *string, request
 //
 // - Only sessions of the current user can be modified.
 //
-// - You must provide a non-null value for at least one of the name and status parameters. Unprovided fields remain unchanged.
+// - You must provide a non-null value for at least one of the name and status parameters. Fields that are not provided remain unchanged.
 //
 // - You can modify the title when an active execution is in progress, but you cannot modify the session status.
 //
@@ -8164,7 +8193,7 @@ func (client *Client) UpdateCopilotSession(sessionId *string, request *UpdateCop
 
 // Summary:
 //
-// Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+// Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
 //
 // @param request - UpdateEventsAttentionRequest
 //
@@ -8219,7 +8248,7 @@ func (client *Client) UpdateEventsAttentionWithOptions(request *UpdateEventsAtte
 
 // Summary:
 //
-// Updates the attention level of an anomaly item. Adjusting the attention level affects the sensitivity of the anomaly detection algorithm.
+// Updates the attention level of an anomaly item to adjust the sensitivity of the anomaly detection algorithm.
 //
 // @param request - UpdateEventsAttentionRequest
 //
@@ -8242,9 +8271,9 @@ func (client *Client) UpdateEventsAttention(request *UpdateEventsAttentionReques
 //
 // Description:
 //
-// - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+// - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
 //
-// - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+// - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
 //
 // @param tmpReq - UpdateFuncSwitchRecordRequest
 //
@@ -8309,9 +8338,9 @@ func (client *Client) UpdateFuncSwitchRecordWithOptions(tmpReq *UpdateFuncSwitch
 //
 // Description:
 //
-// - Populate parameters according to the general LLM service input parameters, convert them to a string, and assign the string to llmParamString.
+// - Populate the parameters according to the input parameters of the general LLM service, convert them to a string, and assign the string to llmParamString.
 //
-// - Convert the returned data from a string to a dict before use. Refer to the general LLM service response format.
+// - Convert the returned string data to a dictionary before use. Refer to the return format of the general LLM service.
 //
 // @param request - UpdateFuncSwitchRecordRequest
 //
@@ -8330,7 +8359,7 @@ func (client *Client) UpdateFuncSwitchRecord(request *UpdateFuncSwitchRecordRequ
 
 // Summary:
 //
-// Updates the component configurations of an instance.
+// Updates the component configuration of an instance.
 //
 // @param request - UpdateInstanceAgentConfigRequest
 //
@@ -8385,7 +8414,7 @@ func (client *Client) UpdateInstanceAgentConfigWithOptions(request *UpdateInstan
 
 // Summary:
 //
-// Updates the component configurations of an instance.
+// Updates the component configuration of an instance.
 //
 // @param request - UpdateInstanceAgentConfigRequest
 //
@@ -8404,11 +8433,11 @@ func (client *Client) UpdateInstanceAgentConfig(request *UpdateInstanceAgentConf
 
 // Summary:
 //
-// Updates an installed component to a specified version.
+// Updates the version of an installed component to a specified version.
 //
 // Description:
 //
-// Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
 //
 // @param request - UpgradeAgentRequest
 //
@@ -8463,11 +8492,11 @@ func (client *Client) UpgradeAgentWithOptions(request *UpgradeAgentRequest, head
 
 // Summary:
 //
-// Updates an installed component to a specified version.
+// Updates the version of an installed component to a specified version.
 //
 // Description:
 //
-// Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// Calls to this API operation to update an agent are asynchronous. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the task execution status.
 //
 // @param request - UpgradeAgentRequest
 //
@@ -8560,11 +8589,11 @@ func (client *Client) UpgradeAgentForCluster(request *UpgradeAgentForClusterRequ
 
 // Summary:
 //
-// Updates the version of an installed component to a specified version.
+// Updates the version of an installed component to the specified version.
 //
 // Description:
 //
-// Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - UpgradeAgentWithTypeRequest
 //
@@ -8623,11 +8652,11 @@ func (client *Client) UpgradeAgentWithTypeWithOptions(request *UpgradeAgentWithT
 
 // Summary:
 //
-// Updates the version of an installed component to a specified version.
+// Updates the version of an installed component to the specified version.
 //
 // Description:
 //
-// Calling this operation to update an Agent is asynchronous. After the call, a task_id is returned. Use this ID to call the GetAgentTask operation to retrieve the execution status of the task.
+// This API operation updates an agent asynchronously. After you call this operation, a task_id is returned. You can use this ID to call the GetAgentTask operation to query the execution status of the task.
 //
 // @param request - UpgradeAgentWithTypeRequest
 //

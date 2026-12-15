@@ -14,7 +14,7 @@ type iGetAlertDestinationRequest interface {
 }
 
 type GetAlertDestinationRequest struct {
-	// The alert contact ID.
+	// The ID of the alert contact.
 	//
 	// example:
 	//

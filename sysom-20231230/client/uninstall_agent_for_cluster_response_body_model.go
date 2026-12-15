@@ -28,21 +28,21 @@ type UninstallAgentForClusterResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization was successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *UninstallAgentForClusterResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -104,7 +104,9 @@ func (s *UninstallAgentForClusterResponseBody) Validate() error {
 }
 
 type UninstallAgentForClusterResponseBodyData struct {
-	// The task ID. You can use this task ID to call the GetAgentTasK operation to query the execution status of the task.
+	// The task ID.
+	//
+	// You can call GetAgentTasK by using this task ID to query the execution status of the task.
 	//
 	// example:
 	//

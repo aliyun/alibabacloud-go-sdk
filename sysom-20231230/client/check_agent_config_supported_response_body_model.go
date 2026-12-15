@@ -24,21 +24,21 @@ type iCheckAgentConfigSupportedResponseBody interface {
 type CheckAgentConfigSupportedResponseBody struct {
 	// The status code.
 	//
-	// - If the value is `Success`, the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
 	// Success  Fail
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The returned results.
 	Data []*CheckAgentConfigSupportedResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The error message.
 	//
-	// - If the value of `code` is `Success`, this field is empty.
+	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the error message of the request.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type CheckAgentConfigSupportedResponseBodyData struct {
 	//
 	// i-wz9d00ut2ska3mlyhn6j
 	Instance *string `json:"instance,omitempty" xml:"instance,omitempty"`
-	// The reason why the instance is not supported for management. This field is not empty when the success field is false.
+	// The reason why the resource is not supported for management. This field is not empty when success is false.
 	//
 	// example:
 	//

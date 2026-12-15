@@ -30,7 +30,7 @@ type StartAIDiffAnalysisRequest struct {
 	//
 	// example:
 	//
-	// task2 parameters. Currently, only comparison with the same analysisId and PID is supported
+	// task2 parameters. Currently, only comparisons with the same analysisId and PID are supported
 	Task2 *StartAIDiffAnalysisRequestTask2 `json:"task2,omitempty" xml:"task2,omitempty" type:"Struct"`
 }
 
@@ -81,15 +81,15 @@ type StartAIDiffAnalysisRequestTask1 struct {
 	//
 	// 16896fa8-37f6-4c70-bb32-67fa9817d426
 	AnalysisId *string `json:"analysisId,omitempty" xml:"analysisId,omitempty"`
-	// The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+	// The process IDs of the AI job. You can specify multiple IDs separated by commas.
 	Pids []*string `json:"pids,omitempty" xml:"pids,omitempty" type:"Repeated"`
-	// The step end time, calculated based on the selected step number.
+	// The end time of the step, calculated based on the selected step number.
 	//
 	// example:
 	//
 	// 4660551334179.955
 	StepEnd *float32 `json:"step_end,omitempty" xml:"step_end,omitempty"`
-	// The step start time, calculated based on the selected step number.
+	// The start time of the step, calculated based on the selected step number.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type StartAIDiffAnalysisRequestTask2 struct {
 	//
 	// 16896fa8-37f6-4c70-bb32-67fa9817d426
 	AnalysisId *string `json:"analysisId,omitempty" xml:"analysisId,omitempty"`
-	// The PIDs of AI job processes. You can specify multiple PIDs separated by commas.
+	// The process IDs of the AI job. You can specify multiple IDs separated by commas.
 	//
 	// This parameter is required.
 	//
@@ -162,7 +162,7 @@ type StartAIDiffAnalysisRequestTask2 struct {
 	//
 	// 452651:python3 ./test.py
 	Pids []*string `json:"pids,omitempty" xml:"pids,omitempty" type:"Repeated"`
-	// The step end time, calculated based on the selected step number.
+	// The end time of the step, calculated based on the selected step number.
 	//
 	// This parameter is required.
 	//
@@ -170,7 +170,7 @@ type StartAIDiffAnalysisRequestTask2 struct {
 	//
 	// 4660551334179.955
 	StepEnd *float32 `json:"step_end,omitempty" xml:"step_end,omitempty"`
-	// The step start time, calculated based on the selected step number.
+	// The start time of the step, calculated based on the selected step number.
 	//
 	// This parameter is required.
 	//

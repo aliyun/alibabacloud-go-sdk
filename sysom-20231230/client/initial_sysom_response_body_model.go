@@ -28,9 +28,9 @@ type InitialSysomResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code` is `Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization has failed. Check the `message` field for the detailed error message.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type InitialSysomResponseBody struct {
 	Data *InitialSysomResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If `code` is `Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

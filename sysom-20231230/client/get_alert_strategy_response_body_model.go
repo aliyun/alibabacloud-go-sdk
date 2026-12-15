@@ -24,7 +24,7 @@ type GetAlertStrategyResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
@@ -122,7 +122,7 @@ type GetAlertStrategyResponseBodyData struct {
 	//
 	// 1
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The K8s labels.
+	// The k8s labels.
 	K8sLabel *bool `json:"k8sLabel,omitempty" xml:"k8sLabel,omitempty"`
 	// The policy name.
 	//
@@ -244,7 +244,7 @@ type GetAlertStrategyResponseBodyDataStrategy struct {
 	//
 	// 1
 	Destinations interface{} `json:"destinations,omitempty" xml:"destinations,omitempty"`
-	// The list of anomaly items that receive alerts.
+	// The list of anomaly items that trigger alerts.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iCreateClusterVpcEndpointConnectionRequest interface {
 }
 
 type CreateClusterVpcEndpointConnectionRequest struct {
-	// The ACK cluster ID.
+	// The ID of the ACK cluster.
 	//
 	// This parameter is required.
 	//

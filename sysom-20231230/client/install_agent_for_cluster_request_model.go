@@ -36,7 +36,7 @@ type InstallAgentForClusterRequest struct {
 	AgentVersion *string `json:"agent_version,omitempty" xml:"agent_version,omitempty"`
 	// The cluster ID.
 	//
-	// > Pass the ID of the ACK cluster for this parameter.
+	// > You must specify the ID of an ACK cluster.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type InstallAgentForClusterRequest struct {
 	//
 	// 8gj86wrt7-3170-412c-8e67-da3389ecg6a9
 	ConfigId *string `json:"config_id,omitempty" xml:"config_id,omitempty"`
-	// The canary release environment.
+	// The grayscale configuration.
 	//
 	// example:
 	//

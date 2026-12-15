@@ -30,9 +30,9 @@ type ListInstanceStatusResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization was successful.
+	// - `code == Success` indicates that the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListInstanceStatusResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
@@ -145,7 +145,7 @@ type ListInstanceStatusResponseBodyData struct {
 	//
 	//
 	//
-	// > An instance in the Offline status indicates that the heartbeat between the node and the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
+	// > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. This does not mean that the corresponding ECS instance is not running.
 	//
 	// example:
 	//

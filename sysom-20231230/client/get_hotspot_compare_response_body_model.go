@@ -42,11 +42,7 @@ type GetHotspotCompareResponseBody struct {
 	//
 	// 2D693121-C925-5154-8DF6-C09A8B369822
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the API call was successful. Valid values:
-	//
-	// - true: The API call was successful.
-	//
-	// - false: The API call failed.
+	// Indicates whether the API call is successful. Valid values: true: The API call is successful. false: The API call failed.
 	//
 	// example:
 	//
@@ -119,9 +115,9 @@ func (s *GetHotspotCompareResponseBody) Validate() error {
 type GetHotspotCompareResponseBodyData struct {
 	// The differential flame graph data.
 	Flame *GetHotspotCompareResponseBodyDataFlame `json:"flame,omitempty" xml:"flame,omitempty" type:"Struct"`
-	// The hot spot time series 1.
+	// The first hot spot time series.
 	SeriesInstance1 *GetHotspotCompareResponseBodyDataSeriesInstance1 `json:"series_instance1,omitempty" xml:"series_instance1,omitempty" type:"Struct"`
-	// The hot spot time series 2.
+	// The second hot spot time series.
 	SeriesInstance2 *GetHotspotCompareResponseBodyDataSeriesInstance2 `json:"series_instance2,omitempty" xml:"series_instance2,omitempty" type:"Struct"`
 }
 

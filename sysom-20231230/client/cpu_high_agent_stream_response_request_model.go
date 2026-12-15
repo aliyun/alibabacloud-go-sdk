@@ -14,11 +14,11 @@ type iCpuHighAgentStreamResponseRequest interface {
 }
 
 type CpuHighAgentStreamResponseRequest struct {
-	// The input parameter for the CPU high agent service. Refer to the standard LLM API input parameter dict. Convert it to a string and pass it in llmParamString.
+	// Specifies the input parameters for the high CPU agent service. Convert the standard LLM API input parameter dictionary to a string and pass it in the llmParamString parameter.
 	//
 	// example:
 	//
-	// "llmParamString": "{\\"messages\\": [{\\"role\\": \\"user\\", \\"content\\": \\"The CPU utilization of instance i-67890 for user 12345 has been high in the last 2 minutes. Analyze the cause based on the flame graph information from the last 2 minutes.\\"}]}"
+	// "llmParamString": "{\"messages\": [{\"role\": \"user\", \"content\": \"Machine i-67890 of User12345 has high CPU usage in the last 2 minutes. Please analyze the cause based on the flame graph information of the last 2 minutes.\"}]}"
 	LlmParamString *string `json:"llmParamString,omitempty" xml:"llmParamString,omitempty"`
 }
 

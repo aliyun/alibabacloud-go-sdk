@@ -30,7 +30,7 @@ type CreateAlertStrategyRequest struct {
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The Kubernetes labels.
 	K8sLabel *bool `json:"k8sLabel,omitempty" xml:"k8sLabel,omitempty"`
-	// The alert policy name.
+	// The Policy Name of the alerting policy.
 	//
 	// This parameter is required.
 	//
@@ -98,13 +98,13 @@ func (s *CreateAlertStrategyRequest) Validate() error {
 }
 
 type CreateAlertStrategyRequestStrategy struct {
-	// The list of clusters that receive alerts.
+	// The collection of clusters that receive alerts.
 	Clusters []*string `json:"clusters,omitempty" xml:"clusters,omitempty" type:"Repeated"`
 	// The alert contacts.
 	Destinations []*int32 `json:"destinations,omitempty" xml:"destinations,omitempty" type:"Repeated"`
-	// The list of exception items that receive alerts.
+	// The collection of anomaly metrics that trigger alerts.
 	Items []*string `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The list of alert levels.
+	// The collection of alert levels.
 	Levels []*string `json:"levels,omitempty" xml:"levels,omitempty" type:"Repeated"`
 }
 

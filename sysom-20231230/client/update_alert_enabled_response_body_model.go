@@ -22,15 +22,15 @@ type iUpdateAlertEnabledResponseBody interface {
 type UpdateAlertEnabledResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault message.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type UpdateAlertEnabledResponseBody struct {
 	//
 	//       "items": [
 	//
-	//         "Node CPU usage detection"
+	//         "Node CPU utilization check"
 	//
 	//       ],
 	//
@@ -70,7 +70,7 @@ type UpdateAlertEnabledResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

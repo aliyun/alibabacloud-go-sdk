@@ -20,7 +20,7 @@ type iGetGpuClusterTopologyResponseBody interface {
 }
 
 type GetGpuClusterTopologyResponseBody struct {
-	// The response code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
+	// The status code. Valid values: Success, Sysom.ServerError, and Sysom.InvalidParameter.
 	//
 	// example:
 	//
@@ -202,9 +202,9 @@ type GetGpuClusterTopologyResponseBodyDataData struct {
 	//
 	//             "opacity": "1",
 	//
-	//             "selectedStyle": "\\"{\\\\\\"opacity\\\\\\": 1, \\\\\\"lineWidth\\\\\\": 1}\\"",
+	//             "selectedStyle": "\"{\\\"opacity\\\": 1, \\\"lineWidth\\\": 1}\"",
 	//
-	//             "stroke": "#e94242\\n"
+	//             "stroke": "#e94242\n"
 	//
 	//           }
 	//
@@ -212,7 +212,7 @@ type GetGpuClusterTopologyResponseBodyDataData struct {
 	//
 	//       ]
 	Edges interface{} `json:"edges,omitempty" xml:"edges,omitempty"`
-	// The node data in the topology structure.
+	// The node data in the topology data.
 	//
 	// example:
 	//

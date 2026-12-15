@@ -96,9 +96,9 @@ func (s *GetHotspotInstanceListResponseBody) Validate() error {
 }
 
 type GetHotspotInstanceListResponseBodyData struct {
-	// The field names.
+	// The column names.
 	Columns []*string `json:"columns,omitempty" xml:"columns,omitempty" type:"Repeated"`
-	// The instance list.
+	// The list of instances.
 	Values []*string `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
 }
 

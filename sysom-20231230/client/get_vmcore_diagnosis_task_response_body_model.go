@@ -22,15 +22,15 @@ type iGetVmcoreDiagnosisTaskResponseBody interface {
 type GetVmcoreDiagnosisTaskResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The response data.
 	Data *GetVmcoreDiagnosisTaskResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -122,25 +122,25 @@ type GetVmcoreDiagnosisTaskResponseBodyData struct {
 	//
 	// error message
 	ErrorMsg *string `json:"errorMsg,omitempty" xml:"errorMsg,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// bbe94a98-4192-4172-b856-95777e0a55d7
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The task status.
+	// The status of the task.
 	//
 	// example:
 	//
 	// running
 	TaskStatus *string `json:"taskStatus,omitempty" xml:"taskStatus,omitempty"`
-	// The task type.
+	// The type of the task.
 	//
 	// example:
 	//
 	// vmcore
 	TaskType *string `json:"taskType,omitempty" xml:"taskType,omitempty"`
-	// The download links for files related to the task.
+	// The download links for the related files attached to the task.
 	Urls *GetVmcoreDiagnosisTaskResponseBodyDataUrls `json:"urls,omitempty" xml:"urls,omitempty" type:"Struct"`
 }
 

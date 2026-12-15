@@ -30,9 +30,9 @@ type ListAgentsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListAgentsResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
@@ -155,9 +155,9 @@ type ListAgentsResponseBodyData struct {
 	//
 	// x86
 	SupportArch *string `json:"support_arch,omitempty" xml:"support_arch,omitempty"`
-	// The type of the component. Valid values:
+	// The component type. Valid values:
 	//
-	// - Control: control-type component.
+	// - Control: control component.
 	//
 	// - AI: AI component.
 	//
@@ -165,7 +165,7 @@ type ListAgentsResponseBodyData struct {
 	//
 	// Control
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The time when the component was last updated.
+	// The time when the component was updated.
 	//
 	// example:
 	//
@@ -281,25 +281,25 @@ type ListAgentsResponseBodyDataVersions struct {
 	//
 	// sysom.sh install
 	InstallScript *string `json:"install_script,omitempty" xml:"install_script,omitempty"`
-	// The uninstall script of the component.
+	// The uninstallation script of the component.
 	//
 	// example:
 	//
 	// sysom.sh uninstall
 	UninstallScript *string `json:"uninstall_script,omitempty" xml:"uninstall_script,omitempty"`
-	// The time when the component version was last updated.
+	// The time when the component version was updated.
 	//
 	// example:
 	//
 	// 2024-09-14T20:46:08
 	UpdatedAt *string `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
-	// The upgrade script of the component.
+	// The update script of the component.
 	//
 	// example:
 	//
 	// sysom.sh upgrade
 	UpgradeScript *string `json:"upgrade_script,omitempty" xml:"upgrade_script,omitempty"`
-	// The version number of the component.
+	// The component version number.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iListInstanceStatusRequest interface {
 }
 
 type ListInstanceStatusRequest struct {
-	// The current page number (starting from 1). This field is present when pagination is used.
+	// The current page number for pagination. Pages start from 1.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListInstanceStatusRequest struct {
 	//
 	// i-wz9b9vucz1iubsz355rh
 	Instance *string `json:"instance,omitempty" xml:"instance,omitempty"`
-	// The number of entries per page. Default value: 10.
+	// The number of entries to return per page. Default value: 10.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListInstanceStatusRequest struct {
 	//
 	// cn-shenzhen
 	Region *string `json:"region,omitempty" xml:"region,omitempty"`
-	// The instance status used to filter the instance list. If this parameter is specified, only instances in the specified status are returned.
+	// Filters the instance list by status. If this parameter is specified, only instances in the specified status are returned.
 	//
 	// example:
 	//

@@ -22,13 +22,13 @@ type iListAlertDestinationsRequest interface {
 }
 
 type ListAlertDestinationsRequest struct {
-	// The current page number (starting from 1).
+	// The current page number, starting from 1.
 	//
 	// example:
 	//
 	// 1
 	Current *int32 `json:"current,omitempty" xml:"current,omitempty"`
-	// The maximum number of records to retrieve in a single request.
+	// The maximum number of records to return in a single request.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListAlertDestinationsRequest struct {
 	//
 	// c2f78a783f49457caba6bace6f6f79e4
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//

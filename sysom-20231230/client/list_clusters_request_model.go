@@ -26,14 +26,16 @@ type iListClustersRequest interface {
 }
 
 type ListClustersRequest struct {
-	// The cluster ID used to filter clusters.
+	// Filters clusters by cluster ID.
 	//
-	// > This cluster ID is not the ACK cluster ID. It is the `id` field returned by this operation.
+	// > This cluster ID is not the ACK cluster ID, but the id field in the data returned by this operation.
 	//
 	// example:
 	//
 	// cb7d4cc26c8f845fb8a8255ffd394820e
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
+	// The cluster status. Valid values:
+	//
 	// - `Running`: The cluster is managed normally.
 	//
 	// - `Installing`: An installation task is in progress for the cluster.
@@ -48,27 +50,29 @@ type ListClustersRequest struct {
 	//
 	// Running
 	ClusterStatus *string `json:"cluster_status,omitempty" xml:"cluster_status,omitempty"`
+	// The cluster type. Valid values:
+	//
 	// - `ACK`: ACK cluster.
 	//
-	// - `CUSTOM`: Custom cluster. The default cluster belongs to the custom cluster type.
+	// - `CUSTOM`: Custom cluster. Default clusters are custom clusters.
 	//
 	// example:
 	//
 	// ACK
 	ClusterType *string `json:"cluster_type,omitempty" xml:"cluster_type,omitempty"`
-	// The current page number (starting from page 1).
+	// The current page number, starting from 1.
 	//
 	// example:
 	//
 	// 1
 	Current *int64 `json:"current,omitempty" xml:"current,omitempty"`
-	// **[Deprecated]*	- Use the cluster_id parameter to filter clusters.
+	// **[Deprecated]*	- This field is deprecated. Use the cluster_id parameter to filter data.
 	//
 	// example:
 	//
 	// cb7d4cc26c8f845fb8a8255ffd394820e
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The name of the plug-in used to filter plug-ins.
+	// Filters clusters by name.
 	//
 	// example:
 	//

@@ -22,9 +22,9 @@ type iInstallAgentWithTypeResponseBody interface {
 type InstallAgentWithTypeResponseBody struct {
 	// The status code.
 	//
-	// - If `code == Success`, the authorization is successful.
+	// - If `code` is `Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed error message to identify the fault.
 	//
 	// example:
 	//
@@ -100,9 +100,7 @@ func (s *InstallAgentWithTypeResponseBody) Validate() error {
 }
 
 type InstallAgentWithTypeResponseBodyData struct {
-	// The task ID.
-	//
-	// You can use this task ID to call the GetAgentTask operation to query the execution status of the task.
+	// The task ID. You can use this task ID to call the GetAgentTask operation to query the execution status of the task.
 	//
 	// example:
 	//

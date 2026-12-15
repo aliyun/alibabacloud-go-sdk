@@ -26,19 +26,19 @@ type ListInstancesResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
 	// SysomOpenAPI.ServerError
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The returned results.
 	Data []*ListInstancesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The error message.
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type ListInstancesResponseBodyData struct {
 	//
 	// 5.10.134-16.1.an8.x86_64
 	KernelVersion *string `json:"kernel_version,omitempty" xml:"kernel_version,omitempty"`
-	// The instance metadata.
+	// The metadata of the instance.
 	//
 	// example:
 	//

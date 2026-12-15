@@ -96,7 +96,7 @@ func (s *GetAifgResultResponseBody) Validate() error {
 }
 
 type GetAifgResultResponseBodyData struct {
-	// The diagnostic results.
+	// The diagnostic result.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type GetAifgResultResponseBodyData struct {
 	//
 	// example:
 	//
-	// success
+	// Success
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The data creation time.
 	//

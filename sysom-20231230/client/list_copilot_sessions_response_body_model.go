@@ -22,7 +22,7 @@ type iListCopilotSessionsResponseBody interface {
 }
 
 type ListCopilotSessionsResponseBody struct {
-	// The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+	// The returned status code. A value of Success indicates that the request is successful. Other values indicate that the request failed.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ListCopilotSessionsResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The returned data.
 	Data *ListCopilotSessionsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The page size used for the current request.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
@@ -113,19 +113,19 @@ func (s *ListCopilotSessionsResponseBody) Validate() error {
 }
 
 type ListCopilotSessionsResponseBodyData struct {
-	// The page size used for the current request.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token for the next page. Pass this value back as is in the next request. An empty value indicates that no more pages are available.
+	// The pagination token for the next page. Pass this token as is in the next request. If this field is empty, no more pages exist.
 	//
 	// example:
 	//
 	// 50
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The session list.
+	// The sessions.
 	Sessions []*ListCopilotSessionsResponseBodyDataSessions `json:"sessions,omitempty" xml:"sessions,omitempty" type:"Repeated"`
 }
 
@@ -180,13 +180,13 @@ func (s *ListCopilotSessionsResponseBodyData) Validate() error {
 type ListCopilotSessionsResponseBodyDataSessions struct {
 	// The information about the execution that currently occupies the session.
 	ActiveTurn *ListCopilotSessionsResponseBodyDataSessionsActiveTurn `json:"activeTurn,omitempty" xml:"activeTurn,omitempty" type:"Struct"`
-	// The ID of the execution that currently occupies the session. This field is empty when no active execution exists.
+	// The ID of the execution that currently occupies the session. This field is empty if no active execution exists.
 	//
 	// example:
 	//
 	// t001
 	ActiveTurnId *string `json:"activeTurnId,omitempty" xml:"activeTurnId,omitempty"`
-	// The Agent tag of the session. The current executor is subject to activeTurn.agentId.
+	// The agent ID of the session. For the current executor, refer to activeTurn.agentId.
 	//
 	// example:
 	//
@@ -210,15 +210,15 @@ type ListCopilotSessionsResponseBodyDataSessions struct {
 	//
 	// Troubleshoot CPU load
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources.
+	// The snapshot information when the scheduled task is triggered. This field is returned only for sessions created by scheduled tasks and is empty for sessions from other sources.
 	ScheduledTask *ListCopilotSessionsResponseBodyDataSessionsScheduledTask `json:"scheduledTask,omitempty" xml:"scheduledTask,omitempty" type:"Struct"`
-	// The session ID. Use this value when you send questions, query history, and delete sessions later.
+	// The session ID. Use this value to send questions, query history, and delete the session in subsequent operations.
 	//
 	// example:
 	//
 	// s001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The source from which the session was created. Valid values:
+	// The source of the session. Valid values:
 	//
 	// - openapi: API call.
 	//
@@ -230,7 +230,7 @@ type ListCopilotSessionsResponseBodyDataSessions struct {
 	//
 	// - alert: Alert.
 	//
-	// This value is determined by the server and is not changed by subsequent follow-up questions.
+	// The server determines this value, and subsequent follow-up questions do not change the source.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type ListCopilotSessionsResponseBodyDataSessions struct {
 	//
 	// 2026-09-09T09:02:00+08:00
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.
+	// The ID of the user who owns the session. The server determines this value based on the caller identity. Do not use this parameter to specify the identity on the client side.
 	//
 	// example:
 	//
@@ -393,13 +393,13 @@ func (s *ListCopilotSessionsResponseBodyDataSessions) Validate() error {
 }
 
 type ListCopilotSessionsResponseBodyDataSessionsActiveTurn struct {
-	// The Agent ID bound to the current execution round.
+	// The agent ID bound to the current execution turn.
 	//
 	// example:
 	//
 	// sysagent
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The time when the current execution round was created, in ISO 8601 format.
+	// The time when the current execution turn was created, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -411,19 +411,19 @@ type ListCopilotSessionsResponseBodyDataSessionsActiveTurn struct {
 	//
 	// 2026-09-09T09:03:00+08:00
 	FinishedAt *string `json:"finishedAt,omitempty" xml:"finishedAt,omitempty"`
-	// The cumulative number of input tokens in the current round, which is not the incremental usage of the current event.
+	// The cumulative number of input tokens for the current turn. This is not the incremental usage of the current event.
 	//
 	// example:
 	//
 	// 1200
 	InputTokens *int64 `json:"inputTokens,omitempty" xml:"inputTokens,omitempty"`
-	// The cumulative number of output tokens in the current round.
+	// The cumulative number of output tokens for the current turn.
 	//
 	// example:
 	//
 	// 80
 	OutputTokens *int64 `json:"outputTokens,omitempty" xml:"outputTokens,omitempty"`
-	// The ID of the form that is currently waiting for the user to fill out. This field is used when user input is submitted. This field is empty when no form needs to be filled out.
+	// The ID of the form that is waiting for user input. Use this ID when submitting user input. This field is empty if no form is pending.
 	//
 	// example:
 	//
@@ -443,19 +443,19 @@ type ListCopilotSessionsResponseBodyDataSessionsActiveTurn struct {
 	//
 	// - cancelled: The execution is canceled.
 	//
-	// - outcome_unknown: The result is unknown, and the session may still be occupied. The execution should not be automatically rerun.
+	// - outcome_unknown: The outcome is unknown. The execution may still occupy the session and should not be automatically rerun.
 	//
 	// example:
 	//
 	// running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the current execution round, which is used to submit user input, reconnect, or stop the execution.
+	// The ID of the current execution turn. Use this ID to submit user input, reconnect, or stop the execution.
 	//
 	// example:
 	//
 	// t001
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
-	// The time when the current execution round was last updated, in ISO 8601 format.
+	// The time when the current execution turn was last updated, in ISO 8601 format.
 	//
 	// example:
 	//
@@ -557,19 +557,19 @@ func (s *ListCopilotSessionsResponseBodyDataSessionsActiveTurn) Validate() error
 }
 
 type ListCopilotSessionsResponseBodyDataSessionsScheduledTask struct {
-	// The ID of the current scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.
+	// The ID of this scheduled execution. Different triggers of the same scheduled task use different runIds.
 	//
 	// example:
 	//
 	// run-example-001
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The scheduled trigger time, in ISO 8601 format with time zone. This field is empty when no record exists.
+	// The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if no record exists.
 	//
 	// example:
 	//
 	// 2026-09-09T01:00:00+00:00
 	ScheduledAt *string `json:"scheduledAt,omitempty" xml:"scheduledAt,omitempty"`
-	// The time when Copilot started processing the current schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.
+	// The time when Copilot started processing this scheduled execution, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.
 	//
 	// example:
 	//
@@ -581,7 +581,7 @@ type ListCopilotSessionsResponseBodyDataSessionsScheduledTask struct {
 	//
 	// 42
 	TaskId *int64 `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The name of the scheduled task at the time of this trigger.
+	// The name of the scheduled task when this trigger occurred.
 	//
 	// example:
 	//

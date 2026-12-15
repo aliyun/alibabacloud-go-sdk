@@ -28,9 +28,9 @@ type iListAlertDestinationsResponseBody interface {
 type ListAlertDestinationsResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization was successful.
+	// - If code is Success, the authorization succeeds.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the message field for the detailed fault message.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListAlertDestinationsResponseBody struct {
 	//
 	// {}
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
-	// The maximum number of records to retrieve in a single request.
+	// The maximum number of records to return in a single request.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type ListAlertDestinationsResponseBody struct {
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If code is Success, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the error information of the request.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type ListAlertDestinationsResponseBody struct {
 	//
 	// 2D693121-C925-5154-8DF6-C09A8B369822
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The maximum number of records returned by MaxResults for this request.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//

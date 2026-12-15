@@ -14,7 +14,7 @@ type iInvokeAnomalyDiagnosisRequest interface {
 }
 
 type InvokeAnomalyDiagnosisRequest struct {
-	// The UUID of the anomaly event.
+	// The UUID of the exception event.
 	//
 	// example:
 	//

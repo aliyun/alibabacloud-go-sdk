@@ -24,7 +24,7 @@ type ListAlertItemsResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate authorization failure. If authorization fails, check the `message` field for detailed error messages.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault message.
 	//
 	// example:
 	//
@@ -40,11 +40,11 @@ type ListAlertItemsResponseBody struct {
 	//
 	//       "Saturation": [
 	//
-	//         "Node CPU utilization detection",
+	//         "Node CPU usage detection",
 	//
-	//         "Node kernel-mode CPU utilization detection",
+	//         "Node kernel-mode CPU usage detection",
 	//
-	//         "Node softirq CPU utilization detection",
+	//         "Node softirq CPU usage detection",
 	//
 	//         "Node memory usage detection",
 	//
@@ -56,7 +56,7 @@ type ListAlertItemsResponseBody struct {
 	//
 	//         "Node cgroup leak detection",
 	//
-	//         "Node socket usage detection",
+	//         "Node sockets usage detection",
 	//
 	//         "Node TCP memory usage detection"
 	//
@@ -98,7 +98,7 @@ type ListAlertItemsResponseBody struct {
 	//
 	//         "Pod memory usage detection",
 	//
-	//         "Pod CPU utilization detection"
+	//         "Pod CPU usage detection"
 	//
 	//       ],
 	//
@@ -116,7 +116,7 @@ type ListAlertItemsResponseBody struct {
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If `code` is `Success`, this field is empty.
 	//
 	// - Otherwise, this field contains the request error message.
 	//

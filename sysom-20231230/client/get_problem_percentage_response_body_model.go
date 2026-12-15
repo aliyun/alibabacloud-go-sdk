@@ -24,9 +24,9 @@ type iGetProblemPercentageResponseBody interface {
 type GetProblemPercentageResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code` is `Success`, the authorization succeeds.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -36,9 +36,9 @@ type GetProblemPercentageResponseBody struct {
 	Data []*GetProblemPercentageResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If `code` is `Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetProblemPercentageResponseBody struct {
 	//
 	// 35F91AAB-5FDF-5A22-B211-C7C6B00817D0
 	RequestId *string `json:"request_id,omitempty" xml:"request_id,omitempty"`
-	// The total amount of data.
+	// The total count.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type GetProblemPercentageResponseBodyData struct {
 	//
 	// saturation
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The number of anomaly items of this type.
+	// The number of anomalies of this type.
 	//
 	// example:
 	//

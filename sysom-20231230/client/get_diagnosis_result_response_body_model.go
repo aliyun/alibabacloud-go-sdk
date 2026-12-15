@@ -22,21 +22,21 @@ type iGetDiagnosisResultResponseBody interface {
 type GetDiagnosisResultResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization was successful.
+	// - If `code` is `Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for detailed fault information.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *GetDiagnosisResultResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If code is Success, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
@@ -610,29 +610,27 @@ type GetDiagnosisResultResponseBodyData struct {
 	//
 	// }
 	Result interface{} `json:"result,omitempty" xml:"result,omitempty"`
-	// The diagnostic type.
+	// The diagnosis type.
 	//
 	// example:
 	//
 	// memgraph
 	ServiceName *string `json:"service_name,omitempty" xml:"service_name,omitempty"`
-	// The execution status of the diagnostic task.
+	// The execution status of the diagnostic task. Valid values:
 	//
-	// Valid values:
+	// - **Ready**: ready
 	//
-	// - **Ready**: Ready.
+	// - **Running**: running
 	//
-	// - **Running**: Running.
+	// - **Success**: successful
 	//
-	// - **Success**: Succeeded.
-	//
-	// - **Fail**: Failed.
+	// - **Fail**: failed
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
@@ -644,7 +642,7 @@ type GetDiagnosisResultResponseBodyData struct {
 	//
 	// 2025-12-03 16:30:28
 	UpdatedAt *string `json:"updated_at,omitempty" xml:"updated_at,omitempty"`
-	// The URL of the diagnostic details.
+	// The URL for diagnostic details.
 	//
 	// example:
 	//

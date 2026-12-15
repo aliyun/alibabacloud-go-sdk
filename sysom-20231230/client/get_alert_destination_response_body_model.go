@@ -22,9 +22,9 @@ type iGetAlertDestinationResponseBody interface {
 type GetAlertDestinationResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - `code == Success`: Authorization succeeded.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault message.
+	// - Other status codes: Authorization failed. Check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type GetAlertDestinationResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
 	// SysomOpenAPIAssumeRoleException: EntityNotExist.Role The role not exists: acs:ram::xxxxx:role/aliyunserviceroleforsysom
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -110,13 +110,13 @@ type GetAlertDestinationResponseBodyData struct {
 	//
 	// 1751520976660
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The alert contact ID.
+	// The ID of the alert contact.
 	//
 	// example:
 	//
 	// 1
 	Id *int32 `json:"id,omitempty" xml:"id,omitempty"`
-	// The alert contact name.
+	// The name of the alert contact.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type GetAlertDestinationResponseBodyData struct {
 	//
 	// dingtalk
 	Target *string `json:"target,omitempty" xml:"target,omitempty"`
-	// The user ID.
+	// The ID of the user.
 	//
 	// example:
 	//

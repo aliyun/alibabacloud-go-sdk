@@ -126,7 +126,7 @@ type CreateAlertDestinationResponseBodyData struct {
 	//
 	// console
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The push target. Currently, only DingTalk bots are supported.
+	// The push target. Currently, only DingTalk chatbots are supported.
 	//
 	// example:
 	//
@@ -248,13 +248,13 @@ type CreateAlertDestinationResponseBodyDataParams struct {
 	//
 	// 1xxx
 	Phone *string `json:"phone,omitempty" xml:"phone,omitempty"`
-	// The secret key of the bot.
+	// The secret key of the chatbot.
 	//
 	// example:
 	//
 	// SECxxx
 	Sec *string `json:"sec,omitempty" xml:"sec,omitempty"`
-	// The webhook URL of the bot.
+	// The webhook URL of the chatbot.
 	//
 	// example:
 	//

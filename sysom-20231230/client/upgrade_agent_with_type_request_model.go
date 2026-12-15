@@ -28,7 +28,7 @@ type UpgradeAgentWithTypeRequest struct {
 	//
 	// 74a86327-3170-412c-8e67-da3389ec56a9
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The version to which the component is updated.
+	// The version of the component to update.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type UpgradeAgentWithTypeRequest struct {
 	//
 	// ecs
 	InstanceType *string `json:"instanceType,omitempty" xml:"instanceType,omitempty"`
-	// The list of instances on which to update the component.
+	// The list of instances for which you want to update the component.
 	//
 	// This parameter is required.
 	Instances []*UpgradeAgentWithTypeRequestInstances `json:"instances,omitempty" xml:"instances,omitempty" type:"Repeated"`

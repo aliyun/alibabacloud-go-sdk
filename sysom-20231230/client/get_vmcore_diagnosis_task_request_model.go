@@ -14,7 +14,7 @@ type iGetVmcoreDiagnosisTaskRequest interface {
 }
 
 type GetVmcoreDiagnosisTaskRequest struct {
-	// The task ID.
+	// The ID of the task.
 	//
 	// This parameter is required.
 	//

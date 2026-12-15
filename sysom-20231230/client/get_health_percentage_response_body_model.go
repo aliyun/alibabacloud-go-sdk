@@ -20,9 +20,9 @@ type iGetHealthPercentageResponseBody interface {
 type GetHealthPercentageResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization was successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field to obtain the detailed fault information.
 	//
 	// example:
 	//
@@ -87,13 +87,13 @@ func (s *GetHealthPercentageResponseBody) Validate() error {
 }
 
 type GetHealthPercentageResponseBodyData struct {
-	// The health level of the node or pod.
+	// The health level of the node or Pod.
 	//
 	// example:
 	//
 	// health
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The quantity.
+	// The count.
 	//
 	// example:
 	//

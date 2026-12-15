@@ -22,19 +22,19 @@ type iGetGpuClusterArgsOptionsResponseBody interface {
 }
 
 type GetGpuClusterArgsOptionsResponseBody struct {
-	// The response code, which is Success or Sysom.ServerError.
+	// The response code. Valid values: Success and Sysom.ServerError.
 	//
 	// example:
 	//
 	// Success  Fail
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The result of the parameter retrieval.
+	// The returned data for the parameter query.
 	//
 	// example:
 	//
 	// ["instance1", "instance2"]
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
-	// The error message returned when the code is not Success.
+	// The error message returned when the response code is not Success.
 	//
 	// example:
 	//

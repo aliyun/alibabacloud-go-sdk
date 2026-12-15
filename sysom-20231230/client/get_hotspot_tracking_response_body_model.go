@@ -26,7 +26,7 @@ type GetHotspotTrackingResponseBody struct {
 	//
 	// SysomOpenAPI.ServerError
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *GetHotspotTrackingResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The response message.
 	//
@@ -96,10 +96,28 @@ func (s *GetHotspotTrackingResponseBody) Validate() error {
 }
 
 type GetHotspotTrackingResponseBodyData struct {
+	// The name of the pod to query.
+	//
+	// example:
+	//
+	// sm-20--ee233716-be50-4fe5-83fb-b75ab0476105
+	Cgroup *string `json:"cgroup,omitempty" xml:"cgroup,omitempty"`
 	// The flame graph data.
 	Flame *GetHotspotTrackingResponseBodyDataFlame `json:"flame,omitempty" xml:"flame,omitempty" type:"Struct"`
-	// The data list.
+	// The pod scope for the query.
+	//
+	// example:
+	//
+	// all
+	PodScope *string `json:"podScope,omitempty" xml:"podScope,omitempty"`
+	// The list of data.
 	Series *GetHotspotTrackingResponseBodyDataSeries `json:"series,omitempty" xml:"series,omitempty" type:"Struct"`
+	// The name of the table to query.
+	//
+	// example:
+	//
+	// prof_atp_java
+	Table *string `json:"table,omitempty" xml:"table,omitempty"`
 }
 
 func (s GetHotspotTrackingResponseBodyData) String() string {
@@ -110,12 +128,29 @@ func (s GetHotspotTrackingResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *GetHotspotTrackingResponseBodyData) GetCgroup() *string {
+	return s.Cgroup
+}
+
 func (s *GetHotspotTrackingResponseBodyData) GetFlame() *GetHotspotTrackingResponseBodyDataFlame {
 	return s.Flame
 }
 
+func (s *GetHotspotTrackingResponseBodyData) GetPodScope() *string {
+	return s.PodScope
+}
+
 func (s *GetHotspotTrackingResponseBodyData) GetSeries() *GetHotspotTrackingResponseBodyDataSeries {
 	return s.Series
+}
+
+func (s *GetHotspotTrackingResponseBodyData) GetTable() *string {
+	return s.Table
+}
+
+func (s *GetHotspotTrackingResponseBodyData) SetCgroup(v string) *GetHotspotTrackingResponseBodyData {
+	s.Cgroup = &v
+	return s
 }
 
 func (s *GetHotspotTrackingResponseBodyData) SetFlame(v *GetHotspotTrackingResponseBodyDataFlame) *GetHotspotTrackingResponseBodyData {
@@ -123,8 +158,18 @@ func (s *GetHotspotTrackingResponseBodyData) SetFlame(v *GetHotspotTrackingRespo
 	return s
 }
 
+func (s *GetHotspotTrackingResponseBodyData) SetPodScope(v string) *GetHotspotTrackingResponseBodyData {
+	s.PodScope = &v
+	return s
+}
+
 func (s *GetHotspotTrackingResponseBodyData) SetSeries(v *GetHotspotTrackingResponseBodyDataSeries) *GetHotspotTrackingResponseBodyData {
 	s.Series = v
+	return s
+}
+
+func (s *GetHotspotTrackingResponseBodyData) SetTable(v string) *GetHotspotTrackingResponseBodyData {
+	s.Table = &v
 	return s
 }
 
@@ -143,7 +188,7 @@ func (s *GetHotspotTrackingResponseBodyData) Validate() error {
 }
 
 type GetHotspotTrackingResponseBodyDataFlame struct {
-	// The list of field names.
+	// The list of column names.
 	Columns []*string `json:"columns,omitempty" xml:"columns,omitempty" type:"Repeated"`
 	// The list of flame graph data.
 	Values [][]*string `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
@@ -180,7 +225,7 @@ func (s *GetHotspotTrackingResponseBodyDataFlame) Validate() error {
 }
 
 type GetHotspotTrackingResponseBodyDataSeries struct {
-	// The list of field names.
+	// The list of column names.
 	Columns []*string `json:"columns,omitempty" xml:"columns,omitempty" type:"Repeated"`
 	// The list of hot spot time series data.
 	Values [][]*string `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`

@@ -26,7 +26,7 @@ type ListInstanceHealthResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListInstanceHealthResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ func (s *ListInstanceHealthResponseBody) Validate() error {
 }
 
 type ListInstanceHealthResponseBodyData struct {
-	// The list of container image names in the pod.
+	// The list of image names for containers in the pod.
 	Images []*string `json:"images,omitempty" xml:"images,omitempty" type:"Repeated"`
 	// The instance ID.
 	//
@@ -133,7 +133,7 @@ type ListInstanceHealthResponseBodyData struct {
 	//
 	// i-wz9d00ut2ska3mlyhn6j
 	Instance *string `json:"instance,omitempty" xml:"instance,omitempty"`
-	// The namespace of the pod.
+	// The namespace where the pod resides.
 	//
 	// example:
 	//
@@ -159,13 +159,13 @@ type ListInstanceHealthResponseBodyData struct {
 	Score *float32 `json:"score,omitempty" xml:"score,omitempty"`
 	// The running status of the instance. Valid values:
 	//
-	// - **Running**: Running.
+	// - **Running**: The instance is running.
 	//
-	// - **Offline**: Offline.
+	// - **Offline**: The instance is offline.
 	//
 	//
 	//
-	// > An instance in the Offline status indicates that the heartbeat between the node and the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
+	// > An instance in the Offline state indicates that the heartbeat from the node to the SysOM server is lost. It does not mean that the corresponding ECS instance is not running.
 	//
 	// example:
 	//

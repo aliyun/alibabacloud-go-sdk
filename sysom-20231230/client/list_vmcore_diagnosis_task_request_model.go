@@ -14,7 +14,7 @@ type iListVmcoreDiagnosisTaskRequest interface {
 }
 
 type ListVmcoreDiagnosisTaskRequest struct {
-	// The number of past days for which to query tasks. Maximum value: 30.
+	// The number of past days for which tasks are queried. The maximum value is 30.
 	//
 	// This parameter is required.
 	//

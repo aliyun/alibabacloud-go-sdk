@@ -30,7 +30,7 @@ type ListInstancesEcsInfoListRequest struct {
 	//
 	// ip
 	InfoType *string `json:"info_type,omitempty" xml:"info_type,omitempty"`
-	// Specifies the instance ID to filter the Agent installation status of the specified instance.
+	// Filters the agent installation status for the specified instance.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type ListInstancesEcsInfoListRequest struct {
 	//
 	// managed
 	ManagedType *string `json:"managed_type,omitempty" xml:"managed_type,omitempty"`
-	// Specifies the component ID to filter the instance information list for the corresponding component.
+	// Filters the list of instance information for the specified component.
 	//
 	// example:
 	//
 	// 74a86327-3170-412c-8e67-da3389ec56a9
 	PluginId *string `json:"plugin_id,omitempty" xml:"plugin_id,omitempty"`
-	// The region used to filter instances.
+	// Filters instances by region.
 	//
 	// This parameter is required.
 	//

@@ -22,19 +22,19 @@ type iGetServiceFuncStatusResponseBody interface {
 type GetServiceFuncStatusResponseBody struct {
 	// The status code.
 	//
-	// - If `code == Success`, the authorization succeeds.
+	// - If `code == Success`, the authorization succeeded.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned results.
+	// The returned result.
 	Data *GetServiceFuncStatusResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
-	// - If code is Success, this field is empty.
+	// - If `code == Success`, this field is empty.
 	//
 	// - Otherwise, this field contains the request error message.
 	//
@@ -141,7 +141,7 @@ type GetServiceFuncStatusResponseBodyDataArgs struct {
 	//
 	// java
 	AddCmd *string `json:"add_cmd,omitempty" xml:"add_cmd,omitempty"`
-	// The ONCPU tracing switch.
+	// The on-CPU tracing switch.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ type GetServiceFuncStatusResponseBodyDataArgs struct {
 	//
 	// true
 	Locks *string `json:"locks,omitempty" xml:"locks,omitempty"`
-	// The tracing interval.
+	// The tracing cycle.
 	//
 	// example:
 	//

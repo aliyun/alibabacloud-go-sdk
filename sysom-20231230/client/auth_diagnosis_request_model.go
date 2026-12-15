@@ -18,11 +18,11 @@ type iAuthDiagnosisRequest interface {
 }
 
 type AuthDiagnosisRequest struct {
-	// Specifies whether to enable automatic creation of the service-linked role.
+	// Specifies whether to automatically create the service-linked role.
 	AutoCreateRole *bool `json:"autoCreateRole,omitempty" xml:"autoCreateRole,omitempty"`
-	// Specifies whether to automatically install the latest version of the agent if it is not already installed.
+	// Specifies whether to automatically install the latest version of the agent if the agent is not installed.
 	AutoInstallAgent *bool `json:"autoInstallAgent,omitempty" xml:"autoInstallAgent,omitempty"`
-	// The list of instances authorized for diagnostics.
+	// The list of instances to authorize for diagnosis.
 	Instances []*AuthDiagnosisRequestInstances `json:"instances,omitempty" xml:"instances,omitempty" type:"Repeated"`
 }
 

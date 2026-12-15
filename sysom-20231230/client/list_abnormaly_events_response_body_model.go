@@ -22,17 +22,17 @@ type iListAbnormalyEventsResponseBody interface {
 type ListAbnormalyEventsResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for detailed fault information.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The response data.
 	Data []*ListAbnormalyEventsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The error code description. This field is empty if no error occurs.
+	// The error message. If no error occurs, this field is empty.
 	//
 	// example:
 	//
@@ -110,13 +110,23 @@ type ListAbnormalyEventsResponseBodyData struct {
 	//
 	// 1725801090000
 	CreatedAt *int64 `json:"created_at,omitempty" xml:"created_at,omitempty"`
-	// The description of the anomaly item.
+	// The detailed description of the anomaly item.
 	//
 	// example:
 	//
-	// An OOM event occurred on the node. Check the cause of the OOM event
+	// An out-of-memory (OOM) error occurred on the node. Check the cause of the OOM error
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The diagnostic status. Valid values: 1: the diagnosis is ready. 2: the diagnosis is running. 3: the diagnosis is complete. 4: the item is not diagnosable. 5: the diagnosis failed.
+	// The diagnostic status. Valid values:
+	//
+	// - 1: Diagnostics ready.
+	//
+	// - 2: Diagnostics running.
+	//
+	// - 3: Diagnostics completed.
+	//
+	// - 4: Diagnostics unavailable.
+	//
+	// - 5: Diagnostics failed.
 	//
 	// example:
 	//
@@ -146,7 +156,7 @@ type ListAbnormalyEventsResponseBodyData struct {
 	//
 	// potential
 	Level *string `json:"level,omitempty" xml:"level,omitempty"`
-	// The namespace of the pod.
+	// The namespace of the Pod.
 	//
 	// example:
 	//
@@ -154,7 +164,7 @@ type ListAbnormalyEventsResponseBodyData struct {
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
 	// The list of operations for the anomaly item.
 	Opts []*ListAbnormalyEventsResponseBodyDataOpts `json:"opts,omitempty" xml:"opts,omitempty" type:"Repeated"`
-	// The pod name.
+	// The Pod name.
 	//
 	// example:
 	//
@@ -402,7 +412,7 @@ type ListAbnormalyEventsResponseBodyDataOptsResult struct {
 	//
 	// success
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The URL of the diagnostic details.
+	// The URL for diagnostic details.
 	//
 	// example:
 	//

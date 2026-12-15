@@ -20,11 +20,11 @@ type iDeleteCopilotSessionResponseBody interface {
 }
 
 type DeleteCopilotSessionResponseBody struct {
-	// The status code.
+	// The status code. Valid values:
 	//
-	// - If `code` is `Success`, the authorization is successful.
+	// - `Success`: The authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
+	// - Other status codes: The authorization failed. If the authorization fails, check the `message` field for detailed fault information.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *DeleteCopilotSessionResponseBody) Validate() error {
 }
 
 type DeleteCopilotSessionResponseBodyData struct {
-	// Indicates whether the session was deleted.
+	// Indicates whether the deletion was successful.
 	//
 	// example:
 	//

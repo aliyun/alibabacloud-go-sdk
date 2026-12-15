@@ -24,9 +24,9 @@ type iGetHostCountResponseBody interface {
 type GetHostCountResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetHostCountResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ func (s *GetHostCountResponseBody) Validate() error {
 }
 
 type GetHostCountResponseBodyData struct {
-	// The point in time.
+	// The timestamp.
 	//
 	// example:
 	//

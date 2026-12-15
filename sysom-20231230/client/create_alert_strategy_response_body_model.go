@@ -24,7 +24,7 @@ type CreateAlertStrategyResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault message.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message of the fault.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type CreateAlertStrategyResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error message.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//

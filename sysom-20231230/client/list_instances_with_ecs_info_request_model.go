@@ -42,7 +42,7 @@ type iListInstancesWithEcsInfoRequest interface {
 }
 
 type ListInstancesWithEcsInfoRequest struct {
-	// The page number for pagination. This field indicates the current page.
+	// The current page number for pagination.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListInstancesWithEcsInfoRequest struct {
 	//
 	// healthy
 	HealthStatus *string `json:"health_status,omitempty" xml:"health_status,omitempty"`
-	// Specifies the instance ID to filter the Agent installation status of the specified instance.
+	// Filters the Agent installation status of a specified instance.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type ListInstancesWithEcsInfoRequest struct {
 	//
 	// 84b
 	InstanceIdName *string `json:"instance_id_name,omitempty" xml:"instance_id_name,omitempty"`
-	// The name of the component instance.
+	// The instance name.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ListInstancesWithEcsInfoRequest struct {
 	InstanceName *string `json:"instance_name,omitempty" xml:"instance_name,omitempty"`
 	// Filters instances by instance tag.
 	InstanceTag *ListInstancesWithEcsInfoRequestInstanceTag `json:"instance_tag,omitempty" xml:"instance_tag,omitempty" type:"Struct"`
-	// Filters instances by managed status.
+	// Filters instances by management status.
 	//
 	// example:
 	//

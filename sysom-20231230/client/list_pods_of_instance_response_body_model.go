@@ -44,7 +44,7 @@ type ListPodsOfInstanceResponseBody struct {
 	//
 	// instance not exists
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The maximum number of records returned in this request.
+	// The maximum number of records returned by this request.
 	//
 	// example:
 	//

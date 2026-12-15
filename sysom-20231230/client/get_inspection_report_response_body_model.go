@@ -22,15 +22,15 @@ type iGetInspectionReportResponseBody interface {
 type GetInspectionReportResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization succeeded.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed error message.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
 	// SysomOpenAPI.InvalidParameter
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response result.
+	// The returned result.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type GetInspectionReportResponseBody struct {
 	Data interface{} `json:"data,omitempty" xml:"data,omitempty"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If `code` is `Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

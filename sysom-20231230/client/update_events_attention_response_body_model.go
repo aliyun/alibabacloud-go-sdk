@@ -28,9 +28,9 @@ type UpdateEventsAttentionResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *UpdateEventsAttentionResponseBody) Validate() error {
 }
 
 type UpdateEventsAttentionResponseBodyData struct {
-	// The updated attention level value.
+	// The updated attention level.
 	//
 	// example:
 	//

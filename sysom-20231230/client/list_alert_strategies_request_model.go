@@ -28,7 +28,7 @@ type ListAlertStrategiesRequest struct {
 	//
 	// 1
 	Current *int32 `json:"current,omitempty" xml:"current,omitempty"`
-	// The maximum number of records to return in a single request.
+	// The maximum number of records to return per request.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListAlertStrategiesRequest struct {
 	//
 	// c2f78a783f49457caba6bace6f6f79e4
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//

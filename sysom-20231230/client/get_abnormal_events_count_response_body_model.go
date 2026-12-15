@@ -26,7 +26,7 @@ type GetAbnormalEventsCountResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The returned data.
 	Data []*GetAbnormalEventsCountResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The business error message. This parameter is not empty when success is false.
+	// The business error message. This value is not empty when success is false.
 	//
 	// example:
 	//
@@ -83,15 +83,15 @@ func (s *GetAbnormalEventsCountResponseBody) Validate() error {
 }
 
 type GetAbnormalEventsCountResponseBodyData struct {
-	// The list of abnormal events.
+	// The list of anomaly events.
 	EventList []*string `json:"eventList,omitempty" xml:"eventList,omitempty" type:"Repeated"`
-	// The type of the abnormality.
+	// The anomaly type.
 	//
 	// example:
 	//
 	// health
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The number of abnormalities of this type.
+	// The number of anomalies of the type.
 	//
 	// example:
 	//

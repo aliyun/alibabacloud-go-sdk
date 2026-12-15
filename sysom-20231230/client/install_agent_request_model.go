@@ -38,13 +38,13 @@ type InstallAgentRequest struct {
 	AgentVersion *string `json:"agent_version,omitempty" xml:"agent_version,omitempty"`
 	// The installation type. Valid values:
 	//
-	// - InstallAndUpgrade: installs the component if it does not exist, or updates it if it exists.
+	// - InstallAndUpgrade: Installs the component if it does not exist, or updates it if it exists.
 	//
-	// - OnlyInstallNotHasAgent: installs the component if it does not exist, or takes no action if it exists.
+	// - OnlyInstallNotHasAgent: Installs the component if it does not exist, and performs no operation if it exists.
 	//
-	// - OnlyUpgradeHasAgent: takes no action if the component does not exist, or updates it if it exists.
+	// - OnlyUpgradeHasAgent: Performs no operation if the component does not exist, or updates it if it exists.
 	//
-	// - OnlyInstallWithoutStart: only installs the component without starting the service.
+	// - OnlyInstallWithoutStart: Only installs the component without starting the service.
 	//
 	// This parameter is required.
 	//

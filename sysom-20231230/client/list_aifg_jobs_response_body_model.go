@@ -40,7 +40,7 @@ type ListAifgJobsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// Indicates the read position returned by the current call. An empty value indicates that all data has been read.
+	// The position returned by the current call. An empty value indicates that all data has been read.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,9 @@ type ListAifgJobsResponseBody struct {
 	//
 	// Hello, world!
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The pagination cursor. A non-empty value indicates that more data is available.
+	// The pagination cursor.
+	//
+	// > A non-empty value indicates that more data is available.
 	//
 	// example:
 	//
@@ -169,7 +171,7 @@ type ListAifgJobsResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\\"key1\\": \\"value1\\"}
+	// {\"key1\": \"value1\"}
 	Params interface{} `json:"params,omitempty" xml:"params,omitempty"`
 	// The first result in the root data.
 	//
@@ -195,13 +197,13 @@ type ListAifgJobsResponseBodyData struct {
 	//
 	// processing
 	SubStatus *string `json:"subStatus,omitempty" xml:"subStatus,omitempty"`
-	// The time when the data was submitted.
+	// The data submission time.
 	//
 	// example:
 	//
 	// 2023-09-01 12:00:00
 	SubmitTime *string `json:"submitTime,omitempty" xml:"submitTime,omitempty"`
-	// The ID of the task.
+	// The task ID.
 	//
 	// example:
 	//

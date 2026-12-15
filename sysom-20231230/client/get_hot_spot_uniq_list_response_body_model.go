@@ -24,17 +24,17 @@ type iGetHotSpotUniqListResponseBody interface {
 type GetHotSpotUniqListResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - `code == Success`: The authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed error message.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault message.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The response data.
 	Data *GetHotSpotUniqListResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The returned message.
+	// The response message.
 	//
 	// example:
 	//
@@ -46,11 +46,7 @@ type GetHotSpotUniqListResponseBody struct {
 	//
 	// 2D693121-C925-5154-8DF6-C09A8B369822
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
-	//
-	// - true: The API call is successful.
-	//
-	// - false: The API call failed.
+	// Indicates whether the API call is successful.
 	//
 	// example:
 	//
@@ -121,8 +117,26 @@ func (s *GetHotSpotUniqListResponseBody) Validate() error {
 }
 
 type GetHotSpotUniqListResponseBodyData struct {
+	// The name of the queried pod.
+	//
+	// example:
+	//
+	// sm-20--ee233716-be50-4fe5-83fb-b75ab0476105
+	Cgroup *string `json:"cgroup,omitempty" xml:"cgroup,omitempty"`
 	// The list of data names.
 	Columns []*string `json:"columns,omitempty" xml:"columns,omitempty" type:"Repeated"`
+	// The scope of the queried pods.
+	//
+	// example:
+	//
+	// all
+	PodScope *string `json:"podScope,omitempty" xml:"podScope,omitempty"`
+	// The name of the queried table.
+	//
+	// example:
+	//
+	// prof_atp_java
+	Table *string `json:"table,omitempty" xml:"table,omitempty"`
 	// The list of data values.
 	Values []*string `json:"values,omitempty" xml:"values,omitempty" type:"Repeated"`
 }
@@ -135,16 +149,43 @@ func (s GetHotSpotUniqListResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *GetHotSpotUniqListResponseBodyData) GetCgroup() *string {
+	return s.Cgroup
+}
+
 func (s *GetHotSpotUniqListResponseBodyData) GetColumns() []*string {
 	return s.Columns
+}
+
+func (s *GetHotSpotUniqListResponseBodyData) GetPodScope() *string {
+	return s.PodScope
+}
+
+func (s *GetHotSpotUniqListResponseBodyData) GetTable() *string {
+	return s.Table
 }
 
 func (s *GetHotSpotUniqListResponseBodyData) GetValues() []*string {
 	return s.Values
 }
 
+func (s *GetHotSpotUniqListResponseBodyData) SetCgroup(v string) *GetHotSpotUniqListResponseBodyData {
+	s.Cgroup = &v
+	return s
+}
+
 func (s *GetHotSpotUniqListResponseBodyData) SetColumns(v []*string) *GetHotSpotUniqListResponseBodyData {
 	s.Columns = v
+	return s
+}
+
+func (s *GetHotSpotUniqListResponseBodyData) SetPodScope(v string) *GetHotSpotUniqListResponseBodyData {
+	s.PodScope = &v
+	return s
+}
+
+func (s *GetHotSpotUniqListResponseBodyData) SetTable(v string) *GetHotSpotUniqListResponseBodyData {
+	s.Table = &v
 	return s
 }
 

@@ -24,13 +24,13 @@ type iListCopilotSessionMessagesRequest interface {
 }
 
 type ListCopilotSessionMessagesRequest struct {
-	// The agent ID retained for compatibility with historical calls. This parameter can be omitted. Currently, the entire session is queried by sessionId, and this parameter does not change the query scope of historical events.
+	// The agent ID retained for backward compatibility with historical calls. This parameter is optional. The entire session is queried based on the sessionId, and this parameter does not affect the query scope of historical events.
 	//
 	// example:
 	//
 	// sysagent
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The page size retained for compatibility with historical calls. Default value: 50. Valid values: 1 to 200. For new integrations, we recommend using maxResults. If both parameters are specified, maxResults takes precedence.
+	// The page size retained for backward compatibility with historical calls. Default value: 50. Valid values: 1 to 200. For new integrations, use maxResults instead. If both parameters are specified, maxResults takes precedence.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type ListCopilotSessionMessagesRequest struct {
 	//
 	// 50
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token for the next page. Do not specify this parameter for the first request. For subsequent requests, use the nextToken value from the previous response. Clear this value when you change the filter conditions.
+	// The token for the next page. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned in the previous response. Clear this value when you change the filter conditions.
 	//
 	// example:
 	//
 	// 50
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The pagination offset retained for compatibility with historical calls. Default value: 0. For new integrations, we recommend using nextToken. Do not specify this parameter and nextToken at the same time.
+	// The pagination offset retained for backward compatibility with historical calls. Default value: 0. For new integrations, use nextToken instead. Do not specify this parameter and nextToken at the same time.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type UpgradeAgentForClusterRequest struct {
 	AgentVersion *string `json:"agent_version,omitempty" xml:"agent_version,omitempty"`
 	// The cluster ID.
 	//
-	// > Pass the ID of the ACK cluster for this parameter.
+	// > Specify the ID of an ACK cluster.
 	//
 	// example:
 	//

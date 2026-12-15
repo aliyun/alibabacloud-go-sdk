@@ -26,11 +26,11 @@ type GetAIQueryResultResponseBody struct {
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data. The data volume can be large.
+	// The returned results. The data volume is large.
 	//
 	// example:
 	//
-	// {\\"task_id\\": \\"y4ba8uRV\\"}
+	// {\"task_id\": \"y4ba8uRV\"}
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
 	// The error message.
 	//
@@ -38,7 +38,7 @@ type GetAIQueryResultResponseBody struct {
 	//
 	// Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
 	//
-	// Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \\"56dae746-ef55-4f77-8373-cb3594c41457\\" \\"[\\"93811\\"]\\"!
+	// Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \"56dae746-ef55-4f77-8373-cb3594c41457\" \"[\"93811\"]\"!
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// Id of the request
 	//

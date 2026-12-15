@@ -22,9 +22,9 @@ type iGetHotfixTaskResponseBody interface {
 type GetHotfixTaskResponseBody struct {
 	// The status code.
 	//
-	// - If `code` is `Success`, the authorization is successful.
+	// - If `code` is `Success`, the authorization succeeds.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed error message.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type GetHotfixTaskResponseBodyData struct {
 	FinishedAt *string `json:"finishedAt,omitempty" xml:"finishedAt,omitempty"`
 	// The list of instance tasks.
 	Jobs []*GetHotfixTaskResponseBodyDataJobs `json:"jobs,omitempty" xml:"jobs,omitempty" type:"Repeated"`
-	// The operation type of the task.
+	// The type of the task operation.
 	//
 	// example:
 	//
@@ -241,7 +241,7 @@ type GetHotfixTaskResponseBodyDataJobs struct {
 	//
 	// The specified instance does not exist
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The hotfix status.
+	// The status of the hotfix.
 	//
 	// example:
 	//

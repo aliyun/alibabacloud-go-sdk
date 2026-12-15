@@ -44,7 +44,7 @@ type ListInstanceInfoRequest struct {
 	//
 	// managed
 	ManagedType *string `json:"managedType,omitempty" xml:"managedType,omitempty"`
-	// The number of entries per page.
+	// The maximum number of results per page.
 	//
 	// example:
 	//

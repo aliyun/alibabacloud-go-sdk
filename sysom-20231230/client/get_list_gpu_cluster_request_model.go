@@ -16,13 +16,13 @@ type iGetListGpuClusterRequest interface {
 }
 
 type GetListGpuClusterRequest struct {
-	// The ID of the region to query.
+	// The ID of the target region.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The time range to query. Unit: milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
+	// The time range for the query, in milliseconds. Format: [start,end]. Example: [13254125000, 52451241000].
 	//
 	// example:
 	//

@@ -56,7 +56,7 @@ type GetHotspotTrackingRequest struct {
 	//
 	// i-2ze5ru5rjurix7f71sxv
 	Instance *string `json:"instance,omitempty" xml:"instance,omitempty"`
-	// The process PID.
+	// The process ID.
 	//
 	// example:
 	//

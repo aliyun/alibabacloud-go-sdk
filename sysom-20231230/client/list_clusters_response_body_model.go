@@ -32,7 +32,7 @@ type ListClustersResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -42,9 +42,9 @@ type ListClustersResponseBody struct {
 	Data []*ListClustersResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If code == Success, this field is empty.
 	//
-	// - Otherwise, this field contains the request error information.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -127,14 +127,16 @@ func (s *ListClustersResponseBody) Validate() error {
 type ListClustersResponseBodyData struct {
 	// The actual cluster ID.
 	//
-	// > - For `ACK` clusters, this cluster ID is the ACK cluster ID.
+	// > - For `ACK` clusters, this cluster ID is the ID of the ACK cluster.
 	//
-	// > - For `CUSTOM` clusters, this cluster ID serves as a unique identifier and has no additional meaning.
+	// > - For `CUSTOM` clusters, this cluster ID serves as a unique identifier and has no other additional meaning.
 	//
 	// example:
 	//
 	// c666d4774f0e2440b979bf917bf100e40
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
+	// The cluster status. Valid values:
+	//
 	// - `Running`: The cluster is managed normally.
 	//
 	// - `Installing`: An installation task is in progress for the cluster.
@@ -149,9 +151,11 @@ type ListClustersResponseBodyData struct {
 	//
 	// Running
 	ClusterStatus *string `json:"cluster_status,omitempty" xml:"cluster_status,omitempty"`
+	// The cluster type. Valid values:
+	//
 	// - `ACK`: ACK cluster.
 	//
-	// - `CUSTOM`: Custom cluster. The default cluster belongs to the custom cluster type.
+	// - `CUSTOM`: Custom cluster. Default clusters are custom clusters.
 	//
 	// example:
 	//

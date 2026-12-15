@@ -50,7 +50,7 @@ type UpdateAlertDestinationRequest struct {
 	//
 	// 1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Specifies whether the contact is an IM chatbot.
+	// Specifies whether the chatbot is an IM chatbot.
 	//
 	// example:
 	//
@@ -189,7 +189,7 @@ type UpdateAlertDestinationRequestParams struct {
 	//
 	// 1xxx
 	Phone *string `json:"phone,omitempty" xml:"phone,omitempty"`
-	// The secret of the chatbot.
+	// The chatbot secret.
 	//
 	// example:
 	//

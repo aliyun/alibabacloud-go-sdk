@@ -24,9 +24,9 @@ type GetAifgUrlResponseBody struct {
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *GetAifgUrlResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The status code description.
+	// The description of the status code.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ func (s *GetAifgUrlResponseBody) Validate() error {
 }
 
 type GetAifgUrlResponseBodyData struct {
-	// The URL for diagnostic details.
+	// The URL of the diagnostic details.
 	//
 	// example:
 	//

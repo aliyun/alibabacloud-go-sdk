@@ -20,7 +20,7 @@ type iUpdateCopilotSessionResponseBody interface {
 }
 
 type UpdateCopilotSessionResponseBody struct {
-	// The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+	// The returned status code. A value of Success indicates that the request is successful. Other values indicate that the request failed.
 	//
 	// example:
 	//
@@ -28,13 +28,13 @@ type UpdateCopilotSessionResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The returned data.
 	Data *UpdateCopilotSessionResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error message. If the code is Success, this field is empty. Otherwise, this field contains the request error message.
+	// The error message. If the code is Success, this field is empty. Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
 	// Service temporarily unavailable
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID. It can be used for end-to-end diagnostics.
+	// The request ID. You can use this ID for end-to-end diagnostics.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ func (s *UpdateCopilotSessionResponseBody) Validate() error {
 type UpdateCopilotSessionResponseBodyData struct {
 	// The summary of the execution that currently occupies the session. This field is empty when no active execution is in progress. An execution with an unknown outcome may still occupy the session.
 	ActiveTurn *UpdateCopilotSessionResponseBodyDataActiveTurn `json:"activeTurn,omitempty" xml:"activeTurn,omitempty" type:"Struct"`
-	// The creation time of the session. The time is in the ISO 8601 format.
+	// The time when the session was created. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
@@ -116,9 +116,9 @@ type UpdateCopilotSessionResponseBodyData struct {
 	//
 	// example:
 	//
-	// Troubleshoot CPU load
+	// CPU load troubleshooting
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
+	// The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
 	ScheduledTask *UpdateCopilotSessionResponseBodyDataScheduledTask `json:"scheduledTask,omitempty" xml:"scheduledTask,omitempty" type:"Struct"`
 	// The session ID.
 	//
@@ -126,19 +126,19 @@ type UpdateCopilotSessionResponseBodyData struct {
 	//
 	// s001
 	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// The source of the session creation. Valid values: openapi (proactive call), cron (scheduled task), im_dingtalk (DingTalk), im_feishu (Lark), and alert (alert). This is determined by the server, and subsequent follow-up questions do not change the source.
+	// The source from which the session was created. Valid values: openapi: active call; cron: scheduled task; im_dingtalk: DingTalk; im_feishu: Lark; alert: alert. This value is determined by the server and is not changed by subsequent follow-up questions.
 	//
 	// example:
 	//
 	// openapi
 	SessionType *string `json:"sessionType,omitempty" xml:"sessionType,omitempty"`
-	// The session status. Valid values: active (not archived) and archived (archived). This field does not indicate whether the execution has ended.
+	// The session status. Valid values: active: not archived; archived: archived. This field does not indicate whether the execution has ended.
 	//
 	// example:
 	//
 	// active
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last update time of the session. The time is in the ISO 8601 format.
+	// The time when the session was last updated. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
@@ -264,13 +264,13 @@ func (s *UpdateCopilotSessionResponseBodyData) Validate() error {
 }
 
 type UpdateCopilotSessionResponseBodyDataActiveTurn struct {
-	// The creation time of the current execution turn. The time is in the ISO 8601 format.
+	// The time when the current execution turn was created. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-09-09T09:00:00+08:00
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The end time of the execution. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
+	// The time when the execution ended. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
 	//
 	// example:
 	//
@@ -288,25 +288,25 @@ type UpdateCopilotSessionResponseBodyDataActiveTurn struct {
 	//
 	// 80
 	OutputTokens *int64 `json:"outputTokens,omitempty" xml:"outputTokens,omitempty"`
-	// The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty when no form is pending.
+	// The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.
 	//
 	// example:
 	//
 	// iso-boot-validation
 	PendingInputId *string `json:"pendingInputId,omitempty" xml:"pendingInputId,omitempty"`
-	// The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (cancelling), completed (completed), failed (failed), cancelled (cancelled), and outcome_unknown (outcome unknown, may still occupy the session, and should not be automatically rerun).
+	// The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.
 	//
 	// example:
 	//
 	// running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the current execution turn. It is used to submit user input, reconnect, or stop the execution.
+	// The ID of the current execution turn. You can use this ID to submit user input, reconnect, or stop the execution.
 	//
 	// example:
 	//
 	// t001
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
-	// The last update time of the current execution turn. The time is in the ISO 8601 format.
+	// The time when the current execution turn was last updated. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
@@ -399,13 +399,13 @@ func (s *UpdateCopilotSessionResponseBodyDataActiveTurn) Validate() error {
 }
 
 type UpdateCopilotSessionResponseBodyDataLastTurn struct {
-	// The creation time of the current execution turn. The time is in the ISO 8601 format.
+	// The time when the current execution turn was created. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-09-09T09:00:00+08:00
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The end time of the execution. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
+	// The time when the execution ended. The time is in the ISO 8601 format. This field is empty if the execution has not ended.
 	//
 	// example:
 	//
@@ -423,25 +423,25 @@ type UpdateCopilotSessionResponseBodyDataLastTurn struct {
 	//
 	// 80
 	OutputTokens *int64 `json:"outputTokens,omitempty" xml:"outputTokens,omitempty"`
-	// The ID of the form that is currently waiting for user input. It is used when submitting user input. This field is empty when no form is pending.
+	// The ID of the form that is currently waiting for user input. This ID is used when submitting user input. This field is empty when no form is pending.
 	//
 	// example:
 	//
 	// iso-boot-validation
 	PendingInputId *string `json:"pendingInputId,omitempty" xml:"pendingInputId,omitempty"`
-	// The execution status. Valid values: running (in progress), waiting_input (waiting for user input), cancelling (cancelling), completed (completed), failed (failed), cancelled (cancelled), and outcome_unknown (outcome unknown, may still occupy the session, and should not be automatically rerun).
+	// The execution status. Valid values: running: The execution is in progress; waiting_input: waiting for user input; cancelling: The execution is being canceled; completed: The execution is completed; failed: The execution failed; cancelled: The execution is canceled; outcome_unknown: The outcome is unknown, and the execution may still occupy the session and should not be automatically rerun.
 	//
 	// example:
 	//
 	// running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The ID of the current execution turn. It is used to submit user input, reconnect, or stop the execution.
+	// The ID of the current execution turn. You can use this ID to submit user input, reconnect, or stop the execution.
 	//
 	// example:
 	//
 	// t001
 	TurnId *string `json:"turnId,omitempty" xml:"turnId,omitempty"`
-	// The last update time of the current execution turn. The time is in the ISO 8601 format.
+	// The time when the current execution turn was last updated. The time is in the ISO 8601 format.
 	//
 	// example:
 	//
@@ -546,7 +546,7 @@ type UpdateCopilotSessionResponseBodyDataScheduledTask struct {
 	//
 	// 2026-09-09T01:00:00+00:00
 	ScheduledAt *string `json:"scheduledAt,omitempty" xml:"scheduledAt,omitempty"`
-	// The time when Copilot starts processing this schedule. The time is in the ISO 8601 format with a time zone. This is not the time when the model outputs the first token.
+	// The time when Copilot started processing this schedule. The time is in the ISO 8601 format with a time zone. This is not the time when the model outputs the first token.
 	//
 	// example:
 	//

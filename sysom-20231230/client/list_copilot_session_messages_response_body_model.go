@@ -22,7 +22,7 @@ type iListCopilotSessionMessagesResponseBody interface {
 }
 
 type ListCopilotSessionMessagesResponseBody struct {
-	// The returned status code. Success indicates that the request is successful. Other values indicate that the request failed.
+	// The returned status code. A value of Success indicates that the request was successful. Other values indicate that the request failed.
 	//
 	// example:
 	//
@@ -30,13 +30,13 @@ type ListCopilotSessionMessagesResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The returned data.
 	Data *ListCopilotSessionMessagesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// A field retained for historical compatibility, which may be omitted. Use data.maxResults instead.
+	// A backward-compatible field that may be omitted. Use data.maxResults instead.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The error message. If the code is Success, this field is empty. Otherwise, this field contains the error message of the request.
+	// The error message. If the code is Success, this field is empty. Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -113,13 +113,13 @@ func (s *ListCopilotSessionMessagesResponseBody) Validate() error {
 }
 
 type ListCopilotSessionMessagesResponseBodyData struct {
-	// The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a round of execution has finished.
+	// The cursor of the last event on the current page, returned as a decimal string. The value is 0 for an empty page. This is not the pagination nextToken and does not indicate that a turn of execution has finished.
 	//
 	// example:
 	//
 	// 12
 	Cursor *string `json:"cursor,omitempty" xml:"cursor,omitempty"`
-	// Indicates whether there are subsequent historical events. Valid values:
+	// Indicates whether there are more historical events. Valid values:
 	//
 	// - true: Yes.
 	//
@@ -131,15 +131,15 @@ type ListCopilotSessionMessagesResponseBodyData struct {
 	//
 	// 50
 	MaxResults *int64 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The history event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a chunk of text or a tool calling (invoke) event.
+	// The historical event records on the current page, sorted in ascending order by eventId. A record does not necessarily represent a complete chat message and may be a text chunk or a fragment used to invoke a tool.
 	Messages []*ListCopilotSessionMessagesResponseBodyDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// The token for the next page. Pass this value back as is in the next request. An empty value indicates that there is no next page.
+	// The token for the next page. Pass this value back as-is in the next request. An empty value indicates that there are no more pages.
 	//
 	// example:
 	//
 	// 50
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The session summary of the current user. This object does not contain the active execution summary. To query the execution status, call GetCopilotSession.
+	// The session summary of the current user. This object does not contain the active turn summary. To query the execution status, call GetCopilotSession.
 	Session *ListCopilotSessionMessagesResponseBodyDataSession `json:"session,omitempty" xml:"session,omitempty" type:"Struct"`
 }
 
@@ -224,7 +224,7 @@ func (s *ListCopilotSessionMessagesResponseBodyData) Validate() error {
 }
 
 type ListCopilotSessionMessagesResponseBodyDataMessages struct {
-	// The human-readable content summary of the event. To restore the complete interactive interface, use the original event in metadata.
+	// The human-readable content summary of the event. To restore the complete interactive interface, use the original event in the metadata.
 	Content []*ListCopilotSessionMessagesResponseBodyDataMessagesContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 	// The time when the historical event record was created, in ISO 8601 format.
 	//
@@ -238,7 +238,7 @@ type ListCopilotSessionMessagesResponseBodyDataMessages struct {
 	//
 	// 12
 	EventId *string `json:"eventId,omitempty" xml:"eventId,omitempty"`
-	// Currently, an empty string is returned. This field is not used to determine whether the execution has finished.
+	// Currently returns an empty string. Do not use this field to determine whether the execution has finished.
 	//
 	// example:
 	//
@@ -250,25 +250,25 @@ type ListCopilotSessionMessagesResponseBodyDataMessages struct {
 	//
 	// record-001
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for further JSON string parsing.
+	// The complete original event object. The internal fields retain their original protocol names, without recursive naming conversion or the need for additional JSON string parsing.
 	//
 	// example:
 	//
 	// {"type":"TEXT_MESSAGE_CONTENT","messageId":"m001","delta":"Checking."}
 	Metadata interface{} `json:"metadata,omitempty" xml:"metadata,omitempty"`
-	// Currently, an empty string is returned. This field is not used to identify the event type.
+	// Currently returns an empty string. Do not use this field to identify the event type.
 	//
 	// example:
 	//
 	// ""
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The role in the original event. An empty string is returned if the event does not contain a role.
+	// The role in the original event. Returns an empty string if the event does not contain a role.
 	//
 	// example:
 	//
 	// user
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
-	// The ID of the associated execution. This field is empty if there is no associated execution.
+	// The ID of the associated turn. This field is empty if there is no associated turn.
 	//
 	// example:
 	//
@@ -439,7 +439,7 @@ func (s *ListCopilotSessionMessagesResponseBodyDataMessagesContent) Validate() e
 }
 
 type ListCopilotSessionMessagesResponseBodyDataSession struct {
-	// The agent identifier in the session summary, which does not represent the current executor. The current executor is subject to activeTurn.agentId.
+	// The agent identifier in the session summary. This does not represent the current executor. The current executor is determined by activeTurn.agentId.
 	//
 	// example:
 	//
@@ -451,7 +451,7 @@ type ListCopilotSessionMessagesResponseBodyDataSession struct {
 	//
 	// 2026-09-09T09:00:00+08:00
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The session ID, which is the same as sessionId. We recommend using sessionId to initiate subsequent requests.
+	// The session ID, which is the same as sessionId. Use sessionId to initiate subsequent requests.
 	//
 	// example:
 	//
@@ -463,9 +463,9 @@ type ListCopilotSessionMessagesResponseBodyDataSession struct {
 	//
 	// Troubleshoot CPU load
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The snapshot information when the scheduled task is triggered. This field is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
+	// The snapshot information when the scheduled task is triggered. This is returned only for scheduled task sessions and is empty for sessions from other sources. Subsequent renaming or deletion of the task does not change the historical snapshot.
 	ScheduledTask *ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask `json:"scheduledTask,omitempty" xml:"scheduledTask,omitempty" type:"Struct"`
-	// The session ID. Use this value when you send follow-up questions, query history, or delete the session.
+	// The session ID. Use this value when sending subsequent questions, querying history, and deleting the session.
 	//
 	// example:
 	//
@@ -483,7 +483,7 @@ type ListCopilotSessionMessagesResponseBodyDataSession struct {
 	//
 	// - alert: Alert.
 	//
-	// This value is determined by the server and is not changed by follow-up questions.
+	// This value is determined by the server and remains unchanged for subsequent follow-up questions.
 	//
 	// example:
 	//
@@ -495,7 +495,7 @@ type ListCopilotSessionMessagesResponseBodyDataSession struct {
 	//
 	// 2026-09-09T09:02:00+08:00
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The ID of the user to whom the session belongs. This value is determined by the server based on the caller identity and is not used as a parameter for the client to specify the identity.
+	// The ID of the user to whom the session belongs. This value is determined by the server based on the calling identity and is not used as a parameter for the client to specify the identity.
 	//
 	// example:
 	//
@@ -602,19 +602,19 @@ func (s *ListCopilotSessionMessagesResponseBodyDataSession) Validate() error {
 }
 
 type ListCopilotSessionMessagesResponseBodyDataSessionScheduledTask struct {
-	// The ID of this scheduled execution. Different runIds are used for multiple triggers of the same scheduled task.
+	// The ID of this scheduled execution. Multiple triggers of the same scheduled task use different runIds.
 	//
 	// example:
 	//
 	// run-example-001
 	RunId *string `json:"runId,omitempty" xml:"runId,omitempty"`
-	// The scheduled trigger time, in ISO 8601 format with time zone. This field is empty if there is no record.
+	// The scheduled trigger time, in ISO 8601 format with a time zone. This field is empty if there is no record.
 	//
 	// example:
 	//
 	// 2026-09-09T01:00:00+00:00
 	ScheduledAt *string `json:"scheduledAt,omitempty" xml:"scheduledAt,omitempty"`
-	// The time when Copilot started processing this schedule, in ISO 8601 format with time zone. This is not the time when the model outputs the first token.
+	// The time when Copilot started processing this scheduled task, in ISO 8601 format with a time zone. This is not the time when the model generates the first token.
 	//
 	// example:
 	//

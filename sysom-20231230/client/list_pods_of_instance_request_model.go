@@ -26,7 +26,7 @@ type ListPodsOfInstanceRequest struct {
 	//
 	// c96e34d74eb6748f3b2a46552d5d653f6
 	ClusterId *string `json:"cluster_id,omitempty" xml:"cluster_id,omitempty"`
-	// The current page number (starting from 1).
+	// The current page number, starting from 1.
 	//
 	// example:
 	//

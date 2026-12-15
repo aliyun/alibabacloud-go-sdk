@@ -22,15 +22,15 @@ type iDeleteAlertStrategyResponseBody interface {
 type DeleteAlertStrategyResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization was successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field for the detailed fault.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DeleteAlertStrategyResponseBody struct {
 	//
 	//       "items": [
 	//
-	//         "Node CPU usage detection"
+	//         "Node CPU utilization detection"
 	//
 	//       ],
 	//
@@ -70,7 +70,7 @@ type DeleteAlertStrategyResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the error information of the request.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

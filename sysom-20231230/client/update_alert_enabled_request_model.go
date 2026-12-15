@@ -16,13 +16,13 @@ type iUpdateAlertEnabledRequest interface {
 }
 
 type UpdateAlertEnabledRequest struct {
-	// Specifies whether the alert policy is enabled.
+	// Specifies whether the alert push policy is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The ID of the alert policy.
+	// The ID of the alert push policy.
 	//
 	// example:
 	//

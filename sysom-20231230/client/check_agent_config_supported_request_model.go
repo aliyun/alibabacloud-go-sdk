@@ -24,7 +24,7 @@ type iCheckAgentConfigSupportedRequest interface {
 }
 
 type CheckAgentConfigSupportedRequest struct {
-	// The ID of the component to update. You can obtain the component ID from the ListAgents operation.
+	// The ID of the component to update. You can obtain the component ID from ListAgents.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,9 @@ type CheckAgentConfigSupportedRequest struct {
 	//
 	// example:
 	//
-	// {\\"code\\": \\"BABA\\", \\"changeRate\\": \\"-1.434%\\", \\"exchange\\": \\"NYSE\\", \\"price\\": \\"112.690\\", \\"changePrice\\": \\"-$1.640\\", \\"currency\\": \\"USD\\", \\"date\\": \\"2026-06-11T20:01 EDT\\"}
+	// {\"code\": \"BABA\", \"changeRate\": \"-1.434%\", \"exchange\": \"NYSE\", \"price\": \"112.690\", \"changePrice\": \"-$1.640\", \"currency\": \"USD\", \"date\": \"2026-06-11T20:01 EDT\"}
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The list of instances. Separate multiple instance IDs with commas (,).
+	// The list of instances. Separate multiple instances with commas (,).
 	//
 	// example:
 	//

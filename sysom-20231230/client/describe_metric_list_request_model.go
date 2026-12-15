@@ -32,7 +32,7 @@ type DescribeMetricListRequest struct {
 	//
 	// i-wz9d00ut2ska3mlyhn6j
 	Instance *string `json:"instance,omitempty" xml:"instance,omitempty"`
-	// The metric name.
+	// The name of the metric.
 	//
 	// example:
 	//

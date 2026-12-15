@@ -18,7 +18,7 @@ type iCreateAgentConfigRequest interface {
 }
 
 type CreateAgentConfigRequest struct {
-	// The ID of the agent associated with the configuration. You can obtain the agent ID from ListAgents.
+	// The ID of the component to which the configuration applies. You can obtain the component ID by calling the ListAgents operation.
 	//
 	// This parameter is required.
 	//

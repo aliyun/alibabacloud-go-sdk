@@ -46,13 +46,13 @@ type GetAbnormalEventsCountRequest struct {
 	//
 	// i-wz9d00ut2ska3mlyhn6j
 	Instance *string `json:"instance,omitempty" xml:"instance,omitempty"`
-	// The severity level of the abnormal event.
+	// The level of the anomaly events.
 	//
 	// example:
 	//
 	// potential
 	Level *string `json:"level,omitempty" xml:"level,omitempty"`
-	// The namespace of the pod.
+	// The namespace where the pod resides.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type GetAbnormalEventsCountRequest struct {
 	//
 	// test-pod
 	Pod *string `json:"pod,omitempty" xml:"pod,omitempty"`
-	// Specifies whether to display abnormal events of the pod.
+	// Specifies whether to display anomaly events for pods.
 	//
 	// example:
 	//

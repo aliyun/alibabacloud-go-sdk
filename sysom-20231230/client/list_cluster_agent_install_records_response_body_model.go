@@ -30,27 +30,27 @@ type ListClusterAgentInstallRecordsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status code.
 	//
-	// - `code == Success`: The authorization succeeded.
+	// - If the value is `Success`, the authorization is successful.
 	//
-	// - Other status codes: The authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned result.
+	// The returned results.
 	Data []*ListClusterAgentInstallRecordsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
 	// The error message.
 	//
-	// - If `code == Success`, this field is empty.
+	// - If the value of `code` is `Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error message.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The total number of query results.
+	// The total number of queried entries.
 	//
 	// example:
 	//
@@ -125,13 +125,13 @@ func (s *ListClusterAgentInstallRecordsResponseBody) Validate() error {
 }
 
 type ListClusterAgentInstallRecordsResponseBodyData struct {
-	// The component configuration ID.
+	// The ID of the component configuration.
 	//
 	// example:
 	//
 	// f0078fbb-4213-11f0-a19b-00163e4ae208
 	AgentConfigId *string `json:"agent_config_id,omitempty" xml:"agent_config_id,omitempty"`
-	// The component configuration name.
+	// The name of the component configuration.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type ListClusterAgentInstallRecordsResponseBodyData struct {
 	//
 	// {}
 	GrayscaleConfig *string `json:"grayscale_config,omitempty" xml:"grayscale_config,omitempty"`
-	// The component ID.
+	// The plug-in ID.
 	//
 	// example:
 	//

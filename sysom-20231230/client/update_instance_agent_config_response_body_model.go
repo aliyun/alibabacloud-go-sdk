@@ -38,7 +38,7 @@ type UpdateInstanceAgentConfigResponseBody struct {
 	//
 	// Analysis ID: 56dae746-ef55-4f77-8373-cb3594c41457
 	//
-	// Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \\"56dae746-ef55-4f77-8373-cb3594c41457\\" \\"[\\"93811\\"]\\"!
+	// Analysis failed for instance i-bp164ns76pzirbwv0snt. Cause: Not get GPU trace data for \"56dae746-ef55-4f77-8373-cb3594c41457\" \"[\"93811\"]\"!
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
 	// Id of the request
 	//
@@ -102,9 +102,7 @@ func (s *UpdateInstanceAgentConfigResponseBody) Validate() error {
 }
 
 type UpdateInstanceAgentConfigResponseBodyData struct {
-	// The task ID.
-	//
-	// You can use this task ID to call the GetAgentTask operation to check the task execution status.
+	// The task ID. You can call the GetAgentTask operation with this task ID to check the execution status of the task.
 	//
 	// example:
 	//

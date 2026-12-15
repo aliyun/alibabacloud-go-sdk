@@ -26,11 +26,11 @@ type UpgradeAgentResponseBody struct {
 	//
 	// B149FD9C-ED5C-5765-B3AD-05AA4A4D64D7
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code. Valid values:
+	// The status code.
 	//
-	// - Success: The authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other values indicate that the authorization failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type UpgradeAgentResponseBody struct {
 	Data *UpgradeAgentResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The error message.
 	//
-	// - If code is Success, this field is empty.
+	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the error information of the request.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//

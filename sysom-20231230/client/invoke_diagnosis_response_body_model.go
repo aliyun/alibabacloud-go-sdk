@@ -22,9 +22,9 @@ type iInvokeDiagnosisResponseBody interface {
 type InvokeDiagnosisResponseBody struct {
 	// The status code.
 	//
-	// - `code == Success` indicates that the authorization is successful.
+	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization has failed. Check the `message` field for the detailed fault information.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed error message.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type InvokeDiagnosisResponseBody struct {
 	//
 	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the request error message.
+	// - Otherwise, this field contains the error message of the request.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ func (s *InvokeDiagnosisResponseBody) Validate() error {
 }
 
 type InvokeDiagnosisResponseBodyData struct {
-	// The diagnostic task ID. You can use this ID to call the `GetDiagnosisResult` operation to query the diagnostic result.
+	// The ID of the diagnostic task. You can use this ID to call the `GetDiagnosisResult` operation to query the diagnosis result.
 	//
 	// example:
 	//

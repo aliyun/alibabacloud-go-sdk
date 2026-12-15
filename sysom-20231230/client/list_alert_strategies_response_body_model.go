@@ -30,15 +30,15 @@ type ListAlertStrategiesResponseBody struct {
 	//
 	// - If `code == Success`, the authorization is successful.
 	//
-	// - Other status codes indicate that the authorization failed. If the authorization failed, check the `message` field to obtain the detailed fault message.
+	// - Other status codes indicate that the authorization failed. If the authorization fails, check the `message` field for the detailed fault information.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The returned data.
+	// The returned results.
 	Data []*ListAlertStrategiesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The maximum number of returned records.
+	// The maximum number of results returned.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type ListAlertStrategiesResponseBody struct {
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
 	// The error message.
 	//
-	// - If the value of `code` is `Success`, this field is empty.
+	// - If `code == Success`, this field is empty.
 	//
-	// - Otherwise, this field contains the error message of the request.
+	// - Otherwise, this field contains the request error message.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type ListAlertStrategiesResponseBodyData struct {
 	//
 	// 1
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// Specifies whether Kubernetes labels are required.
+	// Indicates whether Kubernetes labels are required.
 	K8sLabel *bool `json:"k8sLabel,omitempty" xml:"k8sLabel,omitempty"`
 	// The policy name.
 	//
@@ -291,13 +291,13 @@ func (s *ListAlertStrategiesResponseBodyData) Validate() error {
 }
 
 type ListAlertStrategiesResponseBodyDataStrategy struct {
-	// The list of clusters that receive alerts.
+	// The collection of clusters that receive alerts.
 	Clusters []*string `json:"clusters,omitempty" xml:"clusters,omitempty" type:"Repeated"`
-	// The alert contacts and the list of policy destinations.
+	// The list of alert contacts and policy destinations.
 	Destinations []*int32 `json:"destinations,omitempty" xml:"destinations,omitempty" type:"Repeated"`
-	// The list of anomaly items that trigger alerts.
+	// The list of anomaly items that receive alerts.
 	Items []*string `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The list of alert levels.
+	// The collection of alert levels.
 	Levels []*string `json:"levels,omitempty" xml:"levels,omitempty" type:"Repeated"`
 }
 

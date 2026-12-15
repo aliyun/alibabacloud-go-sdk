@@ -22,7 +22,7 @@ type iGetListRecordRequest interface {
 }
 
 type GetListRecordRequest struct {
-	// The ID of the specified analysis record.
+	// The ID of the analysis record.
 	//
 	// example:
 	//
@@ -33,7 +33,12 @@ type GetListRecordRequest struct {
 	// example:
 	//
 	// 5
-	Current  *int64 `json:"current,omitempty" xml:"current,omitempty"`
+	Current *int64 `json:"current,omitempty" xml:"current,omitempty"`
+	// **[Deprecated]*	- This parameter is deprecated.
+	//
+	// example:
+	//
+	// 123
 	CustomId *int64 `json:"customId,omitempty" xml:"customId,omitempty"`
 	// The number of entries per page.
 	//

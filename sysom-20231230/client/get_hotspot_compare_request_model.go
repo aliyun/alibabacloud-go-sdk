@@ -32,7 +32,7 @@ type iGetHotspotCompareRequest interface {
 }
 
 type GetHotspotCompareRequest struct {
-	// The end time 1.
+	// The first end time.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type GetHotspotCompareRequest struct {
 	//
 	// 1725415774000
 	Beg1End *int64 `json:"beg1_end,omitempty" xml:"beg1_end,omitempty"`
-	// The start time 1.
+	// The first start time.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type GetHotspotCompareRequest struct {
 	//
 	// 1725415474000
 	Beg1Start *int64 `json:"beg1_start,omitempty" xml:"beg1_start,omitempty"`
-	// The end time 2.
+	// The second end time.
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type GetHotspotCompareRequest struct {
 	//
 	// 1725415774000
 	Beg2End *int64 `json:"beg2_end,omitempty" xml:"beg2_end,omitempty"`
-	// The start time 2.
+	// The second start time.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type GetHotspotCompareRequest struct {
 	//
 	// alloc
 	HotType *string `json:"hot_type,omitempty" xml:"hot_type,omitempty"`
-	// The instance 1.
+	// The first instance.
 	//
 	// This parameter is required.
 	//
@@ -78,7 +78,7 @@ type GetHotspotCompareRequest struct {
 	//
 	// i-2zei55fwj8nnu31h3z46"
 	Instance1 *string `json:"instance1,omitempty" xml:"instance1,omitempty"`
-	// The instance 2.
+	// The second instance.
 	//
 	// This parameter is required.
 	//
@@ -86,17 +86,17 @@ type GetHotspotCompareRequest struct {
 	//
 	// 0
 	Instance2 *string `json:"instance2,omitempty" xml:"instance2,omitempty"`
-	// The process of instance 1.
+	// The process of the first instance.
 	//
 	// example:
 	//
 	// 0
 	Pid1 *int64 `json:"pid1,omitempty" xml:"pid1,omitempty"`
-	// The process of instance 2.
+	// The process of the second instance.
 	//
 	// example:
 	//
-	// i-2zei55fwj8nnu31h3z46
+	// 12345
 	Pid2 *int64 `json:"pid2,omitempty" xml:"pid2,omitempty"`
 	// The name of the table to query.
 	//

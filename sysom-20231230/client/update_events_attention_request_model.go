@@ -18,13 +18,13 @@ type iUpdateEventsAttentionRequest interface {
 }
 
 type UpdateEventsAttentionRequest struct {
-	// The sensitivity of the anomaly event. Valid values: -1 to 3. A value of -1 indicates that the sensitivity is decreased by 1. A value of 0 indicates that the sensitivity is increased by 1.
+	// The sensitivity level of the anomaly event. Valid values: -1 to 3. A value of -1 decreases the sensitivity by 1, and a value of 0 increases the sensitivity by 1.
 	//
 	// example:
 	//
 	// -1
 	Mode *int32 `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The scope in which the update takes effect. Valid values: cluster and node.
+	// The scope in which the setting takes effect. Valid values: cluster and node.
 	//
 	// example:
 	//
