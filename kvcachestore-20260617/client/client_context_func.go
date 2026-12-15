@@ -221,7 +221,7 @@ func (client *Client) DeleteKVCacheStoreWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the regions where KVCacheStore is available.
+// Queries the regions where KVCacheStore is enabled.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -238,6 +238,10 @@ func (client *Client) DescribeRegionsWithContext(ctx context.Context, request *D
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["ResourceType"] = request.ResourceType
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -282,6 +286,10 @@ func (client *Client) DescribeZonesWithContext(ctx context.Context, request *Des
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["ResourceType"] = request.ResourceType
 	}
 
 	req := &openapiutil.OpenApiRequest{

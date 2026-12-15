@@ -11,6 +11,8 @@ type iDescribeZonesRequest interface {
 	GoString() string
 	SetRegionId(v string) *DescribeZonesRequest
 	GetRegionId() *string
+	SetResourceType(v string) *DescribeZonesRequest
+	GetResourceType() *string
 }
 
 type DescribeZonesRequest struct {
@@ -22,6 +24,12 @@ type DescribeZonesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The resource type. Only g3pool is supported. If this parameter is not specified, all available zones are returned.
+	//
+	// example:
+	//
+	// g3pool
+	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 }
 
 func (s DescribeZonesRequest) String() string {
@@ -36,8 +44,17 @@ func (s *DescribeZonesRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *DescribeZonesRequest) GetResourceType() *string {
+	return s.ResourceType
+}
+
 func (s *DescribeZonesRequest) SetRegionId(v string) *DescribeZonesRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *DescribeZonesRequest) SetResourceType(v string) *DescribeZonesRequest {
+	s.ResourceType = &v
 	return s
 }
 

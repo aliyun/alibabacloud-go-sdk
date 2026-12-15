@@ -356,7 +356,7 @@ func (client *Client) DeleteKVCacheStore(request *DeleteKVCacheStoreRequest) (_r
 
 // Summary:
 //
-// Queries the regions where KVCacheStore is available.
+// Queries the regions where KVCacheStore is enabled.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -373,6 +373,10 @@ func (client *Client) DescribeRegionsWithOptions(request *DescribeRegionsRequest
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["ResourceType"] = request.ResourceType
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -400,7 +404,7 @@ func (client *Client) DescribeRegionsWithOptions(request *DescribeRegionsRequest
 
 // Summary:
 //
-// Queries the regions where KVCacheStore is available.
+// Queries the regions where KVCacheStore is enabled.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -435,6 +439,10 @@ func (client *Client) DescribeZonesWithOptions(request *DescribeZonesRequest, ru
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceType) {
+		query["ResourceType"] = request.ResourceType
 	}
 
 	req := &openapiutil.OpenApiRequest{

@@ -16,9 +16,9 @@ type iDescribeRegionsResponseBody interface {
 }
 
 type DescribeRegionsResponseBody struct {
-	// The regions.
+	// The list of regions.
 	Regions []*DescribeRegionsResponseBodyRegions `json:"Regions,omitempty" xml:"Regions,omitempty" type:"Repeated"`
-	// The request ID. A request ID is returned regardless of whether the API call is successful.
+	// The request ID. A request ID is returned regardless of whether the API call succeeds.
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ func (s *DescribeRegionsResponseBody) Validate() error {
 }
 
 type DescribeRegionsResponseBodyRegions struct {
-	// The local name of the region.
+	// The localized name of the region.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	LocalName *string `json:"LocalName,omitempty" xml:"LocalName,omitempty"`
-	// The endpoint of the region.
+	// The region endpoint.
 	//
 	// example:
 	//
@@ -84,6 +84,8 @@ type DescribeRegionsResponseBodyRegions struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The resource types supported in the region.
+	ResourceTypes []*string `json:"ResourceTypes,omitempty" xml:"ResourceTypes,omitempty" type:"Repeated"`
 }
 
 func (s DescribeRegionsResponseBodyRegions) String() string {
@@ -106,6 +108,10 @@ func (s *DescribeRegionsResponseBodyRegions) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *DescribeRegionsResponseBodyRegions) GetResourceTypes() []*string {
+	return s.ResourceTypes
+}
+
 func (s *DescribeRegionsResponseBodyRegions) SetLocalName(v string) *DescribeRegionsResponseBodyRegions {
 	s.LocalName = &v
 	return s
@@ -118,6 +124,11 @@ func (s *DescribeRegionsResponseBodyRegions) SetRegionEndpoint(v string) *Descri
 
 func (s *DescribeRegionsResponseBodyRegions) SetRegionId(v string) *DescribeRegionsResponseBodyRegions {
 	s.RegionId = &v
+	return s
+}
+
+func (s *DescribeRegionsResponseBodyRegions) SetResourceTypes(v []*string) *DescribeRegionsResponseBodyRegions {
+	s.ResourceTypes = v
 	return s
 }
 

@@ -16,7 +16,7 @@ type iDescribeZonesResponseBody interface {
 }
 
 type DescribeZonesResponseBody struct {
-	// The request ID. This ID is returned regardless of whether the API operation is successful.
+	// The request ID. This ID is returned regardless of whether the API call is successful.
 	//
 	// example:
 	//
@@ -66,12 +66,14 @@ func (s *DescribeZonesResponseBody) Validate() error {
 }
 
 type DescribeZonesResponseBodyZones struct {
-	// The localized name of the zone.
+	// The local name of the zone.
 	//
 	// example:
 	//
 	// Hangzhou Zone A
 	LocalName *string `json:"LocalName,omitempty" xml:"LocalName,omitempty"`
+	// The list of resource types supported in the zone.
+	ResourceTypes []*string `json:"ResourceTypes,omitempty" xml:"ResourceTypes,omitempty" type:"Repeated"`
 	// The zone ID.
 	//
 	// example:
@@ -92,12 +94,21 @@ func (s *DescribeZonesResponseBodyZones) GetLocalName() *string {
 	return s.LocalName
 }
 
+func (s *DescribeZonesResponseBodyZones) GetResourceTypes() []*string {
+	return s.ResourceTypes
+}
+
 func (s *DescribeZonesResponseBodyZones) GetZoneId() *string {
 	return s.ZoneId
 }
 
 func (s *DescribeZonesResponseBodyZones) SetLocalName(v string) *DescribeZonesResponseBodyZones {
 	s.LocalName = &v
+	return s
+}
+
+func (s *DescribeZonesResponseBodyZones) SetResourceTypes(v []*string) *DescribeZonesResponseBodyZones {
+	s.ResourceTypes = v
 	return s
 }
 
