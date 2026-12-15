@@ -58,7 +58,7 @@ type GetScanResultShrinkRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource type. Note: This parameter is required. If it is not specified, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.
+	// The resource type. Note: This parameter is required. If it is not provided, the API returns ScanResultQueryFailed (HTTP 400). Valid value: image.
 	//
 	// example:
 	//

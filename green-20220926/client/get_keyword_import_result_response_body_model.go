@@ -36,13 +36,13 @@ type GetKeywordImportResultResponseBody struct {
 	//
 	// OK
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+	// The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// AAAAAA-BBBB-CCCCC-DDDD-EEEEEEEE****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The success indicator.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//
@@ -121,7 +121,7 @@ type GetKeywordImportResultResponseBodyData struct {
 	I18nKey *string `json:"I18nKey,omitempty" xml:"I18nKey,omitempty"`
 	// The list of keywords that are too long or too short.
 	IllegalLengthKeywords []*string `json:"IllegalLengthKeywords,omitempty" xml:"IllegalLengthKeywords,omitempty" type:"Repeated"`
-	// The invalid count.
+	// The number of invalid keywords.
 	//
 	// example:
 	//
@@ -141,7 +141,7 @@ type GetKeywordImportResultResponseBodyData struct {
 	//
 	// 100
 	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The duplicate count.
+	// The number of duplicate keywords.
 	//
 	// example:
 	//
@@ -149,7 +149,7 @@ type GetKeywordImportResultResponseBodyData struct {
 	RepeatCount *int32 `json:"RepeatCount,omitempty" xml:"RepeatCount,omitempty"`
 	// The list of duplicate keywords.
 	RepeatKeywords []*string `json:"RepeatKeywords,omitempty" xml:"RepeatKeywords,omitempty" type:"Repeated"`
-	// The success count.
+	// The number of successful keywords.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ type GetKeywordImportResultResponseBodyData struct {
 	//
 	// example:
 	//
-	// Keyword import completed. Total: 10, Succeeded: 8, Duplicates: 1, Invalid: 1
+	// Keyword import completed. Total: 10, Succeeded: 8, Duplicated: 1, Invalid: 1
 	Tips *string `json:"Tips,omitempty" xml:"Tips,omitempty"`
 	// The total count.
 	//

@@ -30,11 +30,11 @@ type UpdateAiAppScanStatusResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status. Valid values:
 	//
-	// - SUCCESS: Success.
+	// - SUCCESS: Succeeded.
 	//
-	// - PARTIAL_SUCCESS: Partial success.
+	// - PARTIAL_SUCCESS: Partially succeeded.
 	//
-	// - FAILED: Failure.
+	// - FAILED: Failed.
 	//
 	// example:
 	//

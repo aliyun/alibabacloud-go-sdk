@@ -18,7 +18,7 @@ type iGetAiAppDetailTopoShrinkRequest interface {
 }
 
 type GetAiAppDetailTopoShrinkRequest struct {
-	// The ID of the AI application.
+	// The ID of the application, which is used to identify a specific AI application.
 	//
 	// This parameter is required.
 	//

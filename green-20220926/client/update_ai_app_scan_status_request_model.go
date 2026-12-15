@@ -32,11 +32,7 @@ type UpdateAiAppScanStatusRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The status. Valid values:
-	//
-	// - enable: Enabled.
-	//
-	// - disable: Disabled.
+	// The status. Valid values: enable: Enabled. disable: Disabled.
 	//
 	// This parameter is required.
 	//

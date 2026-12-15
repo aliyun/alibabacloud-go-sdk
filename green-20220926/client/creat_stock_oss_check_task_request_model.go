@@ -74,13 +74,13 @@ type CreatStockOssCheckTaskRequest struct {
 	//
 	// example:
 	//
-	// "{\\"test-bucket1\\":{\\"prefixFilterType\\":\\"include\\",\\"prefixFilters\\":[\\"test1\\"]},\\"test-bucket2\\":{\\"prefixFilterType\\":\\"exclude\\",\\"prefixFilters\\":[\\"test2\\"]}}"
+	// "{\"test-bucket1\":{\"prefixFilterType\":\"include\",\"prefixFilters\":[\"test1\"]},\"test-bucket2\":{\"prefixFilterType\":\"exclude\",\"prefixFilters\":[\"test2\"]}}"
 	BucketPrefixFilterConfig *string `json:"BucketPrefixFilterConfig,omitempty" xml:"BucketPrefixFilterConfig,omitempty"`
 	// The buckets. The specified buckets must be registered and authorized for the Content Moderation service. You can call the GetBucketsList operation to obtain the list of available buckets. If you specify an unauthorized or non-existent bucket, the bucket.not.found error is returned.
 	//
 	// example:
 	//
-	// [{\\"Bucket\\":\\"bucket01-test\\",\\"Region\\":\\"cn-beijing\\"}]
+	// [{\"Bucket\":\"bucket01-test\",\"Region\":\"cn-beijing\"}]
 	Buckets *string `json:"Buckets,omitempty" xml:"Buckets,omitempty"`
 	// The message notification ID.
 	//

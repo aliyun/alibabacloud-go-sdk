@@ -18,7 +18,7 @@ type iGetAiAppDetailTopoResponseBody interface {
 type GetAiAppDetailTopoResponseBody struct {
 	// The returned data.
 	Data []*GetAiAppDetailTopoResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
+	// The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -94,11 +94,11 @@ type GetAiAppDetailTopoResponseBodyData struct {
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
 	// The node type. Valid values:
 	//
-	// - **APP**: The full agent trace.
+	// - **APP**: the full agent pipeline.
 	//
-	// - **MODEL**: The large language model.
+	// - **MODEL**: the large language model.
 	//
-	// - **TOOL**: The tool.
+	// - **TOOL**: the tool.
 	//
 	// example:
 	//

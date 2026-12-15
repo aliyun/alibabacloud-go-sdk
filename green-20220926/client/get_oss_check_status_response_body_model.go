@@ -26,7 +26,7 @@ type iGetOssCheckStatusResponseBody interface {
 }
 
 type GetOssCheckStatusResponseBody struct {
-	// Bid。
+	// The Alibaba Cloud account ID (Bid).
 	//
 	// example:
 	//
@@ -42,21 +42,21 @@ type GetOssCheckStatusResponseBody struct {
 	//
 	// example:
 	//
-	// xxx
+	// lvwang_cip_public_cn
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	// Indicates whether there is an overdue payment.
+	// Indicates whether the account has overdue payments.
 	//
 	// example:
 	//
 	// False
 	Indebt *bool `json:"Indebt,omitempty" xml:"Indebt,omitempty"`
-	// Indicates whether Security Center is authorized.
+	// Indicates whether RAM authorization is granted.
 	//
 	// example:
 	//
 	// True
 	RamStatus *string `json:"RamStatus,omitempty" xml:"RamStatus,omitempty"`
-	// The ID assigned by the backend to uniquely identify a request. This ID can be used for troubleshooting.
+	// The ID assigned by the backend to uniquely identify a request. This ID can be used to troubleshoot issues.
 	//
 	// example:
 	//

@@ -50,7 +50,7 @@ type GetAppConfigResponseBody struct {
 	//
 	// example:
 	//
-	// {"agentItemConfigs": "[{\\"agentId\\":\\"ag.abcxxx\\",\\"enable\\":true,\\"name\\":\\"Agent 1\\"}]"}
+	// {"agentItemConfigs": "[{\"agentId\":\"ag.abcxxx\",\"enable\":true,\"name\":\"Agent 1\"}]"}
 	CustomConfig map[string]interface{} `json:"CustomConfig,omitempty" xml:"CustomConfig,omitempty"`
 	// The publish status.
 	//

@@ -26,7 +26,7 @@ type iDescribeOssV2ResultRequest interface {
 }
 
 type DescribeOssV2ResultRequest struct {
-	// The OSS bucket of the file server.
+	// The OSS bucket.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DescribeOssV2ResultRequest struct {
 	//
 	// 2024-09-14 16:08:38
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//

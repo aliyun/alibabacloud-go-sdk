@@ -44,7 +44,7 @@ type GetScanResultResponseBody struct {
 	//
 	// OK
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// The ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+	// The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ func (s *GetScanResultResponseBodyData) Validate() error {
 }
 
 type GetScanResultResponseBodyDataItems struct {
-	// The AccountId parameter provided by the customer.
+	// The AccountId input parameter.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// porn
 	ApiLabels *string `json:"ApiLabels,omitempty" xml:"ApiLabels,omitempty"`
-	// The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.
+	// The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -252,7 +252,7 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// agent_01
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The attack level. The value is returned based on the configured high and low risk scores. Valid values:
+	// The attack level, which is returned based on the configured risk score thresholds. Valid values:
 	//
 	// - high: High risk.
 	//
@@ -266,7 +266,7 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// none
 	AttackLevel *string `json:"AttackLevel,omitempty" xml:"AttackLevel,omitempty"`
-	// The Model Studio request ID.
+	// The Model Studio RequestId.
 	//
 	// example:
 	//
@@ -276,7 +276,7 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// This is a sample text content for detection
+	// This is sample text content to be moderated
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The data ID.
 	//
@@ -300,9 +300,9 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// Violating content was detected, and the review conclusion is a violation
+	// The scan detected violating content, and the manual review conclusion is a violation
 	ExtFeedback *string `json:"ExtFeedback,omitempty" xml:"ExtFeedback,omitempty"`
-	// The reserved parameter.
+	// The reserved parameters.
 	//
 	// example:
 	//
@@ -346,7 +346,7 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// nonLabel
 	Labels *string `json:"Labels,omitempty" xml:"Labels,omitempty"`
-	// The LiveId parameter provided by the customer.
+	// The LiveId input parameter.
 	//
 	// example:
 	//
@@ -364,7 +364,7 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// high
 	MaliciousUrlLevel *string `json:"MaliciousUrlLevel,omitempty" xml:"MaliciousUrlLevel,omitempty"`
-	// Specifies whether the task is exclusively manually reviewed.
+	// Specifies whether the moderation is exclusively manual.
 	//
 	// example:
 	//
@@ -372,7 +372,7 @@ type GetScanResultResponseBodyDataItems struct {
 	ManualOnly *bool `json:"ManualOnly,omitempty" xml:"ManualOnly,omitempty"`
 	// No labels.
 	NoLabels []*string `json:"NoLabels,omitempty" xml:"NoLabels,omitempty" type:"Repeated"`
-	// The frame capture offset value.
+	// The frame capture offset.
 	//
 	// example:
 	//
@@ -408,39 +408,39 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// text
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The returned collection.
+	// The returned result set.
 	Result []*GetScanResultResponseBodyDataItemsResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The review labels.
+	// The manual review labels.
 	//
 	// example:
 	//
 	// porn
 	ReviewLabels *string `json:"ReviewLabels,omitempty" xml:"ReviewLabels,omitempty"`
-	// The review status.
+	// The manual review status.
 	//
 	// example:
 	//
 	// high
 	ReviewRiskLevel *string `json:"ReviewRiskLevel,omitempty" xml:"ReviewRiskLevel,omitempty"`
-	// The review time. The value is a UNIX/POSIX timestamp in milliseconds.
+	// The manual review time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1755501226
 	ReviewTime *string `json:"ReviewTime,omitempty" xml:"ReviewTime,omitempty"`
-	// The reviewer.
+	// The manual reviewer.
 	//
 	// example:
 	//
 	// 1234567890123456
 	ReviewUid *string `json:"ReviewUid,omitempty" xml:"ReviewUid,omitempty"`
-	// Specifies whether the task has been reviewed.
+	// Specifies whether the task has been manually reviewed.
 	//
 	// example:
 	//
 	// false
 	Reviewed *bool `json:"Reviewed,omitempty" xml:"Reviewed,omitempty"`
-	// The risk level. The value is returned based on the configured high and low risk scores. Valid values:
+	// The risk level, which is returned based on the configured risk score thresholds. Valid values:
 	//
 	// - high: High risk.
 	//
@@ -454,13 +454,13 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// none
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The details of the hit risk.
+	// The details of the matched risk.
 	//
 	// example:
 	//
 	// Pornographic services
 	RiskTips *string `json:"RiskTips,omitempty" xml:"RiskTips,omitempty"`
-	// The hit risk keywords.
+	// The matched risk keywords.
 	//
 	// example:
 	//
@@ -478,15 +478,15 @@ type GetScanResultResponseBodyDataItems struct {
 	//
 	// 25
 	Score *float32 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The sensitivity level. The value is returned based on the configured sensitivity scores. Valid values:
+	// The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:
 	//
 	// - **S1**: Low sensitivity.
 	//
 	// - **S2**: Medium sensitivity.
 	//
-	// - **S3**: Relatively high sensitivity.
+	// - **S3**: High sensitivity.
 	//
-	// - **S4**: High sensitivity.
+	// - **S4**: Extremely high sensitivity.
 	//
 	// - **S0**: Non-sensitive.
 	//
@@ -540,7 +540,7 @@ type GetScanResultResponseBodyDataItems struct {
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 	// The audio labels.
 	VoiceLabels []map[string]interface{} `json:"VoiceLabels,omitempty" xml:"VoiceLabels,omitempty" type:"Repeated"`
-	// Specifies whether audio detection is enabled.
+	// Specifies whether audio scanning is enabled.
 	//
 	// example:
 	//
@@ -1098,7 +1098,7 @@ func (s *GetScanResultResponseBodyDataItems) Validate() error {
 }
 
 type GetScanResultResponseBodyDataItemsResult struct {
-	// The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.
+	// The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
 	//
 	// example:
 	//

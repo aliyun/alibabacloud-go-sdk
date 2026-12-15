@@ -60,7 +60,7 @@ type GetAiAppNodeDetailResponseBody struct {
 	//
 	// TOOL
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The request ID, which is assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
+	// The request ID provided by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type GetAiAppNodeDetailResponseBodyEventData struct {
 	//
 	// example:
 	//
-	// xxx
+	// Sample event
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The risk level.
 	//
@@ -188,17 +188,17 @@ type GetAiAppNodeDetailResponseBodyEventData struct {
 	//
 	// high
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
-	// The time when the event occurred. Specify the time in the yyyy-MM-dd HH:mm:ss format.
+	// The time when the event occurred, in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2026-01-01 16:08:38
 	Time *string `json:"Time,omitempty" xml:"Time,omitempty"`
-	// The trace ID, which is used to precisely query trace information.
+	// The trace ID, which is used to accurately query trace information.
 	//
 	// example:
 	//
-	// xxxxx
+	// 0abb7ee117615311812886711e0a15
 	TraceId *string `json:"TraceId,omitempty" xml:"TraceId,omitempty"`
 	// The event type.
 	//

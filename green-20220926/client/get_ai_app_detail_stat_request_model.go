@@ -34,7 +34,7 @@ type GetAiAppDetailStatRequest struct {
 	//
 	// 2025-07-09 10:30:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the region where the application resides.
+	// The ID of the region to which the application belongs.
 	//
 	// example:
 	//

@@ -13,6 +13,10 @@ type iExportScanResultShrinkRequest interface {
   GetCurrentPage() *int32 
   SetEndDate(v string) *ExportScanResultShrinkRequest
   GetEndDate() *string 
+  SetExportMode(v string) *ExportScanResultShrinkRequest
+  GetExportMode() *string 
+  SetExportName(v string) *ExportScanResultShrinkRequest
+  GetExportName() *string 
   SetPageSize(v int32) *ExportScanResultShrinkRequest
   GetPageSize() *int32 
   SetQueryShrink(v string) *ExportScanResultShrinkRequest
@@ -21,6 +25,8 @@ type iExportScanResultShrinkRequest interface {
   GetRegionId() *string 
   SetResourceType(v string) *ExportScanResultShrinkRequest
   GetResourceType() *string 
+  SetScene(v string) *ExportScanResultShrinkRequest
+  GetScene() *string 
   SetSortShrink(v string) *ExportScanResultShrinkRequest
   GetSortShrink() *string 
   SetStartDate(v string) *ExportScanResultShrinkRequest
@@ -40,6 +46,18 @@ type ExportScanResultShrinkRequest struct {
   // 
   // 2024-03-11 10:00:00
   EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+  // The export mode.
+  // 
+  // example:
+  // 
+  // async
+  ExportMode *string `json:"ExportMode,omitempty" xml:"ExportMode,omitempty"`
+  // The export name.
+  // 
+  // example:
+  // 
+  // Model Protection-2026-12-09 00:00:00 to 2026-12-15 23:59:59
+  ExportName *string `json:"ExportName,omitempty" xml:"ExportName,omitempty"`
   // The number of entries per page.
   // 
   // example:
@@ -64,6 +82,12 @@ type ExportScanResultShrinkRequest struct {
   // 
   // text
   ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
+  // The export scenario.
+  // 
+  // example:
+  // 
+  // SCAN_RESULT_EXPORT_MODEL_PROTECTION
+  Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
   // The sort field.
   // 
   // example:
@@ -94,6 +118,14 @@ func (s *ExportScanResultShrinkRequest) GetEndDate() *string  {
   return s.EndDate
 }
 
+func (s *ExportScanResultShrinkRequest) GetExportMode() *string  {
+  return s.ExportMode
+}
+
+func (s *ExportScanResultShrinkRequest) GetExportName() *string  {
+  return s.ExportName
+}
+
 func (s *ExportScanResultShrinkRequest) GetPageSize() *int32  {
   return s.PageSize
 }
@@ -108,6 +140,10 @@ func (s *ExportScanResultShrinkRequest) GetRegionId() *string  {
 
 func (s *ExportScanResultShrinkRequest) GetResourceType() *string  {
   return s.ResourceType
+}
+
+func (s *ExportScanResultShrinkRequest) GetScene() *string  {
+  return s.Scene
 }
 
 func (s *ExportScanResultShrinkRequest) GetSortShrink() *string  {
@@ -128,6 +164,16 @@ func (s *ExportScanResultShrinkRequest) SetEndDate(v string) *ExportScanResultSh
   return s
 }
 
+func (s *ExportScanResultShrinkRequest) SetExportMode(v string) *ExportScanResultShrinkRequest {
+  s.ExportMode = &v
+  return s
+}
+
+func (s *ExportScanResultShrinkRequest) SetExportName(v string) *ExportScanResultShrinkRequest {
+  s.ExportName = &v
+  return s
+}
+
 func (s *ExportScanResultShrinkRequest) SetPageSize(v int32) *ExportScanResultShrinkRequest {
   s.PageSize = &v
   return s
@@ -145,6 +191,11 @@ func (s *ExportScanResultShrinkRequest) SetRegionId(v string) *ExportScanResultS
 
 func (s *ExportScanResultShrinkRequest) SetResourceType(v string) *ExportScanResultShrinkRequest {
   s.ResourceType = &v
+  return s
+}
+
+func (s *ExportScanResultShrinkRequest) SetScene(v string) *ExportScanResultShrinkRequest {
+  s.Scene = &v
   return s
 }
 

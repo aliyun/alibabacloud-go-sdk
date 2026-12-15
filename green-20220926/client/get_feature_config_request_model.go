@@ -26,7 +26,7 @@ type GetFeatureConfigRequest struct {
 	//
 	// example:
 	//
-	// {\\"Lang\\":\\"zh\\",\\"CategoryType\\":1,\\"Default\\":false,\\"ParentCategoryId\\":1720}
+	// {\"Lang\":\"zh\",\"CategoryType\":1,\"Default\":false,\"ParentCategoryId\":1720}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The region ID.
 	//

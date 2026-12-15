@@ -1816,11 +1816,11 @@ func (client *Client) DescribeOnlineTestResultWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves OSS results v2.
+// Retrieves OSS scan results V2.
 //
 // Description:
 //
-// This API operation must be used in conjunction with the Image Moderation Enhanced Edition API. After calling the Image Moderation Enhanced Edition API, you can call this operation to obtain more detection information. This API operation is free of charge.
+// API operation must be used in conjunction with the Image Moderation Enhancement Edition API. After you call the Image Moderation Enhancement Edition API, you can call API operation to obtain more scan information. API operation is free of charge.
 //
 // @param request - DescribeOssV2ResultRequest
 //
@@ -2258,6 +2258,14 @@ func (client *Client) ExportScanResultWithContext(ctx context.Context, tmpReq *E
 		body["EndDate"] = request.EndDate
 	}
 
+	if !dara.IsNil(request.ExportMode) {
+		body["ExportMode"] = request.ExportMode
+	}
+
+	if !dara.IsNil(request.ExportName) {
+		body["ExportName"] = request.ExportName
+	}
+
 	if !dara.IsNil(request.PageSize) {
 		body["PageSize"] = request.PageSize
 	}
@@ -2268,6 +2276,10 @@ func (client *Client) ExportScanResultWithContext(ctx context.Context, tmpReq *E
 
 	if !dara.IsNil(request.ResourceType) {
 		body["ResourceType"] = request.ResourceType
+	}
+
+	if !dara.IsNil(request.Scene) {
+		body["Scene"] = request.Scene
 	}
 
 	if !dara.IsNil(request.SortShrink) {
@@ -2424,7 +2436,7 @@ func (client *Client) GetAiAppDetailWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Retrieves the statistics of an AI application.
+// Retrieves the statistical data of an AI application.
 //
 // @param request - GetAiAppDetailStatRequest
 //
@@ -2542,7 +2554,7 @@ func (client *Client) GetAiAppDetailTopoWithContext(ctx context.Context, tmpReq 
 //
 // Description:
 //
-// AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (to obtain the AppId) → GetAiAppDetailTopo (to obtain the NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
+// AI applications must be created through the Model Studio or Dify platform. Call chain: ListAiAppByPage (obtain AppId) → GetAiAppDetailTopo (obtain NodeId, NodeName, and NodeType) → GetAiAppNodeDetail.
 //
 // @param request - GetAiAppNodeDetailRequest
 //
@@ -3842,7 +3854,7 @@ func (client *Client) GetOssCheckStatWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Retrieves the OSS detection user status.
+// Retrieves the user status for OSS detection.
 //
 // @param request - GetOssCheckStatusRequest
 //
@@ -6087,7 +6099,7 @@ func (client *Client) ModifyCallbackWithContext(ctx context.Context, request *Mo
 //
 // Description:
 //
-// Prerequisites: Before calling ModifyFeatureConfig, call GetFeatureConfig to query valid Type/Field combinations and their corresponding Config structures. Submit modifications based on the query results to avoid configuration update failures caused by invalid combinations.
+// Prerequisites: Before you call ModifyFeatureConfig, call GetFeatureConfig to query valid Type and Field combinations and their corresponding Config structures. Submit modifications based on the query results to prevent configuration update failures caused by invalid combinations.
 //
 // @param request - ModifyFeatureConfigRequest
 //
@@ -6301,7 +6313,7 @@ func (client *Client) OssCheckResultListWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Saves and publishes the application configuration.
+// Saves and publishes the app configuration.
 //
 // @param request - PublishAppConfigRequest
 //
@@ -6715,7 +6727,7 @@ func (client *Client) StopOnlineTestWithContext(ctx context.Context, request *St
 
 // Summary:
 //
-// Updates the scan status of an AI application.
+// Updates the scan status of AI applications.
 //
 // @param request - UpdateAiAppScanStatusRequest
 //

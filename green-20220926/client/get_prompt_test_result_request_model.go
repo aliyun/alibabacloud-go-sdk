@@ -26,7 +26,7 @@ type GetPromptTestResultRequest struct {
 	//
 	// example:
 	//
-	// {\\"enable\\":false}
+	// {\"enable\":false}
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
 	// The resource type. Note: This parameter is actually required. If it is not provided, the service returns a 400 error (resourceType may not be empty).
 	//

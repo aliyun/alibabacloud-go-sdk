@@ -42,7 +42,7 @@ type AddAnswerSampleRequest struct {
 	//
 	// example:
 	//
-	// Fallback answer 1\\nFallback answer 2
+	// Fallback answer 1\nFallback answer 2
 	Samples *string `json:"Samples,omitempty" xml:"Samples,omitempty"`
 }
 

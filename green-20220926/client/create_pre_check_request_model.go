@@ -46,13 +46,13 @@ type CreatePreCheckRequest struct {
 	//
 	// example:
 	//
-	// "{\\"test-bucket1\\":{\\"prefixFilterType\\":\\"include\\",\\"prefixFilters\\":[\\"test1\\"]},\\"test-bucket2\\":{\\"prefixFilterType\\":\\"exclude\\",\\"prefixFilters\\":[\\"test2\\"]}}"
+	// "{\"test-bucket1\":{\"prefixFilterType\":\"include\",\"prefixFilters\":[\"test1\"]},\"test-bucket2\":{\"prefixFilterType\":\"exclude\",\"prefixFilters\":[\"test2\"]}}"
 	BucketPrefixFilterConfig *string `json:"BucketPrefixFilterConfig,omitempty" xml:"BucketPrefixFilterConfig,omitempty"`
 	// The buckets.
 	//
 	// example:
 	//
-	// [{\\"Bucket\\":\\"bucket01-test\\",\\"Region\\":\\"cn-beijing\\"}]
+	// [{\"Bucket\":\"bucket01-test\",\"Region\":\"cn-beijing\"}]
 	Buckets *string `json:"Buckets,omitempty" xml:"Buckets,omitempty"`
 	// Specifies whether to deduplicate historical scan tasks.
 	//

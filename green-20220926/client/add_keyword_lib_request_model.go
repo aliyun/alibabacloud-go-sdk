@@ -30,7 +30,7 @@ type AddKeywordLibRequest struct {
 	//
 	// example:
 	//
-	// Keyword1\\nKeyword2
+	// Keyword1\nKeyword2
 	Keywords *string `json:"Keywords,omitempty" xml:"Keywords,omitempty"`
 	// The name of the keyword file.
 	//

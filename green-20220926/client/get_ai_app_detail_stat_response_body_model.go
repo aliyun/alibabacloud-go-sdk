@@ -60,7 +60,7 @@ type GetAiAppDetailStatResponseBody struct {
 	//
 	// 0.15
 	ModelCountDau *float32 `json:"ModelCountDau,omitempty" xml:"ModelCountDau,omitempty"`
-	// The request ID assigned by the backend to uniquely identify the request. You can use this ID to troubleshoot issues.
+	// The ID assigned by the backend to uniquely identify a request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -72,13 +72,13 @@ type GetAiAppDetailStatResponseBody struct {
 	//
 	// 1
 	RiskEventCount *int64 `json:"RiskEventCount,omitempty" xml:"RiskEventCount,omitempty"`
-	// The number of tokens consumed.
+	// The number of consumed tokens.
 	//
 	// example:
 	//
 	// 11000
 	TokenCount *int64 `json:"TokenCount,omitempty" xml:"TokenCount,omitempty"`
-	// The day-over-day comparison of the number of tokens consumed.
+	// The day-over-day comparison of the number of consumed tokens.
 	//
 	// example:
 	//

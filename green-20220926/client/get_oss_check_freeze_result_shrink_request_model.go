@@ -58,7 +58,7 @@ type GetOssCheckFreezeResultShrinkRequest struct {
 	//
 	// example:
 	//
-	// {\\"TaskId\\":\\"P_O3SI0I\\"}
+	// {\"TaskId\":\"P_O3SI0I\"}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The region ID.
 	//

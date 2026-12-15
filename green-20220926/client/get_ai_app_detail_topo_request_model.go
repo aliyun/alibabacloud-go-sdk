@@ -18,7 +18,7 @@ type iGetAiAppDetailTopoRequest interface {
 }
 
 type GetAiAppDetailTopoRequest struct {
-	// The ID of the AI application.
+	// The ID of the application, which is used to identify a specific AI application.
 	//
 	// This parameter is required.
 	//
@@ -87,13 +87,13 @@ type GetAiAppDetailTopoRequestTimeQuery struct {
 	//
 	// DAY
 	Dimension *string `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
-	// The end time. Format: YYYY-MM-DD HH:mm:ss.
+	// The end time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2025-07-28 17:04:08
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The start time. Format: YYYY-MM-DD HH:mm:ss.
+	// The start time. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

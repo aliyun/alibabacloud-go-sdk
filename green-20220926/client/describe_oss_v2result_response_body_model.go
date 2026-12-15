@@ -30,7 +30,7 @@ type DescribeOssV2ResultResponseBody struct {
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
 	// The data on the current page.
 	Items []*DescribeOssV2ResultResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *DescribeOssV2ResultResponseBody) Validate() error {
 }
 
 type DescribeOssV2ResultResponseBodyItems struct {
-	// The bucket.
+	// The OSS bucket.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type DescribeOssV2ResultResponseBodyItems struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The detection modality type.
+	// The modality type.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type DescribeOssV2ResultResponseBodyItems struct {
 	//
 	// ACL
 	FreezeType *string `json:"FreezeType,omitempty" xml:"FreezeType,omitempty"`
-	// The label details, which correspond to labels.
+	// The label details, which correspond to the labels.
 	LabelDetails []*DescribeOssV2ResultResponseBodyItemsLabelDetails `json:"LabelDetails,omitempty" xml:"LabelDetails,omitempty" type:"Repeated"`
 	// The label 2 details, which correspond to labels2.
 	LabelDetails2 []*DescribeOssV2ResultResponseBodyItemsLabelDetails2 `json:"LabelDetails2,omitempty" xml:"LabelDetails2,omitempty" type:"Repeated"`
@@ -177,7 +177,7 @@ type DescribeOssV2ResultResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Sample reviewer
+	// Sample moderator
 	ManualOperator *string `json:"ManualOperator,omitempty" xml:"ManualOperator,omitempty"`
 	// The MD5 hash of the file.
 	//
@@ -209,13 +209,13 @@ type DescribeOssV2ResultResponseBodyItems struct {
 	//
 	// low
 	RiskLevel0 *string `json:"RiskLevel0,omitempty" xml:"RiskLevel0,omitempty"`
-	// The audio and text risk levels.
+	// The audio and text risk level.
 	//
 	// example:
 	//
 	// none
 	RiskLevel2 *string `json:"RiskLevel2,omitempty" xml:"RiskLevel2,omitempty"`
-	// The result details.
+	// The scan result details.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type DescribeOssV2ResultResponseBodyItems struct {
 	//
 	// baselineCheck
 	ServiceCode *string `json:"ServiceCode,omitempty" xml:"ServiceCode,omitempty"`
-	// The automatic system freeze operation.
+	// The automatic freeze operation performed by the system.
 	//
 	// example:
 	//
@@ -243,7 +243,7 @@ type DescribeOssV2ResultResponseBodyItems struct {
 	//
 	// example:
 	//
-	// xx
+	// https://example.com/sample-image.jpg
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 

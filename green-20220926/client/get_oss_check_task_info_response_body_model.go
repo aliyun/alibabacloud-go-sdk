@@ -48,7 +48,7 @@ type GetOssCheckTaskInfoResponseBody struct {
 	//
 	// example:
 	//
-	// [{\\"Bucket\\":\\"aileshijie\\",\\"Region\\":\\"cn-hangzhou\\"}]
+	// [{\"Bucket\":\"aileshijie\",\"Region\":\"cn-hangzhou\"}]
 	Buckets *string `json:"Buckets,omitempty" xml:"Buckets,omitempty"`
 	// The configuration.
 	Config *GetOssCheckTaskInfoResponseBodyConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`

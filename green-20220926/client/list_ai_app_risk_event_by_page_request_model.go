@@ -52,7 +52,7 @@ type ListAiAppRiskEventByPageRequest struct {
 	//
 	// example:
 	//
-	// {\\"Lang\\":\\"zh\\"}
+	// {\"Lang\":\"zh\"}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
 	// The region ID.
 	//
