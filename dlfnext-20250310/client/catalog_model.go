@@ -36,51 +36,55 @@ type iCatalog interface {
 }
 
 type Catalog struct {
-	// The time when the catalog was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The user who created the catalog.
+	// The creator.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The ID of the catalog.
+	// The ID of the data catalog.
 	//
 	// example:
 	//
 	// clg-paimon-xxxx
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Whether the data catalog is shared.
+	// Indicates whether the data catalog is shared.
 	//
 	// example:
 	//
 	// false
 	IsShared *bool `json:"isShared,omitempty" xml:"isShared,omitempty"`
-	// The name of the catalog.
+	// The name of the data catalog.
 	//
 	// example:
 	//
 	// test_catalog
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The extension options.
+	// The extended options.
+	//
+	// example:
+	//
+	// {"comment":"Example catalog"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
-	// The catalog owner.
+	// The owner.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// Share ID.
+	// The share ID.
 	//
 	// example:
 	//
 	// share-xxxx
 	ShareId *string `json:"shareId,omitempty" xml:"shareId,omitempty"`
-	// The status of the catalog.
+	// The status.
 	//
 	// example:
 	//
@@ -102,19 +106,19 @@ type Catalog struct {
 	//
 	// STORAGE_RESTRICTED
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Type.
+	// The type.
 	//
 	// example:
 	//
 	// PAIMON
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The time when the catalog was last modified.
+	// The last update time.
 	//
 	// example:
 	//
 	// 1744970111419
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The user who last modified the catalog.
+	// The last updater.
 	//
 	// example:
 	//

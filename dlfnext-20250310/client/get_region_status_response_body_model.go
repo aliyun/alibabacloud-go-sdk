@@ -16,7 +16,7 @@ type iGetRegionStatusResponseBody interface {
 }
 
 type GetRegionStatusResponseBody struct {
-	// Indicates whether DLF\\"s service-linked role has been created.
+	// Indicates whether DLF\"s service-linked role has been created.
 	//
 	// example:
 	//

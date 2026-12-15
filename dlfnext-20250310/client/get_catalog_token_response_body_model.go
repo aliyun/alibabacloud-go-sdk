@@ -16,13 +16,29 @@ type iGetCatalogTokenResponseBody interface {
 }
 
 type GetCatalogTokenResponseBody struct {
-	// The token expiration time.
+	// The expiration time of the temporary access credentials.
 	//
 	// example:
 	//
 	// 1749160909000
 	ExpiresAtMillis *int64 `json:"expiresAtMillis,omitempty" xml:"expiresAtMillis,omitempty"`
-	// The token for the catalog.
+	// The temporary access credentials for the data catalog.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "fs.oss.accessKeyId": "STS.EXAMPLE_AK_ID",
+	//
+	//   "fs.oss.accessKeySecret": "EXAMPLE_AK_SECRET",
+	//
+	//   "fs.oss.securityToken": "EXAMPLE_STS_TOKEN",
+	//
+	//   "fs.oss.endpoint": "oss-cn-hangzhou-internal.aliyuncs.com",
+	//
+	//   "fs.oss.bucket.name": "example-bucket"
+	//
+	// }
 	Token map[string]*string `json:"token,omitempty" xml:"token,omitempty"`
 }
 

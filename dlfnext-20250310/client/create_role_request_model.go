@@ -18,19 +18,19 @@ type iCreateRoleRequest interface {
 }
 
 type CreateRoleRequest struct {
-	// The role description.
+	// The description of the role.
 	//
 	// example:
 	//
 	// role_description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The role display name.
+	// The display name of the role.
 	//
 	// example:
 	//
 	// role_display_name
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The role name.
+	// The name of the role.
 	//
 	// example:
 	//

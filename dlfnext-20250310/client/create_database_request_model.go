@@ -16,13 +16,17 @@ type iCreateDatabaseRequest interface {
 }
 
 type CreateDatabaseRequest struct {
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// database_name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The configuration options.
+	// The list of configuration parameters.
+	//
+	// example:
+	//
+	// {"comment":"Created by test"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
 }
 

@@ -16,13 +16,13 @@ type iListUsersResponseBody interface {
 }
 
 type ListUsersResponseBody struct {
-	// The pagination token used to retrieve the next page of results. A null value indicates that this is the last page of results.
+	// The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
 	//
 	// example:
 	//
 	// E8ABEB1C3DB893D16576269017992F57
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// The users.
+	// The list of user information.
 	Users []*User `json:"users,omitempty" xml:"users,omitempty" type:"Repeated"`
 }
 

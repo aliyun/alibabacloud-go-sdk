@@ -14,7 +14,7 @@ type iGetVpcConfigResponseBody interface {
 }
 
 type GetVpcConfigResponseBody struct {
-	// List of trusted VPCs.
+	// The list of trusted VPCs.
 	TrustedVpcs []*GetVpcConfigResponseBodyTrustedVpcs `json:"trustedVpcs,omitempty" xml:"trustedVpcs,omitempty" type:"Repeated"`
 }
 
@@ -49,15 +49,19 @@ func (s *GetVpcConfigResponseBody) Validate() error {
 }
 
 type GetVpcConfigResponseBodyTrustedVpcs struct {
-	// The time when the VPC was created, in UNIX timestamp milliseconds.
+	// The creation time, in milliseconds since the UNIX epoch.
 	//
 	// example:
 	//
 	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// List of configuration items.
+	// The list of configuration items.
+	//
+	// example:
+	//
+	// {"key1":"value1","key2":"value2"}
 	ExtendedOptions map[string]*string `json:"extendedOptions,omitempty" xml:"extendedOptions,omitempty"`
-	// The ID of the VPC.
+	// The VPC ID.
 	//
 	// example:
 	//

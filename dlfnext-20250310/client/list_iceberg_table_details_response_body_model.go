@@ -16,13 +16,13 @@ type iListIcebergTableDetailsResponseBody interface {
 }
 
 type ListIcebergTableDetailsResponseBody struct {
-	// The token to retrieve the next page of results. If this parameter is null, all results have been returned.
+	// The pagination token used to retrieve the next page of data. A null value indicates that the current query has reached the last page of results.
 	//
 	// example:
 	//
 	// ""
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// A list of data tables.
+	// The list of tables.
 	TableDetails []*IcebergTable `json:"tableDetails,omitempty" xml:"tableDetails,omitempty" type:"Repeated"`
 }
 

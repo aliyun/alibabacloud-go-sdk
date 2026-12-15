@@ -18,19 +18,19 @@ type iBatchRevokePermissionsResponseBody interface {
 }
 
 type BatchRevokePermissionsResponseBody struct {
-	// - If success is false, a business error message is returned.
+	// - If success is false, the business error message is returned.
 	//
 	// - If success is true, an empty value is returned.
 	//
 	// example:
 	//
-	// 空
+	// Empty
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The results of permissions that failed to be revoked in batches.
+	// The results of failed batch authorization revocations.
 	FailurePermissions []*FailurePermission `json:"failurePermissions,omitempty" xml:"failurePermissions,omitempty" type:"Repeated"`
-	// Indicates whether the API call is successful. Valid values:
+	// Indicates whether the API call was successful. Valid values:
 	//
-	// - true: The API call is successful.
+	// - true: The API call was successful.
 	//
 	// - false: The API call failed.
 	//

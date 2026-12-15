@@ -16,13 +16,13 @@ type iListViewDetailsResponseBody interface {
 }
 
 type ListViewDetailsResponseBody struct {
-	// The token for the next page of results. If null is returned, all results have been retrieved.
+	// The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
 	//
 	// example:
 	//
 	// “”
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// A list of views.
+	// The list of views.
 	ViewDetails []*View `json:"viewDetails,omitempty" xml:"viewDetails,omitempty" type:"Repeated"`
 }
 

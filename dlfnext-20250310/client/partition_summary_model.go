@@ -44,19 +44,19 @@ type iPartitionSummary interface {
 }
 
 type PartitionSummary struct {
-	// The partition creation time.
+	// The creation time of the partition.
 	//
 	// example:
 	//
 	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
 	// default
 	DatabaseName *string `json:"databaseName,omitempty" xml:"databaseName,omitempty"`
-	// The last data access time.
+	// The time when the data was last accessed.
 	//
 	// example:
 	//
@@ -68,15 +68,19 @@ type PartitionSummary struct {
 	//
 	// acs:ram::[accountId]:root
 	LastRequester *string `json:"lastRequester,omitempty" xml:"lastRequester,omitempty"`
-	// The partition name.
+	// The name of the partition.
 	//
 	// example:
 	//
 	// hh=18
 	PartitionName *string `json:"partitionName,omitempty" xml:"partitionName,omitempty"`
 	// The storage action parameters.
+	//
+	// example:
+	//
+	// {"storage-lifecycle.restore-state.duration-day":"1"}
 	StorageActionParams map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
-	// The storage class transition time.
+	// The time when the storage class was changed.
 	//
 	// example:
 	//
@@ -88,7 +92,7 @@ type PartitionSummary struct {
 	//
 	// STANDARD
 	StorageClass *string `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// example:
 	//

@@ -50,7 +50,7 @@ type Receiver struct {
 	//
 	// receiver_name
 	ReceiverName *string `json:"receiverName,omitempty" xml:"receiverName,omitempty"`
-	// The receiver\\"s account ID.
+	// The receiver\"s account ID.
 	//
 	// example:
 	//

@@ -32,13 +32,13 @@ type IcebergPartitionField struct {
 	//
 	// ts_day
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The source ID.
+	// The ID of the corresponding column.
 	//
 	// example:
 	//
 	// 0
 	SourceId *int64 `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The transformation rule.
+	// The transform rule.
 	//
 	// example:
 	//

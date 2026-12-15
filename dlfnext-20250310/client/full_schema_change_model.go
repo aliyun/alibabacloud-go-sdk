@@ -62,7 +62,7 @@ type FullSchemaChange struct {
 	//
 	// example:
 	//
-	// \\"true\\"
+	// \"true\"
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
 	// The column to move. This parameter is required when `action` is `AddColumn` or `UpdateColumnPosition`.
 	Move *Move `json:"move,omitempty" xml:"move,omitempty"`
@@ -90,7 +90,7 @@ type FullSchemaChange struct {
 	//
 	// example:
 	//
-	// \\"manifest.delete-file-drop-stats\\"
+	// \"manifest.delete-file-drop-stats\"
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 

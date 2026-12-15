@@ -29,10 +29,14 @@ type iPartition interface {
 	GetSpec() map[string]interface{}
 	SetStorageAction(v string) *Partition
 	GetStorageAction() *string
+	SetStorageActionParams(v map[string]*string) *Partition
+	GetStorageActionParams() map[string]*string
 	SetStorageActionTimestamp(v int64) *Partition
 	GetStorageActionTimestamp() *int64
 	SetStorageClass(v string) *Partition
 	GetStorageClass() *string
+	SetStorageRefreshStatus(v string) *Partition
+	GetStorageRefreshStatus() *string
 	SetTotalBuckets(v int32) *Partition
 	GetTotalBuckets() *int32
 	SetUpdatedAt(v int64) *Partition
@@ -54,7 +58,7 @@ type Partition struct {
 	//
 	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// Indicates whether the tagging is complete.
+	// Indicates whether the marking is completed.
 	//
 	// example:
 	//
@@ -72,13 +76,17 @@ type Partition struct {
 	//
 	// 1
 	FileSizeInBytes *int64 `json:"fileSizeInBytes,omitempty" xml:"fileSizeInBytes,omitempty"`
-	// The creation time of the latest file.
+	// The latest file creation time.
 	//
 	// example:
 	//
 	// 1741701564261
 	LastFileCreationTime *int64 `json:"lastFileCreationTime,omitempty" xml:"lastFileCreationTime,omitempty"`
-	// The extension options.
+	// The extended options.
+	//
+	// example:
+	//
+	// {}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
 	// The number of records.
 	//
@@ -86,30 +94,42 @@ type Partition struct {
 	//
 	// 1
 	RecordCount *int64 `json:"recordCount,omitempty" xml:"recordCount,omitempty"`
-	// The key-value pairs of the partition values.
+	// The key-value pairs of partition values.
 	//
 	// example:
 	//
 	// {"year":"2025"}
 	Spec map[string]interface{} `json:"spec,omitempty" xml:"spec,omitempty"`
-	// The storage type conversion status.
+	// The storage class transition status.
 	//
 	// example:
 	//
 	// COMPLETE
 	StorageAction *string `json:"storageAction,omitempty" xml:"storageAction,omitempty"`
-	// The storage type conversion time.
+	// The storage action parameters.
+	//
+	// example:
+	//
+	// {"storage-lifecycle.restore-state.duration-day":"1"}
+	StorageActionParams map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
+	// The storage class transition time.
 	//
 	// example:
 	//
 	// 1758189669915
 	StorageActionTimestamp *int64 `json:"storageActionTimestamp,omitempty" xml:"storageActionTimestamp,omitempty"`
-	// The storage type.
+	// The storage class.
 	//
 	// example:
 	//
 	// STANDARD
 	StorageClass *string `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
+	// The storage class refresh status.
+	//
+	// example:
+	//
+	// CONFIRMED
+	StorageRefreshStatus *string `json:"storageRefreshStatus,omitempty" xml:"storageRefreshStatus,omitempty"`
 	// The total number of buckets.
 	//
 	// example:
@@ -178,12 +198,20 @@ func (s *Partition) GetStorageAction() *string {
 	return s.StorageAction
 }
 
+func (s *Partition) GetStorageActionParams() map[string]*string {
+	return s.StorageActionParams
+}
+
 func (s *Partition) GetStorageActionTimestamp() *int64 {
 	return s.StorageActionTimestamp
 }
 
 func (s *Partition) GetStorageClass() *string {
 	return s.StorageClass
+}
+
+func (s *Partition) GetStorageRefreshStatus() *string {
+	return s.StorageRefreshStatus
 }
 
 func (s *Partition) GetTotalBuckets() *int32 {
@@ -248,6 +276,11 @@ func (s *Partition) SetStorageAction(v string) *Partition {
 	return s
 }
 
+func (s *Partition) SetStorageActionParams(v map[string]*string) *Partition {
+	s.StorageActionParams = v
+	return s
+}
+
 func (s *Partition) SetStorageActionTimestamp(v int64) *Partition {
 	s.StorageActionTimestamp = &v
 	return s
@@ -255,6 +288,11 @@ func (s *Partition) SetStorageActionTimestamp(v int64) *Partition {
 
 func (s *Partition) SetStorageClass(v string) *Partition {
 	s.StorageClass = &v
+	return s
+}
+
+func (s *Partition) SetStorageRefreshStatus(v string) *Partition {
+	s.StorageRefreshStatus = &v
 	return s
 }
 

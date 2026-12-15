@@ -40,93 +40,97 @@ type iCacheCluster interface {
 }
 
 type CacheCluster struct {
-	// Cluster ID
+	// The cluster ID.
 	//
 	// example:
 	//
 	// dc-wqewqr*****
 	ClusterId *string `json:"clusterId,omitempty" xml:"clusterId,omitempty"`
-	// Cluster name
+	// The cluster name.
 	//
 	// example:
 	//
 	// cluster_name
 	ClusterName *string `json:"clusterName,omitempty" xml:"clusterName,omitempty"`
-	// Creation time
+	// The creation time.
 	//
 	// example:
 	//
 	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// Creator name
+	// The name of the creator.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// Version of the deployed instance
+	// The deployed instance version.
 	//
 	// example:
 	//
 	// 1.0.0
 	DeployInstanceVersion *string `json:"deployInstanceVersion,omitempty" xml:"deployInstanceVersion,omitempty"`
-	// Deployed options version
+	// The deployed options version.
 	//
 	// example:
 	//
-	// 1.0.0
+	// 1
 	DeployOptionsVersion *int64 `json:"deployOptionsVersion,omitempty" xml:"deployOptionsVersion,omitempty"`
-	// Milvus Version
+	// The instance version.
 	//
 	// example:
 	//
 	// 1.0.0
 	InstanceVersion *string `json:"instanceVersion,omitempty" xml:"instanceVersion,omitempty"`
-	// Cache cluster configuration
-	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
-	// Options version
+	// The cache cluster configuration.
 	//
 	// example:
 	//
-	// 1.0.0
+	// {"worker.replicas":"2"}
+	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
+	// The options version.
+	//
+	// example:
+	//
+	// 1
 	OptionsVersion *int64 `json:"optionsVersion,omitempty" xml:"optionsVersion,omitempty"`
-	// Cache cluster status. Valid values:
+	// The cache cluster status. Valid values:
 	//
-	// ● NEW: Newly created and not started.
+	// - NEW: The cluster is created but not started.
 	//
-	// ● STARTING: Starting.
+	// - STARTING: The cluster is starting.
 	//
-	// ● START_FAILED: Start failed.
+	// - START_FAILED: The cluster failed to start.
 	//
-	// ● RUNNING: Running.
+	// - RUNNING: The cluster is running.
 	//
-	// ● PENDING_RESTART: Pending restart.
+	// - PENDING_RESTART: The cluster is pending a restart.
 	//
-	// ● PENDING_TERMINATE: Pending termination.
+	// - PENDING_TERMINATE: The cluster is pending termination.
 	//
-	// ● TERMINATING: Terminating.
+	// - TERMINATING: The cluster is being terminated.
 	//
-	// ● TERMINATE_FAILED: Termination failed.
+	// - TERMINATE_FAILED: The cluster failed to terminate.
 	//
-	// ● TERMINATED: Terminated.
+	// - TERMINATED: The cluster is terminated.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Update time
+	// The update time.
 	//
 	// example:
 	//
 	// 1764555848748
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// Updater name
+	// The name of the updater.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
 	UpdatedBy *string `json:"updatedBy,omitempty" xml:"updatedBy,omitempty"`
-	// vSwitch list
+	// The list of vSwitches.
 	VSwitches []*CacheClusterVSwitches `json:"vSwitches,omitempty" xml:"vSwitches,omitempty" type:"Repeated"`
 	// VPC ID
 	//
@@ -284,13 +288,13 @@ func (s *CacheCluster) Validate() error {
 }
 
 type CacheClusterVSwitches struct {
-	// vSwitch ID
+	// The vSwitch ID.
 	//
 	// example:
 	//
 	// vsw-bp1thxw8sgypzj2j*****
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// Instance zone
+	// The zone of the instance.
 	//
 	// example:
 	//

@@ -30,13 +30,13 @@ type iNamespace interface {
 }
 
 type Namespace struct {
-	// The creation time, represented as a UNIX timestamp in milliseconds.
+	// The creation time, specified as a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1741266704867
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The user who created the namespace.
+	// The creator.
 	//
 	// example:
 	//
@@ -48,19 +48,23 @@ type Namespace struct {
 	//
 	// namespace_id
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The storage path of the namespace.
+	// The namespace storage path.
 	//
 	// example:
 	//
 	// oss://example-bucket/example-namespace/
 	Location *string `json:"location,omitempty" xml:"location,omitempty"`
-	// The name of the namespace.
+	// The namespace name.
 	//
 	// example:
 	//
 	// default
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The extension options for the namespace.
+	// The namespace extension options.
+	//
+	// example:
+	//
+	// {"owner":"root"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
 	// The namespace owner.
 	//
@@ -68,13 +72,13 @@ type Namespace struct {
 	//
 	// acs:ram:1234567:root
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The update time, represented as a UNIX timestamp in milliseconds.
+	// The update time, specified as a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1741266704867
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The user who updated the namespace.
+	// The updater.
 	//
 	// example:
 	//

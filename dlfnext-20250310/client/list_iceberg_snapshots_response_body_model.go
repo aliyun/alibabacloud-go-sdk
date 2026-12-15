@@ -16,7 +16,7 @@ type iListIcebergSnapshotsResponseBody interface {
 }
 
 type ListIcebergSnapshotsResponseBody struct {
-	// The pagination token for the next page of results. If this parameter is null, all results have been returned.
+	// The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.
 	//
 	// example:
 	//

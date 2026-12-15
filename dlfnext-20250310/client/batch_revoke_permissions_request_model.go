@@ -14,7 +14,7 @@ type iBatchRevokePermissionsRequest interface {
 }
 
 type BatchRevokePermissionsRequest struct {
-	// The list of permissions to be revoked.
+	// The list of authorizations to revoke.
 	Permissions []*Permission `json:"permissions,omitempty" xml:"permissions,omitempty" type:"Repeated"`
 }
 

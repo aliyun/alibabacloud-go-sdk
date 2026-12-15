@@ -14,7 +14,7 @@ type iGetTableSummaryRequest interface {
 }
 
 type GetTableSummaryRequest struct {
-	// The date of the storage overview, in the YYYY-MM-DD format.
+	// The date of the storage overview, in YYYY-MM-DD format.
 	//
 	// example:
 	//

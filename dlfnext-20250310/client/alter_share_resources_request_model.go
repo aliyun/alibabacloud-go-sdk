@@ -16,13 +16,13 @@ type iAlterShareResourcesRequest interface {
 }
 
 type AlterShareResourcesRequest struct {
-	// The ID of the catalog.
+	// The data catalog ID.
 	//
 	// example:
 	//
 	// clg-paimon-xxxx
 	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
-	// The shared resources.
+	// The list of shared resources.
 	ShareResourceList []*ShareResource `json:"shareResourceList,omitempty" xml:"shareResourceList,omitempty" type:"Repeated"`
 }
 

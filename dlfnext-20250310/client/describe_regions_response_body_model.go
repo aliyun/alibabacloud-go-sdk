@@ -14,7 +14,7 @@ type iDescribeRegionsResponseBody interface {
 }
 
 type DescribeRegionsResponseBody struct {
-	// The regions.
+	// The list of regions.
 	Regions []*DescribeRegionsResponseBodyRegions `json:"regions,omitempty" xml:"regions,omitempty" type:"Repeated"`
 }
 
@@ -53,9 +53,9 @@ type DescribeRegionsResponseBodyRegions struct {
 	//
 	// example:
 	//
-	// 华东 1
+	// East China 1
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The region ID.
+	// The name.
 	//
 	// example:
 	//
@@ -65,7 +65,7 @@ type DescribeRegionsResponseBodyRegions struct {
 	//
 	// example:
 	//
-	// 华东1（杭州）
+	// China (Hangzhou)
 	ShowName *string `json:"showName,omitempty" xml:"showName,omitempty"`
 	// The type.
 	//

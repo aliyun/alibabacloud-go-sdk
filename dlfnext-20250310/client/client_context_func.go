@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Updates a catalog.
+// Updates the data catalog.
 //
 // @param request - AlterCatalogRequest
 //
@@ -111,7 +111,7 @@ func (client *Client) AlterDatabaseWithContext(ctx context.Context, catalogId *s
 
 // Summary:
 //
-// Updates a sink.
+// Updates a receiver.
 //
 // @param request - AlterReceiverRequest
 //
@@ -217,7 +217,7 @@ func (client *Client) AlterShareWithContext(ctx context.Context, share *string, 
 
 // Summary:
 //
-// Updates the receivers of a share.
+// Updates the receivers in a share.
 //
 // @param request - AlterShareReceiversRequest
 //
@@ -319,7 +319,7 @@ func (client *Client) AlterShareResourcesWithContext(ctx context.Context, share 
 
 // Summary:
 //
-// Updates a table.
+// Updates table information in the data lake by name.
 //
 // @param request - AlterTableRequest
 //
@@ -460,7 +460,7 @@ func (client *Client) BatchGrantPermissionsWithContext(ctx context.Context, cata
 
 // Summary:
 //
-// Revokes permissions in batches.
+// Revokes authorizations in batches.
 //
 // @param request - BatchRevokePermissionsRequest
 //
@@ -621,7 +621,7 @@ func (client *Client) CreateDatabaseWithContext(ctx context.Context, catalogId *
 
 // Summary:
 //
-// Creates a receiver.
+// Creates a recipient.
 //
 // @param request - CreateReceiverRequest
 //
@@ -676,7 +676,7 @@ func (client *Client) CreateReceiverWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Creates a DLF role.
+// Creates a role.
 //
 // @param request - CreateRoleRequest
 //
@@ -786,7 +786,7 @@ func (client *Client) CreateShareWithContext(ctx context.Context, request *Creat
 
 // Summary:
 //
-// Creates a table.
+// Creates a data table in a data lake.
 //
 // @param request - CreateTableRequest
 //
@@ -837,7 +837,7 @@ func (client *Client) CreateTableWithContext(ctx context.Context, catalogId *str
 
 // Summary:
 //
-// Deletes a DLF role.
+// Deletes a role.
 //
 // @param request - DeleteRoleRequest
 //
@@ -884,7 +884,7 @@ func (client *Client) DeleteRoleWithContext(ctx context.Context, request *Delete
 
 // Summary:
 //
-// Retrieves the regions where DLF is activated.
+// Queries the regions where DLF is activated.
 //
 // @param headers - map
 //
@@ -917,7 +917,7 @@ func (client *Client) DescribeRegionsWithContext(ctx context.Context, headers ma
 
 // Summary:
 //
-// Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+// Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
 //
 // @param headers - map
 //
@@ -950,7 +950,7 @@ func (client *Client) DropCatalogWithContext(ctx context.Context, catalog *strin
 
 // Summary:
 //
-// Drops a database.
+// Deletes a database in a data lake.
 //
 // @param headers - map
 //
@@ -983,7 +983,7 @@ func (client *Client) DropDatabaseWithContext(ctx context.Context, catalogId *st
 
 // Summary:
 //
-// Removes a receiver.
+// Deletes a recipient.
 //
 // @param headers - map
 //
@@ -1049,7 +1049,7 @@ func (client *Client) DropShareWithContext(ctx context.Context, share *string, h
 
 // Summary:
 //
-// Drops a table.
+// Deletes a table in a data lake.
 //
 // @param headers - map
 //
@@ -1082,7 +1082,48 @@ func (client *Client) DropTableWithContext(ctx context.Context, catalogId *strin
 
 // Summary:
 //
-// Retrieves the details of a catalog.
+// Retrieves the tenant access control settings.
+//
+// @param request - GetAccessControlSettingsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccessControlSettingsResponse
+func (client *Client) GetAccessControlSettingsWithContext(ctx context.Context, request *GetAccessControlSettingsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAccessControlSettingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAccessControlSettings"),
+		Version:     dara.String("2025-03-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/dlf/v1/auth/access-control-settings"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAccessControlSettingsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of the data catalog.
 //
 // @param headers - map
 //
@@ -1115,7 +1156,7 @@ func (client *Client) GetCatalogWithContext(ctx context.Context, catalog *string
 
 // Summary:
 //
-// Retrieves the details of a catalog.
+// Retrieves the details of a data catalog.
 //
 // @param headers - map
 //
@@ -1240,7 +1281,7 @@ func (client *Client) GetCatalogSummaryWithContext(ctx context.Context, catalogI
 
 // Summary:
 //
-// Retrieves the storage overview trends of the data catalog.
+// Retrieves the storage overview trends of a data catalog.
 //
 // @param request - GetCatalogSummaryTrendRequest
 //
@@ -1291,7 +1332,7 @@ func (client *Client) GetCatalogSummaryTrendWithContext(ctx context.Context, cat
 
 // Summary:
 //
-// Obtains a temporary access credential (token) for a catalog.
+// Obtains temporary access credentials for a data lake catalog.
 //
 // @param headers - map
 //
@@ -1404,7 +1445,7 @@ func (client *Client) GetDatabaseSummaryWithContext(ctx context.Context, catalog
 
 // Summary:
 //
-// Queries an Iceberg database.
+// Queries the Iceberg database.
 //
 // @param headers - map
 //
@@ -1624,7 +1665,7 @@ func (client *Client) GetRoleWithContext(ctx context.Context, request *GetRoleRe
 
 // Summary:
 //
-// Retrieves the details of a share.
+// Retrieves a share.
 //
 // @param headers - map
 //
@@ -1657,7 +1698,7 @@ func (client *Client) GetShareWithContext(ctx context.Context, share *string, he
 
 // Summary:
 //
-// Retrieves the details of a table in a data lake.
+// Retrieves the details of a data table in a data lake.
 //
 // @param headers - map
 //
@@ -1690,7 +1731,7 @@ func (client *Client) GetTableWithContext(ctx context.Context, catalogId *string
 
 // Summary:
 //
-// Retrieves the compaction details of a table.
+// Queries the compaction details of a table.
 //
 // @param headers - map
 //
@@ -1723,7 +1764,7 @@ func (client *Client) GetTableCompactionWithContext(ctx context.Context, catalog
 
 // Summary:
 //
-// Queries a table snapshot.
+// Retrieves a table snapshot.
 //
 // @param headers - map
 //
@@ -1803,7 +1844,7 @@ func (client *Client) GetTableSummaryWithContext(ctx context.Context, catalogId 
 
 // Summary:
 //
-// Obtains a temporary access credential for a data lake table.
+// Obtains temporary access credentials for a data lake table.
 //
 // @param request - GetTableTokenRequest
 //
@@ -1897,7 +1938,7 @@ func (client *Client) GetUserWithContext(ctx context.Context, request *GetUserRe
 
 // Summary:
 //
-// Obtain the VPC configuration.
+// Retrieves the VPC configuration.
 //
 // @param headers - map
 //
@@ -1930,7 +1971,7 @@ func (client *Client) GetVpcConfigWithContext(ctx context.Context, headers map[s
 
 // Summary:
 //
-// Grants a role to one or more users.
+// Grants role permissions to users in batches.
 //
 // @param request - GrantRoleToUsersRequest
 //
@@ -1981,7 +2022,7 @@ func (client *Client) GrantRoleToUsersWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the list of catalogs.
+// Lists data catalogs.
 //
 // @param request - ListCatalogsRequest
 //
@@ -2036,11 +2077,11 @@ func (client *Client) ListCatalogsWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries the list of databases in the data lake by using a paged query with paging.
+// Performs a paged query to retrieve the list of databases in the data lake by using paging.
 //
 // Description:
 //
-// This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+// This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
 //
 // @param request - ListDatabaseDetailsRequest
 //
@@ -2099,7 +2140,7 @@ func (client *Client) ListDatabaseDetailsWithContext(ctx context.Context, catalo
 
 // Summary:
 //
-// Retrieves databases.
+// Lists databases.
 //
 // @param request - ListDatabasesRequest
 //
@@ -2209,7 +2250,7 @@ func (client *Client) ListFunctionsWithContext(ctx context.Context, catalogId *s
 
 // Summary:
 //
-// Lists Iceberg namespaces.
+// Queries the list of Iceberg databases.
 //
 // @param request - ListIcebergNamespaceDetailsRequest
 //
@@ -2315,7 +2356,7 @@ func (client *Client) ListIcebergSnapshotsWithContext(ctx context.Context, catal
 
 // Summary:
 //
-// Lists the details of Iceberg tables.
+// Queries the details of Iceberg tables.
 //
 // @param request - ListIcebergTableDetailsRequest
 //
@@ -2425,7 +2466,7 @@ func (client *Client) ListPartitionSummariesWithContext(ctx context.Context, cat
 
 // Summary:
 //
-// Lists the partitions of a data table.
+// Retrieves the list of partitions for a data table.
 //
 // @param request - ListPartitionsRequest
 //
@@ -2480,7 +2521,7 @@ func (client *Client) ListPartitionsWithContext(ctx context.Context, catalogId *
 
 // Summary:
 //
-// Retrieves a list of partitions by their names.
+// Retrieves a list of partitions by name.
 //
 // @param request - ListPartitionsByNamesRequest
 //
@@ -2527,7 +2568,7 @@ func (client *Client) ListPartitionsByNamesWithContext(ctx context.Context, cata
 
 // Summary:
 //
-// Retrieves the permission information of a specified resource or a specified principal.
+// Retrieves the permissions for a specified resource or principal.
 //
 // @param request - ListPermissionsRequest
 //
@@ -2602,7 +2643,7 @@ func (client *Client) ListPermissionsWithContext(ctx context.Context, catalogId 
 
 // Summary:
 //
-// Retrieves shares.
+// Retrieves a list of provided shares.
 //
 // @param request - ListProvidedSharesRequest
 //
@@ -2653,7 +2694,7 @@ func (client *Client) ListProvidedSharesWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Retrieves received shares.
+// Retrieves the list of accepted shares.
 //
 // @param request - ListReceivedSharesRequest
 //
@@ -2704,7 +2745,7 @@ func (client *Client) ListReceivedSharesWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries a list of receivers.
+// Retrieves a list of recipients.
 //
 // @param request - ListReceiversRequest
 //
@@ -2759,7 +2800,7 @@ func (client *Client) ListReceiversWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Retrieves the users for a role.
+// Retrieves the list of users for a role.
 //
 // @param request - ListRoleUsersRequest
 //
@@ -2814,7 +2855,7 @@ func (client *Client) ListRoleUsersWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Retrieves roles.
+// Retrieves a list of roles.
 //
 // @param request - ListRolesRequest
 //
@@ -2869,7 +2910,7 @@ func (client *Client) ListRolesWithContext(ctx context.Context, request *ListRol
 
 // Summary:
 //
-// Gets the receivers of a share.
+// Retrieves the list of receivers in a share.
 //
 // @param request - ListShareReceiversRequest
 //
@@ -2920,7 +2961,7 @@ func (client *Client) ListShareReceiversWithContext(ctx context.Context, share *
 
 // Summary:
 //
-// Retrieves shared resources.
+// Retrieves a list of shared resources.
 //
 // @param request - ListShareResourcesRequest
 //
@@ -2971,7 +3012,7 @@ func (client *Client) ListShareResourcesWithContext(ctx context.Context, share *
 
 // Summary:
 //
-// Returns a list of table snapshots.
+// Lists the snapshots of a table.
 //
 // @param request - ListSnapshotsRequest
 //
@@ -3022,7 +3063,7 @@ func (client *Client) ListSnapshotsWithContext(ctx context.Context, catalogId *s
 
 // Summary:
 //
-// Queries the details of tables.
+// Retrieves a list of table details.
 //
 // @param request - ListTableDetailsRequest
 //
@@ -3085,7 +3126,7 @@ func (client *Client) ListTableDetailsWithContext(ctx context.Context, catalogId
 
 // Summary:
 //
-// Retrieves a list of tables.
+// Retrieves a list of tables in the data lake.
 //
 // @param request - ListTablesRequest
 //
@@ -3140,7 +3181,7 @@ func (client *Client) ListTablesWithContext(ctx context.Context, catalogId *stri
 
 // Summary:
 //
-// Retrieves the roles assigned to a user.
+// Retrieves a list of user roles.
 //
 // @param request - ListUserRolesRequest
 //
@@ -3254,7 +3295,7 @@ func (client *Client) ListUsersWithContext(ctx context.Context, request *ListUse
 
 // Summary:
 //
-// Lists the details of one or more views.
+// Retrieves a list of view details.
 //
 // @param request - ListViewDetailsRequest
 //
@@ -3309,7 +3350,7 @@ func (client *Client) ListViewDetailsWithContext(ctx context.Context, catalogId 
 
 // Summary:
 //
-// Returns the names of views.
+// Retrieves the list of view names.
 //
 // @param request - ListViewsRequest
 //
@@ -3397,7 +3438,7 @@ func (client *Client) RefreshUserSyncWithContext(ctx context.Context, headers ma
 
 // Summary:
 //
-// Revokes a role from one or more users.
+// Removes multiple users from a role.
 //
 // @param request - RevokeRoleFromUsersRequest
 //
@@ -3660,7 +3701,54 @@ func (client *Client) UntagResourcesWithContext(ctx context.Context, tmpReq *Unt
 
 // Summary:
 //
-// Updates a DLF role.
+// Updates the tenant access control settings.
+//
+// @param request - UpdateAccessControlSettingsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAccessControlSettingsResponse
+func (client *Client) UpdateAccessControlSettingsWithContext(ctx context.Context, request *UpdateAccessControlSettingsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAccessControlSettingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CatalogVisibilityEnabled) {
+		body["catalogVisibilityEnabled"] = request.CatalogVisibilityEnabled
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAccessControlSettings"),
+		Version:     dara.String("2025-03-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/dlf/v1/auth/access-control-settings"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("none"),
+	}
+	_result = &UpdateAccessControlSettingsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a role.
 //
 // @param request - UpdateRoleRequest
 //
@@ -3715,7 +3803,7 @@ func (client *Client) UpdateRoleWithContext(ctx context.Context, request *Update
 
 // Summary:
 //
-// Updates the users for a role.
+// Updates role users.
 //
 // @param request - UpdateRoleUsersRequest
 //

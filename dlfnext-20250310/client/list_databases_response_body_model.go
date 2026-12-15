@@ -16,9 +16,9 @@ type iListDatabasesResponseBody interface {
 }
 
 type ListDatabasesResponseBody struct {
-	// The databases.
+	// The list of databases.
 	Databases []*string `json:"databases,omitempty" xml:"databases,omitempty" type:"Repeated"`
-	// The token for the next page of results. A null value indicates that this is the last page.
+	// The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
 	//
 	// example:
 	//

@@ -16,9 +16,13 @@ type iAlterCatalogRequest interface {
 }
 
 type AlterCatalogRequest struct {
-	// The items to delete.
+	// The list of removals.
 	Removals []*string `json:"removals,omitempty" xml:"removals,omitempty" type:"Repeated"`
-	// The items to update.
+	// The list of updates.
+	//
+	// example:
+	//
+	// {"comment":"Updated catalog comment"}
 	Updates map[string]*string `json:"updates,omitempty" xml:"updates,omitempty"`
 }
 

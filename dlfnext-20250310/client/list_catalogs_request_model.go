@@ -24,13 +24,13 @@ type ListCatalogsRequest struct {
 	//
 	// mi
 	CatalogNamePattern *string `json:"catalogNamePattern,omitempty" xml:"catalogNamePattern,omitempty"`
-	// The maximum number of records to retrieve at a time.
+	// The maximum number of records to return in a single request.
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\\"\\").
+	// The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//

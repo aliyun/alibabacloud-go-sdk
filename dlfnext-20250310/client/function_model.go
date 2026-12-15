@@ -57,6 +57,20 @@ type Function struct {
 	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
 	// The function metadata definitions.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "star_rocks": {
+	//
+	//     "type": "sql",
+	//
+	//     "definition": "x 	- y"
+	//
+	//   }
+	//
+	// }
 	Definitions map[string]*FunctionDefinition `json:"definitions,omitempty" xml:"definitions,omitempty"`
 	// Specifies whether the same input always returns the same output.
 	//
@@ -70,7 +84,7 @@ type Function struct {
 	//
 	// db-xxxx
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The field input parameters.
+	// The input parameters.
 	InputParams []*DataField `json:"inputParams,omitempty" xml:"inputParams,omitempty" type:"Repeated"`
 	// The function name.
 	//
@@ -79,6 +93,10 @@ type Function struct {
 	// name
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The extension options.
+	//
+	// example:
+	//
+	// {"version":"1.0"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
 	// The owner.
 	//

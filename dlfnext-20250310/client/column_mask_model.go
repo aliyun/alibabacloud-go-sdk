@@ -20,7 +20,7 @@ type ColumnMask struct {
 	//
 	// example:
 	//
-	// CONCAT(\\"***-**-****\\")
+	// CONCAT(\"***-**-****\")
 	Expression *string `json:"expression,omitempty" xml:"expression,omitempty"`
 	// The column masking transform method.
 	//

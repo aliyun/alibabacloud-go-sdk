@@ -16,9 +16,9 @@ type iListIcebergNamespaceDetailsResponseBody interface {
 }
 
 type ListIcebergNamespaceDetailsResponseBody struct {
-	// The namespaces.
+	// The list of namespaces.
 	NamespaceDetails []*Namespace `json:"namespaceDetails,omitempty" xml:"namespaceDetails,omitempty" type:"Repeated"`
-	// The token for the next page of results. If this parameter is not returned, all results have been retrieved.
+	// The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
 	//
 	// example:
 	//

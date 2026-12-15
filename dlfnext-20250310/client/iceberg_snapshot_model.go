@@ -81,6 +81,10 @@ type IcebergSnapshot struct {
 	// 1
 	SequenceNumber *int64 `json:"sequenceNumber,omitempty" xml:"sequenceNumber,omitempty"`
 	// The summary.
+	//
+	// example:
+	//
+	// {"operation":"append","total-records":"3"}
 	Summary map[string]*string `json:"summary,omitempty" xml:"summary,omitempty"`
 	// The timestamp.
 	//

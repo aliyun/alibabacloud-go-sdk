@@ -46,33 +46,37 @@ type Database struct {
 	//
 	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The UUID of the database.
+	// The database UUID.
 	//
 	// example:
 	//
 	// 1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The storage path of the database.
+	// The database storage path.
 	//
 	// example:
 	//
 	// oss://clg-paimon-xxx/db-xxx
 	Location *string `json:"location,omitempty" xml:"location,omitempty"`
-	// The name of the database.
+	// The database name.
 	//
 	// example:
 	//
 	// test_database
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The extension options.
+	// The extended options.
+	//
+	// example:
+	//
+	// {"comment":"Created by test"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
-	// The owner of the database.
+	// The database owner.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The status of the database.
+	// The database status.
 	//
 	// example:
 	//

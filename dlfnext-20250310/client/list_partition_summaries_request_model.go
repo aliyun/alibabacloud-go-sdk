@@ -18,13 +18,13 @@ type iListPartitionSummariesRequest interface {
 }
 
 type ListPartitionSummariesRequest struct {
-	// The number of entries per page.
+	// The maximum number of results per page.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token used to retrieve the next page of data. If it is not provided in the response, pass an empty string ("") or an empty character (\\"\\").
+	// The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//

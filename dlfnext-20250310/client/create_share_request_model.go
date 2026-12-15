@@ -30,7 +30,7 @@ type CreateShareRequest struct {
 	//
 	// false
 	EnableWrite *bool `json:"enableWrite,omitempty" xml:"enableWrite,omitempty"`
-	// The share name.
+	// The name of the share.
 	//
 	// This parameter is required.
 	//

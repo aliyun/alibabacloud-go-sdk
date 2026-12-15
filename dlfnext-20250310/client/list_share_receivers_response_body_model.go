@@ -16,13 +16,13 @@ type iListShareReceiversResponseBody interface {
 }
 
 type ListShareReceiversResponseBody struct {
-	// The token to retrieve the next page of results. If this parameter is null, it indicates that this is the last page of results.
+	// The pagination token used to retrieve the next page of data. A null value indicates that the current page is the last page of results.
 	//
 	// example:
 	//
 	// “”
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// The receivers.
+	// The list of receivers.
 	Receivers []*Receiver `json:"receivers,omitempty" xml:"receivers,omitempty" type:"Repeated"`
 }
 

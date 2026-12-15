@@ -18,23 +18,27 @@ type iListIcebergNamespaceDetailsRequest interface {
 }
 
 type ListIcebergNamespaceDetailsRequest struct {
-	// The number of entries to return on each page.
+	// The page size.
 	//
-	// Default value: 1000.
+	// Default value:
 	//
-	// Maximum value: 1000.
+	// 	1000
+	//
+	// Maximum value:
+	//
+	// 	1000
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The namespace name pattern. Supports right-hand fuzzy matching with the percent sign (%).
+	// The SQL-style right fuzzy match pattern for databases. The percent sign (%) is supported.
 	//
 	// example:
 	//
 	// namespace%
 	NamespaceNamePattern *string `json:"namespaceNamePattern,omitempty" xml:"namespaceNamePattern,omitempty"`
-	// The token for the next page of results. If the response does not include this token, pass an empty string ("").
+	// The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//

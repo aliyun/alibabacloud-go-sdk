@@ -26,11 +26,15 @@ type IcebergTableMetadata struct {
 	CurrentSnapshot *IcebergSnapshot `json:"currentSnapshot,omitempty" xml:"currentSnapshot,omitempty"`
 	// The column fields.
 	Fields []*IcebergNestedField `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
-	// The list of field IDs for the Iceberg identifier fields. The array elements are the integer IDs of the identifier fields in the Iceberg schema.
+	// The list of field IDs for the Iceberg identifier fields. Array elements are integer IDs of identifier fields in the Iceberg schema.
 	IdentifierFieldIds []*int32 `json:"identifierFieldIds,omitempty" xml:"identifierFieldIds,omitempty" type:"Repeated"`
 	// The list of partition fields.
 	PartitionFields []*IcebergPartitionField `json:"partitionFields,omitempty" xml:"partitionFields,omitempty" type:"Repeated"`
 	// The properties.
+	//
+	// example:
+	//
+	// {"write.format.default":"parquet"}
 	Properties map[string]*string `json:"properties,omitempty" xml:"properties,omitempty"`
 }
 

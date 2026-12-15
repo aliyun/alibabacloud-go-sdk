@@ -52,7 +52,7 @@ type CacheLoadTaskInfo struct {
 	//
 	// clg-paimon-xxxx
 	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
-	// The number of files with completed cache loading.
+	// The number of files for which cache loading is completed.
 	//
 	// example:
 	//
@@ -77,14 +77,18 @@ type CacheLoadTaskInfo struct {
 	// true
 	EnumerationDone *bool `json:"enumerationDone,omitempty" xml:"enumerationDone,omitempty"`
 	// The additional parameters.
+	//
+	// example:
+	//
+	// {"key1":"value1","key2":"value2"}
 	ExtraOptions map[string]*string `json:"extraOptions,omitempty" xml:"extraOptions,omitempty"`
-	// The number of files with failed cache loading.
+	// The number of files for which cache loading failed.
 	//
 	// example:
 	//
 	// 0
 	FailedFiles *int64 `json:"failedFiles,omitempty" xml:"failedFiles,omitempty"`
-	// The most recent error message, which is empty when the status is normal.
+	// The most recent error message, which is empty when the task runs normally.
 	//
 	// example:
 	//
@@ -126,7 +130,7 @@ type CacheLoadTaskInfo struct {
 	//
 	// lc-81afc0f7812ec737-1790576716926
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The task update time, in milliseconds.
+	// The time when the task was updated, in milliseconds.
 	//
 	// example:
 	//

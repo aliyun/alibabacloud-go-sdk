@@ -24,7 +24,7 @@ type AlterShareRequest struct {
 	//
 	// description
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// Specifies whether to enable the write permission for the share.
+	// Specifies whether to enable write permissions for the share.
 	//
 	// example:
 	//

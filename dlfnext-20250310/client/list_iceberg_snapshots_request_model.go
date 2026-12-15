@@ -16,13 +16,13 @@ type iListIcebergSnapshotsRequest interface {
 }
 
 type ListIcebergSnapshotsRequest struct {
-	// The maximum number of records to return in a single request.
+	// The maximum number of records to return per request.
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token used to retrieve the next page of results. If the response does not return this token, pass an empty string ("").
+	// The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//

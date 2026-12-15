@@ -22,19 +22,23 @@ type iSchema interface {
 }
 
 type Schema struct {
-	// The comment for the table.
+	// The comment information of the table.
 	//
 	// example:
 	//
 	// description
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// A list of table column definitions.
+	// The list of field definitions for the table.
 	Fields []*DataField `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
-	// A list of table configuration options.
+	// The list of configuration parameters for the table.
+	//
+	// example:
+	//
+	// {"bucket":"5"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
-	// A list of partition column names.
+	// The list of partition field names for the table.
 	PartitionKeys []*string `json:"partitionKeys,omitempty" xml:"partitionKeys,omitempty" type:"Repeated"`
-	// A list of primary key column names.
+	// The list of primary key field names for the table.
 	PrimaryKeys []*string `json:"primaryKeys,omitempty" xml:"primaryKeys,omitempty" type:"Repeated"`
 }
 

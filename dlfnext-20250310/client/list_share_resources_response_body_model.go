@@ -18,19 +18,19 @@ type iListShareResourcesResponseBody interface {
 }
 
 type ListShareResourcesResponseBody struct {
-	// The ID of the catalog.
+	// The ID of the data catalog.
 	//
 	// example:
 	//
 	// clg-paimon-xxxx
 	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
-	// The token used to page through results. A null value indicates that this is the last page.
+	// The pagination token used to retrieve the next page of data. A null value indicates that the last page of results is returned.
 	//
 	// example:
 	//
 	// ""
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// The shared resources.
+	// The list of shared resources.
 	ShareResources []*ShareResource `json:"shareResources,omitempty" xml:"shareResources,omitempty" type:"Repeated"`
 }
 

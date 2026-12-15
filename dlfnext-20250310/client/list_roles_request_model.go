@@ -18,13 +18,13 @@ type iListRolesRequest interface {
 }
 
 type ListRolesRequest struct {
-	// The number of entries to return on each page.
+	// The maximum number of results per page.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token used to retrieve the next page of results. If the response does not return this parameter, pass an empty string ("").
+	// The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//

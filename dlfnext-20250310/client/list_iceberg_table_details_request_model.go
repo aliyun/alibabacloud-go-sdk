@@ -18,19 +18,19 @@ type iListIcebergTableDetailsRequest interface {
 }
 
 type ListIcebergTableDetailsRequest struct {
-	// The maximum number of records to return in a single request.
+	// The maximum number of records to retrieve at a time.
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token to retrieve the next page of results. If this parameter is not returned in the response, pass an empty string ("").
+	// The pagination token used to retrieve the next page of data. If it is not provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//
 	// ""
 	PageToken *string `json:"pageToken,omitempty" xml:"pageToken,omitempty"`
-	// The pattern to filter table names.
+	// The fuzzy match pattern for table names.
 	//
 	// example:
 	//

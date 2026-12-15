@@ -22,19 +22,23 @@ type iCreateCatalogRequest interface {
 }
 
 type CreateCatalogRequest struct {
-	// Specifies whether the catalog is a shared data catalog.
+	// Specifies whether the data catalog is shared.
 	//
 	// example:
 	//
 	// false
 	IsShared *bool `json:"isShared,omitempty" xml:"isShared,omitempty"`
-	// The name of the data catalog.
+	// The name.
 	//
 	// example:
 	//
 	// catalog_demo
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The configuration parameter struct.
+	//
+	// example:
+	//
+	// {"comment":"Example catalog"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
 	// The share ID.
 	//
@@ -42,7 +46,7 @@ type CreateCatalogRequest struct {
 	//
 	// share-xxxx
 	ShareId *string `json:"shareId,omitempty" xml:"shareId,omitempty"`
-	// The type of the data catalog.
+	// The type.
 	//
 	// example:
 	//

@@ -102,7 +102,7 @@ type TableSummary struct {
 	//
 	// 1024
 	LatestSnapshotDataSizeInBytes *int64 `json:"latestSnapshotDataSizeInBytes,omitempty" xml:"latestSnapshotDataSizeInBytes,omitempty"`
-	// The storage size of archive data files.
+	// The storage size of archived data files.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type TableSummary struct {
 	//
 	// 10240
 	ObjTypeColdArchiveSize *int64 `json:"objTypeColdArchiveSize,omitempty" xml:"objTypeColdArchiveSize,omitempty"`
-	// The storage size of infrequent access data files.
+	// The storage size of infrequently accessed data files.
 	//
 	// example:
 	//
@@ -139,8 +139,12 @@ type TableSummary struct {
 	// oss://clg-xxxx/db-xxxx/tbl-xxxx
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
 	// The storage action parameters.
+	//
+	// example:
+	//
+	// {"storage-lifecycle.restore-state.duration-day":"1"}
 	StorageActionParams map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
-	// The storage class transition time.
+	// The storage class conversion time.
 	//
 	// example:
 	//
@@ -188,7 +192,7 @@ type TableSummary struct {
 	//
 	// 100
 	TotalFileCount *int64 `json:"totalFileCount,omitempty" xml:"totalFileCount,omitempty"`
-	// The table storage capacity, in bytes.
+	// The storage capacity of the table, in bytes.
 	//
 	// example:
 	//
@@ -206,7 +210,7 @@ type TableSummary struct {
 	//
 	// 10240
 	TotalMetaSizeInBytes *int64 `json:"totalMetaSizeInBytes,omitempty" xml:"totalMetaSizeInBytes,omitempty"`
-	// The number of standard or infrequent access partitions that have not been accessed in the last 180 days.
+	// The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.
 	//
 	// example:
 	//

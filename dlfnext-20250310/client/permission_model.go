@@ -41,6 +41,18 @@ type Permission struct {
 	// DROP
 	Access *string `json:"access,omitempty" xml:"access,omitempty"`
 	// The column masking transformation rules mapped by column name. The key is the column name, and the value is the corresponding masking transformation configuration.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "phone": {
+	//
+	//     "expression": "CONCAT(\"***-**-****\")"
+	//
+	//   }
+	//
+	// }
 	ColumnMasking map[string]*ColumnMask `json:"columnMasking,omitempty" xml:"columnMasking,omitempty"`
 	// The custom columns.
 	Columns *PermissionColumns `json:"columns,omitempty" xml:"columns,omitempty" type:"Struct"`

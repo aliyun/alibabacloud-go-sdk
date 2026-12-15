@@ -22,7 +22,7 @@ type AlterReceiverRequest struct {
 	//
 	// Customer A
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The name of the sink.
+	// The name of the receiver.
 	//
 	// example:
 	//

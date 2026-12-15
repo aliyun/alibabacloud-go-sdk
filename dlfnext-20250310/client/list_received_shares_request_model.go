@@ -22,7 +22,7 @@ type ListReceivedSharesRequest struct {
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token to retrieve the next page of results. If the response does not include this token, pass an empty string ("").
+	// The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("").
 	//
 	// example:
 	//

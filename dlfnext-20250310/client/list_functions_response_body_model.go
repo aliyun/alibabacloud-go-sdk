@@ -18,7 +18,7 @@ type iListFunctionsResponseBody interface {
 type ListFunctionsResponseBody struct {
 	// The function definitions.
 	Functions []*string `json:"functions,omitempty" xml:"functions,omitempty" type:"Repeated"`
-	// A pagination token. Use this token to retrieve the next page of results. If this parameter is null, all results have been returned.
+	// The pagination token used to retrieve the next page of data. A null value indicates that the current query returns the last page of results.
 	//
 	// example:
 	//

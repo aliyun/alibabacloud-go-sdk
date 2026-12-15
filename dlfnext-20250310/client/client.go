@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("DlfNext")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -58,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Updates a catalog.
+// Updates the data catalog.
 //
 // @param request - AlterCatalogRequest
 //
@@ -109,7 +117,7 @@ func (client *Client) AlterCatalogWithOptions(catalog *string, request *AlterCat
 
 // Summary:
 //
-// Updates a catalog.
+// Updates the data catalog.
 //
 // @param request - AlterCatalogRequest
 //
@@ -198,7 +206,7 @@ func (client *Client) AlterDatabase(catalogId *string, database *string, request
 
 // Summary:
 //
-// Updates a sink.
+// Updates a receiver.
 //
 // @param request - AlterReceiverRequest
 //
@@ -249,7 +257,7 @@ func (client *Client) AlterReceiverWithOptions(receiver *string, request *AlterR
 
 // Summary:
 //
-// Updates a sink.
+// Updates a receiver.
 //
 // @param request - AlterReceiverRequest
 //
@@ -342,7 +350,7 @@ func (client *Client) AlterShare(share *string, request *AlterShareRequest) (_re
 
 // Summary:
 //
-// Updates the receivers of a share.
+// Updates the receivers in a share.
 //
 // @param request - AlterShareReceiversRequest
 //
@@ -393,7 +401,7 @@ func (client *Client) AlterShareReceiversWithOptions(share *string, request *Alt
 
 // Summary:
 //
-// Updates the receivers of a share.
+// Updates the receivers in a share.
 //
 // @param request - AlterShareReceiversRequest
 //
@@ -482,7 +490,7 @@ func (client *Client) AlterShareResources(share *string, request *AlterShareReso
 
 // Summary:
 //
-// Updates a table.
+// Updates table information in the data lake by name.
 //
 // @param request - AlterTableRequest
 //
@@ -529,7 +537,7 @@ func (client *Client) AlterTableWithOptions(catalogId *string, database *string,
 
 // Summary:
 //
-// Updates a table.
+// Updates table information in the data lake by name.
 //
 // @param request - AlterTableRequest
 //
@@ -680,7 +688,7 @@ func (client *Client) BatchGrantPermissions(catalogId *string, request *BatchGra
 
 // Summary:
 //
-// Revokes permissions in batches.
+// Revokes authorizations in batches.
 //
 // @param request - BatchRevokePermissionsRequest
 //
@@ -727,7 +735,7 @@ func (client *Client) BatchRevokePermissionsWithOptions(catalogId *string, reque
 
 // Summary:
 //
-// Revokes permissions in batches.
+// Revokes authorizations in batches.
 //
 // @param request - BatchRevokePermissionsRequest
 //
@@ -898,7 +906,7 @@ func (client *Client) CreateDatabase(catalogId *string, request *CreateDatabaseR
 
 // Summary:
 //
-// Creates a receiver.
+// Creates a recipient.
 //
 // @param request - CreateReceiverRequest
 //
@@ -953,7 +961,7 @@ func (client *Client) CreateReceiverWithOptions(request *CreateReceiverRequest, 
 
 // Summary:
 //
-// Creates a receiver.
+// Creates a recipient.
 //
 // @param request - CreateReceiverRequest
 //
@@ -972,7 +980,7 @@ func (client *Client) CreateReceiver(request *CreateReceiverRequest) (_result *C
 
 // Summary:
 //
-// Creates a DLF role.
+// Creates a role.
 //
 // @param request - CreateRoleRequest
 //
@@ -1027,7 +1035,7 @@ func (client *Client) CreateRoleWithOptions(request *CreateRoleRequest, headers 
 
 // Summary:
 //
-// Creates a DLF role.
+// Creates a role.
 //
 // @param request - CreateRoleRequest
 //
@@ -1120,7 +1128,7 @@ func (client *Client) CreateShare(request *CreateShareRequest) (_result *CreateS
 
 // Summary:
 //
-// Creates a table.
+// Creates a data table in a data lake.
 //
 // @param request - CreateTableRequest
 //
@@ -1171,7 +1179,7 @@ func (client *Client) CreateTableWithOptions(catalogId *string, database *string
 
 // Summary:
 //
-// Creates a table.
+// Creates a data table in a data lake.
 //
 // @param request - CreateTableRequest
 //
@@ -1190,7 +1198,7 @@ func (client *Client) CreateTable(catalogId *string, database *string, request *
 
 // Summary:
 //
-// Deletes a DLF role.
+// Deletes a role.
 //
 // @param request - DeleteRoleRequest
 //
@@ -1237,7 +1245,7 @@ func (client *Client) DeleteRoleWithOptions(request *DeleteRoleRequest, headers 
 
 // Summary:
 //
-// Deletes a DLF role.
+// Deletes a role.
 //
 // @param request - DeleteRoleRequest
 //
@@ -1256,7 +1264,7 @@ func (client *Client) DeleteRole(request *DeleteRoleRequest) (_result *DeleteRol
 
 // Summary:
 //
-// Retrieves the regions where DLF is activated.
+// Queries the regions where DLF is activated.
 //
 // @param headers - map
 //
@@ -1289,7 +1297,7 @@ func (client *Client) DescribeRegionsWithOptions(headers map[string]*string, run
 
 // Summary:
 //
-// Retrieves the regions where DLF is activated.
+// Queries the regions where DLF is activated.
 //
 // @return DescribeRegionsResponse
 func (client *Client) DescribeRegions() (_result *DescribeRegionsResponse, _err error) {
@@ -1306,7 +1314,7 @@ func (client *Client) DescribeRegions() (_result *DescribeRegionsResponse, _err 
 
 // Summary:
 //
-// Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+// Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
 //
 // @param headers - map
 //
@@ -1339,7 +1347,7 @@ func (client *Client) DropCatalogWithOptions(catalog *string, headers map[string
 
 // Summary:
 //
-// Deletes a DLF catalog. The deletion fails unless the following conditions are met: all tables and databases under the catalog have been deleted, and the databases and tables have been deleted for at least 24 hours.
+// Deletes a data lake data catalog. The deletion fails unless the following conditions are met: all tables and self-managed databases in the catalog are deleted, and at least 24 hours have passed since the databases and tables were deleted.
 //
 // @return DropCatalogResponse
 func (client *Client) DropCatalog(catalog *string) (_result *DropCatalogResponse, _err error) {
@@ -1356,7 +1364,7 @@ func (client *Client) DropCatalog(catalog *string) (_result *DropCatalogResponse
 
 // Summary:
 //
-// Drops a database.
+// Deletes a database in a data lake.
 //
 // @param headers - map
 //
@@ -1389,7 +1397,7 @@ func (client *Client) DropDatabaseWithOptions(catalogId *string, database *strin
 
 // Summary:
 //
-// Drops a database.
+// Deletes a database in a data lake.
 //
 // @return DropDatabaseResponse
 func (client *Client) DropDatabase(catalogId *string, database *string) (_result *DropDatabaseResponse, _err error) {
@@ -1406,7 +1414,7 @@ func (client *Client) DropDatabase(catalogId *string, database *string) (_result
 
 // Summary:
 //
-// Removes a receiver.
+// Deletes a recipient.
 //
 // @param headers - map
 //
@@ -1439,7 +1447,7 @@ func (client *Client) DropReceiverWithOptions(receiver *string, headers map[stri
 
 // Summary:
 //
-// Removes a receiver.
+// Deletes a recipient.
 //
 // @return DropReceiverResponse
 func (client *Client) DropReceiver(receiver *string) (_result *DropReceiverResponse, _err error) {
@@ -1506,7 +1514,7 @@ func (client *Client) DropShare(share *string) (_result *DropShareResponse, _err
 
 // Summary:
 //
-// Drops a table.
+// Deletes a table in a data lake.
 //
 // @param headers - map
 //
@@ -1539,7 +1547,7 @@ func (client *Client) DropTableWithOptions(catalogId *string, database *string, 
 
 // Summary:
 //
-// Drops a table.
+// Deletes a table in a data lake.
 //
 // @return DropTableResponse
 func (client *Client) DropTable(catalogId *string, database *string, table *string) (_result *DropTableResponse, _err error) {
@@ -1556,7 +1564,67 @@ func (client *Client) DropTable(catalogId *string, database *string, table *stri
 
 // Summary:
 //
-// Retrieves the details of a catalog.
+// Retrieves the tenant access control settings.
+//
+// @param request - GetAccessControlSettingsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAccessControlSettingsResponse
+func (client *Client) GetAccessControlSettingsWithOptions(request *GetAccessControlSettingsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAccessControlSettingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAccessControlSettings"),
+		Version:     dara.String("2025-03-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/dlf/v1/auth/access-control-settings"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAccessControlSettingsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the tenant access control settings.
+//
+// @param request - GetAccessControlSettingsRequest
+//
+// @return GetAccessControlSettingsResponse
+func (client *Client) GetAccessControlSettings(request *GetAccessControlSettingsRequest) (_result *GetAccessControlSettingsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAccessControlSettingsResponse{}
+	_body, _err := client.GetAccessControlSettingsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of the data catalog.
 //
 // @param headers - map
 //
@@ -1589,7 +1657,7 @@ func (client *Client) GetCatalogWithOptions(catalog *string, headers map[string]
 
 // Summary:
 //
-// Retrieves the details of a catalog.
+// Retrieves the details of the data catalog.
 //
 // @return GetCatalogResponse
 func (client *Client) GetCatalog(catalog *string) (_result *GetCatalogResponse, _err error) {
@@ -1606,7 +1674,7 @@ func (client *Client) GetCatalog(catalog *string) (_result *GetCatalogResponse, 
 
 // Summary:
 //
-// Retrieves the details of a catalog.
+// Retrieves the details of a data catalog.
 //
 // @param headers - map
 //
@@ -1639,7 +1707,7 @@ func (client *Client) GetCatalogByIdWithOptions(id *string, headers map[string]*
 
 // Summary:
 //
-// Retrieves the details of a catalog.
+// Retrieves the details of a data catalog.
 //
 // @return GetCatalogByIdResponse
 func (client *Client) GetCatalogById(id *string) (_result *GetCatalogByIdResponse, _err error) {
@@ -1790,7 +1858,7 @@ func (client *Client) GetCatalogSummary(catalogId *string, request *GetCatalogSu
 
 // Summary:
 //
-// Retrieves the storage overview trends of the data catalog.
+// Retrieves the storage overview trends of a data catalog.
 //
 // @param request - GetCatalogSummaryTrendRequest
 //
@@ -1841,7 +1909,7 @@ func (client *Client) GetCatalogSummaryTrendWithOptions(catalogId *string, reque
 
 // Summary:
 //
-// Retrieves the storage overview trends of the data catalog.
+// Retrieves the storage overview trends of a data catalog.
 //
 // @param request - GetCatalogSummaryTrendRequest
 //
@@ -1860,7 +1928,7 @@ func (client *Client) GetCatalogSummaryTrend(catalogId *string, request *GetCata
 
 // Summary:
 //
-// Obtains a temporary access credential (token) for a catalog.
+// Obtains temporary access credentials for a data lake catalog.
 //
 // @param headers - map
 //
@@ -1893,7 +1961,7 @@ func (client *Client) GetCatalogTokenWithOptions(catalog *string, headers map[st
 
 // Summary:
 //
-// Obtains a temporary access credential (token) for a catalog.
+// Obtains temporary access credentials for a data lake catalog.
 //
 // @return GetCatalogTokenResponse
 func (client *Client) GetCatalogToken(catalog *string) (_result *GetCatalogTokenResponse, _err error) {
@@ -2026,7 +2094,7 @@ func (client *Client) GetDatabaseSummary(catalogId *string, database *string, re
 
 // Summary:
 //
-// Queries an Iceberg database.
+// Queries the Iceberg database.
 //
 // @param headers - map
 //
@@ -2059,7 +2127,7 @@ func (client *Client) GetIcebergNamespaceWithOptions(catalogId *string, namespac
 
 // Summary:
 //
-// Queries an Iceberg database.
+// Queries the Iceberg database.
 //
 // @return GetIcebergNamespaceResponse
 func (client *Client) GetIcebergNamespace(catalogId *string, namespace *string) (_result *GetIcebergNamespaceResponse, _err error) {
@@ -2352,7 +2420,7 @@ func (client *Client) GetRole(request *GetRoleRequest) (_result *GetRoleResponse
 
 // Summary:
 //
-// Retrieves the details of a share.
+// Retrieves a share.
 //
 // @param headers - map
 //
@@ -2385,7 +2453,7 @@ func (client *Client) GetShareWithOptions(share *string, headers map[string]*str
 
 // Summary:
 //
-// Retrieves the details of a share.
+// Retrieves a share.
 //
 // @return GetShareResponse
 func (client *Client) GetShare(share *string) (_result *GetShareResponse, _err error) {
@@ -2402,7 +2470,7 @@ func (client *Client) GetShare(share *string) (_result *GetShareResponse, _err e
 
 // Summary:
 //
-// Retrieves the details of a table in a data lake.
+// Retrieves the details of a data table in a data lake.
 //
 // @param headers - map
 //
@@ -2435,7 +2503,7 @@ func (client *Client) GetTableWithOptions(catalogId *string, database *string, t
 
 // Summary:
 //
-// Retrieves the details of a table in a data lake.
+// Retrieves the details of a data table in a data lake.
 //
 // @return GetTableResponse
 func (client *Client) GetTable(catalogId *string, database *string, table *string) (_result *GetTableResponse, _err error) {
@@ -2452,7 +2520,7 @@ func (client *Client) GetTable(catalogId *string, database *string, table *strin
 
 // Summary:
 //
-// Retrieves the compaction details of a table.
+// Queries the compaction details of a table.
 //
 // @param headers - map
 //
@@ -2485,7 +2553,7 @@ func (client *Client) GetTableCompactionWithOptions(catalogId *string, database 
 
 // Summary:
 //
-// Retrieves the compaction details of a table.
+// Queries the compaction details of a table.
 //
 // @return GetTableCompactionResponse
 func (client *Client) GetTableCompaction(catalogId *string, database *string, table *string) (_result *GetTableCompactionResponse, _err error) {
@@ -2502,7 +2570,7 @@ func (client *Client) GetTableCompaction(catalogId *string, database *string, ta
 
 // Summary:
 //
-// Queries a table snapshot.
+// Retrieves a table snapshot.
 //
 // @param headers - map
 //
@@ -2535,7 +2603,7 @@ func (client *Client) GetTableSnapshotWithOptions(catalogId *string, database *s
 
 // Summary:
 //
-// Queries a table snapshot.
+// Retrieves a table snapshot.
 //
 // @return GetTableSnapshotResponse
 func (client *Client) GetTableSnapshot(catalogId *string, database *string, table *string) (_result *GetTableSnapshotResponse, _err error) {
@@ -2618,7 +2686,7 @@ func (client *Client) GetTableSummary(catalogId *string, database *string, table
 
 // Summary:
 //
-// Obtains a temporary access credential for a data lake table.
+// Obtains temporary access credentials for a data lake table.
 //
 // @param request - GetTableTokenRequest
 //
@@ -2665,7 +2733,7 @@ func (client *Client) GetTableTokenWithOptions(catalogId *string, database *stri
 
 // Summary:
 //
-// Obtains a temporary access credential for a data lake table.
+// Obtains temporary access credentials for a data lake table.
 //
 // @param request - GetTableTokenRequest
 //
@@ -2750,7 +2818,7 @@ func (client *Client) GetUser(request *GetUserRequest) (_result *GetUserResponse
 
 // Summary:
 //
-// Obtain the VPC configuration.
+// Retrieves the VPC configuration.
 //
 // @param headers - map
 //
@@ -2783,7 +2851,7 @@ func (client *Client) GetVpcConfigWithOptions(headers map[string]*string, runtim
 
 // Summary:
 //
-// Obtain the VPC configuration.
+// Retrieves the VPC configuration.
 //
 // @return GetVpcConfigResponse
 func (client *Client) GetVpcConfig() (_result *GetVpcConfigResponse, _err error) {
@@ -2800,7 +2868,7 @@ func (client *Client) GetVpcConfig() (_result *GetVpcConfigResponse, _err error)
 
 // Summary:
 //
-// Grants a role to one or more users.
+// Grants role permissions to users in batches.
 //
 // @param request - GrantRoleToUsersRequest
 //
@@ -2851,7 +2919,7 @@ func (client *Client) GrantRoleToUsersWithOptions(request *GrantRoleToUsersReque
 
 // Summary:
 //
-// Grants a role to one or more users.
+// Grants role permissions to users in batches.
 //
 // @param request - GrantRoleToUsersRequest
 //
@@ -2870,7 +2938,7 @@ func (client *Client) GrantRoleToUsers(request *GrantRoleToUsersRequest) (_resul
 
 // Summary:
 //
-// Queries the list of catalogs.
+// Lists data catalogs.
 //
 // @param request - ListCatalogsRequest
 //
@@ -2925,7 +2993,7 @@ func (client *Client) ListCatalogsWithOptions(request *ListCatalogsRequest, head
 
 // Summary:
 //
-// Queries the list of catalogs.
+// Lists data catalogs.
 //
 // @param request - ListCatalogsRequest
 //
@@ -2944,11 +3012,11 @@ func (client *Client) ListCatalogs(request *ListCatalogsRequest) (_result *ListC
 
 // Summary:
 //
-// Queries the list of databases in the data lake by using a paged query with paging.
+// Performs a paged query to retrieve the list of databases in the data lake by using paging.
 //
 // Description:
 //
-// This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+// This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
 //
 // @param request - ListDatabaseDetailsRequest
 //
@@ -3007,11 +3075,11 @@ func (client *Client) ListDatabaseDetailsWithOptions(catalogId *string, request 
 
 // Summary:
 //
-// Queries the list of databases in the data lake by using a paged query with paging.
+// Performs a paged query to retrieve the list of databases in the data lake by using paging.
 //
 // Description:
 //
-// This operation returns the DLF data access role and KMS key policy authorization statements required to configure BYOK SSE KMS. The customer master key is configured at the catalog level by using oss.sse.kms.key-id. When you create a table, you can enable SSE KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
+// This operation returns the Data Lake Formation (DLF) data access role and Key Management Service (KMS) key policy authorization statements required to configure Bring Your Own Key (BYOK) server-side encryption (SSE) with KMS. The customer master key is configured at the catalog level by using the oss.sse.kms.key-id property. When you create a table, you can enable SSE-KMS for the table by setting the table property oss.sse.kms.enabled to true. Tables with KMS encryption enabled and tables without encryption can coexist in the same catalog.
 //
 // @param request - ListDatabaseDetailsRequest
 //
@@ -3030,7 +3098,7 @@ func (client *Client) ListDatabaseDetails(catalogId *string, request *ListDataba
 
 // Summary:
 //
-// Retrieves databases.
+// Lists databases.
 //
 // @param request - ListDatabasesRequest
 //
@@ -3085,7 +3153,7 @@ func (client *Client) ListDatabasesWithOptions(catalogId *string, request *ListD
 
 // Summary:
 //
-// Retrieves databases.
+// Lists databases.
 //
 // @param request - ListDatabasesRequest
 //
@@ -3178,7 +3246,7 @@ func (client *Client) ListFunctions(catalogId *string, database *string, request
 
 // Summary:
 //
-// Lists Iceberg namespaces.
+// Queries the list of Iceberg databases.
 //
 // @param request - ListIcebergNamespaceDetailsRequest
 //
@@ -3233,7 +3301,7 @@ func (client *Client) ListIcebergNamespaceDetailsWithOptions(catalogId *string, 
 
 // Summary:
 //
-// Lists Iceberg namespaces.
+// Queries the list of Iceberg databases.
 //
 // @param request - ListIcebergNamespaceDetailsRequest
 //
@@ -3322,7 +3390,7 @@ func (client *Client) ListIcebergSnapshots(catalogId *string, namespace *string,
 
 // Summary:
 //
-// Lists the details of Iceberg tables.
+// Queries the details of Iceberg tables.
 //
 // @param request - ListIcebergTableDetailsRequest
 //
@@ -3377,7 +3445,7 @@ func (client *Client) ListIcebergTableDetailsWithOptions(catalogId *string, name
 
 // Summary:
 //
-// Lists the details of Iceberg tables.
+// Queries the details of Iceberg tables.
 //
 // @param request - ListIcebergTableDetailsRequest
 //
@@ -3470,7 +3538,7 @@ func (client *Client) ListPartitionSummaries(catalogId *string, database *string
 
 // Summary:
 //
-// Lists the partitions of a data table.
+// Retrieves the list of partitions for a data table.
 //
 // @param request - ListPartitionsRequest
 //
@@ -3525,7 +3593,7 @@ func (client *Client) ListPartitionsWithOptions(catalogId *string, database *str
 
 // Summary:
 //
-// Lists the partitions of a data table.
+// Retrieves the list of partitions for a data table.
 //
 // @param request - ListPartitionsRequest
 //
@@ -3544,7 +3612,7 @@ func (client *Client) ListPartitions(catalogId *string, database *string, table 
 
 // Summary:
 //
-// Retrieves a list of partitions by their names.
+// Retrieves a list of partitions by name.
 //
 // @param request - ListPartitionsByNamesRequest
 //
@@ -3591,7 +3659,7 @@ func (client *Client) ListPartitionsByNamesWithOptions(catalogId *string, databa
 
 // Summary:
 //
-// Retrieves a list of partitions by their names.
+// Retrieves a list of partitions by name.
 //
 // @param request - ListPartitionsByNamesRequest
 //
@@ -3610,7 +3678,7 @@ func (client *Client) ListPartitionsByNames(catalogId *string, database *string,
 
 // Summary:
 //
-// Retrieves the permission information of a specified resource or a specified principal.
+// Retrieves the permissions for a specified resource or principal.
 //
 // @param request - ListPermissionsRequest
 //
@@ -3685,7 +3753,7 @@ func (client *Client) ListPermissionsWithOptions(catalogId *string, request *Lis
 
 // Summary:
 //
-// Retrieves the permission information of a specified resource or a specified principal.
+// Retrieves the permissions for a specified resource or principal.
 //
 // @param request - ListPermissionsRequest
 //
@@ -3704,7 +3772,7 @@ func (client *Client) ListPermissions(catalogId *string, request *ListPermission
 
 // Summary:
 //
-// Retrieves shares.
+// Retrieves a list of provided shares.
 //
 // @param request - ListProvidedSharesRequest
 //
@@ -3755,7 +3823,7 @@ func (client *Client) ListProvidedSharesWithOptions(request *ListProvidedSharesR
 
 // Summary:
 //
-// Retrieves shares.
+// Retrieves a list of provided shares.
 //
 // @param request - ListProvidedSharesRequest
 //
@@ -3774,7 +3842,7 @@ func (client *Client) ListProvidedShares(request *ListProvidedSharesRequest) (_r
 
 // Summary:
 //
-// Retrieves received shares.
+// Retrieves the list of accepted shares.
 //
 // @param request - ListReceivedSharesRequest
 //
@@ -3825,7 +3893,7 @@ func (client *Client) ListReceivedSharesWithOptions(request *ListReceivedSharesR
 
 // Summary:
 //
-// Retrieves received shares.
+// Retrieves the list of accepted shares.
 //
 // @param request - ListReceivedSharesRequest
 //
@@ -3844,7 +3912,7 @@ func (client *Client) ListReceivedShares(request *ListReceivedSharesRequest) (_r
 
 // Summary:
 //
-// Queries a list of receivers.
+// Retrieves a list of recipients.
 //
 // @param request - ListReceiversRequest
 //
@@ -3899,7 +3967,7 @@ func (client *Client) ListReceiversWithOptions(request *ListReceiversRequest, he
 
 // Summary:
 //
-// Queries a list of receivers.
+// Retrieves a list of recipients.
 //
 // @param request - ListReceiversRequest
 //
@@ -3918,7 +3986,7 @@ func (client *Client) ListReceivers(request *ListReceiversRequest) (_result *Lis
 
 // Summary:
 //
-// Retrieves the users for a role.
+// Retrieves the list of users for a role.
 //
 // @param request - ListRoleUsersRequest
 //
@@ -3973,7 +4041,7 @@ func (client *Client) ListRoleUsersWithOptions(request *ListRoleUsersRequest, he
 
 // Summary:
 //
-// Retrieves the users for a role.
+// Retrieves the list of users for a role.
 //
 // @param request - ListRoleUsersRequest
 //
@@ -3992,7 +4060,7 @@ func (client *Client) ListRoleUsers(request *ListRoleUsersRequest) (_result *Lis
 
 // Summary:
 //
-// Retrieves roles.
+// Retrieves a list of roles.
 //
 // @param request - ListRolesRequest
 //
@@ -4047,7 +4115,7 @@ func (client *Client) ListRolesWithOptions(request *ListRolesRequest, headers ma
 
 // Summary:
 //
-// Retrieves roles.
+// Retrieves a list of roles.
 //
 // @param request - ListRolesRequest
 //
@@ -4066,7 +4134,7 @@ func (client *Client) ListRoles(request *ListRolesRequest) (_result *ListRolesRe
 
 // Summary:
 //
-// Gets the receivers of a share.
+// Retrieves the list of receivers in a share.
 //
 // @param request - ListShareReceiversRequest
 //
@@ -4117,7 +4185,7 @@ func (client *Client) ListShareReceiversWithOptions(share *string, request *List
 
 // Summary:
 //
-// Gets the receivers of a share.
+// Retrieves the list of receivers in a share.
 //
 // @param request - ListShareReceiversRequest
 //
@@ -4136,7 +4204,7 @@ func (client *Client) ListShareReceivers(share *string, request *ListShareReceiv
 
 // Summary:
 //
-// Retrieves shared resources.
+// Retrieves a list of shared resources.
 //
 // @param request - ListShareResourcesRequest
 //
@@ -4187,7 +4255,7 @@ func (client *Client) ListShareResourcesWithOptions(share *string, request *List
 
 // Summary:
 //
-// Retrieves shared resources.
+// Retrieves a list of shared resources.
 //
 // @param request - ListShareResourcesRequest
 //
@@ -4206,7 +4274,7 @@ func (client *Client) ListShareResources(share *string, request *ListShareResour
 
 // Summary:
 //
-// Returns a list of table snapshots.
+// Lists the snapshots of a table.
 //
 // @param request - ListSnapshotsRequest
 //
@@ -4257,7 +4325,7 @@ func (client *Client) ListSnapshotsWithOptions(catalogId *string, database *stri
 
 // Summary:
 //
-// Returns a list of table snapshots.
+// Lists the snapshots of a table.
 //
 // @param request - ListSnapshotsRequest
 //
@@ -4276,7 +4344,7 @@ func (client *Client) ListSnapshots(catalogId *string, database *string, table *
 
 // Summary:
 //
-// Queries the details of tables.
+// Retrieves a list of table details.
 //
 // @param request - ListTableDetailsRequest
 //
@@ -4339,7 +4407,7 @@ func (client *Client) ListTableDetailsWithOptions(catalogId *string, database *s
 
 // Summary:
 //
-// Queries the details of tables.
+// Retrieves a list of table details.
 //
 // @param request - ListTableDetailsRequest
 //
@@ -4358,7 +4426,7 @@ func (client *Client) ListTableDetails(catalogId *string, database *string, requ
 
 // Summary:
 //
-// Retrieves a list of tables.
+// Retrieves a list of tables in the data lake.
 //
 // @param request - ListTablesRequest
 //
@@ -4413,7 +4481,7 @@ func (client *Client) ListTablesWithOptions(catalogId *string, database *string,
 
 // Summary:
 //
-// Retrieves a list of tables.
+// Retrieves a list of tables in the data lake.
 //
 // @param request - ListTablesRequest
 //
@@ -4432,7 +4500,7 @@ func (client *Client) ListTables(catalogId *string, database *string, request *L
 
 // Summary:
 //
-// Retrieves the roles assigned to a user.
+// Retrieves a list of user roles.
 //
 // @param request - ListUserRolesRequest
 //
@@ -4487,7 +4555,7 @@ func (client *Client) ListUserRolesWithOptions(request *ListUserRolesRequest, he
 
 // Summary:
 //
-// Retrieves the roles assigned to a user.
+// Retrieves a list of user roles.
 //
 // @param request - ListUserRolesRequest
 //
@@ -4584,7 +4652,7 @@ func (client *Client) ListUsers(request *ListUsersRequest) (_result *ListUsersRe
 
 // Summary:
 //
-// Lists the details of one or more views.
+// Retrieves a list of view details.
 //
 // @param request - ListViewDetailsRequest
 //
@@ -4639,7 +4707,7 @@ func (client *Client) ListViewDetailsWithOptions(catalogId *string, database *st
 
 // Summary:
 //
-// Lists the details of one or more views.
+// Retrieves a list of view details.
 //
 // @param request - ListViewDetailsRequest
 //
@@ -4658,7 +4726,7 @@ func (client *Client) ListViewDetails(catalogId *string, database *string, reque
 
 // Summary:
 //
-// Returns the names of views.
+// Retrieves the list of view names.
 //
 // @param request - ListViewsRequest
 //
@@ -4713,7 +4781,7 @@ func (client *Client) ListViewsWithOptions(catalogId *string, database *string, 
 
 // Summary:
 //
-// Returns the names of views.
+// Retrieves the list of view names.
 //
 // @param request - ListViewsRequest
 //
@@ -4782,7 +4850,7 @@ func (client *Client) RefreshUserSync() (_result *RefreshUserSyncResponse, _err 
 
 // Summary:
 //
-// Revokes a role from one or more users.
+// Removes multiple users from a role.
 //
 // @param request - RevokeRoleFromUsersRequest
 //
@@ -4833,7 +4901,7 @@ func (client *Client) RevokeRoleFromUsersWithOptions(request *RevokeRoleFromUser
 
 // Summary:
 //
-// Revokes a role from one or more users.
+// Removes multiple users from a role.
 //
 // @param request - RevokeRoleFromUsersRequest
 //
@@ -5138,7 +5206,73 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 
 // Summary:
 //
-// Updates a DLF role.
+// Updates the tenant access control settings.
+//
+// @param request - UpdateAccessControlSettingsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAccessControlSettingsResponse
+func (client *Client) UpdateAccessControlSettingsWithOptions(request *UpdateAccessControlSettingsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAccessControlSettingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CatalogVisibilityEnabled) {
+		body["catalogVisibilityEnabled"] = request.CatalogVisibilityEnabled
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAccessControlSettings"),
+		Version:     dara.String("2025-03-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/dlf/v1/auth/access-control-settings"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("none"),
+	}
+	_result = &UpdateAccessControlSettingsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the tenant access control settings.
+//
+// @param request - UpdateAccessControlSettingsRequest
+//
+// @return UpdateAccessControlSettingsResponse
+func (client *Client) UpdateAccessControlSettings(request *UpdateAccessControlSettingsRequest) (_result *UpdateAccessControlSettingsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateAccessControlSettingsResponse{}
+	_body, _err := client.UpdateAccessControlSettingsWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a role.
 //
 // @param request - UpdateRoleRequest
 //
@@ -5193,7 +5327,7 @@ func (client *Client) UpdateRoleWithOptions(request *UpdateRoleRequest, headers 
 
 // Summary:
 //
-// Updates a DLF role.
+// Updates a role.
 //
 // @param request - UpdateRoleRequest
 //
@@ -5212,7 +5346,7 @@ func (client *Client) UpdateRole(request *UpdateRoleRequest) (_result *UpdateRol
 
 // Summary:
 //
-// Updates the users for a role.
+// Updates role users.
 //
 // @param request - UpdateRoleUsersRequest
 //
@@ -5263,7 +5397,7 @@ func (client *Client) UpdateRoleUsersWithOptions(request *UpdateRoleUsersRequest
 
 // Summary:
 //
-// Updates the users for a role.
+// Updates role users.
 //
 // @param request - UpdateRoleUsersRequest
 //

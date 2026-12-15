@@ -14,7 +14,7 @@ type iAlterTableRequest interface {
 }
 
 type AlterTableRequest struct {
-	// The changes made to the table.
+	// The list of table change information.
 	Changes []*FullSchemaChange `json:"changes,omitempty" xml:"changes,omitempty" type:"Repeated"`
 }
 

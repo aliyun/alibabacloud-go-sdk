@@ -33,10 +33,14 @@ type iTable interface {
 	GetStatus() *string
 	SetStorageAction(v string) *Table
 	GetStorageAction() *string
+	SetStorageActionParams(v map[string]*string) *Table
+	GetStorageActionParams() map[string]*string
 	SetStorageActionTimestamp(v int64) *Table
 	GetStorageActionTimestamp() *int64
 	SetStorageClass(v string) *Table
 	GetStorageClass() *string
+	SetStorageRefreshStatus(v string) *Table
+	GetStorageRefreshStatus() *string
 	SetType(v string) *Table
 	GetType() *string
 	SetUpdatedAt(v int64) *Table
@@ -60,7 +64,7 @@ type Table struct {
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
 	// The Iceberg table metadata.
 	IcebergTableMetadata *IcebergTableMetadata `json:"icebergTableMetadata,omitempty" xml:"icebergTableMetadata,omitempty"`
-	// The table UUID.
+	// The UUID of the table.
 	//
 	// example:
 	//
@@ -72,19 +76,19 @@ type Table struct {
 	//
 	// true
 	IsExternal *bool `json:"isExternal,omitempty" xml:"isExternal,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// example:
 	//
 	// table_test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The table owner.
+	// The owner of the table.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The table path.
+	// The path of the table.
 	//
 	// example:
 	//
@@ -92,7 +96,7 @@ type Table struct {
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
 	// The table schema information.
 	Schema *Schema `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The table schema ID.
+	// The ID of the table schema information.
 	//
 	// example:
 	//
@@ -110,7 +114,13 @@ type Table struct {
 	//
 	// None
 	StorageAction *string `json:"storageAction,omitempty" xml:"storageAction,omitempty"`
-	// The storage class transition time.
+	// The parameters for the storage action.
+	//
+	// example:
+	//
+	// {"storage-lifecycle.restore-state.duration-day":"1"}
+	StorageActionParams map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
+	// The time of the storage class transition.
 	//
 	// example:
 	//
@@ -122,6 +132,12 @@ type Table struct {
 	//
 	// STANDARD
 	StorageClass *string `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
+	// The refresh status of the storage class.
+	//
+	// example:
+	//
+	// CONFIRMED
+	StorageRefreshStatus *string `json:"storageRefreshStatus,omitempty" xml:"storageRefreshStatus,omitempty"`
 	// The type.
 	//
 	// example:
@@ -198,12 +214,20 @@ func (s *Table) GetStorageAction() *string {
 	return s.StorageAction
 }
 
+func (s *Table) GetStorageActionParams() map[string]*string {
+	return s.StorageActionParams
+}
+
 func (s *Table) GetStorageActionTimestamp() *int64 {
 	return s.StorageActionTimestamp
 }
 
 func (s *Table) GetStorageClass() *string {
 	return s.StorageClass
+}
+
+func (s *Table) GetStorageRefreshStatus() *string {
+	return s.StorageRefreshStatus
 }
 
 func (s *Table) GetType() *string {
@@ -278,6 +302,11 @@ func (s *Table) SetStorageAction(v string) *Table {
 	return s
 }
 
+func (s *Table) SetStorageActionParams(v map[string]*string) *Table {
+	s.StorageActionParams = v
+	return s
+}
+
 func (s *Table) SetStorageActionTimestamp(v int64) *Table {
 	s.StorageActionTimestamp = &v
 	return s
@@ -285,6 +314,11 @@ func (s *Table) SetStorageActionTimestamp(v int64) *Table {
 
 func (s *Table) SetStorageClass(v string) *Table {
 	s.StorageClass = &v
+	return s
+}
+
+func (s *Table) SetStorageRefreshStatus(v string) *Table {
+	s.StorageRefreshStatus = &v
 	return s
 }
 

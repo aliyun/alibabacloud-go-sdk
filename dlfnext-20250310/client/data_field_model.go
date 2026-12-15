@@ -20,25 +20,25 @@ type iDataField interface {
 }
 
 type DataField struct {
-	// The column description.
+	// The description of the table field.
 	//
 	// example:
 	//
 	// description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The column ID.
+	// The ID of the table field.
 	//
 	// example:
 	//
-	// 0
+	// 1
 	Id *int32 `json:"id,omitempty" xml:"id,omitempty"`
-	// The column name.
+	// The name of the table field.
 	//
 	// example:
 	//
 	// order_id
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The column type.
+	// The type of the table field.
 	Type *FullDataType `json:"type,omitempty" xml:"type,omitempty"`
 }
 

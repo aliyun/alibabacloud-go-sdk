@@ -14,7 +14,7 @@ type iGetTableTokenRequest interface {
 }
 
 type GetTableTokenRequest struct {
-	// Specifies whether the access is from a VPC.
+	// Specifies whether the access is over the internal network.
 	//
 	// example:
 	//

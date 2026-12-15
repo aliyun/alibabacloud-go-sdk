@@ -18,11 +18,11 @@ type iAlterCatalogResponseBody interface {
 }
 
 type AlterCatalogResponseBody struct {
-	// The unchanged items.
+	// The list of missing items.
 	Missing []*string `json:"missing,omitempty" xml:"missing,omitempty" type:"Repeated"`
-	// The deleted items.
+	// The list of removals.
 	Removed []*string `json:"removed,omitempty" xml:"removed,omitempty" type:"Repeated"`
-	// The updated items.
+	// The list of updates.
 	Updated []*string `json:"updated,omitempty" xml:"updated,omitempty" type:"Repeated"`
 }
 

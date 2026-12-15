@@ -22,15 +22,15 @@ type CreateReceiverRequest struct {
 	//
 	// example:
 	//
-	// 客户A。
+	// Customer A.
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The name of the receiver.
+	// The name of the recipient.
 	//
 	// example:
 	//
 	// receiver_name
 	ReceiverName *string `json:"receiverName,omitempty" xml:"receiverName,omitempty"`
-	// The ID of the receiver\\"s account.
+	// The account ID of the recipient.
 	//
 	// example:
 	//

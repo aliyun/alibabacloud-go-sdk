@@ -16,13 +16,13 @@ type iListProvidedSharesResponseBody interface {
 }
 
 type ListProvidedSharesResponseBody struct {
-	// The token to retrieve the next page of results. A null value indicates that this is the last page.
+	// The pagination token that is used to retrieve the next page of results. A null value indicates that the last page of results is returned.
 	//
 	// example:
 	//
 	// ""
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// The shares.
+	// The list of shares.
 	Shares []*Share `json:"shares,omitempty" xml:"shares,omitempty" type:"Repeated"`
 }
 

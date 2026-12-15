@@ -18,19 +18,19 @@ type iListRoleUsersRequest interface {
 }
 
 type ListRoleUsersRequest struct {
-	// The number of entries per page.
+	// The maximum number of results per page.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token to retrieve the next page of results. If the response does not return a token, pass an empty string ("").
+	// The pagination token used to retrieve the next page of results. If no token is returned in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//
 	// ""
 	PageToken *string `json:"pageToken,omitempty" xml:"pageToken,omitempty"`
-	// The resource descriptor for the DLF role.
+	// The resource descriptor of the role.
 	//
 	// example:
 	//

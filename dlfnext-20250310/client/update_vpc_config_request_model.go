@@ -16,7 +16,7 @@ type iUpdateVpcConfigRequest interface {
 }
 
 type UpdateVpcConfigRequest struct {
-	// The list of VPC IDs to delete.
+	// The list of VPC IDs to remove.
 	Removals []*string `json:"removals,omitempty" xml:"removals,omitempty" type:"Repeated"`
 	// The list of VPCs to update.
 	Updates []*UpdateVpcConfigRequestUpdates `json:"updates,omitempty" xml:"updates,omitempty" type:"Repeated"`
@@ -63,8 +63,12 @@ func (s *UpdateVpcConfigRequest) Validate() error {
 
 type UpdateVpcConfigRequestUpdates struct {
 	// The list of configuration items.
+	//
+	// example:
+	//
+	// {"key1":"value1","key2":"value2"}
 	ExtendedOptions map[string]*string `json:"extendedOptions,omitempty" xml:"extendedOptions,omitempty"`
-	// VPC ID。
+	// The VPC ID.
 	//
 	// example:
 	//

@@ -16,9 +16,9 @@ type iAlterShareReceiversRequest interface {
 }
 
 type AlterShareReceiversRequest struct {
-	// The receivers to add.
+	// The list of added receivers.
 	AddedReceivers []*string `json:"addedReceivers,omitempty" xml:"addedReceivers,omitempty" type:"Repeated"`
-	// The receivers to remove.
+	// The list of removed receivers.
 	RemovedReceivers []*string `json:"removedReceivers,omitempty" xml:"removedReceivers,omitempty" type:"Repeated"`
 }
 

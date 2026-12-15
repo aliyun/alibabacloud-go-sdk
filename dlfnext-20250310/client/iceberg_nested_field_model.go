@@ -22,31 +22,31 @@ type iIcebergNestedField interface {
 }
 
 type IcebergNestedField struct {
-	// The comment for the field.
+	// The comment.
 	//
 	// example:
 	//
 	// desc1
 	Doc *string `json:"doc,omitempty" xml:"doc,omitempty"`
-	// The field ID.
+	// id
 	//
 	// example:
 	//
 	// 1
 	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The field name.
+	// The column name.
 	//
 	// example:
 	//
 	// col1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Indicates whether the field is optional.
+	// Specifies whether the column is optional.
 	//
 	// example:
 	//
 	// true
 	Optional *bool `json:"optional,omitempty" xml:"optional,omitempty"`
-	// The field type.
+	// The type.
 	//
 	// example:
 	//

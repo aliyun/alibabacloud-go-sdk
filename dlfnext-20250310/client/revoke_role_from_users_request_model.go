@@ -16,13 +16,13 @@ type iRevokeRoleFromUsersRequest interface {
 }
 
 type RevokeRoleFromUsersRequest struct {
-	// The resource descriptor for the DLF role.
+	// The resource descriptor of the role.
 	//
 	// example:
 	//
 	// acs:dlf::[accountId]:role/role_name
 	RolePrincipal *string `json:"rolePrincipal,omitempty" xml:"rolePrincipal,omitempty"`
-	// The resource descriptors for the users.
+	// The list of resource descriptors for users.
 	UserPrincipals []*string `json:"userPrincipals,omitempty" xml:"userPrincipals,omitempty" type:"Repeated"`
 }
 

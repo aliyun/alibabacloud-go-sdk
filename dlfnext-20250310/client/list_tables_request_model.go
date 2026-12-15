@@ -18,19 +18,19 @@ type iListTablesRequest interface {
 }
 
 type ListTablesRequest struct {
-	// The maximum number of records to return.
+	// The maximum number of records to return for this request.
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token to retrieve the next page of results. If the response does not include this parameter, pass an empty string ("").
+	// The pagination token used to retrieve the next page of results. If no token is provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//
 	// ""
 	PageToken *string `json:"pageToken,omitempty" xml:"pageToken,omitempty"`
-	// The table name pattern.
+	// The fuzzy match pattern for the table name.
 	//
 	// example:
 	//

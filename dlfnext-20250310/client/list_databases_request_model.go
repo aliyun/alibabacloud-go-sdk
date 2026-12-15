@@ -18,19 +18,19 @@ type iListDatabasesRequest interface {
 }
 
 type ListDatabasesRequest struct {
-	// The database name pattern for fuzzy matching.
+	// The fuzzy match pattern for the database name.
 	//
 	// example:
 	//
 	// database%
 	DatabaseNamePattern *string `json:"databaseNamePattern,omitempty" xml:"databaseNamePattern,omitempty"`
-	// The maximum number of records to return in a single request.
+	// The maximum number of records to retrieve at a time.
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token for the next page of results. If the response does not provide a token, pass an empty string ("").
+	// The pagination token used to retrieve the next page of results. If not provided in the response, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//

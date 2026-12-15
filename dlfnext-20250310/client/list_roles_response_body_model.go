@@ -16,13 +16,13 @@ type iListRolesResponseBody interface {
 }
 
 type ListRolesResponseBody struct {
-	// The token used to retrieve the next page of results. If a null value is returned, the current page is the last page.
+	// The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
 	//
 	// example:
 	//
 	// E8ABEB1C3DB893D16576269017992F57
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// The roles.
+	// The list of role information.
 	Roles []*Role `json:"roles,omitempty" xml:"roles,omitempty" type:"Repeated"`
 }
 

@@ -14,7 +14,7 @@ type iRollbackTableRequest interface {
 }
 
 type RollbackTableRequest struct {
-	// The details of the instance.
+	// The rollback instance information.
 	Instant *FullInstant `json:"instant,omitempty" xml:"instant,omitempty"`
 }
 

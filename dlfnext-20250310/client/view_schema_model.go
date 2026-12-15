@@ -28,11 +28,19 @@ type ViewSchema struct {
 	//
 	// comment
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// Queries for different engines.
+	// The queries for different engines.
+	//
+	// example:
+	//
+	// {"spark":"select id from t1;"}
 	Dialects map[string]*string `json:"dialects,omitempty" xml:"dialects,omitempty"`
 	// The list of field definitions for the view.
 	Fields []*DataField `json:"fields,omitempty" xml:"fields,omitempty" type:"Repeated"`
-	// The configuration parameters for the view.
+	// The list of configuration parameters for the view.
+	//
+	// example:
+	//
+	// {"k1":"t1"}
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
 	// The default query for the view.
 	//

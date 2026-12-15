@@ -20,7 +20,7 @@ type iListCatalogsResponseBody interface {
 type ListCatalogsResponseBody struct {
 	// The list of catalogs.
 	Catalogs []*Catalog `json:"catalogs,omitempty" xml:"catalogs,omitempty" type:"Repeated"`
-	// The pagination token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
+	// The pagination token used to retrieve the next page of results. A null value indicates that the last page of results has been reached.
 	//
 	// example:
 	//

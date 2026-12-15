@@ -16,9 +16,13 @@ type iAlterDatabaseRequest interface {
 }
 
 type AlterDatabaseRequest struct {
-	// The items to delete.
+	// The list of removals.
 	Removals []*string `json:"removals,omitempty" xml:"removals,omitempty" type:"Repeated"`
-	// The items to update.
+	// The list of updates.
+	//
+	// example:
+	//
+	// {"comment":"Updated comment"}
 	Updates map[string]*string `json:"updates,omitempty" xml:"updates,omitempty"`
 }
 

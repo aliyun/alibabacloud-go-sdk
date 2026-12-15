@@ -18,19 +18,19 @@ type iListFunctionsRequest interface {
 }
 
 type ListFunctionsRequest struct {
-	// A pattern to filter function names.
+	// The fuzzy match pattern for the function name.
 	//
 	// example:
 	//
 	// function%
 	FunctionNamePattern *string `json:"functionNamePattern,omitempty" xml:"functionNamePattern,omitempty"`
-	// The maximum number of records to return in the response.
+	// The maximum number of records to return for the request.
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// A pagination token. Use this token to retrieve the next page of results. Pass an empty string ("") if this parameter is not returned in the response.
+	// The pagination token used to retrieve the next page of data. If no token is provided in the response, pass an empty string ("") or an empty string (\"\").
 	//
 	// example:
 	//

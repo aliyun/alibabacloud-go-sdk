@@ -24,7 +24,7 @@ type iTableCompaction interface {
 }
 
 type TableCompaction struct {
-	// The catalog ID.
+	// The data catalog ID.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type TableCompaction struct {
 	CuUsage *float64 `json:"cuUsage,omitempty" xml:"cuUsage,omitempty"`
 	// Deprecated
 	//
-	// The time when the last file was compacted.
+	// The time of the last compacted file.
 	//
 	// if can be null:
 	// true
@@ -47,7 +47,7 @@ type TableCompaction struct {
 	//
 	// 1759111660075
 	LastCompactedFileTime *int64 `json:"lastCompactedFileTime,omitempty" xml:"lastCompactedFileTime,omitempty"`
-	// The earliest creation time of uncompacted files.
+	// The earliestCreationTime of the currently uncompacted files.
 	//
 	// example:
 	//
@@ -55,7 +55,7 @@ type TableCompaction struct {
 	LatencyFileEarliestTime *int64 `json:"latencyFileEarliestTime,omitempty" xml:"latencyFileEarliestTime,omitempty"`
 	// Deprecated
 	//
-	// The number of Level 0 files.
+	// The number of Level0 files.
 	//
 	// if can be null:
 	// true

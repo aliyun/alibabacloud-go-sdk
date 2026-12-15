@@ -16,13 +16,13 @@ type iListSnapshotsResponseBody interface {
 }
 
 type ListSnapshotsResponseBody struct {
-	// The token used to retrieve the next page of results. If this parameter is not returned, all results have been returned.
+	// The page token used to retrieve the next page of results. A null value indicates that the current query has reached the last page of results.
 	//
 	// example:
 	//
 	// E8ABEB1C3DB893D16576269017992F57
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// A list of snapshots.
+	// The list of snapshots.
 	Snapshots []*Snapshot `json:"snapshots,omitempty" xml:"snapshots,omitempty" type:"Repeated"`
 }
 

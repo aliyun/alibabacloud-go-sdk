@@ -16,13 +16,13 @@ type iListReceivedSharesResponseBody interface {
 }
 
 type ListReceivedSharesResponseBody struct {
-	// The token to retrieve the next page of results. If this parameter is null, all results have been returned.
+	// The pagination token used to retrieve the next page of results. A null value indicates that the current page is the last page of results.
 	//
 	// example:
 	//
 	// ""
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// The received shares.
+	// The list of accepted shares.
 	Shares []*ReceivedShare `json:"shares,omitempty" xml:"shares,omitempty" type:"Repeated"`
 }
 

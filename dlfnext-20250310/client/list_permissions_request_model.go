@@ -28,25 +28,25 @@ type iListPermissionsRequest interface {
 }
 
 type ListPermissionsRequest struct {
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
 	// database_name
 	Database *string `json:"database,omitempty" xml:"database,omitempty"`
-	// The function name.
+	// The name of the function.
 	//
 	// example:
 	//
 	// function_name
 	Function *string `json:"function,omitempty" xml:"function,omitempty"`
-	// The number of entries per page.
+	// The maximum number of results per page.
 	//
 	// example:
 	//
 	// 1000
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token used to retrieve the next page of data. If the response does not include this token, pass an empty string ("") or an empty character (\\"\\").
+	// The pagination token used to retrieve the next page of results. If the response does not include a token, pass an empty string ("") or an empty character (\"\").
 	//
 	// example:
 	//
@@ -66,13 +66,13 @@ type ListPermissionsRequest struct {
 	//
 	// CATALOG
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The data table name.
+	// The name of the table.
 	//
 	// example:
 	//
 	// table_name
 	Table *string `json:"table,omitempty" xml:"table,omitempty"`
-	// The view name.
+	// The name of the view.
 	//
 	// example:
 	//
