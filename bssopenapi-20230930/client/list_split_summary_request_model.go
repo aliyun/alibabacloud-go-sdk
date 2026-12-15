@@ -26,7 +26,7 @@ type iListSplitSummaryRequest interface {
 }
 
 type ListSplitSummaryRequest struct {
-	// The common filter conditions. Supports filtering by product, commodity, region, billing item, fee type, resource, account, financial unit, resource group, and split item. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.
+	// The common filter conditions, which support products, commodities, regions, billing items, fee types, resources, accounts, financial units, resource groups, and split items. Different fields are combined by using the AND operator. Pass only one object for the same field. For more information, see the supplementary description of request parameters.
 	//
 	// example:
 	//
@@ -38,19 +38,19 @@ type ListSplitSummaryRequest struct {
 	//
 	// [{"CostCategoriesKey":"business","CostCategoriesValues":["commerce"]}]
 	CostCategoriesFilters []*ListSplitSummaryRequestCostCategoriesFilters `json:"CostCategoriesFilters,omitempty" xml:"CostCategoriesFilters,omitempty" type:"Repeated"`
-	// The query scope for enterprises and accounts. If this parameter is not specified, the billing scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.
+	// The query scope for enterprises and accounts. If not specified, the billing scope of the current account is queried. Specify only one enterprise object per request. The actual accessible scope is limited by permissions.
 	//
 	// example:
 	//
 	// [{"EcId":"123456","AccountIds":[1234567890123456]}]
 	EcIdAccountIds []*ListSplitSummaryRequestEcIdAccountIds `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty" type:"Repeated"`
-	// The maximum number of records expected to return per page. This parameter is used together with `NextToken`. Pass a positive integer. Explicitly set this parameter and keep it unchanged during pagination. The actual number of returned records may be less than this value.
+	// The maximum number of records to return per page. Used in conjunction with NextToken. Pass a positive integer. We recommend that you explicitly set this parameter and keep it unchanged during pagination. The actual number of returned records may be less than this value.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for querying the next page. Do not specify this parameter for the first query. For subsequent queries, pass the `NextToken` value returned in the previous response. The query ends when the token is empty or no longer returned. Do not construct or parse the token yourself. Keep `Period`, account scope, all filter conditions, and `MaxResults` consistent during pagination.
+	// The token for the next page of query results. Do not specify this parameter for the first query. For subsequent queries, pass the NextToken value returned in the previous response. If the value is empty or no longer returned, the pagination ends. Do not construct or parse the token manually. Keep Period, account scope, all filter conditions, and MaxResults consistent during pagination.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type ListSplitSummaryRequestCommonFilters struct {
 	//
 	// SplitItemId
 	FilterField *string `json:"FilterField,omitempty" xml:"FilterField,omitempty"`
-	// The matching method, which is case-insensitive. If this parameter is not specified or is empty, the default value is IN. Valid values: IN (includes), NOT (excludes), and PREFIX (literal prefix match). For the supported scope of each field, see the supplementary description of request parameters.
+	// The matching method. Case-insensitive. If this parameter is not specified or is empty, the default value is IN. IN: includes. NOT: excludes. PREFIX: literal prefix match. For the supported scope of each field, see the supplementary description of request parameters.
 	//
 	// example:
 	//
@@ -247,7 +247,7 @@ func (s *ListSplitSummaryRequestCommonFilters) Validate() error {
 }
 
 type ListSplitSummaryRequestCostCategoriesFilters struct {
-	// The cost category name. It cannot be empty or contain only whitespace characters.
+	// The name of the cost category. It cannot be empty or contain only whitespace characters.
 	//
 	// This parameter is required.
 	//
@@ -255,7 +255,7 @@ type ListSplitSummaryRequestCostCategoriesFilters struct {
 	//
 	// business
 	CostCategoriesKey *string `json:"CostCategoriesKey,omitempty" xml:"CostCategoriesKey,omitempty"`
-	// The list of cost category values. The system matches any given value under the specified cost category. If this parameter is not specified or an empty array is passed, only the existence of the cost category is required.
+	// The list of cost category values. Matches any given value under the specified cost category. If this parameter is not specified or an empty array is passed, only the existence of the cost category is required.
 	//
 	// example:
 	//
@@ -294,13 +294,13 @@ func (s *ListSplitSummaryRequestCostCategoriesFilters) Validate() error {
 }
 
 type ListSplitSummaryRequestEcIdAccountIds struct {
-	// The list of account IDs to access. If this parameter is empty, all accounts under the current enterprise entity are selected. The actual scope is limited by permissions.
+	// The list of account IDs to access. If empty, all accounts under the current enterprise entity are selected. The actual scope is limited by permissions.
 	//
 	// example:
 	//
 	// [1234567890123456]
 	AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
-	// The enterprise entity ID.
+	// The ID of the enterprise entity.
 	//
 	// example:
 	//
@@ -339,13 +339,13 @@ func (s *ListSplitSummaryRequestEcIdAccountIds) Validate() error {
 }
 
 type ListSplitSummaryRequestPeriod struct {
-	// The end time, which is inclusive. This parameter is required for `DAILY` and must be in the `yyyy-MM-dd` format. It cannot be earlier than `StartTime` and must be in the same month as `StartTime`. For `MONTHLY`, this parameter is optional. If specified, it must be the same as `StartTime`.
+	// The end time. This value is inclusive. Required when Granularity is DAILY. The format is yyyy-MM-dd. It cannot be earlier than StartTime and must be in the same month as StartTime. Optional when Granularity is MONTHLY. If specified, it must be the same as StartTime.
 	//
 	// example:
 	//
 	// 2026-09-07
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The time granularity. This parameter is required for business logic and is case-insensitive. Valid values: DAILY (aggregates by day) and MONTHLY (aggregates by month).
+	// The time granularity. This parameter is required for business logic. DAILY: aggregates by day. MONTHLY: aggregates by month. Case-insensitive.
 	//
 	// example:
 	//
@@ -407,7 +407,7 @@ type ListSplitSummaryRequestTagFilters struct {
 	//
 	// env
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The list of tag values. The system matches any given value under the specified tag key. If this parameter is not specified or an empty array is passed, only the existence of the tag key is required.
+	// The list of tag values. Matches any given value under the specified tag key. If this parameter is not specified or an empty array is passed, only the existence of the tag key is required.
 	//
 	// example:
 	//

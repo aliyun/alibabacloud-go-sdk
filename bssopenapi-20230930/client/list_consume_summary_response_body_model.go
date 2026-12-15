@@ -38,7 +38,7 @@ type ListConsumeSummaryResponseBody struct {
 	//
 	// example-next-token
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The unique identifier of this request, used for troubleshooting.
+	// The unique identifier for this request, used for troubleshooting.
 	//
 	// example:
 	//
@@ -110,25 +110,31 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// 65
 	AmountAfterCouponDeduction *string `json:"AmountAfterCouponDeduction,omitempty" xml:"AmountAfterCouponDeduction,omitempty"`
-	// The amount after discount, which represents the amount after applying discounts such as website promotions and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.
+	// The amount after discount, which represents the amount after applying discounts such as official website discounts and contract discounts. Coupons are not deducted at this point. When all related fields are available, it equals AmountAfterSavingPlanDeduction - PromotionAmount.
 	//
 	// example:
 	//
 	// 70
 	AmountAfterPromotionDeduction *string `json:"AmountAfterPromotionDeduction,omitempty" xml:"AmountAfterPromotionDeduction,omitempty"`
-	// The amount after savings plan deduction, which is the remaining amount after deducting the list price portion covered by the savings plan. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.
+	// The amount after savings plan deduction, which is the remaining amount after deducting the list price of the savings plan deduction from the total list price. When all related fields are available, it equals ListPrice - SavingPlanDeductListPrice.
+	//
+	// example:
+	//
+	// 90
+	AmountAfterSavingPlanDeduction *string `json:"AmountAfterSavingPlanDeduction,omitempty" xml:"AmountAfterSavingPlanDeduction,omitempty"`
+	// The amount after subscription deduction, which is the total list price minus the total list price deducted by subscriptions. Discounts and coupons are not deducted.
 	//
 	// example:
 	//
 	// 80
-	AmountAfterSavingPlanDeduction *string `json:"AmountAfterSavingPlanDeduction,omitempty" xml:"AmountAfterSavingPlanDeduction,omitempty"`
-	// The billing date, which is the consumption date of the cloud product, in the format of yyyy-MM-dd. It has a value only when summarized by day.
+	AmountAfterSubscriptionDeduction *string `json:"AmountAfterSubscriptionDeduction,omitempty" xml:"AmountAfterSubscriptionDeduction,omitempty"`
+	// The billing date, which is the consumption date of the cloud service, in the format of yyyy-MM-dd. It has a value only when summarized by day.
 	//
 	// example:
 	//
 	// 2026-10-01
 	BillingDate *string `json:"BillingDate,omitempty" xml:"BillingDate,omitempty"`
-	// The billing formula, which describes how the total list price is calculated. It should be understood in combination with the list price on the Alibaba Cloud website, usage, duration, and other billing factors.
+	// The billing formula, which describes how the total list price is calculated. It should be understood in conjunction with the list price on the official website, usage, duration, and other billing factors.
 	//
 	// example:
 	//
@@ -152,7 +158,7 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// 2026-10
 	BillingMonth *string `json:"BillingMonth,omitempty" xml:"BillingMonth,omitempty"`
-	// The usage that is ultimately used for fee calculation. If usage deduction is applied, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
+	// The usage that is ultimately used for fee calculation. When usage deduction applies, this is the usage before deduction minus the usage deducted by resource plans, free quotas, and other deductions.
 	//
 	// example:
 	//
@@ -164,7 +170,7 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// GB
 	BillingQuantityUnit *string `json:"BillingQuantityUnit,omitempty" xml:"BillingQuantityUnit,omitempty"`
-	// The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. If duration deduction is applied, this is the duration before deduction minus the deducted duration.
+	// The duration, which represents the purchase or usage duration involved in billing. It has a value only when the billing formula involves time. When duration deduction applies, this is the duration before deduction minus the deducted duration.
 	//
 	// example:
 	//
@@ -174,21 +180,21 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// example:
 	//
-	// Hours
+	// Hour
 	ChargeDurationUnit *string `json:"ChargeDurationUnit,omitempty" xml:"ChargeDurationUnit,omitempty"`
-	// The billing method. Returns the display name such as subscription or pay-as-you-go.
+	// The billing method. Returns the display name, such as subscription or pay-as-you-go.
 	//
 	// example:
 	//
 	// Pay-as-you-go
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The commodity code, used to uniquely identify a specific commodity under a cloud product.
+	// The commodity code, used to uniquely identify a specific commodity under a cloud service.
 	//
 	// example:
 	//
 	// ecs
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	// The commodity name, which is the display name of a specific commodity under a cloud product.
+	// The commodity name, which is the display name of a specific commodity under a cloud service.
 	//
 	// example:
 	//
@@ -218,7 +224,7 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// example-summary-key
 	HashKey *string `json:"HashKey,omitempty" xml:"HashKey,omitempty"`
-	// The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when the cloud product generates bills. The billing granularity may differ from the resource management granularity, so it may be different from ResourceId.
+	// The instance ID at the billing granularity, which represents the instance identity used to aggregate fees when a cloud service generates a bill. The billing granularity may differ from the resource management granularity, so it may differ from ResourceId.
 	//
 	// example:
 	//
@@ -242,37 +248,37 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// Pay-as-you-go fee for cloud resources
 	LineItemType *string `json:"LineItemType,omitempty" xml:"LineItemType,omitempty"`
-	// The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API operation is the total amount. For the unit list price, see ListUnitPrice.
+	// The total list price, which represents the total amount calculated based on the list price for the purchased cloud resource configuration. Savings plan deductions, discounts, and coupons are not deducted yet. Note that ListPrice in this API is the total amount. For the unit list price, see ListUnitPrice.
 	//
 	// example:
 	//
 	// 100
 	ListPrice *string `json:"ListPrice,omitempty" xml:"ListPrice,omitempty"`
-	// The price unit, which is the unit corresponding to the list price ListUnitPrice on the Alibaba Cloud website, such as CNY/GB.
+	// The price unit, which is the unit corresponding to the list price ListUnitPrice on the official website, such as CNY/GB.
 	//
 	// example:
 	//
-	// CNY/GB/Hour
+	// CNY/GB/hour
 	ListPriceUnit *string `json:"ListPriceUnit,omitempty" xml:"ListPriceUnit,omitempty"`
-	// The list price on the Alibaba Cloud website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
+	// The list price on the official website, which is the unit list price of the commodity. It differs in meaning from the total list price ListPrice. In scenarios such as tiered pricing, you cannot recalculate the fee by simply multiplying a single unit price by the total usage.
 	//
 	// example:
 	//
 	// 1
 	ListUnitPrice *string `json:"ListUnitPrice,omitempty" xml:"ListUnitPrice,omitempty"`
-	// The product code, used to uniquely identify a specific cloud product.
+	// The product code, used to uniquely identify a specific cloud service.
 	//
 	// example:
 	//
 	// ecs
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The product name, which is the display name of the cloud product.
+	// The product name, which is the display name of the cloud service.
 	//
 	// example:
 	//
 	// Elastic Compute Service
 	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
-	// The discount amount, which represents the total discounts such as website promotions and contract discounts. Coupon deductions are separately recorded in CouponAmount.
+	// The discount amount, which represents the total discounts such as official website discounts and contract discounts. Coupon deductions are separately recorded in CouponAmount.
 	//
 	// example:
 	//
@@ -290,43 +296,43 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// cn-hangzhou
 	RegionCode *string `json:"RegionCode,omitempty" xml:"RegionCode,omitempty"`
-	// The region, which represents the display name of the region where the cloud resource is located. For products sold by region, it usually corresponds to the region selected when placing the order.
+	// The region, which represents the display name of the region where the cloud resource is located. For products sold by region, this usually corresponds to the region selected when placing the order.
 	//
 	// example:
 	//
 	// China (Hangzhou)
 	RegionName *string `json:"RegionName,omitempty" xml:"RegionName,omitempty"`
-	// The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. The new version of the bill corresponds to the "payable amount (tax inclusive)" caliber. For fee reconciliation, refer to the actual return value of this field.
+	// The payable amount, which is the fee to be paid after savings plan deductions, discounts, and coupon deductions. In the new version of bills, this corresponds to the payable amount (tax-inclusive) caliber. For fee verification, refer to the actual return value of this field.
 	//
 	// example:
 	//
 	// 65
 	RequireAmount *string `json:"RequireAmount,omitempty" xml:"RequireAmount,omitempty"`
-	// The resource ID, used to uniquely identify the cloud resource in the corresponding cloud product or service.
+	// The resource ID, used to uniquely identify a cloud resource in the corresponding cloud service.
 	//
 	// example:
 	//
 	// i-example001
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The resource ownership account ID, which is the ID of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
+	// The ID of the resource ownership account, which is the ID of the account that actually uses the cloud resource instance. It may differ from the purchasing account.
 	//
 	// example:
 	//
 	// 1234567890123456
 	ResourceOwnerAccountId *string `json:"ResourceOwnerAccountId,omitempty" xml:"ResourceOwnerAccountId,omitempty"`
-	// The resource ownership account name, which is the name of the account that actually uses the cloud resource instance. It may be different from the purchasing account.
+	// The resource ownership account, which is the name of the account that actually uses the cloud resource instance. It may differ from the purchasing account.
 	//
 	// example:
 	//
 	// owner@example.com
 	ResourceOwnerAccountName *string `json:"ResourceOwnerAccountName,omitempty" xml:"ResourceOwnerAccountName,omitempty"`
-	// The ID of the account that purchased the resource, which is the ID of the account that placed the order for the cloud resource instance.
+	// The ID of the resource purchasing account, which is the ID of the account that placed the order to purchase the cloud resource instance.
 	//
 	// example:
 	//
 	// 1234567890123456
 	ResourcePurchaseAccountId *string `json:"ResourcePurchaseAccountId,omitempty" xml:"ResourcePurchaseAccountId,omitempty"`
-	// The name of the account that purchased the resource, which is the name of the account that placed the order for the cloud resource instance.
+	// The resource purchasing account, which is the name of the account that placed the order to purchase the cloud resource instance.
 	//
 	// example:
 	//
@@ -338,11 +344,11 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// 8
 	SavingPlanDeductAmount *string `json:"SavingPlanDeductAmount,omitempty" xml:"SavingPlanDeductAmount,omitempty"`
-	// The total list price deducted by the savings plan, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
+	// The total list price deducted by savings plans, which is the amount calculated based on the list price for the pay-as-you-go resource fees deducted by the savings plan.
 	//
 	// example:
 	//
-	// 20
+	// 10
 	SavingPlanDeductListPrice *string `json:"SavingPlanDeductListPrice,omitempty" xml:"SavingPlanDeductListPrice,omitempty"`
 	// The service entity, which is the name of the company that actually provides the product or service. Different products may correspond to different companies.
 	//
@@ -350,6 +356,12 @@ type ListConsumeSummaryResponseBodyData struct {
 	//
 	// Sample service entity
 	ServiceEntity *string `json:"ServiceEntity,omitempty" xml:"ServiceEntity,omitempty"`
+	// The total list price deducted by subscriptions, which is the sum of the total list price deducted by SPN and credit-based deductions.
+	//
+	// example:
+	//
+	// 20
+	SubscriptionDeductGrossAmount *string `json:"SubscriptionDeductGrossAmount,omitempty" xml:"SubscriptionDeductGrossAmount,omitempty"`
 }
 
 func (s ListConsumeSummaryResponseBodyData) String() string {
@@ -370,6 +382,10 @@ func (s *ListConsumeSummaryResponseBodyData) GetAmountAfterPromotionDeduction() 
 
 func (s *ListConsumeSummaryResponseBodyData) GetAmountAfterSavingPlanDeduction() *string {
 	return s.AmountAfterSavingPlanDeduction
+}
+
+func (s *ListConsumeSummaryResponseBodyData) GetAmountAfterSubscriptionDeduction() *string {
+	return s.AmountAfterSubscriptionDeduction
 }
 
 func (s *ListConsumeSummaryResponseBodyData) GetBillingDate() *string {
@@ -524,6 +540,10 @@ func (s *ListConsumeSummaryResponseBodyData) GetServiceEntity() *string {
 	return s.ServiceEntity
 }
 
+func (s *ListConsumeSummaryResponseBodyData) GetSubscriptionDeductGrossAmount() *string {
+	return s.SubscriptionDeductGrossAmount
+}
+
 func (s *ListConsumeSummaryResponseBodyData) SetAmountAfterCouponDeduction(v string) *ListConsumeSummaryResponseBodyData {
 	s.AmountAfterCouponDeduction = &v
 	return s
@@ -536,6 +556,11 @@ func (s *ListConsumeSummaryResponseBodyData) SetAmountAfterPromotionDeduction(v 
 
 func (s *ListConsumeSummaryResponseBodyData) SetAmountAfterSavingPlanDeduction(v string) *ListConsumeSummaryResponseBodyData {
 	s.AmountAfterSavingPlanDeduction = &v
+	return s
+}
+
+func (s *ListConsumeSummaryResponseBodyData) SetAmountAfterSubscriptionDeduction(v string) *ListConsumeSummaryResponseBodyData {
+	s.AmountAfterSubscriptionDeduction = &v
 	return s
 }
 
@@ -726,6 +751,11 @@ func (s *ListConsumeSummaryResponseBodyData) SetSavingPlanDeductListPrice(v stri
 
 func (s *ListConsumeSummaryResponseBodyData) SetServiceEntity(v string) *ListConsumeSummaryResponseBodyData {
 	s.ServiceEntity = &v
+	return s
+}
+
+func (s *ListConsumeSummaryResponseBodyData) SetSubscriptionDeductGrossAmount(v string) *ListConsumeSummaryResponseBodyData {
+	s.SubscriptionDeductGrossAmount = &v
 	return s
 }
 

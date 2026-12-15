@@ -24,39 +24,39 @@ type iListConsumeSummaryRequest interface {
 }
 
 type ListConsumeSummaryRequest struct {
-	// The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see "Common filtering" in the supplementary description of request parameters.
+	// The common filter conditions. Valid conditions for different fields take effect simultaneously. For supported fields and operations, see Common filtering in the supplementary description of request parameters.
 	//
 	// example:
 	//
 	// [{"FilterField":"ProductCode","Operation":"IN","Values":["ecs"]}]
 	CommonFilters []*ListConsumeSummaryRequestCommonFilters `json:"CommonFilters,omitempty" xml:"CommonFilters,omitempty" type:"Repeated"`
-	// The summary dimension. Valid values:
+	// The aggregation dimension. Valid values:
 	//
-	// `BILLING_ITEM`: Summarizes by billing item. This is the default value.
+	// `BILLING_ITEM`: aggregates data by billing item. This is the default value.
 	//
-	// `RESOURCE`: Summarizes by resource.
+	// `RESOURCE`: aggregates data by resource.
 	//
-	// `PRODUCT`: Summarizes by product.
+	// `PRODUCT`: aggregates data by product.
 	//
-	// `ACCOUNT`: Summarizes by account.
+	// `ACCOUNT`: aggregates data by account.
 	//
 	// example:
 	//
 	// BILLING_ITEM
 	DimensionType *string `json:"DimensionType,omitempty" xml:"DimensionType,omitempty"`
-	// The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.
+	// The query scope for enterprises and accounts. If you do not specify this parameter, the default bill scope of the current calling account is used. You can specify only one enterprise object per request, and the actual scope is limited by permissions.
 	//
 	// example:
 	//
 	// [{"EcId":"123456","AccountIds":[1234567890123456]}]
 	EcIdAccountIds []*ListConsumeSummaryRequestEcIdAccountIds `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty" type:"Repeated"`
-	// The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
+	// The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
+	// The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.
 	//
 	// example:
 	//
@@ -160,19 +160,19 @@ func (s *ListConsumeSummaryRequest) Validate() error {
 }
 
 type ListConsumeSummaryRequestCommonFilters struct {
-	// The name of the filter field. For supported fields and operations, see "Common filtering" in the supplementary description of request parameters.
+	// The name of the filter field. For supported fields and operations, see Common filtering in the supplementary description of request parameters.
 	//
 	// example:
 	//
 	// ProductCode
 	FilterField *string `json:"FilterField,omitempty" xml:"FilterField,omitempty"`
-	// The operator. Default value: `IN`. `IN` indicates inclusion or exact match. `NOT` indicates exclusion. `PREFIX` indicates prefix match. For the specific support scope, see "Common filtering" in the supplementary description of request parameters.
+	// The operator. Default value: `IN`. `IN` indicates inclusion or exact match, `NOT` indicates exclusion, and `PREFIX` indicates prefix match. For the specific support scope, see Common filtering in the supplementary description of request parameters.
 	//
 	// example:
 	//
 	// IN
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The filter values. String arrays are always used, even for single values, Boolean values, and account IDs.
+	// The filter values always use a string array, even for single values, Boolean values, and account IDs.
 	//
 	// example:
 	//
@@ -220,7 +220,7 @@ func (s *ListConsumeSummaryRequestCommonFilters) Validate() error {
 }
 
 type ListConsumeSummaryRequestEcIdAccountIds struct {
-	// The list of account IDs to query. This parameter is required when an enterprise object is passed. If the entire EcIdAccountIds parameter is omitted, the data of the current calling account is queried by default.
+	// The list of account IDs to be queried. This parameter is required when an enterprise object is passed. If the entire EcIdAccountIds parameter is omitted, the data of the current calling account is queried by default.
 	//
 	// example:
 	//
@@ -265,23 +265,23 @@ func (s *ListConsumeSummaryRequestEcIdAccountIds) Validate() error {
 }
 
 type ListConsumeSummaryRequestPeriod struct {
-	// The end time. For a monthly query, only one month is supported at a time. The value must be the same as the start month and formatted as `yyyy-MM`.
+	// If you query data by month, only one month is supported per query. The value must be the same as the start month, and the format is `yyyy-MM`.
 	//
-	// For a daily query, this parameter is required and formatted as `yyyy-MM-dd`. It cannot be earlier than the start date, and the start and end dates must be in the same month.
+	// If you query data by day, this parameter is required, and the format is `yyyy-MM-dd`. The end date cannot be earlier than the start date, and the start and end dates must be in the same month.
 	//
 	// example:
 	//
 	// 2026-10-07
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The time granularity. Valid values: `MONTHLY`: Summarizes by month. `DAILY`: Summarizes by day.
+	// Valid values: `MONTHLY`: aggregates data by month. `DAILY`: aggregates data by day.
 	//
 	// example:
 	//
 	// DAILY
 	Granularity *string `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
-	// The start time. Format for monthly query: `yyyy-MM`.
+	// If you query data by month, the format is `yyyy-MM`.
 	//
-	// Format for daily query: `yyyy-MM-dd`.
+	// If you query data by day, the format is `yyyy-MM-dd`.
 	//
 	// example:
 	//

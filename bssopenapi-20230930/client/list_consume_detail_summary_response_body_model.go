@@ -34,7 +34,7 @@ type ListConsumeDetailSummaryResponseBody struct {
 	//
 	// eyJwYWdlIjoyfQ==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID of this API call, which can be provided for troubleshooting.
+	// The request ID for this API call. You can provide this ID when troubleshooting issues.
 	//
 	// example:
 	//
@@ -100,23 +100,23 @@ func (s *ListConsumeDetailSummaryResponseBody) Validate() error {
 }
 
 type ListConsumeDetailSummaryResponseBodyData struct {
-	// The amount after discount. The amount after deducting the portion covered by the subscription and the bill discounts, which still includes the portion that can be deducted by coupons.
+	// The amount after discount. The amount after deducting the portion covered by the savings plan and the bill discounts. This amount still includes the portion that can be deducted by coupons.
 	//
-	// Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).
+	// Amount after discount (AmountAfterDiscount) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount).
 	//
 	// example:
 	//
 	// 0
 	AmountAfterDiscount *string `json:"AmountAfterDiscount,omitempty" xml:"AmountAfterDiscount,omitempty"`
-	// The amount after subscription deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the subscription from the gross amount.
+	// The amount after savings plan deduction. The remaining pay-as-you-go fees after deducting the list price of the portion covered by the savings plan from the gross amount.
 	//
-	// Amount after subscription deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount).
+	// Amount after savings plan deduction (AmountAfterSubscriptionDeduction) = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount).
 	//
 	// example:
 	//
 	// 0
 	AmountAfterSubscriptionDeduction *string `json:"AmountAfterSubscriptionDeduction,omitempty" xml:"AmountAfterSubscriptionDeduction,omitempty"`
-	// The billing date. The date when the user incurred consumption for using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.
+	// The billing date. The date when the user incurred consumption by using the cloud product. The API uses the YYYY-MM-DD format. This field may be empty when summarized by month.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// Instance type
 	BillingItemName *string `json:"BillingItemName,omitempty" xml:"BillingItemName,omitempty"`
-	// The billing month. Corresponds to the month to which the bill belongs as listed in the contract. The API uses the YYYY-MM format.
+	// The billing month. Corresponds to the billing month listed in the contract. The API uses the YYYY-MM format.
 	//
 	// example:
 	//
@@ -164,17 +164,17 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// ecs
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	// The commodity name, which is the name of the specific commodity corresponding to CommodityCode under the cloud product.
+	// The commodity name, which is the specific commodity name corresponding to CommodityCode under the cloud product.
 	//
 	// example:
 	//
 	// Elastic Compute Service (Pay-as-you-go)
 	CommodityName *string `json:"CommodityName,omitempty" xml:"CommodityName,omitempty"`
-	// The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, postpaid, and adjustment. For example, the transaction type for pay-as-you-go products is postpaid, and a subscription order that is refunded after payment corresponds to unsubscription.
+	// The transaction type. Indicates the transaction that generated the bill, including new purchase, renewal, downgrade, upgrade, unsubscription, exchange, fixed-fee installment, pay-as-you-go, and adjustment. For example, the transaction type for pay-as-you-go products is pay-as-you-go, and a subscription order that is refunded after payment corresponds to unsubscription.
 	//
 	// example:
 	//
-	// Postpaid
+	// Pay-as-you-go
 	ConsumeType *string `json:"ConsumeType,omitempty" xml:"ConsumeType,omitempty"`
 	// The coupon deduction amount. The amount deducted by using coupons in the bill. This portion of the amount cannot be invoiced.
 	//
@@ -206,7 +206,7 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// i-example001
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The resource name. The custom name set by the user for the cloud resource, which is displayed as "Resource Name" in the bill details.
+	// The resource name. The custom name set by the user for the cloud resource, which is displayed as Resource Name in the bill details.
 	//
 	// example:
 	//
@@ -224,7 +224,7 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// 202508_0103v1_001_0c89...
 	LineItemId *string `json:"LineItemId,omitempty" xml:"LineItemId,omitempty"`
-	// The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.
+	// The fee type. Indicates the cause of the fee. For example, subscription prepaid fees correspond to the subscription payment made when placing an order, subscription postpaid fees correspond to the postpaid portion of a subscription, and subscription unsubscription fees correspond to refunds. Pay-as-you-go fees for cloud resources are generated based on actual usage within the billing cycle. Adjustment fees, rounding fees, minimum commitment and capping fees, and commission fees correspond to bill adjustments, settlement differences, contract agreements, and platform commissions, respectively.
 	//
 	// example:
 	//
@@ -242,13 +242,13 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// CNY/instance/hour
 	ListPriceUnit *string `json:"ListPriceUnit,omitempty" xml:"ListPriceUnit,omitempty"`
-	// <props="china">The payable amount (tax-inclusive): the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions.
+	// <props="china">The payable amount (tax-inclusive): the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions.
 	//
-	// Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+	// Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
 	//
-	// <props="intl">The payable amount: the actual amount payable by the user after enjoying subscription deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.
+	// <props="intl">The payable amount: the actual amount payable by the user after enjoying savings plan deductions, discounts, and coupon deductions. Taxes are listed separately as an independent fee type, so the payable amount in a single bill line is tax-exclusive.
 	//
-	// Payable amount = Gross amount (GrossAmount) - Subscription deducted gross amount (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
+	// Payable amount = Gross amount (GrossAmount) - Gross amount deducted by the savings plan (SubscriptionDeductGrossAmount) - Discount amount (DiscountAmount) - Coupon deduction amount (CouponDeductionAmount).
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// cn-shanghai
 	RegionCode *string `json:"RegionCode,omitempty" xml:"RegionCode,omitempty"`
-	// The resource ID. The unique identity allocated by the cloud product or service for the resource allocation of a specific resource, used to locate the actually used resource.
+	// The resource ID. The unique identity that the cloud product or service will allocate during resource allocation for a specific resource, used to locate the actually used resource.
 	//
 	// example:
 	//
@@ -320,13 +320,13 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// Alibaba Cloud Computing Ltd
 	ServiceEntity *string `json:"ServiceEntity,omitempty" xml:"ServiceEntity,omitempty"`
-	// The subscription deduction amount. The committed spend actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.
+	// The savings plan deduction amount. The committed amount actually consumed by the savings plan to cover this pay-as-you-go fee, calculated based on the savings plan discount.
 	//
 	// example:
 	//
 	// 2
 	SubscriptionDeductAmount *string `json:"SubscriptionDeductAmount,omitempty" xml:"SubscriptionDeductAmount,omitempty"`
-	// The subscription deducted gross amount. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.
+	// The gross amount deducted by the savings plan. The amount of pay-as-you-go resource fees covered by the savings plan, converted based on the original list price of the resources.
 	//
 	// example:
 	//
@@ -338,7 +338,7 @@ type ListConsumeDetailSummaryResponseBodyData struct {
 	//
 	// 5
 	Usage *string `json:"Usage,omitempty" xml:"Usage,omitempty"`
-	// The usage unit, which indicates the measurement unit used for Usage. For example, when measured by the number of instances, the unit is instance.
+	// The usage unit, which indicates the unit of measurement used for Usage. For example, when measured by the number of instances, the unit is instance.
 	//
 	// example:
 	//

@@ -28,11 +28,11 @@ type iListSplitDetailSummaryShrinkRequest interface {
 }
 
 type ListSplitDetailSummaryShrinkRequest struct {
-	// The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.
+	// The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.
 	CommonFiltersShrink *string `json:"CommonFilters,omitempty" xml:"CommonFilters,omitempty"`
 	// Filters results by cost category. Each condition specifies a cost category name and the category values to match.
 	CostCategoriesFiltersShrink *string `json:"CostCategoriesFilters,omitempty" xml:"CostCategoriesFilters,omitempty"`
-	// The list of enterprises and accounts. If this parameter is empty, the current account is queried.
+	// The list of enterprises and accounts. If empty, the current account is queried.
 	EcIdAccountIdsShrink *string `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty"`
 	// The maximum number of split bill summary records returned per page.
 	//
@@ -40,7 +40,7 @@ type ListSplitDetailSummaryShrinkRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.
+	// The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.
 	//
 	// example:
 	//

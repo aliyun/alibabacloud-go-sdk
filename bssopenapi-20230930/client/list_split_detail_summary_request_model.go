@@ -28,11 +28,11 @@ type iListSplitDetailSummaryRequest interface {
 }
 
 type ListSplitDetailSummaryRequest struct {
-	// The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, refer to the supplementary description of request parameters below.
+	// The list of common filter conditions. Each item specifies the filter field, matching operation, and values through FilterField, Operation, and Values. For supported combinations, see the supplementary description of request parameters below.
 	CommonFilters []*ListSplitDetailSummaryRequestCommonFilters `json:"CommonFilters,omitempty" xml:"CommonFilters,omitempty" type:"Repeated"`
 	// Filters results by cost category. Each condition specifies a cost category name and the category values to match.
 	CostCategoriesFilters []*ListSplitDetailSummaryRequestCostCategoriesFilters `json:"CostCategoriesFilters,omitempty" xml:"CostCategoriesFilters,omitempty" type:"Repeated"`
-	// The list of enterprises and accounts. If this parameter is empty, the current account is queried.
+	// The list of enterprises and accounts. If empty, the current account is queried.
 	EcIdAccountIds []*ListSplitDetailSummaryRequestEcIdAccountIds `json:"EcIdAccountIds,omitempty" xml:"EcIdAccountIds,omitempty" type:"Repeated"`
 	// The maximum number of split bill summary records returned per page.
 	//
@@ -40,7 +40,7 @@ type ListSplitDetailSummaryRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The ID of the primary sales site. If this parameter is empty, the ID of the sales site to which the current user belongs is used by default.
+	// The ID of the primary marketplace. If empty, the ID of the marketplace to which the current user belongs is used by default.
 	//
 	// example:
 	//
@@ -186,19 +186,19 @@ func (s *ListSplitDetailSummaryRequest) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestCommonFilters struct {
-	// The name of the field used for filtering. For example, ProductCode represents the product code, and FinanceUnitId represents the financial unit ID.
+	// The name of the field used for filtering. For example, ProductCode indicates the product code, and FinanceUnitId indicates the financial unit ID.
 	//
 	// example:
 	//
 	// ProductCode
 	FilterField *string `json:"FilterField,omitempty" xml:"FilterField,omitempty"`
-	// The matching operation. IN matches the given values. NOT excludes the given values. PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, refer to the description below.
+	// The matching operation. IN matches the given values, NOT excludes the given values, and PREFIX matches by literal prefix. If omitted, IN is used. For the operations supported by each field, see the description below.
 	//
 	// example:
 	//
 	// IN
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The list of string values to match with the FilterField. For example, to query Elastic Compute Service (ECS) by ProductCode, pass `["ecs"]`.
+	// The list of string values to match with FilterField. For example, pass `["ecs"]` when querying Elastic Compute Service (ECS) by ProductCode.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -242,7 +242,7 @@ func (s *ListSplitDetailSummaryRequestCommonFilters) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestCostCategoriesFilters struct {
-	// The cost category name used for filtering.
+	// The name of the cost category used for filtering.
 	//
 	// This parameter is required.
 	//
@@ -250,7 +250,7 @@ type ListSplitDetailSummaryRequestCostCategoriesFilters struct {
 	//
 	// Business line
 	CostCategoriesKey *string `json:"CostCategoriesKey,omitempty" xml:"CostCategoriesKey,omitempty"`
-	// The list of cost category values to match. If this parameter is omitted or an empty array is passed, records are filtered by the CostCategoriesKey, matching all records that have this cost category.
+	// The list of cost category values to match. If omitted or an empty array is passed, records with the specified CostCategoriesKey are filtered.
 	CostCategoriesValues []*string `json:"CostCategoriesValues,omitempty" xml:"CostCategoriesValues,omitempty" type:"Repeated"`
 }
 
@@ -285,7 +285,7 @@ func (s *ListSplitDetailSummaryRequestCostCategoriesFilters) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestEcIdAccountIds struct {
-	// The list of account IDs to access. If this parameter is empty, all accounts under the current entity ID are selected.
+	// The list of accounts to access. If empty, all accounts under the current entity ID are selected.
 	AccountIds []*int64 `json:"AccountIds,omitempty" xml:"AccountIds,omitempty" type:"Repeated"`
 	// The ID of the enterprise entity.
 	//
@@ -326,13 +326,13 @@ func (s *ListSplitDetailSummaryRequestEcIdAccountIds) Validate() error {
 }
 
 type ListSplitDetailSummaryRequestPeriod struct {
-	// Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, but it must fall within the same billing month and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.
+	// Required for daily aggregation. Specify the end date in the YYYY-MM-DD format. The end date can be the same as the start date, must be within the same billing month, and cannot be earlier than the start date. For monthly aggregation, this parameter is optional. If specified, it must be the same as StartTime.
 	//
 	// example:
 	//
 	// 2025-08-06
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The aggregation granularity. DAILY aggregates data by billing date. MONTHLY aggregates data by billing month.
+	// The aggregation granularity. DAILY aggregates data by billing date, and MONTHLY aggregates data by billing month.
 	//
 	// example:
 	//
@@ -394,7 +394,7 @@ type ListSplitDetailSummaryRequestTagFilters struct {
 	//
 	// department
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The list of tag values to match. If this parameter is omitted or an empty array is passed, resources are filtered by the TagKey, matching all resources that have this tag key.
+	// The list of tag values to match. If omitted or an empty array is passed, resources with the specified TagKey are filtered.
 	TagValues []*string `json:"TagValues,omitempty" xml:"TagValues,omitempty" type:"Repeated"`
 }
 
