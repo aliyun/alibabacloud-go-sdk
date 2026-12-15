@@ -13,6 +13,8 @@ type iDescribeAppInstanceAttributeResponseBody interface {
 	GetAppName() *string
 	SetAppType(v string) *DescribeAppInstanceAttributeResponseBody
 	GetAppType() *string
+	SetArchived(v bool) *DescribeAppInstanceAttributeResponseBody
+	GetArchived() *bool
 	SetBranchName(v string) *DescribeAppInstanceAttributeResponseBody
 	GetBranchName() *string
 	SetBranchingEnabled(v string) *DescribeAppInstanceAttributeResponseBody
@@ -83,6 +85,8 @@ type DescribeAppInstanceAttributeResponseBody struct {
 	// supabase
 	AppType *string `json:"AppType,omitempty" xml:"AppType,omitempty"`
 	// The reserved parameter.
+	Archived *bool `json:"Archived,omitempty" xml:"Archived,omitempty"`
+	// The reserved parameter.
 	//
 	// example:
 	//
@@ -96,13 +100,13 @@ type DescribeAppInstanceAttributeResponseBody struct {
 	BranchingEnabled *string `json:"BranchingEnabled,omitempty" xml:"BranchingEnabled,omitempty"`
 	// The component list.
 	Components []*DescribeAppInstanceAttributeResponseBodyComponents `json:"Components,omitempty" xml:"Components,omitempty" type:"Repeated"`
-	// The instance ID of the RDS PostgreSQL database instance associated with the AI application.
+	// The instance ID of the RDS PostgreSQL database connected to the AI application.
 	//
 	// example:
 	//
 	// pgm-2ze49qv594vi****
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The EIP instance ID.
+	// The instance ID of the EIP.
 	//
 	// example:
 	//
@@ -254,6 +258,10 @@ func (s *DescribeAppInstanceAttributeResponseBody) GetAppType() *string {
 	return s.AppType
 }
 
+func (s *DescribeAppInstanceAttributeResponseBody) GetArchived() *bool {
+	return s.Archived
+}
+
 func (s *DescribeAppInstanceAttributeResponseBody) GetBranchName() *string {
 	return s.BranchName
 }
@@ -369,6 +377,11 @@ func (s *DescribeAppInstanceAttributeResponseBody) SetAppName(v string) *Describ
 
 func (s *DescribeAppInstanceAttributeResponseBody) SetAppType(v string) *DescribeAppInstanceAttributeResponseBody {
 	s.AppType = &v
+	return s
+}
+
+func (s *DescribeAppInstanceAttributeResponseBody) SetArchived(v bool) *DescribeAppInstanceAttributeResponseBody {
+	s.Archived = &v
 	return s
 }
 
@@ -579,7 +592,7 @@ type DescribeAppInstanceAttributeResponseBodyUploadKeyList struct {
 	//
 	// example:
 	//
-	// Reserved parameter
+	// false
 	IsSystemKey *bool `json:"IsSystemKey,omitempty" xml:"IsSystemKey,omitempty"`
 	// The reserved parameter.
 	//
@@ -591,7 +604,7 @@ type DescribeAppInstanceAttributeResponseBodyUploadKeyList struct {
 	//
 	// example:
 	//
-	// Reserved parameter
+	// 1073741824
 	SlsStorageBytes *int64 `json:"SlsStorageBytes,omitempty" xml:"SlsStorageBytes,omitempty"`
 	// The reserved parameter.
 	//
