@@ -1904,6 +1904,100 @@ func (client *Client) CreateDeliveryTask(request *CreateDeliveryTaskRequest) (_r
 
 // Summary:
 //
+// Creates a skill.
+//
+// Description:
+//
+// Creates a skill.
+//
+// @param request - CreateDigitalEmployeeSkillRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDigitalEmployeeSkillResponse
+func (client *Client) CreateDigitalEmployeeSkillWithOptions(name *string, request *CreateDigitalEmployeeSkillRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateDigitalEmployeeSkillResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Enable) {
+		body["enable"] = request.Enable
+	}
+
+	if !dara.IsNil(request.Files) {
+		body["files"] = request.Files
+	}
+
+	if !dara.IsNil(request.Remark) {
+		body["remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.SkillName) {
+		body["skillName"] = request.SkillName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDigitalEmployeeSkill"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/skill"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDigitalEmployeeSkillResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a skill.
+//
+// Description:
+//
+// Creates a skill.
+//
+// @param request - CreateDigitalEmployeeSkillRequest
+//
+// @return CreateDigitalEmployeeSkillResponse
+func (client *Client) CreateDigitalEmployeeSkill(name *string, request *CreateDigitalEmployeeSkillRequest) (_result *CreateDigitalEmployeeSkillResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateDigitalEmployeeSkillResponse{}
+	_body, _err := client.CreateDigitalEmployeeSkillWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates storage for EntityStore.
 //
 // @param request - CreateEntityStoreRequest
@@ -2393,6 +2487,73 @@ func (client *Client) CreateNotifyPolicy(request *CreateNotifyPolicyRequest) (_r
 	headers := make(map[string]*string)
 	_result = &CreateNotifyPolicyResponse{}
 	_body, _err := client.CreateNotifyPolicyWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a notification policy.
+//
+// @param request - CreateNotifyStrategyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateNotifyStrategyResponse
+func (client *Client) CreateNotifyStrategyWithOptions(request *CreateNotifyStrategyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateNotifyStrategyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateNotifyStrategy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/notifyStrategies"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateNotifyStrategyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a notification policy.
+//
+// @param request - CreateNotifyStrategyRequest
+//
+// @return CreateNotifyStrategyResponse
+func (client *Client) CreateNotifyStrategy(request *CreateNotifyStrategyRequest) (_result *CreateNotifyStrategyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateNotifyStrategyResponse{}
+	_body, _err := client.CreateNotifyStrategyWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -3364,6 +3525,73 @@ func (client *Client) CreateTicket(request *CreateTicketRequest) (_result *Creat
 	headers := make(map[string]*string)
 	_result = &CreateTicketResponse{}
 	_body, _err := client.CreateTicketWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an event processing flow.
+//
+// @param request - CreateTransformerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateTransformerResponse
+func (client *Client) CreateTransformerWithOptions(request *CreateTransformerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateTransformerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateTransformer"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/transformers"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateTransformerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an event processing flow.
+//
+// @param request - CreateTransformerRequest
+//
+// @return CreateTransformerResponse
+func (client *Client) CreateTransformer(request *CreateTransformerRequest) (_result *CreateTransformerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CreateTransformerResponse{}
+	_body, _err := client.CreateTransformerWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4644,6 +4872,142 @@ func (client *Client) DeleteDeliveryTask(taskId *string, request *DeleteDelivery
 	headers := make(map[string]*string)
 	_result = &DeleteDeliveryTaskResponse{}
 	_body, _err := client.DeleteDeliveryTaskWithOptions(taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a digital employee.
+//
+// Description:
+//
+// Deletes a digital employee.
+//
+// @param request - DeleteDigitalEmployeeRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDigitalEmployeeResponse
+func (client *Client) DeleteDigitalEmployeeWithOptions(name *string, request *DeleteDigitalEmployeeRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteDigitalEmployeeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteDigitalEmployee"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digital-employee/" + dara.PercentEncode(dara.StringValue(name))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteDigitalEmployeeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a digital employee.
+//
+// Description:
+//
+// Deletes a digital employee.
+//
+// @param request - DeleteDigitalEmployeeRequest
+//
+// @return DeleteDigitalEmployeeResponse
+func (client *Client) DeleteDigitalEmployee(name *string, request *DeleteDigitalEmployeeRequest) (_result *DeleteDigitalEmployeeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteDigitalEmployeeResponse{}
+	_body, _err := client.DeleteDigitalEmployeeWithOptions(name, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a skill.
+//
+// Description:
+//
+// Deletes a skill.
+//
+// @param request - DeleteDigitalEmployeeSkillRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDigitalEmployeeSkillResponse
+func (client *Client) DeleteDigitalEmployeeSkillWithOptions(name *string, skillName *string, request *DeleteDigitalEmployeeSkillRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteDigitalEmployeeSkillResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteDigitalEmployeeSkill"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/skill/" + dara.PercentEncode(dara.StringValue(skillName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteDigitalEmployeeSkillResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a skill.
+//
+// Description:
+//
+// Deletes a skill.
+//
+// @param request - DeleteDigitalEmployeeSkillRequest
+//
+// @return DeleteDigitalEmployeeSkillResponse
+func (client *Client) DeleteDigitalEmployeeSkill(name *string, skillName *string, request *DeleteDigitalEmployeeSkillRequest) (_result *DeleteDigitalEmployeeSkillResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteDigitalEmployeeSkillResponse{}
+	_body, _err := client.DeleteDigitalEmployeeSkillWithOptions(name, skillName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5963,6 +6327,148 @@ func (client *Client) DeleteSubscription(subscriptionId *string, request *Delete
 
 // Summary:
 //
+// Deletes a session.
+//
+// Description:
+//
+// Deletes a session.
+//
+// @param request - DeleteThreadRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteThreadResponse
+func (client *Client) DeleteThreadWithOptions(name *string, threadId *string, request *DeleteThreadRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteThreadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteThread"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/thread/" + dara.PercentEncode(dara.StringValue(threadId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteThreadResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a session.
+//
+// Description:
+//
+// Deletes a session.
+//
+// @param request - DeleteThreadRequest
+//
+// @return DeleteThreadResponse
+func (client *Client) DeleteThread(name *string, threadId *string, request *DeleteThreadRequest) (_result *DeleteThreadResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteThreadResponse{}
+	_body, _err := client.DeleteThreadWithOptions(name, threadId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an event processing flow.
+//
+// Description:
+//
+// Deletes an event processing flow by ID.
+//
+// @param request - DeleteTransformerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteTransformerResponse
+func (client *Client) DeleteTransformerWithOptions(transformerId *string, request *DeleteTransformerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteTransformerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteTransformer"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/transformers/" + dara.PercentEncode(dara.StringValue(transformerId))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteTransformerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an event processing flow.
+//
+// Description:
+//
+// Deletes an event processing flow by ID.
+//
+// @param request - DeleteTransformerRequest
+//
+// @return DeleteTransformerResponse
+func (client *Client) DeleteTransformer(transformerId *string, request *DeleteTransformerRequest) (_result *DeleteTransformerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DeleteTransformerResponse{}
+	_body, _err := client.DeleteTransformerWithOptions(transformerId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a Umodel configuration.
 //
 // Description:
@@ -6421,6 +6927,80 @@ func (client *Client) DescribeRegions(request *DescribeRegionsRequest) (_result 
 
 // Summary:
 //
+// Pauses an integration.
+//
+// Description:
+//
+// Pauses the integration feature based on the specified integration UUID.
+//
+// @param request - DisableAlertEventIntegrationPolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DisableAlertEventIntegrationPolicyResponse
+func (client *Client) DisableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId *string, request *DisableAlertEventIntegrationPolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DisableAlertEventIntegrationPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DisableAlertEventIntegrationPolicy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertEventIntegrationPolicies/" + dara.PercentEncode(dara.StringValue(alertEventIntegrationPolicyId)) + "/disable"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DisableAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Pauses an integration.
+//
+// Description:
+//
+// Pauses the integration feature based on the specified integration UUID.
+//
+// @param request - DisableAlertEventIntegrationPolicyRequest
+//
+// @return DisableAlertEventIntegrationPolicyResponse
+func (client *Client) DisableAlertEventIntegrationPolicy(alertEventIntegrationPolicyId *string, request *DisableAlertEventIntegrationPolicyRequest) (_result *DisableAlertEventIntegrationPolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DisableAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.DisableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Pauses a silence policy.
 //
 // Description:
@@ -6569,6 +7149,72 @@ func (client *Client) DisableNotifyPolicy(uuid *string, request *DisableNotifyPo
 
 // Summary:
 //
+// Pauses a notification policy.
+//
+// @param request - DisableNotifyStrategyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DisableNotifyStrategyResponse
+func (client *Client) DisableNotifyStrategyWithOptions(notifyStrategyId *string, request *DisableNotifyStrategyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DisableNotifyStrategyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DisableNotifyStrategy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/notifyStrategies/" + dara.PercentEncode(dara.StringValue(notifyStrategyId)) + "/disable"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DisableNotifyStrategyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Pauses a notification policy.
+//
+// @param request - DisableNotifyStrategyRequest
+//
+// @return DisableNotifyStrategyResponse
+func (client *Client) DisableNotifyStrategy(notifyStrategyId *string, request *DisableNotifyStrategyRequest) (_result *DisableNotifyStrategyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DisableNotifyStrategyResponse{}
+	_body, _err := client.DisableNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Disables a subscription.
 //
 // @param request - DisableSubscriptionRequest
@@ -6626,6 +7272,146 @@ func (client *Client) DisableSubscription(subscriptionId *string, request *Disab
 	headers := make(map[string]*string)
 	_result = &DisableSubscriptionResponse{}
 	_body, _err := client.DisableSubscriptionWithOptions(subscriptionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Disables an event processing flow.
+//
+// @param request - DisableTransformerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DisableTransformerResponse
+func (client *Client) DisableTransformerWithOptions(transformerId *string, request *DisableTransformerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DisableTransformerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DisableTransformer"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/transformers/" + dara.PercentEncode(dara.StringValue(transformerId)) + "/disable"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DisableTransformerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Disables an event processing flow.
+//
+// @param request - DisableTransformerRequest
+//
+// @return DisableTransformerResponse
+func (client *Client) DisableTransformer(transformerId *string, request *DisableTransformerRequest) (_result *DisableTransformerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &DisableTransformerResponse{}
+	_body, _err := client.DisableTransformerWithOptions(transformerId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Starts the integration.
+//
+// Description:
+//
+// Starts an integration based on the specified ID.
+//
+// @param request - EnableAlertEventIntegrationPolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EnableAlertEventIntegrationPolicyResponse
+func (client *Client) EnableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId *string, request *EnableAlertEventIntegrationPolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *EnableAlertEventIntegrationPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("EnableAlertEventIntegrationPolicy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertEventIntegrationPolicies/" + dara.PercentEncode(dara.StringValue(alertEventIntegrationPolicyId)) + "/enable"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &EnableAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Starts the integration.
+//
+// Description:
+//
+// Starts an integration based on the specified ID.
+//
+// @param request - EnableAlertEventIntegrationPolicyRequest
+//
+// @return EnableAlertEventIntegrationPolicyResponse
+func (client *Client) EnableAlertEventIntegrationPolicy(alertEventIntegrationPolicyId *string, request *EnableAlertEventIntegrationPolicyRequest) (_result *EnableAlertEventIntegrationPolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &EnableAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.EnableAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6774,6 +7560,72 @@ func (client *Client) EnableNotifyPolicy(uuid *string, request *EnableNotifyPoli
 	headers := make(map[string]*string)
 	_result = &EnableNotifyPolicyResponse{}
 	_body, _err := client.EnableNotifyPolicyWithOptions(uuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables a notification policy.
+//
+// @param request - EnableNotifyStrategyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EnableNotifyStrategyResponse
+func (client *Client) EnableNotifyStrategyWithOptions(notifyStrategyId *string, request *EnableNotifyStrategyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *EnableNotifyStrategyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("EnableNotifyStrategy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/notifyStrategies/" + dara.PercentEncode(dara.StringValue(notifyStrategyId)) + "/enable"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &EnableNotifyStrategyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables a notification policy.
+//
+// @param request - EnableNotifyStrategyRequest
+//
+// @return EnableNotifyStrategyResponse
+func (client *Client) EnableNotifyStrategy(notifyStrategyId *string, request *EnableNotifyStrategyRequest) (_result *EnableNotifyStrategyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &EnableNotifyStrategyResponse{}
+	_body, _err := client.EnableNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7420,6 +8272,80 @@ func (client *Client) GetAlertAction(alertActionId *string, request *GetAlertAct
 	headers := make(map[string]*string)
 	_result = &GetAlertActionResponse{}
 	_body, _err := client.GetAlertActionWithOptions(alertActionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves an integration.
+//
+// Description:
+//
+// Retrieves an integration based on the specified ID.
+//
+// @param request - GetAlertEventIntegrationPolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAlertEventIntegrationPolicyResponse
+func (client *Client) GetAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId *string, request *GetAlertEventIntegrationPolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetAlertEventIntegrationPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAlertEventIntegrationPolicy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertEventIntegrationPolicies/" + dara.PercentEncode(dara.StringValue(alertEventIntegrationPolicyId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves an integration.
+//
+// Description:
+//
+// Retrieves an integration based on the specified ID.
+//
+// @param request - GetAlertEventIntegrationPolicyRequest
+//
+// @return GetAlertEventIntegrationPolicyResponse
+func (client *Client) GetAlertEventIntegrationPolicy(alertEventIntegrationPolicyId *string, request *GetAlertEventIntegrationPolicyRequest) (_result *GetAlertEventIntegrationPolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.GetAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -9213,6 +10139,72 @@ func (client *Client) GetNotifyPolicy(request *GetNotifyPolicyRequest) (_result 
 	headers := make(map[string]*string)
 	_result = &GetNotifyPolicyResponse{}
 	_body, _err := client.GetNotifyPolicyWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the notification policy.
+//
+// @param request - GetNotifyStrategyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetNotifyStrategyResponse
+func (client *Client) GetNotifyStrategyWithOptions(notifyStrategyId *string, request *GetNotifyStrategyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetNotifyStrategyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetNotifyStrategy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/notifyStrategies/" + dara.PercentEncode(dara.StringValue(notifyStrategyId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetNotifyStrategyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the notification policy.
+//
+// @param request - GetNotifyStrategyRequest
+//
+// @return GetNotifyStrategyResponse
+func (client *Client) GetNotifyStrategy(notifyStrategyId *string, request *GetNotifyStrategyRequest) (_result *GetNotifyStrategyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetNotifyStrategyResponse{}
+	_body, _err := client.GetNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12137,6 +13129,74 @@ func (client *Client) ListDeliveryTasks(request *ListDeliveryTasksRequest) (_res
 	headers := make(map[string]*string)
 	_result = &ListDeliveryTasksResponse{}
 	_body, _err := client.ListDeliveryTasksWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists skill versions.
+//
+// Description:
+//
+// Lists historical skill versions.
+//
+// @param request - ListDigitalEmployeeSkillVersionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDigitalEmployeeSkillVersionsResponse
+func (client *Client) ListDigitalEmployeeSkillVersionsWithOptions(name *string, skillName *string, request *ListDigitalEmployeeSkillVersionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDigitalEmployeeSkillVersionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDigitalEmployeeSkillVersions"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/skill/" + dara.PercentEncode(dara.StringValue(skillName)) + "/versions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDigitalEmployeeSkillVersionsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists skill versions.
+//
+// Description:
+//
+// Lists historical skill versions.
+//
+// @param request - ListDigitalEmployeeSkillVersionsRequest
+//
+// @return ListDigitalEmployeeSkillVersionsResponse
+func (client *Client) ListDigitalEmployeeSkillVersions(name *string, skillName *string, request *ListDigitalEmployeeSkillVersionsRequest) (_result *ListDigitalEmployeeSkillVersionsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListDigitalEmployeeSkillVersionsResponse{}
+	_body, _err := client.ListDigitalEmployeeSkillVersionsWithOptions(name, skillName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -16052,6 +17112,98 @@ func (client *Client) ResendVerifyActivate(contactId *string, request *ResendVer
 
 // Summary:
 //
+// Resolves an incident.
+//
+// Description:
+//
+// Resolves a specified incident and marks it as resolved.
+//
+// @param request - ResolveIncidentRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ResolveIncidentResponse
+func (client *Client) ResolveIncidentWithOptions(uuid *string, request *ResolveIncidentRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ResolveIncidentResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.OperatorContactId) {
+		body["operatorContactId"] = request.OperatorContactId
+	}
+
+	if !dara.IsNil(request.OperatorName) {
+		body["operatorName"] = request.OperatorName
+	}
+
+	if !dara.IsNil(request.RootCauseCategory) {
+		body["rootCauseCategory"] = request.RootCauseCategory
+	}
+
+	if !dara.IsNil(request.Solution) {
+		body["solution"] = request.Solution
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ResolveIncident"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/incident/pop/" + dara.PercentEncode(dara.StringValue(uuid)) + "/resolve"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ResolveIncidentResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Resolves an incident.
+//
+// Description:
+//
+// Resolves a specified incident and marks it as resolved.
+//
+// @param request - ResolveIncidentRequest
+//
+// @return ResolveIncidentResponse
+func (client *Client) ResolveIncident(uuid *string, request *ResolveIncidentRequest) (_result *ResolveIncidentResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ResolveIncidentResponse{}
+	_body, _err := client.ResolveIncidentWithOptions(uuid, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Searches the context.
 //
 // @param request - SearchContextRequest
@@ -16781,6 +17933,155 @@ func (client *Client) UpdateAlertAction(alertActionId *string, request *UpdateAl
 	headers := make(map[string]*string)
 	_result = &UpdateAlertActionResponse{}
 	_body, _err := client.UpdateAlertActionWithOptions(alertActionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the integration.
+//
+// Description:
+//
+// Updates the integration configuration.
+//
+// @param request - UpdateAlertEventIntegrationPolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAlertEventIntegrationPolicyResponse
+func (client *Client) UpdateAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId *string, request *UpdateAlertEventIntegrationPolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAlertEventIntegrationPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAlertEventIntegrationPolicy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertEventIntegrationPolicies/" + dara.PercentEncode(dara.StringValue(alertEventIntegrationPolicyId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the integration.
+//
+// Description:
+//
+// Updates the integration configuration.
+//
+// @param request - UpdateAlertEventIntegrationPolicyRequest
+//
+// @return UpdateAlertEventIntegrationPolicyResponse
+func (client *Client) UpdateAlertEventIntegrationPolicy(alertEventIntegrationPolicyId *string, request *UpdateAlertEventIntegrationPolicyRequest) (_result *UpdateAlertEventIntegrationPolicyResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateAlertEventIntegrationPolicyResponse{}
+	_body, _err := client.UpdateAlertEventIntegrationPolicyWithOptions(alertEventIntegrationPolicyId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the integration key.
+//
+// Description:
+//
+// Updates the integration key.
+//
+// @param request - UpdateAlertEventIntegrationPolicyTokenRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAlertEventIntegrationPolicyTokenResponse
+func (client *Client) UpdateAlertEventIntegrationPolicyTokenWithOptions(alertEventIntegrationPolicyId *string, request *UpdateAlertEventIntegrationPolicyTokenRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateAlertEventIntegrationPolicyTokenResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAlertEventIntegrationPolicyToken"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertEventIntegrationPolicies/" + dara.PercentEncode(dara.StringValue(alertEventIntegrationPolicyId)) + "/updateToken"),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAlertEventIntegrationPolicyTokenResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the integration key.
+//
+// Description:
+//
+// Updates the integration key.
+//
+// @param request - UpdateAlertEventIntegrationPolicyTokenRequest
+//
+// @return UpdateAlertEventIntegrationPolicyTokenResponse
+func (client *Client) UpdateAlertEventIntegrationPolicyToken(alertEventIntegrationPolicyId *string, request *UpdateAlertEventIntegrationPolicyTokenRequest) (_result *UpdateAlertEventIntegrationPolicyTokenResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateAlertEventIntegrationPolicyTokenResponse{}
+	_body, _err := client.UpdateAlertEventIntegrationPolicyTokenWithOptions(alertEventIntegrationPolicyId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -17691,6 +18992,96 @@ func (client *Client) UpdateDeliveryTask(taskId *string, request *UpdateDelivery
 	headers := make(map[string]*string)
 	_result = &UpdateDeliveryTaskResponse{}
 	_body, _err := client.UpdateDeliveryTaskWithOptions(taskId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a skill.
+//
+// Description:
+//
+// Updates a skill.
+//
+// @param request - UpdateDigitalEmployeeSkillRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateDigitalEmployeeSkillResponse
+func (client *Client) UpdateDigitalEmployeeSkillWithOptions(name *string, skillName *string, request *UpdateDigitalEmployeeSkillRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateDigitalEmployeeSkillResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.Enable) {
+		body["enable"] = request.Enable
+	}
+
+	if !dara.IsNil(request.Files) {
+		body["files"] = request.Files
+	}
+
+	if !dara.IsNil(request.Remark) {
+		body["remark"] = request.Remark
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateDigitalEmployeeSkill"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/digitalEmployee/" + dara.PercentEncode(dara.StringValue(name)) + "/skill/" + dara.PercentEncode(dara.StringValue(skillName))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateDigitalEmployeeSkillResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a skill.
+//
+// Description:
+//
+// Updates a skill.
+//
+// @param request - UpdateDigitalEmployeeSkillRequest
+//
+// @return UpdateDigitalEmployeeSkillResponse
+func (client *Client) UpdateDigitalEmployeeSkill(name *string, skillName *string, request *UpdateDigitalEmployeeSkillRequest) (_result *UpdateDigitalEmployeeSkillResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateDigitalEmployeeSkillResponse{}
+	_body, _err := client.UpdateDigitalEmployeeSkillWithOptions(name, skillName, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -18927,6 +20318,73 @@ func (client *Client) UpdateSubscription(subscriptionId *string, request *Update
 	headers := make(map[string]*string)
 	_result = &UpdateSubscriptionResponse{}
 	_body, _err := client.UpdateSubscriptionWithOptions(subscriptionId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates an event processing flow.
+//
+// @param request - UpdateTransformerRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTransformerResponse
+func (client *Client) UpdateTransformerWithOptions(transformerId *string, request *UpdateTransformerRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateTransformerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTransformer"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/transformers/" + dara.PercentEncode(dara.StringValue(transformerId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTransformerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates an event processing flow.
+//
+// @param request - UpdateTransformerRequest
+//
+// @return UpdateTransformerResponse
+func (client *Client) UpdateTransformer(transformerId *string, request *UpdateTransformerRequest) (_result *UpdateTransformerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UpdateTransformerResponse{}
+	_body, _err := client.UpdateTransformerWithOptions(transformerId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
