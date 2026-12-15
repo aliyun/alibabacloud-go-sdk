@@ -1118,6 +1118,122 @@ func (client *Client) GetSubPartnerOrderList(request *GetSubPartnerOrderListRequ
 
 // Summary:
 //
+// 外呼-分页查询外呼记录列表
+//
+// @param request - OutboundQueryRecordListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return OutboundQueryRecordListResponse
+func (client *Client) OutboundQueryRecordListWithOptions(request *OutboundQueryRecordListRequest, runtime *dara.RuntimeOptions) (_result *OutboundQueryRecordListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CallStatus) {
+		query["CallStatus"] = request.CallStatus
+	}
+
+	if !dara.IsNil(request.CallTimeEnd) {
+		query["CallTimeEnd"] = request.CallTimeEnd
+	}
+
+	if !dara.IsNil(request.CallTimeStart) {
+		query["CallTimeStart"] = request.CallTimeStart
+	}
+
+	if !dara.IsNil(request.CallerName) {
+		query["CallerName"] = request.CallerName
+	}
+
+	if !dara.IsNil(request.CustomerName) {
+		query["CustomerName"] = request.CustomerName
+	}
+
+	if !dara.IsNil(request.Language) {
+		query["Language"] = request.Language
+	}
+
+	if !dara.IsNil(request.LeadName) {
+		query["LeadName"] = request.LeadName
+	}
+
+	if !dara.IsNil(request.PageNum) {
+		query["PageNum"] = request.PageNum
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PhoneLast4) {
+		query["PhoneLast4"] = request.PhoneLast4
+	}
+
+	if !dara.IsNil(request.SortField) {
+		query["SortField"] = request.SortField
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		query["SortOrder"] = request.SortOrder
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ViewPartnerUid) {
+		body["ViewPartnerUid"] = request.ViewPartnerUid
+	}
+
+	if !dara.IsNil(request.ViewRamUid) {
+		body["ViewRamUid"] = request.ViewRamUid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("OutboundQueryRecordList"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &OutboundQueryRecordListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 外呼-分页查询外呼记录列表
+//
+// @param request - OutboundQueryRecordListRequest
+//
+// @return OutboundQueryRecordListResponse
+func (client *Client) OutboundQueryRecordList(request *OutboundQueryRecordListRequest) (_result *OutboundQueryRecordListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &OutboundQueryRecordListResponse{}
+	_body, _err := client.OutboundQueryRecordListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of a visit.
 //
 // @param request - VisitDetailRequest
