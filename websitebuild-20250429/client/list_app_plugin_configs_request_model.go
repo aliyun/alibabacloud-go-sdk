@@ -24,7 +24,7 @@ type ListAppPluginConfigsRequest struct {
 	//
 	// WD20250703155602000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The number of entries per query.
+	// The maximum number of entries to return for a single query.
 	//
 	// Valid values: 10 to 100. Default value: 20.
 	//
@@ -32,7 +32,7 @@ type ListAppPluginConfigsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. This parameter is empty if no more results exist.
+	// The token that is used to start the next query. If no next query is available, this parameter is empty.
 	//
 	// example:
 	//

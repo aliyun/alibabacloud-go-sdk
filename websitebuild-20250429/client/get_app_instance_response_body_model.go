@@ -34,13 +34,13 @@ type iGetAppInstanceResponseBody interface {
 }
 
 type GetAppInstanceResponseBody struct {
-	// The access denial details.
+	// The access denied details.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Indicates whether retries are allowed.
+	// Indicates whether a retry is allowed.
 	//
 	// example:
 	//

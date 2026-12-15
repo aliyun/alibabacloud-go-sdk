@@ -72,7 +72,7 @@ type ListAppLoginMethodsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The list of currently valid logon methods and the allowed registration types for the instance.
+	// The list of currently valid logon methods and allowed registration types for the instance.
 	Module *ListAppLoginMethodsResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
 	// The reserved pagination cursor field. The current implementation does not have subsequent pages, so this field is typically not returned.
 	//
@@ -237,9 +237,9 @@ func (s *ListAppLoginMethodsResponseBody) Validate() error {
 }
 
 type ListAppLoginMethodsResponseBodyModule struct {
-	// The list of valid logon methods. An empty array is returned if no methods are available.
+	// The list of valid logon methods. An empty array is returned if no methods are currently available.
 	LoginMethods []*ListAppLoginMethodsResponseBodyModuleLoginMethods `json:"LoginMethods,omitempty" xml:"LoginMethods,omitempty" type:"Repeated"`
-	// The allowed registration types for the instance. The standard logon mode supports PHONE_OTP.
+	// The registration types allowed for the instance. The formal logon mode supports PHONE_OTP.
 	SupportedTypes []*string `json:"SupportedTypes,omitempty" xml:"SupportedTypes,omitempty" type:"Repeated"`
 }
 

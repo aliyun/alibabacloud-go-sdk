@@ -20,15 +20,23 @@ type iAppAiStaff interface {
 }
 
 type AppAiStaff struct {
-	// The employee ID.
+	// The staff ID.
 	//
 	// example:
 	//
 	// 370196
 	StaffId *string `json:"StaffId,omitempty" xml:"StaffId,omitempty"`
-	// The employee name.
+	// The staff name.
+	//
+	// example:
+	//
+	// Website customer service assistant
 	StaffName *string `json:"StaffName,omitempty" xml:"StaffName,omitempty"`
-	// The employee type.
+	// The staff type.
+	//
+	// example:
+	//
+	// SALE_ASSISTANT
 	StaffType *string `json:"StaffType,omitempty" xml:"StaffType,omitempty"`
 	// Valid values: unknown, init, testing, and online.
 	//

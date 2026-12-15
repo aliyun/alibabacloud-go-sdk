@@ -40,29 +40,29 @@ type StartAppInstanceLoginForPartnerResponseBody struct {
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Specifies whether the error response allows retries. If true is returned, you can determine whether to retry based on the error message.
+	// Indicates whether retries are allowed for error responses. If true is returned, you can decide whether to retry based on the error message.
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The application name carried in the response, used to locate the service that generated the response.
+	// The application name returned in the response, used to locate the service that generated the response.
 	//
 	// example:
 	//
 	// msea-app-builder
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The dynamic error code carried in the response, used to supplement error diagnostics.
+	// The dynamic error code returned in the response, used to supplement error diagnostics.
 	//
 	// example:
 	//
 	// INVALID_ARGUMENT
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message carried in the response, used to supplement the error context.
+	// The dynamic error message returned in the response, used to supplement error context.
 	//
 	// example:
 	//
 	// The BizId parameter is invalid
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The list of parameters for the error message. Returned only when the error response carries parameters.
+	// The parameter list of the error message. Returned only when the error response carries parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
-	// The logon initiation result, which returns a flow or a challenge based on the selected mode.
+	// The logon initiation result. Returns a flow or a challenge based on the selected mode.
 	Module *StartAppInstanceLoginForPartnerResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
 	// The unique identifier of the API request, used to correlate request logs and troubleshoot issues.
 	//
@@ -70,19 +70,19 @@ type StartAppInstanceLoginForPartnerResponseBody struct {
 	//
 	// 6C6B99AC-39EC-5350-874C-204128C905E6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The root cause error code carried in the response for issue troubleshooting.
+	// The root cause error code returned in the response for issue troubleshooting.
 	//
 	// example:
 	//
 	// SYSTEM.ERROR
 	RootErrorCode *string `json:"RootErrorCode,omitempty" xml:"RootErrorCode,omitempty"`
-	// The root cause error description carried in the response for issue troubleshooting.
+	// The root cause error description returned in the response for issue troubleshooting.
 	//
 	// example:
 	//
 	// System exception
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
-	// The synchronous execution flag in the common response. Refer to Module for the business processing result.
+	// The synchronous execution flag in the common response. Check Module for the business processing result.
 	Synchro *bool `json:"Synchro,omitempty" xml:"Synchro,omitempty"`
 }
 
@@ -207,7 +207,7 @@ type StartAppInstanceLoginForPartnerResponseBodyModule struct {
 	Challenge *StartAppInstanceLoginForPartnerResponseBodyModuleChallenge `json:"Challenge,omitempty" xml:"Challenge,omitempty" type:"Struct"`
 	// The logon flow returned when the v2 status is CONTINUE.
 	Flow *AppLoginFlow `json:"Flow,omitempty" xml:"Flow,omitempty"`
-	// Returns CONTINUE for v2, and CHALLENGE_REQUIRED upon success in legacy mode.
+	// The status. Returns CONTINUE for v2 and CHALLENGE_REQUIRED upon success in legacy mode.
 	//
 	// example:
 	//
@@ -271,19 +271,19 @@ type StartAppInstanceLoginForPartnerResponseBodyModuleChallenge struct {
 	//
 	// 3ef1fb5b-ddcf-4050-b3e2-294cc8fa4538
 	ChallengeId *string `json:"ChallengeId,omitempty" xml:"ChallengeId,omitempty"`
-	// The validity period of the challenge in seconds.
+	// The challenge validity period in seconds.
 	//
 	// example:
 	//
 	// 300
 	ExpiresIn *int32 `json:"ExpiresIn,omitempty" xml:"ExpiresIn,omitempty"`
-	// The number of seconds to wait before resending the verification code.
+	// The wait time in seconds before the verification code can be resent.
 	//
 	// example:
 	//
 	// 60
 	ResendAfterSeconds *int32 `json:"ResendAfterSeconds,omitempty" xml:"ResendAfterSeconds,omitempty"`
-	// The logon method type. The initial version supports PHONE_OTP.
+	// The logon method type. The first version supports PHONE_OTP.
 	//
 	// example:
 	//

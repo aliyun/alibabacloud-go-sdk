@@ -44,7 +44,7 @@ type iListAppInstancesShrinkRequest interface {
 }
 
 type ListAppInstancesShrinkRequest struct {
-	// The application type. Valid values: PC_WebSite (web application) and Mini_Program (mini program). If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are compatible with PC_WebSite.
+	// The application type. Valid values: PC_WebSite for web applications and Mini_Program for mini programs. If this parameter is not specified or is left empty, no filtering by type is performed. Historical missing, NULL, or empty types are treated as PC_WebSite.
 	//
 	// example:
 	//
@@ -56,9 +56,9 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// WS20250731233102000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The list of business IDs for application instances.
+	// The list of business IDs for the application instances.
 	BizIdsShrink *string `json:"BizIds,omitempty" xml:"BizIds,omitempty"`
-	// Used only in the CONTENT_CREATION pattern. Performs an exact match on the full attached domain name and is mutually exclusive with Query. The protocol, port, and path are not included.
+	// The attached domain name. Used only in the CONTENT_CREATION pattern. This parameter requires an exact match for the fully attached domain name, and is mutually exclusive with Query. It does not include the protocol, port, or path.
 	//
 	// example:
 	//
@@ -82,15 +82,13 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// {}
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
-	// The maximum number of results per query.
-	//
-	// Valid values: 10 to 100. Default value: 20.
+	// The number of results per query. Valid values: 10 to 100. Default value: 20.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. This parameter is empty if no next query exists.
+	// The token used to start the next query. This parameter is empty if no subsequent query is required.
 	//
 	// example:
 	//
@@ -102,7 +100,7 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// gmtCreated
 	OrderColumn *string `json:"OrderColumn,omitempty" xml:"OrderColumn,omitempty"`
-	// The sort order. Valid values: ASC, DESC.
+	// The sort order. Valid values: ASC and DESC.
 	//
 	// example:
 	//
@@ -114,25 +112,25 @@ type ListAppInstancesShrinkRequest struct {
 	//
 	// 0
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of entries per page. Default value: 10.
+	// The page size. Default value: 10.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The query parameter.
+	// The query parameter. In CONTENT_CREATION mode, this parameter matches the application name or keywords of valid bound domain names, and is mutually exclusive with Domain.
 	//
 	// example:
 	//
 	// {\"RequestId\":\"\"}
 	Query *string `json:"Query,omitempty" xml:"Query,omitempty"`
-	// The query mode. CONTENT_CREATION indicates a lightweight query for the content creation site selector, which queries only published sites and does not load aggregated information such as profiles, services, and AI staff.
+	// The query mode. CONTENT_CREATION is used for SEO and content creation site selection. BRAND_KNOWLEDGE is used for brand knowledge base site selection and returns the preferred public domain name and its type. Both modes are lightweight queries that only query published sites and do not load aggregated information such as profiles, services, and AI staff.
 	//
 	// example:
 	//
 	// CONTENT_CREATION
 	QueryMode *string `json:"QueryMode,omitempty" xml:"QueryMode,omitempty"`
-	// The status scope.
+	// The status range.
 	StatusListShrink *string `json:"StatusList,omitempty" xml:"StatusList,omitempty"`
 }
 

@@ -20,7 +20,7 @@ type iOperateAppInstanceForPartnerResponseBody interface {
 }
 
 type OperateAppInstanceForPartnerResponseBody struct {
-	// The error code. If the request is successful, this parameter is not returned. If the request fails, this parameter is returned. For more information, see the error codes section in this topic.
+	// The error code. If the request is successful, the ErrorCode parameter is not returned. If the request fails, the ErrorCode parameter is returned. For more information, see the error codes in this topic.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type OperateAppInstanceForPartnerResponseBody struct {
 	//
 	// aliuid:1998006665794443 assumeRole not exist,serviceName:realtimelogpush.dcdnservices.aliyuncs.com
 	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	// Id of the request
+	// The unique identifier of the API request. Provide this identifier to locate the corresponding request when troubleshooting issues.
 	//
 	// example:
 	//

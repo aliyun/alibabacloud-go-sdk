@@ -34,7 +34,7 @@ type iCreateAppAssistantAgentSsoLoginResponseBody interface {
 }
 
 type CreateAppAssistantAgentSsoLoginResponseBody struct {
-	// The detailed reasons for the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type CreateAppAssistantAgentSsoLoginResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace the `%s` placeholder in the **ErrMessage*	- response parameter.
+	// The dynamic error message, which is used to replace `%s` in the **ErrMessage*	- response parameter.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, it indicates that the **DtsJobId*	- request parameter is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type CreateAppAssistantAgentSsoLoginResponseBody struct {
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
 	// The response data.
 	Module *CreateAppAssistantAgentSsoLoginResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// Id of the request
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type CreateAppAssistantAgentSsoLoginResponseBody struct {
 	//
 	// example:
 	//
-	// System exception
+	// System error
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
 	// The reserved parameter.
 	//
@@ -213,13 +213,13 @@ func (s *CreateAppAssistantAgentSsoLoginResponseBody) Validate() error {
 }
 
 type CreateAppAssistantAgentSsoLoginResponseBodyModule struct {
-	// The expiration timestamp.
+	// The expiration time of the single sign-on URL. This field is not populated in the current service implementation. The example uses a Unix timestamp in milliseconds to demonstrate the integer format.
 	//
 	// example:
 	//
-	// 2025-07-30T16:00Z
+	// 1753891200000
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The platform-specific extension fields.
+	// The platform-specific extension field.
 	//
 	// example:
 	//
@@ -231,7 +231,7 @@ type CreateAppAssistantAgentSsoLoginResponseBodyModule struct {
 	//
 	// VMWARE
 	PlatformType *string `json:"PlatformType,omitempty" xml:"PlatformType,omitempty"`
-	// The SSO logon-free URL.
+	// The single sign-on URL.
 	//
 	// example:
 	//

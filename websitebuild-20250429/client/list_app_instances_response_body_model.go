@@ -52,7 +52,7 @@ type iListAppInstancesResponseBody interface {
 }
 
 type ListAppInstancesResponseBody struct {
-	// The detailed reason for access denial.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type ListAppInstancesResponseBody struct {
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The app name.
+	// The application name.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListAppInstancesResponseBody struct {
 	//
 	// 1
 	CurrentPageNum *int32 `json:"CurrentPageNum,omitempty" xml:"CurrentPageNum,omitempty"`
-	// The request result.
+	// The request results. When QueryMode is set to CONTENT_CREATION, only BizId, Name, Domain, and Version are guaranteed to be valid. Version returns V2.0 only for 2.0 sites, and is empty for 1.0 sites.
 	Data []*AppInstanceAggregate `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The dynamic error code.
 	//
@@ -88,13 +88,11 @@ type ListAppInstancesResponseBody struct {
 	//
 	// example:
 	//
-	// https://check-result-file-sh.oss-cn-shanghai.aliyuncs.com/u6qw3gxzu3b7sbj/u6qw3gxzu3b7sbj.diff.zip?Expires=1740975709&OSSAccessKeyId=LTAI5tKUErVCETM4ev9SELNb&Signature=FP7dDnkrLlOZHmRRORVqbLOtv9c%3D
+	// SYSTEM_ERROR
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The returned error arguments.
+	// The returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
-	// The maximum number of results per query.
-	//
-	// Valid values: 10 to 100. Default value: 20.
+	// The number of results per query. Valid values: 10 to 100. Default value: 20.
 	//
 	// example:
 	//
@@ -106,7 +104,7 @@ type ListAppInstancesResponseBody struct {
 	//
 	// False
 	NextPage *bool `json:"NextPage,omitempty" xml:"NextPage,omitempty"`
-	// The token for the next query. This parameter is empty if no next query exists.
+	// The token used to start the next query. This parameter is empty if no subsequent query is required.
 	//
 	// example:
 	//
@@ -124,7 +122,7 @@ type ListAppInstancesResponseBody struct {
 	//
 	// False
 	PrePage *bool `json:"PrePage,omitempty" xml:"PrePage,omitempty"`
-	// Id of the request
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -148,7 +146,7 @@ type ListAppInstancesResponseBody struct {
 	//
 	// System exception
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
-	// The start position.
+	// The starting offset.
 	//
 	// example:
 	//

@@ -21,8 +21,16 @@ type iAppServiceGroup interface {
 
 type AppServiceGroup struct {
 	// The name.
+	//
+	// example:
+	//
+	// Website delivery service group
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The QR code.
+	//
+	// example:
+	//
+	// https://example.com/qrcode/website-delivery.png
 	QrCode *string `json:"QrCode,omitempty" xml:"QrCode,omitempty"`
 	// The group type, such as dingtalk and wx.
 	//

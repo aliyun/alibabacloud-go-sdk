@@ -70,11 +70,11 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+// Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
 //
 // Description:
 //
-// Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+// Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
 //
 // @param tmpReq - AddAppLoginMethodRequest
 //
@@ -136,11 +136,11 @@ func (client *Client) AddAppLoginMethodWithOptions(tmpReq *AddAppLoginMethodRequ
 
 // Summary:
 //
-// Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.
+// Registers a mobile phone number logon method for a specified application instance and returns the logon method ID, masked phone number, and registration time.
 //
 // Description:
 //
-// Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.
+// Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual logon. If the same phone number is already registered, the original record is returned. Use the same ClientToken when you retry the same request.
 //
 // @param request - AddAppLoginMethodRequest
 //
@@ -1267,7 +1267,7 @@ func (client *Client) CreateAppAssistantAgent(request *CreateAppAssistantAgentRe
 
 // Summary:
 //
-// Generates an SSO logon-free URL for the application assistant.
+// Generates the single sign-on URL for the application assistant agent.
 //
 // Description:
 //
@@ -1323,7 +1323,7 @@ func (client *Client) CreateAppAssistantAgentSsoLoginWithOptions(request *Create
 
 // Summary:
 //
-// Generates an SSO logon-free URL for the application assistant.
+// Generates the single sign-on URL for the application assistant agent.
 //
 // Description:
 //
@@ -4508,11 +4508,11 @@ func (client *Client) GetAppInstanceEntitlement(request *GetAppInstanceEntitleme
 
 // Summary:
 //
-// Queries application instance information.
+// Queries the application instance information.
 //
 // Description:
 //
-// Queries application instance information.
+// Queries the application instance information.
 //
 // @param request - GetAppInstanceForAdminRequest
 //
@@ -4560,11 +4560,11 @@ func (client *Client) GetAppInstanceForAdminWithOptions(request *GetAppInstanceF
 
 // Summary:
 //
-// Queries application instance information.
+// Queries the application instance information.
 //
 // Description:
 //
-// Queries application instance information.
+// Queries the application instance information.
 //
 // @param request - GetAppInstanceForAdminRequest
 //
@@ -6118,6 +6118,76 @@ func (client *Client) GetIcpFilingInfoForPartner(request *GetIcpFilingInfoForPar
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetIcpFilingInfoForPartnerResponse{}
 	_body, _err := client.GetIcpFilingInfoForPartnerWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询合作商生图任务
+//
+// Description:
+//
+// 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+//
+// @param request - GetImageGenerationTaskForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetImageGenerationTaskForPartnerResponse
+func (client *Client) GetImageGenerationTaskForPartnerWithOptions(request *GetImageGenerationTaskForPartnerRequest, runtime *dara.RuntimeOptions) (_result *GetImageGenerationTaskForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetImageGenerationTaskForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetImageGenerationTaskForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询合作商生图任务
+//
+// Description:
+//
+// 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+//
+// @param request - GetImageGenerationTaskForPartnerRequest
+//
+// @return GetImageGenerationTaskForPartnerResponse
+func (client *Client) GetImageGenerationTaskForPartner(request *GetImageGenerationTaskForPartnerRequest) (_result *GetImageGenerationTaskForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetImageGenerationTaskForPartnerResponse{}
+	_body, _err := client.GetImageGenerationTaskForPartnerWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -7762,7 +7832,7 @@ func (client *Client) ListAppInstanceDomains(request *ListAppInstanceDomainsRequ
 
 // Summary:
 //
-// Queries the list of application instances.
+// Queries application instances.
 //
 // @param tmpReq - ListAppInstancesRequest
 //
@@ -7876,7 +7946,7 @@ func (client *Client) ListAppInstancesWithOptions(tmpReq *ListAppInstancesReques
 
 // Summary:
 //
-// Queries the list of application instances.
+// Queries application instances.
 //
 // @param request - ListAppInstancesRequest
 //
@@ -7894,11 +7964,11 @@ func (client *Client) ListAppInstances(request *ListAppInstancesRequest) (_resul
 
 // Summary:
 //
-// Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+// Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
 //
 // Description:
 //
-// Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+// Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
 //
 // @param request - ListAppLoginMethodsRequest
 //
@@ -7950,11 +8020,11 @@ func (client *Client) ListAppLoginMethodsWithOptions(request *ListAppLoginMethod
 
 // Summary:
 //
-// Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
+// Queries the currently valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.
 //
 // Description:
 //
-// Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.
+// Applicable to cloud-native instances that support mobile phone logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when calling this operation.
 //
 // @param request - ListAppLoginMethodsRequest
 //
@@ -7972,11 +8042,11 @@ func (client *Client) ListAppLoginMethods(request *ListAppLoginMethodsRequest) (
 
 // Summary:
 //
-// Retrieves the list of code generation plug-in configurations.
+// Queries a list of coding plugin configurations.
 //
 // Description:
 //
-// Retrieves the configuration information of code generation plug-ins.
+// Retrieves the configuration information of the code generation plugin.
 //
 // @param request - ListAppPluginConfigsRequest
 //
@@ -8028,11 +8098,11 @@ func (client *Client) ListAppPluginConfigsWithOptions(request *ListAppPluginConf
 
 // Summary:
 //
-// Retrieves the list of code generation plug-in configurations.
+// Queries a list of coding plugin configurations.
 //
 // Description:
 //
-// Retrieves the configuration information of code generation plug-ins.
+// Retrieves the configuration information of the code generation plugin.
 //
 // @param request - ListAppPluginConfigsRequest
 //
@@ -12342,11 +12412,11 @@ func (client *Client) RefundAppInstanceForPartner(request *RefundAppInstanceForP
 
 // Summary:
 //
-// Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+// Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
 //
 // Description:
 //
-// Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+// Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
 //
 // @param request - RemoveAppLoginMethodRequest
 //
@@ -12398,11 +12468,11 @@ func (client *Client) RemoveAppLoginMethodWithOptions(request *RemoveAppLoginMet
 
 // Summary:
 //
-// Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.
+// Removes a logon method from a specified instance by logon method ID and returns whether the removal was successful.
 //
 // Description:
 //
-// Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
+// Applies to cloud-native instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.
 //
 // @param request - RemoveAppLoginMethodRequest
 //
@@ -12740,11 +12810,11 @@ func (client *Client) ReportChannelPublishResult(request *ReportChannelPublishRe
 
 // Summary:
 //
-// Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+// Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
 //
 // Description:
 //
-// Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+// Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
 //
 // @param request - ReportGenerationTargetRequest
 //
@@ -12804,11 +12874,11 @@ func (client *Client) ReportGenerationTargetWithOptions(request *ReportGeneratio
 
 // Summary:
 //
-// Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.
+// Submits the generation target based on the application and task identifiers. Returns a registration, conflict, or rejection result.
 //
 // Description:
 //
-// Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.
+// Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same application and task report the same instance and target again, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track the submission event.
 //
 // @param request - ReportGenerationTargetRequest
 //
@@ -13804,11 +13874,11 @@ func (client *Client) SetRbacRoleHierarchy(request *SetRbacRoleHierarchyRequest)
 
 // Summary:
 //
-// Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+// Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
 //
 // Description:
 //
-// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
 //
 // @param tmpReq - StartAppInstanceLoginForPartnerRequest
 //
@@ -13886,11 +13956,11 @@ func (client *Client) StartAppInstanceLoginForPartnerWithOptions(tmpReq *StartAp
 
 // Summary:
 //
-// Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.
+// Initiates the logon process of a specified instance for a partner. Returns a flow in flow mode, or an SMS verification code challenge in compatibility mode.
 //
 // Description:
 //
-// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.
+// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, compatibility mode is used. In this mode, submit a phone number when initiating the request, and a challenge is returned upon success. Reuse the ClientToken for retries of the same request.
 //
 // @param request - StartAppInstanceLoginForPartnerRequest
 //
@@ -13981,6 +14051,88 @@ func (client *Client) SubmitAppSeoIndex(request *SubmitAppSeoIndexRequest) (_res
 	runtime := &dara.RuntimeOptions{}
 	_result = &SubmitAppSeoIndexResponse{}
 	_body, _err := client.SubmitAppSeoIndexWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 提交合作商异步批量生图任务
+//
+// Description:
+//
+// 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+//
+// @param request - SubmitImageGenerationTaskForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitImageGenerationTaskForPartnerResponse
+func (client *Client) SubmitImageGenerationTaskForPartnerWithOptions(request *SubmitImageGenerationTaskForPartnerRequest, runtime *dara.RuntimeOptions) (_result *SubmitImageGenerationTaskForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.Items) {
+		query["Items"] = request.Items
+	}
+
+	if !dara.IsNil(request.Measure) {
+		query["Measure"] = request.Measure
+	}
+
+	if !dara.IsNil(request.SiteId) {
+		query["SiteId"] = request.SiteId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitImageGenerationTaskForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitImageGenerationTaskForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 提交合作商异步批量生图任务
+//
+// Description:
+//
+// 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+//
+// @param request - SubmitImageGenerationTaskForPartnerRequest
+//
+// @return SubmitImageGenerationTaskForPartnerResponse
+func (client *Client) SubmitImageGenerationTaskForPartner(request *SubmitImageGenerationTaskForPartnerRequest) (_result *SubmitImageGenerationTaskForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &SubmitImageGenerationTaskForPartnerResponse{}
+	_body, _err := client.SubmitImageGenerationTaskForPartnerWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -15738,11 +15890,11 @@ func (client *Client) UploadMaterialFileForAdmin(request *UploadMaterialFileForA
 
 // Summary:
 //
-// Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+// Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
 //
 // Description:
 //
-// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+// Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
 //
 // @param tmpReq - VerifyAppInstanceLoginForPartnerRequest
 //
@@ -15848,11 +16000,11 @@ func (client *Client) VerifyAppInstanceLoginForPartnerWithOptions(tmpReq *Verify
 
 // Summary:
 //
-// Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.
+// Sends, resends, or verifies an SMS verification code based on the logon flow. Issues a workbench session for the current site upon successful verification.
 //
 // Description:
 //
-// Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
+// Only authorized partner services can call this operation. BizId and AppId must be bound in the current environment. In flow mode, submit Step and ExpectedGeneration according to Flow.Next, and retain the BrowserBinding used at initiation. In compatibility mode, use ChallengeId and Proof to complete verification. Retain the ClientToken for retries of the same operation. Keep the returned SessionRef secure.
 //
 // @param request - VerifyAppInstanceLoginForPartnerRequest
 //

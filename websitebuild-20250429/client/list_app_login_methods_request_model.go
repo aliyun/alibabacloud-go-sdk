@@ -26,13 +26,13 @@ type ListAppLoginMethodsRequest struct {
 	//
 	// WS20261206090000000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when you call this operation.
+	// The reserved pagination field. This operation returns all valid logon methods for the instance at once. Omit this parameter when calling this operation.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when you call this operation.
+	// The reserved pagination cursor field. This operation does not require pagination. Omit this parameter when calling this operation.
 	//
 	// example:
 	//

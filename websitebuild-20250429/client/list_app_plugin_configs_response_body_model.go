@@ -38,19 +38,19 @@ type iListAppPluginConfigsResponseBody interface {
 }
 
 type ListAppPluginConfigsResponseBody struct {
-	// The details about the access denial.
+	// The detailed reason why access is denied.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Indicates whether retry is allowed.
+	// Specifies whether retries are allowed.
 	//
 	// example:
 	//
 	// False
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The application name. The application with this name is queried.
+	// The application name. This field is used to query the application with the specified name.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type ListAppPluginConfigsResponseBody struct {
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace the `%s` variable in the **ErrMessage*	- return parameter.
+	// The dynamic error message, which is used to replace the `%s` in the **ErrMessage*	- response parameter.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the value of the request parameter **DtsJobId*	- is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListAppPluginConfigsResponseBody struct {
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
-	// The number of entries per query.
+	// The maximum number of entries to return for a single query.
 	//
 	// Valid values: 10 to 100. Default value: 20.
 	//
@@ -82,13 +82,13 @@ type ListAppPluginConfigsResponseBody struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The task object.
 	Module []*ListAppPluginConfigsResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Repeated"`
-	// The token for the next query. This parameter is empty if no more results exist.
+	// The token that is used to start the next query. If no next query is available, this parameter is empty.
 	//
 	// example:
 	//
 	// 0l45bkwM022Dt+rOvPi/oQ==
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Id of the request
+	// The unique identifier of the request.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type ListAppPluginConfigsResponseBody struct {
 	//
 	// System exception
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
-	// Indicates whether the request is synchronously processed.
+	// Specifies whether the request is processed synchronously.
 	//
 	// example:
 	//
@@ -259,27 +259,25 @@ type ListAppPluginConfigsResponseBodyModule struct {
 	//
 	// WD20250703155602000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// Indicates whether the item is displayed.
+	// Specifies whether the plugin is displayed. A value of 1 indicates that the plugin is displayed. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
 	//
 	// example:
 	//
-	// always
+	// 1
 	Display *int32 `json:"Display,omitempty" xml:"Display,omitempty"`
-	// Specifies whether scheduled delivery of resource snapshots is enabled.
-	//
-	// Valid values:
-	//
-	// - true: Enabled.
-	//
-	// - false: Disabled.
+	// Specifies whether the plugin is enabled. A value of 1 indicates that the plugin is enabled. This field is not populated in the current plugin configuration query implementation. The example is provided only to illustrate the meaning of the field.
 	//
 	// example:
 	//
-	// True
+	// 1
 	Enabled *int32 `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The extension information.
+	// The extended information.
+	//
+	// example:
+	//
+	// {}
 	Extend map[string]*string `json:"Extend,omitempty" xml:"Extend,omitempty"`
-	// The creation time. The time is in ISO 8601 format in UTC (Z).
+	// The creation time. The time is in ISO 8601 format and the time zone is UTC (Z).
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
 	//
@@ -287,7 +285,7 @@ type ListAppPluginConfigsResponseBodyModule struct {
 	//
 	// 2025-10-11T06:25:13Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The modification time. The time is in ISO 8601 format in UTC (Z).
+	// The update time. The time is in ISO 8601 format and the time zone is UTC (Z).
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mm:ss.SSSZ
 	//
@@ -301,25 +299,25 @@ type ListAppPluginConfigsResponseBodyModule struct {
 	//
 	// 16257
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The plug-in configuration.
+	// The plugin configuration.
 	//
 	// example:
 	//
 	// {}
 	PluginConfig *string `json:"PluginConfig,omitempty" xml:"PluginConfig,omitempty"`
-	// The plug-in description.
+	// The plugin description.
 	//
 	// example:
 	//
 	// a simple test plugin
 	PluginDesc *string `json:"PluginDesc,omitempty" xml:"PluginDesc,omitempty"`
-	// The plug-in ID.
+	// The plugin ID.
 	//
 	// example:
 	//
 	// 1bae9ceaceea432d91c7069fab0dfc02
 	PluginId *string `json:"PluginId,omitempty" xml:"PluginId,omitempty"`
-	// The plug-in name.
+	// The plugin name.
 	//
 	// example:
 	//

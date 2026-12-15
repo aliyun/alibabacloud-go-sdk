@@ -34,49 +34,49 @@ type iRemoveAppLoginMethodResponseBody interface {
 }
 
 type RemoveAppLoginMethodResponseBody struct {
-	// The access denial details returned by the gateway, typically a JSON string. Used only when authentication fails and the gateway provides details.
+	// The details of the access denial returned by the gateway, typically a JSON string. This parameter is used only when authentication fails and the gateway provides details.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+	// Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The application name returned in the response, used to locate the service that generated the response.
+	// The application name returned in the response, which is used to locate the service that generated the response.
 	//
 	// example:
 	//
 	// msea-app-builder
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The dynamic error code returned in the response, used to supplement error diagnostics.
+	// The dynamic error code returned in the response, which is used to supplement error diagnostics.
 	//
 	// example:
 	//
 	// INVALID_ARGUMENT
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message returned in the response, used to supplement the error context.
+	// The dynamic error message returned in the response, which is used to supplement the error context.
 	//
 	// example:
 	//
-	// Invalid BizId parameter
+	// The BizId parameter is invalid
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The list of parameters for the error message. Returned only when the error response carries parameters.
+	// The list of parameters for the error message. This parameter is returned only when the error response contains parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
-	// The logon method removal result, including the operated logon method ID and the removal status.
+	// The logon method removal result, which includes the ID of the operated logon method and the removal status.
 	Module *RemoveAppLoginMethodResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// The unique identifier of the API request, used to correlate request logs and troubleshoot issues.
+	// The unique identifier of the API request, which is used to correlate request logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 6C6B99AC-39EC-5350-874C-204128C905E6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The root cause error code returned in the response for issue troubleshooting.
+	// The root cause error code returned in the response for troubleshooting.
 	//
 	// example:
 	//
 	// SYSTEM.ERROR
 	RootErrorCode *string `json:"RootErrorCode,omitempty" xml:"RootErrorCode,omitempty"`
-	// The root cause error description returned in the response for issue troubleshooting.
+	// The root cause error message returned in the response for troubleshooting.
 	//
 	// example:
 	//
@@ -203,13 +203,13 @@ func (s *RemoveAppLoginMethodResponseBody) Validate() error {
 }
 
 type RemoveAppLoginMethodResponseBodyModule struct {
-	// The logon method ID in lowercase UUID format. You can obtain the ID from the registration result or list.
+	// The ID of the logon method in lowercase UUID format. You can obtain the ID from the registration result or the list.
 	//
 	// example:
 	//
 	// 45d2f3e5-e67c-4fa9-81b4-b475cb9e843e
 	LoginMethodId *string `json:"LoginMethodId,omitempty" xml:"LoginMethodId,omitempty"`
-	// true indicates that a valid record is removed, and false indicates that the instance does not have the valid record. Retrying the same request returns the original response.
+	// Indicates whether a valid record was removed. A value of true indicates that a valid record was removed. A value of false indicates that the instance does not have the valid record. If you retry the same request, the original receipt is returned.
 	Removed *bool `json:"Removed,omitempty" xml:"Removed,omitempty"`
 }
 

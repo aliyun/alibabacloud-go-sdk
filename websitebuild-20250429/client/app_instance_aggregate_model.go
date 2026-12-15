@@ -122,7 +122,7 @@ type AppInstanceAggregate struct {
 	//
 	// CLOUD_DREAM_SAAS
 	BuildType *string `json:"BuildType,omitempty" xml:"BuildType,omitempty"`
-	// The associated session information. The value is null if no session is associated.
+	// The value is null when no conversation is associated.
 	ConversationInfo *AppInstanceAggregateConversationInfo `json:"ConversationInfo,omitempty" xml:"ConversationInfo,omitempty" type:"Struct"`
 	// The creation time.
 	//
@@ -149,6 +149,10 @@ type AppInstanceAggregate struct {
 	// WS20250801151731000007
 	DesignSpecBizId *string `json:"DesignSpecBizId,omitempty" xml:"DesignSpecBizId,omitempty"`
 	// The design specification ID.
+	//
+	// example:
+	//
+	// DESIGN001
 	DesignSpecId *string `json:"DesignSpecId,omitempty" xml:"DesignSpecId,omitempty"`
 	// The primary domain name.
 	//
@@ -174,7 +178,7 @@ type AppInstanceAggregate struct {
 	//
 	// 2025-01-01 00:00:00
 	GmtDelete *string `json:"GmtDelete,omitempty" xml:"GmtDelete,omitempty"`
-	// The update time.
+	// The modification time.
 	//
 	// example:
 	//
@@ -198,7 +202,7 @@ type AppInstanceAggregate struct {
 	//
 	// docs
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline. Historical offline reasons do not determine the current status. If the current status cannot be determined or the legacy response does not contain this field, the caller must not default an unknown status to online.
+	// The current offline status. A value of true indicates that the website is currently offline. A value of false indicates that the website is not offline, and historical offline reasons do not determine the current status. If the current status cannot be determined or a legacy response may not contain this field, the caller must not default an unknown status to online.
 	Offline *bool `json:"Offline,omitempty" xml:"Offline,omitempty"`
 	// The partner details.
 	PartnerDetail *AppInstanceAggregatePartnerDetail `json:"PartnerDetail,omitempty" xml:"PartnerDetail,omitempty" type:"Struct"`
@@ -668,7 +672,7 @@ func (s *AppInstanceAggregate) Validate() error {
 }
 
 type AppInstanceAggregateConversationInfo struct {
-	// 0 indicates that an empty session exists.
+	// A value of 0 indicates an empty conversation.
 	//
 	// example:
 	//
@@ -771,19 +775,23 @@ type AppInstanceAggregatePartnerDetailBindData struct {
 	//
 	// 1672123722000
 	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The update time.
+	// The modification time.
 	//
 	// example:
 	//
 	// Wed Nov 26 10:15:28 CST 2025
 	GmtModified *string `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
 	// The record ID.
+	//
+	// example:
+	//
+	// 123456
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The mobile phone number.
 	//
 	// example:
 	//
-	// ***********
+	// 138****5678
 	Mobile *string `json:"Mobile,omitempty" xml:"Mobile,omitempty"`
 	// The primary key of the parent record.
 	//
@@ -890,17 +898,17 @@ func (s *AppInstanceAggregatePartnerDetailBindData) Validate() error {
 }
 
 type AppInstanceAggregateTags struct {
-	// The tag key of the instance. Valid values of N: **1*	- to **20**. The value cannot be an empty string.
+	// The tag key of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it cannot be an empty string.
 	//
-	// The value can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// Group
 	TagKey *string `json:"TagKey,omitempty" xml:"TagKey,omitempty"`
-	// The tag value of the instance. Valid values of N: **1*	- to **20**. The value can be an empty string.
+	// The tag value of the instance. Valid values of N: **1*	- to **20**. If you specify this parameter, it can be an empty string.
 	//
-	// The value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The value cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

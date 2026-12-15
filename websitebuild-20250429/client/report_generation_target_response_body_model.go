@@ -40,49 +40,49 @@ type ReportGenerationTargetResponseBody struct {
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Indicates whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
+	// Specifies whether retries are allowed for error responses. If true is returned, you can determine whether to retry based on the error message.
 	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
-	// The application name returned in the response, used to locate the service that generated the response.
+	// The application name returned in the response. Used to identify the service that generated the response.
 	//
 	// example:
 	//
 	// msea-app-builder
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The dynamic error code returned in the response, used to supplement error diagnostics.
+	// The dynamic error code returned in the response. Used to supplement error diagnostics.
 	//
 	// example:
 	//
 	// INVALID_ARGUMENT
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message returned in the response, used to supplement the error context.
+	// The dynamic error message returned in the response. Used to supplement the error context.
 	//
 	// example:
 	//
 	// Invalid BizId parameter
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The list of parameters for the error message. Returned only when the error response carries parameters.
+	// The list of parameters for the error message. Returned only when the error response contains parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
-	// The acceptance result of the report. Check Result to determine whether the request is registered, conflicting, or rejected.
+	// The acceptance result of the submission. Check Result to determine whether the request is registered, conflicted, or rejected.
 	Module *ReportGenerationTargetResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// The unique identifier of the API request, used to associate request logs and troubleshoot issues.
+	// The unique identifier of the API request. Used to associate request logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 6C6B99AC-39EC-5350-874C-204128C905E6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The root cause error code returned in the response for issue troubleshooting.
+	// The root cause error code returned in the response. Used for troubleshooting.
 	//
 	// example:
 	//
 	// SYSTEM.ERROR
 	RootErrorCode *string `json:"RootErrorCode,omitempty" xml:"RootErrorCode,omitempty"`
-	// The root cause error description returned in the response for issue troubleshooting.
+	// The root cause error message returned in the response. Used for troubleshooting.
 	//
 	// example:
 	//
 	// System error
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
-	// The synchronous execution flag in the general response. Check Module for business processing results.
+	// The synchronous execution flag in the common response. For the business processing result, see Module.
 	Synchro *bool `json:"Synchro,omitempty" xml:"Synchro,omitempty"`
 }
 
@@ -203,7 +203,7 @@ func (s *ReportGenerationTargetResponseBody) Validate() error {
 }
 
 type ReportGenerationTargetResponseBodyModule struct {
-	// RECEIVED indicates registration or a retry with the same value. CONFLICT indicates a conflict with the registered content. REJECTED indicates that the request does not meet the parameter, access scope, or binding requirements.
+	// The result status. RECEIVED indicates registration or identical resubmission. CONFLICT indicates a conflict with registered content. REJECTED indicates that the request does not meet parameter, access scope, or binding requirements.
 	//
 	// example:
 	//
