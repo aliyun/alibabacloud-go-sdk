@@ -28,49 +28,13 @@ type iTaskInstance interface {
 }
 
 type TaskInstance struct {
-	// The folder business ID.
-	//
-	// example:
-	//
-	// w-d8********
-	BizId *string `json:"bizId,omitempty" xml:"bizId,omitempty"`
-	// The creator UID.
-	//
-	// example:
-	//
-	// 150978934701****
-	Creator *int64 `json:"creator,omitempty" xml:"creator,omitempty"`
-	// The node run ID.
-	//
-	// example:
-	//
-	// jr-93d98d2f7061****
-	FenixRunId *string `json:"fenixRunId,omitempty" xml:"fenixRunId,omitempty"`
-	// The creation time.
-	//
-	// example:
-	//
-	// 2024-09-05T02:03:19Z
-	GmtCreated *string `json:"gmtCreated,omitempty" xml:"gmtCreated,omitempty"`
-	// The data development node ID.
-	//
-	// example:
-	//
-	// TSK-d87******************
-	TaskBizId *string `json:"taskBizId,omitempty" xml:"taskBizId,omitempty"`
-	// The node details.
-	TaskInfo *Task `json:"taskInfo,omitempty" xml:"taskInfo,omitempty"`
-	// The node instance status.
-	//
-	// example:
-	//
-	// Running
-	TaskStatus *string `json:"taskStatus,omitempty" xml:"taskStatus,omitempty"`
-	// The workspace ID.
-	//
-	// example:
-	//
-	// w-d2d82aa09151****
+	BizId          *string `json:"bizId,omitempty" xml:"bizId,omitempty"`
+	Creator        *int64  `json:"creator,omitempty" xml:"creator,omitempty"`
+	FenixRunId     *string `json:"fenixRunId,omitempty" xml:"fenixRunId,omitempty"`
+	GmtCreated     *string `json:"gmtCreated,omitempty" xml:"gmtCreated,omitempty"`
+	TaskBizId      *string `json:"taskBizId,omitempty" xml:"taskBizId,omitempty"`
+	TaskInfo       *Task   `json:"taskInfo,omitempty" xml:"taskInfo,omitempty"`
+	TaskStatus     *string `json:"taskStatus,omitempty" xml:"taskStatus,omitempty"`
 	WorkspaceBizId *string `json:"workspaceBizId,omitempty" xml:"workspaceBizId,omitempty"`
 }
 

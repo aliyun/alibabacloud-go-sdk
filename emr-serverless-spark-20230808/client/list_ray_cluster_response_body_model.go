@@ -13,6 +13,8 @@ type iListRayClusterResponseBody interface {
 	GetRayClusters() []*ListRayClusterResponseBodyRayClusters
 	SetRequestId(v string) *ListRayClusterResponseBody
 	GetRequestId() *string
+	SetTotalCount(v int32) *ListRayClusterResponseBody
+	GetTotalCount() *int32
 }
 
 type ListRayClusterResponseBody struct {
@@ -24,6 +26,12 @@ type ListRayClusterResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The total count.
+	//
+	// example:
+	//
+	// 10
+	TotalCount *int32 `json:"totalCount,omitempty" xml:"totalCount,omitempty"`
 }
 
 func (s ListRayClusterResponseBody) String() string {
@@ -42,6 +50,10 @@ func (s *ListRayClusterResponseBody) GetRequestId() *string {
 	return s.RequestId
 }
 
+func (s *ListRayClusterResponseBody) GetTotalCount() *int32 {
+	return s.TotalCount
+}
+
 func (s *ListRayClusterResponseBody) SetRayClusters(v []*ListRayClusterResponseBodyRayClusters) *ListRayClusterResponseBody {
 	s.RayClusters = v
 	return s
@@ -49,6 +61,11 @@ func (s *ListRayClusterResponseBody) SetRayClusters(v []*ListRayClusterResponseB
 
 func (s *ListRayClusterResponseBody) SetRequestId(v string) *ListRayClusterResponseBody {
 	s.RequestId = &v
+	return s
+}
+
+func (s *ListRayClusterResponseBody) SetTotalCount(v int32) *ListRayClusterResponseBody {
+	s.TotalCount = &v
 	return s
 }
 
@@ -108,7 +125,7 @@ type ListRayClusterResponseBodyRayClusters struct {
 	//
 	// ray-1.0.0 (Ray 2.47.1, Python 3.12)
 	DisplayReleaseVersion *string `json:"displayReleaseVersion,omitempty" xml:"displayReleaseVersion,omitempty"`
-	// The gRPC endpoint on the internal network. The domain name can also be used to submit Ray jobs.
+	// The gRPC endpoint on the internal network. You can also use the domain name to submit Ray jobs.
 	//
 	// example:
 	//
@@ -116,7 +133,7 @@ type ListRayClusterResponseBodyRayClusters struct {
 	GrpcEndpoint *string `json:"grpcEndpoint,omitempty" xml:"grpcEndpoint,omitempty"`
 	// The head node information of the Ray cluster.
 	HeadSpec *ListRayClusterResponseBodyRayClustersHeadSpec `json:"headSpec,omitempty" xml:"headSpec,omitempty" type:"Struct"`
-	// The instance ID of the Ray cluster.
+	// The Ray cluster instance ID.
 	//
 	// example:
 	//
@@ -134,7 +151,7 @@ type ListRayClusterResponseBodyRayClusters struct {
 	//
 	// false
 	Modified *bool `json:"modified,omitempty" xml:"modified,omitempty"`
-	// The modification time. The value is a UNIX timestamp in milliseconds.
+	// The update time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -146,7 +163,7 @@ type ListRayClusterResponseBodyRayClusters struct {
 	//
 	// 202077646755123991
 	Modifier *string `json:"modifier,omitempty" xml:"modifier,omitempty"`
-	// The nickname of the modifier.
+	// The nickname of the updater.
 	//
 	// example:
 	//
@@ -418,7 +435,7 @@ type ListRayClusterResponseBodyRayClustersHeadSpec struct {
 	//
 	// 2
 	Cpu *string `json:"cpu,omitempty" xml:"cpu,omitempty"`
-	// Specifies whether auto-scaling is enabled for worker nodes.
+	// Specifies whether auto scaling is enabled for worker nodes.
 	//
 	// example:
 	//
@@ -430,19 +447,19 @@ type ListRayClusterResponseBodyRayClustersHeadSpec struct {
 	//
 	// ecs.gn6i-c4g1.xlarge
 	GpuSpec *string `json:"gpuSpec,omitempty" xml:"gpuSpec,omitempty"`
-	// The idle timeout for worker nodes.
+	// The idle timeout period for worker nodes.
 	//
 	// example:
 	//
 	// 60
 	IdleTimeoutSeconds *int32 `json:"idleTimeoutSeconds,omitempty" xml:"idleTimeoutSeconds,omitempty"`
-	// The memory size. Unit: Gi.
+	// The memory size in GiB.
 	//
 	// example:
 	//
 	// 8Gi
 	Memory *string `json:"memory,omitempty" xml:"memory,omitempty"`
-	// The queue name.
+	// The name of the queue.
 	//
 	// example:
 	//
@@ -550,25 +567,25 @@ type ListRayClusterResponseBodyRayClustersWorkerSpec struct {
 	//
 	// Group1
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The maximum number of worker nodes when auto-scaling is enabled.
+	// The maximum number of worker nodes when auto scaling is enabled.
 	//
 	// example:
 	//
 	// 10
 	MaxReplica *int32 `json:"maxReplica,omitempty" xml:"maxReplica,omitempty"`
-	// The memory size. Unit: Gi.
+	// The memory size in GiB.
 	//
 	// example:
 	//
 	// 8Gi
 	Memory *string `json:"memory,omitempty" xml:"memory,omitempty"`
-	// The minimum number of worker nodes when auto-scaling is enabled.
+	// The minimum number of worker nodes when auto scaling is enabled.
 	//
 	// example:
 	//
 	// 1
 	MinReplica *int32 `json:"minReplica,omitempty" xml:"minReplica,omitempty"`
-	// The queue name.
+	// The name of the queue.
 	//
 	// example:
 	//
@@ -580,7 +597,7 @@ type ListRayClusterResponseBodyRayClustersWorkerSpec struct {
 	//
 	// 2
 	Replica *int32 `json:"replica,omitempty" xml:"replica,omitempty"`
-	// The worker type.
+	// The type of the worker node.
 	//
 	// example:
 	//
