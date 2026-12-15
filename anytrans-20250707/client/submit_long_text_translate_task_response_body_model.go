@@ -24,13 +24,13 @@ type iSubmitLongTextTranslateTaskResponseBody interface {
 }
 
 type SubmitLongTextTranslateTaskResponseBody struct {
-	// The result code of the API call.
+	// The response status code.
 	//
 	// example:
 	//
 	// success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The object that contains the returned data.
+	// The returned data.
 	Data *SubmitLongTextTranslateTaskResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -38,13 +38,13 @@ type SubmitLongTextTranslateTaskResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *string `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// A message that corresponds to the code.
+	// The response message.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique ID for the API request, used for tracing.
+	// The request ID used to trace the API call chain.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *SubmitLongTextTranslateTaskResponseBody) Validate() error {
 }
 
 type SubmitLongTextTranslateTaskResponseBodyData struct {
-	// The status of the translation task.
+	// The translation status.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type SubmitLongTextTranslateTaskResponseBodyData struct {
 	//
 	// a8f25f25-0b36-4349-857f-e19a43f69e51
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// A custom string passed from the request to the response unmodified. This is useful for tracking or correlating API calls.
+	// The user-defined pass-through data. The translation service does not process this data and returns it as is for scenarios such as instrumentation.
 	//
 	// example:
 	//

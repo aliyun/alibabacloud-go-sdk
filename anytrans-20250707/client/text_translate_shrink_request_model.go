@@ -26,21 +26,21 @@ type iTextTranslateShrinkRequest interface {
 }
 
 type TextTranslateShrinkRequest struct {
-	// Extended parameters to control translation behavior
+	// The extended parameters that control translation behavior.
 	ExtShrink *string `json:"ext,omitempty" xml:"ext,omitempty"`
-	// text format
+	// The text format.
 	//
 	// example:
 	//
 	// text
 	Format *string `json:"format,omitempty" xml:"format,omitempty"`
-	// Model type
+	// The model type.
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// Source language code
+	// The source language code.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type TextTranslateShrinkRequest struct {
 	//
 	// zh
 	SourceLanguage *string `json:"sourceLanguage,omitempty" xml:"sourceLanguage,omitempty"`
-	// Target Language Code
+	// The target language code.
 	//
 	// This parameter is required.
 	//
@@ -56,15 +56,15 @@ type TextTranslateShrinkRequest struct {
 	//
 	// en
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// Text to be translated
+	// The text to be translated.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 今天天气怎么样
+	// How is the weather today?
 	Text *string `json:"text,omitempty" xml:"text,omitempty"`
-	// Workspace ID
+	// The workspace ID.
 	//
 	// This parameter is required.
 	//

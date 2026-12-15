@@ -26,9 +26,9 @@ type iSubmitDocTranslateTaskRequest interface {
 }
 
 type SubmitDocTranslateTaskRequest struct {
-	// Extension parameters that control translation features.
+	// The extended parameters that control the translation feature.
 	Ext *SubmitDocTranslateTaskRequestExt `json:"ext,omitempty" xml:"ext,omitempty" type:"Struct"`
-	// The format for the translation.
+	// The translation format.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type SubmitDocTranslateTaskRequest struct {
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The source language code.
+	// The source language.
 	//
 	// This parameter is required.
 	//
@@ -50,13 +50,13 @@ type SubmitDocTranslateTaskRequest struct {
 	//
 	// zh
 	SourceLanguage *string `json:"sourceLanguage,omitempty" xml:"sourceLanguage,omitempty"`
-	// The target language code.
+	// The target language.
 	//
 	// example:
 	//
 	// en
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// The URL of the document to translate.
+	// The URL of the file to be translated.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type SubmitDocTranslateTaskRequest struct {
 	//
 	// https://xxx-hangzhou.aliyuncs.com/docs/tmp/%E6%A0%B7%E4%BE%8B_%E6%97%A0%E5%9B%BE.pdf
 	Text *string `json:"text,omitempty" xml:"text,omitempty"`
-	// The ID of the Model Studio workspace for the current request.
+	// The ID of the Model Studio workspace used for the current request.
 	//
 	// This parameter is required.
 	//
@@ -155,23 +155,23 @@ func (s *SubmitDocTranslateTaskRequest) Validate() error {
 }
 
 type SubmitDocTranslateTaskRequestExt struct {
-	// Configuration settings for the translation job.
+	// The translation behavior configuration.
 	Config *SubmitDocTranslateTaskRequestExtConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// A prompt that tailors the translation style to a specific domain.
+	// The domain style prompt, which makes the translation conform to the expression characteristics of a specific domain.
 	//
 	// example:
 	//
 	// This text comes from a rigorous academic paper. Please provide a translation that complies with academic standards.
 	DomainHint *string `json:"domainHint,omitempty" xml:"domainHint,omitempty"`
-	// A map for advanced configuration. Use `bizUserId` to apply terminologies on a per-user basis and `bizType` to apply them on a per-scenario basis. This prevents terminology conflicts between different users or scenarios.
+	// The extension parameter settings (bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference).
 	//
 	// example:
 	//
 	// {"bizUserld":"123456","bizType":session"}
 	ParamMap interface{} `json:"paramMap,omitempty" xml:"paramMap,omitempty"`
-	// The glossary to apply to the translation.
+	// The translation terminology library.
 	Terminologies []*SubmitDocTranslateTaskRequestExtTerminologies `json:"terminologies,omitempty" xml:"terminologies,omitempty" type:"Repeated"`
-	// User-defined pass-through data. The service does not process this data and returns it as-is in the response. This is useful for scenarios such as tracking.
+	// The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.
 	//
 	// example:
 	//
@@ -251,13 +251,13 @@ func (s *SubmitDocTranslateTaskRequestExt) Validate() error {
 }
 
 type SubmitDocTranslateTaskRequestExtConfig struct {
-	// Specifies whether to generate a bilingual document containing both the source and target text.
+	// Specifies whether to display the document translation results bilingually.
 	//
 	// example:
 	//
 	// false
 	IsBilingual *bool `json:"isBilingual,omitempty" xml:"isBilingual,omitempty"`
-	// Specifies whether to translate images in PDF documents.
+	// Specifies whether to translate images in the PDF document.
 	//
 	// example:
 	//
@@ -296,13 +296,13 @@ func (s *SubmitDocTranslateTaskRequestExtConfig) Validate() error {
 }
 
 type SubmitDocTranslateTaskRequestExtTerminologies struct {
-	// The source text that the custom translation will replace.
+	// The source text.
 	//
 	// example:
 	//
-	// 机器学习
+	// Machine learning
 	Src *string `json:"src,omitempty" xml:"src,omitempty"`
-	// The custom translation for the corresponding source term.
+	// The translated text after intervention.
 	//
 	// example:
 	//

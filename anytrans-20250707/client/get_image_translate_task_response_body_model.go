@@ -767,7 +767,7 @@ func (s *GetImageTranslateTaskResponseBodyDataTranslationTableInfos) Validate() 
 }
 
 type GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfos struct {
-	// An array of coordinates defining the cell\\"s bounding box.
+	// An array of coordinates defining the cell\"s bounding box.
 	Pos []*GetImageTranslateTaskResponseBodyDataTranslationTableInfosCellInfosPos `json:"pos,omitempty" xml:"pos,omitempty" type:"Repeated"`
 	// The cell ID.
 	//

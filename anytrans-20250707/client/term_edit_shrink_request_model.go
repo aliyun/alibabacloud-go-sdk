@@ -24,7 +24,7 @@ type iTermEditShrinkRequest interface {
 }
 
 type TermEditShrinkRequest struct {
-	// The action type.
+	// The operation type.
 	//
 	// This parameter is required.
 	//
@@ -42,9 +42,9 @@ type TermEditShrinkRequest struct {
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The source language. The value must be a valid BCP-47 language code.
+	// The source language.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type TermEditShrinkRequest struct {
 	//
 	// en
 	SourceLanguage *string `json:"sourceLanguage,omitempty" xml:"sourceLanguage,omitempty"`
-	// The target language. The value must be a valid BCP-47 language code.
+	// The target language.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type TermEditShrinkRequest struct {
 	//
 	// zh
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// The ID of the Model Studio workspace.
+	// The ID of the Model Studio workspace used for the current request.
 	//
 	// This parameter is required.
 	//

@@ -26,21 +26,21 @@ type iTextTranslateRequest interface {
 }
 
 type TextTranslateRequest struct {
-	// Extended parameters to control translation behavior
+	// The extended parameters that control translation behavior.
 	Ext *TextTranslateRequestExt `json:"ext,omitempty" xml:"ext,omitempty" type:"Struct"`
-	// text format
+	// The text format.
 	//
 	// example:
 	//
 	// text
 	Format *string `json:"format,omitempty" xml:"format,omitempty"`
-	// Model type
+	// The model type.
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// Source language code
+	// The source language code.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type TextTranslateRequest struct {
 	//
 	// zh
 	SourceLanguage *string `json:"sourceLanguage,omitempty" xml:"sourceLanguage,omitempty"`
-	// Target Language Code
+	// The target language code.
 	//
 	// This parameter is required.
 	//
@@ -56,15 +56,15 @@ type TextTranslateRequest struct {
 	//
 	// en
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// Text to be translated
+	// The text to be translated.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 今天天气怎么样
+	// How is the weather today?
 	Text *string `json:"text,omitempty" xml:"text,omitempty"`
-	// Workspace ID
+	// The workspace ID.
 	//
 	// This parameter is required.
 	//
@@ -155,40 +155,45 @@ func (s *TextTranslateRequest) Validate() error {
 }
 
 type TextTranslateRequestExt struct {
-	// Expert agent
+	// The expert agent. Add the agent to the whitelist before use.
 	//
 	// example:
 	//
 	// game
 	Agent *string `json:"agent,omitempty" xml:"agent,omitempty"`
-	// Translation Behavior Control
+	// The configuration for translation behavior.
 	Config *TextTranslateRequestExtConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// Domain hint
+	// The domain hint.
 	//
 	// example:
 	//
 	// technology
 	DomainHint *string `json:"domainHint,omitempty" xml:"domainHint,omitempty"`
-	// List of Translation Examples
-	Examples   []*TextTranslateRequestExtExamples `json:"examples,omitempty" xml:"examples,omitempty" type:"Repeated"`
-	LangDetect *bool                              `json:"langDetect,omitempty" xml:"langDetect,omitempty"`
-	// Extended parameter configuration (bizUserld: A business-level user ID that distinguishes between different business users. It implements "user-based isolation" for terminology intervention so that interventions for one user do not affect others. bizType: A business scenario type or identifier that distinguishes between different scenarios. It implements "scenario-based isolation" for terminology intervention so that interventions for one scenario do not affect others.)
+	// The list of translation examples.
+	Examples []*TextTranslateRequestExtExamples `json:"examples,omitempty" xml:"examples,omitempty" type:"Repeated"`
+	// Specifies whether to enable automatic detection of the source language. If this parameter is set to true, the sourceLanguage parameter does not take effect.
+	//
+	// example:
+	//
+	// false
+	LangDetect *bool `json:"langDetect,omitempty" xml:"langDetect,omitempty"`
+	// The extension parameter settings. bizUserId: the user ID at the business level, which is used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, which is used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
 	//
 	// example:
 	//
 	// {"bizUserld":"123456","bizType":session"}
 	ParamMap interface{} `json:"paramMap,omitempty" xml:"paramMap,omitempty"`
-	// Prefix Configuration
+	// The prefix configuration.
 	//
 	// example:
 	//
-	// Today\\"s weather
+	// Today\"s weather
 	Prefix *string `json:"prefix,omitempty" xml:"prefix,omitempty"`
-	// Sensitive word list
+	// The list of sensitive words.
 	Sensitives []*string `json:"sensitives,omitempty" xml:"sensitives,omitempty" type:"Repeated"`
-	// Translation terminology
+	// The translation terminology library.
 	Terminologies []*TextTranslateRequestExtTerminologies `json:"terminologies,omitempty" xml:"terminologies,omitempty" type:"Repeated"`
-	// Translated Text Conversion
+	// The text transformation for the translated text.
 	TextTransform *TextTranslateRequestExtTextTransform `json:"textTransform,omitempty" xml:"textTransform,omitempty" type:"Struct"`
 }
 
@@ -323,11 +328,11 @@ func (s *TextTranslateRequestExt) Validate() error {
 }
 
 type TextTranslateRequestExtConfig struct {
-	// Whether to skip the Green Web check. (To use this option, you must first complete the process to disable Green Web before making the API call.)
+	// Specifies whether to skip the content moderation check. To skip the check, you must complete the process of disabling content moderation before you call the operation.
 	//
 	// example:
 	//
-	// fasle
+	// false
 	SkipCsiCheck *bool `json:"skipCsiCheck,omitempty" xml:"skipCsiCheck,omitempty"`
 }
 
@@ -353,13 +358,13 @@ func (s *TextTranslateRequestExtConfig) Validate() error {
 }
 
 type TextTranslateRequestExtExamples struct {
-	// Source text
+	// The source text.
 	//
 	// example:
 	//
-	// 你好
+	// Hello
 	Src *string `json:"src,omitempty" xml:"src,omitempty"`
-	// Target text
+	// The target text.
 	//
 	// example:
 	//
@@ -398,13 +403,13 @@ func (s *TextTranslateRequestExtExamples) Validate() error {
 }
 
 type TextTranslateRequestExtTerminologies struct {
-	// Source text
+	// The source text.
 	//
 	// example:
 	//
-	// 机器学习
+	// Machine learning
 	Src *string `json:"src,omitempty" xml:"src,omitempty"`
-	// Target text
+	// The target text.
 	//
 	// example:
 	//
@@ -443,19 +448,19 @@ func (s *TextTranslateRequestExtTerminologies) Validate() error {
 }
 
 type TextTranslateRequestExtTextTransform struct {
-	// Convert to lowercase
+	// Specifies whether to convert the text to lowercase.
 	//
 	// example:
 	//
 	// false
 	ToLower *bool `json:"toLower,omitempty" xml:"toLower,omitempty"`
-	// First letter capitalized
+	// Specifies whether to capitalize the first letter of each word.
 	//
 	// example:
 	//
 	// false
 	ToTitle *bool `json:"toTitle,omitempty" xml:"toTitle,omitempty"`
-	// Convert to uppercase
+	// Specifies whether to convert the text to uppercase.
 	//
 	// example:
 	//

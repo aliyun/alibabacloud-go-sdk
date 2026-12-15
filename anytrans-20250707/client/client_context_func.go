@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Tongyi Multimodal Translation: Batch Translation
+// Translates text in batches by using the Qwen multimodal translation model.
 //
 // @param tmpReq - BatchTranslateRequest
 //
@@ -169,6 +169,73 @@ func (client *Client) BatchTranslateForHtmlWithContext(ctx context.Context, tmpR
 		BodyType:    dara.String("json"),
 	}
 	_result = &BatchTranslateForHtmlResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 翻译结果缓存
+//
+// @param request - CacheTranslateRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CacheTranslateResponse
+func (client *Client) CacheTranslateWithContext(ctx context.Context, request *CacheTranslateRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CacheTranslateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Model) {
+		body["model"] = request.Model
+	}
+
+	if !dara.IsNil(request.Operation) {
+		body["operation"] = request.Operation
+	}
+
+	if !dara.IsNil(request.SrcText) {
+		body["srcText"] = request.SrcText
+	}
+
+	if !dara.IsNil(request.TgtLang) {
+		body["tgtLang"] = request.TgtLang
+	}
+
+	if !dara.IsNil(request.TgtText) {
+		body["tgtText"] = request.TgtText
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		body["workspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CacheTranslate"),
+		Version:     dara.String("2025-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/pop/anytrans/translate/cache"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CacheTranslateResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -387,7 +454,7 @@ func (client *Client) GetLongTextTranslateTaskWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Submit a document translation task to Tongyi Multimodal Translation.
+// Submits a document translation task.
 //
 // @param tmpReq - SubmitDocTranslateTaskRequest
 //
@@ -622,7 +689,7 @@ func (client *Client) SubmitImageTranslateTaskWithContext(ctx context.Context, t
 
 // Summary:
 //
-// Submitting a long text translation task using Translate Multimodal.
+// Submits a long text translation task.
 //
 // @param tmpReq - SubmitLongTextTranslateTaskRequest
 //
@@ -699,7 +766,7 @@ func (client *Client) SubmitLongTextTranslateTaskWithContext(ctx context.Context
 
 // Summary:
 //
-// # Editing the Tongyi Multimodal Translation termbase
+// Edits the glossary for Tongyi multimodal translation.
 //
 // @param tmpReq - TermEditRequest
 //
@@ -772,7 +839,7 @@ func (client *Client) TermEditWithContext(ctx context.Context, tmpReq *TermEditR
 
 // Summary:
 //
-// Queries the Tongyi Multimodal Translation termbase for intervention terms.
+// Queries the glossary for Tongyi multimodal translation.
 //
 // @param tmpReq - TermQueryRequest
 //
@@ -845,7 +912,7 @@ func (client *Client) TermQueryWithContext(ctx context.Context, tmpReq *TermQuer
 
 // Summary:
 //
-// Tongyi Multimodal Translation: Text Translation
+// Translates text by using the Tongyi multimodal translation model.
 //
 // @param tmpReq - TextTranslateRequest
 //

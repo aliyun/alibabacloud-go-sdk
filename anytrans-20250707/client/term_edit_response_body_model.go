@@ -24,13 +24,13 @@ type iTermEditResponseBody interface {
 }
 
 type TermEditResponseBody struct {
-	// The status code.
+	// The response status code.
 	//
 	// example:
 	//
 	// success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *TermEditResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -38,7 +38,7 @@ type TermEditResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *string `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The message.
+	// The response message.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ func (s *TermEditResponseBody) Validate() error {
 }
 
 type TermEditResponseBodyData struct {
-	// The number of items that failed to be processed.
+	// The number of failures.
 	//
 	// example:
 	//
 	// 0
 	FailCount *int64 `json:"failCount,omitempty" xml:"failCount,omitempty"`
-	// An array of intervention term objects.
+	// The list of intervention terms.
 	Terms []*TermEditResponseBodyDataTerms `json:"terms,omitempty" xml:"terms,omitempty" type:"Repeated"`
 }
 
@@ -184,9 +184,9 @@ type TermEditResponseBodyDataTerms struct {
 	//
 	// example:
 	//
-	// 大模型
+	// large model
 	Src *string `json:"src,omitempty" xml:"src,omitempty"`
-	// The term ID.
+	// The ID of the term.
 	//
 	// example:
 	//

@@ -28,13 +28,13 @@ type iBatchTranslateShrinkRequest interface {
 }
 
 type BatchTranslateShrinkRequest struct {
-	// The name of the calling application.
+	// The call source.
 	//
 	// example:
 	//
 	// baidufanyi
 	AppName *string `json:"appName,omitempty" xml:"appName,omitempty"`
-	// The extended parameters that control translation features.
+	// The extended parameters used to control the translation feature.
 	ExtShrink *string `json:"ext,omitempty" xml:"ext,omitempty"`
 	// The translation format.
 	//
@@ -46,7 +46,7 @@ type BatchTranslateShrinkRequest struct {
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
 	// The source language.
 	//
@@ -64,15 +64,15 @@ type BatchTranslateShrinkRequest struct {
 	//
 	// en
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// A map of texts to translate, in which the key is a custom identifier and the value is the source text.
+	// The text to be translated in batches.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// {"0":"明天天气怎么样？","1":"你中午吃饭了吗"}
+	// {"0":"How is the weather tomorrow?","1":"Did you have lunch?"}
 	TextShrink *string `json:"text,omitempty" xml:"text,omitempty"`
-	// The ID of the Model Studio workspace used for this request.
+	// The ID of the Model Studio workspace used for the current request.
 	//
 	// This parameter is required.
 	//

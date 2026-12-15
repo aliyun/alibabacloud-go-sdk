@@ -26,9 +26,9 @@ type iSubmitDocTranslateTaskShrinkRequest interface {
 }
 
 type SubmitDocTranslateTaskShrinkRequest struct {
-	// Extension parameters that control translation features.
+	// The extended parameters that control the translation feature.
 	ExtShrink *string `json:"ext,omitempty" xml:"ext,omitempty"`
-	// The format for the translation.
+	// The translation format.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type SubmitDocTranslateTaskShrinkRequest struct {
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The source language code.
+	// The source language.
 	//
 	// This parameter is required.
 	//
@@ -50,13 +50,13 @@ type SubmitDocTranslateTaskShrinkRequest struct {
 	//
 	// zh
 	SourceLanguage *string `json:"sourceLanguage,omitempty" xml:"sourceLanguage,omitempty"`
-	// The target language code.
+	// The target language.
 	//
 	// example:
 	//
 	// en
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// The URL of the document to translate.
+	// The URL of the file to be translated.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type SubmitDocTranslateTaskShrinkRequest struct {
 	//
 	// https://xxx-hangzhou.aliyuncs.com/docs/tmp/%E6%A0%B7%E4%BE%8B_%E6%97%A0%E5%9B%BE.pdf
 	Text *string `json:"text,omitempty" xml:"text,omitempty"`
-	// The ID of the Model Studio workspace for the current request.
+	// The ID of the Model Studio workspace used for the current request.
 	//
 	// This parameter is required.
 	//

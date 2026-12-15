@@ -1,3 +1,7 @@
+2026-12-15 Version: v2.3.0
+- Support API CacheTranslate.
+
+
 2026-07-08 Version: v2.2.2
 - Generated golang 2025-07-07 for AnyTrans.
 

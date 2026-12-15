@@ -24,7 +24,7 @@ type iTermEditRequest interface {
 }
 
 type TermEditRequest struct {
-	// The action type.
+	// The operation type.
 	//
 	// This parameter is required.
 	//
@@ -42,9 +42,9 @@ type TermEditRequest struct {
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The source language. The value must be a valid BCP-47 language code.
+	// The source language.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type TermEditRequest struct {
 	//
 	// en
 	SourceLanguage *string `json:"sourceLanguage,omitempty" xml:"sourceLanguage,omitempty"`
-	// The target language. The value must be a valid BCP-47 language code.
+	// The target language.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type TermEditRequest struct {
 	//
 	// zh
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// The ID of the Model Studio workspace.
+	// The ID of the Model Studio workspace used for the current request.
 	//
 	// This parameter is required.
 	//
@@ -142,13 +142,13 @@ func (s *TermEditRequest) Validate() error {
 }
 
 type TermEditRequestExt struct {
-	// The extended parameter configuration.
+	// The extension parameter settings. bizUserId: the user ID at the business level, used to distinguish different business users and implement user-isolated glossary intervention without mutual interference. bizType: the business scenario type or identity, used to distinguish different scenarios and implement scenario-isolated glossary intervention without mutual interference.
 	//
 	// example:
 	//
 	// {"bizUserld":"123456","bizType":session"}
 	ParamMap interface{} `json:"paramMap,omitempty" xml:"paramMap,omitempty"`
-	// The intervention term list.
+	// The list of intervention terms.
 	//
 	// This parameter is required.
 	Terms []*TermEditRequestExtTerms `json:"terms,omitempty" xml:"terms,omitempty" type:"Repeated"`
@@ -200,15 +200,15 @@ type TermEditRequestExtTerms struct {
 	//
 	// example:
 	//
-	// 大模型
+	// large model
 	Src *string `json:"src,omitempty" xml:"src,omitempty"`
-	// The intervention term ID.
+	// The ID of the intervention term.
 	//
 	// example:
 	//
 	// 92669964
 	TermId *string `json:"termId,omitempty" xml:"termId,omitempty"`
-	// The post-intervention translation.
+	// The translated text after intervention.
 	//
 	// This parameter is required.
 	//

@@ -177,7 +177,7 @@ func (s *SubmitHtmlTranslateTaskRequest) Validate() error {
 type SubmitHtmlTranslateTaskRequestExt struct {
 	// Provides specific configuration settings for the translation task.
 	Config *SubmitHtmlTranslateTaskRequestExtConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
-	// A natural language prompt in English to guide the model\\"s translation style.
+	// A natural language prompt in English to guide the model\"s translation style.
 	//
 	// example:
 	//
@@ -319,6 +319,10 @@ func (s *SubmitHtmlTranslateTaskRequestExt) Validate() error {
 
 type SubmitHtmlTranslateTaskRequestExtConfig struct {
 	// The callback URL for receiving translation results.
+	//
+	// example:
+	//
+	// https://example.com/callback
 	CallbackUrl *string `json:"callbackUrl,omitempty" xml:"callbackUrl,omitempty"`
 	// Specifies whether to skip the Content Moderation check. To skip this check, you must first complete the Content Moderation disablement process before calling the API.
 	//

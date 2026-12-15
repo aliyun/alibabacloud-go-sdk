@@ -24,7 +24,7 @@ type iTermQueryShrinkRequest interface {
 }
 
 type TermQueryShrinkRequest struct {
-	// Extended parameters.
+	// The extended parameters.
 	ExtShrink *string `json:"ext,omitempty" xml:"ext,omitempty"`
 	// The translation model.
 	//
@@ -32,7 +32,7 @@ type TermQueryShrinkRequest struct {
 	//
 	// example:
 	//
-	// mt-turbo
+	// mt-flash
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
 	// The source language.
 	//
@@ -50,13 +50,13 @@ type TermQueryShrinkRequest struct {
 	//
 	// en
 	TargetLanguage *string `json:"targetLanguage,omitempty" xml:"targetLanguage,omitempty"`
-	// The source text to search for intervention terms.
+	// The input sentence that contains terms for intervention.
 	//
 	// example:
 	//
-	// 今天的天气非常不错，我准备去跟我的好朋友去学习一些大模型相关和应用接口的知识。
+	// The weather is really nice today. I plan to learn about large models and application interfaces with my good friend
 	Text *string `json:"text,omitempty" xml:"text,omitempty"`
-	// The ID of the Model Studio workspace used for the request.
+	// The ID of the Model Studio workspace used for the current request.
 	//
 	// This parameter is required.
 	//

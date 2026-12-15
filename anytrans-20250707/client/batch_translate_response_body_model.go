@@ -24,13 +24,13 @@ type iBatchTranslateResponseBody interface {
 }
 
 type BatchTranslateResponseBody struct {
-	// The status code for the overall API call.
+	// The response status code.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response payload that contains the translation results.
+	// The returned data.
 	Data *BatchTranslateResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -44,7 +44,7 @@ type BatchTranslateResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier for the request. Use this ID for tracing and troubleshooting.
+	// The request ID used to trace the API call.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *BatchTranslateResponseBody) Validate() error {
 }
 
 type BatchTranslateResponseBodyData struct {
-	// An array of translation results, one for each text provided in the request.
+	// The batch translation results.
 	TranslationList []*BatchTranslateResponseBodyDataTranslationList `json:"translationList,omitempty" xml:"translationList,omitempty" type:"Repeated"`
 }
 
@@ -165,33 +165,37 @@ func (s *BatchTranslateResponseBodyData) Validate() error {
 }
 
 type BatchTranslateResponseBodyDataTranslationList struct {
-	// The status code for the individual translation within the batch.
+	// The response status code.
 	//
 	// example:
 	//
 	// 200
 	Code *int64 `json:"code,omitempty" xml:"code,omitempty"`
-	// The language code of the detected source language.
+	// The automatically detected source language code.
+	//
+	// example:
+	//
+	// zh
 	DetectedLang *string `json:"detectedLang,omitempty" xml:"detectedLang,omitempty"`
-	// The zero-based index of this result, which corresponds to the order of the source text in the original request.
+	// The index of the translation result.
 	//
 	// example:
 	//
 	// 0
 	Index *string `json:"index,omitempty" xml:"index,omitempty"`
-	// The status message for the individual translation.
+	// The response message.
 	//
 	// example:
 	//
 	// OK
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The translated text.
+	// The translation result corresponding to the index.
 	//
 	// example:
 	//
 	// What will the weather be like tomorrow?
 	Translation *string `json:"translation,omitempty" xml:"translation,omitempty"`
-	// An object detailing the token usage for this translation.
+	// The token usage.
 	Usage *BatchTranslateResponseBodyDataTranslationListUsage `json:"usage,omitempty" xml:"usage,omitempty" type:"Struct"`
 }
 
@@ -267,19 +271,19 @@ func (s *BatchTranslateResponseBodyDataTranslationList) Validate() error {
 }
 
 type BatchTranslateResponseBodyDataTranslationListUsage struct {
-	// The number of tokens in the source text.
+	// The number of input tokens.
 	//
 	// example:
 	//
 	// 53
 	InputTokens *int64 `json:"inputTokens,omitempty" xml:"inputTokens,omitempty"`
-	// The number of tokens in the generated translation.
+	// The number of output tokens.
 	//
 	// example:
 	//
 	// 8
 	OutputTokens *int64 `json:"outputTokens,omitempty" xml:"outputTokens,omitempty"`
-	// The total number of tokens processed for the translation (the sum of `inputTokens` and `outputTokens`).
+	// The total number of tokens.
 	//
 	// example:
 	//

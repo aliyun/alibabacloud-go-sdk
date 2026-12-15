@@ -50,7 +50,7 @@ type TermQueryResponseBody struct {
 	//
 	// C3C70C8F-E026-17D8-854E-7F8EF2F5C909
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates if the API call succeeded.
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ func (s *TermQueryResponseBody) Validate() error {
 }
 
 type TermQueryResponseBodyData struct {
-	// The number of items that failed processing.
+	// The number of failures.
 	//
 	// example:
 	//
 	// 0
 	FailCount *int64 `json:"failCount,omitempty" xml:"failCount,omitempty"`
-	// A list of identified intervention terms.
+	// The list of intervened terms.
 	Terms []*TermQueryResponseBodyDataTerms `json:"terms,omitempty" xml:"terms,omitempty" type:"Repeated"`
 }
 
@@ -180,19 +180,19 @@ func (s *TermQueryResponseBodyData) Validate() error {
 }
 
 type TermQueryResponseBodyDataTerms struct {
-	// The term in the source language.
+	// The source text.
 	//
 	// example:
 	//
-	// 大模型
+	// Large model
 	Src *string `json:"src,omitempty" xml:"src,omitempty"`
-	// The ID of the intervention term.
+	// The ID of the intervened term.
 	//
 	// example:
 	//
 	// 92669963
 	TermId *string `json:"termId,omitempty" xml:"termId,omitempty"`
-	// The translated term in the target language.
+	// The translated text after intervention.
 	//
 	// example:
 	//

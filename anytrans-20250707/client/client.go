@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,10 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("regional")
-	client.EndpointMap = map[string]*string{
-		"cn-beijing": dara.String("anytrans.cn-beijing.aliyuncs.com"),
+	client.ProductId = dara.String("AnyTrans")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
 	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -61,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Tongyi Multimodal Translation: Batch Translation
+// Translates text in batches by using the Qwen multimodal translation model.
 //
 // @param tmpReq - BatchTranslateRequest
 //
@@ -146,7 +151,7 @@ func (client *Client) BatchTranslateWithOptions(tmpReq *BatchTranslateRequest, h
 
 // Summary:
 //
-// Tongyi Multimodal Translation: Batch Translation
+// Translates text in batches by using the Qwen multimodal translation model.
 //
 // @param request - BatchTranslateRequest
 //
@@ -260,6 +265,92 @@ func (client *Client) BatchTranslateForHtml(request *BatchTranslateForHtmlReques
 	headers := make(map[string]*string)
 	_result = &BatchTranslateForHtmlResponse{}
 	_body, _err := client.BatchTranslateForHtmlWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 翻译结果缓存
+//
+// @param request - CacheTranslateRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CacheTranslateResponse
+func (client *Client) CacheTranslateWithOptions(request *CacheTranslateRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CacheTranslateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Model) {
+		body["model"] = request.Model
+	}
+
+	if !dara.IsNil(request.Operation) {
+		body["operation"] = request.Operation
+	}
+
+	if !dara.IsNil(request.SrcText) {
+		body["srcText"] = request.SrcText
+	}
+
+	if !dara.IsNil(request.TgtLang) {
+		body["tgtLang"] = request.TgtLang
+	}
+
+	if !dara.IsNil(request.TgtText) {
+		body["tgtText"] = request.TgtText
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		body["workspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CacheTranslate"),
+		Version:     dara.String("2025-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/pop/anytrans/translate/cache"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CacheTranslateResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 翻译结果缓存
+//
+// @param request - CacheTranslateRequest
+//
+// @return CacheTranslateResponse
+func (client *Client) CacheTranslate(request *CacheTranslateRequest) (_result *CacheTranslateResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &CacheTranslateResponse{}
+	_body, _err := client.CacheTranslateWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -557,7 +648,7 @@ func (client *Client) GetLongTextTranslateTask(request *GetLongTextTranslateTask
 
 // Summary:
 //
-// Submit a document translation task to Tongyi Multimodal Translation.
+// Submits a document translation task.
 //
 // @param tmpReq - SubmitDocTranslateTaskRequest
 //
@@ -634,7 +725,7 @@ func (client *Client) SubmitDocTranslateTaskWithOptions(tmpReq *SubmitDocTransla
 
 // Summary:
 //
-// Submit a document translation task to Tongyi Multimodal Translation.
+// Submits a document translation task.
 //
 // @param request - SubmitDocTranslateTaskRequest
 //
@@ -849,7 +940,7 @@ func (client *Client) SubmitImageTranslateTask(request *SubmitImageTranslateTask
 
 // Summary:
 //
-// Submitting a long text translation task using Translate Multimodal.
+// Submits a long text translation task.
 //
 // @param tmpReq - SubmitLongTextTranslateTaskRequest
 //
@@ -926,7 +1017,7 @@ func (client *Client) SubmitLongTextTranslateTaskWithOptions(tmpReq *SubmitLongT
 
 // Summary:
 //
-// Submitting a long text translation task using Translate Multimodal.
+// Submits a long text translation task.
 //
 // @param request - SubmitLongTextTranslateTaskRequest
 //
@@ -945,7 +1036,7 @@ func (client *Client) SubmitLongTextTranslateTask(request *SubmitLongTextTransla
 
 // Summary:
 //
-// # Editing the Tongyi Multimodal Translation termbase
+// Edits the glossary for Tongyi multimodal translation.
 //
 // @param tmpReq - TermEditRequest
 //
@@ -1018,7 +1109,7 @@ func (client *Client) TermEditWithOptions(tmpReq *TermEditRequest, headers map[s
 
 // Summary:
 //
-// # Editing the Tongyi Multimodal Translation termbase
+// Edits the glossary for Tongyi multimodal translation.
 //
 // @param request - TermEditRequest
 //
@@ -1037,7 +1128,7 @@ func (client *Client) TermEdit(request *TermEditRequest) (_result *TermEditRespo
 
 // Summary:
 //
-// Queries the Tongyi Multimodal Translation termbase for intervention terms.
+// Queries the glossary for Tongyi multimodal translation.
 //
 // @param tmpReq - TermQueryRequest
 //
@@ -1110,7 +1201,7 @@ func (client *Client) TermQueryWithOptions(tmpReq *TermQueryRequest, headers map
 
 // Summary:
 //
-// Queries the Tongyi Multimodal Translation termbase for intervention terms.
+// Queries the glossary for Tongyi multimodal translation.
 //
 // @param request - TermQueryRequest
 //
@@ -1129,7 +1220,7 @@ func (client *Client) TermQuery(request *TermQueryRequest) (_result *TermQueryRe
 
 // Summary:
 //
-// Tongyi Multimodal Translation: Text Translation
+// Translates text by using the Tongyi multimodal translation model.
 //
 // @param tmpReq - TextTranslateRequest
 //
@@ -1206,7 +1297,7 @@ func (client *Client) TextTranslateWithOptions(tmpReq *TextTranslateRequest, hea
 
 // Summary:
 //
-// Tongyi Multimodal Translation: Text Translation
+// Translates text by using the Tongyi multimodal translation model.
 //
 // @param request - TextTranslateRequest
 //

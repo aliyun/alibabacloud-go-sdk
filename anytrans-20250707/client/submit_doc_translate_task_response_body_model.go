@@ -30,7 +30,7 @@ type SubmitDocTranslateTaskResponseBody struct {
 	//
 	// success
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The returned data.
 	Data *SubmitDocTranslateTaskResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -44,13 +44,13 @@ type SubmitDocTranslateTaskResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID, used to trace the API call.
+	// The request ID, which is used to trace the API call chain.
 	//
 	// example:
 	//
 	// 377A48D7-7CFA-53F9-8CA2-14FE3F2774B6
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	//
 	// example:
 	//
@@ -136,13 +136,13 @@ type SubmitDocTranslateTaskResponseBodyData struct {
 	//
 	// ready
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The document translation task ID.
+	// The ID of the document translation task.
 	//
 	// example:
 	//
 	// d3a2397bc2c14ab4a2e40a4f5b46241b
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// User-defined passthrough data. The translation service returns this data without processing it. This is useful for analytics tracking.
+	// The custom pass-through data defined by the user. The translation service does not process the data and returns it as is. This is used for scenarios such as instrumentation.
 	//
 	// example:
 	//
