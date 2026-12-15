@@ -24,7 +24,7 @@ type ModifyVpcFirewallAclEngineModeRequest struct {
 	//
 	// 258039427902****
 	MemberUid *string `json:"MemberUid,omitempty" xml:"MemberUid,omitempty"`
-	// Specifies whether to enable strict mode.
+	// Specifies whether to enable strict mode. Valid values:
 	//
 	// - 1: strict mode
 	//
@@ -36,7 +36,7 @@ type ModifyVpcFirewallAclEngineModeRequest struct {
 	//
 	// 0
 	StrictMode *string `json:"StrictMode,omitempty" xml:"StrictMode,omitempty"`
-	// The instance ID of the VPC border firewall.
+	// The instance ID of the virtual private cloud (VPC) firewalls.
 	//
 	// This parameter is required.
 	//

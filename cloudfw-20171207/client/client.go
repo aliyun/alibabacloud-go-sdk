@@ -2326,6 +2326,148 @@ func (client *Client) CreateSlsLogDispatch(request *CreateSlsLogDispatchRequest)
 
 // Summary:
 //
+// Creates a TLS inspection policy.
+//
+// Description:
+//
+// For a TLS inspection policy to take effect, all the following conditions must be met:
+//
+// 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+//
+// 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+//
+// 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+//
+// 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+//
+// Requirements for the PCA certificate used for TLS inspection:
+//
+// - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+//
+// - Supports the ECC encryption algorithm with a key length of 256 bits.
+//
+// - Does not support the SM2 encryption algorithm.
+//
+// - Does not support expired certificates.
+//
+// @param request - CreateTlsInspectRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateTlsInspectRuleResponse
+func (client *Client) CreateTlsInspectRuleWithOptions(request *CreateTlsInspectRuleRequest, runtime *dara.RuntimeOptions) (_result *CreateTlsInspectRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CaCertId) {
+		query["CaCertId"] = request.CaCertId
+	}
+
+	if !dara.IsNil(request.CertVerifyMode) {
+		query["CertVerifyMode"] = request.CertVerifyMode
+	}
+
+	if !dara.IsNil(request.DomainMatchMode) {
+		query["DomainMatchMode"] = request.DomainMatchMode
+	}
+
+	if !dara.IsNil(request.Domains) {
+		query["Domains"] = request.Domains
+	}
+
+	if !dara.IsNil(request.ExcludeBuiltInDomains) {
+		query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains
+	}
+
+	if !dara.IsNil(request.HandshakeFailBypassTtl) {
+		query["HandshakeFailBypassTtl"] = request.HandshakeFailBypassTtl
+	}
+
+	if !dara.IsNil(request.HandshakeFailPolicy) {
+		query["HandshakeFailPolicy"] = request.HandshakeFailPolicy
+	}
+
+	if !dara.IsNil(request.SniVerifyMode) {
+		query["SniVerifyMode"] = request.SniVerifyMode
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleDescription) {
+		query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleName) {
+		query["TlsInspectRuleName"] = request.TlsInspectRuleName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateTlsInspectRule"),
+		Version:     dara.String("2017-12-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateTlsInspectRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a TLS inspection policy.
+//
+// Description:
+//
+// For a TLS inspection policy to take effect, all the following conditions must be met:
+//
+// 1. A TLS inspection scope is configured in the TLS inspection policy. You can call the CreateTlsInspectScope operation to create a TLS inspection scope.
+//
+// 2. Firewall protection is enabled for the source IP addresses in the TLS inspection scope. You can call the PutEnableFwSwitch operation to enable firewall protection.
+//
+// 3. The TLS policy is associated with a Cloud Firewall instance. You can call the CreateTlsInspectAssociation operation to create an association.
+//
+// 4. The TLS inspection policy is enabled. You can call the UpdateTlsInspectRule operation to change the status of the TLS inspection policy.
+//
+// Requirements for the PCA certificate used for TLS inspection:
+//
+// - Supports the RSA encryption algorithm with a key length of 2048 or 4096 bits.
+//
+// - Supports the ECC encryption algorithm with a key length of 256 bits.
+//
+// - Does not support the SM2 encryption algorithm.
+//
+// - Does not support expired certificates.
+//
+// @param request - CreateTlsInspectRuleRequest
+//
+// @return CreateTlsInspectRuleResponse
+func (client *Client) CreateTlsInspectRule(request *CreateTlsInspectRuleRequest) (_result *CreateTlsInspectRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateTlsInspectRuleResponse{}
+	_body, _err := client.CreateTlsInspectRuleWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a VPC firewall for a transit router. Before you begin: (1) Purchase Cloud Firewall. (2) A CEN instance is created and an Enterprise Edition forward routing transit router is enabled. (3) The synchronization of the TR to Cloud Firewall is complete.
 //
 // Description:
@@ -4800,6 +4942,80 @@ func (client *Client) DeleteSecurityProxy(request *DeleteSecurityProxyRequest) (
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteSecurityProxyResponse{}
 	_body, _err := client.DeleteSecurityProxyWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a TLS inspection policy.
+//
+// Description:
+//
+// - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+//
+// - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+//
+// @param request - DeleteTlsInspectRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteTlsInspectRuleResponse
+func (client *Client) DeleteTlsInspectRuleWithOptions(request *DeleteTlsInspectRuleRequest, runtime *dara.RuntimeOptions) (_result *DeleteTlsInspectRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TlsInspectRuleId) {
+		query["TlsInspectRuleId"] = request.TlsInspectRuleId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteTlsInspectRule"),
+		Version:     dara.String("2017-12-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteTlsInspectRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a TLS inspection policy.
+//
+// Description:
+//
+// - If the TLS inspection policy is associated with a firewall instance, you must dissociate it from the instance before you can delete the policy. You can call the DeleteTlsInspectAssociation operation to dissociate the policy.
+//
+// - Deleting a TLS inspection policy also deletes the TLS inspection scopes under the policy.
+//
+// @param request - DeleteTlsInspectRuleRequest
+//
+// @return DeleteTlsInspectRuleResponse
+func (client *Client) DeleteTlsInspectRule(request *DeleteTlsInspectRuleRequest) (_result *DeleteTlsInspectRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteTlsInspectRuleResponse{}
+	_body, _err := client.DeleteTlsInspectRuleWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -21403,6 +21619,100 @@ func (client *Client) ListTlsInspectCACertificates(request *ListTlsInspectCACert
 
 // Summary:
 //
+// Queries TLS inspection policies.
+//
+// @param request - ListTlsInspectRulesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListTlsInspectRulesResponse
+func (client *Client) ListTlsInspectRulesWithOptions(request *ListTlsInspectRulesRequest, runtime *dara.RuntimeOptions) (_result *ListTlsInspectRulesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AssociationStatus) {
+		query["AssociationStatus"] = request.AssociationStatus
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["Source"] = request.Source
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleDescription) {
+		query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleId) {
+		query["TlsInspectRuleId"] = request.TlsInspectRuleId
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleName) {
+		query["TlsInspectRuleName"] = request.TlsInspectRuleName
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleStatus) {
+		query["TlsInspectRuleStatus"] = request.TlsInspectRuleStatus
+	}
+
+	if !dara.IsNil(request.TlsInspectScopeId) {
+		query["TlsInspectScopeId"] = request.TlsInspectScopeId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListTlsInspectRules"),
+		Version:     dara.String("2017-12-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListTlsInspectRulesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries TLS inspection policies.
+//
+// @param request - ListTlsInspectRulesRequest
+//
+// @return ListTlsInspectRulesResponse
+func (client *Client) ListTlsInspectRules(request *ListTlsInspectRulesRequest) (_result *ListTlsInspectRulesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListTlsInspectRulesResponse{}
+	_body, _err := client.ListTlsInspectRulesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs a paged query on the web filtering rules. Supports paging and exact filtering by web filtering template ID, rule ID, and rule action.
 //
 // @param request - ListWebFilterRulesRequest
@@ -24054,13 +24364,13 @@ func (client *Client) ModifyUserSlsLogStorageTime(request *ModifyUserSlsLogStora
 
 // Summary:
 //
-// Modifies the ACL engine mode for a VPC firewall.
+// Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
 //
 // Description:
 //
-// ## QPS limit
+// ## Rate limit
 //
-// This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+// The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
 //
 // @param request - ModifyVpcFirewallAclEngineModeRequest
 //
@@ -24112,13 +24422,13 @@ func (client *Client) ModifyVpcFirewallAclEngineModeWithOptions(request *ModifyV
 
 // Summary:
 //
-// Modifies the ACL engine mode for a VPC firewall.
+// Modifies the access control engine mode of a virtual private cloud (VPC) firewall.
 //
 // Description:
 //
-// ## QPS limit
+// ## Rate limit
 //
-// This API is limited to 10 queries per second (QPS) per user. Calls that exceed this limit are throttled. This may affect your business. Plan your API calls accordingly.
+// The rate limit for this API operation is 10 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable frequency.
 //
 // @param request - ModifyVpcFirewallAclEngineModeRequest
 //
@@ -26621,6 +26931,116 @@ func (client *Client) UpdateSecurityProxy(request *UpdateSecurityProxyRequest) (
 	runtime := &dara.RuntimeOptions{}
 	_result = &UpdateSecurityProxyResponse{}
 	_body, _err := client.UpdateSecurityProxyWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies a TLS inspection policy.
+//
+// @param request - UpdateTlsInspectRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateTlsInspectRuleResponse
+func (client *Client) UpdateTlsInspectRuleWithOptions(request *UpdateTlsInspectRuleRequest, runtime *dara.RuntimeOptions) (_result *UpdateTlsInspectRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CaCertId) {
+		query["CaCertId"] = request.CaCertId
+	}
+
+	if !dara.IsNil(request.CertVerifyMode) {
+		query["CertVerifyMode"] = request.CertVerifyMode
+	}
+
+	if !dara.IsNil(request.ClearDomains) {
+		query["ClearDomains"] = request.ClearDomains
+	}
+
+	if !dara.IsNil(request.DomainMatchMode) {
+		query["DomainMatchMode"] = request.DomainMatchMode
+	}
+
+	if !dara.IsNil(request.Domains) {
+		query["Domains"] = request.Domains
+	}
+
+	if !dara.IsNil(request.ExcludeBuiltInDomains) {
+		query["ExcludeBuiltInDomains"] = request.ExcludeBuiltInDomains
+	}
+
+	if !dara.IsNil(request.HandshakeFailBypassTtl) {
+		query["HandshakeFailBypassTtl"] = request.HandshakeFailBypassTtl
+	}
+
+	if !dara.IsNil(request.HandshakeFailPolicy) {
+		query["HandshakeFailPolicy"] = request.HandshakeFailPolicy
+	}
+
+	if !dara.IsNil(request.SniVerifyMode) {
+		query["SniVerifyMode"] = request.SniVerifyMode
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleDescription) {
+		query["TlsInspectRuleDescription"] = request.TlsInspectRuleDescription
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleId) {
+		query["TlsInspectRuleId"] = request.TlsInspectRuleId
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleName) {
+		query["TlsInspectRuleName"] = request.TlsInspectRuleName
+	}
+
+	if !dara.IsNil(request.TlsInspectRuleStatus) {
+		query["TlsInspectRuleStatus"] = request.TlsInspectRuleStatus
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateTlsInspectRule"),
+		Version:     dara.String("2017-12-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateTlsInspectRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies a TLS inspection policy.
+//
+// @param request - UpdateTlsInspectRuleRequest
+//
+// @return UpdateTlsInspectRuleResponse
+func (client *Client) UpdateTlsInspectRule(request *UpdateTlsInspectRuleRequest) (_result *UpdateTlsInspectRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateTlsInspectRuleResponse{}
+	_body, _err := client.UpdateTlsInspectRuleWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
