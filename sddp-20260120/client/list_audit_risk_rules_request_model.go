@@ -40,13 +40,13 @@ type iListAuditRiskRulesRequest interface {
 }
 
 type ListAuditRiskRulesRequest struct {
-	// The alert source to filter by. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
+	// The alert source used for filtering. Valid values: `DSC` (audit alerts) and `DSC_SLOW_SQL` (slow query logs).
 	//
 	// example:
 	//
 	// DSC
 	AlarmSource *string `json:"AlarmSource,omitempty" xml:"AlarmSource,omitempty"`
-	// The number of the page to return. Pages start from `1`. Default value: `1`.
+	// The page number to query. The starting value and default value are both `1`.
 	//
 	// example:
 	//
@@ -64,37 +64,37 @@ type ListAuditRiskRulesRequest struct {
 	//
 	// 1794355200000
 	HandleStartTime *int64 `json:"HandleStartTime,omitempty" xml:"HandleStartTime,omitempty"`
-	// The risk handling status to filter by. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (processing), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
+	// The risk handling status used for filtering. Valid values: `UNPROCESSED` (unhandled), `PROCESSING` (handling), `PROCESSED` (handled), `PART_PROCESSED` (partially handled), and `FAIL_PROCESSED` (handling failed).
 	//
 	// example:
 	//
 	// PROCESSED
 	HandleStatus *string `json:"HandleStatus,omitempty" xml:"HandleStatus,omitempty"`
-	// The ID of the asset instance to filter by.
+	// The ID of the asset instance used for filtering.
 	//
 	// example:
 	//
 	// rm-2ze1abcdefgh****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The number of rule records to return on each page. Default value: `10`. Maximum value: `50`.
+	// The number of rule records returned per page. Default value: `10`. Maximum value: `50`.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The code of the cloud service to filter by. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
+	// The code of the cloud service used for filtering. Valid values: `ODPS`, `OSS`, `ADS`, `OTS`, `RDS`, `SelfDB`, `DRDS`, `POLARDB`, `GPDB`, `OB`, `MongoDB`, `PPAS`, `DataHub`, `CDP`, `DbAudit`, `DataWorks`, `Redis`, `Dataphin`, `PolarDBX2`, `SLS`, `CPFS`, `Lindorm`, `AiAgent`, and `NAS`.
 	//
 	// example:
 	//
 	// ODPS
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The ID of the rule category to filter by.
+	// The ID of the rule category used for filtering.
 	//
 	// example:
 	//
 	// 9
 	RuleCategoryId *int32 `json:"RuleCategoryId,omitempty" xml:"RuleCategoryId,omitempty"`
-	// The IDs of the rule categories to filter by. Separate multiple IDs with commas (`,`). Example: `14,9`.
+	// The IDs of the rule categories used for filtering. Separate multiple IDs with commas (`,`). Example: `14,9`.
 	//
 	// example:
 	//
@@ -106,19 +106,19 @@ type ListAuditRiskRulesRequest struct {
 	//
 	// 10001
 	RuleId *int64 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The name of the audit risk rule to filter by. Fuzzy search is supported.
+	// The name of the audit risk rule used for filtering. Fuzzy search is supported.
 	//
 	// example:
 	//
-	// Abnormal operation
+	// Anomalous operation
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The code of the risk level to filter by. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
+	// The risk level code used for filtering. Valid values: `1` (low risk), `2` (medium risk), and `3` (high risk).
 	//
 	// example:
 	//
 	// 3
 	WarnLevel *int32 `json:"WarnLevel,omitempty" xml:"WarnLevel,omitempty"`
-	// The English name of the risk level to filter by. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
+	// The English name of the risk level used for filtering. Valid values: `Low` (low risk), `Middle` (medium risk), and `High` (high risk).
 	//
 	// example:
 	//

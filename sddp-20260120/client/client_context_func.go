@@ -73,6 +73,122 @@ func (client *Client) CheckDataMaskingInstanceWithContext(ctx context.Context, r
 
 // Summary:
 //
+// Creates a custom rule.
+//
+// @param request - CreateAuditRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAuditRuleResponse
+func (client *Client) CreateAuditRuleWithContext(ctx context.Context, request *CreateAuditRuleRequest, runtime *dara.RuntimeOptions) (_result *CreateAuditRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Category) {
+		query["Category"] = request.Category
+	}
+
+	if !dara.IsNil(request.Content) {
+		query["Content"] = request.Content
+	}
+
+	if !dara.IsNil(request.ContentCategory) {
+		query["ContentCategory"] = request.ContentCategory
+	}
+
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.MatchType) {
+		query["MatchType"] = request.MatchType
+	}
+
+	if !dara.IsNil(request.ModelRuleIds) {
+		query["ModelRuleIds"] = request.ModelRuleIds
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ProductCode) {
+		query["ProductCode"] = request.ProductCode
+	}
+
+	if !dara.IsNil(request.ProductId) {
+		query["ProductId"] = request.ProductId
+	}
+
+	if !dara.IsNil(request.RiskLevelId) {
+		query["RiskLevelId"] = request.RiskLevelId
+	}
+
+	if !dara.IsNil(request.RuleType) {
+		query["RuleType"] = request.RuleType
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	if !dara.IsNil(request.StatExpress) {
+		query["StatExpress"] = request.StatExpress
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.SupportForm) {
+		query["SupportForm"] = request.SupportForm
+	}
+
+	if !dara.IsNil(request.Target) {
+		query["Target"] = request.Target
+	}
+
+	if !dara.IsNil(request.TemplateRuleIds) {
+		query["TemplateRuleIds"] = request.TemplateRuleIds
+	}
+
+	if !dara.IsNil(request.WarnLevel) {
+		query["WarnLevel"] = request.WarnLevel
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAuditRule"),
+		Version:     dara.String("2026-01-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAuditRuleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a column encryption rule.
 //
 // Description:
@@ -175,6 +291,62 @@ func (client *Client) CreateDataMaskingRuleWithContext(ctx context.Context, tmpR
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateDataMaskingRuleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates multiple correction records.
+//
+// Description:
+//
+// Corrects column-level detection results in Data Security Center in batches. After you submit the data columns to be corrected and the target detection rules, the service creates or updates the corresponding correction records.
+//
+// @param request - CreateRevisionsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateRevisionsResponse
+func (client *Client) CreateRevisionsWithContext(ctx context.Context, request *CreateRevisionsRequest, runtime *dara.RuntimeOptions) (_result *CreateRevisionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.IsSyncReadOnlyResult) {
+		query["IsSyncReadOnlyResult"] = request.IsSyncReadOnlyResult
+	}
+
+	if !dara.IsNil(request.RevisionList) {
+		query["RevisionList"] = request.RevisionList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateRevisions"),
+		Version:     dara.String("2026-01-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateRevisionsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -447,7 +619,7 @@ func (client *Client) GetInstanceAttributeWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.
+// Performs a paging query of audit risk rules and returns rule information, alert statistics, and handling statuses. You can filter results by rule name, rule category, instance, or risk level.
 //
 // @param request - ListAuditRiskRulesRequest
 //

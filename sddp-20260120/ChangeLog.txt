@@ -1,3 +1,8 @@
+2026-12-15 Version: v1.2.0
+- Support API CreateAuditRule.
+- Support API CreateRevisions.
+
+
 2026-12-08 Version: v1.1.0
 - Support API ListAuditRiskRules.
 - Update API CreateDataMaskingRule: add request parameters UserList.$.AuthDb.
