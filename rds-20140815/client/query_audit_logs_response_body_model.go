@@ -58,19 +58,19 @@ type QueryAuditLogsResponseBody struct {
 	//
 	// false
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The estimated number of bytes to be scanned. This is returned during a dry run.
+	// The estimated number of bytes to scan. This is returned only during a dry run.
 	//
 	// example:
 	//
 	// 1
 	EstimatedScannedBytes *int64 `json:"EstimatedScannedBytes,omitempty" xml:"EstimatedScannedBytes,omitempty"`
-	// The maximum number of records to return for this query.
+	// The maximum number of records returned for this query.
 	//
 	// example:
 	//
 	// 1
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The cursor for the next page. An empty value indicates that no more data is available.
+	// The token for the next page. An empty value indicates that no more data is available.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type QueryAuditLogsResponseBody struct {
 	//
 	// example
 	QueryId *string `json:"QueryId,omitempty" xml:"QueryId,omitempty"`
-	// The list of SQL asset detail records. Each record is a dynamic key-value structure, and the field types are defined by the columns with the same names in Columns.
+	// The list of SQL analysis detail records. Each record uses a dynamic key-value structure, and field types are defined by the corresponding columns in Columns.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type QueryAuditLogsResponseBody struct {
 	//
 	// schema-version-from-response
 	SchemaVersion *string `json:"SchemaVersion,omitempty" xml:"SchemaVersion,omitempty"`
-	// The snapshot ID used for the detail pagination chain in this request. Subsequent pages maintain the same snapshot ID.
+	// The snapshot ID used for the detail pagination chain in this request. Subsequent pages use the same snapshot ID.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type QueryAuditLogsResponseBody struct {
 	//
 	// {"ScannedBytes":1,"ScannedRows":1,"ReturnedRows":1,"ElapsedMillis":1}
 	Statistics *QueryAuditLogsResponseBodyStatistics `json:"Statistics,omitempty" xml:"Statistics,omitempty" type:"Struct"`
-	// Indicates whether the result is truncated.
+	// Indicates whether the results are truncated.
 	//
 	// example:
 	//
 	// false
 	Truncated *bool `json:"Truncated,omitempty" xml:"Truncated,omitempty"`
-	// The list of warning messages.
+	// The list of warnings.
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ func (s *QueryAuditLogsResponseBody) Validate() error {
 }
 
 type QueryAuditLogsResponseBodyColumns struct {
-	// The historical aggregation capability flag. Grouping is subject to Groupable, and aggregate functions are subject to the SupportedAggregateFunctions of the column.
+	// The legacy aggregation capability flag. Grouping is determined by Groupable, and aggregate functions are determined by SupportedAggregateFunctions for this column.
 	//
 	// example:
 	//
@@ -296,13 +296,13 @@ type QueryAuditLogsResponseBodyColumns struct {
 	//
 	// example
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the column can be used as a filter field. This is also subject to the limitations of SupportedOperators.
+	// Indicates whether the column can be used as a filter field. This is also constrained by SupportedOperators.
 	//
 	// example:
 	//
 	// false
 	Filterable *bool `json:"Filterable,omitempty" xml:"Filterable,omitempty"`
-	// The name of the field. The original name returned by the current schema is used during the query.
+	// The field name. The original name defined in the current schema is used for queries.
 	//
 	// example:
 	//
@@ -320,13 +320,13 @@ type QueryAuditLogsResponseBodyColumns struct {
 	//
 	// false
 	Sortable *bool `json:"Sortable,omitempty" xml:"Sortable,omitempty"`
-	// The filter operators supported by the field. Arbitrary operators cannot be used simply because the field is readable.
+	// The filter operators supported by this field. Not all operators can be used simply because the field is readable.
 	//
 	// example:
 	//
 	// ["EQ"]
 	SupportedOperators []*string `json:"SupportedOperators,omitempty" xml:"SupportedOperators,omitempty" type:"Repeated"`
-	// The logical type of the field. Values such as numbers, booleans, timestamps, and nulls are processed based on this type.
+	// The logical type of the field. Numerical, Boolean, time, and null values are processed based on this type.
 	//
 	// example:
 	//
@@ -419,7 +419,7 @@ func (s *QueryAuditLogsResponseBodyColumns) Validate() error {
 }
 
 type QueryAuditLogsResponseBodyDataCompleteness struct {
-	// The committed data watermark in ISO 8601 format. If this is earlier than the request end time, the entire window cannot be claimed as complete.
+	// The committed data watermark in ISO 8601 format. If this time is earlier than the request end time, the entire window cannot be considered complete.
 	//
 	// example:
 	//
@@ -431,13 +431,13 @@ type QueryAuditLogsResponseBodyDataCompleteness struct {
 	//
 	// 1
 	IngestionLagSeconds *int64 `json:"IngestionLagSeconds,omitempty" xml:"IngestionLagSeconds,omitempty"`
-	// The time of the most recent event in the currently visible data, in ISO 8601 format. This value may be empty.
+	// The time of the latest event in the currently visible data, in ISO 8601 format. This value may be null.
 	//
 	// example:
 	//
 	// 2026-12-01T00:00:00Z
 	LatestEventTime *string `json:"LatestEventTime,omitempty" xml:"LatestEventTime,omitempty"`
-	// The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status itself does not prove end-to-end zero loss.
+	// The current data completeness status. Combine this with CompleteThrough to determine window coverage. The status alone does not guarantee end-to-end zero data loss.
 	//
 	// example:
 	//
@@ -506,13 +506,13 @@ type QueryAuditLogsResponseBodyStatistics struct {
 	//
 	// 1
 	ReturnedRows *int64 `json:"ReturnedRows,omitempty" xml:"ReturnedRows,omitempty"`
-	// The number of bytes scanned by this query. This is not equal to the number of bytes returned or downloaded.
+	// The number of bytes scanned in this query. This value does not equal the number of bytes returned or downloaded.
 	//
 	// example:
 	//
 	// 1
 	ScannedBytes *int64 `json:"ScannedBytes,omitempty" xml:"ScannedBytes,omitempty"`
-	// The number of rows scanned by this query. This is not equal to the number of rows returned.
+	// The number of rows scanned in this query. This value does not equal the number of rows returned.
 	//
 	// example:
 	//

@@ -56,13 +56,13 @@ type QueryAuditLogsRequest struct {
 	//
 	// 2026-07-21T00:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The list of returned fields.
+	// The list of fields to return.
 	//
 	// example:
 	//
 	// ["account","db_name","sql_command_type"]
 	Fields []*string `json:"Fields,omitempty" xml:"Fields,omitempty" type:"Repeated"`
-	// The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+	// The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type QueryAuditLogsRequest struct {
 	//
 	// [{"Field":"account","Direction":"DESC"}]
 	OrderBy []*QueryAuditLogsRequestOrderBy `json:"OrderBy,omitempty" xml:"OrderBy,omitempty" type:"Repeated"`
-	// The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
+	// The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
 	//
 	// This parameter is required.
 	//
@@ -335,19 +335,19 @@ func (s *QueryAuditLogsRequestFilter) Validate() error {
 }
 
 type QueryAuditLogsRequestFilterFilters struct {
-	// The field name allowed by the current schema. This field is not used by logical filter operators.
+	// The field name allowed by the current schema. This field is not used by logical Filter operators.
 	//
 	// example:
 	//
 	// account
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
-	// The filter operator. Use the SupportedOperators of this field in the current schema. Logical conditions only support one level of scalar subconditions.
+	// The filter operator. Use the SupportedOperators of the field in the current schema. Logical conditions support only one level of scalar subconditions.
 	//
 	// example:
 	//
 	// EQ
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	// The value used for single-value filtering, encoded as a string according to the field type. It is not used for IN, NOT_IN, or BETWEEN.
+	// The value used for single-value filtering, encoded as a string according to the field type. This is not used for IN, NOT_IN, or BETWEEN.
 	//
 	// example:
 	//
@@ -401,7 +401,7 @@ type QueryAuditLogsRequestOrderBy struct {
 	//
 	// DESC
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The sort field.
+	// The field by which to sort.
 	//
 	// example:
 	//

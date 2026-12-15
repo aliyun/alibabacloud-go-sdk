@@ -53,13 +53,13 @@ type DescribePriceResponseBody struct {
 	//
 	// true
 	ShowDiscount *bool `json:"ShowDiscount,omitempty" xml:"ShowDiscount,omitempty"`
-	// The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
+	// The estimated hourly fee calculated based on the maximum number of RCUs that you selected.
 	//
 	// example:
 	//
 	// 2**
 	TradeMaxRCUAmount *float32 `json:"TradeMaxRCUAmount,omitempty" xml:"TradeMaxRCUAmount,omitempty"`
-	// The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
+	// The estimated hourly fee calculated based on the minimum number of RCUs that you selected.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type DescribePriceResponseBodyPriceInfo struct {
 	// The pricing information.
 	ActivityInfo *DescribePriceResponseBodyPriceInfoActivityInfo `json:"ActivityInfo,omitempty" xml:"ActivityInfo,omitempty" type:"Struct"`
 	Coupons      *DescribePriceResponseBodyPriceInfoCoupons      `json:"Coupons,omitempty" xml:"Coupons,omitempty" type:"Struct"`
-	// The currency unit.
+	// The currency.
 	//
 	// example:
 	//
@@ -195,13 +195,13 @@ type DescribePriceResponseBodyPriceInfo struct {
 	// 10508
 	OriginalPrice *float32                                   `json:"OriginalPrice,omitempty" xml:"OriginalPrice,omitempty"`
 	RuleIds       *DescribePriceResponseBodyPriceInfoRuleIds `json:"RuleIds,omitempty" xml:"RuleIds,omitempty" type:"Struct"`
-	// The estimated hourly fee calculated based on the maximum number of RCUs selected by the user.
+	// The estimated hourly fee calculated based on the maximum number of RCUs that you selected.
 	//
 	// example:
 	//
 	// 1**
 	TradeMaxRCUAmount *float32 `json:"TradeMaxRCUAmount,omitempty" xml:"TradeMaxRCUAmount,omitempty"`
-	// The estimated hourly fee calculated based on the minimum number of RCUs selected by the user.
+	// The estimated hourly fee calculated based on the minimum number of RCUs that you selected.
 	//
 	// example:
 	//

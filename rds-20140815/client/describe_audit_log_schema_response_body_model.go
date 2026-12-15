@@ -50,7 +50,7 @@ type iDescribeAuditLogSchemaResponseBody interface {
 }
 
 type DescribeAuditLogSchemaResponseBody struct {
-	// The summary of the service field policy and the current lake capability version. Re-obtain this information after it changes.
+	// The summary of the service field policy and the current data lake capability version. Re-obtain this value after it changes.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ type DescribeAuditLogSchemaResponseBody struct {
 	//
 	// [{"Name":"account","Type":"string"}]
 	Columns []*DescribeAuditLogSchemaResponseBodyColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
-	// The logical table name of SQL asset details.
+	// The logical table name for SQL analysis details.
 	//
 	// example:
 	//
 	// example
 	LogicalTable *string `json:"LogicalTable,omitempty" xml:"LogicalTable,omitempty"`
-	// The maximum number of aggregate metrics.
+	// The maximum number of aggregate measures.
 	//
 	// example:
 	//
 	// 1
 	MaxAggregateMeasures *int32 `json:"MaxAggregateMeasures,omitempty" xml:"MaxAggregateMeasures,omitempty"`
-	// The maximum number of aggregate results.
+	// The maximum number of aggregate result rows.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeAuditLogSchemaResponseBody struct {
 	//
 	// 1
 	MaxFilterNodes *int32 `json:"MaxFilterNodes,omitempty" xml:"MaxFilterNodes,omitempty"`
-	// The maximum total number of list filter values in the entire request.
+	// The maximum total number of filter values in the IN list for the entire request.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type DescribeAuditLogSchemaResponseBody struct {
 	//
 	// ["example"]
 	SupportedAggregateFunctions []*string `json:"SupportedAggregateFunctions,omitempty" xml:"SupportedAggregateFunctions,omitempty" type:"Repeated"`
-	// The aggregate functions that allow attached filters.
+	// The aggregate functions that allow an attached filter.
 	//
 	// example:
 	//
@@ -152,13 +152,13 @@ type DescribeAuditLogSchemaResponseBody struct {
 	//
 	// ["example"]
 	SupportedTimeBuckets []*string `json:"SupportedTimeBuckets,omitempty" xml:"SupportedTimeBuckets,omitempty" type:"Repeated"`
-	// Indicates whether dry-run queries are supported.
+	// Indicates whether dry-run query estimation is supported.
 	//
 	// example:
 	//
 	// false
 	SupportsDryRun *bool `json:"SupportsDryRun,omitempty" xml:"SupportsDryRun,omitempty"`
-	// Indicates whether the source fields required for NodeId queries in MySQL clusters are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
+	// Indicates whether the source fields required for MySQL cluster NodeId queries are available. This applies only to QueryAuditLogs and AggregateAuditLogs.
 	//
 	// example:
 	//
@@ -377,7 +377,7 @@ type DescribeAuditLogSchemaResponseBodyColumns struct {
 	//
 	// false
 	Filterable *bool `json:"Filterable,omitempty" xml:"Filterable,omitempty"`
-	// Indicates whether the column can be used as a grouping dimension. This cannot be inferred from Aggregatable.
+	// Indicates whether the column can be used as a grouping dimension. You cannot infer this from Aggregatable.
 	//
 	// example:
 	//
@@ -419,13 +419,13 @@ type DescribeAuditLogSchemaResponseBodyColumns struct {
 	//
 	// false
 	Sortable *bool `json:"Sortable,omitempty" xml:"Sortable,omitempty"`
-	// The aggregate functions allowed for the field. This cannot be inferred from the global function list.
+	// The aggregate functions allowed for the field. You cannot infer this from the global function list.
 	//
 	// example:
 	//
 	// ["example"]
 	SupportedAggregateFunctions []*string `json:"SupportedAggregateFunctions,omitempty" xml:"SupportedAggregateFunctions,omitempty" type:"Repeated"`
-	// The supported filter operators for the field. You cannot use arbitrary operators just because the field is readable.
+	// The filter operators supported by the field. You cannot use arbitrary operators just because the field is readable.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type DescribeAuditLogSchemaRequest struct {
 	//
 	// ra-supabase-7kox9010itfcn1
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The region ID of the instance. The request uses the RDS endpoint of this region.
+	// The ID of the region where the instance resides. The request uses the ApsaraDB RDS endpoint of this region.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DescribeAuditLogSchemaRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The schema version. If not specified, the latest version is returned by default.
+	// The schema version. If you do not specify this parameter, the latest version is returned by default.
 	//
 	// example:
 	//

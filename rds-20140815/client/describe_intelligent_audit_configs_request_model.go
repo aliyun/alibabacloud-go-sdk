@@ -22,25 +22,25 @@ type iDescribeIntelligentAuditConfigsRequest interface {
 }
 
 type DescribeIntelligentAuditConfigsRequest struct {
-	// The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE.
+	// The configuration status filter for discovery mode. If this parameter is not specified, the server processes it as ACTIVE by default.
 	//
 	// example:
 	//
 	// ACTIVE
 	AuditStatus *string `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// The list of instance IDs. Separate multiple IDs with commas. A maximum of 100 instances can be specified. If this parameter is left empty, the system discovers instances that have SQL assets enabled for the current account in the specified region.
+	// The list of instance IDs. Separate multiple IDs with commas. You can specify up to 100 instance IDs. If this parameter is left empty, the system discovers the instances for which SQL analysis is enabled in the current region under the current account.
 	//
 	// example:
 	//
 	// rm-uf6wjk5xxxxxxx,rm-bp1xxxxxxx
 	DBInstanceNames *string `json:"DBInstanceNames,omitempty" xml:"DBInstanceNames,omitempty"`
-	// The number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100. The maximum value is 500.
+	// The maximum number of instances per page in discovery mode. If this parameter is not specified, the server processes it as 100 by default. The maximum value is 500.
 	//
 	// example:
 	//
 	// 1
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination cursor for discovery mode. Do not specify this parameter for the first request. For subsequent requests, pass the NextToken value returned in the response.
+	// The pagination cursor for discovery mode. Do not specify this parameter in the first request. For subsequent requests, pass the NextToken value returned in the response.
 	//
 	// example:
 	//

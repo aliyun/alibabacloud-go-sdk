@@ -56,13 +56,13 @@ type QueryAuditLogsShrinkRequest struct {
 	//
 	// 2026-07-21T00:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The list of returned fields.
+	// The list of fields to return.
 	//
 	// example:
 	//
 	// ["account","db_name","sql_command_type"]
 	FieldsShrink *string `json:"Fields,omitempty" xml:"Fields,omitempty"`
-	// The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. Split complex expressions into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
+	// The filter conditions. A single condition supports all operators. AND, OR, and NOT support one level of scalar subconditions. For complex expressions, split them into multiple structured QueryAuditLogs or AggregateAuditLogs requests.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type QueryAuditLogsShrinkRequest struct {
 	//
 	// [{"Field":"account","Direction":"DESC"}]
 	OrderByShrink *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The region ID of the instance. The request uses the ApsaraDB RDS endpoint of this region.
+	// The ID of the region where the instance resides. The request uses the RDS endpoint of this region.
 	//
 	// This parameter is required.
 	//

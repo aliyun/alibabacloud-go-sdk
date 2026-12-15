@@ -28,7 +28,7 @@ type iDescribeIntelligentAuditConfigsResponseBody interface {
 }
 
 type DescribeIntelligentAuditConfigsResponseBody struct {
-	// The number of instances that have SQL assets enabled.
+	// The number of instances for which SQL analysis is enabled.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DescribeIntelligentAuditConfigsResponseBody struct {
 	//
 	// 1
 	FailedCount *int32 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The list of SQL asset configurations for instances.
+	// The list of SQL analysis configurations for instances.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeIntelligentAuditConfigsResponseBody struct {
 	//
 	// 1
 	PageCount *int32 `json:"PageCount,omitempty" xml:"PageCount,omitempty"`
-	// The number of instances with configuration changes in progress.
+	// The number of instances whose configurations are being changed.
 	//
 	// example:
 	//
@@ -172,25 +172,25 @@ func (s *DescribeIntelligentAuditConfigsResponseBody) Validate() error {
 }
 
 type DescribeIntelligentAuditConfigsResponseBodyItems struct {
-	// The SQL asset switch flag. This field is read separately from AuditStatus. Do not infer that the asset is enabled based on the success of the request.
+	// The SQL analysis switch flag. This field is read separately from AuditStatus. Do not infer that SQL analysis is enabled based solely on a successful request.
 	//
 	// example:
 	//
 	// false
 	AuditEnabled *bool `json:"AuditEnabled,omitempty" xml:"AuditEnabled,omitempty"`
-	// The retention period of SQL asset details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first time is 7.
+	// The retention period of SQL analysis details for the instance, in days. Valid values: 7, 30, 90, 180, and 365. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is 7.
 	//
 	// example:
 	//
 	// 7
 	AuditRetentionDays *int32 `json:"AuditRetentionDays,omitempty" xml:"AuditRetentionDays,omitempty"`
-	// The current status of the SQL asset. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING does not mean completed.
+	// The current status of SQL analysis. Valid values: DISABLED, PENDING, ACTIVE, FAILED, UNKNOWN, and UNSUPPORTED. PENDING indicates that the configuration is not complete.
 	//
 	// example:
 	//
 	// ACTIVE
 	AuditStatus *string `json:"AuditStatus,omitempty" xml:"AuditStatus,omitempty"`
-	// The configuration update time. The value is a UNIX timestamp in milliseconds.
+	// The time when the configuration was updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -202,13 +202,13 @@ type DescribeIntelligentAuditConfigsResponseBodyItems struct {
 	//
 	// rm-example
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The SQL asset delivery mode returned by the current service. The value is displayed based on the actual return. Do not infer billing or completeness based on the name.
+	// The SQL analysis delivery mode returned by the current service. The value is displayed as actually returned. Do not infer billing or completeness based on the name.
 	//
 	// example:
 	//
 	// delivery-mode-from-response
 	DeliveryMode *string `json:"DeliveryMode,omitempty" xml:"DeliveryMode,omitempty"`
-	// The database engine identifier, such as mysql. Do not infer the availability of a specific engine version based on this field.
+	// The database DPI engine identifier, such as mysql. Do not infer the availability of a specific DPI engine version based on this field.
 	//
 	// example:
 	//
@@ -226,19 +226,19 @@ type DescribeIntelligentAuditConfigsResponseBodyItems struct {
 	//
 	// example
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to retain the legacy SQL asset delivery. If this parameter is omitted, the existing configuration is retained. The default value for the first time is true.
+	// Specifies whether to retain the original audit log delivery configuration. If this parameter is omitted, the existing configuration is retained. The default value for the first configuration is true.
 	//
 	// example:
 	//
 	// false
 	KeepOldAudit *bool `json:"KeepOldAudit,omitempty" xml:"KeepOldAudit,omitempty"`
-	// The ID of the most recent SQL asset change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
+	// The ID of the most recent SQL analysis change task for the instance. You can use this ID to query the task by calling the DescribeTaskInfo operation.
 	//
 	// example:
 	//
 	// 1
 	LastTaskId *int64 `json:"LastTaskId,omitempty" xml:"LastTaskId,omitempty"`
-	// The current pending or abnormal reason. An empty value alone does not prove that the task is completed.
+	// The current pending or exception reason. An empty value does not independently prove that the task is complete.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type DescribeIntelligentAuditConfigsResponseBodyItems struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The retention cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention days.
+	// The retention period cleanup switch returned by the service. Do not infer that cleanup is enabled based solely on the retention period.
 	//
 	// example:
 	//

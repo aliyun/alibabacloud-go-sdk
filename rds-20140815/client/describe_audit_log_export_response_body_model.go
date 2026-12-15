@@ -76,7 +76,7 @@ type DescribeAuditLogExportResponseBody struct {
 	//
 	// example
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The size of the exported file. Unit: bytes.
+	// The size of the exported file, in bytes.
 	//
 	// example:
 	//

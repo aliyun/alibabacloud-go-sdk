@@ -26,13 +26,13 @@ type DescribeAuditDataFreshnessResponseBody struct {
 	//
 	// {"Status":"READY","CompleteThrough":"2026-12-01T00:00:00Z","LatestEventTime":"2026-12-01T00:00:00Z","IngestionLagSeconds":1}
 	DataCompleteness *DescribeAuditDataFreshnessResponseBodyDataCompleteness `json:"DataCompleteness,omitempty" xml:"DataCompleteness,omitempty" type:"Struct"`
-	// The last check time.
+	// The time of the last check.
 	//
 	// example:
 	//
 	// 2026-12-01T00:00:00Z
 	LastCheckedTime *string `json:"LastCheckedTime,omitempty" xml:"LastCheckedTime,omitempty"`
-	// The last successful data lake ingestion time.
+	// The time of the last successful data lake ingestion.
 	//
 	// example:
 	//
