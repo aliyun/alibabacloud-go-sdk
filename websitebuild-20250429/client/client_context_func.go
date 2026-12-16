@@ -76,6 +76,96 @@ func (client *Client) AddAppLoginMethodWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
+// 站点内容聚合
+//
+// @param tmpReq - AggregateAppDatabaseRecordsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AggregateAppDatabaseRecordsResponse
+func (client *Client) AggregateAppDatabaseRecordsWithContext(ctx context.Context, tmpReq *AggregateAppDatabaseRecordsRequest, runtime *dara.RuntimeOptions) (_result *AggregateAppDatabaseRecordsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &AggregateAppDatabaseRecordsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Filters) {
+		request.FiltersShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, dara.String("Filters"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.GroupBy) {
+		request.GroupByShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.GroupBy, dara.String("GroupBy"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Metrics) {
+		request.MetricsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Metrics, dara.String("Metrics"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.DistinctField) {
+		query["DistinctField"] = request.DistinctField
+	}
+
+	if !dara.IsNil(request.FiltersShrink) {
+		query["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.GroupByShrink) {
+		query["GroupBy"] = request.GroupByShrink
+	}
+
+	if !dara.IsNil(request.IncludeDeleted) {
+		query["IncludeDeleted"] = request.IncludeDeleted
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["Limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.MetricsShrink) {
+		query["Metrics"] = request.MetricsShrink
+	}
+
+	if !dara.IsNil(request.Mode) {
+		query["Mode"] = request.Mode
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AggregateAppDatabaseRecords"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AggregateAppDatabaseRecordsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Performs resource allocation of a Supabase instance.
 //
 // Description:
@@ -302,6 +392,162 @@ func (client *Client) BatchCheckResourceMeasureWithContext(ctx context.Context, 
 		BodyType:    dara.String("json"),
 	}
 	_result = &BatchCheckResourceMeasureResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates site content in batches.
+//
+// @param tmpReq - BatchUpdateAppDatabaseRecordsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchUpdateAppDatabaseRecordsResponse
+func (client *Client) BatchUpdateAppDatabaseRecordsWithContext(ctx context.Context, tmpReq *BatchUpdateAppDatabaseRecordsRequest, runtime *dara.RuntimeOptions) (_result *BatchUpdateAppDatabaseRecordsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &BatchUpdateAppDatabaseRecordsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ExpectedRevisions) {
+		request.ExpectedRevisionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExpectedRevisions, dara.String("ExpectedRevisions"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Filters) {
+		request.FiltersShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, dara.String("Filters"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Ids) {
+		request.IdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Ids, dara.String("Ids"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Patch) {
+		request.PatchShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Patch, dara.String("Patch"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.ExpectedRevisionsShrink) {
+		query["ExpectedRevisions"] = request.ExpectedRevisionsShrink
+	}
+
+	if !dara.IsNil(request.FiltersShrink) {
+		query["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.IdsShrink) {
+		query["Ids"] = request.IdsShrink
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["Limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.PatchShrink) {
+		query["Patch"] = request.PatchShrink
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BatchUpdateAppDatabaseRecords"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BatchUpdateAppDatabaseRecordsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Writes site content in batches.
+//
+// @param tmpReq - BatchUpsertAppDatabaseRecordsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return BatchUpsertAppDatabaseRecordsResponse
+func (client *Client) BatchUpsertAppDatabaseRecordsWithContext(ctx context.Context, tmpReq *BatchUpsertAppDatabaseRecordsRequest, runtime *dara.RuntimeOptions) (_result *BatchUpsertAppDatabaseRecordsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &BatchUpsertAppDatabaseRecordsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Records) {
+		request.RecordsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Records, dara.String("Records"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.ConflictKey) {
+		query["ConflictKey"] = request.ConflictKey
+	}
+
+	if !dara.IsNil(request.Limit) {
+		query["Limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.OnExisting) {
+		query["OnExisting"] = request.OnExisting
+	}
+
+	if !dara.IsNil(request.RecordsShrink) {
+		query["Records"] = request.RecordsShrink
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("BatchUpsertAppDatabaseRecords"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &BatchUpsertAppDatabaseRecordsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1028,6 +1274,68 @@ func (client *Client) CreateAppChatWithContext(ctx context.Context, request *Cre
 		BodyType:    dara.String("string"),
 	}
 	_result = &CreateAppChatResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 站点内容创建
+//
+// @param tmpReq - CreateAppDatabaseRecordRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAppDatabaseRecordResponse
+func (client *Client) CreateAppDatabaseRecordWithContext(ctx context.Context, tmpReq *CreateAppDatabaseRecordRequest, runtime *dara.RuntimeOptions) (_result *CreateAppDatabaseRecordResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateAppDatabaseRecordShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Record) {
+		request.RecordShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Record, dara.String("Record"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.RecordShrink) {
+		query["Record"] = request.RecordShrink
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAppDatabaseRecord"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAppDatabaseRecordResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1934,6 +2242,66 @@ func (client *Client) CreateRbacRoleWithContext(ctx context.Context, request *Cr
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateRbacRoleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 站点内容软删
+//
+// @param request - DeleteAppDatabaseRecordRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteAppDatabaseRecordResponse
+func (client *Client) DeleteAppDatabaseRecordWithContext(ctx context.Context, request *DeleteAppDatabaseRecordRequest, runtime *dara.RuntimeOptions) (_result *DeleteAppDatabaseRecordResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.CheckReferences) {
+		query["CheckReferences"] = request.CheckReferences
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		query["ExpectedRevision"] = request.ExpectedRevision
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteAppDatabaseRecord"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteAppDatabaseRecordResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3124,6 +3492,84 @@ func (client *Client) GetAppConversationLockStatusWithContext(ctx context.Contex
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetAppConversationLockStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the details of a site content record.
+//
+// @param tmpReq - GetAppDatabaseRecordRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAppDatabaseRecordResponse
+func (client *Client) GetAppDatabaseRecordWithContext(ctx context.Context, tmpReq *GetAppDatabaseRecordRequest, runtime *dara.RuntimeOptions) (_result *GetAppDatabaseRecordResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetAppDatabaseRecordShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Include) {
+		request.IncludeShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Include, dara.String("Include"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.LookupKey) {
+		request.LookupKeyShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LookupKey, dara.String("LookupKey"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.IncludeShrink) {
+		query["Include"] = request.IncludeShrink
+	}
+
+	if !dara.IsNil(request.IncludeDeleted) {
+		query["IncludeDeleted"] = request.IncludeDeleted
+	}
+
+	if !dara.IsNil(request.IncludeDeletedChildren) {
+		query["IncludeDeletedChildren"] = request.IncludeDeletedChildren
+	}
+
+	if !dara.IsNil(request.LookupKeyShrink) {
+		query["LookupKey"] = request.LookupKeyShrink
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAppDatabaseRecord"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAppDatabaseRecordResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -4532,11 +4978,11 @@ func (client *Client) GetIcpFilingInfoForPartnerWithContext(ctx context.Context,
 
 // Summary:
 //
-// 查询合作商生图任务
+// Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
 //
 // Description:
 //
-// 合作商生图任务查询接口，按任务标识返回当前主账号任务的执行状态、数量统计和成功图片；查询可唤醒后台同步未完成任务。
+// This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
 //
 // @param request - GetImageGenerationTaskForPartnerRequest
 //
@@ -7982,6 +8428,120 @@ func (client *Client) PushResourceMeasureWithContext(ctx context.Context, reques
 
 // Summary:
 //
+// 站点内容查询
+//
+// @param tmpReq - QueryAppDatabaseRecordsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryAppDatabaseRecordsResponse
+func (client *Client) QueryAppDatabaseRecordsWithContext(ctx context.Context, tmpReq *QueryAppDatabaseRecordsRequest, runtime *dara.RuntimeOptions) (_result *QueryAppDatabaseRecordsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &QueryAppDatabaseRecordsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Cursor) {
+		request.CursorShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Cursor, dara.String("Cursor"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Filters) {
+		request.FiltersShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, dara.String("Filters"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Include) {
+		request.IncludeShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Include, dara.String("Include"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.OrderBy) {
+		request.OrderByShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.OrderBy, dara.String("OrderBy"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Select) {
+		request.SelectShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Select, dara.String("Select"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.CursorShrink) {
+		query["Cursor"] = request.CursorShrink
+	}
+
+	if !dara.IsNil(request.FiltersShrink) {
+		query["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.IncludeShrink) {
+		query["Include"] = request.IncludeShrink
+	}
+
+	if !dara.IsNil(request.IncludeDeleted) {
+		query["IncludeDeleted"] = request.IncludeDeleted
+	}
+
+	if !dara.IsNil(request.IncludeDeletedChildren) {
+		query["IncludeDeletedChildren"] = request.IncludeDeletedChildren
+	}
+
+	if !dara.IsNil(request.NeedTotal) {
+		query["NeedTotal"] = request.NeedTotal
+	}
+
+	if !dara.IsNil(request.OrderByShrink) {
+		query["OrderBy"] = request.OrderByShrink
+	}
+
+	if !dara.IsNil(request.Page) {
+		query["Page"] = request.Page
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PaginationMode) {
+		query["PaginationMode"] = request.PaginationMode
+	}
+
+	if !dara.IsNil(request.SelectShrink) {
+		query["Select"] = request.SelectShrink
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryAppDatabaseRecords"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryAppDatabaseRecordsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the acquisition details of inspiration points, including the list of quota accounts and their expiration status.
 //
 // Description:
@@ -9871,6 +10431,96 @@ func (client *Client) RollbackAppPluginVersionWithContext(ctx context.Context, r
 
 // Summary:
 //
+// Atomically saves site products, category associations, and SKUs.
+//
+// @param tmpReq - SaveAppProductAtomicRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SaveAppProductAtomicResponse
+func (client *Client) SaveAppProductAtomicWithContext(ctx context.Context, tmpReq *SaveAppProductAtomicRequest, runtime *dara.RuntimeOptions) (_result *SaveAppProductAtomicResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SaveAppProductAtomicShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.CategoryIds) {
+		request.CategoryIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.CategoryIds, dara.String("CategoryIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Product) {
+		request.ProductShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Product, dara.String("Product"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Skus) {
+		request.SkusShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Skus, dara.String("Skus"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.CategoryIdsShrink) {
+		query["CategoryIds"] = request.CategoryIdsShrink
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		query["ExpectedRevision"] = request.ExpectedRevision
+	}
+
+	if !dara.IsNil(request.ExternalSyncKey) {
+		query["ExternalSyncKey"] = request.ExternalSyncKey
+	}
+
+	if !dara.IsNil(request.ProductShrink) {
+		query["Product"] = request.ProductShrink
+	}
+
+	if !dara.IsNil(request.ProductId) {
+		query["ProductId"] = request.ProductId
+	}
+
+	if !dara.IsNil(request.SkusShrink) {
+		query["Skus"] = request.SkusShrink
+	}
+
+	if !dara.IsNil(request.SyncMode) {
+		query["SyncMode"] = request.SyncMode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SaveAppProductAtomic"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SaveAppProductAtomicResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Saves a requirement.
 //
 // Description:
@@ -10419,11 +11069,11 @@ func (client *Client) SubmitAppSeoIndexWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 提交合作商异步批量生图任务
+// Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
 //
 // Description:
 //
-// 合作商异步批量生图接口，按提交项生成图片并在受理后返回任务标识；生成过程异步执行，通过查询接口获取任务状态和成功图片。
+// This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
 //
 // @param request - SubmitImageGenerationTaskForPartnerRequest
 //
@@ -10903,6 +11553,72 @@ func (client *Client) UpdateAppCodeWithContext(ctx context.Context, request *Upd
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateAppCodeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a site content record.
+//
+// @param tmpReq - UpdateAppDatabaseRecordRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAppDatabaseRecordResponse
+func (client *Client) UpdateAppDatabaseRecordWithContext(ctx context.Context, tmpReq *UpdateAppDatabaseRecordRequest, runtime *dara.RuntimeOptions) (_result *UpdateAppDatabaseRecordResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateAppDatabaseRecordShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Patch) {
+		request.PatchShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Patch, dara.String("Patch"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		query["ExpectedRevision"] = request.ExpectedRevision
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.PatchShrink) {
+		query["Patch"] = request.PatchShrink
+	}
+
+	if !dara.IsNil(request.Table) {
+		query["Table"] = request.Table
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAppDatabaseRecord"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAppDatabaseRecordResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

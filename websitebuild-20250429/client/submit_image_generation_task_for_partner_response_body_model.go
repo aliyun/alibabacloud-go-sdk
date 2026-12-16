@@ -40,47 +40,70 @@ type iSubmitImageGenerationTaskForPartnerResponseBody interface {
 }
 
 type SubmitImageGenerationTaskForPartnerResponseBody struct {
+	// The detailed cause of access denial. This parameter is returned only in scenarios such as RAM authentication failures.
+	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	AllowRetry         *bool   `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
+	// Indicates whether the caller is allowed to retry the current request.
+	AllowRetry *bool `json:"AllowRetry,omitempty" xml:"AllowRetry,omitempty"`
+	// The name of the application that generated the error code.
+	//
 	// example:
 	//
 	// msea-app-builder
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
+	// The dynamic error code returned by the platform to supplement the specific error.
+	//
 	// example:
 	//
 	// ERROR-oo1
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
+	// The dynamic error message used to replace parameter placeholders in the error message.
+	//
 	// example:
 	//
 	// SYSTEM_ERROR
-	DynamicMessage *string       `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	ErrorArgs      []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
+	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
+	// The list of error parameters returned to describe the parameters involved in the error.
+	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
+	// The error code returned when the request fails. This parameter is empty when the request is successful.
+	//
 	// example:
 	//
 	// PartnerImage.InvalidRequest
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
+	// The error message returned when the request fails. This parameter is empty when the request is successful.
+	//
 	// example:
 	//
-	// 生图参数无效，计量必须指定站点且每批最多10张
-	ErrorMsg *string                                                `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
-	Module   *SubmitImageGenerationTaskForPartnerResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
+	// Invalid image generation parameters. Metering requires a specified site and a maximum of 10 images per batch
+	ErrorMsg *string `json:"ErrorMsg,omitempty" xml:"ErrorMsg,omitempty"`
+	// The business response data, which includes the ID, status, and total number of accepted images of the accepted task.
+	Module *SubmitImageGenerationTaskForPartnerResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
+	// The unique identifier of the request, which is used to locate and troubleshoot call issues.
+	//
 	// example:
 	//
 	// 6C6B99AC-39EC-5350-874C-204128C905E6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The root cause error code used to troubleshoot downstream or internal service exceptions.
+	//
 	// example:
 	//
 	// SYSTEM.ERROR
 	RootErrorCode *string `json:"RootErrorCode,omitempty" xml:"RootErrorCode,omitempty"`
+	// The root cause error message used to troubleshoot downstream or internal service exceptions.
+	//
 	// example:
 	//
-	// 系统异常
+	// System exception
 	RootErrorMsg *string `json:"RootErrorMsg,omitempty" xml:"RootErrorMsg,omitempty"`
-	Success      *bool   `json:"Success,omitempty" xml:"Success,omitempty"`
-	Synchro      *bool   `json:"Synchro,omitempty" xml:"Synchro,omitempty"`
+	// Indicates whether the submission request is successful. A success only indicates that the task is persistently accepted, not that the image generation is complete.
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The synchronous processing identifier compatible with the legacy result structure. It does not indicate that the image generation task is synchronously completed.
+	Synchro *bool `json:"Synchro,omitempty" xml:"Synchro,omitempty"`
 }
 
 func (s SubmitImageGenerationTaskForPartnerResponseBody) String() string {
@@ -227,14 +250,20 @@ func (s *SubmitImageGenerationTaskForPartnerResponseBody) Validate() error {
 }
 
 type SubmitImageGenerationTaskForPartnerResponseBodyModule struct {
+	// The status is PENDING for initial acceptance. Idempotent replay returns the current execution status of the original task. For images and partial failures, refer to the snapshot from the query API.
+	//
 	// example:
 	//
 	// PENDING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The UUID of the persisted task. Idempotent replay uses the original ID for querying.
+	//
 	// example:
 	//
 	// 95495b96-6b2c-4ab6-a0a9-0f318d8c7dd7
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The original total number of accepted images, ranging from 1 to 10. This number does not decrease due to generation failures.
+	//
 	// example:
 	//
 	// 1
