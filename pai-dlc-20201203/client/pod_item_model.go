@@ -46,7 +46,7 @@ type PodItem struct {
 	//
 	// 2021-01-12T14:36:01Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the pod was completed (UTC).
+	// The time when the pod finished (UTC).
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type PodItem struct {
 	//
 	// 10.0.1.2
 	PodIp *string `json:"PodIp,omitempty" xml:"PodIp,omitempty"`
-	// The IP addresses of the pod. For Lingjun AI Computing Service: user VPC net0, management VPC net, and pod-to-pod communication ethx. For general-purpose computing: user VPC eth1 with dedicated gateway default route, management VPC eth0 with public gateway default route, and pod-to-pod communication net eRDMA.
+	// The IP addresses for Lingjun AI Computing: user VPC net0, management and control VPC net, and inter-pod communication ethx. And for general-purpose computing: user VPC eth1 with dedicated gateway default route, management and control VPC eth0 with public gateway default route, and inter-pod communication net eRDMA.
 	PodIps []*PodNetworkInterface `json:"PodIps,omitempty" xml:"PodIps,omitempty" type:"Repeated"`
 	// Pod Uid
 	//
@@ -92,7 +92,7 @@ type PodItem struct {
 	//
 	// fe846462-af2c-4521-bd6f-96787a57591d
 	PodUid *string `json:"PodUid,omitempty" xml:"PodUid,omitempty"`
-	// The status of the pod.
+	// The pod status.
 	//
 	// example:
 	//
@@ -104,13 +104,15 @@ type PodItem struct {
 	//
 	// Restarting
 	SubStatus *string `json:"SubStatus,omitempty" xml:"SubStatus,omitempty"`
-	// The type of the pod.
+	// The pod type.
 	//
 	// example:
 	//
 	// Worker
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
+	// Deprecated
+	//
+	// The supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
 	//
 	// example:
 	//

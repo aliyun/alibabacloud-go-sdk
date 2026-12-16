@@ -156,7 +156,7 @@ type JobItem struct {
 	CredentialConfig *CredentialConfig `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
 	// The list of all datasource configs used by the job.
 	DataSources []*JobItemDataSources `json:"DataSources,omitempty" xml:"DataSources,omitempty" type:"Repeated"`
-	// The display name of the job.
+	// The job name.
 	//
 	// example:
 	//
@@ -188,7 +188,7 @@ type JobItem struct {
 	//
 	// {"ENABLE_DEBUG_MODE":"true"}
 	Envs map[string]*string `json:"Envs,omitempty" xml:"Envs,omitempty"`
-	// The time when the job was created, in UTC format.
+	// The time when the job was created, in UTC.
 	//
 	// example:
 	//
@@ -212,7 +212,7 @@ type JobItem struct {
 	//
 	// 2025-04-16T07:28:22Z
 	GmtModifiedTime *string `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
-	// The time when the job started to run, in UTC format.
+	// The time when the job started to run, in UTC.
 	//
 	// example:
 	//
@@ -224,13 +224,13 @@ type JobItem struct {
 	//
 	// null
 	GmtStoppedTime *string `json:"GmtStoppedTime,omitempty" xml:"GmtStoppedTime,omitempty"`
-	// The time when the job was submitted, in UTC format.
+	// The time when the job was submitted, in UTC.
 	//
 	// example:
 	//
 	// 2025-04-16T07:26:14Z
 	GmtSubmittedTime *string `json:"GmtSubmittedTime,omitempty" xml:"GmtSubmittedTime,omitempty"`
-	// The time when the job was successfully completed, in UTC format.
+	// The time when the job was successfully completed, in UTC.
 	//
 	// example:
 	//
@@ -350,7 +350,7 @@ type JobItem struct {
 	//
 	// my_resource_group
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
-	// The resource quota name.
+	// The name of the resource quota.
 	//
 	// example:
 	//
@@ -374,7 +374,7 @@ type JobItem struct {
 	//
 	// 0
 	RetryCount *int32 `json:"RetryCount,omitempty" xml:"RetryCount,omitempty"`
-	// The job scheduling strategy.
+	// The scheduling strategy for the job.
 	//
 	// example:
 	//
@@ -392,9 +392,9 @@ type JobItem struct {
 	//
 	// Stopped
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The job status transition information.
+	// The status history of the job.
 	StatusHistory []*StatusTransitionItem `json:"StatusHistory,omitempty" xml:"StatusHistory,omitempty" type:"Repeated"`
-	// The job substatus, such as the preemption retry status.
+	// The sub-status of the job, such as the preemption retry status.
 	//
 	// example:
 	//
@@ -430,7 +430,7 @@ type JobItem struct {
 	//
 	// ****93955616****
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The directory where the requirements.txt file for third-party libraries is located.
+	// The directory where the requirements.txt file is located.
 	//
 	// example:
 	//
@@ -438,13 +438,13 @@ type JobItem struct {
 	ThirdpartyLibDir *string `json:"ThirdpartyLibDir,omitempty" xml:"ThirdpartyLibDir,omitempty"`
 	// The list of third-party Python libraries installed before the job runs.
 	ThirdpartyLibs []*string `json:"ThirdpartyLibs,omitempty" xml:"ThirdpartyLibs,omitempty" type:"Repeated"`
-	// Specifies whether the job uses idle resources.
+	// Specifies whether the job uses oversold resources.
 	//
 	// example:
 	//
 	// false
 	UseOversoldResource *bool `json:"UseOversoldResource,omitempty" xml:"UseOversoldResource,omitempty"`
-	// The startup command run by each node of the job.
+	// The startup command run on each node of the job.
 	//
 	// example:
 	//
@@ -468,7 +468,7 @@ type JobItem struct {
 	//
 	// {"VpcId":"vpc-2zed***","SwitchId":"vsw-2ze6***","SecurityGroupId":"sg-2zeef***","DefaultRoute":"eth0"}
 	UserVpc *JobItemUserVpc `json:"UserVpc,omitempty" xml:"UserVpc,omitempty" type:"Struct"`
-	// The username of the user who submitted the job.
+	// The username of the job submitter.
 	//
 	// example:
 	//
@@ -492,6 +492,8 @@ type JobItem struct {
 	//
 	// dlc-workspace
 	WorkspaceName *string `json:"WorkspaceName,omitempty" xml:"WorkspaceName,omitempty"`
+	// Deprecated
+	//
 	// The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
 	//
 	// example:
@@ -1272,9 +1274,9 @@ func (s *JobItemDataSources) Validate() error {
 type JobItemUserVpc struct {
 	// The default routing. Valid values:
 	//
-	// - eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
+	// - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
 	//
-	// - eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+	// - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
 	//
 	// example:
 	//

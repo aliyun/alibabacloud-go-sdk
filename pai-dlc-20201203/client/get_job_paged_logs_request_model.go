@@ -46,13 +46,13 @@ type GetJobPagedLogsRequest struct {
 	//
 	// 2023-08-29T6:20:27Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no logs are truncated, but the logs may be returned early.
+	// Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated. If this parameter is set to true, no logs are truncated, but the logs may be returned early.
 	//
 	// example:
 	//
 	// true
 	IgnoreTruncate *bool `json:"IgnoreTruncate,omitempty" xml:"IgnoreTruncate,omitempty"`
-	// The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty. If this parameter is left empty, all logs are retrieved. For more information about search rules, see [View task logs of the node](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
+	// The search keyword. If this parameter is not empty, only logs that contain the keyword are returned. The default value is empty, and all logs are retrieved. For more information about search rules, see [View job logs](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type GetJobPagedLogsRequest struct {
 	//
 	// 10
 	Offset *int32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// The IDs of the pods to be aggregated. Multiple pod IDs are concatenated into a string separated by commas (,). Default value: empty. If this parameter is left empty, the aggregated logs of all nodes are returned.
+	// The IDs of the pods to be aggregated. Separate multiple pod IDs with commas (,). If this parameter is left empty, the aggregated logs of all nodes are returned.
 	//
 	// example:
 	//
@@ -84,11 +84,11 @@ type GetJobPagedLogsRequest struct {
 	Reverse *bool `json:"Reverse,omitempty" xml:"Reverse,omitempty"`
 	// The log source. Valid values:
 	//
-	// - stdout: standard output
+	// - stdout: Standard output.
 	//
-	// - stderr: standard error
+	// - stderr: Standard error.
 	//
-	// - empty: all sources
+	// - Empty: All logs.
 	//
 	// example:
 	//

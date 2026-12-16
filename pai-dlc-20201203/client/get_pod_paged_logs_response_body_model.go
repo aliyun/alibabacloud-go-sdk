@@ -44,7 +44,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// pytorch
 	Container *string `json:"Container,omitempty" xml:"Container,omitempty"`
-	// The container information that may be associated with the node.
+	// The information about the containers that may be involved in the node.
 	ContainerInfo *ContainerInfo `json:"ContainerInfo,omitempty" xml:"ContainerInfo,omitempty"`
 	// The end time of the current log query. The time is in UTC.
 	//
@@ -64,7 +64,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// 109
 	LatestLogOffset *int32 `json:"LatestLogOffset,omitempty" xml:"LatestLogOffset,omitempty"`
-	// The list of DLC job logs returned in this query.
+	// The list of DLC job logs returned in the current query.
 	Logs []*LogInfo `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
 	// The number of log lines returned in the current query.
 	//
@@ -72,7 +72,7 @@ type GetPodPagedLogsResponseBody struct {
 	//
 	// 100
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
-	// The ID of the pod that generates the logs to be queried.
+	// The ID of the task node to which the queried logs belong.
 	//
 	// example:
 	//

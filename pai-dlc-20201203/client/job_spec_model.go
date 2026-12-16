@@ -45,6 +45,8 @@ type iJobSpec interface {
 	GetResourceConfig() *ResourceConfig
 	SetRestartPolicy(v string) *JobSpec
 	GetRestartPolicy() *string
+	SetRestartScope(v string) *JobSpec
+	GetRestartScope() *string
 	SetServiceSpec(v *ServiceSpec) *JobSpec
 	GetServiceSpec() *ServiceSpec
 	SetSpotSpec(v *SpotSpec) *JobSpec
@@ -62,9 +64,9 @@ type iJobSpec interface {
 }
 
 type JobSpec struct {
-	// The specified node scheduling configuration.
+	// The designated node scheduling configuration.
 	AssignNodeSpec *AssignNodeSpec `json:"AssignNodeSpec,omitempty" xml:"AssignNodeSpec,omitempty"`
-	// The auto scaling configuration.
+	// The automatic scaling configuration.
 	AutoScalingSpec *AutoScalingSpec `json:"AutoScalingSpec,omitempty" xml:"AutoScalingSpec,omitempty"`
 	// Specifies whether to consider this role when determining job success. This parameter takes effect only when the success policy is set to Partial.
 	ConsiderInSuccessPolicy *bool `json:"ConsiderInSuccessPolicy,omitempty" xml:"ConsiderInSuccessPolicy,omitempty"`
@@ -74,19 +76,19 @@ type JobSpec struct {
 	//
 	// 535.54.03
 	Driver *string `json:"Driver,omitempty" xml:"Driver,omitempty"`
-	// The hardware specifications of the worker. For a detailed list of specifications, see [PAI-DLC billing overview](https://help.aliyun.com/document_detail/171758.html).	Notice: Prices vary by specification.
+	// The hardware specifications of the worker. For a detailed list of specifications, refer to [PAI-DLC billing](https://help.aliyun.com/document_detail/171758.html).	Notice: Prices vary by specification.
 	//
 	// example:
 	//
 	// ecs.c6.large
 	EcsSpec *string `json:"EcsSpec,omitempty" xml:"EcsSpec,omitempty"`
-	// The list of candidate instance types for this role to participate in elastic spot bidding.
+	// The list of candidate instance specifications for elastic spot bidding for this role.
 	ElasticSpotSpecs []*ElasticSpotSpec `json:"ElasticSpotSpecs,omitempty" xml:"ElasticSpotSpecs,omitempty" type:"Repeated"`
 	// The additional pod configuration.
 	ExtraPodSpec *ExtraPodSpec `json:"ExtraPodSpec,omitempty" xml:"ExtraPodSpec,omitempty"`
 	// The hypernode scheduling configuration for this role.
 	HyperNodeSchedulingConfig *HyperNodeSchedulingConfig `json:"HyperNodeSchedulingConfig,omitempty" xml:"HyperNodeSchedulingConfig,omitempty"`
-	// The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a public third-party image.
+	// The runtime image URL for this type of worker. You can call [ListImages](https://help.aliyun.com/document_detail/449118.html) to obtain images provided by the PAI platform. You can also specify a third-party public image.
 	//
 	// example:
 	//
@@ -96,9 +98,9 @@ type JobSpec struct {
 	ImageConfig *ImageConfig `json:"ImageConfig,omitempty" xml:"ImageConfig,omitempty"`
 	// Deprecated
 	//
-	// **[Deprecated]*	- This field is misspelled and deprecated.
+	// **[Deprecated]*	- This field is deprecated due to a spelling error.
 	IsCheif *bool `json:"IsCheif,omitempty" xml:"IsCheif,omitempty"`
-	// Specifies whether this role is the chief role. Only one chief role is allowed.
+	// Specifies whether this role is the Chief role. Only one Chief role is allowed.
 	IsChief *bool `json:"IsChief,omitempty" xml:"IsChief,omitempty"`
 	// The list of local mount configurations.
 	LocalMountSpecs []*LocalMountSpec `json:"LocalMountSpecs,omitempty" xml:"LocalMountSpecs,omitempty" type:"Repeated"`
@@ -128,6 +130,20 @@ type JobSpec struct {
 	//
 	// ExitCode
 	RestartPolicy *string `json:"RestartPolicy,omitempty" xml:"RestartPolicy,omitempty"`
+	// Applies only to asynchronous CustomJobs. Valid values:
+	//
+	// - Pod: Rebuilds only the failed pod.
+	//
+	// - Role: Rebuilds all pods of the failed role.
+	//
+	// - Job: Rebuilds the entire job.
+	//
+	// If you do not specify this parameter, the job-level recovery behavior is used.
+	//
+	// example:
+	//
+	// Role
+	RestartScope *string `json:"RestartScope,omitempty" xml:"RestartScope,omitempty"`
 	// The service configuration.
 	ServiceSpec *ServiceSpec `json:"ServiceSpec,omitempty" xml:"ServiceSpec,omitempty"`
 	// The spot instance configuration.
@@ -136,7 +152,7 @@ type JobSpec struct {
 	StartupDependencies []*StartupDependency `json:"StartupDependencies,omitempty" xml:"StartupDependencies,omitempty" type:"Repeated"`
 	// The system cloud disk configuration for the job replicas.
 	SystemDisk *SystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty"`
-	// The type is closely related to the job type. Different job types support different worker types.
+	// The type. The type is closely related to the job type. Different job types support different worker types.
 	//
 	// - **TFJob**: Supports Chief, PS, Worker, Evaluator, and GraphLearn.
 	//
@@ -150,7 +166,7 @@ type JobSpec struct {
 	//
 	// - **RayJob**: Supports Head, Worker, and Worker[-xxx].
 	//
-	// The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If not specified, the system automatically assigns the first worker node as the master.
+	// The Master role in PyTorchJob, XGBoostJob, OneFlowJob, and ElasticBatch is optional. If it is not specified, the system automatically assigns the first Worker node as the Master.
 	//
 	// example:
 	//
@@ -250,6 +266,10 @@ func (s *JobSpec) GetResourceConfig() *ResourceConfig {
 
 func (s *JobSpec) GetRestartPolicy() *string {
 	return s.RestartPolicy
+}
+
+func (s *JobSpec) GetRestartScope() *string {
+	return s.RestartScope
 }
 
 func (s *JobSpec) GetServiceSpec() *ServiceSpec {
@@ -367,6 +387,11 @@ func (s *JobSpec) SetResourceConfig(v *ResourceConfig) *JobSpec {
 
 func (s *JobSpec) SetRestartPolicy(v string) *JobSpec {
 	s.RestartPolicy = &v
+	return s
+}
+
+func (s *JobSpec) SetRestartScope(v string) *JobSpec {
+	s.RestartScope = &v
 	return s
 }
 

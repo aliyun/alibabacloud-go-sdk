@@ -26,16 +26,44 @@ type iLogInfo interface {
 }
 
 type LogInfo struct {
-	Content     *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	Id          *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	IsTruncated *bool   `json:"IsTruncated,omitempty" xml:"IsTruncated,omitempty"`
-	PodId       *string `json:"PodId,omitempty" xml:"PodId,omitempty"`
-	PodUid      *string `json:"PodUid,omitempty" xml:"PodUid,omitempty"`
+	// The text content of the log.
+	//
 	// example:
 	//
-	// stderr, stdout
+	// Network is under initialization...
+	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
+	// The ID of the log, which is used to retrieve the related context.
+	//
+	// example:
+	//
+	// 4|xxxxxx|x|x%xxxxxx-x
+	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// Indicates whether the log is truncated. A value of true indicates that the log is truncated. A value of false indicates that the log is not truncated.
+	IsTruncated *bool `json:"IsTruncated,omitempty" xml:"IsTruncated,omitempty"`
+	// The ID of the pod to which the log belongs.
+	//
+	// example:
+	//
+	// dlcxxxxx-master-0
+	PodId *string `json:"PodId,omitempty" xml:"PodId,omitempty"`
+	// The UID of the pod to which the log belongs.
+	//
+	// example:
+	//
+	// 94a7cc7c-xxxx-xxxxx-xxxx-xxxxxx
+	PodUid *string `json:"PodUid,omitempty" xml:"PodUid,omitempty"`
+	// The source of the log.
+	//
+	// example:
+	//
+	// stderr
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	Time   *string `json:"Time,omitempty" xml:"Time,omitempty"`
+	// The timestamp of the log in UTC.
+	//
+	// example:
+	//
+	// 2023-11-21T02:59:42Z
+	Time *string `json:"Time,omitempty" xml:"Time,omitempty"`
 }
 
 func (s LogInfo) String() string {

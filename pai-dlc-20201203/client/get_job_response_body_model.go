@@ -118,11 +118,11 @@ type iGetJobResponseBody interface {
 }
 
 type GetJobResponseBody struct {
-	// The visibility of the task. Valid values:
+	// The visibility of the job. Valid values:
 	//
 	// - PUBLIC: Visible to all users in this workspace.
 	//
-	// - PRIVATE: Visible only to you and administrators in this workspace. This is the default value.
+	// - PRIVATE (default): Visible only to you and administrators in this workspace.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type GetJobResponseBody struct {
 	CustomEnvs []*GetJobResponseBodyCustomEnvs `json:"CustomEnvs,omitempty" xml:"CustomEnvs,omitempty" type:"Repeated"`
 	// The list of data sources.
 	DataSources []*GetJobResponseBodyDataSources `json:"DataSources,omitempty" xml:"DataSources,omitempty" type:"Repeated"`
-	// The description of the task.
+	// The description of the job.
 	//
 	// example:
 	//
@@ -154,13 +154,13 @@ type GetJobResponseBody struct {
 	//
 	// tf-mnist-test
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The duration of the job, in seconds.
+	// The duration of the task, in seconds.
 	//
 	// example:
 	//
 	// 3602
 	Duration *int64 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The parameters for the elastic job.
+	// The elastic job parameters.
 	ElasticSpec *JobElasticSpec `json:"ElasticSpec,omitempty" xml:"ElasticSpec,omitempty"`
 	// Specifies whether the debugger task is enabled.
 	//
@@ -180,13 +180,13 @@ type GetJobResponseBody struct {
 	//
 	// 2021-01-12T14:35:01Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the job failed (UTC).
+	// The time when the task failed (UTC).
 	//
 	// example:
 	//
 	// 2021-01-12T15:36:08Z
 	GmtFailedTime *string `json:"GmtFailedTime,omitempty" xml:"GmtFailedTime,omitempty"`
-	// The job end time in UTC.
+	// The job end time (UTC).
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ type GetJobResponseBody struct {
 	//
 	// 2021-01-12T14:36:01Z
 	GmtSubmittedTime *string `json:"GmtSubmittedTime,omitempty" xml:"GmtSubmittedTime,omitempty"`
-	// The time when the job ended normally (UTC).
+	// The time when the job completed successfully (UTC).
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type GetJobResponseBody struct {
 	JobReplicaStatuses []*JobReplicaStatus `json:"JobReplicaStatuses,omitempty" xml:"JobReplicaStatuses,omitempty" type:"Repeated"`
 	// The node configurations in the job. For more information, see **JobSpecs*	- in the CreateJob API.
 	JobSpecs []*JobSpec `json:"JobSpecs,omitempty" xml:"JobSpecs,omitempty" type:"Repeated"`
-	// The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+	// The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
 	//
 	// example:
 	//
@@ -234,19 +234,19 @@ type GetJobResponseBody struct {
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
 	// All pods running in the job.
 	Pods []*GetJobResponseBodyPods `json:"Pods,omitempty" xml:"Pods,omitempty" type:"Repeated"`
-	// The priority of the job. Valid values: 1 to 9.
+	// The priority of the task. Valid values: 1 to 9.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The reason code, which classifies the sub-status under the current status.
+	// The reason code, which categorizes the sub-status under the current status.
 	//
 	// example:
 	//
 	// JobStoppedByUser
 	ReasonCode *string `json:"ReasonCode,omitempty" xml:"ReasonCode,omitempty"`
-	// The detailed description of the reason message.
+	// The detailed description of the status.
 	//
 	// example:
 	//
@@ -302,7 +302,7 @@ type GetJobResponseBody struct {
 	//
 	// 0/10
 	RestartTimes *string `json:"RestartTimes,omitempty" xml:"RestartTimes,omitempty"`
-	// The system environment variables grouped by task role.
+	// The system environment variables grouped by job role.
 	//
 	// example:
 	//
@@ -316,7 +316,7 @@ type GetJobResponseBody struct {
 	SchedulingStrategy *string `json:"SchedulingStrategy,omitempty" xml:"SchedulingStrategy,omitempty"`
 	// The additional parameter settings for the job.
 	Settings *JobSettings `json:"Settings,omitempty" xml:"Settings,omitempty"`
-	// The job status. Valid values:
+	// The running status of the job. Valid values:
 	//
 	// - Creating
 	//
@@ -350,7 +350,7 @@ type GetJobResponseBody struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The historical statuses.
 	StatusHistory []*StatusTransitionItem `json:"StatusHistory,omitempty" xml:"StatusHistory,omitempty" type:"Repeated"`
-	// The sub-status of the job, such as the preemption retry status.
+	// The job substatus, such as the preemption retry status.
 	//
 	// example:
 	//
@@ -368,7 +368,7 @@ type GetJobResponseBody struct {
 	//
 	// GAR***W134
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The directory where the third-party library (requirements.txt) file is located.
+	// The directory where the third-party library file (requirements.txt) is located.
 	//
 	// example:
 	//
@@ -404,6 +404,8 @@ type GetJobResponseBody struct {
 	//
 	// dlc-workspace
 	WorkspaceName *string `json:"WorkspaceName,omitempty" xml:"WorkspaceName,omitempty"`
+	// Deprecated
+	//
 	// The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
 	//
 	// example:
@@ -1136,13 +1138,13 @@ type GetJobResponseBodyDataSources struct {
 	//
 	// d*******
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
+	// The local mount path. This parameter is optional. Default value: empty, which indicates that the mount path in the data source is used.
 	//
 	// example:
 	//
 	// /mnt/data/
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The URI of the data source.
+	// The path of the data source.
 	//
 	// example:
 	//
@@ -1202,7 +1204,7 @@ type GetJobResponseBodyPods struct {
 	//
 	// 2021-01-12T14:36:01Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the pod finished running (UTC).
+	// The time when the pod finished (UTC).
 	//
 	// example:
 	//
@@ -1264,7 +1266,7 @@ type GetJobResponseBodyPods struct {
 	//
 	// Running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The sub-status of the pod, such as the preemption status. Valid values:
+	// The pod substatus, such as the preemption status. Valid values:
 	//
 	// - Normal
 	//
@@ -1280,6 +1282,8 @@ type GetJobResponseBodyPods struct {
 	//
 	// Worker
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// Deprecated
+	//
 	// The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
 	//
 	// example:
@@ -1466,7 +1470,7 @@ type GetJobResponseBodyPodsHistoryPods struct {
 	//
 	// 2021-01-12T14:36:01Z
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the pod finished running (UTC).
+	// The time when the pod finished (UTC).
 	//
 	// example:
 	//
@@ -1516,7 +1520,7 @@ type GetJobResponseBodyPodsHistoryPods struct {
 	//
 	// Failed
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The sub-status of the pod, such as the preemption status. Valid values:
+	// The pod substatus, such as the preemption status. Valid values:
 	//
 	// - Normal
 	//
@@ -1532,6 +1536,8 @@ type GetJobResponseBodyPodsHistoryPods struct {
 	//
 	// Worker
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// Deprecated
+	//
 	// The list of supported profiling types, separated by commas, such as sysom. An empty string indicates that profiling is not supported.
 	//
 	// example:
@@ -1688,7 +1694,7 @@ func (s *GetJobResponseBodyPodsHistoryPods) Validate() error {
 }
 
 type GetJobResponseBodyRestartRecord struct {
-	// The fault information list.
+	// The error message list.
 	DetailErrorInfoList []*GetJobResponseBodyRestartRecordDetailErrorInfoList `json:"DetailErrorInfoList,omitempty" xml:"DetailErrorInfoList,omitempty" type:"Repeated"`
 	// The number of job restarts.
 	//
@@ -1696,7 +1702,7 @@ type GetJobResponseBodyRestartRecord struct {
 	//
 	// 0
 	JobRestartCount *int64 `json:"JobRestartCount,omitempty" xml:"JobRestartCount,omitempty"`
-	// The occurrence phase.
+	// The phase in which the event occurred.
 	//
 	// example:
 	//
@@ -1726,12 +1732,24 @@ type GetJobResponseBodyRestartRecord struct {
 	//
 	// Timed out waiting for the replacement pod.
 	RestartFailReason *string `json:"RestartFailReason,omitempty" xml:"RestartFailReason,omitempty"`
-	// The restart level, which can be a pod-level restart or a job-level restart.
+	// The restart level (Pod-level restart or job-level restart).
 	//
 	// example:
 	//
 	// JobLevel
 	RestartLevelType *string `json:"RestartLevelType,omitempty" xml:"RestartLevelType,omitempty"`
+	// The list of instance names that are individually rebuilt by Pod in the same recovery batch.
+	//
+	// example:
+	//
+	// ["dlc1234567890abc-rollout-0"]
+	RestartPods []*string `json:"RestartPods,omitempty" xml:"RestartPods,omitempty" type:"Repeated"`
+	// The list of role names that are rebuilt as a whole group by role in the current recovery batch.
+	//
+	// example:
+	//
+	// ["trainer"]
+	RestartRoles []*string `json:"RestartRoles,omitempty" xml:"RestartRoles,omitempty" type:"Repeated"`
 	// The restart status.
 	//
 	// example:
@@ -1786,6 +1804,14 @@ func (s *GetJobResponseBodyRestartRecord) GetRestartLevelType() *string {
 	return s.RestartLevelType
 }
 
+func (s *GetJobResponseBodyRestartRecord) GetRestartPods() []*string {
+	return s.RestartPods
+}
+
+func (s *GetJobResponseBodyRestartRecord) GetRestartRoles() []*string {
+	return s.RestartRoles
+}
+
 func (s *GetJobResponseBodyRestartRecord) GetRestartStatus() *string {
 	return s.RestartStatus
 }
@@ -1834,6 +1860,16 @@ func (s *GetJobResponseBodyRestartRecord) SetRestartLevelType(v string) *GetJobR
 	return s
 }
 
+func (s *GetJobResponseBodyRestartRecord) SetRestartPods(v []*string) *GetJobResponseBodyRestartRecord {
+	s.RestartPods = v
+	return s
+}
+
+func (s *GetJobResponseBodyRestartRecord) SetRestartRoles(v []*string) *GetJobResponseBodyRestartRecord {
+	s.RestartRoles = v
+	return s
+}
+
 func (s *GetJobResponseBodyRestartRecord) SetRestartStatus(v string) *GetJobResponseBodyRestartRecord {
 	s.RestartStatus = &v
 	return s
@@ -1874,7 +1910,7 @@ type GetJobResponseBodyRestartRecordDetailErrorInfoList struct {
 	//
 	// 499
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The fault information.
+	// The error message.
 	//
 	// example:
 	//
@@ -1996,17 +2032,17 @@ func (s *GetJobResponseBodyRestartRecordDetailErrorInfoList) Validate() error {
 }
 
 type GetJobResponseBodyUserVpc struct {
-	// The default route. This parameter is valid only for general compute resources. Valid values:
+	// The default routing. This parameter is valid only for general compute resources. Valid values:
 	//
-	// eth0: Uses the default network interface controller (NIC) to access the external network through the public gateway.
+	// eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
 	//
-	// eth1: Uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+	// eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
 	//
 	// example:
 	//
 	// eth0
 	DefaultRoute *string `json:"DefaultRoute,omitempty" xml:"DefaultRoute,omitempty"`
-	// The extended CIDR blocks. Example: 192.168.0.1/24.
+	// The extended CIDR block. Example: 192.168.0.1/24.
 	ExtendedCidrs []*string `json:"ExtendedCidrs,omitempty" xml:"ExtendedCidrs,omitempty" type:"Repeated"`
 	// The ID of the user security group.
 	//

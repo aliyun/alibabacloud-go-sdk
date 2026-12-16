@@ -36,7 +36,7 @@ type iGetJobPagedLogsResponseBody interface {
 }
 
 type GetJobPagedLogsResponseBody struct {
-	// The container information associated with the node.
+	// The information about the containers that may be associated with the node.
 	ContainerInfo *ContainerInfo `json:"ContainerInfo,omitempty" xml:"ContainerInfo,omitempty"`
 	// The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
 	//
@@ -44,7 +44,7 @@ type GetJobPagedLogsResponseBody struct {
 	//
 	// pytorch,aimaster-worker
 	Containers *string `json:"Containers,omitempty" xml:"Containers,omitempty"`
-	// The end time of the current log query. The time is in UTC.
+	// The end time of the log query. The time is in UTC.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type GetJobPagedLogsResponseBody struct {
 	//
 	// dlcxxxxxx
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The offset of the last log entry in the current query.
+	// The offset of the last log entry in this query.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type GetJobPagedLogsResponseBody struct {
 	LatestLogOffset *int32 `json:"LatestLogOffset,omitempty" xml:"LatestLogOffset,omitempty"`
 	// The list of DLC job logs returned in this query.
 	Logs []*LogInfo `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
-	// The number of logs returned in the current query.
+	// The number of logs returned in this query.
 	//
 	// example:
 	//
@@ -72,13 +72,13 @@ type GetJobPagedLogsResponseBody struct {
 	MaxLines *int32 `json:"MaxLines,omitempty" xml:"MaxLines,omitempty"`
 	// The list of requested pod IDs.
 	Pods []*string `json:"Pods,omitempty" xml:"Pods,omitempty" type:"Repeated"`
-	// The request ID, which is used for diagnostics and troubleshooting.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the logs are sorted in descending order. Valid values:
+	// Specifies whether the logs are sorted in descending order. Valid values:
 	//
 	// - **true**: The logs are sorted in descending order.
 	//
@@ -94,7 +94,7 @@ type GetJobPagedLogsResponseBody struct {
 	//
 	// 2023-08-29T4:20:27Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The total number of aggregated log entries that match the current query.
+	// The total number of aggregated logs that match this query.
 	//
 	// example:
 	//

@@ -98,25 +98,25 @@ type CreateTensorboardRequest struct {
 	//
 	// dlc-20210126170216-mtl37ge7gkvdz
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The maximum running duration in minutes.
+	// The maximum running duration. Unit: minutes.
 	//
 	// example:
 	//
 	// 240
 	MaxRunningTimeMinutes *int64 `json:"MaxRunningTimeMinutes,omitempty" xml:"MaxRunningTimeMinutes,omitempty"`
-	// The memory size in GB.
+	// The memory size. Unit: GB.
 	//
 	// example:
 	//
 	// 1000
 	Memory *int64 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The extended fields of custom dataset in JSON format. Currently, the MountPath field is supported to specify the custom mount path for custom dataset.
+	// The extended fields of custom dataset in JSON format. MountPath is supported to specify a custom mount path for custom dataset.
 	//
 	// example:
 	//
 	// {"mountpath":"/root/data/"}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The priority of the job. Valid values: 1 to 9. Default value: 1.
+	// The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
 	//
 	// - 1: the lowest priority.
 	//
@@ -148,13 +148,13 @@ type CreateTensorboardRequest struct {
 	//
 	// job
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The Summary directory.
+	// The summary directory.
 	//
 	// example:
 	//
 	// /root/data/
 	SummaryPath *string `json:"SummaryPath,omitempty" xml:"SummaryPath,omitempty"`
-	// The relative path of the Summary directory.
+	// The relative path of the summary directory.
 	//
 	// example:
 	//

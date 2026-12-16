@@ -28,13 +28,13 @@ type GetPodContextLogsResponseBody struct {
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	// The list of DLC job logs returned by this query.
 	Logs []*LogInfo `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
-	// The ID of the node to which the log to be queried belongs.
+	// The ID of the task node to which the log to be queried belongs.
 	//
 	// example:
 	//
 	// dlcxxxxxx-master-0
 	PodId *string `json:"PodId,omitempty" xml:"PodId,omitempty"`
-	// The ID of the request.
+	// The ID of the request, which is used for diagnostics and troubleshooting.
 	//
 	// example:
 	//

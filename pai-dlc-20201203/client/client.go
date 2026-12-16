@@ -957,11 +957,11 @@ func (client *Client) DeleteTensorboard(TensorboardId *string, request *DeleteTe
 
 // Summary:
 //
-// Retrieves the dashboard URL of a DLC job if it exists.
+// Retrieves the dashboard URL of a DLC job, if it exists.
 //
 // Description:
 //
-// Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+// Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
 // @param request - GetDashboardRequest
 //
@@ -1012,11 +1012,11 @@ func (client *Client) GetDashboardWithOptions(jobId *string, request *GetDashboa
 
 // Summary:
 //
-// Retrieves the dashboard URL of a DLC job if it exists.
+// Retrieves the dashboard URL of a DLC job, if it exists.
 //
 // Description:
 //
-// Before using this API operation, ensure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
+// Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
 // @param request - GetDashboardRequest
 //
@@ -1361,7 +1361,7 @@ func (client *Client) GetJobPagedEvents(JobId *string, request *GetJobPagedEvent
 //
 // Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
-//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+//	Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetJobPagedLogsRequest
 //
@@ -1454,7 +1454,7 @@ func (client *Client) GetJobPagedLogsWithOptions(JobId *string, request *GetJobP
 //
 // Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC.
 //
-//	Notice: The total length of the parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.
+//	Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - GetJobPagedLogsRequest
 //
@@ -2165,7 +2165,7 @@ func (client *Client) GetPodPagedEvents(JobId *string, PodId *string, request *G
 
 // Summary:
 //
-// Retrieves a paginated segment of logs for a specified pod.
+// Retrieves paginated logs for a specified pod.
 //
 // @param request - GetPodPagedLogsRequest
 //
@@ -2252,7 +2252,7 @@ func (client *Client) GetPodPagedLogsWithOptions(JobId *string, PodId *string, r
 
 // Summary:
 //
-// Retrieves a paginated segment of logs for a specified pod.
+// Retrieves paginated logs for a specified pod.
 //
 // @param request - GetPodPagedLogsRequest
 //
