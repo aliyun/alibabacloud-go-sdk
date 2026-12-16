@@ -24,7 +24,7 @@ type CreateUserGroupResponseBody struct {
 	//
 	// 36829379-0C38-5BC0-830A-92665BF77D4F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the added user group is returned. An empty string \\"\\" is returned if the add fails.
+	// The ID of the added user group is returned. An empty string \"\" is returned if the add fails.
 	//
 	// example:
 	//

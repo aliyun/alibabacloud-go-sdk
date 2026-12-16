@@ -32,7 +32,7 @@ type UpdateUserTagMetaRequest struct {
 	//
 	// e82f6c6c0333431bad0225b2f85e****
 	TagId *string `json:"TagId,omitempty" xml:"TagId,omitempty"`
-	// The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \\, |, [, ], (, and ) symbols are allowed.
+	// The name of the tag. The maximum length is 50 characters. Only letters, digits, and the /, \, |, [, ], (, and ) symbols are allowed.
 	//
 	// This parameter is required.
 	//

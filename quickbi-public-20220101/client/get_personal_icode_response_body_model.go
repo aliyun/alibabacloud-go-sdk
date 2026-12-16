@@ -24,7 +24,7 @@ type GetPersonalICodeResponseBody struct {
 	//
 	// BCE45E6D-9304-4F94-86BB-5A772B1615FF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The AccessKey model.
+	// The AK model.
 	//
 	// example:
 	//
@@ -107,7 +107,7 @@ type GetPersonalICodeResponseBodyResult struct {
 	//
 	// asdasd
 	IcodeKey *string `json:"IcodeKey,omitempty" xml:"IcodeKey,omitempty"`
-	// The AccessKey type. Currently, only the value 1 is supported, which indicates a personal AccessKey.
+	// The AK type. Currently, only the value 1 is supported, which indicates a personal AK.
 	//
 	// example:
 	//

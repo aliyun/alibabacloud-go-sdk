@@ -18,7 +18,7 @@ type iQueryDataResponseBody interface {
 }
 
 type QueryDataResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type QueryDataResponseBody struct {
 	//
 	// example:
 	//
-	// true
+	// {}
 	Result *QueryDataResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// Indicates whether the request is successful. Valid values:
 	//
@@ -95,11 +95,11 @@ type QueryDataResponseBodyResult struct {
 	Headers []*QueryDataResponseBodyResultHeaders `json:"Headers,omitempty" xml:"Headers,omitempty" type:"Repeated"`
 	// The SQL statement of the query.
 	//
-	// > In addition to the parameter conditions of the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.
+	// > In addition to the parameter conditions passed in the current API, the filter conditions in the returned SQL statement also include the row-level and column-level permission configurations.
 	//
 	// example:
 	//
-	// SELECT COMPANY_T_1_.`area` AS D_AREA_2_, COMPANY_T_1_.`city` AS D_CITY_3_, SUM(COMPANY_T_1_.`profit_amt`) AS D_PROFIT_4_ FROM `quickbi_test`.`company_sales_record_copy` AS COMPANY_T_1_ WHERE COMPANY_T_1_.`area` LIKE \\"%test%\\" GROUP BY COMPANY_T_1_.`area`, COMPANY_T_1_.`city` HAVING SUM(COMPANY_T_1_.`order_amt`) > 1 LIMIT 0, 10
+	// SELECT COMPANY_T_1_.`area` AS D_AREA_2_, COMPANY_T_1_.`city` AS D_CITY_3_, SUM(COMPANY_T_1_.`profit_amt`) AS D_PROFIT_4_ FROM `quickbi_test`.`company_sales_record_copy` AS COMPANY_T_1_ WHERE COMPANY_T_1_.`area` LIKE \"%test%\" GROUP BY COMPANY_T_1_.`area`, COMPANY_T_1_.`city` HAVING SUM(COMPANY_T_1_.`order_amt`) > 1 LIMIT 0, 10
 	Sql *string `json:"Sql,omitempty" xml:"Sql,omitempty"`
 	// The returned query results.
 	//
@@ -180,31 +180,31 @@ func (s *QueryDataResponseBodyResult) Validate() error {
 type QueryDataResponseBodyResultHeaders struct {
 	// The aggregation operator. This field is available only for measure fields, such as SUM, AVG, and MAX. Valid values:
 	//
-	// - SUM: Sum.
+	// - SUM: sum
 	//
-	// - MAX: Maximum value.
+	// - MAX: maximum value
 	//
-	// - MIN: Minimum value.
+	// - MIN: minimum value
 	//
-	// - AVG: Average value.
+	// - AVG: average value
 	//
-	// - COUNT: Count.
+	// - COUNT: count
 	//
-	// - COUNTD: Deduplicate count.
+	// - COUNTD: deduplicate count
 	//
-	// - STDDEV_POP: Population standard deviation.
+	// - STDDEV_POP: population standard deviation
 	//
-	// - STDDEV_SAMP: Sample standard deviation.
+	// - STDDEV_SAMP: sample standard deviation
 	//
-	// - VAR_POP: Population variance.
+	// - VAR_POP: population variance
 	//
-	// - VAR_SAMP: Sample variance.
+	// - VAR_SAMP: sample variance
 	//
 	// example:
 	//
 	// SUM
 	Aggregator *string `json:"Aggregator,omitempty" xml:"Aggregator,omitempty"`
-	// The name of the field, which corresponds to the field name in the physical table.
+	// The field name, which corresponds to the field name in the physical table.
 	//
 	// example:
 	//
@@ -212,31 +212,31 @@ type QueryDataResponseBodyResultHeaders struct {
 	Column *string `json:"Column,omitempty" xml:"Column,omitempty"`
 	// The data type of the field. Valid values:
 	//
-	// - number: Numeric.
+	// - number: numeric
 	//
-	// - string: String.
+	// - string: string
 	//
-	// - date: Date.
+	// - date: date
 	//
-	// - time: Time.
+	// - time: time
 	//
-	// - datetime: Date and time.
+	// - datetime: date and time
 	//
 	// example:
 	//
 	// string
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The granularity of the dimension field. This field is returned only when the requested field is a date dimension or a geographic dimension. Valid values:
+	// The granularity of the dimension field. This field is returned only when the requested field is a date dimension or geographic dimension field. Valid values:
 	//
 	// - Date granularity: yearRegion (year), monthRegion (month), weekRegion (week), dayRegion (day), hourRegion (hour), minRegion (minute), and secRegion (second).
 	//
-	// - Geographic granularity: COUNTRY (country), PROVINCE (province), CITY (city), XIAN (district/county), and REGION (region).
+	// - Geographic granularity: COUNTRY (country level), PROVINCE (province level), CITY (city level), XIAN (district/county level), and REGION (region level).
 	//
 	// example:
 	//
 	// REGION
 	Granularity *string `json:"Granularity,omitempty" xml:"Granularity,omitempty"`
-	// The alias of the field, which is the key of the map data row in the values result parameter.
+	// The alias of the field. It is used as the key of the map data row in the Values parameter.
 	//
 	// example:
 	//
@@ -251,11 +251,11 @@ type QueryDataResponseBodyResultHeaders struct {
 	//
 	// area
 	OriginalColumn *string `json:"OriginalColumn,omitempty" xml:"OriginalColumn,omitempty"`
-	// The type of the field, which is used to distinguish whether the field is a dimension or a measure. Valid values:
+	// The field type, which is used to distinguish whether the field is a dimension or a measure. Valid values:
 	//
-	// - Dimension: Dimension.
+	// - Dimension: dimension
 	//
-	// - Measure: Measure.
+	// - Measure: measure
 	//
 	// example:
 	//
@@ -386,7 +386,7 @@ type QueryDataResponseBodyResultValuesV2RowValue struct {
 	//
 	// 0
 	R *string `json:"R,omitempty" xml:"R,omitempty"`
-	// The display value.
+	// The displayed value.
 	//
 	// example:
 	//

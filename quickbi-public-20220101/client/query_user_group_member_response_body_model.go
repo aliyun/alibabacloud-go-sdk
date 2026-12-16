@@ -107,7 +107,7 @@ type QueryUserGroupMemberResponseBodyResult struct {
 	//
 	// example:
 	//
-	// Xiao Liu\\"s test user group
+	// Xiao Liu\"s test user group
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The ID of the parent user group.
 	//

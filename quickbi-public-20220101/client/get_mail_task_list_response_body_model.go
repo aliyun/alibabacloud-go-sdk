@@ -18,17 +18,17 @@ type iGetMailTaskListResponseBody interface {
 }
 
 type GetMailTaskListResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 0c52************8e1952a3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The paging information for the tracking tasks.
+	// The pagination information of the subscription tasks.
 	Result *GetMailTaskListResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// Indicates whether the request was successful. Valid values:
+	// Specifies whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request succeeded.
 	//
 	// - false: The request failed.
 	//
@@ -83,13 +83,13 @@ func (s *GetMailTaskListResponseBody) Validate() error {
 }
 
 type GetMailTaskListResponseBodyResult struct {
-	// An array of tracking task models.
+	// The array of subscription task information models.
 	Data []*GetMailTaskListResponseBodyResultData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The next page number. A value of null or 0 indicates that there is no next page.
+	// The next page number. A value of NULL or 0 indicates that there is no next page.
 	//
 	// example:
 	//
-	// 0
+	// 1
 	Next *int32 `json:"Next,omitempty" xml:"Next,omitempty"`
 	// The page number.
 	//
@@ -97,17 +97,17 @@ type GetMailTaskListResponseBodyResult struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of entries per page that was set for the request.
+	// The number of entries per page specified in the request.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The previous page number. A value of null or 0 indicates that there is no previous page.
+	// The previous page number. A value of NULL or 0 indicates that there is no previous page.
 	//
 	// example:
 	//
-	// 0
+	// 1
 	Pre *int32 `json:"Pre,omitempty" xml:"Pre,omitempty"`
 	// The total number of entries.
 	//
@@ -220,13 +220,13 @@ type GetMailTaskListResponseBodyResultData struct {
 	//
 	// asag****2423
 	BizOwnerUserId *string `json:"BizOwnerUserId,omitempty" xml:"BizOwnerUserId,omitempty"`
-	// The mail ID of the tracking task.
+	// The mail ID of the subscription task.
 	//
 	// example:
 	//
 	// 2342526
 	MailId *string `json:"MailId,omitempty" xml:"MailId,omitempty"`
-	// Indicates whether the task is paused.
+	// Specifies whether the task is paused. Valid values:
 	//
 	// - true: The task is paused.
 	//
@@ -236,7 +236,7 @@ type GetMailTaskListResponseBodyResultData struct {
 	//
 	// true
 	Paused *bool `json:"Paused,omitempty" xml:"Paused,omitempty"`
-	// The name of the tracking task.
+	// The name of the subscription task.
 	//
 	// example:
 	//

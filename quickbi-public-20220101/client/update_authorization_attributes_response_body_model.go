@@ -24,17 +24,17 @@ type UpdateAuthorizationAttributesResponseBody struct {
 	//
 	// 0c52dbfa-85de-41e8-9dab-43af8e1952a3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The execution result of the operation. Valid values:
+	// The execution result of the API operation. Valid values:
 	//
-	// - true: Successful.
+	// - true: The execution succeeded.
 	//
-	// - false: Failed.
+	// - false: The execution failed.
 	//
 	// example:
 	//
 	// true
 	Result *bool `json:"Result,omitempty" xml:"Result,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

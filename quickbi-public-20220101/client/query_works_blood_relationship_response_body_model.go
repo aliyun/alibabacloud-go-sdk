@@ -260,7 +260,7 @@ type QueryWorksBloodRelationshipResponseBodyResultQueryParams struct {
 	//
 	// example:
 	//
-	// BI_DATEADD([Time], 100, \\"day\\")
+	// BI_DATEADD([Time], 100, \"day\")
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// Indicates whether the field is a measure. Valid values:
 	//

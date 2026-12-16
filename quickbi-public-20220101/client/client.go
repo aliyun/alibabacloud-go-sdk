@@ -1899,7 +1899,7 @@ func (client *Client) CreateTicket(request *CreateTicketRequest) (_result *Creat
 
 // Summary:
 //
-// Generates an AIPro Super Box embedding ticket.
+// Generates an embedding ticket for the AIPro Super Box.
 //
 // @param request - CreateTicket4AiProRequest
 //
@@ -1971,7 +1971,7 @@ func (client *Client) CreateTicket4AiProWithOptions(request *CreateTicket4AiProR
 
 // Summary:
 //
-// Generates an AIPro Super Box embedding ticket.
+// Generates an embedding ticket for the AIPro Super Box.
 //
 // @param request - CreateTicket4AiProRequest
 //
@@ -3237,7 +3237,7 @@ func (client *Client) GetDataSourceConnectionInfo(request *GetDataSourceConnecti
 
 // Summary:
 //
-// Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+// Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
 //
 // @param request - GetMailTaskListRequest
 //
@@ -3293,7 +3293,7 @@ func (client *Client) GetMailTaskListWithOptions(request *GetMailTaskListRequest
 
 // Summary:
 //
-// Retrieves a list of tracking tasks. Note: If the caller\\"s AccessKey (AK) does not have permission to view tracking tasks of other users, this operation returns only the tasks that the caller is authorized to access.
+// Retrieves a list of subscription tasks. Note: If the AccessKey of the caller does not have the permissions to view the subscription tasks of other users, only the tasks that the caller has permissions to view are returned.
 //
 // @param request - GetMailTaskListRequest
 //
@@ -3645,7 +3645,7 @@ func (client *Client) IpWhiteListConfig(request *IpWhiteListConfigRequest) (_res
 
 // Summary:
 //
-// Retrieves acceleration engine task information from the management page of a workspace.
+// Retrieves task information from the acceleration engine management page in a workspace.
 //
 // @param request - ListAccelerationOfWorkspaceRequest
 //
@@ -3705,7 +3705,7 @@ func (client *Client) ListAccelerationOfWorkspaceWithOptions(request *ListAccele
 
 // Summary:
 //
-// Retrieves acceleration engine task information from the management page of a workspace.
+// Retrieves task information from the acceleration engine management page in a workspace.
 //
 // @param request - ListAccelerationOfWorkspaceRequest
 //
@@ -6111,21 +6111,21 @@ func (client *Client) QueryDashboardNl2sql(request *QueryDashboardNl2sqlRequest)
 
 // Summary:
 //
-// Calls an API created in Data Service.
+// Calls an API that is created in Data Service.
 //
 // Description:
 //
 // ### Before you begin
 //
-// You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+// You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
 //
 // ### Limits
 //
 //   - The Data Service feature is available only to Professional Edition users.
 //
-//   - For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
+//   - For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
 //
-//   - If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+//   - If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
 //
 // @param request - QueryDataRequest
 //
@@ -6181,21 +6181,21 @@ func (client *Client) QueryDataWithOptions(request *QueryDataRequest, runtime *d
 
 // Summary:
 //
-// Calls an API created in Data Service.
+// Calls an API that is created in Data Service.
 //
 // Description:
 //
 // ### Before you begin
 //
-// You must first create an API in the Data Service of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
+// You must first create a Data Service API by using the Data Service feature of Quick BI. For more information, see [Data Service](https://help.aliyun.com/document_detail/144980.html).
 //
 // ### Limits
 //
 //   - The Data Service feature is available only to Professional Edition users.
 //
-//   - For Data Service API calls, the timeout period is 60 seconds, and the queries per second (QPS) limit for a single API is 10.
+//   - For Data Service API calls, the API timeout period is 60s, and the queries per second (QPS) limit for a single API is 10.
 //
-//   - If row-level permissions are enabled for the dataset referenced by a Data Service API, the row-level access policy also intercepts the request when you make the API call.
+//   - If row-level permissions are enabled for the dataset referenced by a Data Service API, API calls are also intercepted by the row-level access policy.
 //
 // @param request - QueryDataRequest
 //
@@ -7710,6 +7710,80 @@ func (client *Client) QueryUserByMobileAccount(request *QueryUserByMobileAccount
 
 // Summary:
 //
+// Queries the credit usage of users.
+//
+// @param request - QueryUserCreditUsageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryUserCreditUsageResponse
+func (client *Client) QueryUserCreditUsageWithOptions(request *QueryUserCreditUsageRequest, runtime *dara.RuntimeOptions) (_result *QueryUserCreditUsageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNum) {
+		query["PageNum"] = request.PageNum
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.UserGroupIds) {
+		query["UserGroupIds"] = request.UserGroupIds
+	}
+
+	if !dara.IsNil(request.UserIds) {
+		query["UserIds"] = request.UserIds
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryUserCreditUsage"),
+		Version:     dara.String("2022-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryUserCreditUsageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the credit usage of users.
+//
+// @param request - QueryUserCreditUsageRequest
+//
+// @return QueryUserCreditUsageResponse
+func (client *Client) QueryUserCreditUsage(request *QueryUserCreditUsageRequest) (_result *QueryUserCreditUsageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &QueryUserCreditUsageResponse{}
+	_body, _err := client.QueryUserCreditUsageWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // You can this operation to obtain information about child user groups under a specified parent user group.
 //
 // @param request - QueryUserGroupListByParentIdRequest
@@ -8967,6 +9041,76 @@ func (client *Client) SetDataLevelPermissionWhiteList(request *SetDataLevelPermi
 
 // Summary:
 //
+// Sets the credit limit for users.
+//
+// @param request - SetUserCreditLimitRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetUserCreditLimitResponse
+func (client *Client) SetUserCreditLimitWithOptions(request *SetUserCreditLimitRequest, runtime *dara.RuntimeOptions) (_result *SetUserCreditLimitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CreditLimit) {
+		query["CreditLimit"] = request.CreditLimit
+	}
+
+	if !dara.IsNil(request.UserGroupIds) {
+		query["UserGroupIds"] = request.UserGroupIds
+	}
+
+	if !dara.IsNil(request.UserIds) {
+		query["UserIds"] = request.UserIds
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetUserCreditLimit"),
+		Version:     dara.String("2022-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetUserCreditLimitResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the credit limit for users.
+//
+// @param request - SetUserCreditLimitRequest
+//
+// @return SetUserCreditLimitResponse
+func (client *Client) SetUserCreditLimit(request *SetUserCreditLimitRequest) (_result *SetUserCreditLimitResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &SetUserCreditLimitResponse{}
+	_body, _err := client.SetUserCreditLimitWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // # Synchronize the question count permissions of a specified user to other users
 //
 // @param request - SmartqAuthTransferRequest
@@ -9271,7 +9415,7 @@ func (client *Client) TransferUsergroup(request *TransferUsergroupRequest) (_res
 
 // Summary:
 //
-// Modifies the permission attributes of resource collaborative authorization.
+// Modifies the permission attributes of collaborative resource authorization.
 //
 // @param request - UpdateAuthorizationAttributesRequest
 //
@@ -9327,7 +9471,7 @@ func (client *Client) UpdateAuthorizationAttributesWithOptions(request *UpdateAu
 
 // Summary:
 //
-// Modifies the permission attributes of resource collaborative authorization.
+// Modifies the permission attributes of collaborative resource authorization.
 //
 // @param request - UpdateAuthorizationAttributesRequest
 //

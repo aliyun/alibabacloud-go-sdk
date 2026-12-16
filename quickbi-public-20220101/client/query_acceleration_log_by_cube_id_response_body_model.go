@@ -24,17 +24,17 @@ type QueryAccelerationLogByCubeIdResponseBody struct {
 	//
 	// D8749D********80FF3B4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The execution result of the operation. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - true: The execution succeeded.
+	// - true: The operation is successful.
 	//
-	// - false: The execution failed.
+	// - false: The operation fails.
 	Result *QueryAccelerationLogByCubeIdResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request succeeded.
+	// - true: The request is successful.
 	//
-	// - false: The request failed.
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -89,11 +89,11 @@ func (s *QueryAccelerationLogByCubeIdResponseBody) Validate() error {
 type QueryAccelerationLogByCubeIdResponseBodyResult struct {
 	// The array of acceleration task logs.
 	Data []*QueryAccelerationLogByCubeIdResponseBodyResultData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The next page. A value of NULL or 0 indicates that no next page exists.
+	// The next page. A value of NULL or 0 indicates that there is no next page.
 	//
 	// example:
 	//
-	// null
+	// 1
 	Next *int32 `json:"Next,omitempty" xml:"Next,omitempty"`
 	// The page number.
 	//
@@ -107,11 +107,11 @@ type QueryAccelerationLogByCubeIdResponseBodyResult struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The previous page. A value of NULL or 0 indicates that no previous page exists.
+	// The previous page. A value of NULL or 0 indicates that there is no previous page.
 	//
 	// example:
 	//
-	// null
+	// 1
 	Pre *int32 `json:"Pre,omitempty" xml:"Pre,omitempty"`
 	// The total number of entries.
 	//
@@ -212,7 +212,7 @@ func (s *QueryAccelerationLogByCubeIdResponseBodyResult) Validate() error {
 }
 
 type QueryAccelerationLogByCubeIdResponseBodyResultData struct {
-	// The duration. Unit: seconds.
+	// The duration, in seconds.
 	//
 	// example:
 	//
@@ -236,7 +236,7 @@ type QueryAccelerationLogByCubeIdResponseBodyResultData struct {
 	//
 	// - 1: running
 	//
-	// - 2: succeeded
+	// - 2: completed
 	//
 	// - 3: failed
 	//
@@ -248,7 +248,7 @@ type QueryAccelerationLogByCubeIdResponseBodyResultData struct {
 	//
 	// 0
 	JobStatus *string `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
-	// The task start time. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
+	// The start time of the task. Format: yyyy/MM/dd HH:mm:ss. Time zone: UTC+8.
 	//
 	// example:
 	//

@@ -89,7 +89,7 @@ type ListDataSourceResponseBodyResult struct {
 	//
 	// 281*****-485******-8
 	CreatorId *string `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
-	// Owner\\"s nickname.
+	// Owner\"s nickname.
 	//
 	// example:
 	//

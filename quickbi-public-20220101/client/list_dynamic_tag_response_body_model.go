@@ -129,7 +129,7 @@ type ListDynamicTagResponseBodyResult struct {
 	//
 	// example:
 	//
-	// testTable02\\"\\"
+	// testTable02\"\"
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
 }
 

@@ -26,7 +26,7 @@ type iCreateTicket4CopilotRequest interface {
 type CreateTicket4CopilotRequest struct {
 	// The name of the user account.
 	//
-	// 	Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\\"s identity.
+	// 	Notice: Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\"s identity.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type CreateTicket4CopilotRequest struct {
 	//
 	// - Maximum: 99,999.
 	//
-	// Each access decrements the ticket\\"s usage count by one.
+	// Each access decrements the ticket\"s usage count by one.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type CreateTicket4CopilotRequest struct {
 	//
 	// 	Notice:
 	//
-	// Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\\"s identity.
+	// Note: Specify either UserId or AccountName. If you leave both parameters empty, the ticket is bound to the API caller by default. Access is then granted based on the caller\"s identity.
 	//
 	// example:
 	//

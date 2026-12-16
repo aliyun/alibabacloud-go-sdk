@@ -76,7 +76,7 @@ type UpdateDataSourceRequest struct {
 	//
 	//     "config":  {
 	//
-	//         "initialSql": "Set timezone = \\"-10\\""
+	//         "initialSql": "Set timezone = \"-10\""
 	//
 	//     }
 	//

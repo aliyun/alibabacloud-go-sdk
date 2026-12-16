@@ -50,7 +50,7 @@ type SetDataLevelPermissionRuleConfigResponseBody struct {
 	//
 	//         },
 	//
-	//         "ruleContentJson": "{\\"pathId\\":[\\"264b7a970b\\"]}",
+	//         "ruleContentJson": "{\"pathId\":[\"264b7a970b\"]}",
 	//
 	//         "ruleContentType": "COLUMN_FORBID"
 	//

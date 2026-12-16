@@ -24,15 +24,15 @@ type UpdateAuthorizationAttributesRequest struct {
 	//
 	// - 0: Private.
 	//
-	// - 11: All workspace members except guests. For data forms, datasets, and data sources, this value indicates all workspace developers.
+	// - 11: All workspace members except visitors. For data entry, datasets, and data sources, this value indicates all workspace developers.
 	//
-	// - 12: Specified members. For data forms, datasets, and data sources, this value indicates specified developers.
+	// - 12: Specified members. For data entry, datasets, and data sources, this value indicates specified developers.
 	//
 	// example:
 	//
 	// 0
 	EditPermissionType *int32 `json:"EditPermissionType,omitempty" xml:"EditPermissionType,omitempty"`
-	// The ID of the resource to modify.
+	// The ID of the resource to be modified.
 	//
 	// This parameter is required.
 	//
@@ -42,21 +42,21 @@ type UpdateAuthorizationAttributesRequest struct {
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - dashboard: dashboard.
+	// - dashboard: Dashboard.
 	//
-	// - screen: data visualization.
+	// - screen: Data screen.
 	//
-	// - report: workbook.
+	// - report: Workbook.
 	//
-	// - ANALYSIS: ad hoc analysis.
+	// - ANALYSIS: Ad hoc analysis.
 	//
-	// - dashboardOfflineQuery: self-service data retrieval.
+	// - dashboardOfflineQuery: Self-service data retrieval.
 	//
-	// - dataForm: data form.
+	// - dataForm: Data entry.
 	//
-	// - cube: dataset.
+	// - cube: Dataset.
 	//
-	// - datasource: data source.
+	// - datasource: Data source.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type UpdateAuthorizationAttributesRequest struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The usage permission type for datasets and data sources. Valid values:
 	//
-	// - 1: All workspace members except guests.
+	// - 1: All workspace members except visitors.
 	//
 	// - 2: Specified members.
 	//

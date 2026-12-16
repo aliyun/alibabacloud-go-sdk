@@ -95,7 +95,7 @@ type QuerySmartqPermissionByCubeIdResponseBodyResult struct {
 	//
 	// test
 	CubeName *string `json:"CubeName,omitempty" xml:"CubeName,omitempty"`
-	// Indicates whether the current user has permissions for Smart Q\\&A.
+	// Indicates whether the current user has permissions for Smart Q\&A.
 	HasPerssion *bool `json:"HasPerssion,omitempty" xml:"HasPerssion,omitempty"`
 }
 

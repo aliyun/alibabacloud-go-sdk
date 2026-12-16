@@ -32,9 +32,9 @@ type CreateTicket4AiProResponseBody struct {
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: Successful.
+	// - true: The request is successful.
 	//
-	// - false: Failed.
+	// - false: The request fails.
 	//
 	// example:
 	//

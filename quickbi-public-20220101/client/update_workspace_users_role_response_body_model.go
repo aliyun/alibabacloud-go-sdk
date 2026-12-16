@@ -28,9 +28,9 @@ type UpdateWorkspaceUsersRoleResponseBody struct {
 	Result *UpdateWorkspaceUsersRoleResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request is successful. Some members may be updated successfully while others fail. For the failure reasons, refer to FailureDetail in the response.
+	// - true: The request is successful. Some members may be updated successfully while others fail. For the cause of failure, refer to FailureDetail in the response.
 	//
-	// - false: The request fails and no data is persisted.
+	// - false: The request fails. No data is persisted.
 	//
 	// example:
 	//
@@ -83,21 +83,25 @@ func (s *UpdateWorkspaceUsersRoleResponseBody) Validate() error {
 }
 
 type UpdateWorkspaceUsersRoleResponseBodyResult struct {
-	// The number of users whose roles failed to be updated.
+	// The number of users whose role updates failed.
 	//
 	// example:
 	//
-	// 0
+	// 1
 	Failure *int32 `json:"Failure,omitempty" xml:"Failure,omitempty"`
-	// The reasons for the update failures.
+	// The cause of the update failure.
+	//
+	// example:
+	//
+	// {"notExsistUserIds" : "AE0150010004: The user is not a member of the group workspace."}
 	FailureDetail map[string]interface{} `json:"FailureDetail,omitempty" xml:"FailureDetail,omitempty"`
-	// The number of users whose roles were successfully updated.
+	// The number of users whose role updates succeeded.
 	//
 	// example:
 	//
 	// 2
 	Success *int32 `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of users to be updated.
+	// The total number of users whose roles are updated.
 	//
 	// example:
 	//

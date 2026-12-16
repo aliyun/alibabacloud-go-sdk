@@ -36,7 +36,7 @@ type CreateUserGroupRequest struct {
 	//
 	// 	- Format verification: Maximum length 255
 	//
-	// 	- Special format verification: Chinese and English digits_ \\ / | () ] [
+	// 	- Special format verification: Chinese and English digits_ \ / | () ] [
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type CreateUserGroupRequest struct {
 	//
 	// 	- Format verification: Maximum length 255
 	//
-	// 	- Special format verification: Chinese and English digits_ \\ / | () ] [
+	// 	- Special format verification: Chinese and English digits_ \ / | () ] [
 	//
 	// This parameter is required.
 	//

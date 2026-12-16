@@ -22,7 +22,7 @@ type iListWorkspaceRoleUsersRequest interface {
 }
 
 type ListWorkspaceRoleUsersRequest struct {
-	// Keyword for the user\\"s nickname.
+	// Keyword for the user\"s nickname.
 	//
 	// example:
 	//

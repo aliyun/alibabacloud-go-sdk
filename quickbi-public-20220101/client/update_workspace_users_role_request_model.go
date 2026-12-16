@@ -18,15 +18,15 @@ type iUpdateWorkspaceUsersRoleRequest interface {
 }
 
 type UpdateWorkspaceUsersRoleRequest struct {
-	// The ID of the preset workspace role. Existing roles are overwritten. Valid values:
+	// The ID of the preset workspace role. This operation will overwrite existing roles. Valid values:
 	//
-	// - 25: workspace administrator
+	// - 25: Storage management administrator
 	//
-	// - 26: workspace developer
+	// - 26: Workspace developer
 	//
-	// - 27: workspace analyst
+	// - 27: Storage analysis analyst
 	//
-	// - 30: workspace viewer
+	// - 30: Workspace viewer
 	//
 	// This parameter is required.
 	//
@@ -34,9 +34,9 @@ type UpdateWorkspaceUsersRoleRequest struct {
 	//
 	// 25
 	RoleId *int64 `json:"RoleId,omitempty" xml:"RoleId,omitempty"`
-	// The user IDs. The IDs are Quick BI user IDs, not Alibaba Cloud UIDs.
+	// The user IDs. These are Quick BI user IDs, not Alibaba Cloud UIDs.
 	//
-	// - You can specify multiple user IDs separated by commas (,).
+	// - You can specify multiple user IDs. Separate multiple user IDs with commas (,).
 	//
 	// This parameter is required.
 	//

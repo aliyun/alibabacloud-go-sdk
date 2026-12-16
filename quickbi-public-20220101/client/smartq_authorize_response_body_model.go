@@ -93,7 +93,7 @@ type SmartqAuthorizeResponseBodyResult struct {
 	//
 	// INVALID_FILE_FORMAT
 	DetailMessage *string `json:"DetailMessage,omitempty" xml:"DetailMessage,omitempty"`
-	// The Q\\&A resource ID.
+	// The Q\&A resource ID.
 	//
 	// example:
 	//

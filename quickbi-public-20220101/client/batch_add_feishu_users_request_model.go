@@ -26,7 +26,7 @@ type BatchAddFeishuUsersRequest struct {
 	//
 	// example:
 	//
-	// {"ad****fd": "test", "82****5a": "t\\"t"}"
+	// {"ad****fd": "test", "82****5a": "t\"t"}"
 	FeishuUsers *string `json:"FeishuUsers,omitempty" xml:"FeishuUsers,omitempty"`
 	// Specifies whether the user is an administrator. Valid values:
 	//

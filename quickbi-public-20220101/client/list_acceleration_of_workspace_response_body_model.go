@@ -26,9 +26,9 @@ type ListAccelerationOfWorkspaceResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The acceleration task information model.
 	Result *ListAccelerationOfWorkspaceResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The request succeeded.
 	//
 	// - false: The request failed.
 	//
@@ -85,11 +85,11 @@ func (s *ListAccelerationOfWorkspaceResponseBody) Validate() error {
 type ListAccelerationOfWorkspaceResponseBodyResult struct {
 	// The array of acceleration task information.
 	Data []*ListAccelerationOfWorkspaceResponseBodyResultData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The next page number. A value of NULL or 0 indicates that there is no next page.
+	// The next page number. A value of NULL or 0 indicates that no next page exists.
 	//
 	// example:
 	//
-	// null
+	// 1
 	Next *int32 `json:"Next,omitempty" xml:"Next,omitempty"`
 	// The page number.
 	//
@@ -97,19 +97,19 @@ type ListAccelerationOfWorkspaceResponseBodyResult struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of rows per page specified in the request.
+	// The number of entries per page specified in the request.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The previous page number. A value of NULL or 0 indicates that there is no previous page.
+	// The previous page number. A value of NULL or 0 indicates that no previous page exists.
 	//
 	// example:
 	//
-	// 0
+	// 1
 	Pre *int32 `json:"Pre,omitempty" xml:"Pre,omitempty"`
-	// The total number of rows.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -226,7 +226,7 @@ type ListAccelerationOfWorkspaceResponseBodyResultData struct {
 	//
 	// test
 	CubeName *string `json:"CubeName,omitempty" xml:"CubeName,omitempty"`
-	// The time when acceleration was enabled, in the format of YYYYMMDD HH:mm:ss.
+	// The time when acceleration was enabled in the YYYYMMDD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -244,13 +244,13 @@ type ListAccelerationOfWorkspaceResponseBodyResultData struct {
 	//
 	// b30b74**********b3b
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The status. Valid values:
+	// The task status. Valid values:
 	//
 	// - 0: pending
 	//
 	// - 1: running
 	//
-	// - 2: completed
+	// - 2: succeeded
 	//
 	// - 3: failed
 	//
@@ -262,7 +262,7 @@ type ListAccelerationOfWorkspaceResponseBodyResultData struct {
 	//
 	// 0
 	JobStatus *int32 `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
-	// The last modification time, in the format of YYYYMMDD HH:mm:ss.
+	// The last update time in the YYYYMMDD HH:mm:ss format.
 	//
 	// example:
 	//
