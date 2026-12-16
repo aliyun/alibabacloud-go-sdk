@@ -22,11 +22,32 @@ type iDeleteAppDatabaseRecordResponseBody interface {
 }
 
 type DeleteAppDatabaseRecordResponseBody struct {
-	Code      *string                                  `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      *DeleteAppDatabaseRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message   *string                                  `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                                    `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The error code returned when the request fails.
+	//
+	// example:
+	//
+	// SITE_ACCESS_DENIED
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The result of soft deleting the site content record.
+	Data *DeleteAppDatabaseRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error message returned when the request fails.
+	//
+	// example:
+	//
+	// No permission to access the target site
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The unique identifier of the request, which can be used for troubleshooting.
+	//
+	// example:
+	//
+	// 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s DeleteAppDatabaseRecordResponseBody) String() string {
@@ -92,11 +113,36 @@ func (s *DeleteAppDatabaseRecordResponseBody) Validate() error {
 }
 
 type DeleteAppDatabaseRecordResponseBodyData struct {
-	AlreadyDeleted *bool   `json:"AlreadyDeleted,omitempty" xml:"AlreadyDeleted,omitempty"`
-	Deleted        *bool   `json:"Deleted,omitempty" xml:"Deleted,omitempty"`
-	DeletedAt      *string `json:"DeletedAt,omitempty" xml:"DeletedAt,omitempty"`
-	Id             *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	Revision       *int64  `json:"Revision,omitempty" xml:"Revision,omitempty"`
+	// Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.
+	//
+	// example:
+	//
+	// false
+	AlreadyDeleted *bool `json:"AlreadyDeleted,omitempty" xml:"AlreadyDeleted,omitempty"`
+	// Indicates whether a soft delete was performed in this request.
+	//
+	// example:
+	//
+	// true
+	Deleted *bool `json:"Deleted,omitempty" xml:"Deleted,omitempty"`
+	// The time when the record was first soft deleted.
+	//
+	// example:
+	//
+	// 2026-12-15T08:30:20Z
+	DeletedAt *string `json:"DeletedAt,omitempty" xml:"DeletedAt,omitempty"`
+	// The UUID of the processed record.
+	//
+	// example:
+	//
+	// c45ac3e8-e885-4b8f-91c9-b5b9a3103c21
+	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The record version number after the operation is completed, which can be used for the next version check.
+	//
+	// example:
+	//
+	// 3
+	Revision *int64 `json:"Revision,omitempty" xml:"Revision,omitempty"`
 }
 
 func (s DeleteAppDatabaseRecordResponseBodyData) String() string {

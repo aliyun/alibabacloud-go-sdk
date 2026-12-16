@@ -76,7 +76,7 @@ func (client *Client) AddAppLoginMethodWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// 站点内容聚合
+// Aggregates site content.
 //
 // @param tmpReq - AggregateAppDatabaseRecordsRequest
 //
@@ -1284,7 +1284,7 @@ func (client *Client) CreateAppChatWithContext(ctx context.Context, request *Cre
 
 // Summary:
 //
-// 站点内容创建
+// Creates a site content record.
 //
 // @param tmpReq - CreateAppDatabaseRecordRequest
 //
@@ -1806,7 +1806,7 @@ func (client *Client) CreateAppTokenServiceWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+// Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
 //
 // @param request - CreateDesignLoginTicketForPartnerRequest
 //
@@ -1862,11 +1862,11 @@ func (client *Client) CreateDesignLoginTicketForPartnerWithContext(ctx context.C
 
 // Summary:
 //
-// Generates and distributes channel drafts.
+// Generates channel drafts for distribution.
 //
 // Description:
 //
-// Generates and distributes channel drafts.
+// Generates channel drafts for distribution.
 //
 // @param tmpReq - CreateDistributionRequest
 //
@@ -1893,6 +1893,10 @@ func (client *Client) CreateDistributionWithContext(ctx context.Context, tmpReq 
 
 	if !dara.IsNil(request.ChannelsShrink) {
 		query["Channels"] = request.ChannelsShrink
+	}
+
+	if !dara.IsNil(request.WebsiteId) {
+		query["WebsiteId"] = request.WebsiteId
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2252,7 +2256,7 @@ func (client *Client) CreateRbacRoleWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// 站点内容软删
+// Soft deletes a site content record.
 //
 // @param request - DeleteAppDatabaseRecordRequest
 //
@@ -3238,6 +3242,54 @@ func (client *Client) ExportRbacConfigWithContext(ctx context.Context, request *
 		BodyType:    dara.String("json"),
 	}
 	_result = &ExportRbacConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+//
+// @param request - GenerateAppInstanceShareUrlForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GenerateAppInstanceShareUrlForPartnerResponse
+func (client *Client) GenerateAppInstanceShareUrlForPartnerWithContext(ctx context.Context, request *GenerateAppInstanceShareUrlForPartnerRequest, runtime *dara.RuntimeOptions) (_result *GenerateAppInstanceShareUrlForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.PublishOrderId) {
+		query["PublishOrderId"] = request.PublishOrderId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GenerateAppInstanceShareUrlForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GenerateAppInstanceShareUrlForPartnerResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -4430,7 +4482,7 @@ func (client *Client) GetAppSeoTrendsWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
 //
 // @param request - GetAppServiceForPartnerRequest
 //
@@ -4734,7 +4786,7 @@ func (client *Client) GetAppTemplateWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Queries the website requirement analysis details.
+// Queries the details of website requirement analysis.
 //
 // @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
 //
@@ -4978,11 +5030,11 @@ func (client *Client) GetIcpFilingInfoForPartnerWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+// Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
 //
 // Description:
 //
-// This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+// This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
 //
 // @param request - GetImageGenerationTaskForPartnerRequest
 //
@@ -8428,7 +8480,7 @@ func (client *Client) PushResourceMeasureWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// 站点内容查询
+// Queries site content records.
 //
 // @param tmpReq - QueryAppDatabaseRecordsRequest
 //
@@ -10115,11 +10167,11 @@ func (client *Client) ReportGenerationTargetWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retries a publish operation.
+// Retries publishing.
 //
 // Description:
 //
-// Retries a publish operation.
+// Retries publishing.
 //
 // @param request - RetryChannelPublishRequest
 //
@@ -11069,11 +11121,11 @@ func (client *Client) SubmitAppSeoIndexWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+// Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
 //
 // Description:
 //
-// This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+// This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
 //
 // @param request - SubmitImageGenerationTaskForPartnerRequest
 //

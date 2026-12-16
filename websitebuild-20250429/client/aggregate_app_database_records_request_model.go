@@ -30,15 +30,48 @@ type iAggregateAppDatabaseRecordsRequest interface {
 }
 
 type AggregateAppDatabaseRecordsRequest struct {
-	BizId          *string                  `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	DistinctField  *string                  `json:"DistinctField,omitempty" xml:"DistinctField,omitempty"`
-	Filters        []map[string]interface{} `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
-	GroupBy        []*string                `json:"GroupBy,omitempty" xml:"GroupBy,omitempty" type:"Repeated"`
-	IncludeDeleted *bool                    `json:"IncludeDeleted,omitempty" xml:"IncludeDeleted,omitempty"`
-	Limit          *int32                   `json:"Limit,omitempty" xml:"Limit,omitempty"`
-	Metrics        []map[string]interface{} `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
-	Mode           *string                  `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	Table          *string                  `json:"Table,omitempty" xml:"Table,omitempty"`
+	// The business ID of the target site. Specify a site that the current account has permissions to manage and for which standard CMS has been initialized.
+	//
+	// example:
+	//
+	// WS20261215090000000001
+	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
+	// The name of the field used to query distinct values. This parameter applies only to the distinct_values mode.
+	//
+	// example:
+	//
+	// status
+	DistinctField *string `json:"DistinctField,omitempty" xml:"DistinctField,omitempty"`
+	// The list of filter conditions. Each condition specifies the Field, Op, and Value parameters.
+	Filters []map[string]interface{} `json:"Filters,omitempty" xml:"Filters,omitempty" type:"Repeated"`
+	// The list of grouping fields. You can specify up to two fields. This parameter is used only in group_agg mode.
+	GroupBy []*string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty" type:"Repeated"`
+	// Specifies whether to include soft-deleted primary records. Default value: false.
+	//
+	// example:
+	//
+	// false
+	IncludeDeleted *bool `json:"IncludeDeleted,omitempty" xml:"IncludeDeleted,omitempty"`
+	// The maximum number of rows to return in the statistics result. The maximum value is 2000.
+	//
+	// example:
+	//
+	// 100
+	Limit *int32 `json:"Limit,omitempty" xml:"Limit,omitempty"`
+	// The list of aggregation metrics. The Op parameter supports count, min, and max. The Field parameter specifies the field to be aggregated, and the Alias parameter specifies the name of the result column.
+	Metrics []map[string]interface{} `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
+	// The statistics mode. group_agg performs grouping and aggregation by field, distinct_values is used to deduplicate values, and jsonb_specs_summary summarizes product specifications.
+	//
+	// example:
+	//
+	// group_agg
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The name of the site content table in lowercase. The available options depend on the operation. For example, products represents items.
+	//
+	// example:
+	//
+	// products
+	Table *string `json:"Table,omitempty" xml:"Table,omitempty"`
 }
 
 func (s AggregateAppDatabaseRecordsRequest) String() string {

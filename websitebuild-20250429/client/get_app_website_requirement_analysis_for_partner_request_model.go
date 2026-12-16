@@ -14,7 +14,7 @@ type iGetAppWebsiteRequirementAnalysisForPartnerRequest interface {
 }
 
 type GetAppWebsiteRequirementAnalysisForPartnerRequest struct {
-	// The ID of the customer website instance. Design service authorization for the current site is required.
+	// The customer website instance ID. Requires design service authorization for the current site.
 	//
 	// This parameter is required.
 	//

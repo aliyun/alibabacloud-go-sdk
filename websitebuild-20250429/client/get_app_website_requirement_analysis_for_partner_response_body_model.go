@@ -62,7 +62,7 @@ func (s *GetAppWebsiteRequirementAnalysisForPartnerResponseBody) Validate() erro
 }
 
 type GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule struct {
-	// The Markdown content of the website requirement analysis for the original customer website building conversation. This field is returned only when the status is READY.
+	// The website requirement analysis Markdown for the original customer website building conversation. Returned only when the status is READY.
 	//
 	// example:
 	//
@@ -70,19 +70,19 @@ type GetAppWebsiteRequirementAnalysisForPartnerResponseBodyModule struct {
 	AnalysisDetail *string `json:"AnalysisDetail,omitempty" xml:"AnalysisDetail,omitempty"`
 	// The analysis status. Valid values:
 	//
-	// - READY: The analysis is completed.
+	// - READY: Completed.
 	//
-	// - EMPTY: No customer history is available.
+	// - EMPTY: No customer history.
 	//
-	// - PENDING: The analysis is in progress. You can query the same instance later.
+	// - PENDING: Analysis in progress. You can query the same instance later.
 	//
-	// - FAILED: The analysis failed.
+	// - FAILED: Analysis failed.
 	//
 	// example:
 	//
 	// READY
 	AnalysisStatus *string `json:"AnalysisStatus,omitempty" xml:"AnalysisStatus,omitempty"`
-	// The customer input revision identifier. This field is returned only when the status is READY.
+	// The customer input revision identifier. Returned only when the status is READY.
 	//
 	// example:
 	//

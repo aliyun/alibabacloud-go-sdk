@@ -13,6 +13,8 @@ type iCreateDistributionRequest interface {
 	GetArticleId() *string
 	SetChannels(v []*string) *CreateDistributionRequest
 	GetChannels() []*string
+	SetWebsiteId(v string) *CreateDistributionRequest
+	GetWebsiteId() *string
 }
 
 type CreateDistributionRequest struct {
@@ -28,6 +30,12 @@ type CreateDistributionRequest struct {
 	//
 	// This parameter is required.
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
+	// The target website ID for the current official website distribution. This does not change the ownership of the main draft, session, or plan.
+	//
+	// example:
+	//
+	// WS123456
+	WebsiteId *string `json:"WebsiteId,omitempty" xml:"WebsiteId,omitempty"`
 }
 
 func (s CreateDistributionRequest) String() string {
@@ -46,6 +54,10 @@ func (s *CreateDistributionRequest) GetChannels() []*string {
 	return s.Channels
 }
 
+func (s *CreateDistributionRequest) GetWebsiteId() *string {
+	return s.WebsiteId
+}
+
 func (s *CreateDistributionRequest) SetArticleId(v string) *CreateDistributionRequest {
 	s.ArticleId = &v
 	return s
@@ -53,6 +65,11 @@ func (s *CreateDistributionRequest) SetArticleId(v string) *CreateDistributionRe
 
 func (s *CreateDistributionRequest) SetChannels(v []*string) *CreateDistributionRequest {
 	s.Channels = v
+	return s
+}
+
+func (s *CreateDistributionRequest) SetWebsiteId(v string) *CreateDistributionRequest {
+	s.WebsiteId = &v
 	return s
 }
 

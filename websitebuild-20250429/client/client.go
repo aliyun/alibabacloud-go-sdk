@@ -158,7 +158,7 @@ func (client *Client) AddAppLoginMethod(request *AddAppLoginMethodRequest) (_res
 
 // Summary:
 //
-// 站点内容聚合
+// Aggregates site content.
 //
 // @param tmpReq - AggregateAppDatabaseRecordsRequest
 //
@@ -248,7 +248,7 @@ func (client *Client) AggregateAppDatabaseRecordsWithOptions(tmpReq *AggregateAp
 
 // Summary:
 //
-// 站点内容聚合
+// Aggregates site content.
 //
 // @param request - AggregateAppDatabaseRecordsRequest
 //
@@ -1738,7 +1738,7 @@ func (client *Client) CreateAppChat(request *CreateAppChatRequest) (_result *Cre
 
 // Summary:
 //
-// 站点内容创建
+// Creates a site content record.
 //
 // @param tmpReq - CreateAppDatabaseRecordRequest
 //
@@ -1800,7 +1800,7 @@ func (client *Client) CreateAppDatabaseRecordWithOptions(tmpReq *CreateAppDataba
 
 // Summary:
 //
-// 站点内容创建
+// Creates a site content record.
 //
 // @param request - CreateAppDatabaseRecordRequest
 //
@@ -2402,7 +2402,7 @@ func (client *Client) CreateAppTokenService(request *CreateAppTokenServiceReques
 
 // Summary:
 //
-// Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+// Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
 //
 // @param request - CreateDesignLoginTicketForPartnerRequest
 //
@@ -2458,7 +2458,7 @@ func (client *Client) CreateDesignLoginTicketForPartnerWithOptions(request *Crea
 
 // Summary:
 //
-// Issues a short-term passwordless login link to the workspace for the designer currently assigned to the original design service order on behalf of the partner.
+// Requests a short-term password-free login link to the workbench for the designer currently assigned to the original design service order on behalf of the partner.
 //
 // @param request - CreateDesignLoginTicketForPartnerRequest
 //
@@ -2476,11 +2476,11 @@ func (client *Client) CreateDesignLoginTicketForPartner(request *CreateDesignLog
 
 // Summary:
 //
-// Generates and distributes channel drafts.
+// Generates channel drafts for distribution.
 //
 // Description:
 //
-// Generates and distributes channel drafts.
+// Generates channel drafts for distribution.
 //
 // @param tmpReq - CreateDistributionRequest
 //
@@ -2509,6 +2509,10 @@ func (client *Client) CreateDistributionWithOptions(tmpReq *CreateDistributionRe
 		query["Channels"] = request.ChannelsShrink
 	}
 
+	if !dara.IsNil(request.WebsiteId) {
+		query["WebsiteId"] = request.WebsiteId
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}
@@ -2534,11 +2538,11 @@ func (client *Client) CreateDistributionWithOptions(tmpReq *CreateDistributionRe
 
 // Summary:
 //
-// Generates and distributes channel drafts.
+// Generates channel drafts for distribution.
 //
 // Description:
 //
-// Generates and distributes channel drafts.
+// Generates channel drafts for distribution.
 //
 // @param request - CreateDistributionRequest
 //
@@ -3008,7 +3012,7 @@ func (client *Client) CreateRbacRole(request *CreateRbacRoleRequest) (_result *C
 
 // Summary:
 //
-// 站点内容软删
+// Soft deletes a site content record.
 //
 // @param request - DeleteAppDatabaseRecordRequest
 //
@@ -3068,7 +3072,7 @@ func (client *Client) DeleteAppDatabaseRecordWithOptions(request *DeleteAppDatab
 
 // Summary:
 //
-// 站点内容软删
+// Soft deletes a site content record.
 //
 // @param request - DeleteAppDatabaseRecordRequest
 //
@@ -4373,6 +4377,72 @@ func (client *Client) ExportRbacConfig(request *ExportRbacConfigRequest) (_resul
 	runtime := &dara.RuntimeOptions{}
 	_result = &ExportRbacConfigResponse{}
 	_body, _err := client.ExportRbacConfigWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+//
+// @param request - GenerateAppInstanceShareUrlForPartnerRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GenerateAppInstanceShareUrlForPartnerResponse
+func (client *Client) GenerateAppInstanceShareUrlForPartnerWithOptions(request *GenerateAppInstanceShareUrlForPartnerRequest, runtime *dara.RuntimeOptions) (_result *GenerateAppInstanceShareUrlForPartnerResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.PublishOrderId) {
+		query["PublishOrderId"] = request.PublishOrderId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GenerateAppInstanceShareUrlForPartner"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GenerateAppInstanceShareUrlForPartnerResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+//
+// @param request - GenerateAppInstanceShareUrlForPartnerRequest
+//
+// @return GenerateAppInstanceShareUrlForPartnerResponse
+func (client *Client) GenerateAppInstanceShareUrlForPartner(request *GenerateAppInstanceShareUrlForPartnerRequest) (_result *GenerateAppInstanceShareUrlForPartnerResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GenerateAppInstanceShareUrlForPartnerResponse{}
+	_body, _err := client.GenerateAppInstanceShareUrlForPartnerWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6060,7 +6130,7 @@ func (client *Client) GetAppSeoTrends(request *GetAppSeoTrendsRequest) (_result 
 
 // Summary:
 //
-// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
 //
 // @param request - GetAppServiceForPartnerRequest
 //
@@ -6108,7 +6178,7 @@ func (client *Client) GetAppServiceForPartnerWithOptions(request *GetAppServiceF
 
 // Summary:
 //
-// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order.
+// Queries the status, associated website, and bound delivery flow of an original Wanxiaozhi design service order by order ID.
 //
 // @param request - GetAppServiceForPartnerRequest
 //
@@ -6545,7 +6615,7 @@ func (client *Client) GetAppTokenService() (_result *GetAppTokenServiceResponse,
 
 // Summary:
 //
-// Queries the website requirement analysis details.
+// Queries the details of website requirement analysis.
 //
 // @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
 //
@@ -6589,7 +6659,7 @@ func (client *Client) GetAppWebsiteRequirementAnalysisForPartnerWithOptions(requ
 
 // Summary:
 //
-// Queries the website requirement analysis details.
+// Queries the details of website requirement analysis.
 //
 // @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
 //
@@ -6883,11 +6953,11 @@ func (client *Client) GetIcpFilingInfoForPartner(request *GetIcpFilingInfoForPar
 
 // Summary:
 //
-// Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+// Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
 //
 // Description:
 //
-// This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+// This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
 //
 // @param request - GetImageGenerationTaskForPartnerRequest
 //
@@ -6931,11 +7001,11 @@ func (client *Client) GetImageGenerationTaskForPartnerWithOptions(request *GetIm
 
 // Summary:
 //
-// Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the status, quantity statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
+// Queries the partner batch image generation tasks of the current Alibaba Cloud account by task ID, returns the task status, statistics, and successful images, and triggers the backend to continue synchronizing unfinished tasks.
 //
 // Description:
 //
-// This operation queries partner image generation tasks. It returns the execution status, quantity statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
+// This operation queries partner image generation tasks. It returns the execution status, statistics, and successful images of the tasks created by the current Alibaba Cloud account based on the task ID. The query also triggers the backend to synchronize unfinished tasks.
 //
 // @param request - GetImageGenerationTaskForPartnerRequest
 //
@@ -11534,7 +11604,7 @@ func (client *Client) PushResourceMeasure(request *PushResourceMeasureRequest) (
 
 // Summary:
 //
-// 站点内容查询
+// Queries site content records.
 //
 // @param tmpReq - QueryAppDatabaseRecordsRequest
 //
@@ -11648,7 +11718,7 @@ func (client *Client) QueryAppDatabaseRecordsWithOptions(tmpReq *QueryAppDatabas
 
 // Summary:
 //
-// 站点内容查询
+// Queries site content records.
 //
 // @param request - QueryAppDatabaseRecordsRequest
 //
@@ -13784,11 +13854,11 @@ func (client *Client) ReportGenerationTarget(request *ReportGenerationTargetRequ
 
 // Summary:
 //
-// Retries a publish operation.
+// Retries publishing.
 //
 // Description:
 //
-// Retries a publish operation.
+// Retries publishing.
 //
 // @param request - RetryChannelPublishRequest
 //
@@ -13832,11 +13902,11 @@ func (client *Client) RetryChannelPublishWithOptions(request *RetryChannelPublis
 
 // Summary:
 //
-// Retries a publish operation.
+// Retries publishing.
 //
 // Description:
 //
-// Retries a publish operation.
+// Retries publishing.
 //
 // @param request - RetryChannelPublishRequest
 //
@@ -15056,11 +15126,11 @@ func (client *Client) SubmitAppSeoIndex(request *SubmitAppSeoIndexRequest) (_res
 
 // Summary:
 //
-// Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+// Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
 //
 // Description:
 //
-// This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+// This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
 //
 // @param request - SubmitImageGenerationTaskForPartnerRequest
 //
@@ -15116,11 +15186,11 @@ func (client *Client) SubmitImageGenerationTaskForPartnerWithOptions(request *Su
 
 // Summary:
 //
-// Submits image generation items for asynchronous processing by the server and returns a task ID upon successful acceptance. You can use the query API to obtain the execution status and successfully generated images.
+// Submits image generation items for asynchronous processing and returns a task ID upon successful acceptance. You can query the execution status and generated images by calling the query API.
 //
 // Description:
 //
-// This API submits asynchronous batch image generation tasks for partners. It generates images based on the submitted items and returns a task ID upon acceptance. The generation process is executed asynchronously. You can use the query API to obtain the task status and successfully generated images.
+// This API operation generates images based on the submitted items for partners and returns a task ID upon acceptance. The generation process is executed asynchronously. You can query the task status and generated images by calling the query API.
 //
 // @param request - SubmitImageGenerationTaskForPartnerRequest
 //

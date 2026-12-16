@@ -34,7 +34,7 @@ type iCreateDistributionResponseBody interface {
 }
 
 type CreateDistributionResponseBody struct {
-	// The detailed cause of access denial.
+	// The detailed reason for access denial.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type CreateDistributionResponseBodyModule struct {
 	//
 	// pcb-uf6dkhq311uxuwo2
 	BatchId *string `json:"BatchId,omitempty" xml:"BatchId,omitempty"`
-	// The creation time, in milliseconds.
+	// The creation time. The value is a millisecond timestamp.
 	//
 	// example:
 	//
@@ -369,13 +369,13 @@ type CreateDistributionResponseBodyModuleDrafts struct {
 	//
 	// Publishing failed. Try again later
 	FailReason *string `json:"FailReason,omitempty" xml:"FailReason,omitempty"`
-	// The channel-specific publishing fields in JSON format.
+	// The JSON string of channel-specific publishing fields.
 	//
 	// example:
 	//
 	// {}
 	PublishConfig *string `json:"PublishConfig,omitempty" xml:"PublishConfig,omitempty"`
-	// The publish time, in milliseconds.
+	// The publishing time. The value is a millisecond timestamp.
 	//
 	// example:
 	//

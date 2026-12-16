@@ -22,11 +22,36 @@ type iDeleteAppDatabaseRecordRequest interface {
 }
 
 type DeleteAppDatabaseRecordRequest struct {
-	BizId            *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	CheckReferences  *bool   `json:"CheckReferences,omitempty" xml:"CheckReferences,omitempty"`
-	ExpectedRevision *int64  `json:"ExpectedRevision,omitempty" xml:"ExpectedRevision,omitempty"`
-	Id               *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	Table            *string `json:"Table,omitempty" xml:"Table,omitempty"`
+	// The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.
+	//
+	// example:
+	//
+	// WS20261215090000000001
+	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
+	// Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.
+	//
+	// example:
+	//
+	// true
+	CheckReferences *bool `json:"CheckReferences,omitempty" xml:"CheckReferences,omitempty"`
+	// Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.
+	//
+	// example:
+	//
+	// 2
+	ExpectedRevision *int64 `json:"ExpectedRevision,omitempty" xml:"ExpectedRevision,omitempty"`
+	// The UUID of the target record.
+	//
+	// example:
+	//
+	// c45ac3e8-e885-4b8f-91c9-b5b9a3103c21
+	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.
+	//
+	// example:
+	//
+	// products
+	Table *string `json:"Table,omitempty" xml:"Table,omitempty"`
 }
 
 func (s DeleteAppDatabaseRecordRequest) String() string {

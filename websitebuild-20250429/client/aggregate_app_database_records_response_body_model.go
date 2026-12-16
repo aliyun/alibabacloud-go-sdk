@@ -22,11 +22,32 @@ type iAggregateAppDatabaseRecordsResponseBody interface {
 }
 
 type AggregateAppDatabaseRecordsResponseBody struct {
-	Code      *string                                      `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      *AggregateAppDatabaseRecordsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message   *string                                      `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                                      `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                                        `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The error code returned when the request fails.
+	//
+	// example:
+	//
+	// SITE_ACCESS_DENIED
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The statistics result of the site content records.
+	Data *AggregateAppDatabaseRecordsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error message returned when the request fails.
+	//
+	// example:
+	//
+	// You do not have permissions to access the target site
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	//
+	// example:
+	//
+	// 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s AggregateAppDatabaseRecordsResponseBody) String() string {
@@ -92,9 +113,12 @@ func (s *AggregateAppDatabaseRecordsResponseBody) Validate() error {
 }
 
 type AggregateAppDatabaseRecordsResponseBodyData struct {
-	Rows   []map[string]interface{} `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
-	Specs  []map[string]interface{} `json:"Specs,omitempty" xml:"Specs,omitempty" type:"Repeated"`
-	Values []interface{}            `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
+	// The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.
+	Rows []map[string]interface{} `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
+	// The list of available values summarized by product specification name.
+	Specs []map[string]interface{} `json:"Specs,omitempty" xml:"Specs,omitempty" type:"Repeated"`
+	// The list of distinct values for the specified field.
+	Values []interface{} `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
 func (s AggregateAppDatabaseRecordsResponseBodyData) String() string {

@@ -24,25 +24,25 @@ type iSaveChannelDraftRequest interface {
 }
 
 type SaveChannelDraftRequest struct {
-	// The content of the channel (outside China only).
+	// The channel content (outside China only).
 	//
 	// example:
 	//
-	// Introduces the main features and usage of the website
+	// Describes the main features and usage of the website
 	AdaptedContent *string `json:"AdaptedContent,omitempty" xml:"AdaptedContent,omitempty"`
-	// The title of the channel.
+	// The channel title.
 	//
 	// example:
 	//
 	// Website features and user guide
 	AdaptedTitle *string `json:"AdaptedTitle,omitempty" xml:"AdaptedTitle,omitempty"`
-	// The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.
+	// The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.
 	//
 	// example:
 	//
 	// Sample publishing account
 	ChannelAccountName *string `json:"ChannelAccountName,omitempty" xml:"ChannelAccountName,omitempty"`
-	// The collection of cover images for the channel. This parameter overwrites all existing cover images.
+	// The collection of channel cover images (full overwrite).
 	CoverImages []*SaveChannelDraftRequestCoverImages `json:"CoverImages,omitempty" xml:"CoverImages,omitempty" type:"Repeated"`
 	// The ID of the channel draft.
 	//
@@ -136,7 +136,7 @@ func (s *SaveChannelDraftRequest) Validate() error {
 }
 
 type SaveChannelDraftRequestCoverImages struct {
-	// The URL of the image.
+	// The image URL.
 	//
 	// This parameter is required.
 	//
@@ -144,13 +144,13 @@ type SaveChannelDraftRequestCoverImages struct {
 	//
 	// http://campus-retail-prod.oss-cn-hangzhou.aliyuncs.com/d1c5efed9b3a419bb54b75056d54dae6.jpg?Expires=4928263770&OSSAccessKeyId=LTAI5tLYir****VXoArh1VYt&Signature=******************************
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// The ID of the file in the material center. This parameter is optional.
+	// The file ID in the material center (optional).
 	//
 	// example:
 	//
-	// xxx
+	// material-file-demo-001
 	MaterialFileId *string `json:"MaterialFileId,omitempty" xml:"MaterialFileId,omitempty"`
-	// The sort order.
+	// The ordinal number.
 	//
 	// This parameter is required.
 	//

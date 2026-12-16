@@ -22,11 +22,32 @@ type iCreateAppDatabaseRecordResponseBody interface {
 }
 
 type CreateAppDatabaseRecordResponseBody struct {
-	Code      *string                                  `json:"Code,omitempty" xml:"Code,omitempty"`
-	Data      *CreateAppDatabaseRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	Message   *string                                  `json:"Message,omitempty" xml:"Message,omitempty"`
-	RequestId *string                                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool                                    `json:"Success,omitempty" xml:"Success,omitempty"`
+	// The error code returned when the request fails.
+	//
+	// example:
+	//
+	// SITE_ACCESS_DENIED
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The result of creating the site content record.
+	Data *CreateAppDatabaseRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The error message returned when the request fails.
+	//
+	// example:
+	//
+	// No permission to access the target site
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	//
+	// example:
+	//
+	// 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s CreateAppDatabaseRecordResponseBody) String() string {
@@ -92,8 +113,18 @@ func (s *CreateAppDatabaseRecordResponseBody) Validate() error {
 }
 
 type CreateAppDatabaseRecordResponseBodyData struct {
-	Created *bool                  `json:"Created,omitempty" xml:"Created,omitempty"`
-	Record  map[string]interface{} `json:"Record,omitempty" xml:"Record,omitempty"`
+	// Indicates whether a new record was created.
+	//
+	// example:
+	//
+	// true
+	Created *bool `json:"Created,omitempty" xml:"Created,omitempty"`
+	// The record returned by this operation. The fields depend on the target table.
+	//
+	// example:
+	//
+	// {"id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21","title":"Recycled paper bag","slug":"paper-bag","status":"draft","revision":3}
+	Record map[string]interface{} `json:"Record,omitempty" xml:"Record,omitempty"`
 }
 
 func (s CreateAppDatabaseRecordResponseBodyData) String() string {

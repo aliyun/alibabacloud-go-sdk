@@ -24,25 +24,25 @@ type iSaveChannelDraftShrinkRequest interface {
 }
 
 type SaveChannelDraftShrinkRequest struct {
-	// The content of the channel (outside China only).
+	// The channel content (outside China only).
 	//
 	// example:
 	//
-	// Introduces the main features and usage of the website
+	// Describes the main features and usage of the website
 	AdaptedContent *string `json:"AdaptedContent,omitempty" xml:"AdaptedContent,omitempty"`
-	// The title of the channel.
+	// The channel title.
 	//
 	// example:
 	//
 	// Website features and user guide
 	AdaptedTitle *string `json:"AdaptedTitle,omitempty" xml:"AdaptedTitle,omitempty"`
-	// The display name of the publishing account. If this parameter is left empty, the original value is not overwritten. Maximum length: 256 characters.
+	// The display name of the publishing account. An empty value does not overwrite the original value. Maximum length: 256 characters.
 	//
 	// example:
 	//
 	// Sample publishing account
 	ChannelAccountName *string `json:"ChannelAccountName,omitempty" xml:"ChannelAccountName,omitempty"`
-	// The collection of cover images for the channel. This parameter overwrites all existing cover images.
+	// The collection of channel cover images (full overwrite).
 	CoverImagesShrink *string `json:"CoverImages,omitempty" xml:"CoverImages,omitempty"`
 	// The ID of the channel draft.
 	//
