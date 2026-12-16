@@ -36,25 +36,25 @@ type iCreateClusterShrinkRequest interface {
 }
 
 type CreateClusterShrinkRequest struct {
-	// The description of the cluster.
+	// The cluster description.
 	//
 	// example:
 	//
 	// Standard cluster test
 	ClusterDescription *string `json:"ClusterDescription,omitempty" xml:"ClusterDescription,omitempty"`
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// example:
 	//
 	// Standard_Cluster
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The type of the cluster.
+	// The cluster type.
 	//
 	// example:
 	//
 	// Lite
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	// The components (software instances).
+	// The components, which are software instances.
 	ComponentsShrink *string `json:"Components,omitempty" xml:"Components,omitempty"`
 	// The cluster number.
 	//

@@ -1,3 +1,9 @@
+2026-12-16 Version: v3.1.2
+- Update API CreateCluster: add request parameters NodeGroups.$.NetworkInterface.
+- Update API CreateNodeGroup: add request parameters NodeGroup.NetworkInterface.
+- Update API DescribeNodeGroup: add response parameters Body.NetworkInterface.
+
+
 2026-12-11 Version: v3.1.1
 - Update API CreateCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Device.
 - Update API CreateCluster: add request parameters NodeGroups.$.HyperNodes.$.DataDisk.$.Encrypted.
