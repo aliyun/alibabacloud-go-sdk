@@ -16,7 +16,7 @@ type iSubmitVideoGenerationJobResponseBody interface {
 }
 
 type SubmitVideoGenerationJobResponseBody struct {
-	// The task ID.
+	// The job ID.
 	//
 	// example:
 	//

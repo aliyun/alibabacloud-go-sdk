@@ -1349,6 +1349,50 @@ func (client *Client) GetProjectWithContext(ctx context.Context, request *GetPro
 
 // Summary:
 //
+// Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+//
+// @param request - GetStoryboardRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStoryboardResponse
+func (client *Client) GetStoryboardWithContext(ctx context.Context, request *GetStoryboardRequest, runtime *dara.RuntimeOptions) (_result *GetStoryboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.StoryboardId) {
+		query["StoryboardId"] = request.StoryboardId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStoryboard"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStoryboardResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the status of storyboard generation tasks.
 //
 // @param request - GetStoryboardTaskStatusRequest
@@ -2598,6 +2642,106 @@ func (client *Client) SubmitMediaComprehensionJobWithContext(ctx context.Context
 
 // Summary:
 //
+// Submits a video composition task.
+//
+// @param request - SubmitStoryboardComposeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitStoryboardComposeResponse
+func (client *Client) SubmitStoryboardComposeWithContext(ctx context.Context, request *SubmitStoryboardComposeRequest, runtime *dara.RuntimeOptions) (_result *SubmitStoryboardComposeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ComposeParams) {
+		query["ComposeParams"] = request.ComposeParams
+	}
+
+	if !dara.IsNil(request.StoryboardId) {
+		query["StoryboardId"] = request.StoryboardId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitStoryboardCompose"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitStoryboardComposeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Submits materials for batch generation.
+//
+// @param request - SubmitStoryboardMaterialGenerateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitStoryboardMaterialGenerateResponse
+func (client *Client) SubmitStoryboardMaterialGenerateWithContext(ctx context.Context, request *SubmitStoryboardMaterialGenerateRequest, runtime *dara.RuntimeOptions) (_result *SubmitStoryboardMaterialGenerateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GenerateType) {
+		query["GenerateType"] = request.GenerateType
+	}
+
+	if !dara.IsNil(request.MaterialIds) {
+		query["MaterialIds"] = request.MaterialIds
+	}
+
+	if !dara.IsNil(request.StoryboardId) {
+		query["StoryboardId"] = request.StoryboardId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitStoryboardMaterialGenerate"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitStoryboardMaterialGenerateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Submits a storyboard shot script generation task.
 //
 // @param request - SubmitStoryboardScriptGenerateRequest
@@ -2668,6 +2812,62 @@ func (client *Client) SubmitStoryboardScriptGenerateWithContext(ctx context.Cont
 		BodyType:    dara.String("json"),
 	}
 	_result = &SubmitStoryboardScriptGenerateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Submits batch storyboard generation.
+//
+// @param request - SubmitStoryboardShotGenerateRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitStoryboardShotGenerateResponse
+func (client *Client) SubmitStoryboardShotGenerateWithContext(ctx context.Context, request *SubmitStoryboardShotGenerateRequest, runtime *dara.RuntimeOptions) (_result *SubmitStoryboardShotGenerateResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Mode) {
+		query["Mode"] = request.Mode
+	}
+
+	if !dara.IsNil(request.Params) {
+		query["Params"] = request.Params
+	}
+
+	if !dara.IsNil(request.ShotIds) {
+		query["ShotIds"] = request.ShotIds
+	}
+
+	if !dara.IsNil(request.StoryboardId) {
+		query["StoryboardId"] = request.StoryboardId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitStoryboardShotGenerate"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitStoryboardShotGenerateResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3430,6 +3630,110 @@ func (client *Client) UpdateProjectWithContext(ctx context.Context, request *Upd
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateProjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies materials.
+//
+// @param request - UpdateStoryboardMaterialRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateStoryboardMaterialResponse
+func (client *Client) UpdateStoryboardMaterialWithContext(ctx context.Context, request *UpdateStoryboardMaterialRequest, runtime *dara.RuntimeOptions) (_result *UpdateStoryboardMaterialResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Materials) {
+		query["Materials"] = request.Materials
+	}
+
+	if !dara.IsNil(request.StoryboardId) {
+		query["StoryboardId"] = request.StoryboardId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateStoryboardMaterial"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateStoryboardMaterialResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a shot.
+//
+// @param request - UpdateStoryboardShotRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateStoryboardShotResponse
+func (client *Client) UpdateStoryboardShotWithContext(ctx context.Context, request *UpdateStoryboardShotRequest, runtime *dara.RuntimeOptions) (_result *UpdateStoryboardShotResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DurationSeconds) {
+		query["DurationSeconds"] = request.DurationSeconds
+	}
+
+	if !dara.IsNil(request.ShotDesc) {
+		query["ShotDesc"] = request.ShotDesc
+	}
+
+	if !dara.IsNil(request.ShotId) {
+		query["ShotId"] = request.ShotId
+	}
+
+	if !dara.IsNil(request.StoryboardId) {
+		query["StoryboardId"] = request.StoryboardId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateStoryboardShot"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateStoryboardShotResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
