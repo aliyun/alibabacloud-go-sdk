@@ -237,12 +237,16 @@ func (s *GetOrderDetailResponseBodyDataOrderList) Validate() error {
 }
 
 type GetOrderDetailResponseBodyDataOrderListOrder struct {
-	AfterTaxAmount       *string                                                           `json:"AfterTaxAmount,omitempty" xml:"AfterTaxAmount,omitempty"`
-	BillModuleConfig     *GetOrderDetailResponseBodyDataOrderListOrderBillModuleConfig     `json:"BillModuleConfig,omitempty" xml:"BillModuleConfig,omitempty" type:"Struct"`
-	CommodityCode        *string                                                           `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	Config               *string                                                           `json:"Config,omitempty" xml:"Config,omitempty"`
-	CreateTime           *string                                                           `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	Currency             *string                                                           `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	AfterTaxAmount   *string                                                       `json:"AfterTaxAmount,omitempty" xml:"AfterTaxAmount,omitempty"`
+	BillModuleConfig *GetOrderDetailResponseBodyDataOrderListOrderBillModuleConfig `json:"BillModuleConfig,omitempty" xml:"BillModuleConfig,omitempty" type:"Struct"`
+	CommodityCode    *string                                                       `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
+	Config           *string                                                       `json:"Config,omitempty" xml:"Config,omitempty"`
+	CreateTime       *string                                                       `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	Currency         *string                                                       `json:"Currency,omitempty" xml:"Currency,omitempty"`
+	// example:
+	//
+	// 7.42372
+	ExchangeRate         *string                                                           `json:"ExchangeRate,omitempty" xml:"ExchangeRate,omitempty"`
 	ExtendInfos          map[string]*string                                                `json:"ExtendInfos,omitempty" xml:"ExtendInfos,omitempty"`
 	InstanceIds          *string                                                           `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
 	Operator             *string                                                           `json:"Operator,omitempty" xml:"Operator,omitempty"`
@@ -262,11 +266,23 @@ type GetOrderDetailResponseBodyDataOrderListOrder struct {
 	Quantity             *string                                                           `json:"Quantity,omitempty" xml:"Quantity,omitempty"`
 	Region               *string                                                           `json:"Region,omitempty" xml:"Region,omitempty"`
 	RelatedOrderId       *string                                                           `json:"RelatedOrderId,omitempty" xml:"RelatedOrderId,omitempty"`
-	SubOrderId           *string                                                           `json:"SubOrderId,omitempty" xml:"SubOrderId,omitempty"`
-	SubscriptionType     *string                                                           `json:"SubscriptionType,omitempty" xml:"SubscriptionType,omitempty"`
-	Tax                  *string                                                           `json:"Tax,omitempty" xml:"Tax,omitempty"`
-	UsageEndTime         *string                                                           `json:"UsageEndTime,omitempty" xml:"UsageEndTime,omitempty"`
-	UsageStartTime       *string                                                           `json:"UsageStartTime,omitempty" xml:"UsageStartTime,omitempty"`
+	// example:
+	//
+	// HKD
+	SettleCurrency *string `json:"SettleCurrency,omitempty" xml:"SettleCurrency,omitempty"`
+	// example:
+	//
+	// 104.45
+	SettleTaxFee *string `json:"SettleTaxFee,omitempty" xml:"SettleTaxFee,omitempty"`
+	// example:
+	//
+	// 8.56
+	SettleTotalPayFee *string `json:"SettleTotalPayFee,omitempty" xml:"SettleTotalPayFee,omitempty"`
+	SubOrderId        *string `json:"SubOrderId,omitempty" xml:"SubOrderId,omitempty"`
+	SubscriptionType  *string `json:"SubscriptionType,omitempty" xml:"SubscriptionType,omitempty"`
+	Tax               *string `json:"Tax,omitempty" xml:"Tax,omitempty"`
+	UsageEndTime      *string `json:"UsageEndTime,omitempty" xml:"UsageEndTime,omitempty"`
+	UsageStartTime    *string `json:"UsageStartTime,omitempty" xml:"UsageStartTime,omitempty"`
 }
 
 func (s GetOrderDetailResponseBodyDataOrderListOrder) String() string {
@@ -299,6 +315,10 @@ func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetCreateTime() *string {
 
 func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetCurrency() *string {
 	return s.Currency
+}
+
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetExchangeRate() *string {
+	return s.ExchangeRate
 }
 
 func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetExtendInfos() map[string]*string {
@@ -377,6 +397,18 @@ func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetRelatedOrderId() *stri
 	return s.RelatedOrderId
 }
 
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetSettleCurrency() *string {
+	return s.SettleCurrency
+}
+
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetSettleTaxFee() *string {
+	return s.SettleTaxFee
+}
+
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetSettleTotalPayFee() *string {
+	return s.SettleTotalPayFee
+}
+
 func (s *GetOrderDetailResponseBodyDataOrderListOrder) GetSubOrderId() *string {
 	return s.SubOrderId
 }
@@ -424,6 +456,11 @@ func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetCreateTime(v string) *
 
 func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetCurrency(v string) *GetOrderDetailResponseBodyDataOrderListOrder {
 	s.Currency = &v
+	return s
+}
+
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetExchangeRate(v string) *GetOrderDetailResponseBodyDataOrderListOrder {
+	s.ExchangeRate = &v
 	return s
 }
 
@@ -519,6 +556,21 @@ func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetRegion(v string) *GetO
 
 func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetRelatedOrderId(v string) *GetOrderDetailResponseBodyDataOrderListOrder {
 	s.RelatedOrderId = &v
+	return s
+}
+
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetSettleCurrency(v string) *GetOrderDetailResponseBodyDataOrderListOrder {
+	s.SettleCurrency = &v
+	return s
+}
+
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetSettleTaxFee(v string) *GetOrderDetailResponseBodyDataOrderListOrder {
+	s.SettleTaxFee = &v
+	return s
+}
+
+func (s *GetOrderDetailResponseBodyDataOrderListOrder) SetSettleTotalPayFee(v string) *GetOrderDetailResponseBodyDataOrderListOrder {
+	s.SettleTotalPayFee = &v
 	return s
 }
 
