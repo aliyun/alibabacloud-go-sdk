@@ -50,7 +50,7 @@ type CreateManagedAgentResponseBody struct {
 	//
 	// 1a2b3c4d-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type CreateManagedAgentResponseBodyData struct {
 	//
 	// agent-1
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories from access points to agent runtime instances. The total number of NAS mounts and ossMounts cannot exceed 10.
+	// The NAS storage mount configuration. Currently, the AgenticFS type is supported to mount file directories in access points to agent runtime instances. The total number of NAS mounts and ossMounts cannot exceed 10.
 	AgenticFsMounts []*CreateManagedAgentResponseBodyDataAgenticFsMounts `json:"agenticFsMounts,omitempty" xml:"agenticFsMounts,omitempty" type:"Repeated"`
 	// The explicitly configured skills.
 	ConfiguredSkills []*CreateManagedAgentResponseBodyDataConfiguredSkills `json:"configuredSkills,omitempty" xml:"configuredSkills,omitempty" type:"Repeated"`
@@ -184,7 +184,7 @@ type CreateManagedAgentResponseBodyData struct {
 	Environment *CreateManagedAgentResponseBodyDataEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
 	// The agent runtime framework.
 	Harness *CreateManagedAgentResponseBodyDataHarness `json:"harness,omitempty" xml:"harness,omitempty" type:"Struct"`
-	// The saved Human-in-the-Loop (HITL) configuration for the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not mean it is explicitly disabled. This field does not indicate that the runtime configuration has taken effect.
+	// The saved Human-in-the-Loop (HITL) configuration for the managed agent. The askUser.enabled field indicates whether the agent is allowed to ask questions. A missing or null object does not equate to explicit disabling. This field does not indicate that the runtime configuration has taken effect.
 	//
 	// if can be null:
 	// true
@@ -201,7 +201,7 @@ type CreateManagedAgentResponseBodyData struct {
 	//
 	// 1
 	LatestSpecVersion *int64 `json:"latestSpecVersion,omitempty" xml:"latestSpecVersion,omitempty"`
-	// The status of the latest version.
+	// The latest version status.
 	//
 	// example:
 	//
@@ -217,7 +217,7 @@ type CreateManagedAgentResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration information.
 	Network *CreateManagedAgentResponseBodyDataNetwork `json:"network,omitempty" xml:"network,omitempty" type:"Struct"`
-	// The list of OSS mounts. A maximum of 10 items are supported.
+	// The list of OSS mounts, with a maximum of 10 items.
 	OssMounts []*CreateManagedAgentResponseBodyDataOssMounts `json:"ossMounts,omitempty" xml:"ossMounts,omitempty" type:"Repeated"`
 	// The prompt variable declarations.
 	PromptVariables []*CreateManagedAgentResponseBodyDataPromptVariables `json:"promptVariables,omitempty" xml:"promptVariables,omitempty" type:"Repeated"`
@@ -229,7 +229,7 @@ type CreateManagedAgentResponseBodyData struct {
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
 	// The runtime configuration information.
 	Runtime *CreateManagedAgentResponseBodyDataRuntime `json:"runtime,omitempty" xml:"runtime,omitempty" type:"Struct"`
-	// The instance counts of managed Harness agents by sandbox phase. Valid values for the current keys: PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (failed at runtime). Only phases that actually occur are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added in the future. The frontend can use FAILED > 0 to determine whether abnormal instances exist.
+	// The instance counts of managed Harness agents by sandbox phase. Current keys include PENDING (creating or initializing), RUNNING (running), HIBERNATING (hibernating), HIBERNATED (hibernated), RESUMING (resuming), TERMINATING (terminating), and FAILED (runtime failure). Only actual phases are returned, and missing keys are treated as 0. This field is a dynamic mapping and new keys may be added later. The frontend can check if FAILED > 0 to determine whether abnormal instances exist.
 	SandboxPhaseCounts map[string]*int64 `json:"sandboxPhaseCounts,omitempty" xml:"sandboxPhaseCounts,omitempty"`
 	// The list of skill configurations.
 	Skills []*CreateManagedAgentResponseBodyDataSkills `json:"skills,omitempty" xml:"skills,omitempty" type:"Repeated"`
@@ -668,25 +668,25 @@ func (s *CreateManagedAgentResponseBodyData) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataAgenticFsMounts struct {
-	// The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
 	//
 	// example:
 	//
 	// /mnt/agenticfs/data
 	MountPath *string `json:"mountPath,omitempty" xml:"mountPath,omitempty"`
-	// The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
+	// The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.
 	//
 	// example:
 	//
 	// workspace/data
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
+	// Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.
 	//
 	// example:
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+	// The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.
 	//
 	// example:
 	//
@@ -751,13 +751,13 @@ type CreateManagedAgentResponseBodyDataConfiguredSkills struct {
 	//
 	// web-search
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The source type of the skill.
+	// The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).
 	//
 	// example:
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The legacy compatibility field. New requests use sourceType and versionSelector.
+	// The legacy compatibility field. For new requests, use sourceType and versionSelector.
 	//
 	// example:
 	//
@@ -821,13 +821,13 @@ func (s *CreateManagedAgentResponseBodyDataConfiguredSkills) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataConfiguredSkillsVersionSelector struct {
-	// The type of the version selector.
+	// The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).
 	//
 	// example:
 	//
 	// LABEL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+	// The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
 	//
 	// example:
 	//
@@ -916,7 +916,7 @@ func (s *CreateManagedAgentResponseBodyDataContextConfiguration) Validate() erro
 }
 
 type CreateManagedAgentResponseBodyDataContextConfigurationBindings struct {
-	// The ID of the context resource in the current workspace.
+	// The context resource ID in the current workspace.
 	//
 	// example:
 	//
@@ -1011,7 +1011,7 @@ func (s *CreateManagedAgentResponseBodyDataEffectiveContextConfiguration) Valida
 }
 
 type CreateManagedAgentResponseBodyDataEffectiveContextConfigurationBindings struct {
-	// The ID of the context resource in the current workspace.
+	// The context resource ID in the current workspace.
 	//
 	// example:
 	//
@@ -1111,7 +1111,7 @@ func (s *CreateManagedAgentResponseBodyDataEnvironment) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataEnvironmentCredentialReferences struct {
-	// The ID of the credential.
+	// The credential ID.
 	//
 	// This parameter is required.
 	//
@@ -1200,7 +1200,7 @@ type CreateManagedAgentResponseBodyDataHarness struct {
 	//
 	// 2
 	OutdatedInstanceCount *int64 `json:"outdatedInstanceCount,omitempty" xml:"outdatedInstanceCount,omitempty"`
-	// The type of the runtime framework.
+	// The runtime framework type.
 	//
 	// example:
 	//
@@ -1268,7 +1268,7 @@ func (s *CreateManagedAgentResponseBodyDataHarness) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataHarnessConfiguration struct {
-	// The ID of the connector account key record bound to qodercli. This is not the original service account key.
+	// The ID of the connector account key record bound to qodercli, not the original service account key.
 	//
 	// example:
 	//
@@ -1313,7 +1313,7 @@ func (s *CreateManagedAgentResponseBodyDataHarnessConfiguration) Validate() erro
 }
 
 type CreateManagedAgentResponseBodyDataHitl struct {
-	// The saved agent questioning configuration. If the object is missing, empty, or null, the enabled field should not be automatically treated as false.
+	// The saved configuration for agent questions. If the object is missing, empty, or null, the enabled field must not be automatically treated as false.
 	//
 	// if can be null:
 	// true
@@ -1347,7 +1347,7 @@ func (s *CreateManagedAgentResponseBodyDataHitl) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataHitlAskUser struct {
-	// Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
+	// Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
 	//
 	// if can be null:
 	// true
@@ -1626,7 +1626,7 @@ func (s *CreateManagedAgentResponseBodyDataNetwork) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataNetworkAccessInternet struct {
-	// Specifies whether to allow access to the Internet.
+	// Specifies whether to allow Internet access.
 	//
 	// example:
 	//
@@ -1656,7 +1656,7 @@ func (s *CreateManagedAgentResponseBodyDataNetworkAccessInternet) Validate() err
 }
 
 type CreateManagedAgentResponseBodyDataNetworkAccessVpc struct {
-	// Specifies whether to allow access to the VPC.
+	// Specifies whether to allow VPC access.
 	//
 	// example:
 	//
@@ -1692,7 +1692,7 @@ type CreateManagedAgentResponseBodyDataOssMounts struct {
 	//
 	// bucket-001
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
 	//
 	// example:
 	//
@@ -1704,7 +1704,7 @@ type CreateManagedAgentResponseBodyDataOssMounts struct {
 	//
 	// datasets
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether the mount is read-only. Default value: false.
+	// Specifies whether to mount the directory as read-only. Default value: false.
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
 }
 
@@ -1884,7 +1884,7 @@ func (s *CreateManagedAgentResponseBodyDataRuntime) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataRuntimeCompute struct {
-	// The compute specifications.
+	// The compute specification.
 	//
 	// This parameter is required.
 	//
@@ -1916,7 +1916,7 @@ func (s *CreateManagedAgentResponseBodyDataRuntimeCompute) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataRuntimeHpa struct {
-	// Specifies whether elastic scaling is enabled in the current configuration.
+	// Specifies whether elastic auto-scaling is enabled in the current configuration.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The maximum number of concurrent sessions per instance in the current configuration.
 	//
@@ -1924,19 +1924,19 @@ type CreateManagedAgentResponseBodyDataRuntimeHpa struct {
 	//
 	// 5
 	MaxConcurrentSessionsPerSandbox *int32 `json:"maxConcurrentSessionsPerSandbox,omitempty" xml:"maxConcurrentSessionsPerSandbox,omitempty"`
-	// The maximum number of instances in the current configuration.
+	// The upper limit of the number of instances in the current configuration.
 	//
 	// example:
 	//
 	// 3
 	MaxSandboxCount *int32 `json:"maxSandboxCount,omitempty" xml:"maxSandboxCount,omitempty"`
-	// The minimum number of instances in the current configuration.
+	// The lower limit of the number of instances in the current configuration.
 	//
 	// example:
 	//
 	// 1
 	MinSandboxCount *int32 `json:"minSandboxCount,omitempty" xml:"minSandboxCount,omitempty"`
-	// The maximum session idle time in the current configuration, in seconds.
+	// The maximum idle time for a session in the current configuration, in seconds.
 	//
 	// example:
 	//
@@ -2008,7 +2008,7 @@ type CreateManagedAgentResponseBodyDataRuntimeSessionPolicy struct {
 	//
 	// X-Session-Id
 	HeaderName *string `json:"headerName,omitempty" xml:"headerName,omitempty"`
-	// The type of the session policy.
+	// The session policy type.
 	//
 	// This parameter is required.
 	//
@@ -2055,7 +2055,7 @@ type CreateManagedAgentResponseBodyDataSkills struct {
 	//
 	// 1.0.0
 	AppliedVersion *string `json:"appliedVersion,omitempty" xml:"appliedVersion,omitempty"`
-	// Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.
+	// Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.
 	//
 	// example:
 	//
@@ -2073,13 +2073,13 @@ type CreateManagedAgentResponseBodyDataSkills struct {
 	//
 	// 1.0.0
 	ResolvedVersion *string `json:"resolvedVersion,omitempty" xml:"resolvedVersion,omitempty"`
-	// The source type of the skill.
+	// The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).
 	//
 	// example:
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The current target version compatible with legacy clients. New clients use resolvedVersion and determine the runtime effective version based on appliedVersion.
+	// The current target version for legacy client compatibility. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.
 	//
 	// example:
 	//
@@ -2170,13 +2170,13 @@ func (s *CreateManagedAgentResponseBodyDataSkills) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataSkillsVersionSelector struct {
-	// The type of the version selector.
+	// The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).
 	//
 	// example:
 	//
 	// LABEL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+	// The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
 	//
 	// example:
 	//
@@ -2329,7 +2329,7 @@ func (s *CreateManagedAgentResponseBodyDataSubAgentsSkills) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataTemplate struct {
-	// The AI Registry template configuration.
+	// The AI registry template configuration.
 	AiRegistry *CreateManagedAgentResponseBodyDataTemplateAiRegistry `json:"aiRegistry,omitempty" xml:"aiRegistry,omitempty" type:"Struct"`
 }
 
@@ -2360,7 +2360,7 @@ func (s *CreateManagedAgentResponseBodyDataTemplate) Validate() error {
 }
 
 type CreateManagedAgentResponseBodyDataTemplateAiRegistry struct {
-	// The name of the template in the AI Registry.
+	// The name of the template in the AI registry.
 	//
 	// This parameter is required.
 	//
@@ -2368,7 +2368,7 @@ type CreateManagedAgentResponseBodyDataTemplateAiRegistry struct {
 	//
 	// code-review-template
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The version of the template in the AI Registry.
+	// The version of the template in the AI registry.
 	//
 	// example:
 	//

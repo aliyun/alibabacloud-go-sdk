@@ -18,7 +18,7 @@ type iUpdateWorkspaceShrinkRequest interface {
 }
 
 type UpdateWorkspaceShrinkRequest struct {
-	// The ID of the region where the workspace resides.
+	// The region ID of the workspace.
 	//
 	// example:
 	//
@@ -26,7 +26,7 @@ type UpdateWorkspaceShrinkRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The request body for updating a workspace.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The client token used to ensure idempotence.
+	// The client idempotency token.
 	//
 	// example:
 	//

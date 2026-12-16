@@ -156,7 +156,7 @@ type GetWorkspaceResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *GetWorkspaceResponseBodyDataNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The region ID of the workspace.
+	// The ID of the region where the workspace is located.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type GetWorkspaceResponseBodyData struct {
 	//
 	// PRIVATE
 	StorageType *string `json:"storageType,omitempty" xml:"storageType,omitempty"`
-	// The tenant ID.
+	// The ID of the tenant to which the workspace belongs.
 	//
 	// example:
 	//
@@ -326,13 +326,13 @@ func (s *GetWorkspaceResponseBodyData) Validate() error {
 }
 
 type GetWorkspaceResponseBodyDataNetworkConfiguration struct {
-	// The private ingress access switch for the workspace. A value of true indicates that it is enabled, and false indicates that it is disabled. This switch is independent of the enabled field in the user VPC network configuration.
+	// The private ingress access switch for the workspace. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This switch is independent of the enabled field in the user VPC network configuration.
 	//
 	// example:
 	//
 	// true
 	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. This setting only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+	// Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the change failed in the current round. This parameter only controls the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
 	//
 	// example:
 	//
@@ -344,7 +344,7 @@ type GetWorkspaceResponseBodyDataNetworkConfiguration struct {
 	//
 	// 203.0.113.10
 	PublicEgressIp *string `json:"publicEgressIp,omitempty" xml:"publicEgressIp,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this setting.
+	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When this feature is disabled, the public endpoints of all agent endpoints in the workspace are disabled. When this feature is re-enabled, the original public endpoints are restored. INNER_DIRECT and user VPC endpoints are not affected. Collaboration and Element Web endpoints are not controlled by this feature.
 	//
 	// example:
 	//
@@ -417,12 +417,24 @@ func (s *GetWorkspaceResponseBodyDataNetworkConfiguration) Validate() error {
 }
 
 type GetWorkspaceResponseBodyDataNetworkConfigurationVpc struct {
+	// The ID of the VPC egress security group.
+	//
+	// example:
+	//
+	// sg-bp1234567890
+	EgressSecurityGroupId *string `json:"egressSecurityGroupId,omitempty" xml:"egressSecurityGroupId,omitempty"`
 	// Specifies whether the VPC network is enabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The ID of the VPC ingress security group.
+	//
+	// example:
+	//
+	// sg-bp1234567890
+	IngressSecurityGroupId *string `json:"ingressSecurityGroupId,omitempty" xml:"ingressSecurityGroupId,omitempty"`
 	// The vSwitch IDs.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
 	// The ID of the user VPC.
@@ -441,8 +453,16 @@ func (s GetWorkspaceResponseBodyDataNetworkConfigurationVpc) GoString() string {
 	return s.String()
 }
 
+func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) GetEgressSecurityGroupId() *string {
+	return s.EgressSecurityGroupId
+}
+
 func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) GetEnabled() *bool {
 	return s.Enabled
+}
+
+func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) GetIngressSecurityGroupId() *string {
+	return s.IngressSecurityGroupId
 }
 
 func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) GetVSwitchIds() []*string {
@@ -453,8 +473,18 @@ func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) GetVpcId() *string
 	return s.VpcId
 }
 
+func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) SetEgressSecurityGroupId(v string) *GetWorkspaceResponseBodyDataNetworkConfigurationVpc {
+	s.EgressSecurityGroupId = &v
+	return s
+}
+
 func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) SetEnabled(v bool) *GetWorkspaceResponseBodyDataNetworkConfigurationVpc {
 	s.Enabled = &v
+	return s
+}
+
+func (s *GetWorkspaceResponseBodyDataNetworkConfigurationVpc) SetIngressSecurityGroupId(v string) *GetWorkspaceResponseBodyDataNetworkConfigurationVpc {
+	s.IngressSecurityGroupId = &v
 	return s
 }
 

@@ -14,7 +14,7 @@ type iCompleteProtectedOriginalUploadRequest interface {
 }
 
 type CompleteProtectedOriginalUploadRequest struct {
-	// 使用上传分片时相同的资产 ID、文件大小和校验值。
+	// The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.
 	//
 	// This parameter is required.
 	Body *CompleteProtectedOriginalUploadRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
@@ -47,7 +47,7 @@ func (s *CompleteProtectedOriginalUploadRequest) Validate() error {
 }
 
 type CompleteProtectedOriginalUploadRequestBody struct {
-	// 原件名称及受支持的扩展名。
+	// The name and supported extension of the original document.
 	//
 	// This parameter is required.
 	//
@@ -55,7 +55,7 @@ type CompleteProtectedOriginalUploadRequestBody struct {
 	//
 	// guide.txt
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// 完整文件原始字节的 SHA-256，64 位小写十六进制。
+	// The SHA-256 hash of the raw bytes of the complete file, represented as a 64-character lowercase hexadecimal string.
 	//
 	// This parameter is required.
 	//
@@ -63,7 +63,7 @@ type CompleteProtectedOriginalUploadRequestBody struct {
 	//
 	// 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
 	FileSha256 *string `json:"fileSha256,omitempty" xml:"fileSha256,omitempty"`
-	// 解码后的总字节数，范围为 1 至 52428800。
+	// The total number of bytes after decoding. Valid values: 1 to 52428800.
 	//
 	// This parameter is required.
 	//

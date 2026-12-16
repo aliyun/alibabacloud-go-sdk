@@ -16,9 +16,9 @@ type iCreateServiceEndpointRequest interface {
 }
 
 type CreateServiceEndpointRequest struct {
-	// The name, routing target, and invocation authentication configuration of the service endpoint to be created, as well as the optional initial elasticity configuration and public network inbound switch.
+	// The name, routing target, and invocation authentication configuration of the service endpoint to be created, as well as the optional initial elasticity configuration and public inbound access switch.
 	Body *CreateServiceEndpointRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// Required when elasticity initialization is included, and verified by the server. The same retry reuses the token and the original request. If the logical content changes, a new token must be used. Passing different content with the same token returns InvalidParameter. The token must be 1 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not extend the retention period. After expiration, it is verified again as a new submission.
+	// Required when elasticity initialization is included and verified by the server. The same retry reuses the token and the original request. If the logical content changes, use a new token. The same token with different content returns InvalidParameter. The token must be 1 to 128 characters in length and can contain English letters, digits, periods (.), underscores (_), colons (:), and hyphens (-). The scope is the tenant and workspace. The receipt is retained for 7 days from the time of successful acceptance. Replays do not extend the period. After expiration, it is re-verified as a new submission.
 	//
 	// example:
 	//
@@ -62,11 +62,11 @@ func (s *CreateServiceEndpointRequest) Validate() error {
 }
 
 type CreateServiceEndpointRequestBody struct {
-	// Sets the invocation authentication configuration saved for the service endpoint, specified by type. For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent. The management operation for creating service endpoints still uses AccessKey (AK) or Security Token Service (STS) authentication and Resource Access Management (RAM) authorization.
+	// Sets the invocation authentication configuration saved for the service endpoint, specified by type. For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent. The management API for creating service endpoints still uses AccessKey or STS authentication and RAM authorization.
 	//
 	// This parameter is required.
 	Authentication *CreateServiceEndpointRequestBodyAuthentication `json:"authentication,omitempty" xml:"authentication,omitempty" type:"Struct"`
-	// Explicitly provided when creating a service endpoint with elasticity capabilities. The capability scope follows existing rules. Null or partial patches are not accepted. It must include enabled, the basic minSandboxCount and maxSandboxCount, and the complete dynamicPolicy. The basic upper and lower limits are both 0 to 100, and minSandboxCount must be less than or equal to maxSandboxCount. To disable dynamic scaling and use no policies, pass enabled=false and policies=[]. When elasticity initialization is included, clientToken must be provided, and updateElasticity must not be passed. Conditional requirements and cross-field constraints are verified by the server.
+	// Explicitly provided when creating a service endpoint with elasticity capabilities. The capability scope follows existing rules. Null or partial patches are not accepted. It must include enabled, the basic minSandboxCount and maxSandboxCount, and the complete dynamicPolicy. The basic upper and lower limits are both 0 to 100, and min must be less than or equal to max. To disable dynamic scaling and use no policies, pass enabled=false and policies=[]. When elasticity initialization is included, clientToken must be provided, and updateElasticity is not passed. When SESSION_WATERLINE is explicitly selected, minIdleSessions must be filled in. For legacy calls, omitting new fields follows the original capacity behavior. Conditional requirements and cross-field constraints are verified by the server.
 	ElasticityPolicy *CreateServiceEndpointRequestBodyElasticityPolicy `json:"elasticityPolicy,omitempty" xml:"elasticityPolicy,omitempty" type:"Struct"`
 	// The name of the named service endpoint to be created. For the Router type, the name must be 1 to 128 characters in length and can contain lowercase letters, digits, underscores (_), and hyphens (-). It must start with a letter or a digit, cannot use the reserved name default, and must be unique within the same agent. The names of Router and hybrid ingress endpoints cannot be changed after creation.
 	//
@@ -76,7 +76,7 @@ type CreateServiceEndpointRequestBody struct {
 	//
 	// production
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether to enable public network inbound access for the service endpoint. If omitted, it is initialized to true. If true or false is passed, it is saved as the passed value. An explicit null or non-boolean value returns InvalidParameter. Whether public network access is actually enabled is also subject to the public network inbound limit of the workspace. For more information, see effectivePublicAccessEnabled in the response.
+	// If omitted, it is initialized to true. If true or false is passed, it is saved as the passed value. An explicit null or non-boolean value returns InvalidParameter. Whether the public network is actually opened is also subject to the public inbound access limit of the workspace. See effectivePublicAccessEnabled in the response.
 	PublicAccessEnabled *bool `json:"publicAccessEnabled,omitempty" xml:"publicAccessEnabled,omitempty"`
 	// Specifies the agent and its version associated with the service endpoint. The routing targets of collaboration components are maintained internally by the platform.
 	//
@@ -157,13 +157,7 @@ func (s *CreateServiceEndpointRequestBody) Validate() error {
 }
 
 type CreateServiceEndpointRequestBodyAuthentication struct {
-	// The saved invocation authentication type. Valid values:
-	//
-	// - NONE: Configured to not use the endpoint API key.
-	//
-	// - API_KEY: Configured to use the endpoint API key.
-	//
-	// For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent and cannot be determined solely based on this field.
+	// The saved invocation authentication type. NONE indicates that the endpoint API key is not used. API_KEY indicates that the endpoint API key is used. For AGENT_VERSION endpoints of non-EDGE agents, the actual API key verification is determined by the current inbound authentication configuration of the agent and cannot be determined solely based on this field.
 	//
 	// This parameter is required.
 	//
@@ -195,26 +189,38 @@ func (s *CreateServiceEndpointRequestBodyAuthentication) Validate() error {
 }
 
 type CreateServiceEndpointRequestBodyElasticityPolicy struct {
-	// Required. It must include enabled and policies, and is verified by the server. It is independent of the overall auto-scaling switch.
+	// Required. It must include enabled and policies and is verified by the server. It is independent of the overall auto-scaling switch.
 	DynamicPolicy *CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicy `json:"dynamicPolicy,omitempty" xml:"dynamicPolicy,omitempty" type:"Struct"`
-	// Specifies whether to enable the overall auto-scaling mode. This parameter is required when elasticityPolicy is passed and is verified by the server.
+	// This field must be provided when elasticityPolicy is passed in and is verified by the server.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Specifies whether to enable the overall auto-scaling mode. This parameter is required when elasticityPolicy is passed and is verified by the server.
+	// This field must be provided when elasticityPolicy is passed in and is verified by the server.
 	//
 	// example:
 	//
 	// 5
 	MaxSandboxCount *int32 `json:"maxSandboxCount,omitempty" xml:"maxSandboxCount,omitempty"`
-	// Specifies whether to enable the overall auto-scaling mode. This parameter is required when elasticityPolicy is passed and is verified by the server.
+	// A non-negative integer. Fill in this field when explicitly creating a waterline policy. The default value for new forms is 1, and the default value for legacy requests is 0. A value of 0 disables extra reservation. When the waterline takes effect, it must not exceed the maximum number of instances multiplied by the number of sessions per instance of the bound version. The waterline cannot be enabled when each instance has only one session.
+	//
+	// example:
+	//
+	// 2
+	MinIdleSessions *int32 `json:"minIdleSessions,omitempty" xml:"minIdleSessions,omitempty"`
+	// This field must be provided when elasticityPolicy is passed in and is verified by the server.
 	//
 	// example:
 	//
 	// 1
 	MinSandboxCount *int32 `json:"minSandboxCount,omitempty" xml:"minSandboxCount,omitempty"`
+	// SESSION_WATERLINE supplements capacity based on the number of idle sessions. SCHEDULED uses enabled and non-empty scheduled rules. During creation, it must be consistent with dynamicPolicy.enabled. For legacy requests, the mode is derived from enabled and non-empty scheduled rules.
+	//
+	// example:
+	//
+	// SESSION_WATERLINE
+	ScalingMode *string `json:"scalingMode,omitempty" xml:"scalingMode,omitempty"`
 }
 
 func (s CreateServiceEndpointRequestBodyElasticityPolicy) String() string {
@@ -237,8 +243,16 @@ func (s *CreateServiceEndpointRequestBodyElasticityPolicy) GetMaxSandboxCount() 
 	return s.MaxSandboxCount
 }
 
+func (s *CreateServiceEndpointRequestBodyElasticityPolicy) GetMinIdleSessions() *int32 {
+	return s.MinIdleSessions
+}
+
 func (s *CreateServiceEndpointRequestBodyElasticityPolicy) GetMinSandboxCount() *int32 {
 	return s.MinSandboxCount
+}
+
+func (s *CreateServiceEndpointRequestBodyElasticityPolicy) GetScalingMode() *string {
+	return s.ScalingMode
 }
 
 func (s *CreateServiceEndpointRequestBodyElasticityPolicy) SetDynamicPolicy(v *CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicy) *CreateServiceEndpointRequestBodyElasticityPolicy {
@@ -256,8 +270,18 @@ func (s *CreateServiceEndpointRequestBodyElasticityPolicy) SetMaxSandboxCount(v 
 	return s
 }
 
+func (s *CreateServiceEndpointRequestBodyElasticityPolicy) SetMinIdleSessions(v int32) *CreateServiceEndpointRequestBodyElasticityPolicy {
+	s.MinIdleSessions = &v
+	return s
+}
+
 func (s *CreateServiceEndpointRequestBodyElasticityPolicy) SetMinSandboxCount(v int32) *CreateServiceEndpointRequestBodyElasticityPolicy {
 	s.MinSandboxCount = &v
+	return s
+}
+
+func (s *CreateServiceEndpointRequestBodyElasticityPolicy) SetScalingMode(v string) *CreateServiceEndpointRequestBodyElasticityPolicy {
+	s.ScalingMode = &v
 	return s
 }
 
@@ -271,13 +295,13 @@ func (s *CreateServiceEndpointRequestBodyElasticityPolicy) Validate() error {
 }
 
 type CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicy struct {
-	// Specifies whether to enable dynamic policies. This parameter is required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When finally enabled, policies must not be empty.
+	// Required during creation. If omitted during an update, the original value is retained. Disabling it retains existing policies and restores the basic upper and lower limits. Re-enabling it triggers immediate calculation. When it is finally enabled, policies must not be empty.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// Required during creation. If omitted during an update, the original list is retained. If passed, it replaces the entire list and is not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not indicate priority.
+	// Required during creation. If omitted during an update, the original list is retained. If passed in, the entire list is replaced and not merged by ID. To clear the list, you must also ensure that the final enabled value is false. Each item must be complete. Conditional requirements and cross-field constraints are verified by the server. The display order does not indicate priority.
 	Policies []*CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPolicies `json:"policies,omitempty" xml:"policies,omitempty" type:"Repeated"`
 }
 
@@ -327,19 +351,19 @@ type CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPolicies struc
 	//
 	// 2026-12-01T00:00:00
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// Required. It must be unique and stable within the endpoint. It is generated by the frontend when added, and retained during editing and retries.
+	// Required. It must be unique and stable within the endpoint. It is generated by the frontend when added and retained during editing and retries.
 	//
 	// example:
 	//
 	// policy-weekday
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Required. Valid values: 5 for regular and 10 for high priority. New policies default to regular priority, which must be explicitly provided upon submission. The operation does not set a default value. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, except for end-to-end connections. Long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. The priority must be explicitly provided.
+	// Required. 5 indicates regular and 10 indicates high priority. The default selection for new policies is regular. It must be explicitly carried during submission, and no API default value is set. When the final dynamicPolicy.enabled is true, the validity periods of high-priority policies must not overlap, but contiguous periods are allowed, and long-term high-priority policies can overlap with other high-priority policies. When disabled, overlapping drafts can be saved, and the final configuration is verified when re-enabled. The validity of other fields and trigger conflicts within the policy are always verified. The priority must be explicitly provided.
 	//
 	// example:
 	//
 	// 5
 	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
-	// Required. Valid values: daily for every day, weekly for every week, and monthly for every month. Only submit the fields corresponding to the cycle.
+	// Required. daily means every day, weekly means every week, and monthly means every month. Only submit the fields corresponding to the cycle.
 	//
 	// example:
 	//
@@ -359,7 +383,7 @@ type CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPolicies struc
 	//
 	// Asia/Shanghai
 	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
-	// Required. Valid values: forever for long-term validity and range for short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If there are no candidates, the basic values are restored, and the saved configurations are not automatically deleted.
+	// Required. forever indicates long-term validity, and range indicates short-term validity. After expiration, the policy and its trigger results exit the current calculation, and the remaining policies are recalculated. If there are no candidates, the basic values are restored, and the saved configurations are not automatically deleted.
 	//
 	// example:
 	//
@@ -461,19 +485,19 @@ func (s *CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPolicies) 
 }
 
 type CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPoliciesTimePoints struct {
-	// Required. Valid values are 1 to 100.
+	// Required. The value ranges from 1 to 100.
 	//
 	// example:
 	//
 	// 5
 	MaxInstances *int32 `json:"maxInstances,omitempty" xml:"maxInstances,omitempty"`
-	// Required. Valid values are 0 to 100, and it must not be greater than maxInstances in the same item.
+	// Required. The value ranges from 0 to 100 and is not greater than maxInstances in the same item.
 	//
 	// example:
 	//
 	// 1
 	MinInstances *int32 `json:"minInstances,omitempty" xml:"minInstances,omitempty"`
-	// Required only for each trigger point of monthly policies. It must be non-empty and deduplicated. Valid values are integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. It must be omitted for other cycles.
+	// Required only for each trigger point of monthly. It must be non-empty and deduplicated, with integers from 1 to 31. Each row is selected independently. If a date does not exist in a month, it is not triggered and is not postponed to the end of the month. It must be omitted for other cycles.
 	MonthDays []*int32 `json:"monthDays,omitempty" xml:"monthDays,omitempty" type:"Repeated"`
 	// Required. The format is HH:mm:ss, interpreted in the time zone of the policy, accurate to the minute, and the seconds are fixed at 00.
 	//
@@ -481,7 +505,7 @@ type CreateServiceEndpointRequestBodyElasticityPolicyDynamicPolicyPoliciesTimePo
 	//
 	// 09:00:00
 	Time *string `json:"time,omitempty" xml:"time,omitempty"`
-	// Required only for each trigger point of weekly policies. It must be non-empty and deduplicated. Valid values are integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. It must be omitted for other cycles.
+	// Required only for each trigger point of weekly. It must be non-empty and deduplicated, with integers from 1 to 7, where 1 represents Monday and 7 represents Sunday. Each row is selected independently. It must be omitted for other cycles.
 	Weekdays []*int32 `json:"weekdays,omitempty" xml:"weekdays,omitempty" type:"Repeated"`
 }
 
@@ -567,7 +591,7 @@ type CreateServiceEndpointRequestBodyTarget struct {
 	//
 	// wrb-0123456789abcdef0123456789abcdef
 	ResourceBindingId *string `json:"resourceBindingId,omitempty" xml:"resourceBindingId,omitempty"`
-	// The public creation operation only supports AGENT_VERSION, which indicates routing to a specified agent version. TEAM_COLLABORATION indicates a collaboration component. Service endpoints for collaboration components are created internally by the platform.
+	// The public creation API only supports AGENT_VERSION, which indicates routing to a specified agent version. TEAM_COLLABORATION indicates a collaboration component. Service endpoints for collaboration components are created internally by the platform.
 	//
 	// This parameter is required.
 	//

@@ -50,7 +50,7 @@ type CreateWorkspaceResponseBody struct {
 	//
 	// request-123456
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *CreateWorkspaceResponseBody) Validate() error {
 }
 
 type CreateWorkspaceResponseBodyData struct {
-	// The AI Registry namespace ID. Returned after related resources are bound; may be empty during initialization.
+	// The AI Registry namespace ID. This value is returned after the related resources are bound and may be empty during initialization.
 	//
 	// if can be null:
 	// true
@@ -145,13 +145,13 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// AUTHORIZED
 	AuthorizationStatus *string `json:"authorizationStatus,omitempty" xml:"authorizationStatus,omitempty"`
-	// The private OSS bucket name.
+	// The name of the private OSS bucket.
 	//
 	// example:
 	//
 	// bucket-001
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The Cloud Monitor workspace ID. Returned after related resources are bound; may be empty during initialization. When binding to an existing user CMS workspace, returns the CMS workspace name specified in the creation request.
+	// The CloudMonitor workspace ID. This value is returned after the related resources are bound and may be empty during initialization.
 	//
 	// if can be null:
 	// true
@@ -160,7 +160,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// cms-ws-0123456789abcdef
 	CmsWorkspaceId *string `json:"cmsWorkspaceId,omitempty" xml:"cmsWorkspaceId,omitempty"`
-	// The workspace creation time in ISO-8601 format.
+	// The time when the workspace was created. The time is in the ISO 8601 format.
 	//
 	// This parameter is required.
 	//
@@ -168,7 +168,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// 2026-08-28T10:00:00+08:00
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The workspace name.
+	// The name of the workspace.
 	//
 	// example:
 	//
@@ -176,13 +176,13 @@ type CreateWorkspaceResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *CreateWorkspaceResponseBodyDataNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The region ID where the workspace is located.
+	// The ID of the region where the workspace is located.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The resource group ID to which the workspace belongs. May not yet be returned when the creation request is accepted.
+	// The ID of the resource group to which the workspace belongs. This value may be empty if no resource group is specified.
 	//
 	// if can be null:
 	// true
@@ -197,7 +197,7 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// Initialized
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Supplementary reason for the current workspace status; used to display the specific reason when initialization fails or authorization is pending. May be empty under normal circumstances.
+	// The supplementary reason for the current status of the workspace. This value is used to display the specific reason when initialization fails or authorization is pending, and may be empty under normal circumstances.
 	//
 	// if can be null:
 	// true
@@ -206,17 +206,17 @@ type CreateWorkspaceResponseBodyData struct {
 	//
 	// Waiting for OSS RAM authorization
 	StatusReason *string `json:"statusReason,omitempty" xml:"statusReason,omitempty"`
-	// The workspace storage type.
+	// The storage type of the workspace.
 	//
 	// example:
 	//
 	// PRIVATE
 	StorageType *string `json:"storageType,omitempty" xml:"storageType,omitempty"`
-	// The workspace tag list. Returns an empty array when no tags are set.
+	// The list of tags for the workspace. An empty array is returned if no tags are set.
 	//
 	// This parameter is required.
 	Tags []*CreateWorkspaceResponseBodyDataTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The tenant ID to which the workspace belongs.
+	// The ID of the tenant to which the workspace belongs.
 	//
 	// example:
 	//
@@ -392,25 +392,25 @@ func (s *CreateWorkspaceResponseBodyData) Validate() error {
 }
 
 type CreateWorkspaceResponseBodyDataNetworkConfiguration struct {
-	// The configuration value of the private network ingress switch.
+	// The configuration value of the private ingress switch.
 	//
 	// example:
 	//
 	// true
 	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
-	// Returns the target configuration value; Updating indicates that the change is still in progress, and UpdateFailed indicates that the current round of change has failed. Controls only the platform public network egress for the latest version of managed and custom agents; does not control pinned historical versions, model/MCP proxy egress, or the public network egress of the user\"s own VPC.
+	// Returns the target configuration value. Updating indicates that the change is still in progress, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public egress of the platform. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Returns the target configuration value; Updating indicates that the change is in progress, and UpdateFailed indicates that the change has failed. When disabled, all Agent Endpoint public network entries in the workspace are closed, and the original public network entries are restored when re-enabled; INNER_DIRECT and user VPC entries are not affected, and collaboration and Element Web entries are not within the scope of control.
+	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed, and the original public ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
 	//
 	// example:
 	//
 	// true
 	PublicIngressEnabled *bool `json:"publicIngressEnabled,omitempty" xml:"publicIngressEnabled,omitempty"`
-	// The user VPC network configuration.
+	// The VPC network configuration of the user.
 	Vpc *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
 }
 
@@ -468,15 +468,27 @@ func (s *CreateWorkspaceResponseBodyDataNetworkConfiguration) Validate() error {
 }
 
 type CreateWorkspaceResponseBodyDataNetworkConfigurationVpc struct {
-	// Whether to enable the VPC network.
+	// The ID of the egress security group for the VPC.
+	//
+	// example:
+	//
+	// sg-bp1234567890
+	EgressSecurityGroupId *string `json:"egressSecurityGroupId,omitempty" xml:"egressSecurityGroupId,omitempty"`
+	// Specifies whether to enable the VPC network.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The ID of the ingress security group for the VPC.
+	//
+	// example:
+	//
+	// sg-bp1234567890
+	IngressSecurityGroupId *string `json:"ingressSecurityGroupId,omitempty" xml:"ingressSecurityGroupId,omitempty"`
 	// The list of vSwitch IDs.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
-	// The user VPC ID.
+	// The ID of the user VPC.
 	//
 	// example:
 	//
@@ -492,8 +504,16 @@ func (s CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) GoString() strin
 	return s.String()
 }
 
+func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetEgressSecurityGroupId() *string {
+	return s.EgressSecurityGroupId
+}
+
 func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetEnabled() *bool {
 	return s.Enabled
+}
+
+func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetIngressSecurityGroupId() *string {
+	return s.IngressSecurityGroupId
 }
 
 func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetVSwitchIds() []*string {
@@ -504,8 +524,18 @@ func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetVpcId() *str
 	return s.VpcId
 }
 
+func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) SetEgressSecurityGroupId(v string) *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc {
+	s.EgressSecurityGroupId = &v
+	return s
+}
+
 func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) SetEnabled(v bool) *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc {
 	s.Enabled = &v
+	return s
+}
+
+func (s *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc) SetIngressSecurityGroupId(v string) *CreateWorkspaceResponseBodyDataNetworkConfigurationVpc {
+	s.IngressSecurityGroupId = &v
 	return s
 }
 

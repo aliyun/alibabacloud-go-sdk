@@ -24,33 +24,33 @@ type iDownloadProtectedOriginalResponseBody interface {
 }
 
 type DownloadProtectedOriginalResponseBody struct {
-	// 请求成功时返回 SUCCESS，失败时返回对应的错误码。
+	// The business status code. SUCCESS is returned if the request succeeds, and the corresponding error code is returned if the request fails.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 本次鉴权后解封的字节。原件响应不应被缓存。
+	// The bytes unsealed after the current authentication. The original file response must not be cached.
 	Data *DownloadProtectedOriginalResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// 本次请求返回的 HTTP 状态码。
+	// The HTTP status code returned for the request.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// 请求的处理结果。请求失败时，可结合 code 查看原因。
+	// The processing result of the request. If the request fails, you can check the cause by using the code.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 本次请求的唯一标识。排查问题时，请提供此 ID。
+	// The unique identifier of the request. Provide this ID when you troubleshoot issues.
 	//
 	// example:
 	//
 	// A4B61D85-7B55-4CE2-A1AC-117D60F34026
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// 请求成功时返回 true，失败时返回 false。
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -130,19 +130,19 @@ func (s *DownloadProtectedOriginalResponseBody) Validate() error {
 }
 
 type DownloadProtectedOriginalResponseBodyData struct {
-	// 本次读取的资产 ID。
+	// The ID of the asset read in the current request.
 	//
 	// example:
 	//
 	// asset-001
 	AssetId *string `json:"assetId,omitempty" xml:"assetId,omitempty"`
-	// 原件原始字节的标准 Base64 编码。
+	// The standard Base64 encoding of the raw bytes of the original file.
 	//
 	// example:
 	//
 	// dGVzdA==
 	ContentBase64 *string `json:"contentBase64,omitempty" xml:"contentBase64,omitempty"`
-	// 供调用方保存时使用。
+	// The file name to be used by the caller when saving the file.
 	//
 	// example:
 	//

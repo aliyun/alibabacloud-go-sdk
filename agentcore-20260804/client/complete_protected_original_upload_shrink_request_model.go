@@ -14,7 +14,7 @@ type iCompleteProtectedOriginalUploadShrinkRequest interface {
 }
 
 type CompleteProtectedOriginalUploadShrinkRequest struct {
-	// 使用上传分片时相同的资产 ID、文件大小和校验值。
+	// The original document information. You must use the same asset ID, file size, and checksum as those used when uploading the chunks.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

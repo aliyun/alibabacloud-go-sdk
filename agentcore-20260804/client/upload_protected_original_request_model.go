@@ -14,7 +14,7 @@ type iUploadProtectedOriginalRequest interface {
 }
 
 type UploadProtectedOriginalRequest struct {
-	// 传输使用 Base64，解码后的原始文件为 1 字节至 50 MiB。
+	// The content is transmitted in Base64 encoding. The decoded original file size ranges from 1 byte to 8 MiB.
 	//
 	// This parameter is required.
 	Body *UploadProtectedOriginalRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
@@ -47,7 +47,7 @@ func (s *UploadProtectedOriginalRequest) Validate() error {
 }
 
 type UploadProtectedOriginalRequestBody struct {
-	// 文件原始字节的标准 Base64 编码。
+	// The standard Base64 encoding of the original bytes of the file.
 	//
 	// This parameter is required.
 	//
@@ -55,7 +55,7 @@ type UploadProtectedOriginalRequestBody struct {
 	//
 	// dGVzdA==
 	ContentBase64 *string `json:"contentBase64,omitempty" xml:"contentBase64,omitempty"`
-	// 原件名称及受支持的扩展名。
+	// The name and supported extension of the original document.
 	//
 	// This parameter is required.
 	//

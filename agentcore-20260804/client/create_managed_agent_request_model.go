@@ -18,7 +18,7 @@ type iCreateManagedAgentRequest interface {
 type CreateManagedAgentRequest struct {
 	// The request body.
 	Body *CreateManagedAgentRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
-	// The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
+	// The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.
 	//
 	// example:
 	//
@@ -74,13 +74,15 @@ type CreateManagedAgentRequestBody struct {
 	//
 	// ALL
 	AccessScope *string `json:"accessScope,omitempty" xml:"accessScope,omitempty"`
-	// The NAS storage mount configuration. Currently, only the AgenticFS type is supported, which is used to mount file directories in an access point to the agent runtime instance. This is the list of AgenticFS directory mounts. The total number of AgenticFS mounts and ossMounts cannot exceed 10. If this parameter is omitted or set to [] during creation, no mounts are configured. If this parameter is omitted during an update, the existing mounts are retained. If this parameter is set to [], the mounts are cleared. Null is not accepted.
+	// The NAS storage mount configuration. Currently supports the AgenticFS type, which is used to mount file directories from access points to agent runtime instances. This is a list of AgenticFS directory mounts. The total number of AgenticFS and OSS mounts cannot exceed 10. If omitted or set to [] during creation, no mounts are configured. If omitted during an update, the existing mounts are retained. If set to [] during an update, the mounts are cleared. Null is not accepted.
 	AgenticFsMounts []*CreateManagedAgentRequestBodyAgenticFsMounts `json:"agenticFsMounts,omitempty" xml:"agenticFsMounts,omitempty" type:"Repeated"`
 	// The context resource configuration.
 	//
 	// if can be null:
 	// false
 	ContextConfiguration *CreateManagedAgentRequestBodyContextConfiguration `json:"contextConfiguration,omitempty" xml:"contextConfiguration,omitempty" type:"Struct"`
+	// The initial elastic policy of the default endpoint.
+	DefaultEndpointElasticityPolicy *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy `json:"defaultEndpointElasticityPolicy,omitempty" xml:"defaultEndpointElasticityPolicy,omitempty" type:"Struct"`
 	// The description of the managed Harness agent.
 	//
 	// example:
@@ -89,9 +91,9 @@ type CreateManagedAgentRequestBody struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The environment configuration.
 	Environment *CreateManagedAgentRequestBodyEnvironment `json:"environment,omitempty" xml:"environment,omitempty" type:"Struct"`
-	// The runtime framework object. If this parameter is omitted, qwenpaw is used by default. Valid values: qwenpaw and qodercli. The type cannot be changed after creation.
+	// The runtime framework object. If omitted, the default value is qwenpaw. Supported values are qwenpaw and qodercli. The type cannot be changed after creation.
 	Harness *CreateManagedAgentRequestBodyHarness `json:"harness,omitempty" xml:"harness,omitempty" type:"Struct"`
-	// The optional human-in-the-loop (HITL) configuration. You can set hitl.askUser.enabled to specify whether to allow the agent to ask questions. Valid values: true and false. If hitl is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
+	// The optional human-in-the-loop (HITL) configuration. You can set `hitl.askUser.enabled` to specify whether to allow the agent to ask questions. Valid values: true and false. If `hitl` is omitted or set to null during creation, this configuration is not set and no default value is automatically populated.
 	//
 	// if can be null:
 	// true
@@ -116,7 +118,7 @@ type CreateManagedAgentRequestBody struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The runtime network configuration. If provided, you must include both accessInternet.enabled and accessVpc.enabled. Actual access is subject to workspace network restrictions.
 	Network *CreateManagedAgentRequestBodyNetwork `json:"network,omitempty" xml:"network,omitempty" type:"Struct"`
-	// The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. Updates replace the entire list. Pass an empty array [] to clear the list.
+	// The list of OSS directory mounts. The total number of items in this list and agenticFsMounts cannot exceed 10. During an update, this list is replaced entirely. Pass an empty array [] to clear the list.
 	OssMounts []*CreateManagedAgentRequestBodyOssMounts `json:"ossMounts,omitempty" xml:"ossMounts,omitempty" type:"Repeated"`
 	// The prompt variable declarations.
 	PromptVariables []*CreateManagedAgentRequestBodyPromptVariables `json:"promptVariables,omitempty" xml:"promptVariables,omitempty" type:"Repeated"`
@@ -156,6 +158,10 @@ func (s *CreateManagedAgentRequestBody) GetAgenticFsMounts() []*CreateManagedAge
 
 func (s *CreateManagedAgentRequestBody) GetContextConfiguration() *CreateManagedAgentRequestBodyContextConfiguration {
 	return s.ContextConfiguration
+}
+
+func (s *CreateManagedAgentRequestBody) GetDefaultEndpointElasticityPolicy() *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy {
+	return s.DefaultEndpointElasticityPolicy
 }
 
 func (s *CreateManagedAgentRequestBody) GetDescription() *string {
@@ -235,6 +241,11 @@ func (s *CreateManagedAgentRequestBody) SetAgenticFsMounts(v []*CreateManagedAge
 
 func (s *CreateManagedAgentRequestBody) SetContextConfiguration(v *CreateManagedAgentRequestBodyContextConfiguration) *CreateManagedAgentRequestBody {
 	s.ContextConfiguration = v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBody) SetDefaultEndpointElasticityPolicy(v *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) *CreateManagedAgentRequestBody {
+	s.DefaultEndpointElasticityPolicy = v
 	return s
 }
 
@@ -328,6 +339,11 @@ func (s *CreateManagedAgentRequestBody) Validate() error {
 			return err
 		}
 	}
+	if s.DefaultEndpointElasticityPolicy != nil {
+		if err := s.DefaultEndpointElasticityPolicy.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Environment != nil {
 		if err := s.Environment.Validate(); err != nil {
 			return err
@@ -412,25 +428,25 @@ func (s *CreateManagedAgentRequestBody) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyAgenticFsMounts struct {
-	// The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
 	//
 	// example:
 	//
 	// /mnt/agenticfs/data
 	MountPath *string `json:"mountPath,omitempty" xml:"mountPath,omitempty"`
-	// The existing non-empty relative directory under the access point. This parameter is required and validated by the backend for each mount item. The root directory, absolute paths, and parent directory segments are not allowed.
+	// The existing non-empty relative directory under the access point. This parameter is required for each mount item and validated by the backend. Root directories, absolute paths, and parent directory segments are not allowed.
 	//
 	// example:
 	//
 	// workspace/data
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether the mount is read-only. If this parameter is omitted, the default value is false. This parameter does not represent the read-only policy of a RAM role.
+	// Specifies whether the mount is read-only. If omitted, the default value is false. This does not represent a RAM role read-only policy.
 	//
 	// example:
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The access point domain name. This parameter is required and validated by the backend for each mount item. The value cannot contain a protocol, port, or path. Set this parameter to the DomainName value in the response of the NAS ListAccessPoints operation.
+	// The domain name of the access point. This parameter is required for each mount item and validated by the backend. It must not include the protocol, port, or path. Use the DomainName value from the NAS ListAccessPoints response.
 	//
 	// example:
 	//
@@ -543,7 +559,7 @@ func (s *CreateManagedAgentRequestBodyContextConfiguration) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyContextConfigurationBindings struct {
-	// The ID of the context resource in the current workspace.
+	// The context resource ID in the current workspace.
 	//
 	// example:
 	//
@@ -584,6 +600,384 @@ func (s *CreateManagedAgentRequestBodyContextConfigurationBindings) SetType(v st
 }
 
 func (s *CreateManagedAgentRequestBodyContextConfigurationBindings) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy struct {
+	// The dynamic policy configuration.
+	DynamicPolicy *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy `json:"dynamicPolicy,omitempty" xml:"dynamicPolicy,omitempty" type:"Struct"`
+	// Specifies whether to enable the automatic elasticity mode.
+	//
+	// example:
+	//
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The reserved maximum number of base instances.
+	//
+	// example:
+	//
+	// 5
+	MaxSandboxCount *int32 `json:"maxSandboxCount,omitempty" xml:"maxSandboxCount,omitempty"`
+	// The minimum number of idle sessions.
+	//
+	// example:
+	//
+	// 2
+	MinIdleSessions *int32 `json:"minIdleSessions,omitempty" xml:"minIdleSessions,omitempty"`
+	// The reserved minimum number of base instances.
+	//
+	// example:
+	//
+	// 1
+	MinSandboxCount *int32 `json:"minSandboxCount,omitempty" xml:"minSandboxCount,omitempty"`
+	// The endpoint elasticity type.
+	//
+	// example:
+	//
+	// SESSION_WATERLINE
+	ScalingMode *string `json:"scalingMode,omitempty" xml:"scalingMode,omitempty"`
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) GetDynamicPolicy() *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy {
+	return s.DynamicPolicy
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) GetEnabled() *bool {
+	return s.Enabled
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) GetMaxSandboxCount() *int32 {
+	return s.MaxSandboxCount
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) GetMinIdleSessions() *int32 {
+	return s.MinIdleSessions
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) GetMinSandboxCount() *int32 {
+	return s.MinSandboxCount
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) GetScalingMode() *string {
+	return s.ScalingMode
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) SetDynamicPolicy(v *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy {
+	s.DynamicPolicy = v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) SetEnabled(v bool) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy {
+	s.Enabled = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) SetMaxSandboxCount(v int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy {
+	s.MaxSandboxCount = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) SetMinIdleSessions(v int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy {
+	s.MinIdleSessions = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) SetMinSandboxCount(v int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy {
+	s.MinSandboxCount = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) SetScalingMode(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy {
+	s.ScalingMode = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicy) Validate() error {
+	if s.DynamicPolicy != nil {
+		if err := s.DynamicPolicy.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy struct {
+	// Specifies whether to enable the dynamic policy.
+	//
+	// example:
+	//
+	// true
+	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The complete dynamic policy list.
+	Policies []*CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies `json:"policies,omitempty" xml:"policies,omitempty" type:"Repeated"`
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) GoString() string {
+	return s.String()
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) GetEnabled() *bool {
+	return s.Enabled
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) GetPolicies() []*CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	return s.Policies
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) SetEnabled(v bool) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy {
+	s.Enabled = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) SetPolicies(v []*CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy {
+	s.Policies = v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicy) Validate() error {
+	if s.Policies != nil {
+		for _, item := range s.Policies {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies struct {
+	// The validity end time.
+	//
+	// example:
+	//
+	// 2026-12-01T00:00:00
+	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
+	// The policy identifier.
+	//
+	// example:
+	//
+	// policy-weekday
+	Id *string `json:"id,omitempty" xml:"id,omitempty"`
+	// The policy priority.
+	//
+	// example:
+	//
+	// 5
+	Priority *int32 `json:"priority,omitempty" xml:"priority,omitempty"`
+	// The repeat cycle.
+	//
+	// example:
+	//
+	// weekly
+	Repeat *string `json:"repeat,omitempty" xml:"repeat,omitempty"`
+	// The validity start time.
+	//
+	// example:
+	//
+	// 2026-11-01T00:00:00
+	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
+	// The cycle trigger time points.
+	TimePoints []*CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints `json:"timePoints,omitempty" xml:"timePoints,omitempty" type:"Repeated"`
+	// The policy time zone.
+	//
+	// example:
+	//
+	// Asia/Shanghai
+	TimeZone *string `json:"timeZone,omitempty" xml:"timeZone,omitempty"`
+	// The policy validity period type.
+	//
+	// example:
+	//
+	// range
+	Validity *string `json:"validity,omitempty" xml:"validity,omitempty"`
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GoString() string {
+	return s.String()
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetEndTime() *string {
+	return s.EndTime
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetId() *string {
+	return s.Id
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetPriority() *int32 {
+	return s.Priority
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetRepeat() *string {
+	return s.Repeat
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetStartTime() *string {
+	return s.StartTime
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetTimePoints() []*CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints {
+	return s.TimePoints
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetTimeZone() *string {
+	return s.TimeZone
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) GetValidity() *string {
+	return s.Validity
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetEndTime(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.EndTime = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetId(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.Id = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetPriority(v int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.Priority = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetRepeat(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.Repeat = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetStartTime(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.StartTime = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetTimePoints(v []*CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.TimePoints = v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetTimeZone(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.TimeZone = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) SetValidity(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies {
+	s.Validity = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPolicies) Validate() error {
+	if s.TimePoints != nil {
+		for _, item := range s.TimePoints {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints struct {
+	// The target maximum number of instances.
+	//
+	// example:
+	//
+	// 5
+	MaxInstances *int32 `json:"maxInstances,omitempty" xml:"maxInstances,omitempty"`
+	// The target minimum number of instances.
+	//
+	// example:
+	//
+	// 1
+	MinInstances *int32 `json:"minInstances,omitempty" xml:"minInstances,omitempty"`
+	// The day of month list.
+	MonthDays []*int32 `json:"monthDays,omitempty" xml:"monthDays,omitempty" type:"Repeated"`
+	// The trigger time.
+	//
+	// example:
+	//
+	// 09:00:00
+	Time *string `json:"time,omitempty" xml:"time,omitempty"`
+	// The weekday list.
+	Weekdays []*int32 `json:"weekdays,omitempty" xml:"weekdays,omitempty" type:"Repeated"`
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) GoString() string {
+	return s.String()
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) GetMaxInstances() *int32 {
+	return s.MaxInstances
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) GetMinInstances() *int32 {
+	return s.MinInstances
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) GetMonthDays() []*int32 {
+	return s.MonthDays
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) GetTime() *string {
+	return s.Time
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) GetWeekdays() []*int32 {
+	return s.Weekdays
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) SetMaxInstances(v int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints {
+	s.MaxInstances = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) SetMinInstances(v int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints {
+	s.MinInstances = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) SetMonthDays(v []*int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints {
+	s.MonthDays = v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) SetTime(v string) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints {
+	s.Time = &v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) SetWeekdays(v []*int32) *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints {
+	s.Weekdays = v
+	return s
+}
+
+func (s *CreateManagedAgentRequestBodyDefaultEndpointElasticityPolicyDynamicPolicyPoliciesTimePoints) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -643,7 +1037,7 @@ func (s *CreateManagedAgentRequestBodyEnvironment) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyEnvironmentCredentialReferences struct {
-	// The ID of the credential.
+	// The credential ID.
 	//
 	// This parameter is required.
 	//
@@ -726,7 +1120,7 @@ func (s *CreateManagedAgentRequestBodyEnvironmentVariables) Validate() error {
 type CreateManagedAgentRequestBodyHarness struct {
 	// The runtime framework configuration.
 	Configuration *CreateManagedAgentRequestBodyHarnessConfiguration `json:"configuration,omitempty" xml:"configuration,omitempty" type:"Struct"`
-	// The runtime framework type. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
+	// The type of the runtime framework. This parameter is required when harness is provided. Valid values: qwenpaw and qodercli.
 	//
 	// example:
 	//
@@ -770,7 +1164,7 @@ func (s *CreateManagedAgentRequestBodyHarness) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyHarnessConfiguration struct {
-	// The account key record ID in the qodercli connector. You can query the ID by calling the ListConnectors operation. This parameter does not represent the original key. This parameter can be omitted if only one record exists, but must be specified if multiple records exist. Do not specify this parameter for qwenpaw.
+	// The ID of the account key record in the qodercli connector. You can query this ID by calling the ListConnectors operation. This is not the original key. If there is only one record, this parameter can be omitted. If there are multiple records, this parameter is required. Do not specify this parameter for qwenpaw.
 	//
 	// example:
 	//
@@ -815,7 +1209,7 @@ func (s *CreateManagedAgentRequestBodyHarnessConfiguration) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyHitl struct {
-	// The optional agent question configuration. An empty object or null is allowed. The default value of enabled is not automatically populated.
+	// The optional agent question configuration. An empty object or null is allowed. The default value of `enabled` is not automatically populated.
 	//
 	// if can be null:
 	// true
@@ -849,7 +1243,7 @@ func (s *CreateManagedAgentRequestBodyHitl) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyHitlAskUser struct {
-	// Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, the value is unspecified, which is not equivalent to false.
+	// Specifies whether to allow the agent to confirm details or collect required information through a form when executing a task. A value of true indicates that the feature is enabled. A value of false indicates that the feature is explicitly disabled. If the field is missing or set to null, it indicates that the feature is not specified, which is not equivalent to false.
 	//
 	// if can be null:
 	// true
@@ -882,7 +1276,7 @@ func (s *CreateManagedAgentRequestBodyHitlAskUser) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyModel struct {
-	// For qwenpaw, set this parameter to the workspace model connection ID. For qodercli, set this parameter to the available model identifier returned by the ListConnectorModels operation.
+	// For qwenpaw, use the workspace model connection ID. For qodercli, use the available model identifier returned by ListConnectorModels.
 	//
 	// This parameter is required.
 	//
@@ -890,13 +1284,13 @@ type CreateManagedAgentRequestBodyModel struct {
 	//
 	// mc-1
 	ModelConnectionId *string `json:"modelConnectionId,omitempty" xml:"modelConnectionId,omitempty"`
-	// For qwenpaw, set this parameter to the name of the upstream model created under the model connection. This parameter is required. For qodercli, this parameter can be omitted.
+	// For qwenpaw, use the name of the upstream model created under the model connection. This parameter is required for qwenpaw. For qodercli, this parameter can be omitted.
 	//
 	// example:
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The model token quota configuration. If this parameter is not passed, no quota is configured.
+	// The model token quota configuration. If this parameter is not provided, no quota is configured.
 	Quota *CreateManagedAgentRequestBodyModelQuota `json:"quota,omitempty" xml:"quota,omitempty" type:"Struct"`
 	// The thinking level.
 	//
@@ -960,13 +1354,13 @@ func (s *CreateManagedAgentRequestBodyModel) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyModelQuota struct {
-	// Specifies whether to enable the token quota. If this parameter is not specified, the default value is true. A value of false indicates that the quota is disabled and existing quota rules are deleted.
+	// Specifies whether to enable the token quota. If not specified, the default value is true. If set to false, the quota is disabled and existing quota rules are deleted.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The quota limit type. This parameter is required and validated by the backend when the quota is enabled. Fixed value: token.
+	// The type of the quota limit. This parameter is required and validated by the backend when the quota is enabled. Valid value: token.
 	//
 	// example:
 	//
@@ -1082,7 +1476,7 @@ func (s *CreateManagedAgentRequestBodyNetwork) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyNetworkAccessInternet struct {
-	// Specifies whether to allow access to the Internet.
+	// Specifies whether to allow Internet access.
 	//
 	// example:
 	//
@@ -1112,7 +1506,7 @@ func (s *CreateManagedAgentRequestBodyNetworkAccessInternet) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyNetworkAccessVpc struct {
-	// Specifies whether to allow access to the VPC.
+	// Specifies whether to allow VPC access.
 	//
 	// example:
 	//
@@ -1148,7 +1542,7 @@ type CreateManagedAgentRequestBodyOssMounts struct {
 	//
 	// bucket-001
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The absolute mount path in the container, such as /data/train. Mount targets cannot be duplicated or form parent-child overwrites, and must avoid platform-reserved directories.
+	// The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.
 	//
 	// example:
 	//
@@ -1160,7 +1554,7 @@ type CreateManagedAgentRequestBodyOssMounts struct {
 	//
 	// datasets
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// Specifies whether the mount is read-only. Default value: false.
+	// Specifies whether to mount the directory as read-only. Default value: false.
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
 }
 
@@ -1277,7 +1671,7 @@ type CreateManagedAgentRequestBodyRuntime struct {
 	//
 	// This parameter is required.
 	Compute *CreateManagedAgentRequestBodyRuntimeCompute `json:"compute,omitempty" xml:"compute,omitempty" type:"Struct"`
-	// The elastic scaling and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa object or omit the entire runtime object.
+	// The elasticity and session configuration. Omitted fields use default values. To retain the original policy during an update, submit the complete hpa or omit the entire runtime.
 	Hpa *CreateManagedAgentRequestBodyRuntimeHpa `json:"hpa,omitempty" xml:"hpa,omitempty" type:"Struct"`
 	// The session policy configuration.
 	//
@@ -1340,7 +1734,7 @@ func (s *CreateManagedAgentRequestBodyRuntime) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyRuntimeCompute struct {
-	// The compute specifications.
+	// The compute specification.
 	//
 	// This parameter is required.
 	//
@@ -1464,7 +1858,7 @@ type CreateManagedAgentRequestBodyRuntimeSessionPolicy struct {
 	//
 	// X-Session-Id
 	HeaderName *string `json:"headerName,omitempty" xml:"headerName,omitempty"`
-	// The type of the session policy.
+	// The session policy type.
 	//
 	// This parameter is required.
 	//
@@ -1513,13 +1907,13 @@ type CreateManagedAgentRequestBodySkills struct {
 	//
 	// code-analysis
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The source type of the skill.
+	// The source type of the skill. Valid values: REFERENCE (references the AI Registry) and STATIC (statically provided with the package).
 	//
 	// example:
 	//
 	// REFERENCE
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The skill version field for backward compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this field in combination with sourceType.
+	// The skill version field for compatibility with legacy requests. For new requests, use sourceType and versionSelector. Do not submit this parameter in combination with sourceType.
 	//
 	// example:
 	//
@@ -1583,13 +1977,13 @@ func (s *CreateManagedAgentRequestBodySkills) Validate() error {
 }
 
 type CreateManagedAgentRequestBodySkillsVersionSelector struct {
-	// The type of the version selector.
+	// The type of the version selector. Valid values: LABEL (select by tag) and VERSION (select by specific version).
 	//
 	// example:
 	//
 	// LABEL
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The value of the selector. When the type is LABEL, this is the tag name, such as latest. When the type is VERSION, this is the specific version number.
+	// The value of the selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.
 	//
 	// example:
 	//
@@ -1742,7 +2136,7 @@ func (s *CreateManagedAgentRequestBodySubAgentsSkills) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyTemplate struct {
-	// The AI Registry template configuration.
+	// The AI registry template configuration.
 	AiRegistry *CreateManagedAgentRequestBodyTemplateAiRegistry `json:"aiRegistry,omitempty" xml:"aiRegistry,omitempty" type:"Struct"`
 }
 
@@ -1773,7 +2167,7 @@ func (s *CreateManagedAgentRequestBodyTemplate) Validate() error {
 }
 
 type CreateManagedAgentRequestBodyTemplateAiRegistry struct {
-	// The name of the template in the AI Registry.
+	// The name of the template in the AI registry.
 	//
 	// This parameter is required.
 	//
@@ -1781,7 +2175,7 @@ type CreateManagedAgentRequestBodyTemplateAiRegistry struct {
 	//
 	// code-review-template
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The version of the template in the AI Registry.
+	// The version of the template in the AI registry.
 	//
 	// example:
 	//

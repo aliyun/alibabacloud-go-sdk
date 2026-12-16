@@ -24,13 +24,13 @@ type iDownloadProtectedOriginalPartResponseBody interface {
 }
 
 type DownloadProtectedOriginalPartResponseBody struct {
-	// Returns SUCCESS if the request succeeds, or the corresponding error code if the request fails.
+	// Returns SUCCESS if the request is successful, or the corresponding error code if the request fails.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The bytes unsealed after the current authentication. Do not cache responses for original files.
+	// The bytes unsealed after the current authentication. Responses containing the original file must not be cached.
 	Data *DownloadProtectedOriginalPartResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code returned for the request.
 	//
@@ -38,13 +38,13 @@ type DownloadProtectedOriginalPartResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The processing result of the request. If the request fails, you can check the cause based on the code.
+	// The result of the request. If the request fails, refer to the code for the cause.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier of the request. Provide this ID when you troubleshoot issues.
+	// The unique identifier of the request. Provide this ID when troubleshooting issues.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type DownloadProtectedOriginalPartResponseBodyData struct {
 	//
 	// dGVzdA==
 	ContentBase64 *string `json:"contentBase64,omitempty" xml:"contentBase64,omitempty"`
-	// The file name used by the caller when saving the file.
+	// The name used to save the original file.
 	//
 	// example:
 	//
@@ -160,13 +160,13 @@ type DownloadProtectedOriginalPartResponseBodyData struct {
 	//
 	// 4
 	FileSize *int64 `json:"fileSize,omitempty" xml:"fileSize,omitempty"`
-	// The total number of parts calculated based on 4 MiB per part. The last part can be smaller.
+	// Calculated based on a part size of 4 MiB. The last part can be smaller.
 	//
 	// example:
 	//
 	// 1
 	PartCount *int32 `json:"partCount,omitempty" xml:"partCount,omitempty"`
-	// The sequence number of the part. Valid values: 1 to 13.
+	// The part number, starting from 1. A maximum of 13 parts are supported.
 	//
 	// example:
 	//

@@ -28,19 +28,19 @@ type iListServiceEndpointsRequest interface {
 }
 
 type ListServiceEndpointsRequest struct {
-	// Filters by the target agent ID.
+	// Filters the results by target agent ID.
 	//
 	// example:
 	//
 	// agent-123456
 	AgentId *string `json:"agentId,omitempty" xml:"agentId,omitempty"`
-	// Filters by the target agent version.
+	// Filters the results by target agent version number.
 	//
 	// example:
 	//
 	// v1
 	AgentVersion *string `json:"agentVersion,omitempty" xml:"agentVersion,omitempty"`
-	// Filters by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.
+	// Filters the results by collaboration component type. Valid values: MATRIX_CLIENT, MATRIX_FEDERATION, and ELEMENT_WEB.
 	//
 	// example:
 	//
@@ -52,25 +52,25 @@ type ListServiceEndpointsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The cursor used to query the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.
+	// The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned from the previous call.
 	//
 	// example:
 	//
 	// djE6YWdlbnRjb3JlLnNlcnZpY2UtZW5kcG9pbnQubGlzdDoyMA
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// Filters by the workspace resource binding ID of the target collaboration component.
+	// Filters the results by the workspace resource binding ID of the target collaboration component.
 	//
 	// example:
 	//
 	// wrb-123456
 	ResourceBindingId *string `json:"resourceBindingId,omitempty" xml:"resourceBindingId,omitempty"`
-	// Filters by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
+	// Filters the results by service endpoint status. Valid values: CREATING, READY, UPDATING, DEGRADED, DISABLED, and DELETING.
 	//
 	// example:
 	//
 	// READY
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// Filters by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
+	// Filters the results by target type. Valid values: AGENT_VERSION and TEAM_COLLABORATION.
 	//
 	// example:
 	//

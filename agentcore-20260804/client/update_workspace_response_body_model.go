@@ -30,7 +30,7 @@ type UpdateWorkspaceResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The updated workspace details.
+	// The details of the updated workspace.
 	Data *UpdateWorkspaceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -142,7 +142,7 @@ type UpdateWorkspaceResponseBodyData struct {
 	//
 	// bucket-001
 	BucketName *string `json:"bucketName,omitempty" xml:"bucketName,omitempty"`
-	// The workspace name.
+	// The name of the workspace.
 	//
 	// example:
 	//
@@ -150,13 +150,13 @@ type UpdateWorkspaceResponseBodyData struct {
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The network configuration of the workspace.
 	NetworkConfiguration *UpdateWorkspaceResponseBodyDataNetworkConfiguration `json:"networkConfiguration,omitempty" xml:"networkConfiguration,omitempty" type:"Struct"`
-	// The ID of the region where the workspace resides.
+	// The ID of the region where the workspace is located.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The workspace status. Valid values: Initializing, Initialized, Deleting, and Deleted.
+	// The status of the workspace. Valid values: Initializing, Initialized, Deleting, and Deleted.
 	//
 	// example:
 	//
@@ -168,13 +168,13 @@ type UpdateWorkspaceResponseBodyData struct {
 	//
 	// PRIVATE
 	StorageType *string `json:"storageType,omitempty" xml:"storageType,omitempty"`
-	// The tenant ID.
+	// The ID of the tenant.
 	//
 	// example:
 	//
 	// tenant-123456
 	TenantId *string `json:"tenantId,omitempty" xml:"tenantId,omitempty"`
-	// The ID of the workspace.
+	// The workspace ID.
 	//
 	// example:
 	//
@@ -281,19 +281,19 @@ func (s *UpdateWorkspaceResponseBodyData) Validate() error {
 }
 
 type UpdateWorkspaceResponseBodyDataNetworkConfiguration struct {
-	// The configuration value for the private ingress switch.
+	// The configuration value of the private network ingress switch.
 	//
 	// example:
 	//
 	// true
 	PrivateIngressEnabled *bool `json:"privateIngressEnabled,omitempty" xml:"privateIngressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls the use of the platform public egress for the latest versions of managed and custom agents. It does not control fixed historical versions, model or MCP proxy egress, or the public egress of the user VPC.
+	// Returns the target configuration value. Updating indicates that the change is still being executed, and UpdateFailed indicates that the current change failed. This parameter only controls whether the latest versions of managed and custom agents use the public network egress of the platform. It does not control fixed historical versions, model or MCP proxy egresses, or the public network egress of the user VPC.
 	//
 	// example:
 	//
 	// true
 	PublicEgressEnabled *bool `json:"publicEgressEnabled,omitempty" xml:"publicEgressEnabled,omitempty"`
-	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public ingress for all agent endpoints in the workspace is closed. When re-enabled, the original public ingress is restored. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
+	// Returns the target configuration value. Updating indicates that the change is in progress, and UpdateFailed indicates that the change failed. When disabled, the public network ingress for all agent endpoints in the workspace is closed, and the original public network ingress is restored when re-enabled. INNER_DIRECT and user VPC ingress are not affected. Collaboration and Element Web ingress are not controlled by this parameter.
 	//
 	// example:
 	//
@@ -357,12 +357,24 @@ func (s *UpdateWorkspaceResponseBodyDataNetworkConfiguration) Validate() error {
 }
 
 type UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc struct {
+	// The ID of the egress security group for the VPC.
+	//
+	// example:
+	//
+	// sg-bp1234567890
+	EgressSecurityGroupId *string `json:"egressSecurityGroupId,omitempty" xml:"egressSecurityGroupId,omitempty"`
 	// Specifies whether to enable VPC networking.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
+	// The ID of the ingress security group for the VPC.
+	//
+	// example:
+	//
+	// sg-bp1234567890
+	IngressSecurityGroupId *string `json:"ingressSecurityGroupId,omitempty" xml:"ingressSecurityGroupId,omitempty"`
 	// The list of vSwitch IDs.
 	VSwitchIds []*string `json:"vSwitchIds,omitempty" xml:"vSwitchIds,omitempty" type:"Repeated"`
 	// The ID of the user VPC.
@@ -381,8 +393,16 @@ func (s UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) GoString() strin
 	return s.String()
 }
 
+func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetEgressSecurityGroupId() *string {
+	return s.EgressSecurityGroupId
+}
+
 func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetEnabled() *bool {
 	return s.Enabled
+}
+
+func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetIngressSecurityGroupId() *string {
+	return s.IngressSecurityGroupId
 }
 
 func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetVSwitchIds() []*string {
@@ -393,8 +413,18 @@ func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) GetVpcId() *str
 	return s.VpcId
 }
 
+func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) SetEgressSecurityGroupId(v string) *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc {
+	s.EgressSecurityGroupId = &v
+	return s
+}
+
 func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) SetEnabled(v bool) *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc {
 	s.Enabled = &v
+	return s
+}
+
+func (s *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc) SetIngressSecurityGroupId(v string) *UpdateWorkspaceResponseBodyDataNetworkConfigurationVpc {
+	s.IngressSecurityGroupId = &v
 	return s
 }
 

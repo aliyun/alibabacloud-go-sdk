@@ -18,7 +18,7 @@ type iCreateManagedAgentShrinkRequest interface {
 type CreateManagedAgentShrinkRequest struct {
 	// The request body.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
-	// The reserved query parameter. The backend does not currently provide idempotency guarantees such as deduplication or result recovery based on this token.
+	// The reserved query parameter. The backend currently does not provide idempotency guarantees for deduplication or restoring original acceptance results based on this identifier.
 	//
 	// example:
 	//

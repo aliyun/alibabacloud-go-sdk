@@ -24,7 +24,7 @@ type iListPredefinedModelProvidersResponseBody interface {
 }
 
 type ListPredefinedModelProvidersResponseBody struct {
-	// The business status code. The value is SUCCESS if the request is successful.
+	// The business status code. The value is SUCCESS for a successful request.
 	//
 	// example:
 	//
@@ -32,13 +32,13 @@ type ListPredefinedModelProvidersResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The list of predefined model providers.
 	Data []*ListPredefinedModelProvidersResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The HTTP status code. The value is 200 if the request is successful.
+	// The HTTP status code. The value is 200 for a successful request.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The request processing result message.
+	// The request result message.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ func (s *ListPredefinedModelProvidersResponseBody) Validate() error {
 }
 
 type ListPredefinedModelProvidersResponseBodyData struct {
-	// The default model service endpoint of the provider.
+	// The default model service endpoint for the provider.
 	//
 	// example:
 	//
 	// https://dashscope.aliyuncs.com/compatible-mode/v1
 	DefaultEndpoint *string `json:"defaultEndpoint,omitempty" xml:"defaultEndpoint,omitempty"`
-	// The default model invocation protocol of the provider.
+	// The default model invocation protocol for the provider.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ListPredefinedModelProvidersResponseBodyData struct {
 	//
 	// Alibaba Cloud Model Studio
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// The model provider type.
+	// The type of the model provider.
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type ListWorkspacesRequest struct {
 	//
 	// d29ya3NwYWNlLW9mZnNldDoyMA
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The ID of the resource group. If you specify this parameter, only workspaces that belong to the resource group are returned.
+	// If specified, only workspaces that belong to the resource group are returned.
 	//
 	// example:
 	//
