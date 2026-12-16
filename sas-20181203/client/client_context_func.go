@@ -1048,6 +1048,102 @@ func (client *Client) AddInstallCodeWithContext(ctx context.Context, request *Ad
 
 // Summary:
 //
+// Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+//
+// @param request - AddOrUpdateAutoFixConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddOrUpdateAutoFixConfigResponse
+func (client *Client) AddOrUpdateAutoFixConfigWithContext(ctx context.Context, request *AddOrUpdateAutoFixConfigRequest, runtime *dara.RuntimeOptions) (_result *AddOrUpdateAutoFixConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AllUuid) {
+		query["AllUuid"] = request.AllUuid
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ConfigId) {
+		query["ConfigId"] = request.ConfigId
+	}
+
+	if !dara.IsNil(request.Enable) {
+		query["Enable"] = request.Enable
+	}
+
+	if !dara.IsNil(request.Necessity) {
+		query["Necessity"] = request.Necessity
+	}
+
+	if !dara.IsNil(request.NeedSnapshot) {
+		query["NeedSnapshot"] = request.NeedSnapshot
+	}
+
+	if !dara.IsNil(request.PeriodUnit) {
+		query["PeriodUnit"] = request.PeriodUnit
+	}
+
+	if !dara.IsNil(request.Rules) {
+		query["Rules"] = request.Rules
+	}
+
+	if !dara.IsNil(request.SnapshotName) {
+		query["SnapshotName"] = request.SnapshotName
+	}
+
+	if !dara.IsNil(request.SnapshotTime) {
+		query["SnapshotTime"] = request.SnapshotTime
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TargetEndTime) {
+		query["TargetEndTime"] = request.TargetEndTime
+	}
+
+	if !dara.IsNil(request.TargetStartTime) {
+		query["TargetStartTime"] = request.TargetStartTime
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddOrUpdateAutoFixConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddOrUpdateAutoFixConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Connects to a self-managed image repository.
 //
 // Description:
@@ -4193,6 +4289,82 @@ func (client *Client) CreateFileDetectWithContext(ctx context.Context, request *
 
 // Summary:
 //
+// 创建文件检测自定义规则
+//
+// @param request - CreateFileDetectCustomRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateFileDetectCustomRuleResponse
+func (client *Client) CreateFileDetectCustomRuleWithContext(ctx context.Context, request *CreateFileDetectCustomRuleRequest, runtime *dara.RuntimeOptions) (_result *CreateFileDetectCustomRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AssetSelectionFlag) {
+		query["AssetSelectionFlag"] = request.AssetSelectionFlag
+	}
+
+	if !dara.IsNil(request.BucketList) {
+		query["BucketList"] = request.BucketList
+	}
+
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.EventName) {
+		query["EventName"] = request.EventName
+	}
+
+	if !dara.IsNil(request.Remark) {
+		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.RiskLevel) {
+		query["RiskLevel"] = request.RiskLevel
+	}
+
+	if !dara.IsNil(request.RuleContent) {
+		query["RuleContent"] = request.RuleContent
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["Source"] = request.Source
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateFileDetectCustomRule"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateFileDetectCustomRuleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves file upload parameters.
 //
 // Description:
@@ -6685,6 +6857,58 @@ func (client *Client) CreateUnknownThreatDetectStrategyWithContext(ctx context.C
 
 // Summary:
 //
+// Creates a SasClaw instance. Validates the model and API key (uses the server default if empty), checks the per-user instance limit (default is 10), creates the instance through an internal API after a VPC is selected, encrypts and stores the API key, and returns the instance ID and the initial status CREATING.
+//
+// @param request - CreateUserClawRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateUserClawResponse
+func (client *Client) CreateUserClawWithContext(ctx context.Context, request *CreateUserClawRequest, runtime *dara.RuntimeOptions) (_result *CreateUserClawResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ApiKey) {
+		query["ApiKey"] = request.ApiKey
+	}
+
+	if !dara.IsNil(request.Model) {
+		query["Model"] = request.Model
+	}
+
+	if !dara.IsNil(request.WhiteIp) {
+		query["WhiteIp"] = request.WhiteIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateUserClaw"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateUserClawResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Saves the risk level settings for baseline checks of a user.
 //
 // @param request - CreateUserSettingRequest
@@ -6727,6 +6951,43 @@ func (client *Client) CreateUserSettingWithContext(ctx context.Context, request 
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateUserSettingResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+//
+// @param request - CreateUserTicketRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateUserTicketResponse
+func (client *Client) CreateUserTicketWithContext(ctx context.Context, request *CreateUserTicketRequest, runtime *dara.RuntimeOptions) (_result *CreateUserTicketResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateUserTicket"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateUserTicketResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -9595,6 +9856,50 @@ func (client *Client) DeleteUnknownThreatDetectStrategyWithContext(ctx context.C
 
 // Summary:
 //
+// sasClaw删除
+//
+// @param request - DeleteUserClawRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteUserClawResponse
+func (client *Client) DeleteUserClawWithContext(ctx context.Context, request *DeleteUserClawRequest, runtime *dara.RuntimeOptions) (_result *DeleteUserClawResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClawId) {
+		query["ClawId"] = request.ClawId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteUserClaw"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteUserClawResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes a specified honeypot instance.
 //
 // @param request - DeleteVpcHoneyPotRequest
@@ -10177,6 +10482,66 @@ func (client *Client) DescribeAgentlessSensitiveFileByKeyWithContext(ctx context
 
 // Summary:
 //
+// Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+//
+// @param request - DescribeAiBomSummaryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAiBomSummaryResponse
+func (client *Client) DescribeAiBomSummaryWithContext(ctx context.Context, request *DescribeAiBomSummaryRequest, runtime *dara.RuntimeOptions) (_result *DescribeAiBomSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizType) {
+		query["BizType"] = request.BizType
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.Extend) {
+		query["Extend"] = request.Extend
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAiBomSummary"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAiBomSummaryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details of a security alert event. Alert events are categorized into alerts and exceptions. An alert event contains multiple exception events.
 //
 // @param request - DescribeAlarmEventDetailRequest
@@ -10713,6 +11078,66 @@ func (client *Client) DescribeAssetDetailByUuidsWithContext(ctx context.Context,
 
 // Summary:
 //
+// Queries the list of assets.
+//
+// @param request - DescribeAssetListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAssetListResponse
+func (client *Client) DescribeAssetListWithContext(ctx context.Context, request *DescribeAssetListRequest, runtime *dara.RuntimeOptions) (_result *DescribeAssetListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.FilterConditions) {
+		query["FilterConditions"] = request.FilterConditions
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAssetList"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAssetListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the core count statistics information of assets protected by Security Center.
 //
 // @param request - DescribeAssetSummaryRequest
@@ -10939,6 +11364,58 @@ func (client *Client) DescribeAttackAnalysisDataWithContext(ctx context.Context,
 
 // Summary:
 //
+// 查询证明者
+//
+// @param request - DescribeAttestorRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAttestorResponse
+func (client *Client) DescribeAttestorWithContext(ctx context.Context, request *DescribeAttestorRequest, runtime *dara.RuntimeOptions) (_result *DescribeAttestorResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceOwnerId) {
+		query["ResourceOwnerId"] = request.ResourceOwnerId
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAttestor"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAttestorResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries attestors.
 //
 // @param request - DescribeAttestorsRequest
@@ -11033,6 +11510,118 @@ func (client *Client) DescribeAutoDelConfigWithContext(ctx context.Context, requ
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeAutoDelConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+//
+// @param request - DescribeAutoFixConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAutoFixConfigResponse
+func (client *Client) DescribeAutoFixConfigWithContext(ctx context.Context, request *DescribeAutoFixConfigRequest, runtime *dara.RuntimeOptions) (_result *DescribeAutoFixConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConfigId) {
+		query["ConfigId"] = request.ConfigId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAutoFixConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAutoFixConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of Linux software vulnerability (CVE) records that automatic fix batches overwrite for a specified server. If the Uuid parameter is empty, an empty list is directly returned (equivalent to a required parameter). You can optionally filter the results by the automatic fix node ID (TaskId). If this parameter is not specified, all automatic fix batches for the server are queried. The server first queries the fix batch table to obtain the vulnerability ID set, and then queries the vulnerability records. Only vulnerabilities with a status of 1 (Unfixed), 2 (Fix failed), 4 (Fixing), 6 (authenticate), 7 (Fixed), or 8 (Fixed and pending restart) are returned. The server uses paging to return vulnerability details (fix progress, fix necessity, extension information, and server information). If no matching batch is found, an empty list is returned.
+//
+// @param request - DescribeAutoFixVulListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeAutoFixVulListResponse
+func (client *Client) DescribeAutoFixVulListWithContext(ctx context.Context, request *DescribeAutoFixVulListRequest, runtime *dara.RuntimeOptions) (_result *DescribeAutoFixVulListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	if !dara.IsNil(request.Uuid) {
+		query["Uuid"] = request.Uuid
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeAutoFixVulList"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeAutoFixVulListResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -11469,6 +12058,58 @@ func (client *Client) DescribeBinarySecurityPoliciesWithContext(ctx context.Cont
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeBinarySecurityPoliciesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询策略
+//
+// @param request - DescribeBinarySecurityPolicyRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeBinarySecurityPolicyResponse
+func (client *Client) DescribeBinarySecurityPolicyWithContext(ctx context.Context, request *DescribeBinarySecurityPolicyRequest, runtime *dara.RuntimeOptions) (_result *DescribeBinarySecurityPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ResourceOwnerId) {
+		query["ResourceOwnerId"] = request.ResourceOwnerId
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeBinarySecurityPolicy"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeBinarySecurityPolicyResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -18381,6 +19022,62 @@ func (client *Client) DescribeImageLatestScanTaskWithContext(ctx context.Context
 
 // Summary:
 //
+// Performs a paged query to retrieve the container image asset list of the current account. This operation supports paging, filtering by repository name and risk status, and returns basic image information, vulnerability and alerting statistics, and risk status. Container asset security information is asynchronously refreshed before the query.
+//
+// @param request - DescribeImageListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeImageListResponse
+func (client *Client) DescribeImageListWithContext(ctx context.Context, request *DescribeImageListRequest, runtime *dara.RuntimeOptions) (_result *DescribeImageListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RepoName) {
+		query["RepoName"] = request.RepoName
+	}
+
+	if !dara.IsNil(request.RiskStatus) {
+		query["RiskStatus"] = request.RiskStatus
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeImageList"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeImageListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries affected images by build risk with paging.
 //
 // @param request - DescribeImageListByBuildRiskRequest
@@ -20229,6 +20926,43 @@ func (client *Client) DescribeModuleConfigWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Queries the multi-account management account information for the current Alibaba Cloud account and returns the control pattern of the account.
+//
+// @param request - DescribeMonitorAccountInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeMonitorAccountInfoResponse
+func (client *Client) DescribeMonitorAccountInfoWithContext(ctx context.Context, request *DescribeMonitorAccountInfoRequest, runtime *dara.RuntimeOptions) (_result *DescribeMonitorAccountInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeMonitorAccountInfo"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeMonitorAccountInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the list of monitored accounts for multi-account management.
 //
 // Description:
@@ -20663,6 +21397,54 @@ func (client *Client) DescribeOnceTaskLeafRecordPageWithContext(ctx context.Cont
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeOnceTaskLeafRecordPageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询运营信息
+//
+// @param request - DescribeOperateInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeOperateInfoResponse
+func (client *Client) DescribeOperateInfoWithContext(ctx context.Context, request *DescribeOperateInfoRequest, runtime *dara.RuntimeOptions) (_result *DescribeOperateInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeOperateInfo"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeOperateInfoResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -21953,6 +22735,58 @@ func (client *Client) DescribeQuaraFileDownloadInfoWithContext(ctx context.Conte
 
 // Summary:
 //
+// Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+//
+// @param request - DescribeRdGlobalConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeRdGlobalConfigResponse
+func (client *Client) DescribeRdGlobalConfigWithContext(ctx context.Context, request *DescribeRdGlobalConfigRequest, runtime *dara.RuntimeOptions) (_result *DescribeRdGlobalConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Code) {
+		query["Code"] = request.Code
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	if !dara.IsNil(request.SubCode) {
+		query["SubCode"] = request.SubCode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeRdGlobalConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeRdGlobalConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the export information of a security report.
 //
 // @param request - DescribeReportExportRequest
@@ -22631,6 +23465,110 @@ func (client *Client) DescribeRisksWithContext(ctx context.Context, request *Des
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeRisksResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries asset details based on the displayed columns on the Server(s) tab. The detailed information includes the server information, tag, VPC, operating system, and region.
+//
+// Description:
+//
+// The ID of the request.
+//
+// @param request - DescribeSasAssetStatisticsColumnRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSasAssetStatisticsColumnResponse
+func (client *Client) DescribeSasAssetStatisticsColumnWithContext(ctx context.Context, request *DescribeSasAssetStatisticsColumnRequest, runtime *dara.RuntimeOptions) (_result *DescribeSasAssetStatisticsColumnResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSasAssetStatisticsColumn"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSasAssetStatisticsColumnResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询健康状况
+//
+// @param request - DescribeSasLeftConditionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeSasLeftConditionResponse
+func (client *Client) DescribeSasLeftConditionWithContext(ctx context.Context, request *DescribeSasLeftConditionRequest, runtime *dara.RuntimeOptions) (_result *DescribeSasLeftConditionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConditionType) {
+		query["ConditionType"] = request.ConditionType
+	}
+
+	if !dara.IsNil(request.FilterConditions) {
+		query["FilterConditions"] = request.FilterConditions
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeSasLeftCondition"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeSasLeftConditionResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -26127,6 +27065,54 @@ func (client *Client) DescribeVpcListWithContext(ctx context.Context, request *D
 
 // Summary:
 //
+// Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+//
+// @param request - DescribeVulAiAssessmentResultsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeVulAiAssessmentResultsResponse
+func (client *Client) DescribeVulAiAssessmentResultsWithContext(ctx context.Context, request *DescribeVulAiAssessmentResultsRequest, runtime *dara.RuntimeOptions) (_result *DescribeVulAiAssessmentResultsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RuleNameList) {
+		query["RuleNameList"] = request.RuleNameList
+	}
+
+	if !dara.IsNil(request.TypeList) {
+		query["TypeList"] = request.TypeList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeVulAiAssessmentResults"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeVulAiAssessmentResultsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the status of a vulnerability scanning node for a specified server.
 //
 // @param request - DescribeVulCheckTaskStatusDetailRequest
@@ -27113,6 +28099,134 @@ func (client *Client) DescribeWebLockConfigListWithContext(ctx context.Context, 
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeWebLockConfigListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询防止篡改事件
+//
+// @param request - DescribeWebLockEventsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeWebLockEventsResponse
+func (client *Client) DescribeWebLockEventsWithContext(ctx context.Context, request *DescribeWebLockEventsRequest, runtime *dara.RuntimeOptions) (_result *DescribeWebLockEventsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AliUid) {
+		query["AliUid"] = request.AliUid
+	}
+
+	if !dara.IsNil(request.Bid) {
+		query["Bid"] = request.Bid
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.Dealed) {
+		query["Dealed"] = request.Dealed
+	}
+
+	if !dara.IsNil(request.EventIds) {
+		query["EventIds"] = request.EventIds
+	}
+
+	if !dara.IsNil(request.EventName) {
+		query["EventName"] = request.EventName
+	}
+
+	if !dara.IsNil(request.From) {
+		query["From"] = request.From
+	}
+
+	if !dara.IsNil(request.GmtEventEndTs) {
+		query["GmtEventEndTs"] = request.GmtEventEndTs
+	}
+
+	if !dara.IsNil(request.GmtEventStartTs) {
+		query["GmtEventStartTs"] = request.GmtEventStartTs
+	}
+
+	if !dara.IsNil(request.GroupId) {
+		query["GroupId"] = request.GroupId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Level) {
+		query["Level"] = request.Level
+	}
+
+	if !dara.IsNil(request.Operation) {
+		query["Operation"] = request.Operation
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProcessName) {
+		query["ProcessName"] = request.ProcessName
+	}
+
+	if !dara.IsNil(request.Remark) {
+		query["Remark"] = request.Remark
+	}
+
+	if !dara.IsNil(request.StatusList) {
+		query["StatusList"] = request.StatusList
+	}
+
+	if !dara.IsNil(request.Tag) {
+		query["Tag"] = request.Tag
+	}
+
+	if !dara.IsNil(request.TimeBegin) {
+		query["TimeBegin"] = request.TimeBegin
+	}
+
+	if !dara.IsNil(request.TimeEnd) {
+		query["TimeEnd"] = request.TimeEnd
+	}
+
+	if !dara.IsNil(request.Uuid) {
+		query["Uuid"] = request.Uuid
+	}
+
+	if !dara.IsNil(request.Uuids) {
+		query["Uuids"] = request.Uuids
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeWebLockEvents"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeWebLockEventsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -28471,6 +29585,58 @@ func (client *Client) EnableServiceAccessResourceDirectoryWithContext(ctx contex
 
 // Summary:
 //
+// Executes an anti-ransomware task based on the task type.
+//
+// @param request - ExecBackupClientTaskRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExecBackupClientTaskResponse
+func (client *Client) ExecBackupClientTaskWithContext(ctx context.Context, request *ExecBackupClientTaskRequest, runtime *dara.RuntimeOptions) (_result *ExecBackupClientTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ExecType) {
+		query["ExecType"] = request.ExecType
+	}
+
+	if !dara.IsNil(request.PolicyId) {
+		query["PolicyId"] = request.PolicyId
+	}
+
+	if !dara.IsNil(request.UuidList) {
+		query["UuidList"] = request.UuidList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExecBackupClientTask"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExecBackupClientTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Executes a specified policy to scan the servers within the policy for check items.
 //
 // @param request - ExecStrategyRequest
@@ -28513,6 +29679,74 @@ func (client *Client) ExecStrategyWithContext(ctx context.Context, request *Exec
 		BodyType:    dara.String("json"),
 	}
 	_result = &ExecStrategyResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Exports a specified Cloud Security Posture Management (CSPM) AI report as a PDF file. The report must be successfully generated (Status=SUCCESS). This operation preferentially reuses unexpired export records. If the download URL expires but the file still exists, a new Object Storage Service (OSS) signed URL is generated. Otherwise, a new export record is created. This operation returns the export task ID, export status, signed download URL, and URL expiration time. You can call the GetCspmAiReportExportInfo operation to query the export status.
+//
+// Description:
+//
+// ## Request description
+//
+// - `ReportId` is a required parameter used to specify the task ID of the CSPM AI report to be exported.
+//
+// - `ExportType` is an optional parameter. The default value is `PDF`. The current version only supports exporting to PDF format.
+//
+// - `Force` is an optional Boolean parameter. The default value is `false`. If set to `true`, the report is forcibly regenerated even if it has been successfully exported before.
+//
+// - `IdempotentKey` is an optional parameter used to ensure the idempotence of the request and prevent duplicate submissions of the same request from causing the same operation to be executed multiple times.
+//
+// - When the report is being exported, the `DownloadUrl` in the response is `null` until the export is complete and the download link is provided.
+//
+// - When an existing export record is successfully reused, the previous download link and its validity period are directly returned.
+//
+// @param request - ExportCspmAiReportRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExportCspmAiReportResponse
+func (client *Client) ExportCspmAiReportWithContext(ctx context.Context, request *ExportCspmAiReportRequest, runtime *dara.RuntimeOptions) (_result *ExportCspmAiReportResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Force) {
+		query["Force"] = request.Force
+	}
+
+	if !dara.IsNil(request.IdempotentKey) {
+		query["IdempotentKey"] = request.IdempotentKey
+	}
+
+	if !dara.IsNil(request.ReportId) {
+		query["ReportId"] = request.ReportId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExportCspmAiReport"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExportCspmAiReportResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -29473,6 +30707,102 @@ func (client *Client) GenerateOnceTaskWithContext(ctx context.Context, request *
 
 // Summary:
 //
+// Creates a global one-time task for multi-account management in a resource directory. Asynchronously dispatches the task in batches to all managed member accounts based on the task name. The multi-account management feature must be enabled. Otherwise, the ServiceDisable error is returned. The calling account must be the resource directory management account or a delegated administrator account. If no managed member accounts exist, an empty result is returned. You can call the GetRdGlobalOnceTaskResultInfo operation to query the task progress. In the current version, the server does not populate the data.	- response fields.
+//
+// @param request - GenerateRdGlobalOnceTaskRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GenerateRdGlobalOnceTaskResponse
+func (client *Client) GenerateRdGlobalOnceTaskWithContext(ctx context.Context, request *GenerateRdGlobalOnceTaskRequest, runtime *dara.RuntimeOptions) (_result *GenerateRdGlobalOnceTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Param) {
+		query["Param"] = request.Param
+	}
+
+	if !dara.IsNil(request.TaskName) {
+		query["TaskName"] = request.TaskName
+	}
+
+	if !dara.IsNil(request.TaskType) {
+		query["TaskType"] = request.TaskType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GenerateRdGlobalOnceTask"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GenerateRdGlobalOnceTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates attachment upload information.
+//
+// @param request - GenerateUploadFileInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GenerateUploadFileInfoResponse
+func (client *Client) GenerateUploadFileInfoWithContext(ctx context.Context, request *GenerateUploadFileInfoRequest, runtime *dara.RuntimeOptions) (_result *GenerateUploadFileInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GenerateUploadFileInfo"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GenerateUploadFileInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves account labels.
 //
 // @param request - GetAccountLabelRequest
@@ -30393,6 +31723,54 @@ func (client *Client) GetAttackPathWhitelistWithContext(ctx context.Context, req
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetAttackPathWhitelistResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+//
+// @param request - GetAttackSurfaceStatisticsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAttackSurfaceStatisticsResponse
+func (client *Client) GetAttackSurfaceStatisticsWithContext(ctx context.Context, request *GetAttackSurfaceStatisticsRequest, runtime *dara.RuntimeOptions) (_result *GetAttackSurfaceStatisticsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Scene) {
+		query["Scene"] = request.Scene
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAttackSurfaceStatistics"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAttackSurfaceStatisticsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -31955,6 +33333,54 @@ func (client *Client) GetContainerDefenseRuleDetailWithContext(ctx context.Conte
 
 // Summary:
 //
+// Queries the export status of a Cloud Security Posture Management (CSPM) AI report by export task ID, and returns the export status, the signed Object Storage Service (OSS) download URL of the report PDF, and the URL expiration time. The export task ID is returned by ExportCspmAiReport. This operation does not regenerate the signed URL. If the download URL expires, you must call ExportCspmAiReport again to refresh it.
+//
+// Description:
+//
+// ## Request description.
+//
+// @param request - GetCspmAiReportExportInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCspmAiReportExportInfoResponse
+func (client *Client) GetCspmAiReportExportInfoWithContext(ctx context.Context, request *GetCspmAiReportExportInfoRequest, runtime *dara.RuntimeOptions) (_result *GetCspmAiReportExportInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ExportId) {
+		query["ExportId"] = request.ExportId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCspmAiReportExportInfo"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCspmAiReportExportInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the release information of the current client version.
 //
 // @param request - GetCurrentVersionPublishRequest
@@ -32181,6 +33607,91 @@ func (client *Client) GetDockerhubImageRiskStatisticWithContext(ctx context.Cont
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetDockerhubImageRiskStatisticResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a feedback ticket.
+//
+// @param request - GetFeedbackInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetFeedbackInfoResponse
+func (client *Client) GetFeedbackInfoWithContext(ctx context.Context, request *GetFeedbackInfoRequest, runtime *dara.RuntimeOptions) (_result *GetFeedbackInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FeedbackId) {
+		query["FeedbackId"] = request.FeedbackId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetFeedbackInfo"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetFeedbackInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the statistics information of feedback tickets.
+//
+// @param request - GetFeedbackSummaryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetFeedbackSummaryResponse
+func (client *Client) GetFeedbackSummaryWithContext(ctx context.Context, request *GetFeedbackSummaryRequest, runtime *dara.RuntimeOptions) (_result *GetFeedbackSummaryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetFeedbackSummary"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetFeedbackSummaryResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -34600,6 +36111,54 @@ func (client *Client) GetPublishCronWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
+// Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+//
+// @param request - GetRdGlobalOnceTaskResultInfoRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetRdGlobalOnceTaskResultInfoResponse
+func (client *Client) GetRdGlobalOnceTaskResultInfoWithContext(ctx context.Context, request *GetRdGlobalOnceTaskResultInfoRequest, runtime *dara.RuntimeOptions) (_result *GetRdGlobalOnceTaskResultInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TaskName) {
+		query["TaskName"] = request.TaskName
+	}
+
+	if !dara.IsNil(request.TaskType) {
+		query["TaskType"] = request.TaskType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetRdGlobalOnceTaskResultInfo"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetRdGlobalOnceTaskResultInfoResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the directory structure of resource organizations in a resource directory for multi-account security management.
 //
 // Description:
@@ -35485,6 +37044,50 @@ func (client *Client) GetValidDeductInstancesWithContext(ctx context.Context, re
 
 // Summary:
 //
+// Queries the module permission information required for cloud vendor authorization. Returns a list of role names required to authorize each permission module (such as HOST for servers and SIEM for threat detection and response) for a specified cloud vendor based on the vendor identity. This information is used to configure vendor-side authorization based on the least privilege principle when you connect multi-cloud assets. The permission data is dynamically configured on the server. If the Vendor value is invalid, -101 (InvalidParameter) is returned. If no permission information is configured for the vendor, Data is empty.
+//
+// @param request - GetVendorModulesPermissionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetVendorModulesPermissionResponse
+func (client *Client) GetVendorModulesPermissionWithContext(ctx context.Context, request *GetVendorModulesPermissionRequest, runtime *dara.RuntimeOptions) (_result *GetVendorModulesPermissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Vendor) {
+		query["Vendor"] = request.Vendor
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetVendorModulesPermission"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetVendorModulesPermissionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the configuration of a periodic virus scan task.
 //
 // @param request - GetVirusScanConfigRequest
@@ -36293,6 +37896,114 @@ func (client *Client) IgnoreIdcProbeScanResultWithContext(ctx context.Context, r
 		BodyType:    dara.String("json"),
 	}
 	_result = &IgnoreIdcProbeScanResultResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+//
+// @param request - InitSasModuleRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return InitSasModuleRuleResponse
+func (client *Client) InitSasModuleRuleWithContext(ctx context.Context, request *InitSasModuleRuleRequest, runtime *dara.RuntimeOptions) (_result *InitSasModuleRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AutoBind) {
+		query["AutoBind"] = request.AutoBind
+	}
+
+	if !dara.IsNil(request.Instances) {
+		query["Instances"] = request.Instances
+	}
+
+	if !dara.IsNil(request.IsTrial) {
+		query["IsTrial"] = request.IsTrial
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("InitSasModuleRule"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &InitSasModuleRuleResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+//
+// @param request - InitSasPostPaidAsyncRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return InitSasPostPaidAsyncResponse
+func (client *Client) InitSasPostPaidAsyncWithContext(ctx context.Context, request *InitSasPostPaidAsyncRequest, runtime *dara.RuntimeOptions) (_result *InitSasPostPaidAsyncResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AutoBind) {
+		query["AutoBind"] = request.AutoBind
+	}
+
+	if !dara.IsNil(request.AutoCloseSwitch) {
+		query["AutoCloseSwitch"] = request.AutoCloseSwitch
+	}
+
+	if !dara.IsNil(request.Instances) {
+		query["Instances"] = request.Instances
+	}
+
+	if !dara.IsNil(request.IsTrial) {
+		query["IsTrial"] = request.IsTrial
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("InitSasPostPaidAsync"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &InitSasPostPaidAsyncResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -37299,6 +39010,78 @@ func (client *Client) ListAgentlessTaskWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
+// Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+//
+// @param request - ListAiBomRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAiBomResponse
+func (client *Client) ListAiBomWithContext(ctx context.Context, request *ListAiBomRequest, runtime *dara.RuntimeOptions) (_result *ListAiBomResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BomName) {
+		query["BomName"] = request.BomName
+	}
+
+	if !dara.IsNil(request.BomType) {
+		query["BomType"] = request.BomType
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RiskStatus) {
+		query["RiskStatus"] = request.RiskStatus
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAiBom"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAiBomResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the configurations for cleaning offline hosts whose provider cannot be identified.
 //
 // @param request - ListAssetCleanConfigRequest
@@ -37555,6 +39338,58 @@ func (client *Client) ListAssetSelectionTargetWithContext(ctx context.Context, r
 
 // Summary:
 //
+// Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+//
+// @param request - ListAssetSelectionTargetSupportStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAssetSelectionTargetSupportStatusResponse
+func (client *Client) ListAssetSelectionTargetSupportStatusWithContext(ctx context.Context, request *ListAssetSelectionTargetSupportStatusRequest, runtime *dara.RuntimeOptions) (_result *ListAssetSelectionTargetSupportStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessType) {
+		query["BusinessType"] = request.BusinessType
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.TargetList) {
+		query["TargetList"] = request.TargetList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAssetSelectionTargetSupportStatus"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAssetSelectionTargetSupportStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a list of attack analysis events.
 //
 // @param request - ListAttackEventInfoRequest
@@ -37761,6 +39596,82 @@ func (client *Client) ListAttackPathWhitelistWithContext(ctx context.Context, re
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListAttackPathWhitelistResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+//
+// @param request - ListAttackSurfacePathEventRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAttackSurfacePathEventResponse
+func (client *Client) ListAttackSurfacePathEventWithContext(ctx context.Context, request *ListAttackSurfacePathEventRequest, runtime *dara.RuntimeOptions) (_result *ListAttackSurfacePathEventResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AssetRegionId) {
+		query["AssetRegionId"] = request.AssetRegionId
+	}
+
+	if !dara.IsNil(request.AssetSubType) {
+		query["AssetSubType"] = request.AssetSubType
+	}
+
+	if !dara.IsNil(request.AssetType) {
+		query["AssetType"] = request.AssetType
+	}
+
+	if !dara.IsNil(request.Criteria) {
+		query["Criteria"] = request.Criteria
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Vendor) {
+		query["Vendor"] = request.Vendor
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAttackSurfacePathEvent"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAttackSurfacePathEventResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -38885,6 +40796,58 @@ func (client *Client) ListCheckTypesWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
+// Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+//
+// @param request - ListChokePointNodeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListChokePointNodeResponse
+func (client *Client) ListChokePointNodeWithContext(ctx context.Context, request *ListChokePointNodeRequest, runtime *dara.RuntimeOptions) (_result *ListChokePointNodeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.NodeName) {
+		query["NodeName"] = request.NodeName
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListChokePointNode"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListChokePointNodeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.
 //
 // @param request - ListClientAlertModeRequest
@@ -39753,6 +41716,74 @@ func (client *Client) ListCriteriaStrategyWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+//
+// Description:
+//
+// The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+//
+// @param request - ListDiscoveryAssetsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDiscoveryAssetsResponse
+func (client *Client) ListDiscoveryAssetsWithContext(ctx context.Context, request *ListDiscoveryAssetsRequest, runtime *dara.RuntimeOptions) (_result *ListDiscoveryAssetsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Category) {
+		query["Category"] = request.Category
+	}
+
+	if !dara.IsNil(request.Criteria) {
+		query["Criteria"] = request.Criteria
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.GroupByRoot) {
+		query["GroupByRoot"] = request.GroupByRoot
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDiscoveryAssets"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDiscoveryAssetsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the risk overview of official Docker Hub images.
 //
 // @param request - ListDockerhubImageRequest
@@ -39787,6 +41818,130 @@ func (client *Client) ListDockerhubImageWithContext(ctx context.Context, request
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListDockerhubImageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of feedback tickets.
+//
+// @param request - ListFeedbackRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListFeedbackResponse
+func (client *Client) ListFeedbackWithContext(ctx context.Context, request *ListFeedbackRequest, runtime *dara.RuntimeOptions) (_result *ListFeedbackResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.ReadStatus) {
+		query["ReadStatus"] = request.ReadStatus
+	}
+
+	if !dara.IsNil(request.UseNextToken) {
+		query["UseNextToken"] = request.UseNextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListFeedback"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListFeedbackResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries custom threat tags.
+//
+// @param request - ListFileDetectCustomEventNameRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListFileDetectCustomEventNameResponse
+func (client *Client) ListFileDetectCustomEventNameWithContext(ctx context.Context, request *ListFileDetectCustomEventNameRequest, runtime *dara.RuntimeOptions) (_result *ListFileDetectCustomEventNameResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.IdList) {
+		query["IdList"] = request.IdList
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListFileDetectCustomEventName"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListFileDetectCustomEventNameResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -42388,6 +44543,54 @@ func (client *Client) ListPluginForUuidWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
+// Queries the list of kernels supported by plugins.
+//
+// @param request - ListPluginSupportKernelStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListPluginSupportKernelStatusResponse
+func (client *Client) ListPluginSupportKernelStatusWithContext(ctx context.Context, request *ListPluginSupportKernelStatusRequest, runtime *dara.RuntimeOptions) (_result *ListPluginSupportKernelStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Kernel) {
+		query["Kernel"] = request.Kernel
+	}
+
+	if !dara.IsNil(request.Os) {
+		query["Os"] = request.Os
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListPluginSupportKernelStatus"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListPluginSupportKernelStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the security risks of pod groups.
 //
 // @param request - ListPodRiskRequest
@@ -42680,6 +44883,74 @@ func (client *Client) ListRdDefaultSyncListWithContext(ctx context.Context, requ
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListRdDefaultSyncListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+//
+// @param request - ListRiskAttackSurfaceAssetsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListRiskAttackSurfaceAssetsResponse
+func (client *Client) ListRiskAttackSurfaceAssetsWithContext(ctx context.Context, request *ListRiskAttackSurfaceAssetsRequest, runtime *dara.RuntimeOptions) (_result *ListRiskAttackSurfaceAssetsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Criteria) {
+		query["Criteria"] = request.Criteria
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.Order) {
+		query["Order"] = request.Order
+	}
+
+	if !dara.IsNil(request.OrderBy) {
+		query["OrderBy"] = request.OrderBy
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListRiskAttackSurfaceAssets"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListRiskAttackSurfaceAssetsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -43616,6 +45887,66 @@ func (client *Client) ListUnknownThreatDetectStrategyWithContext(ctx context.Con
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListUnknownThreatDetectStrategyResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of SasClaw instances for the current user and returns information such as the instance ID, model, status, access URL, masked API key, and token. Only instances that are not deleted and are in the current deployment region are returned. Note: The server does not currently paginate the list. The PageSize and CurrentPage parameters are only echoed back.
+//
+// @param request - ListUserClawInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListUserClawInstanceResponse
+func (client *Client) ListUserClawInstanceWithContext(ctx context.Context, request *ListUserClawInstanceRequest, runtime *dara.RuntimeOptions) (_result *ListUserClawInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClawId) {
+		query["ClawId"] = request.ClawId
+	}
+
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListUserClawInstance"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListUserClawInstanceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -46758,6 +49089,110 @@ func (client *Client) ModifyLoginSwitchConfigWithContext(ctx context.Context, re
 
 // Summary:
 //
+// 修改模块配置
+//
+// @param request - ModifyModuleConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyModuleConfigResponse
+func (client *Client) ModifyModuleConfigWithContext(ctx context.Context, request *ModifyModuleConfigRequest, runtime *dara.RuntimeOptions) (_result *ModifyModuleConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConfigName) {
+		query["ConfigName"] = request.ConfigName
+	}
+
+	if !dara.IsNil(request.ModuleName) {
+		query["ModuleName"] = request.ModuleName
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	if !dara.IsNil(request.UuidList) {
+		query["UuidList"] = request.UuidList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyModuleConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyModuleConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the policy mode of managed member accounts in multi-account management. Sets the policy mode in batches for a comma-separated list of member account IDs, where 0 indicates custom and 1 indicates inherited. The accounts must be in the managed list of the calling account or its Resource Directory management account. Otherwise, AccountIdNotInResourceDirectory is returned. If the mode is invalid, IllegalAccountMode is returned. The calling account can be a Resource Directory management account or a delegated administrator account.
+//
+// @param request - ModifyMonitorAccountsModeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyMonitorAccountsModeResponse
+func (client *Client) ModifyMonitorAccountsModeWithContext(ctx context.Context, request *ModifyMonitorAccountsModeRequest, runtime *dara.RuntimeOptions) (_result *ModifyMonitorAccountsModeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AccountIds) {
+		query["AccountIds"] = request.AccountIds
+	}
+
+	if !dara.IsNil(request.Mode) {
+		query["Mode"] = request.Mode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyMonitorAccountsMode"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyMonitorAccountsModeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the notification configuration.
 //
 // @param request - ModifyNoticeConfigRequest
@@ -47202,6 +49637,62 @@ func (client *Client) ModifyPushAllTaskWithContext(ctx context.Context, request 
 		BodyType:    dara.String("json"),
 	}
 	_result = &ModifyPushAllTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+//
+// @param request - ModifyRdGlobalConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyRdGlobalConfigResponse
+func (client *Client) ModifyRdGlobalConfigWithContext(ctx context.Context, request *ModifyRdGlobalConfigRequest, runtime *dara.RuntimeOptions) (_result *ModifyRdGlobalConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Code) {
+		query["Code"] = request.Code
+	}
+
+	if !dara.IsNil(request.Config) {
+		query["Config"] = request.Config
+	}
+
+	if !dara.IsNil(request.SourceIp) {
+		query["SourceIp"] = request.SourceIp
+	}
+
+	if !dara.IsNil(request.SubCode) {
+		query["SubCode"] = request.SubCode
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyRdGlobalConfig"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyRdGlobalConfigResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -48980,6 +51471,50 @@ func (client *Client) OpenSensitiveFileScanWithContext(ctx context.Context, requ
 		BodyType:    dara.String("json"),
 	}
 	_result = &OpenSensitiveFileScanResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 开通后付费免费试用套餐
+//
+// @param request - OpenTrialPackageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return OpenTrialPackageResponse
+func (client *Client) OpenTrialPackageWithContext(ctx context.Context, request *OpenTrialPackageRequest, runtime *dara.RuntimeOptions) (_result *OpenTrialPackageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AutoCloseSwitch) {
+		query["AutoCloseSwitch"] = request.AutoCloseSwitch
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("OpenTrialPackage"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &OpenTrialPackageResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -52672,6 +55207,98 @@ func (client *Client) SubmitCheckWithContext(ctx context.Context, request *Submi
 
 // Summary:
 //
+// Submits a Cloud Security Posture Management (CSPM) AI intelligent report generation task. Currently, only the HISTORY_DATA mode is supported. After validating the cloud vendors, time range, and check item scope, the system creates a report task. The server asynchronously performs AI aggregation, PDF rendering, and uploading, and then returns the report ID and the initial status (PROCESSING). After the report is generated, you can call the ExportCspmAiReport operation to export and download it.
+//
+// Description:
+//
+// ## Request description
+//
+// - The Mode parameter specifies the report generation mode. Valid values: HISTORY_DATA and SCAN_AND_REPORT.
+//
+// - If Mode is set to HISTORY_DATA, you must specify the Vendors and TimeRangeType parameters. If TimeRangeType is set to CUSTOM, you must also specify the StartTime and EndTime parameters.
+//
+// - If you select the SCAN_AND_REPORT mode, you must specify the scope of assets to scan by using the AssetScope and AssetIds parameters.
+//
+// - checkScope is a JSON string that defines the types and specific ID lists of check items.
+//
+// - You can use IdempotentKey to ensure the idempotence of the request.
+//
+// - After the task is submitted, the system returns the unique identifier ReportId and the current status Status of the report task.
+//
+// @param request - SubmitCspmAiReportRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitCspmAiReportResponse
+func (client *Client) SubmitCspmAiReportWithContext(ctx context.Context, request *SubmitCspmAiReportRequest, runtime *dara.RuntimeOptions) (_result *SubmitCspmAiReportResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CheckScope) {
+		query["CheckScope"] = request.CheckScope
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.IdempotentKey) {
+		query["IdempotentKey"] = request.IdempotentKey
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Mode) {
+		query["Mode"] = request.Mode
+	}
+
+	if !dara.IsNil(request.ReportName) {
+		query["ReportName"] = request.ReportName
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.TaskId) {
+		query["TaskId"] = request.TaskId
+	}
+
+	if !dara.IsNil(request.Vendors) {
+		query["Vendors"] = request.Vendors
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitCspmAiReport"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitCspmAiReportResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
 //
 // @param request - SubmitOperationTaskRequest
@@ -52936,6 +55563,54 @@ func (client *Client) UnbindAegisWithContext(ctx context.Context, request *Unbin
 
 // Summary:
 //
+// Uninstalls Server Guard.
+//
+// @param request - UninstallAegisRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UninstallAegisResponse
+func (client *Client) UninstallAegisWithContext(ctx context.Context, request *UninstallAegisRequest, runtime *dara.RuntimeOptions) (_result *UninstallAegisResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Reason) {
+		query["Reason"] = request.Reason
+	}
+
+	if !dara.IsNil(request.Uuids) {
+		query["Uuids"] = request.Uuids
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UninstallAegis"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UninstallAegisResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Uninstalls the anti-ransomware client.
 //
 // @param request - UninstallBackupClientRequest
@@ -53022,6 +55697,58 @@ func (client *Client) UninstallUniBackupAgentWithContext(ctx context.Context, re
 		BodyType:    dara.String("json"),
 	}
 	_result = &UninstallUniBackupAgentResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+//
+// @param request - UpdateAccountLabelRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAccountLabelResponse
+func (client *Client) UpdateAccountLabelWithContext(ctx context.Context, request *UpdateAccountLabelRequest, runtime *dara.RuntimeOptions) (_result *UpdateAccountLabelResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.LabelSeries) {
+		query["LabelSeries"] = request.LabelSeries
+	}
+
+	if !dara.IsNil(request.LabelTypes) {
+		query["LabelTypes"] = request.LabelTypes
+	}
+
+	if !dara.IsNil(request.Operation) {
+		query["Operation"] = request.Operation
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAccountLabel"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAccountLabelResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -53206,6 +55933,54 @@ func (client *Client) UpdateAttackPathWhitelistWithContext(ctx context.Context, 
 
 // Summary:
 //
+// Enables or disables the specified automatic vulnerability fix configuration. Both periodic tasks (cron) and one-time tasks (once) are supported, and the status is synchronized to the corresponding scheduled tasks.
+//
+// @param request - UpdateAutoFixConfigStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAutoFixConfigStatusResponse
+func (client *Client) UpdateAutoFixConfigStatusWithContext(ctx context.Context, request *UpdateAutoFixConfigStatusRequest, runtime *dara.RuntimeOptions) (_result *UpdateAutoFixConfigStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ConfigId) {
+		query["ConfigId"] = request.ConfigId
+	}
+
+	if !dara.IsNil(request.Enable) {
+		query["Enable"] = request.Enable
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAutoFixConfigStatus"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAutoFixConfigStatusResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates a baseline whitelist record.
 //
 // @param request - UpdateBaselineCheckWhiteRecordRequest
@@ -53264,6 +56039,86 @@ func (client *Client) UpdateBaselineCheckWhiteRecordWithContext(ctx context.Cont
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateBaselineCheckWhiteRecordResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+//
+// @param request - UpdateCaasmAssetStatusRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateCaasmAssetStatusResponse
+func (client *Client) UpdateCaasmAssetStatusWithContext(ctx context.Context, request *UpdateCaasmAssetStatusRequest, runtime *dara.RuntimeOptions) (_result *UpdateCaasmAssetStatusResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessSystem) {
+		query["BusinessSystem"] = request.BusinessSystem
+	}
+
+	if !dara.IsNil(request.Category) {
+		query["Category"] = request.Category
+	}
+
+	if !dara.IsNil(request.Criteria) {
+		query["Criteria"] = request.Criteria
+	}
+
+	if !dara.IsNil(request.ExclusionReason) {
+		query["ExclusionReason"] = request.ExclusionReason
+	}
+
+	if !dara.IsNil(request.HandleRelated) {
+		query["HandleRelated"] = request.HandleRelated
+	}
+
+	if !dara.IsNil(request.IdList) {
+		query["IdList"] = request.IdList
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.OwnerDepartment) {
+		query["OwnerDepartment"] = request.OwnerDepartment
+	}
+
+	if !dara.IsNil(request.RelatedIpAssetIdList) {
+		query["RelatedIpAssetIdList"] = request.RelatedIpAssetIdList
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateCaasmAssetStatus"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateCaasmAssetStatusResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -55720,6 +58575,66 @@ func (client *Client) UpdateUnknownThreatDetectStrategyWithContext(ctx context.C
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateUnknownThreatDetectStrategyResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 更新sasClaw相关配置
+//
+// @param request - UpdateUserClawRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateUserClawResponse
+func (client *Client) UpdateUserClawWithContext(ctx context.Context, request *UpdateUserClawRequest, runtime *dara.RuntimeOptions) (_result *UpdateUserClawResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ApiKey) {
+		query["ApiKey"] = request.ApiKey
+	}
+
+	if !dara.IsNil(request.ClawId) {
+		query["ClawId"] = request.ClawId
+	}
+
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Model) {
+		query["Model"] = request.Model
+	}
+
+	if !dara.IsNil(request.WhiteIp) {
+		query["WhiteIp"] = request.WhiteIp
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateUserClaw"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateUserClawResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
