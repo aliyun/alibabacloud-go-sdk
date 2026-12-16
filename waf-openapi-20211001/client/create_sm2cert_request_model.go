@@ -28,13 +28,13 @@ type iCreateSM2CertRequest interface {
 }
 
 type CreateSM2CertRequest struct {
-	// The certificate name.
+	// The name of the certificate.
 	//
 	// example:
 	//
 	// test-sm2
 	CertName *string `json:"CertName,omitempty" xml:"CertName,omitempty"`
-	// The content of the ShangMi certificate.
+	// The content of the SM encryption certificate.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type CreateSM2CertRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	EncryptCertificate *string `json:"EncryptCertificate,omitempty" xml:"EncryptCertificate,omitempty"`
-	// The content of the private key for the ShangMi certificate.
+	// The private key content of the SM encryption certificate.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type CreateSM2CertRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The content of the signing certificate for the ShangMi certificate.
+	// The content of the SM signing certificate.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type CreateSM2CertRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	SignCertificate *string `json:"SignCertificate,omitempty" xml:"SignCertificate,omitempty"`
-	// The content of the private key for the signing certificate of the ShangMi certificate.
+	// The private key content of the SM signing certificate.
 	//
 	// example:
 	//

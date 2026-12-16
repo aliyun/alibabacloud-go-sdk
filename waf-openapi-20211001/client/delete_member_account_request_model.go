@@ -24,7 +24,7 @@ type iDeleteMemberAccountRequest interface {
 type DeleteMemberAccountRequest struct {
 	// The ID of the WAF instance.
 	//
-	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
+	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type DeleteMemberAccountRequest struct {
 	//
 	// waf_esasdf3****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the managed WAF member account.
+	// The ID of the managed WAF member accounts.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DeleteMemberAccountRequest struct {
 	//
 	// 131***********39
 	MemberAccountId *string `json:"MemberAccountId,omitempty" xml:"MemberAccountId,omitempty"`
-	// The region where the WAF instance is deployed. Valid values:
+	// The region where the WAF instance resides. Valid values:
 	//
 	// - **cn-hangzhou**: the Chinese mainland.
 	//
@@ -56,7 +56,7 @@ type DeleteMemberAccountRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
 	//
 	// example:
 	//

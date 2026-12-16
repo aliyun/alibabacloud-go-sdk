@@ -24,7 +24,7 @@ type iCreateMemberAccountsRequest interface {
 type CreateMemberAccountsRequest struct {
 	// Instance ID of the WAF instance.
 	//
-	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of your current WAF instance.
+	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to view instance ID of your WAF instance.
 	//
 	// This parameter is required.
 	//
@@ -32,11 +32,11 @@ type CreateMemberAccountsRequest struct {
 	//
 	// waf_cdnsdf3****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The list of WAF member account IDs to manage. You can add up to 10 member accounts at a time.
+	// The IDs of the WAF member accounts to be managed. You can add up to 10 member accounts at a time.
 	//
 	// This parameter is required.
 	MemberAccountIds []*string `json:"MemberAccountIds,omitempty" xml:"MemberAccountIds,omitempty" type:"Repeated"`
-	// The region where the WAF instance is deployed. Valid values:
+	// The region where the WAF instance resides. Valid values:
 	//
 	// - **cn-hangzhou**: the Chinese mainland.
 	//
@@ -52,7 +52,7 @@ type CreateMemberAccountsRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
 	//
 	// example:
 	//

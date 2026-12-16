@@ -28,7 +28,7 @@ type DescribeMemberAccountsRequest struct {
 	//
 	// - **disabled**: The member account is not managed.
 	//
-	// - **disabling**: The member account is being removed.
+	// - **disabling**: The member account is being deleted.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DescribeMemberAccountsRequest struct {
 	//
 	// waf_cdnsdf3****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The region where the WAF instance is deployed. Valid values:
+	// The region where the WAF instance resides. Valid values:
 	//
 	// - **cn-hangzhou**: the Chinese mainland.
 	//
@@ -60,7 +60,7 @@ type DescribeMemberAccountsRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the IP address.
 	//
 	// example:
 	//

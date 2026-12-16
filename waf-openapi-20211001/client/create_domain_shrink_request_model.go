@@ -44,7 +44,7 @@ type CreateDomainShrinkRequest struct {
 	//
 	// share
 	AccessType *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
-	// The name of the domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type CreateDomainShrinkRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The list of tags. A maximum of 20 tags are supported.
+	// The list of tags. You can specify up to 20 tags.
 	Tag []*CreateDomainShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 

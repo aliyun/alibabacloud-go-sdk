@@ -42,7 +42,7 @@ type iCreateDefenseResourceShrinkRequest interface {
 type CreateDefenseResourceShrinkRequest struct {
 	// The list of specified header fields.
 	//
-	// > When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, it indicates that the first IP address is obtained.
+	// > When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address from the headers in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, the first IP address is obtained.
 	CustomHeadersShrink *string `json:"CustomHeaders,omitempty" xml:"CustomHeaders,omitempty"`
 	// The description of the protected object.
 	//
@@ -50,11 +50,11 @@ type CreateDefenseResourceShrinkRequest struct {
 	//
 	// ResourceTest
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The detailed parameter information of the protected object, which is converted into a JSON string constructed from a series of parameters.
+	// The detailed parameters of the protected object, formatted as a JSON string constructed from a series of parameters.
 	//
-	// > The specific parameters involved vary depending on the specified **cloud service*	- (**Product**) and **protection mode*	- (**Pattern**). For more information, see **Parameter description of Detail for protected objects**.
+	// > The specific parameters vary based on the specified **cloud service*	- (**Product**) and **protection mode*	- (**Pattern**). For more information, see **Detail parameter description for protected objects**.
 	//
-	// 	Notice: When **Product*	- is set to **ecs**, **clb4**, **clb7**, or **nlb**, domain names that are connected to regions in the Chinese mainland must have an ICP filing.</notice>
+	// 	Notice: When **Product*	- is set to **ecs**, **clb4**, **clb7**, or **nlb**, domain names added to WAF in regions in the Chinese mainland must have an ICP filing.</notice>
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type CreateDefenseResourceShrinkRequest struct {
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// The ID of the WAF instance.
 	//
-	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
+	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
 	//
 	// This parameter is required.
 	//
@@ -80,11 +80,11 @@ type CreateDefenseResourceShrinkRequest struct {
 	OwnerUserId *string `json:"OwnerUserId,omitempty" xml:"OwnerUserId,omitempty"`
 	// The protection mode of the protected object. Valid values:
 	//
-	// - **domain**: domain name-based protection.
+	// - **domain**: domain name mode.
 	//
-	// - **multi_service**: hybrid cloud service-based protection.
+	// - **multi_service**: hybrid cloud service mode.
 	//
-	// > Currently, only the following combinations are supported: When **Product*	- is set to **alb**, **ecs**, **clb4**, **clb7**, or **nlb**, **Pattern*	- must be set to **domain**. When **Product*	- is set to **waf**, **Pattern*	- must be set to **multi_service**.
+	// > Only the following combinations are supported: When **Product*	- is set to **alb**, **ecs**, **clb4**, **clb7**, or **nlb**, **Pattern*	- must be set to **domain**. When **Product*	- is set to **waf**, **Pattern*	- must be set to **multi_service**.
 	//
 	// This parameter is required.
 	//
@@ -144,9 +144,9 @@ type CreateDefenseResourceShrinkRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The source of the protected object. Valid values:
+	// The source of the protected object. Valid value:
 	//
-	// - **custom**: user-defined.
+	// - **custom**: custom.
 	//
 	// This parameter is required.
 	//
@@ -154,7 +154,7 @@ type CreateDefenseResourceShrinkRequest struct {
 	//
 	// custom
 	ResourceOrigin *string `json:"ResourceOrigin,omitempty" xml:"ResourceOrigin,omitempty"`
-	// The list of tags. You can specify up to 20 tags.
+	// The list of tags. You can add up to 20 tags.
 	Tag []*CreateDefenseResourceShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// Specifies whether to enable the X-Forwarded-For (XFF) proxy for the protected object. Valid values:
 	//

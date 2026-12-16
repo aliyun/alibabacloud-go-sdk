@@ -14,7 +14,7 @@ type iDeleteMemberAccountResponseBody interface {
 }
 
 type DeleteMemberAccountResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

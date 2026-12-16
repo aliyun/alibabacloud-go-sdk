@@ -11,6 +11,8 @@ type iModifyUserWafLogStatusResponseBody interface {
 	GoString() string
 	SetLogStoreName(v string) *ModifyUserWafLogStatusResponseBody
 	GetLogStoreName() *string
+	SetProject(v string) *ModifyUserWafLogStatusResponseBody
+	GetProject() *string
 	SetProjectName(v bool) *ModifyUserWafLogStatusResponseBody
 	GetProjectName() *bool
 	SetRequestId(v string) *ModifyUserWafLogStatusResponseBody
@@ -18,19 +20,25 @@ type iModifyUserWafLogStatusResponseBody interface {
 }
 
 type ModifyUserWafLogStatusResponseBody struct {
-	// The name of the Logstore in Simple Log Service (SLS).
+	// The name of the Logstore in Simple Log Service.
 	//
 	// example:
 	//
 	// wafng-logstore
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// Indicates whether the Simple Log Service project is created.
+	// example:
+	//
+	// wafng-project-xxxxxxx-cn-hangzhou
+	Project *string `json:"Project,omitempty" xml:"Project,omitempty"`
+	// Deprecated
+	//
+	// **[Deprecated]*	- This field is deprecated.
 	//
 	// example:
 	//
 	// false
 	ProjectName *bool `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -50,6 +58,10 @@ func (s *ModifyUserWafLogStatusResponseBody) GetLogStoreName() *string {
 	return s.LogStoreName
 }
 
+func (s *ModifyUserWafLogStatusResponseBody) GetProject() *string {
+	return s.Project
+}
+
 func (s *ModifyUserWafLogStatusResponseBody) GetProjectName() *bool {
 	return s.ProjectName
 }
@@ -60,6 +72,11 @@ func (s *ModifyUserWafLogStatusResponseBody) GetRequestId() *string {
 
 func (s *ModifyUserWafLogStatusResponseBody) SetLogStoreName(v string) *ModifyUserWafLogStatusResponseBody {
 	s.LogStoreName = &v
+	return s
+}
+
+func (s *ModifyUserWafLogStatusResponseBody) SetProject(v string) *ModifyUserWafLogStatusResponseBody {
+	s.Project = &v
 	return s
 }
 

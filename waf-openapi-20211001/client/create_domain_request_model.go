@@ -44,7 +44,7 @@ type CreateDomainRequest struct {
 	//
 	// share
 	AccessType *string `json:"AccessType,omitempty" xml:"AccessType,omitempty"`
-	// The name of the domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type CreateDomainRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The list of tags. A maximum of 20 tags are supported.
+	// The list of tags. You can specify up to 20 tags.
 	Tag []*CreateDomainRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -244,11 +244,11 @@ type CreateDomainRequestListen struct {
 	//
 	// true
 	ExclusiveIp *bool `json:"ExclusiveIp,omitempty" xml:"ExclusiveIp,omitempty"`
-	// Specifies whether to enable forced HTTPS redirection. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
+	// Specifies whether to enable force redirect to HTTPS. This parameter is used only when HttpsPorts is not empty, which indicates that the domain name uses the HTTPS protocol, and HttpPorts is empty, which indicates that the domain name does not use the HTTP protocol. Valid values:
 	//
-	// - **true**: enables forced HTTPS redirection.
+	// - **true**: enables force redirect to HTTPS.
 	//
-	// - **false**: disables forced HTTPS redirection.
+	// - **false**: disables force redirect to HTTPS.
 	//
 	// example:
 	//
@@ -256,25 +256,25 @@ type CreateDomainRequestListen struct {
 	FocusHttps *bool `json:"FocusHttps,omitempty" xml:"FocusHttps,omitempty"`
 	// Specifies whether HTTP Strict Transport Security (HSTS) includes subdomains. Valid values:
 	//
-	// - **true**: includes subdomains.
+	// - **true**: enabled.
 	//
-	// - **false**: does not include subdomains.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// true
 	HstsIncludeSubDomain *bool `json:"HstsIncludeSubDomain,omitempty" xml:"HstsIncludeSubDomain,omitempty"`
-	// The HSTS expiration time. Unit: seconds.
+	// The expiration time of HSTS, in seconds.
 	//
 	// example:
 	//
 	// 365000
 	HstsMaxAge *int64 `json:"HstsMaxAge,omitempty" xml:"HstsMaxAge,omitempty"`
-	// Specifies whether to enable HSTS preload. Default value: false. Valid values:
+	// Specifies whether to enable HSTS preload. Default value: disabled. Valid values:
 	//
-	// - true: enables HSTS preload.
+	// - true: enabled.
 	//
-	// - false: disables HSTS preload.
+	// - false: disabled.
 	//
 	// example:
 	//
@@ -290,9 +290,9 @@ type CreateDomainRequestListen struct {
 	//
 	// true
 	Http2Enabled *bool `json:"Http2Enabled,omitempty" xml:"Http2Enabled,omitempty"`
-	// The listening ports for the HTTP protocol.
+	// The HTTP listening ports.
 	HttpPorts []*int32 `json:"HttpPorts,omitempty" xml:"HttpPorts,omitempty" type:"Repeated"`
-	// The listening ports for the HTTPS protocol.
+	// The HTTPS listening ports.
 	HttpsPorts []*int32 `json:"HttpsPorts,omitempty" xml:"HttpsPorts,omitempty" type:"Repeated"`
 	// Specifies whether to enable IPv6. Valid values:
 	//
@@ -304,7 +304,7 @@ type CreateDomainRequestListen struct {
 	//
 	// true
 	IPv6Enabled *bool `json:"IPv6Enabled,omitempty" xml:"IPv6Enabled,omitempty"`
-	// The type of protection resource to be used. Valid values:
+	// The type of protection resource to use. Valid values:
 	//
 	// - **share*	- (default): uses a shared cluster.
 	//
@@ -359,7 +359,7 @@ type CreateDomainRequestListen struct {
 	//
 	// tlsv1
 	TLSVersion *string `json:"TLSVersion,omitempty" xml:"TLSVersion,omitempty"`
-	// The method used by WAF to obtain the actual IP address of the client. Valid values:
+	// The method that WAF uses to obtain the actual IP address of the client. Valid values:
 	//
 	// - **0*	- (default): The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
 	//
@@ -598,43 +598,43 @@ type CreateDomainRequestRedirect struct {
 	//
 	// 120
 	ConnectTimeout *int32 `json:"ConnectTimeout,omitempty" xml:"ConnectTimeout,omitempty"`
-	// Specifies whether to enable forced HTTP back-to-origin. This parameter is used only when **HttpsPorts*	- is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
+	// Specifies whether to enable force back-to-origin over HTTP. This parameter is used only when **HttpsPorts*	- is not empty, which indicates that the domain name uses the HTTPS protocol. Valid values:
 	//
-	// - **true**: enables forced HTTP back-to-origin.
+	// - **true**: enables force back-to-origin over HTTP.
 	//
-	// - **false**: disables forced HTTP back-to-origin.
+	// - **false**: disables force back-to-origin over HTTP.
 	//
 	// example:
 	//
 	// true
 	FocusHttpBackend *bool `json:"FocusHttpBackend,omitempty" xml:"FocusHttpBackend,omitempty"`
-	// Specifies whether to enable HTTP/2 back-to-origin. Valid values:
+	// Specifies whether to enable back-to-origin over HTTP/2. Valid values:
 	//
-	// - **true**: enables HTTP/2 back-to-origin.
+	// - **true**: enables back-to-origin over HTTP/2.
 	//
-	// - **false**: disables HTTP/2 back-to-origin.
+	// - **false**: disables back-to-origin over HTTP/2.
 	//
 	// example:
 	//
 	// true
 	Http2Origin *bool `json:"Http2Origin,omitempty" xml:"Http2Origin,omitempty"`
-	// The maximum number of concurrent HTTP/2 back-to-origin connections. Valid values: 1 to 512. Default value: 128.
+	// The maximum number of concurrent connections for back-to-origin over HTTP/2. Valid values: 1 to 512. Default value: 128. Unit: connections.
 	//
 	// example:
 	//
 	// 128
 	Http2OriginMaxConcurrency *int32 `json:"Http2OriginMaxConcurrency,omitempty" xml:"Http2OriginMaxConcurrency,omitempty"`
-	// Specifies whether to maintain persistent connections. Valid values:
+	// Specifies whether to keep persistent connections alive. Valid values:
 	//
-	// - **true*	- (default): maintains persistent connections.
+	// - **true*	- (default): keeps persistent connections alive.
 	//
-	// - **false**: does not maintain persistent connections.
+	// - **false**: does not keep persistent connections alive.
 	//
 	// example:
 	//
 	// true
 	Keepalive *bool `json:"Keepalive,omitempty" xml:"Keepalive,omitempty"`
-	// The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000.
+	// The number of requests that reuse a persistent connection. Valid values: 60 to 1000. Default value: 1000. Unit: requests.
 	//
 	// > The number of requests that can reuse a persistent connection after persistent connections are enabled.
 	//
@@ -644,7 +644,7 @@ type CreateDomainRequestRedirect struct {
 	KeepaliveRequests *int32 `json:"KeepaliveRequests,omitempty" xml:"KeepaliveRequests,omitempty"`
 	// The timeout period for idle persistent connections. Valid values: 1 to 60. Default value: 15. Unit: seconds.
 	//
-	// > The duration after which an idle persistent connection is released.
+	// > The duration after which an idle reused persistent connection is released.
 	//
 	// example:
 	//
@@ -672,11 +672,11 @@ type CreateDomainRequestRedirect struct {
 	//
 	// 2
 	MaxBodySize *int32 `json:"MaxBodySize,omitempty" xml:"MaxBodySize,omitempty"`
-	// Specifies whether to enable the feature of preserving the client source IP address. Valid values:
+	// Specifies whether the feature to preserve the originating IP address of the client is enabled.
 	//
-	// - **true**: enables the feature. After this feature is enabled, backend services can view the original IP address of the client.
+	// - **true**: The feature is enabled. After it is enabled, backend services can view the originating IP address of the client.
 	//
-	// - **false**: disables the feature.
+	// - **false**: The feature is disabled.
 	//
 	// example:
 	//
@@ -710,7 +710,7 @@ type CreateDomainRequestRedirect struct {
 	//
 	// - **rs**: Array | The list of back-to-origin IP addresses or back-to-origin CNAMEs.
 	//
-	// - **backupRs**: Array | The list of secondary back-to-origin IP addresses or back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary back-to-origin addresses are configured.
+	// - **backupRs**: Array | The list of secondary back-to-origin IP addresses or secondary back-to-origin CNAMEs. This field is required. An empty array [] indicates that no secondary addresses are configured.
 	//
 	// - **location**: String | The name of the protection node.
 	//
@@ -758,7 +758,7 @@ type CreateDomainRequestRedirect struct {
 	SniEnabled *bool `json:"SniEnabled,omitempty" xml:"SniEnabled,omitempty"`
 	// The value of the custom SNI extension field. If you do not specify this parameter, the value of the **Host*	- field in the request header is used as the value of the SNI extension field by default.
 	//
-	// In most cases, you do not need to customize SNI unless your service has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests.
+	// In most cases, you do not need to customize the SNI unless your business has special configuration requirements and you want WAF to use an SNI that is different from the actual request Host in back-to-origin requests, which is the custom SNI specified here.
 	//
 	// > This parameter is required only when **SniEnabled*	- is set to **true**, which indicates that back-to-origin SNI is enabled.
 	//
@@ -766,21 +766,21 @@ type CreateDomainRequestRedirect struct {
 	//
 	// www.aliyundoc.com
 	SniHost *string `json:"SniHost,omitempty" xml:"SniHost,omitempty"`
-	// Specifies whether to allow WAF to overwrite WL-Proxy-Client-IP. Valid values:
+	// Specifies whether to allow WAF to overwrite the WL-Proxy-Client-IP header. Valid values:
 	//
-	// - **true*	- (default): allows WAF to overwrite WL-Proxy-Client-IP.
+	// - **true*	- (default): allows WAF to overwrite the header.
 	//
-	// - **false**: does not allow WAF to overwrite WL-Proxy-Client-IP.
+	// - **false**: does not allow WAF to overwrite the header.
 	//
 	// example:
 	//
 	// true
 	WLProxyClientIp *bool `json:"WLProxyClientIp,omitempty" xml:"WLProxyClientIp,omitempty"`
-	// Specifies whether to allow WAF to overwrite Web-Server-Type. Valid values:
+	// Specifies whether to allow WAF to overwrite the Web-Server-Type header. Valid values:
 	//
-	// - **true*	- (default): allows WAF to overwrite Web-Server-Type.
+	// - **true*	- (default): allows WAF to overwrite the header.
 	//
-	// - **false**: does not allow WAF to overwrite Web-Server-Type.
+	// - **false**: does not allow WAF to overwrite the header.
 	//
 	// example:
 	//
@@ -796,27 +796,27 @@ type CreateDomainRequestRedirect struct {
 	//
 	// 200
 	WriteTimeout *int32 `json:"WriteTimeout,omitempty" xml:"WriteTimeout,omitempty"`
-	// Specifies whether to allow WAF to overwrite X-Client-IP. Valid values:
+	// Specifies whether to allow WAF to overwrite the X-Client-IP header. Valid values:
 	//
-	// - **true*	- (default): allows WAF to overwrite X-Client-IP.
+	// - **true*	- (default): allows WAF to overwrite the header.
 	//
-	// - **false**: does not allow WAF to overwrite X-Client-IP.
+	// - **false**: does not allow WAF to overwrite the header.
 	//
 	// example:
 	//
 	// true
 	XClientIp *bool `json:"XClientIp,omitempty" xml:"XClientIp,omitempty"`
-	// Specifies whether to allow WAF to overwrite X-True-IP. Valid values:
+	// Specifies whether to allow WAF to overwrite the X-True-IP header. Valid values:
 	//
-	// - **true*	- (default): allows WAF to overwrite X-True-IP.
+	// - **true*	- (default): allows WAF to overwrite the header.
 	//
-	// - **false**: does not allow WAF to overwrite X-True-IP.
+	// - **false**: does not allow WAF to overwrite the header.
 	//
 	// example:
 	//
 	// true
 	XTrueIp *bool `json:"XTrueIp,omitempty" xml:"XTrueIp,omitempty"`
-	// Specifies whether to pass the WAF protocol by using X-Forwarded-Proto. Valid values:
+	// Specifies whether to pass the WAF protocol by using the X-Forwarded-Proto header. Valid values:
 	//
 	// - **true*	- (default): passes the WAF protocol.
 	//
@@ -1170,9 +1170,9 @@ type CreateDomainRequestRedirectBackendPorts struct {
 	ListenPort *int32 `json:"ListenPort,omitempty" xml:"ListenPort,omitempty"`
 	// The protocol of the listening port. Valid values:
 	//
-	// - **http**: the HTTP protocol.
+	// - **http**: The protocol of the listening port is HTTP.
 	//
-	// - **https**: the HTTPS protocol.
+	// - **https**: The protocol of the listening port is HTTPS.
 	//
 	// example:
 	//
@@ -1220,7 +1220,7 @@ func (s *CreateDomainRequestRedirectBackendPorts) Validate() error {
 }
 
 type CreateDomainRequestRedirectRequestHeaders struct {
-	// The custom request header field.
+	// The specified custom request header field.
 	//
 	// example:
 	//

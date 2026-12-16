@@ -34,9 +34,9 @@ type CreateMajorProtectionBlackIpRequest struct {
 	//
 	// Protection for major events
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expiration timestamp, in seconds.
+	// The expiration timestamp of the rule. Unit: seconds.
 	//
-	// > If the value is **0**, the rule takes effect permanently.
+	// > A value of **0*	- indicates that the rule takes effect permanently.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type CreateMajorProtectionBlackIpRequest struct {
 	//
 	// waf_v3prepaid_public_cn-2r42s6y****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The IP addresses to add to the IP blacklist. Custom IP addresses and CIDR blocks are supported. Both IPv4 and IPv6 are supported. Separate multiple IP addresses with commas (,).
+	// The IP blacklist to be added. You can specify custom IP addresses or CIDR blocks for the IP blacklist. Both IPv4 and IPv6 addresses are supported. Separate multiple IP addresses with commas (,).
 	//
 	// For more information, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
 	//
@@ -62,7 +62,7 @@ type CreateMajorProtectionBlackIpRequest struct {
 	//
 	// 192.0.XX.XX,192.0.XX.XX/24
 	IpList *string `json:"IpList,omitempty" xml:"IpList,omitempty"`
-	// The region where the WAF instance is deployed. Valid values:
+	// The region where the WAF instance resides. Valid values:
 	//
 	// - **cn-hangzhou**: the Chinese mainland.
 	//
@@ -78,7 +78,7 @@ type CreateMajorProtectionBlackIpRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The ID of the critical event protection IP blacklist rule.
+	// The ID of the IP blacklist rule for critical event protection.
 	//
 	// This parameter is required.
 	//
@@ -86,13 +86,13 @@ type CreateMajorProtectionBlackIpRequest struct {
 	//
 	// 232324
 	RuleId *int64 `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The ID of the critical event protection rule template.
+	// The ID of the protection rule template for critical event protection.
 	//
-	// > This parameter requires the ID of a protection template of the critical event protection type. You can create this type of template only after you purchase the critical event protection upgrade.
+	// > You must set this parameter to the ID of a protection template of the critical event protection type. You can create this type of template only after you purchase critical event protection through a separate upgrade.
 	//
 	// >
 	//
-	// > For more information about how to enable critical event protection and create a critical event protection rule template, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
+	// > For more information about how to enable critical event protection and create a protection rule template for critical event protection, see [Critical event protection](https://help.aliyun.com/document_detail/425591.html).
 	//
 	// This parameter is required.
 	//

@@ -16,9 +16,9 @@ type iDescribeMemberAccountsResponseBody interface {
 }
 
 type DescribeMemberAccountsResponseBody struct {
-	// The information about the member accounts.
+	// The information about the queried member accounts.
 	AccountInfos []*DescribeMemberAccountsResponseBodyAccountInfos `json:"AccountInfos,omitempty" xml:"AccountInfos,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -80,11 +80,11 @@ type DescribeMemberAccountsResponseBodyAccountInfos struct {
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The status of the member accounts. Valid values:
 	//
-	// - **enabled**: The member accounts is managed.
+	// - **enabled**: The member accounts are managed.
 	//
-	// - **disabled**: The member accounts is not managed.
+	// - **disabled**: The member accounts are not managed.
 	//
-	// - **disabling**: The member accounts is being deleted.
+	// - **disabling**: The member accounts are being deleted.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type DescribeMemberAccountsResponseBodyAccountInfos struct {
 	//
 	// descriptionTest
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the member accounts was added.
+	// The time when the member accounts were added.
 	//
 	// example:
 	//

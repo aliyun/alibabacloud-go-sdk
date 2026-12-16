@@ -16,9 +16,9 @@ type iDescribeResourceLogDeliveryStatusResponseBody interface {
 }
 
 type DescribeResourceLogDeliveryStatusResponseBody struct {
-	// The log forwarding configurations for the protected objects.
+	// The list of log delivery configurations for protected objects.
 	LogConfigs []*DescribeResourceLogDeliveryStatusResponseBodyLogConfigs `json:"LogConfigs,omitempty" xml:"LogConfigs,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -66,17 +66,17 @@ func (s *DescribeResourceLogDeliveryStatusResponseBody) Validate() error {
 }
 
 type DescribeResourceLogDeliveryStatusResponseBodyLogConfigs struct {
-	// The name of the log forwarding configuration.
+	// The name of the log delivery configuration.
 	//
 	// example:
 	//
 	// export-kafka
 	DeliveryName *string `json:"DeliveryName,omitempty" xml:"DeliveryName,omitempty"`
-	// The log forwarding type for the protected object. Valid values:
+	// The log delivery type of the protected object. Valid values:
 	//
-	// - **syslog**: syslog service.
+	// - **syslog**: delivers logs to a syslog service.
 	//
-	// - **kafka**: Kafka service.
+	// - **kafka**: delivers logs to a Kafka service.
 	//
 	// example:
 	//
@@ -90,9 +90,9 @@ type DescribeResourceLogDeliveryStatusResponseBodyLogConfigs struct {
 	Resource *string `json:"Resource,omitempty" xml:"Resource,omitempty"`
 	// The log delivery status of the protected object. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: shutdown.
+	// - **false**: disabled.
 	//
 	// example:
 	//

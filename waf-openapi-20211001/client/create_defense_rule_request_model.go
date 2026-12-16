@@ -34,7 +34,7 @@ type iCreateDefenseRuleRequest interface {
 type CreateDefenseRuleRequest struct {
 	// The WAF protection scenario to be created.
 	//
-	// Valid values when the protection rule type **DefenseType*	- is set to **template**:
+	// Valid values when **DefenseType*	- is set to **template**:
 	//
 	// - **waf_group**: basic protection.
 	//
@@ -50,11 +50,11 @@ type CreateDefenseRuleRequest struct {
 	//
 	// - **region_block**: area blocking.
 	//
-	// - **custom_response**: custom response of the old version.
+	// - **custom_response**: legacy custom response.
 	//
 	// - **cc**: HTTP flood protection.
 	//
-	// - **tamperproof**: web tamper-proofing.
+	// - **tamperproof**: web tamper proofing.
 	//
 	// - **dlp**: data leak prevention.
 	//
@@ -63,25 +63,25 @@ type CreateDefenseRuleRequest struct {
 	// - **bot_manager**: bot management.
 	//
 	//
-	// Valid values when the protection rule type **DefenseType*	- is set to **resource**:
+	// Valid values when **DefenseType*	- is set to **resource**:
 	//
-	// -  **account_identifier**: account extraction.
+	// -  **account_identifier**: account fetch.
 	//
-	// - **custom_response**: custom response of the new version.
+	// - **custom_response**: new version of custom response.
 	//
 	// - **waf_codec**: decoding.
 	//
 	// - **websdk**: WebSDK integration.
 	//
-	// Valid values when the protection rule type **DefenseType*	- is set to **global**:
+	// Valid values when **DefenseType*	- is set to **global**:
 	//
 	// -  **regular_custom**: custom regular expressions.
 	//
 	// - **address_book**: address book.
 	//
-	// - **custom_response**: custom response of the new version.
+	// - **custom_response**: new version of custom response.
 	//
-	// > For globally configured custom responses, you can reference them under protected objects or rules. When custom response rules are referenced at different dimensions, the actual effective priority is: rule level > protected object level > default page.
+	// >  For globally configured custom responses, you can reference them in protected objects or rules. If custom response rules are configured and referenced at different dimensions, the actual effective priority is: rule level > protected object level > default page.
 	//
 	// This parameter is required.
 	//
@@ -125,7 +125,7 @@ type CreateDefenseRuleRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The protected object corresponding to the created rule.
+	// The protected object to which the created rule applies.
 	//
 	// > This parameter is required only when **DefenseType*	- is set to **resource**.
 	//
@@ -139,7 +139,7 @@ type CreateDefenseRuleRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The type of the protected target. This parameter applies to rules where **DefenseType*	- is set to **resource**. Valid values:
+	// The type of the protected object. This parameter applies to rules where **DefenseType*	- is set to **resource**. Valid values:
 	//
 	// - **single*	- (default): a single protected object.
 	//
@@ -149,9 +149,9 @@ type CreateDefenseRuleRequest struct {
 	//
 	// single
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The rule configuration content, which is converted into a string in JSON format constructed by a series of parameters.
+	// The rule configuration content, which is a JSON string constructed from a series of parameters.
 	//
-	// > The specific parameters involved vary depending on the specified **protection rule type*	- (**DefenseScene**). For more information, see **Protection rule parameter description**.
+	// >  The specific parameters involved vary depending on the specified **protection rule type*	- (**DefenseScene**). For more information, see **Protection rule parameter description**.
 	//
 	// This parameter is required.
 	//
