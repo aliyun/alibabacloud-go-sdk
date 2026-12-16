@@ -22,7 +22,7 @@ type iCreatePrePayInstanceResponseBody interface {
 }
 
 type CreatePrePayInstanceResponseBody struct {
-	// The HTTP status code. A value of 200 indicates success.
+	// The HTTP status code. A status code of 200 indicates that the request is successful.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreatePrePayInstanceResponseBody struct {
 	//
 	// E57A8862-DF68-4055-8E55-B80CB4****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

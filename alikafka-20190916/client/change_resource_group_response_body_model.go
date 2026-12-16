@@ -22,19 +22,19 @@ type iChangeResourceGroupResponseBody interface {
 }
 
 type ChangeResourceGroupResponseBody struct {
-	// The status code. A value of 200 indicates success.
+	// The status code. 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
 	// operation success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The new resource group ID. You can view available resource groups in the Resource Group console.
+	// The ID of the new resource group. You can view available resource groups in the Resource Management console.
 	//
 	// example:
 	//

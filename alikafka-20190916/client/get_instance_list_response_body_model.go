@@ -22,7 +22,7 @@ type iGetInstanceListResponseBody interface {
 }
 
 type GetInstanceListResponseBody struct {
-	// The status code. A value of 200 indicates that the request is successful.
+	// The response code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type GetInstanceListResponseBody struct {
 	//
 	// 4B6D821D-7F67-4CAA-9E13-A5A997C3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates if the request was successful.
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//
@@ -1184,6 +1184,7 @@ func (s *GetInstanceListResponseBodyInstanceListInstanceVOTagsTagVO) Validate() 
 
 type GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo struct {
 	Current2OpenSourceVersion *string `json:"Current2OpenSourceVersion,omitempty" xml:"Current2OpenSourceVersion,omitempty"`
+	MinorVersion              *string `json:"MinorVersion,omitempty" xml:"MinorVersion,omitempty"`
 }
 
 func (s GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo) String() string {
@@ -1198,8 +1199,17 @@ func (s *GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailIn
 	return s.Current2OpenSourceVersion
 }
 
+func (s *GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo) GetMinorVersion() *string {
+	return s.MinorVersion
+}
+
 func (s *GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo) SetCurrent2OpenSourceVersion(v string) *GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo {
 	s.Current2OpenSourceVersion = &v
+	return s
+}
+
+func (s *GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo) SetMinorVersion(v string) *GetInstanceListResponseBodyInstanceListInstanceVOUpgradeServiceDetailInfo {
+	s.MinorVersion = &v
 	return s
 }
 

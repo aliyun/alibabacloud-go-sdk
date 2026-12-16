@@ -22,7 +22,7 @@ type iEnableAutoTopicCreationRequest interface {
 }
 
 type EnableAutoTopicCreationRequest struct {
-  // Instance ID.
+  // The instance ID.
   // 
   // This parameter is required.
   // 
@@ -30,27 +30,27 @@ type EnableAutoTopicCreationRequest struct {
   // 
   // alikafka_post-cn-v0h1fgs2****
   InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-  // Currently only these three request parameters are supported:
+  // Only the following three values are supported:
   // 
-  // - enable: Enable automatic topic creation.
+  // - enable: Enables automatic automatic creation.
   // 
-  // - disable: Disable automatic topic creation.
+  // - disable: Disables automatic automatic creation.
   // 
-  // - updatePartition: Modify the number of partitions for automatic creation.
+  // - updatePartition: Modifies the number of automatically created partitions.
   // 
   // example:
   // 
   // enable
   Operate *string `json:"Operate,omitempty" xml:"Operate,omitempty"`
-  // Adjust the default number of partitions for automatically created topics.
+  // The default number of partitions for automatically created topics.
   // 
-  // > This value is passed only when the Operate value is updatePartition, or when UpdatePartition is true.
+  // >  Specify this parameter only when Operate is set to updatePartition or UpdatePartition is set to true.
   // 
   // example:
   // 
   // 12
   PartitionNum *int64 `json:"PartitionNum,omitempty" xml:"PartitionNum,omitempty"`
-  // Region ID.
+  // The region ID.
   // 
   // This parameter is required.
   // 
@@ -58,9 +58,9 @@ type EnableAutoTopicCreationRequest struct {
   // 
   // cn-hangzhou
   RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-  // Modify the number of partitions for automatic creation.
+  // Specifies whether to modify the number of partitions for automatic creation.
   // 
-  // > If this parameter is set to true, the Operate parameter must be updatePartition or left empty.
+  // >  If this parameter is set to true, the Operate parameter must be set to updatePartition or left empty.
   // 
   // example:
   // 

@@ -22,13 +22,13 @@ type iGetRiskListResponseBody interface {
 }
 
 type GetRiskListResponseBody struct {
-	// The return code. A value of 200 indicates that the call is successful.
+	// The response code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned data.
+	// The returned result.
 	Data *GetRiskListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The returned message.
 	//
@@ -113,7 +113,7 @@ func (s *GetRiskListResponseBody) Validate() error {
 }
 
 type GetRiskListResponseBodyData struct {
-	// The list of threat items for the instance.
+	// The list of instance risk items.
 	RiskList []*GetRiskListResponseBodyDataRiskList `json:"RiskList,omitempty" xml:"RiskList,omitempty" type:"Repeated"`
 	// The total number of entries.
 	//
@@ -163,7 +163,7 @@ func (s *GetRiskListResponseBodyData) Validate() error {
 }
 
 type GetRiskListResponseBodyDataRiskList struct {
-	// The timestamp when the threat was created. Unit: milliseconds.
+	// The creation timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -173,7 +173,7 @@ type GetRiskListResponseBodyDataRiskList struct {
 	//
 	// - A: Healthy.
 	//
-	// - B: Suboptimal.
+	// - B: Sub-healthy.
 	//
 	// - F: Poor.
 	//
@@ -181,19 +181,17 @@ type GetRiskListResponseBodyDataRiskList struct {
 	//
 	// A
 	GradeType *string `json:"GradeType,omitempty" xml:"GradeType,omitempty"`
-	// Indicates whether the instance is healthy.
+	// Indicates whether the instance is healthy. Valid values:
 	//
-	// This is a Boolean parameter. Valid values:
+	// - true: Healthy.
 	//
-	// - true: The instance is healthy.
-	//
-	// - false: The instance is unhealthy.
+	// - false: Unhealthy.
 	//
 	// example:
 	//
 	// true
 	Health *bool `json:"Health,omitempty" xml:"Health,omitempty"`
-	// The list of instance IDs.
+	// The instance ID.
 	//
 	// example:
 	//
@@ -207,7 +205,7 @@ type GetRiskListResponseBodyDataRiskList struct {
 	LastAlarmTime *int64 `json:"LastAlarmTime,omitempty" xml:"LastAlarmTime,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - 0: Urgent.
+	// - 0: Critical.
 	//
 	// - 1: Important.
 	//
@@ -217,49 +215,47 @@ type GetRiskListResponseBodyDataRiskList struct {
 	//
 	// 1
 	LevelType *int64 `json:"LevelType,omitempty" xml:"LevelType,omitempty"`
-	// The timestamp when the threat was last modified. Unit: milliseconds.
+	// The modification timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1637719920000
 	ModifiedTime *int64 `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The name of the threat item.
+	// The name of the risk item.
 	//
 	// > There are 24 types of names.
 	//
-	// >
-	//
-	// > - For more information, see the supplementary notes at the end of this document.
+	// > - Detailed descriptions are provided in the following sections.
 	//
 	// example:
 	//
 	// inputIo
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the owner.
+	// The ID of the user who owns the instance.
 	//
 	// example:
 	//
 	// 0123123123xxx
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// A cascading structure. The system determines whether to nest another layer of report data based on the values of outer fields.
+	// The infinitely nested structure. The system determines whether to nest another layer of report data based on the outer-layer fields.
 	RelationList []*string `json:"RelationList,omitempty" xml:"RelationList,omitempty" type:"Repeated"`
-	// The recommended fix.
+	// The remediation suggestion.
 	//
 	// example:
 	//
-	// 相关问题里的Topic存在碎片化发送问题，请参考文档进行优化
+	// The topics in the related issues have fragmented sending problems. Refer to References for optimization
 	ReportTips *string `json:"ReportTips,omitempty" xml:"ReportTips,omitempty"`
-	// The report type of the threat item. Valid values:
+	// The report type of the risk item. Valid values:
 	//
-	// - topic: Optimization is required for a specific topic.
+	// - topic: a specific topic that requires optimization.
 	//
-	// - group: Optimization is required for a specific group.
+	// - group: a specific group that requires optimization.
 	//
-	// - doc: Optimization must be performed based on a document.
+	// - doc: optimization is required based on the documentation.
 	//
-	// - commonBuy: An upgrade or a similar operation is required for the returned threat item.
+	// - commonBuy: the returned risk item requires operations such as specification upgrade.
 	//
-	// - mdsKey: You only need to fix the threat based on the suggestions in ReportTips.
+	// - mdsKey: follow the suggestions in ReportTips to fix the issue.
 	//
 	// example:
 	//
@@ -267,31 +263,25 @@ type GetRiskListResponseBodyDataRiskList struct {
 	ReportType *string `json:"ReportType,omitempty" xml:"ReportType,omitempty"`
 	// The value of the report.
 	//
-	// > - If ReportType is doc, ReportValue returns the document ID. You can construct the URL to the document by replacing the ${reportValue} variable in the following URL with the returned value: <props="china">https\\://help.aliyun.com/document_detail/${reportValue}.html<props="intl">https\\://www\\.alibabacloud.com/help/document_detail/${reportValue}.html
-	//
 	// >
 	//
-	// > - If ReportType is commonBuy, an upgrade or a similar operation is required.
+	// > - If ReportType is set to doc, ReportValue returns a document address. You can construct the link by replacing the returned ReportValue in the following URL: <props="china">https://help.aliyun.com/document_detail/${reportValue}.html<props="intl">https://www.alibabacloud.com/help/document_detail/${reportValue}.html
 	//
-	// >
+	// >- If ReportType is set to commonBuy, operations such as specification upgrade are required.
 	//
-	// > - If ReportType is topic, the value of ReportValue is the name of the topic that needs to be fixed.
+	// >- If ReportType is set to topic, check the value of reportValue. The reportValue is the topic that has issues and requires fixing.
 	//
-	// >
+	// >- If ReportType is set to group, check the value of reportValue. The reportValue is the group that has issues and requires fixing.
 	//
-	// > - If ReportType is group, the value of ReportValue is the name of the group that needs to be fixed.
-	//
-	// >
-	//
-	// > - If ReportType is mdsKey, you only need to fix the threat based on the suggestions in ReportTips.
+	// >- If ReportType is set to mdsKey, follow the suggestions in ReportTips to fix the issue.
 	//
 	// example:
 	//
 	// test
 	ReportValue *string `json:"ReportValue,omitempty" xml:"ReportValue,omitempty"`
-	// The status of the threat item. This parameter indicates whether the threat has been fixed. Valid values:
+	// The status of the risk item, which indicates whether the risk item has been fixed. Valid values:
 	//
-	// - 0: To be fixed.
+	// - 0: Pending fix.
 	//
 	// - -1: Ignored.
 	//
@@ -301,13 +291,11 @@ type GetRiskListResponseBodyDataRiskList struct {
 	//
 	// 0
 	Status *int64 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the threat item.
+	// The type of the risk item.
 	//
-	// > There are 24 types of threats.
+	// > There are 24 types of risk items.
 	//
-	// >
-	//
-	// > - For more information, see the supplementary notes at the end of this document.
+	// > - Detailed descriptions are provided in the following sections.
 	//
 	// example:
 	//
@@ -315,19 +303,13 @@ type GetRiskListResponseBodyDataRiskList struct {
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The value calculated by the system.
 	//
-	// > If ReportType is doc, check the relationList and value fields. The value field returns a number that indicates the number of topics or groups in the `relationList` field that require optimization.
+	// > If ReportType is set to doc, check both the relationList field and the value field. The value field returns a number that indicates how many topics or groups in the relationList field require optimization.
 	//
-	// >
+	// >- If ReportType is set to commonBuy, compare the Value. The Value returns a percentage.
 	//
-	// > - When ReportType is commonBuy, check the value of Value. The value is a percentage.
+	// >- If ReportType is set to topic, check the Value. The value is the topic that has issues and requires fixing.
 	//
-	// >
-	//
-	// > - When ReportType is topic, check the value of Value. The value identifies the Topic that needs to be fixed.
-	//
-	// >
-	//
-	// > - When ReportType is group, check the value of Value. The value identifies the Group that needs to be fixed.
+	// >- If ReportType is set to group, check the Value. The value is the group that has issues and requires fixing.
 	//
 	// example:
 	//

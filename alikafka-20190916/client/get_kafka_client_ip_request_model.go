@@ -26,7 +26,7 @@ type iGetKafkaClientIpRequest interface {
 }
 
 type GetKafkaClientIpRequest struct {
-	// End time.
+	// The end time of the query range. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -34,15 +34,16 @@ type GetKafkaClientIpRequest struct {
 	//
 	// 1716343502000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Consumer group ID.
+	// The consumer group ID.
 	//
-	// > This parameter is required when Type is set to byGroup.
+	//
+	// > This parameter is required if Type is set to byGroup.
 	//
 	// example:
 	//
 	// group_name
 	Group *string `json:"Group,omitempty" xml:"Group,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +59,7 @@ type GetKafkaClientIpRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Start time.
+	// The start time of the query range. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -66,21 +67,23 @@ type GetKafkaClientIpRequest struct {
 	//
 	// 1716343501000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// Topic name.
+	// The topic name.
 	//
-	// > - This parameter is required when Type is set to byTopic.
+	// >
+	//
+	// >- This parameter is required if Type is set to byTopic.
 	//
 	// example:
 	//
 	// topic_name
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The type of client IP query. You can choose from three methods.
+	// The type of client IP address to query. Valid values:
 	//
-	// - byInstance: Query client IPs for the instance within the specified time range.
+	// - byInstance: Queries the client IP addresses within a specified time range for the instance.
 	//
-	// - byTopic: Query client IPs for the topic within the specified time range.
+	// - byTopic: Queries the client IP addresses within a specified time range for the topic.
 	//
-	// - byGroup: Query client IPs for the group within the specified time range.
+	// - byGroup: Queries the client IP addresses within a specified time range for the group.
 	//
 	// This parameter is required.
 	//

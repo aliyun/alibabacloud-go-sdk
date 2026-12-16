@@ -36,7 +36,7 @@ type iUpgradePrePayOrderRequest interface {
 }
 
 type UpgradePrePayOrderRequest struct {
-	// Configurations for the Confluent components.
+	// The configurations of Confluent components.
 	ConfluentConfig *UpgradePrePayOrderRequestConfluentConfig `json:"ConfluentConfig,omitempty" xml:"ConfluentConfig,omitempty" type:"Struct"`
 	// The disk capacity.
 	//
@@ -44,23 +44,21 @@ type UpgradePrePayOrderRequest struct {
 	//
 	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is required for subscription instances but not for Confluent-series instances.
+	// > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
 	//
 	// example:
 	//
 	// 900
 	DiskSize *int32 `json:"DiskSize,omitempty" xml:"DiskSize,omitempty"`
-	// The maximum Internet traffic bandwidth.
+	// The Internet traffic.
 	//
-	// - The specified Internet traffic bandwidth must be greater than or equal to the current Internet traffic bandwidth of the instance.
+	// - The specified Internet traffic must be greater than or equal to the current Internet traffic of the instance.
 	//
 	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > 	- If **EipModel*	- is set to **true**, **EipMax*	- must be greater than 0.
+	// > - If **EipModel*	- is set to **true**, **EipMax*	- must be greater than 0.
 	//
-	// >
-	//
-	// > 	- If **EipModel*	- is set to **false**, **EipMax*	- must be set to **0**.
+	// > - If **EipModel*	- is set to **false**, **EipMax*	- must be set to **0**.
 	//
 	// example:
 	//
@@ -68,17 +66,17 @@ type UpgradePrePayOrderRequest struct {
 	EipMax *int32 `json:"EipMax,omitempty" xml:"EipMax,omitempty"`
 	// Specifies whether to enable Internet access. Valid values:
 	//
-	// - `true`: enables Internet access.
+	// - true: Enable Internet access.
 	//
-	// - `false`: disables Internet access.
+	// - false: Disable Internet access.
 	//
-	// > This parameter is required for subscription instances but not for Confluent-series instances.
+	// > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
 	//
 	// example:
 	//
 	// true
 	EipModel *bool `json:"EipModel,omitempty" xml:"EipModel,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -86,11 +84,11 @@ type UpgradePrePayOrderRequest struct {
 	//
 	// alikafka_post-cn-mp919o4v****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The traffic peak (not recommended).
+	// The peak traffic (not recommended).
 	//
-	// - The specified traffic peak must be greater than or equal to the current traffic peak of the instance.
+	// - The specified peak traffic must be greater than or equal to the current peak traffic of the instance.
 	//
-	// - You must specify either this parameter or `IoMaxSpec`. If you specify both, `IoMaxSpec` takes precedence. We recommend that you specify only `IoMaxSpec`.
+	// - You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
 	//
 	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
@@ -102,11 +100,11 @@ type UpgradePrePayOrderRequest struct {
 	//
 	// - The specified traffic specification must be greater than or equal to the current traffic specification of the instance.
 	//
-	// - You must specify either this parameter or `IoMax`. If you specify both, this parameter takes precedence. We recommend that you specify only this parameter.
+	// - You must specify either the peak traffic or the traffic specification. If you specify both, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
 	//
 	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is required for subscription instances but not for Confluent-series instances.
+	// > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
 	//
 	// example:
 	//
@@ -114,9 +112,9 @@ type UpgradePrePayOrderRequest struct {
 	IoMaxSpec *string `json:"IoMaxSpec,omitempty" xml:"IoMaxSpec,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - **0**: subscription
+	// - **0**: Subscription
 	//
-	// - **4**: subscription for Confluent instances
+	// - **4**: Subscription for Confluent series
 	//
 	// example:
 	//
@@ -124,19 +122,19 @@ type UpgradePrePayOrderRequest struct {
 	PaidType *int32 `json:"PaidType,omitempty" xml:"PaidType,omitempty"`
 	// The number of partitions (recommended).
 	//
-	// - You must specify either this parameter or `TopicQuota`. We recommend that you specify only this parameter.
+	// 	- You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
 	//
-	// - If you specify both `PartitionNum` and `TopicQuota`, the system checks if their values are equivalent under the previous topic pricing model. A mismatch causes the request to fail. If they match, the system uses `PartitionNum` to process the purchase.
+	// 	- If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.
 	//
-	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// 	- For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is required for subscription instances but not for Confluent-series instances.
+	// > If you upgrade a Confluent series instance, you do not need to specify this parameter. You must specify this parameter for subscription instances.
 	//
 	// example:
 	//
 	// 50
 	PartitionNum *int32 `json:"PartitionNum,omitempty" xml:"PartitionNum,omitempty"`
-	// The ID of the region where the instance is located.
+	// The region ID of the instance.
 	//
 	// This parameter is required.
 	//
@@ -144,15 +142,15 @@ type UpgradePrePayOrderRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The specification type.
+	// The edition type.
 	//
 	// Valid values for ApsaraMQ for Kafka instances:
 	//
-	// - **normal**: Standard Edition (high write)
+	// - **normal**: Standard Edition (High Write)
 	//
-	// - **professional**: Professional Edition (high write)
+	// - **professional**: Professional Edition (High Write)
 	//
-	// - **professionalForHighRead**: Professional Edition (high read)
+	// - **professionalForHighRead**: Professional Edition (High Read)
 	//
 	// Valid values for Confluent instances:
 	//
@@ -160,7 +158,7 @@ type UpgradePrePayOrderRequest struct {
 	//
 	// - **enterprise**: Enterprise Edition
 	//
-	// You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about these specification types, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// You cannot downgrade an instance from Professional Edition to Standard Edition. For more information about the preceding edition types, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
 	// example:
 	//
@@ -168,11 +166,11 @@ type UpgradePrePayOrderRequest struct {
 	SpecType *string `json:"SpecType,omitempty" xml:"SpecType,omitempty"`
 	// The number of topics (not recommended).
 	//
-	// - You must specify either this parameter or `PartitionNum`. We recommend that you specify only `PartitionNum`.
+	// - You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
 	//
-	// - If you specify both `TopicQuota` and `PartitionNum`, the system checks if their values are equivalent under the previous topic pricing model. A mismatch causes the request to fail. If they match, the system uses `PartitionNum` to process the purchase.
+	// - If you specify both the number of partitions and the topic specification, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the purchase is based on the number of partitions.
 	//
-	// - The default value of this parameter varies based on the traffic specification. You are charged additional fees if the specified value exceeds the default value.
+	// - The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.
 	//
 	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
@@ -332,19 +330,19 @@ type UpgradePrePayOrderRequestConfluentConfig struct {
 	//
 	// 1
 	ControlCenterReplica *int32 `json:"ControlCenterReplica,omitempty" xml:"ControlCenterReplica,omitempty"`
-	// The disk capacity of the Control Center component, in GB.
+	// The disk capacity of the Control Center component. Unit: GB.
 	//
 	// example:
 	//
 	// 300
 	ControlCenterStorage *int32 `json:"ControlCenterStorage,omitempty" xml:"ControlCenterStorage,omitempty"`
-	// The number of CPU cores for the Kafka broker.
+	// The number of CPU cores for Kafka brokers.
 	//
 	// example:
 	//
 	// 4
 	KafkaCU *int32 `json:"KafkaCU,omitempty" xml:"KafkaCU,omitempty"`
-	// The number of replicas for the Kafka broker.
+	// The number of replicas for Kafka brokers.
 	//
 	// example:
 	//
@@ -362,21 +360,41 @@ type UpgradePrePayOrderRequestConfluentConfig struct {
 	//
 	// 2
 	KafkaRestProxyReplica *int32 `json:"KafkaRestProxyReplica,omitempty" xml:"KafkaRestProxyReplica,omitempty"`
-	// The disk capacity of the Kafka broker, in GB.
+	// The disk capacity of Kafka brokers. Unit: GB.
 	//
 	// example:
 	//
 	// 800
-	KafkaStorage           *int32 `json:"KafkaStorage,omitempty" xml:"KafkaStorage,omitempty"`
-	KraftControllerCU      *int32 `json:"KraftControllerCU,omitempty" xml:"KraftControllerCU,omitempty"`
+	KafkaStorage *int32 `json:"KafkaStorage,omitempty" xml:"KafkaStorage,omitempty"`
+	// The target number of CPU cores for each KRaft controller node in an existing KRaft mode instance. The value cannot be less than the current configuration and can be up to 20. When you change the specifications, you must retain the current metadata component mode of the instance.
+	//
+	// example:
+	//
+	// 2
+	KraftControllerCU *int32 `json:"KraftControllerCU,omitempty" xml:"KraftControllerCU,omitempty"`
+	// The number of replicas for the KRaft controller component.
+	//
+	// example:
+	//
+	// 3
 	KraftControllerReplica *int32 `json:"KraftControllerReplica,omitempty" xml:"KraftControllerReplica,omitempty"`
+	// The disk capacity of the KRaft controller component. Unit: GB.
+	//
+	// example:
+	//
+	// 100
 	KraftControllerStorage *int32 `json:"KraftControllerStorage,omitempty" xml:"KraftControllerStorage,omitempty"`
 	// The number of CPU cores for the ksqlDB component.
 	//
 	// example:
 	//
 	// 4
-	KsqlCU   *int32                                              `json:"KsqlCU,omitempty" xml:"KsqlCU,omitempty"`
+	KsqlCU *int32 `json:"KsqlCU,omitempty" xml:"KsqlCU,omitempty"`
+	// The resource configuration list for the ksqlDB component.
+	//
+	// example:
+	//
+	// [{"Cu":2,"InternalId":"0","Replica":2,"Storage":20,"Type":"byTopic"}]
 	KsqlList []*UpgradePrePayOrderRequestConfluentConfigKsqlList `json:"KsqlList,omitempty" xml:"KsqlList,omitempty" type:"Repeated"`
 	// The number of replicas for the ksqlDB component.
 	//
@@ -384,7 +402,7 @@ type UpgradePrePayOrderRequestConfluentConfig struct {
 	//
 	// 2
 	KsqlReplica *int32 `json:"KsqlReplica,omitempty" xml:"KsqlReplica,omitempty"`
-	// The disk capacity of the ksqlDB component, in GB.
+	// The disk capacity of the ksqlDB component. Unit: GB.
 	//
 	// example:
 	//
@@ -414,7 +432,7 @@ type UpgradePrePayOrderRequestConfluentConfig struct {
 	//
 	// 3
 	ZooKeeperReplica *int32 `json:"ZooKeeperReplica,omitempty" xml:"ZooKeeperReplica,omitempty"`
-	// The disk capacity of the ZooKeeper component, in GB.
+	// The disk capacity of the ZooKeeper component. Unit: GB.
 	//
 	// example:
 	//
@@ -642,11 +660,36 @@ func (s *UpgradePrePayOrderRequestConfluentConfig) Validate() error {
 }
 
 type UpgradePrePayOrderRequestConfluentConfigKsqlList struct {
-	Cu         *int32  `json:"Cu,omitempty" xml:"Cu,omitempty"`
+	// The number of CPU cores for the ksqlDB component.
+	//
+	// example:
+	//
+	// 2
+	Cu *int32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
+	// The internal ID of the ksqlDB component.
+	//
+	// example:
+	//
+	// 0
 	InternalId *string `json:"InternalId,omitempty" xml:"InternalId,omitempty"`
-	Replica    *int32  `json:"Replica,omitempty" xml:"Replica,omitempty"`
-	Storage    *int32  `json:"Storage,omitempty" xml:"Storage,omitempty"`
-	Type       *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The number of replicas for the ksqlDB component.
+	//
+	// example:
+	//
+	// 2
+	Replica *int32 `json:"Replica,omitempty" xml:"Replica,omitempty"`
+	// The disk capacity of the ksqlDB component. Unit: GB.
+	//
+	// example:
+	//
+	// 20
+	Storage *int32 `json:"Storage,omitempty" xml:"Storage,omitempty"`
+	// The type of the ksqlDB component.
+	//
+	// example:
+	//
+	// byTopic
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s UpgradePrePayOrderRequestConfluentConfigKsqlList) String() string {

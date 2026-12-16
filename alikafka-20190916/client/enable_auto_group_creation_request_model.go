@@ -18,11 +18,11 @@ type iEnableAutoGroupCreationRequest interface {
 }
 
 type EnableAutoGroupCreationRequest struct {
-  // Specifies whether to enable the free use of groups. Valid values:
+  // Specifies whether to enable automatic group creation. Valid values:
   // 
-  // - **true**: Enable.
+  // - **true**: Enabled.
   // 
-  // - **false**: Disable.
+  // - **false**: Disabled.
   // 
   // This parameter is required.
   // 
@@ -32,7 +32,7 @@ type EnableAutoGroupCreationRequest struct {
   Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
   // The instance ID.
   // 
-  // You can call [GetInstanceList](https://help.aliyun.com/document_detail/437663.html) to obtain the instance ID.
+  // You can call the [GetInstanceList](https://help.aliyun.com/document_detail/437663.html) operation to query the instance ID.
   // 
   // This parameter is required.
   // 

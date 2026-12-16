@@ -20,7 +20,7 @@ type iStartInstanceResponseBody interface {
 }
 
 type StartInstanceResponseBody struct {
-	// The return code. A value of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type StartInstanceResponseBody struct {
 	//
 	// ABA4A7FD-E10F-45C7-9774-A5236015****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iDescribeAclResourceNameResponseBody interface {
 }
 
 type DescribeAclResourceNameResponseBody struct {
-	// The response code. A value of 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -41,7 +41,11 @@ type DescribeAclResourceNameResponseBody struct {
 	//
 	// ABA4A7FD-E10F-45C7-9774-A5236015A***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful. Valid values:
+	//
+	// - **true**: The call is successful.
+	//
+	// - **false**: The call fails.
 	//
 	// example:
 	//

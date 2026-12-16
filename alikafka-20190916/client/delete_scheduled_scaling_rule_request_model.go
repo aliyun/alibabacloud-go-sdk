@@ -36,7 +36,7 @@ type DeleteScheduledScalingRuleRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The policy name.
 	//
-	// > Only policies that are disabled or one-time policies that have been executed can be deleted.
+	// > Only disabled policies or completed one-time policies can be deleted.
 	//
 	// This parameter is required.
 	//

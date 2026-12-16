@@ -20,9 +20,9 @@ type iEnableAutoGroupCreationResponseBody interface {
 }
 
 type EnableAutoGroupCreationResponseBody struct {
-  // The response code.
+  // The return code.
   // 
-  // A value of **200*	- indicates success.
+  // A value of **200*	- indicates that the call is successful.
   // 
   // example:
   // 

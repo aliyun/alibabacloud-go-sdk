@@ -14,7 +14,7 @@ type iGetAllInstanceIdListRequest interface {
 }
 
 type GetAllInstanceIdListRequest struct {
-	// The region ID of the instance. This parameter is reserved.
+	// The region ID of the instance. This is a reserved parameter.
 	//
 	// example:
 	//

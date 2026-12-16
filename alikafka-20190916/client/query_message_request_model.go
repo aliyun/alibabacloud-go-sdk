@@ -26,7 +26,7 @@ type iQueryMessageRequest interface {
 }
 
 type QueryMessageRequest struct {
-	// The beginning of the time range to query. Unit: milliseconds.
+	// The start timestamp of the query range. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -54,9 +54,9 @@ type QueryMessageRequest struct {
 	Partition *string `json:"Partition,omitempty" xml:"Partition,omitempty"`
 	// The query type. Valid values:
 	//
-	// - byOffset: queries messages by offset. If you select this type, you must specify the Partition and Offset parameters.
+	// - byOffset: Queries messages by offset. If you select this value, you must specify the partition ID and partition offset.
 	//
-	// - byTimestamp: queries messages by time. If you select this type, you must specify the BeginTime parameter.
+	// - byTimestamp: Queries messages by timestamp. If you select this value, you must specify the BeginTime parameter.
 	//
 	// This parameter is required.
 	//

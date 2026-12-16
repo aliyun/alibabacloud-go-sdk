@@ -18,7 +18,7 @@ type iGetTopicStatusRequest interface {
 }
 
 type GetTopicStatusRequest struct {
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -26,13 +26,13 @@ type GetTopicStatusRequest struct {
 	//
 	// alikafka_pre-cn-v0h15tjm****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Topic name.
+	// The topic name.
 	//
 	// This parameter is required.
 	//

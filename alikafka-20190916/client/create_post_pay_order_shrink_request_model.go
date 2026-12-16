@@ -54,9 +54,9 @@ type CreatePostPayOrderShrinkRequest struct {
 	DeployType *int32 `json:"DeployType,omitempty" xml:"DeployType,omitempty"`
 	// The disk capacity.
 	//
-	// For the value range, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+	// For more information about the valid values, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > If you create a serverless instance, you do not need to set this parameter.
+	// > If you create a serverless instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -64,11 +64,11 @@ type CreatePostPayOrderShrinkRequest struct {
 	DiskSize *int32 `json:"DiskSize,omitempty" xml:"DiskSize,omitempty"`
 	// The disk type. Valid values:
 	//
-	// - **0**: premium cloud disk
+	// - **0**: ultra disk
 	//
-	// - **1**: SSD
+	// - **1**: standard SSD
 	//
-	// > If you create a serverless instance, you do not need to set this parameter.
+	// > If you create a serverless instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -76,23 +76,23 @@ type CreatePostPayOrderShrinkRequest struct {
 	DiskType *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
 	// The Internet traffic.
 	//
-	// - If **DeployType*	- is set to **4**, this parameter is required.
+	// - This parameter is required if **DeployType*	- is set to **4**.
 	//
-	// - For the value range, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+	// - For more information about the valid values, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > If you create a serverless instance, you do not need to set this parameter.
+	// > If you create a serverless instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
 	// 0
 	EipMax *int32 `json:"EipMax,omitempty" xml:"EipMax,omitempty"`
-	// The maximum traffic (not recommended).
+	// The peak traffic (not recommended).
 	//
-	// - You must specify one of IoMax and IoMaxSpec. If both parameters are specified, the value of IoMaxSpec takes precedence. Specify only IoMaxSpec.
+	// - You must specify either the peak traffic or the traffic specification. If both are specified, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
 	//
-	// - For the value range, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+	// - For more information about the valid values, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > If you create a serverless instance, you do not need to set this parameter.
+	// > If you create a serverless instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -100,21 +100,21 @@ type CreatePostPayOrderShrinkRequest struct {
 	IoMax *int32 `json:"IoMax,omitempty" xml:"IoMax,omitempty"`
 	// The traffic specification (recommended).
 	//
-	// - You must specify one of IoMax and IoMaxSpec. If both parameters are specified, the value of IoMaxSpec takes precedence. Specify only IoMaxSpec.
+	// - You must specify either the peak traffic or the traffic specification. If both are specified, the traffic specification takes precedence. We recommend that you specify only the traffic specification.
 	//
-	// - For the value range, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+	// - For more information about the valid values, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > If you create a serverless instance, you do not need to set this parameter.
+	// > If you create a serverless instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
 	// alikafka.hw.2xlarge
 	IoMaxSpec *string `json:"IoMaxSpec,omitempty" xml:"IoMaxSpec,omitempty"`
-	// The billing type. Valid values:
+	// The billing method. Valid values:
 	//
-	// - 1 (default): reserved instance with pay-as-you-go billing.
+	// - 1 (default): pay-as-you-go for reserved instances
 	//
-	// - 3: serverless instance with reserved specification pay-as-you-go billing + serverless elastic scaling pay-as-you-go billing.
+	// - 3: pay-as-you-go for reserved specifications and elastic scaling of serverless instances
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type CreatePostPayOrderShrinkRequest struct {
 	PaidType *int32 `json:"PaidType,omitempty" xml:"PaidType,omitempty"`
 	// The number of partitions (recommended).
 	//
-	// 	- You must specify one of PartitionNum and TopicQuota. Specify only PartitionNum.
+	// 	- You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
 	//
-	// 	- If both PartitionNum and TopicQuota are specified, the system verifies whether the values are equivalent based on the legacy topic sales model. If the values are not equivalent, the request fails. If the values are equivalent, the purchase is made based on the number of partitions.
+	// 	- If both the number of partitions and the topic specification are specified, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the instance is purchased based on the number of partitions.
 	//
-	// 	- For the value range, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+	// 	- For more information about the valid values, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > If you create a serverless instance, you do not need to set this parameter.
+	// > If you create a serverless instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -144,25 +144,25 @@ type CreatePostPayOrderShrinkRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The resource group ID.
 	//
-	// If this parameter is not specified, the instance is placed in the default resource group. You can view the resource group ID in the Resource Management console.
+	// If you do not specify this parameter, the instance is added to the default resource group. You can view the resource group ID in the Resource Management console.
 	//
 	// example:
 	//
 	// rg-ac***********7q
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The settings of the serverless instance. This parameter is required when you create a serverless instance.
+	// The settings for the serverless instance. This parameter is required when you create a serverless instance.
 	ServerlessConfigShrink *string `json:"ServerlessConfig,omitempty" xml:"ServerlessConfig,omitempty"`
 	// The specification type.
 	//
-	// Valid values when PaidType is set to 1 (reserved instance with pay-as-you-go billing):
+	// Valid values when the PaidType parameter is set to 1 (pay-as-you-go for reserved instances):
 	//
-	// - normal: Standard Edition (shared throughput for writes)
+	// - normal: Standard Edition (High Write)
 	//
-	// - professional: Professional Edition (shared throughput for writes)
+	// - professional: Professional Edition (High Write)
 	//
-	// - professionalForHighRead: Professional Edition (shared throughput for reads)
+	// - professionalForHighRead: Professional Edition (High Read)
 	//
-	// Valid values when PaidType is set to 3 (serverless instance with reserved specification pay-as-you-go billing + serverless elastic scaling pay-as-you-go billing):
+	// Valid values when the PaidType parameter is set to 3 (pay-as-you-go for reserved specifications and elastic scaling of serverless instances):
 	//
 	// - basic: Serverless Basic Edition
 	//
@@ -170,25 +170,25 @@ type CreatePostPayOrderShrinkRequest struct {
 	//
 	// - professional: Serverless Professional Edition
 	//
-	// For more information about these specification types, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+	// For more information about the preceding specification types, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 	//
 	// example:
 	//
 	// normal
 	SpecType *string `json:"SpecType,omitempty" xml:"SpecType,omitempty"`
-	// The list of tags.
+	// The tags.
 	Tag []*CreatePostPayOrderShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The number of topics (not recommended).
 	//
-	// - You must specify one of PartitionNum and TopicQuota. Specify only PartitionNum.
+	// - You must specify either the number of partitions or the topic specification. We recommend that you specify only the number of partitions.
 	//
-	// - If both PartitionNum and TopicQuota are specified, the system verifies whether the values are equivalent based on the legacy topic sales model. If the values are not equivalent, the request fails. If the values are equivalent, the purchase is made based on the number of partitions.
+	// - If both the number of partitions and the topic specification are specified, the system verifies whether they are equivalent based on the legacy topic sales model. If they are not equivalent, the request fails. If they are equivalent, the instance is purchased based on the number of partitions.
 	//
-	// - The default value varies based on the traffic specification. If the value exceeds the default value, additional fees are charged.
+	// - The default value varies based on the traffic specification. If the number of topics exceeds the default value, you are charged extra fees.
 	//
-	// - For the value range, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+	// - For more information about the valid values, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > If you create a serverless instance, you do not need to set this parameter.
+	// > If you create a serverless instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -350,7 +350,7 @@ type CreatePostPayOrderShrinkRequestTag struct {
 	//
 	// - If this parameter is left empty, all tag keys are matched.
 	//
-	// - The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// - The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// This parameter is required.
 	//
@@ -362,9 +362,9 @@ type CreatePostPayOrderShrinkRequestTag struct {
 	//
 	// - N ranges from 1 to 20.
 	//
-	// - If the tag key is left empty, this parameter must also be left empty. If this parameter is left empty, all tag values are matched.
+	// - If the tag key is empty, this parameter must be empty. If this parameter is left empty, all tag values are matched.
 	//
-	// - The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// - The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//

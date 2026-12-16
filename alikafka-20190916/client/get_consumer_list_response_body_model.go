@@ -28,26 +28,26 @@ type iGetConsumerListResponseBody interface {
 }
 
 type GetConsumerListResponseBody struct {
-	// The return code. A value of 200 indicates that the call is successful.
+	// The response code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code         *int32                                   `json:"Code,omitempty" xml:"Code,omitempty"`
 	ConsumerList *GetConsumerListResponseBodyConsumerList `json:"ConsumerList,omitempty" xml:"ConsumerList,omitempty" type:"Struct"`
-	// The page number of the returned page. The minimum value is 1.
+	// The page number of the returned results. Minimum value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The returned message.
+	// The response message.
 	//
 	// example:
 	//
 	// operation success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The number of entries returned per page.
+	// The number of entries per page.
 	//
 	// example:
 	//

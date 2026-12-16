@@ -20,13 +20,13 @@ type iCreateScheduledScalingRuleResponseBody interface {
 }
 
 type CreateScheduledScalingRuleResponseBody struct {
-	// The response code. A value of 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type CreateScheduledScalingRuleResponseBody struct {
 	//
 	// DB6F1BEA-903B-4FD8-8809-46E7E9CE***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call was successful. Valid values:
 	//
 	// - **true**: The call was successful.
 	//

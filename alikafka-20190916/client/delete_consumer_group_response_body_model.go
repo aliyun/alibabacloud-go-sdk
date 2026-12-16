@@ -20,7 +20,7 @@ type iDeleteConsumerGroupResponseBody interface {
 }
 
 type DeleteConsumerGroupResponseBody struct {
-	// The status code. A value of 200 indicates success.
+	// The HTTP status code. A value of 200 indicates success.
 	//
 	// example:
 	//

@@ -22,15 +22,15 @@ type iGetAutoScalingConfigurationResponseBody interface {
 }
 
 type GetAutoScalingConfigurationResponseBody struct {
-	// Status code. A return value of 200 indicates success.
+	// The status code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Return result.
+	// The response data.
 	Data *GetAutoScalingConfigurationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Return message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetAutoScalingConfigurationResponseBody struct {
 	//
 	// B7A39AE5-0B36-4442-A304-E0885265***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the call was successful.
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//

@@ -20,13 +20,13 @@ type iModifyPartitionNumRequest interface {
 }
 
 type ModifyPartitionNumRequest struct {
-	// Number of partitions to add.
+	// The number of partitions to add.
 	//
-	// - Must be greater than 0.
+	// - The value must be greater than 0.
 	//
-	// - It is recommended that the number of partitions is a multiple of 6 to reduce the risk of data skew.
+	// - Set the value to a multiple of 6 to reduce the risk of data skew.
 	//
-	// - The total number of partitions is limited to 1-360.
+	// - The total number of partitions must be between 1 and 360.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ModifyPartitionNumRequest struct {
 	//
 	// 6
 	AddPartitionNum *int32 `json:"AddPartitionNum,omitempty" xml:"AddPartitionNum,omitempty"`
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type ModifyPartitionNumRequest struct {
 	//
 	// alikafka_post-cn-0pp1l9z****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Region ID of the instance.
+	// The region ID of the instance.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ModifyPartitionNumRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Topic name.
+	// The topic name.
 	//
 	// This parameter is required.
 	//

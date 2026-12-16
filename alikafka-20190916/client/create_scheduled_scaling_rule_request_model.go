@@ -36,9 +36,9 @@ type iCreateScheduledScalingRuleRequest interface {
 }
 
 type CreateScheduledScalingRuleRequest struct {
-	// The duration (unit: minutes) of a single scheduled elastic scaling task.
+	// The duration of a scheduled elastic scaling task. Unit: minutes.
 	//
-	// > The value must be at least 15 minutes.
+	// > The value must be at least 15.
 	//
 	// This parameter is required.
 	//
@@ -46,23 +46,23 @@ type CreateScheduledScalingRuleRequest struct {
 	//
 	// 60
 	DurationMinutes *int32 `json:"DurationMinutes,omitempty" xml:"DurationMinutes,omitempty"`
-	// Specifies whether to enable or disable the scheduled policy. Valid values:
+	// Specifies whether to enable or disable the scheduled task policy. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enables the policy.
 	//
-	// - **false**: Disabled.
+	// - **false**: disables the policy.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The time when the scheduled policy starts to take effect.
+	// The start time of the scheduled policy.
 	//
-	// If the schedule type is single execution, the start time must be at least 30 minutes later than the current time.
+	// If the schedule type is set to one-time execution, the start time must be at least 30 minutes later than the current time.
 	//
 	//
 	//
-	// 	Notice: To prevent the server from continuously performing scale-up and scale-down tasks, the interval between different scheduled tasks must be at least 60 minutes.
+	// 	Notice: To prevent the server from continuously executing scale-up and scale-down tasks, the interval between different scheduled tasks must be at least 60 minutes.</notice>
 	//
 	// This parameter is required.
 	//
@@ -88,17 +88,17 @@ type CreateScheduledScalingRuleRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The repeat type. This parameter is required when ScheduleType is set to repeat. Valid values:
 	//
-	//       <li> Daily: timed scheduling every day.
+	//       <li> Daily: Daily timed scheduling.
 	//
-	//       <li> Weekly: timed scheduling every week.
+	//       <li> Weekly: Weekly timed scheduling.
 	//
 	// example:
 	//
 	// Weekly
 	RepeatType *string `json:"RepeatType,omitempty" xml:"RepeatType,omitempty"`
-	// The reserved production specification for scheduled elastic scaling (unit: MB/s).
+	// The reserved production specification for scheduled elastic scaling. Unit: MB/s.
 	//
-	// > At least one of ReservedPubFlow and ReservedSubFlow must be higher than the current specification.
+	// > At least one of the ReservedPubFlow and ReservedSubFlow parameters must be greater than the current specification.
 	//
 	// This parameter is required.
 	//
@@ -106,9 +106,9 @@ type CreateScheduledScalingRuleRequest struct {
 	//
 	// 120
 	ReservedPubFlow *int32 `json:"ReservedPubFlow,omitempty" xml:"ReservedPubFlow,omitempty"`
-	// The reserved consumption specification for scheduled elastic scaling (unit: MB/s).
+	// The reserved consumption specification for scheduled elastic scaling. Unit: MB/s.
 	//
-	// > At least one of ReservedSubFlow and ReservedPubFlow must be higher than the current specification.
+	// > At least one of the ReservedSubFlow and ReservedPubFlow parameters must be greater than the current specification.
 	//
 	// This parameter is required.
 	//
@@ -128,9 +128,9 @@ type CreateScheduledScalingRuleRequest struct {
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The schedule type. Valid values:
 	//
-	// - at: scheduled once only.
+	// - at: The policy is executed only once.
 	//
-	// - repeat: scheduled repeatedly.
+	// - repeat: The policy is executed repeatedly.
 	//
 	// This parameter is required.
 	//
@@ -138,7 +138,7 @@ type CreateScheduledScalingRuleRequest struct {
 	//
 	// at
 	ScheduleType *string `json:"ScheduleType,omitempty" xml:"ScheduleType,omitempty"`
-	// The time zone (Coordinated Universal Time).
+	// The time zone in Coordinated Universal Time (UTC).
 	//
 	// This parameter is required.
 	//
@@ -146,7 +146,7 @@ type CreateScheduledScalingRuleRequest struct {
 	//
 	// GMT+8
 	TimeZone *string `json:"TimeZone,omitempty" xml:"TimeZone,omitempty"`
-	// The days of the week. Multiple days are supported for repeated execution.
+	// The days of the week. Multiple days can be selected for repeated execution.
 	WeeklyTypes []*string `json:"WeeklyTypes,omitempty" xml:"WeeklyTypes,omitempty" type:"Repeated"`
 }
 

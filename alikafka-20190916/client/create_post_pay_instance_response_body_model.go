@@ -22,7 +22,7 @@ type iCreatePostPayInstanceResponseBody interface {
 }
 
 type CreatePostPayInstanceResponseBody struct {
-	// The status code. A value of 200 indicates success.
+	// The HTTP status code. The value 200 indicates success.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type CreatePostPayInstanceResponseBody struct {
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned result.
 	Data *CreatePostPayInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//

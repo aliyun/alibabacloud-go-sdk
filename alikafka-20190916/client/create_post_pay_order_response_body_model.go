@@ -22,13 +22,13 @@ type iCreatePostPayOrderResponseBody interface {
 }
 
 type CreatePostPayOrderResponseBody struct {
-	// The response code. A value of 200 indicates success.
+	// The return code. A return code of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//

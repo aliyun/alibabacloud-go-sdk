@@ -20,15 +20,13 @@ type iModifyScheduledScalingRuleResponseBody interface {
 }
 
 type ModifyScheduledScalingRuleResponseBody struct {
-	// The return code.
-	//
-	// A value of **200*	- indicates success.
+	// The return code. A value of **200*	- indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The prompt message of the return result.
+	// The message returned.
 	//
 	// example:
 	//

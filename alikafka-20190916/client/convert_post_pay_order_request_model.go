@@ -40,11 +40,11 @@ type ConvertPostPayOrderRequest struct {
 	//
 	// alikafka_post-cn-v0h1fgs2****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The billing type. Valid values:
+	// The billing method. Valid values:
 	//
-	// - **0**: subscription.
+	// - **0**: subscription
 	//
-	// - **4**: Confluent series subscription.
+	// - **4**: subscription for Confluent Edition
 	//
 	// example:
 	//

@@ -34,17 +34,17 @@ type iCreateAclRequest interface {
 type CreateAclRequest struct {
 	// The operation type. Valid values:
 	//
-	// - **Write**: write.
+	// - **Write**: write
 	//
-	// - **Read**: read.
+	// - **Read**: read
 	//
-	// - **Describe**: read TransactionalId.
+	// - **Describe**: read a transactional ID
 	//
-	// - **IdempotentWrite**: idempotent write to Cluster.
+	// - **IdempotentWrite**: perform an idempotent write to a cluster
 	//
-	// - **IDEMPOTENT_WRITE**: idempotent write to Cluster. This value is available only for serverless instances.
+	// - **IDEMPOTENT_WRITE**: perform an idempotent write to a cluster. Available only for serverless instances.
 	//
-	// - **DESCRIBE_CONFIGS**: query configurations. This value is available only for serverless instances.
+	// - **DESCRIBE_CONFIGS**: query configurations. Available only for serverless instances.
 	//
 	// This parameter is required.
 	//
@@ -52,24 +52,22 @@ type CreateAclRequest struct {
 	//
 	// Read
 	AclOperationType *string `json:"AclOperationType,omitempty" xml:"AclOperationType,omitempty"`
-	// The operation types for batch authorization. Separate multiple operations with commas (,).
+	// The operation types for batch authorization. Separate multiple operations with commas (,). Valid values:
 	//
-	// Valid values:
+	// - **Write**: write
 	//
-	// - **Write**: write.
+	// - **Read**: read
 	//
-	// - **Read**: read.
+	// - **Describe**: read a transactional ID
 	//
-	// - **Describe**: read TransactionalId.
+	// - **IdempotentWrite**: perform an idempotent write to a cluster
 	//
-	// - **IdempotentWrite**: idempotent write to Cluster.
+	// - **IDEMPOTENT_WRITE**: perform an idempotent write to a cluster. Available only for serverless instances.
 	//
-	// - **IDEMPOTENT_WRITE**: idempotent write to Cluster. This value is available only for serverless instances.
-	//
-	// - **DESCRIBE_CONFIGS**: query configurations. This value is available only for serverless instances.
+	// - **DESCRIBE_CONFIGS**: query configurations. Available only for serverless instances.
 	//
 	//
-	// > This parameter is available only for serverless instances.
+	// > This parameter is supported only for serverless instances.
 	//
 	// example:
 	//
@@ -77,13 +75,13 @@ type CreateAclRequest struct {
 	AclOperationTypes *string `json:"AclOperationTypes,omitempty" xml:"AclOperationTypes,omitempty"`
 	// The authorization method. Valid values:
 	//
-	// - **DENY**: Denied.
+	// - **DENY**: deny.
 	//
 	//
 	//
-	// - **ALLOW**: Allowed.
+	// - **ALLOW**: allow.
 	//
-	// > This parameter is available only for serverless instances.
+	// > This parameter is supported only for serverless instances.
 	//
 	// example:
 	//
@@ -91,14 +89,14 @@ type CreateAclRequest struct {
 	AclPermissionType *string `json:"AclPermissionType,omitempty" xml:"AclPermissionType,omitempty"`
 	// The resource name.
 	//
-	// - The name of the resource, which can be a topic name, group ID, cluster name, or transaction ID.
+	// - The name of the resource. It can be a topic name, a group ID, a cluster name, or a transactional ID.
 	//
-	// - You can use an asterisk (\\*) to represent all resources of this type.
+	// - You can use an asterisk (*) to specify all resources of this type.
 	//
 	//
 	// >
 	//
-	// > - The asterisk (\\*) returns results only after permissions are granted to all resources.
+	// > - You can query the authorized resources by using an asterisk (*) only after you grant permissions to all resources.
 	//
 	// This parameter is required.
 	//
@@ -108,9 +106,9 @@ type CreateAclRequest struct {
 	AclResourceName *string `json:"AclResourceName,omitempty" xml:"AclResourceName,omitempty"`
 	// The matching mode. Valid values:
 	//
-	// - **LITERAL**: exact match.
+	// - **LITERAL**: exact match
 	//
-	// - **PREFIXED**: prefix match.
+	// - **PREFIXED**: prefix match
 	//
 	// This parameter is required.
 	//
@@ -120,13 +118,13 @@ type CreateAclRequest struct {
 	AclResourcePatternType *string `json:"AclResourcePatternType,omitempty" xml:"AclResourcePatternType,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - **Topic**: message topic.
+	// - **Topic**: topic
 	//
-	// - **Group**: consumer group.
+	// - **Group**: consumer group
 	//
-	// - **Cluster**: instance.
+	// - **Cluster**: instance
 	//
-	// - **TransactionalId**: transaction ID.
+	// - **TransactionalId**: transactional ID
 	//
 	// This parameter is required.
 	//
@@ -136,9 +134,9 @@ type CreateAclRequest struct {
 	AclResourceType *string `json:"AclResourceType,omitempty" xml:"AclResourceType,omitempty"`
 	// The source IP address.
 	//
-	// >- Only specific IP addresses or an asterisk (\\*) to allow all IP addresses are supported. IP CIDR blocks are not supported.
+	// >- Only specific IP addresses or an asterisk (*) (which allows all IP addresses) are supported. CIDR blocks are not supported.
 	//
-	// >- This parameter is available only for serverless instances.
+	// >- This parameter is supported only for serverless instances.
 	//
 	// example:
 	//
@@ -162,13 +160,11 @@ type CreateAclRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The username.
 	//
-	// - You can use an asterisk (\\*) to represent all usernames.
+	// - Before calling this API, you must create a SASL user by calling CreateSaslUser. You can query existing users by calling DescribeSaslUsers.
 	//
+	// - You can use an asterisk (*) to specify all usernames.
 	//
-	//
-	// >
-	//
-	// > - The asterisk (\\*) returns results only after permissions are granted to all users.
+	// > You can query the authorized users by using an asterisk (*) only after you grant permissions to all users.
 	//
 	// This parameter is required.
 	//

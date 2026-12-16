@@ -38,7 +38,7 @@ type iCreatePrePayInstanceRequest interface {
 }
 
 type CreatePrePayInstanceRequest struct {
-	// The Confluent component configurations.
+	// The configurations of Confluent components.
 	//
 	//
 	// > This parameter is required when you create a Confluent instance.
@@ -50,7 +50,7 @@ type CreatePrePayInstanceRequest struct {
 	// - **5**: VPC-connected instance
 	//
 	//
-	// > When you create a Confluent instance, you cannot select the deployment type. Only the value 5 is allowed. After the purchase, you can configure whether to enable public access for each component.
+	// > If you create a Confluent instance, you cannot select the deployment type. You can only set this parameter to 5. After the purchase, you can configure whether to expose each component to the Internet.
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type CreatePrePayInstanceRequest struct {
 	DeployType *int32 `json:"DeployType,omitempty" xml:"DeployType,omitempty"`
 	// The disk capacity. Unit: GB.
 	//
-	// For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type CreatePrePayInstanceRequest struct {
 	DiskSize *int32 `json:"DiskSize,omitempty" xml:"DiskSize,omitempty"`
 	// The disk type. Valid values:
 	//
-	// - **0**: ultra cloud disk
+	// - **0**: Ultra disk
 	//
 	// - **1**: SSD
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -88,14 +88,14 @@ type CreatePrePayInstanceRequest struct {
 	//
 	// 1
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The Internet traffic.
+	// The Internet traffic bandwidth.
 	//
-	// - This parameter is required if **DeployType*	- is set to **4**.
+	// - If **DeployType*	- is set to **4**, this parameter is required.
 	//
-	// - For the value range, see [Pay-as-you-go billing method](https://help.aliyun.com/document_detail/72142.html).
+	// - For the valid values, see [pay-as-you-go billing method](https://help.aliyun.com/document_detail/72142.html).
 	//
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -105,19 +105,19 @@ type CreatePrePayInstanceRequest struct {
 	//
 	//
 	//
-	// - For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
 	// alikafka.hw.2xlarge
 	IoMaxSpec *string `json:"IoMaxSpec,omitempty" xml:"IoMaxSpec,omitempty"`
-	// The billing type. Valid values:
+	// The billing method. Valid values:
 	//
-	// - **0**: subscription
+	// - **0**: Subscription
 	//
-	// - **4**: Confluent subscription
+	// - **4**: Subscription for Confluent instances
 	//
 	// example:
 	//
@@ -125,9 +125,9 @@ type CreatePrePayInstanceRequest struct {
 	PaidType *int32 `json:"PaidType,omitempty" xml:"PaidType,omitempty"`
 	// The number of partitions to purchase.
 	//
-	// 	- For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// 	- For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If the instance is a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -143,21 +143,21 @@ type CreatePrePayInstanceRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The resource group ID.
 	//
-	// If you do not specify this parameter, the instance is placed in the default resource group. You can view the resource group ID in the Resource Management console.
+	// If you do not specify this parameter, the instance is added to the default resource group. You can view the resource group ID in the Resource Management console.
 	//
 	// example:
 	//
 	// rg-ac***********7q
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The edition type.
+	// The edition.
 	//
 	// Valid values for ApsaraMQ for Kafka instances:
 	//
-	// - **normal**: Standard Edition (shared throughput for writes)
+	// - **normal**: Standard Edition (High Write)
 	//
-	// - **professional**: Professional Edition (shared throughput for writes)
+	// - **professional**: Professional Edition (High Write)
 	//
-	// - **professionalForHighRead**: Professional Edition (shared throughput for reads)
+	// - **professionalForHighRead**: Professional Edition (High Read)
 	//
 	// Valid values for Confluent instances:
 	//
@@ -171,7 +171,7 @@ type CreatePrePayInstanceRequest struct {
 	//
 	// professional
 	SpecType *string `json:"SpecType,omitempty" xml:"SpecType,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tag []*CreatePrePayInstanceRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -319,6 +319,11 @@ func (s *CreatePrePayInstanceRequest) Validate() error {
 }
 
 type CreatePrePayInstanceRequestConfluentConfig struct {
+	// The platform version of the Confluent instance. Valid values: 7.8.2 and 8.2.1. If you select 7.8.2, you must configure ZooKeeper. If you select 8.2.1, you must configure KRaft Controller. You can configure only one of the two metadata components in a single request.
+	//
+	// example:
+	//
+	// 7.8.2
 	ConfluentVersion *string `json:"ConfluentVersion,omitempty" xml:"ConfluentVersion,omitempty"`
 	// The number of CPU cores for the Connect component.
 	//
@@ -326,89 +331,109 @@ type CreatePrePayInstanceRequestConfluentConfig struct {
 	//
 	// 4
 	ConnectCU *int32 `json:"ConnectCU,omitempty" xml:"ConnectCU,omitempty"`
-	// The number of Connect component replicas.
+	// The number of replicas for the Connect component.
 	//
 	// example:
 	//
 	// 2
 	ConnectReplica *int32 `json:"ConnectReplica,omitempty" xml:"ConnectReplica,omitempty"`
-	// The number of CPU cores for the ControlCenter component.
+	// The number of CPU cores for the Control Center component.
 	//
 	// example:
 	//
 	// 4
 	ControlCenterCU *int32 `json:"ControlCenterCU,omitempty" xml:"ControlCenterCU,omitempty"`
-	// The number of ControlCenter component replicas.
+	// The number of replicas for the Control Center component.
 	//
 	// example:
 	//
 	// 1
 	ControlCenterReplica *int32 `json:"ControlCenterReplica,omitempty" xml:"ControlCenterReplica,omitempty"`
-	// The disk capacity of the ControlCenter component. Unit: GB.
+	// The disk capacity of the Control Center component. Unit: GB.
 	//
 	// example:
 	//
 	// 300
 	ControlCenterStorage *int32 `json:"ControlCenterStorage,omitempty" xml:"ControlCenterStorage,omitempty"`
-	// The number of CPU cores for Kafka Broker.
+	// The number of CPU cores for Kafka brokers.
 	//
 	// example:
 	//
 	// 4
 	KafkaCU *int32 `json:"KafkaCU,omitempty" xml:"KafkaCU,omitempty"`
-	// The number of Kafka Broker replicas.
+	// The number of replicas for Kafka brokers.
 	//
 	// example:
 	//
 	// 3
 	KafkaReplica *int32 `json:"KafkaReplica,omitempty" xml:"KafkaReplica,omitempty"`
-	// The number of CPU cores for the KafkaRestProxy component.
+	// The number of CPU cores for the Kafka REST Proxy component.
 	//
 	// example:
 	//
 	// 4
 	KafkaRestProxyCU *int32 `json:"KafkaRestProxyCU,omitempty" xml:"KafkaRestProxyCU,omitempty"`
-	// The number of KafkaRestProxy component replicas.
+	// The number of replicas for the Kafka REST Proxy component.
 	//
 	// example:
 	//
 	// 2
 	KafkaRestProxyReplica *int32 `json:"KafkaRestProxyReplica,omitempty" xml:"KafkaRestProxyReplica,omitempty"`
-	// The disk capacity of Kafka Broker. Unit: GB.
+	// The disk capacity of Kafka brokers. Unit: GB.
 	//
 	// example:
 	//
 	// 800
-	KafkaStorage           *int32 `json:"KafkaStorage,omitempty" xml:"KafkaStorage,omitempty"`
-	KraftControllerCU      *int32 `json:"KraftControllerCU,omitempty" xml:"KraftControllerCU,omitempty"`
+	KafkaStorage *int32 `json:"KafkaStorage,omitempty" xml:"KafkaStorage,omitempty"`
+	// The number of CPU cores per node in the KRaft controller. Valid values: 2 to 20. When you create an instance in KRaft mode, you must configure this parameter together with KraftControllerStorage.
+	//
+	// example:
+	//
+	// 2
+	KraftControllerCU *int32 `json:"KraftControllerCU,omitempty" xml:"KraftControllerCU,omitempty"`
+	// The number of nodes in the KRaft controller. The value is fixed to 3. If you configure the KRaft controller but do not specify this parameter, the default value 3 is used.
+	//
+	// example:
+	//
+	// 3
 	KraftControllerReplica *int32 `json:"KraftControllerReplica,omitempty" xml:"KraftControllerReplica,omitempty"`
+	// The disk capacity per node in the KRaft controller. Unit: GB. Valid values: 100 to 30000. The value must be a multiple of 100. When you create an instance in KRaft mode, you must configure this parameter together with KraftControllerCU.
+	//
+	// example:
+	//
+	// 100
 	KraftControllerStorage *int32 `json:"KraftControllerStorage,omitempty" xml:"KraftControllerStorage,omitempty"`
-	// The number of CPU cores for the KsqlDB component.
+	// The number of CPU cores for the ksqlDB component.
 	//
 	// example:
 	//
 	// 4
-	KsqlCU   *int32                                                `json:"KsqlCU,omitempty" xml:"KsqlCU,omitempty"`
+	KsqlCU *int32 `json:"KsqlCU,omitempty" xml:"KsqlCU,omitempty"`
+	// The list of additional ksqlDB instance configurations, excluding the default ksqlDB instance. Each element configures an independent ksqlDB instance. When you use this parameter, you must also configure KsqlCU, KsqlStorage, and KsqlReplica for the default instance. Each instance in the list is configured with node resources and the number of nodes separately.
+	//
+	// Example (list content):
+	//
+	// ```json
 	KsqlList []*CreatePrePayInstanceRequestConfluentConfigKsqlList `json:"KsqlList,omitempty" xml:"KsqlList,omitempty" type:"Repeated"`
-	// The number of KsqlDB component replicas.
+	// The number of replicas for the ksqlDB component.
 	//
 	// example:
 	//
 	// 2
 	KsqlReplica *int32 `json:"KsqlReplica,omitempty" xml:"KsqlReplica,omitempty"`
-	// The disk capacity of the KsqlDB component. Unit: GB.
+	// The disk capacity of the ksqlDB component. Unit: GB.
 	//
 	// example:
 	//
 	// 100
 	KsqlStorage *int32 `json:"KsqlStorage,omitempty" xml:"KsqlStorage,omitempty"`
-	// The number of CPU cores for the SchemaRegistry component.
+	// The number of CPU cores for the Schema Registry component.
 	//
 	// example:
 	//
 	// 1
 	SchemaRegistryCU *int32 `json:"SchemaRegistryCU,omitempty" xml:"SchemaRegistryCU,omitempty"`
-	// The number of SchemaRegistry component replicas.
+	// The number of replicas for the Schema Registry component.
 	//
 	// example:
 	//
@@ -420,7 +445,7 @@ type CreatePrePayInstanceRequestConfluentConfig struct {
 	//
 	// 2
 	ZooKeeperCU *int32 `json:"ZooKeeperCU,omitempty" xml:"ZooKeeperCU,omitempty"`
-	// The number of ZooKeeper component replicas.
+	// The number of replicas for the ZooKeeper component.
 	//
 	// example:
 	//
@@ -663,11 +688,36 @@ func (s *CreatePrePayInstanceRequestConfluentConfig) Validate() error {
 }
 
 type CreatePrePayInstanceRequestConfluentConfigKsqlList struct {
+	// The identifier of the additional ksqlDB instance. It is used to distinguish multiple ksqlDB instances under the same Confluent instance and generate the corresponding service name. Each instance must use a different non-empty identifier, and the original identifier must be retained for subsequent specification changes. Example: 0.
+	//
+	// example:
+	//
+	// 0
 	InternalId *string `json:"InternalId,omitempty" xml:"InternalId,omitempty"`
-	Cu         *int32  `json:"cu,omitempty" xml:"cu,omitempty"`
-	Replica    *int32  `json:"replica,omitempty" xml:"replica,omitempty"`
-	Storage    *int32  `json:"storage,omitempty" xml:"storage,omitempty"`
-	Type       *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The number of CPU cores per node in the ksqlDB instance. Valid values: 1 to 20.
+	//
+	// example:
+	//
+	// 1
+	Cu *int32 `json:"cu,omitempty" xml:"cu,omitempty"`
+	// The number of nodes in the ksqlDB instance. Valid values: 1 to 20.
+	//
+	// example:
+	//
+	// 1
+	Replica *int32 `json:"replica,omitempty" xml:"replica,omitempty"`
+	// The disk capacity per node in the ksqlDB instance. Unit: GB. Valid values: 100 to 30000. The value must be a multiple of 100.
+	//
+	// example:
+	//
+	// 100
+	Storage *int32 `json:"storage,omitempty" xml:"storage,omitempty"`
+	// The component type. Set the value to KSQLDB. Example: KSQLDB.
+	//
+	// example:
+	//
+	// KSQLDB
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
 func (s CreatePrePayInstanceRequestConfluentConfigKsqlList) String() string {
@@ -734,7 +784,7 @@ type CreatePrePayInstanceRequestTag struct {
 	//
 	// - If this parameter is left empty, all tag keys are matched.
 	//
-	// - The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// - The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// This parameter is required.
 	//
@@ -746,9 +796,9 @@ type CreatePrePayInstanceRequestTag struct {
 	//
 	// - N ranges from 1 to 20.
 	//
-	// - This parameter can be left empty.
+	// - The tag value can be empty.
 	//
-	// - The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// - The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//

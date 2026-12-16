@@ -20,13 +20,13 @@ type iCreateConsumerGroupResponseBody interface {
 }
 
 type CreateConsumerGroupResponseBody struct {
-	// The status code. A value of 200 indicates success.
+	// The status code. A value of 200 indicates that the request was successful.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//

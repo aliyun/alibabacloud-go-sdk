@@ -22,19 +22,19 @@ type iDescribeSaslUsersResponseBody interface {
 }
 
 type DescribeSaslUsersResponseBody struct {
-	// Status code. A value of 200 indicates success.
+	// The status code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Response message.
+	// The returned message.
 	//
 	// example:
 	//
 	// operation success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

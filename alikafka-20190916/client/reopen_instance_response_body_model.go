@@ -20,13 +20,13 @@ type iReopenInstanceResponseBody interface {
 }
 
 type ReopenInstanceResponseBody struct {
-	// The return code. A return code of 200 indicates that the request was successful.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned message.
+	// The response message.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ReopenInstanceResponseBody struct {
 	//
 	// 252820E1-A2E6-45F2-B4C9-1056B8CE****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call is successful.
 	//
 	// example:
 	//

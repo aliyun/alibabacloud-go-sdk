@@ -22,7 +22,7 @@ type iQueryMessageResponseBody interface {
 }
 
 type QueryMessageResponseBody struct {
-	// The returned code. A value of 200 indicates success.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type QueryMessageResponseBody struct {
 	//
 	// operation success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The query results of messages.
+	// The queried messages.
 	MessageList []*QueryMessageResponseBodyMessageList `json:"MessageList,omitempty" xml:"MessageList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -121,7 +121,7 @@ func (s *QueryMessageResponseBody) Validate() error {
 }
 
 type QueryMessageResponseBodyMessageList struct {
-	// The checksum value.
+	// The checksum.
 	//
 	// example:
 	//
@@ -163,13 +163,13 @@ type QueryMessageResponseBodyMessageList struct {
 	//
 	// 20
 	SerializedValueSize *int32 `json:"SerializedValueSize,omitempty" xml:"SerializedValueSize,omitempty"`
-	// The message creation time. The value is a UNIX timestamp. Unit: milliseconds.
+	// The creation time of the message. The value is a UNIX timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1705482172640
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The timestamp type.
+	// The type of the message timestamp.
 	//
 	// example:
 	//
@@ -181,22 +181,21 @@ type QueryMessageResponseBodyMessageList struct {
 	//
 	// dqc_test2
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The size of the truncated key message. Unit: bytes.
+	// The size of the truncated key. Unit: bytes.
 	//
+	// > A maximum of 1 KB of content is displayed for each queried message. Content that exceeds 1 KB is automatically truncated.
 	//
-	// > Each queried message displays a maximum of 1 KB of content. Content that exceeds 1 KB is automatically truncated.
-	//
-	// [For more information, refer to the documentation](https://help.aliyun.com/document_detail/113172.html).
+	// [For more information, see the documentation](https://help.aliyun.com/document_detail/113172.html).
 	//
 	// example:
 	//
 	// 0
 	TruncatedKeySize *int32 `json:"TruncatedKeySize,omitempty" xml:"TruncatedKeySize,omitempty"`
-	// The size of the truncated value message. Unit: bytes.
+	// The size of the truncated value. Unit: bytes.
 	//
-	// > Each queried message displays a maximum of 1 KB of content. Content that exceeds 1 KB is automatically truncated.
+	// > A maximum of 1 KB of content is displayed for each queried message. Content that exceeds 1 KB is automatically truncated.
 	//
-	// [For more information, refer to the documentation](https://help.aliyun.com/document_detail/113172.html).
+	// [For more information, see the documentation](https://help.aliyun.com/document_detail/113172.html).
 	//
 	// example:
 	//

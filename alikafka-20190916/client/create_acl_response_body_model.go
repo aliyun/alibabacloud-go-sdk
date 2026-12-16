@@ -20,7 +20,7 @@ type iCreateAclResponseBody interface {
 }
 
 type CreateAclResponseBody struct {
-	// The HTTP status code. A value of 200 indicates success.
+	// The status code. A value of 200 indicates success.
 	//
 	// example:
 	//

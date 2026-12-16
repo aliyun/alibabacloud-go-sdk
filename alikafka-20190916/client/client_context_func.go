@@ -233,7 +233,7 @@ func (client *Client) ConvertPostPayOrderWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates an access control list (ACL).
+// Creates an ACL.
 //
 // @param request - CreateAclRequest
 //
@@ -313,7 +313,7 @@ func (client *Client) CreateAclWithContext(ctx context.Context, request *CreateA
 
 // Summary:
 //
-// Calls CreateConsumerGroup to create a consumer group.
+// Creates a consumer group.
 //
 // @param request - CreateConsumerGroupRequest
 //
@@ -467,11 +467,11 @@ func (client *Client) CreatePostPayInstanceWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Pay-as-you-go instances are billed based on the actual usage of purchased resource specifications. You use resources first and then pay for them. This billing method is suitable for testing or short-term scenarios with unpredictable traffic peaks. This topic describes how to call CreatePostPayOrder to create a pay-as-you-go instance.
+// Creates a pay-as-you-go instance. Pay-as-you-go instances are billed based on the actual usage of the purchased resource specifications. You use the resources first and then pay for them. This billing method is mainly applicable to short-term scenarios such as testing or scenarios with uncertain peak traffic. This topic describes how to call the CreatePostPayOrder operation to create a pay-as-you-go instance.
 //
 // Description:
 //
-// Before you use this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
+// Before you call this operation, make sure that you fully understand the billing methods and pricing of pay-as-you-go instances. For more information, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 //
 // @param tmpReq - CreatePostPayOrderRequest
 //
@@ -577,9 +577,9 @@ func (client *Client) CreatePostPayOrderWithContext(ctx context.Context, tmpReq 
 //
 // Description:
 //
-// - Make sure that you fully understand the billing methods and pricing of subscription instances before you call this operation. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+// - Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 //
-// - After you call this operation, the upfront instance is purchased for one epoch of one month by default. Auto-renewal is enabled by default, and the Unified Auto Renewal Cycle is one month. If you want to modify the Unified Auto Renewal Cycle or disable auto-renewal, go to the [Renewal](https://renew.console.aliyun.com/#/ecs) page in the Alibaba Cloud Management Console.<props="china"> For more information, see [Settings for auto-renewal](https://help.aliyun.com/document_detail/37128.html).
+// - After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the [Renewal Management](https://renew.console.aliyun.com/#/ecs) page in the Alibaba Cloud Management Console. <props="china">For more information, see [Configure auto-renewal](https://help.aliyun.com/document_detail/37128.html).
 //
 // @param tmpReq - CreatePrePayInstanceRequest
 //
@@ -677,13 +677,13 @@ func (client *Client) CreatePrePayInstanceWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Creates a subscription instance. Subscription instances require upfront payment before you can use resources. This billing method is suitable for long-term stable business scenarios.
+// Creates a subscription instance. Subscription instances require upfront payment and are suitable for long-term, stable workloads.
 //
 // Description:
 //
-// - Before calling this operation, make sure that you fully understand the billing method and pricing of upfront instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+// - Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see [Billing overview](https://help.aliyun.com/document_detail/84737.html).
 //
-// - After you call this operation, the subscription instance is purchased for one epoch by default, and auto-renewal is enabled by default with a Unified Auto Renewal Cycle of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the [Renewal Management](https://renew.console.aliyun.com/#/ecs) page in the Alibaba Cloud Management Console Settings.<props="china"> For more information, see [Configure auto-renewal](https://help.aliyun.com/document_detail/37128.html).
+// - After you call this operation, the default subscription duration of the purchased subscription instance is one month, and auto-renewal is enabled by default with an auto-renewal epoch of one month. To modify the auto-renewal epoch or disable auto-renewal, go to the [Renewal Management](https://renew.console.aliyun.com/#/ecs) page in the Alibaba Cloud Management Console. <props="china">For more information, see [Auto-renewal settings](https://help.aliyun.com/document_detail/37128.html).
 //
 // @param tmpReq - CreatePrePayOrderRequest
 //
@@ -789,7 +789,7 @@ func (client *Client) CreatePrePayOrderWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Creates a Simple Authentication and Security Layer (SASL) user by calling CreateSaslUser.
+// Creates a SASL user.
 //
 // @param request - CreateSaslUserRequest
 //
@@ -853,7 +853,7 @@ func (client *Client) CreateSaslUserWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Creates a scheduled elastic scaling policy for a serverless instance after deployment.
+// Creates an elastic scheduled scaling policy for a serverless instance.
 //
 // Description:
 //
@@ -1041,7 +1041,7 @@ func (client *Client) CreateTopicWithContext(ctx context.Context, request *Creat
 
 // Summary:
 //
-// Deletes an access control list (ACL).
+// Deletes an ACL.
 //
 // @param request - DeleteAclRequest
 //
@@ -1173,7 +1173,7 @@ func (client *Client) DeleteConsumerGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Deletes an instance after a subscription or pay-as-you-go instance is released. This topic describes how to call the DeleteInstance operation to delete an instance.
+// Deletes a released subscription or pay-as-you-go instance.
 //
 // @param request - DeleteInstanceRequest
 //
@@ -1221,7 +1221,7 @@ func (client *Client) DeleteInstanceWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// You can call the DeleteSaslUser operation to delete a Simple Authentication and Security Layer (SASL) user.
+// Deletes a Simple Authentication and Security Layer (SASL) user.
 //
 // @param request - DeleteSaslUserRequest
 //
@@ -1281,11 +1281,11 @@ func (client *Client) DeleteSaslUserWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// After a Serverless instance is deployed, you can call this API operation to delete its scheduled scaling policy configuration.
+// Deletes the elastic scheduled policy configuration for a serverless instance.
 //
 // Description:
 //
-// ###### This operation applies only to Serverless instances.
+// ###### Only serverless instances are supported.
 //
 // @param request - DeleteScheduledScalingRuleRequest
 //
@@ -1447,7 +1447,7 @@ func (client *Client) DeleteUserDefinedSgWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
-// Queries ACL resource names.
+// Queries the ACL resource names.
 //
 // @param request - DescribeAclResourceNameRequest
 //
@@ -1579,7 +1579,7 @@ func (client *Client) DescribeAclsWithContext(ctx context.Context, request *Desc
 
 // Summary:
 //
-// You can call DescribeSaslUsers to query SASL users.
+// Queries SASL users.
 //
 // @param request - DescribeSaslUsersRequest
 //
@@ -1811,11 +1811,11 @@ func (client *Client) DowngradePrePayOrderWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// Enables or disables the free use of groups by calling EnableAutoGroupCreation.
+// Enables or disables automatic group creation.
 //
 // Description:
 //
-// Only reserved instances support this API operation.
+// Currently, only reserved instances support this API operation.
 //
 // Serverless instances are not supported.
 //
@@ -1869,7 +1869,7 @@ func (client *Client) EnableAutoGroupCreationWithContext(ctx context.Context, re
 
 // Summary:
 //
-// This topic describes how to call the EnableAutoTopicCreation operation to enable or disable automatic topic creation and modify the default number of partitions for automatically created topics.
+// This topic describes how to call EnableAutoTopicCreation to enable or shut down automatic topic creation and modify the default number of partitions for automatically created topics.
 //
 // @param request - EnableAutoTopicCreationRequest
 //
@@ -2001,7 +2001,7 @@ func (client *Client) FailoverTestWithContext(ctx context.Context, request *Fail
 
 // Summary:
 //
-// Queries the IDs of all instances in the current account.
+// Queries the instance IDs of all instances under the current account.
 //
 // @param request - GetAllInstanceIdListRequest
 //
@@ -2045,7 +2045,7 @@ func (client *Client) GetAllInstanceIdListWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// The GetAllowedIpList operation retrieves the IP address allowlist.
+// Retrieves the IP whitelist.
 //
 // @param request - GetAllowedIpListRequest
 //
@@ -2093,11 +2093,11 @@ func (client *Client) GetAllowedIpListWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// After a Serverless instance is deployed, you can call this API operation to query the auto scaling configuration of the instance.
+// Queries the scheduled elastic scaling policy configurations of a serverless instance.
 //
 // Description:
 //
-// ###### **This operation applies only to Serverless instances.**
+// ###### **Only serverless instances are supported.**
 //
 // @param request - GetAutoScalingConfigurationRequest
 //
@@ -2145,7 +2145,7 @@ func (client *Client) GetAutoScalingConfigurationWithContext(ctx context.Context
 
 // Summary:
 //
-// Retrieves a list of consumer groups.
+// Retrieves consumer group information by calling GetConsumerList.
 //
 // @param request - GetConsumerListRequest
 //
@@ -2261,7 +2261,7 @@ func (client *Client) GetConsumerProgressWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries information about instances in a specified region.
+// Queries the details of instances in a specified region.
 //
 // @param request - GetInstanceListRequest
 //
@@ -2329,11 +2329,11 @@ func (client *Client) GetInstanceListWithContext(ctx context.Context, request *G
 //
 // Description:
 //
-// - The IP information is retrieved from the sampling logs of client requests to the server through the Kafka API.
+// - The collected IP information is obtained from the sampled logs of API requests sent from clients to the server through Kafka.
 //
-// - The count indicates the number of connections from a single IP address using different ports that the server detected within the specified time range.
+// - The count indicates the number of connections from the same IP address to different ports recorded by the server within the specified time range.
 //
-// - If your server is not running the latest minor version, the sampling logs may be inaccurate and provide less precise IP information. We recommend that you upgrade the server to the latest minor version.
+// - If the minor version of your server is not the latest, the sampled logs may not be accurate enough, which ultimately leads to inaccurate collected IP information. Therefore, upgrade the minor version of your server as soon as possible.
 //
 // @param request - GetKafkaClientIpRequest
 //
@@ -2449,7 +2449,7 @@ func (client *Client) GetQuotaTipWithContext(ctx context.Context, request *GetQu
 
 // Summary:
 //
-// Queries the list of threats on an instance.
+// Queries the risk list of an instance.
 //
 // @param request - GetRiskListRequest
 //
@@ -2669,7 +2669,7 @@ func (client *Client) GetTopicSubscribeStatusWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of rebalancing tasks.
+// Retrieves the details of a rebalance.
 //
 // @param request - ListRebalanceInfoRequest
 //
@@ -2721,7 +2721,7 @@ func (client *Client) ListRebalanceInfoWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the list of tags that are attached to resources.
+// Queries the tags bound to resources.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -2833,7 +2833,7 @@ func (client *Client) ModifyInstanceNameWithContext(ctx context.Context, request
 
 // Summary:
 //
-// This operation modifies the number of partitions in a topic.
+// Modifies the number of partitions for a topic.
 //
 // @param request - ModifyPartitionNumRequest
 //
@@ -2889,11 +2889,11 @@ func (client *Client) ModifyPartitionNumWithContext(ctx context.Context, request
 
 // Summary:
 //
-// After you deploy Serverless instances, you can call this API operation to modify their scheduled scaling policy.
+// Modifies the scheduled auto scaling policy of a serverless instance.
 //
 // Description:
 //
-// ###### This operation applies only to Serverless instances.
+// ###### Only serverless instances are supported.
 //
 // @param request - ModifyScheduledScalingRuleRequest
 //
@@ -3159,7 +3159,7 @@ func (client *Client) ReleaseInstanceWithContext(ctx context.Context, request *R
 
 // Summary:
 //
-// Starts an instance.
+// Enables an instance.
 //
 // Description:
 //
@@ -3211,11 +3211,11 @@ func (client *Client) ReopenInstanceWithContext(ctx context.Context, request *Re
 
 // Summary:
 //
-// You must purchase and deploy an ApsaraMQ for Kafka instance before you can send and receive messages. This topic describes how to deploy an instance by calling the StartInstance operation.
+// To send and receive messages by using ApsaraMQ for Kafka (MSMQ), you must purchase and complete the deployment of an instance. This topic describes how to invoke the StartInstance operation for the deployment of an instance.
 //
 // Description:
 //
-// > The request frequency is limited to 2 queries per second (QPS) for each user.
+// > The rate limit per user is 2 QPS.
 //
 // @param request - StartInstanceRequest
 //
@@ -3663,19 +3663,19 @@ func (client *Client) UpdateConsumerOffsetWithContext(ctx context.Context, tmpRe
 
 // Summary:
 //
-// After an instance is deployed, you can modify configurations such as enabling Access Control List (ACL) and SSL, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to modify the configuration of an instance.
+// Updates the configuration of an instance. You can modify whether ACL and SSL are enabled, the message retention period, and the maximum message size. This topic describes how to call the UpdateInstanceConfig operation to update instance configurations.
 //
 // Description:
 //
-// ## **Permission information**
+// ## **Authorization**
 //
-// RAM users must obtain authorization before they can call the **UpdateInstanceConfig*	- operation. For more information, see [RAM access policies](https://help.aliyun.com/document_detail/185815.html).
+// Resource Access Management (RAM) users must be authorized before they can invoke the **UpdateInstanceConfig*	- operation. For more information about authorization, see [RAM access policy](https://help.aliyun.com/document_detail/185815.html).
 //
-// | API                  | Action                   | Resource                      |
+// | API         | Action           | Resource|
 //
-// | -------------------- | ------------------------ | ----------------------------- |
+// | ------------- |------------   | ----- |
 //
-// | UpdateInstanceConfig | alikafka: UpdateInstance | acs:alikafka:*:*:{instanceId} |
+// |UpdateInstanceConfig|alikafka: UpdateInstance|acs:alikafka:*:*:{instanceId}|
 //
 // @param request - UpdateInstanceConfigRequest
 //
@@ -3953,7 +3953,7 @@ func (client *Client) UpgradePostPayOrderWithContext(ctx context.Context, tmpReq
 //
 // Description:
 //
-// Before calling this operation, ensure you understand the billing method and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+// Before you call this operation, make sure that you fully understand the billing methods and pricing of subscription instances. For more information, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 //
 // @param tmpReq - UpgradePrePayOrderRequest
 //

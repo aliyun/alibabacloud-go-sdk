@@ -38,7 +38,7 @@ type iCreatePrePayInstanceShrinkRequest interface {
 }
 
 type CreatePrePayInstanceShrinkRequest struct {
-	// The Confluent component configurations.
+	// The configurations of Confluent components.
 	//
 	//
 	// > This parameter is required when you create a Confluent instance.
@@ -50,7 +50,7 @@ type CreatePrePayInstanceShrinkRequest struct {
 	// - **5**: VPC-connected instance
 	//
 	//
-	// > When you create a Confluent instance, you cannot select the deployment type. Only the value 5 is allowed. After the purchase, you can configure whether to enable public access for each component.
+	// > If you create a Confluent instance, you cannot select the deployment type. You can only set this parameter to 5. After the purchase, you can configure whether to expose each component to the Internet.
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type CreatePrePayInstanceShrinkRequest struct {
 	DeployType *int32 `json:"DeployType,omitempty" xml:"DeployType,omitempty"`
 	// The disk capacity. Unit: GB.
 	//
-	// For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type CreatePrePayInstanceShrinkRequest struct {
 	DiskSize *int32 `json:"DiskSize,omitempty" xml:"DiskSize,omitempty"`
 	// The disk type. Valid values:
 	//
-	// - **0**: ultra cloud disk
+	// - **0**: Ultra disk
 	//
 	// - **1**: SSD
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -88,14 +88,14 @@ type CreatePrePayInstanceShrinkRequest struct {
 	//
 	// 1
 	Duration *int32 `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The Internet traffic.
+	// The Internet traffic bandwidth.
 	//
-	// - This parameter is required if **DeployType*	- is set to **4**.
+	// - If **DeployType*	- is set to **4**, this parameter is required.
 	//
-	// - For the value range, see [Pay-as-you-go billing method](https://help.aliyun.com/document_detail/72142.html).
+	// - For the valid values, see [pay-as-you-go billing method](https://help.aliyun.com/document_detail/72142.html).
 	//
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -105,19 +105,19 @@ type CreatePrePayInstanceShrinkRequest struct {
 	//
 	//
 	//
-	// - For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// - For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If you create a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
 	// alikafka.hw.2xlarge
 	IoMaxSpec *string `json:"IoMaxSpec,omitempty" xml:"IoMaxSpec,omitempty"`
-	// The billing type. Valid values:
+	// The billing method. Valid values:
 	//
-	// - **0**: subscription
+	// - **0**: Subscription
 	//
-	// - **4**: Confluent subscription
+	// - **4**: Subscription for Confluent instances
 	//
 	// example:
 	//
@@ -125,9 +125,9 @@ type CreatePrePayInstanceShrinkRequest struct {
 	PaidType *int32 `json:"PaidType,omitempty" xml:"PaidType,omitempty"`
 	// The number of partitions to purchase.
 	//
-	// 	- For the value range, see [Billing](https://help.aliyun.com/document_detail/84737.html).
+	// 	- For the valid values, see [Billing](https://help.aliyun.com/document_detail/84737.html).
 	//
-	// > This parameter is not required when you create a Confluent instance.
+	// > If the instance is a Confluent instance, you do not need to specify this parameter.
 	//
 	// example:
 	//
@@ -143,21 +143,21 @@ type CreatePrePayInstanceShrinkRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The resource group ID.
 	//
-	// If you do not specify this parameter, the instance is placed in the default resource group. You can view the resource group ID in the Resource Management console.
+	// If you do not specify this parameter, the instance is added to the default resource group. You can view the resource group ID in the Resource Management console.
 	//
 	// example:
 	//
 	// rg-ac***********7q
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The edition type.
+	// The edition.
 	//
 	// Valid values for ApsaraMQ for Kafka instances:
 	//
-	// - **normal**: Standard Edition (shared throughput for writes)
+	// - **normal**: Standard Edition (High Write)
 	//
-	// - **professional**: Professional Edition (shared throughput for writes)
+	// - **professional**: Professional Edition (High Write)
 	//
-	// - **professionalForHighRead**: Professional Edition (shared throughput for reads)
+	// - **professionalForHighRead**: Professional Edition (High Read)
 	//
 	// Valid values for Confluent instances:
 	//
@@ -171,7 +171,7 @@ type CreatePrePayInstanceShrinkRequest struct {
 	//
 	// professional
 	SpecType *string `json:"SpecType,omitempty" xml:"SpecType,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tag []*CreatePrePayInstanceShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -320,7 +320,7 @@ type CreatePrePayInstanceShrinkRequestTag struct {
 	//
 	// - If this parameter is left empty, all tag keys are matched.
 	//
-	// - The tag key can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// - The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// This parameter is required.
 	//
@@ -332,9 +332,9 @@ type CreatePrePayInstanceShrinkRequestTag struct {
 	//
 	// - N ranges from 1 to 20.
 	//
-	// - This parameter can be left empty.
+	// - The tag value can be empty.
 	//
-	// - The tag value can be up to 128 characters in length and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+	// - The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
 	//
 	// example:
 	//

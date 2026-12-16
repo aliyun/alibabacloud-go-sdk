@@ -20,7 +20,7 @@ type iUpdateInstanceConfigResponseBody interface {
 }
 
 type UpdateInstanceConfigResponseBody struct {
-	// The return code. A value of 200 indicates that the call was successful.
+	// The status code. A value of 200 indicates success.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type UpdateInstanceConfigResponseBody struct {
 	//
 	// operation success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

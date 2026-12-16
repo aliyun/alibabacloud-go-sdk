@@ -22,13 +22,13 @@ type iUpgradePrePayOrderResponseBody interface {
 }
 
 type UpgradePrePayOrderResponseBody struct {
-	// A return code of 200 indicates that the request succeeded.
+	// The return code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type UpgradePrePayOrderResponseBody struct {
 	//
 	// ABA4A7FD-E10F-45C7-9774-A5236015***
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//

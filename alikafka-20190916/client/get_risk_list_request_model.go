@@ -42,7 +42,7 @@ type GetRiskListRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The start index for paging.
+	// The start index for pagination.
 	//
 	// example:
 	//

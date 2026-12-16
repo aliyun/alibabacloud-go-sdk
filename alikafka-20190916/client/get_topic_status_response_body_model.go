@@ -22,19 +22,19 @@ type iGetTopicStatusResponseBody interface {
 }
 
 type GetTopicStatusResponseBody struct {
-	// Status code. A value of 200 indicates success.
+	// The status code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Response message.
+	// The response message.
 	//
 	// example:
 	//
 	// operation success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type GetTopicStatusResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// Topic status.
+	// The topic status.
 	TopicStatus *GetTopicStatusResponseBodyTopicStatus `json:"TopicStatus,omitempty" xml:"TopicStatus,omitempty" type:"Struct"`
 }
 
@@ -113,14 +113,14 @@ func (s *GetTopicStatusResponseBody) Validate() error {
 }
 
 type GetTopicStatusResponseBodyTopicStatus struct {
-	// Generation time of the last consumed message. Unit: ms.
+	// The time when the last consumed message was generated. Unit: ms.
 	//
 	// example:
 	//
 	// 1566470063575
 	LastTimeStamp *int64                                            `json:"LastTimeStamp,omitempty" xml:"LastTimeStamp,omitempty"`
 	OffsetTable   *GetTopicStatusResponseBodyTopicStatusOffsetTable `json:"OffsetTable,omitempty" xml:"OffsetTable,omitempty" type:"Struct"`
-	// Total number of messages.
+	// The total number of messages.
 	//
 	// example:
 	//

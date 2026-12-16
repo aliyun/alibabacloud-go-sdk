@@ -32,41 +32,51 @@ type iDescribeAclsRequest interface {
 type DescribeAclsRequest struct {
 	// The operation type. Valid values:
 	//
-	// - **Write**
+	// - **Write**: write
 	//
-	// - **Read**
+	// - **Read**: read
 	//
-	// - **Describe**: reads a transactional ID.
 	//
-	// - **IdempotentWrite**: performs an idempotent write to a cluster. This value is not supported by Serverless instances. For Serverless instances, use IDEMPOTENT_WRITE.
 	//
-	// - **IDEMPOTENT_WRITE**: performs an idempotent write to a cluster. This value is available only for Serverless instances.
+	// - **Describe**: read TransactionalId
 	//
-	// - **DESCRIBE_CONFIGS**: queries configurations. This value is available only for Serverless instances.
+	//
+	//
+	// - **IdempotentWrite**: idempotent write to a cluster. This value is not supported for serverless instances. For serverless instances, use IDEMPOTENT_WRITE.
+	//
+	//
+	//
+	// - **IDEMPOTENT_WRITE**: idempotent write to a cluster. This value is available only for serverless instances.
+	//
+	//
+	//
+	// - **DESCRIBE_CONFIGS**: query configurations. This value is available only for serverless instances.
 	//
 	// example:
 	//
 	// Write
 	AclOperationType *string `json:"AclOperationType,omitempty" xml:"AclOperationType,omitempty"`
-	// The authorization method. Valid values:
+	// The authorization type. Valid values:
 	//
-	// - DENY
+	// - DENY: deny
 	//
-	// - ALLOW
+	// - ALLOW: allow
 	//
-	// > This parameter is available only for Serverless instances.
+	// > This parameter is supported only for serverless instances.
 	//
 	// example:
 	//
 	// DENY
 	AclPermissionType *string `json:"AclPermissionType,omitempty" xml:"AclPermissionType,omitempty"`
-	// The name of the resource.
+	// The resource name.
 	//
-	// - The name can be a topic name or a group name.
+	// - The name of the topic or group.
 	//
-	// - You can use an asterisk (\\*) to represent all topic names or group names.
+	// - You can use an asterisk (*) to specify all topics or groups.
 	//
-	// > 	- You can use an asterisk (\\*) only after you grant permissions to all resources.
+	// >
+	//
+	// > - You can query the authorized resources by using an asterisk (*) only after you grant permissions to all resources.
 	//
 	// This parameter is required.
 	//
@@ -74,17 +84,17 @@ type DescribeAclsRequest struct {
 	//
 	// demo
 	AclResourceName *string `json:"AclResourceName,omitempty" xml:"AclResourceName,omitempty"`
-	// The match mode. Valid values:
+	// The matching mode. Valid values:
 	//
-	// - LITERAL: an exact match
+	// - LITERAL: exact match
 	//
-	// - PREFIXED: a prefix match
+	// - PREFIXED: prefix match
 	//
 	// example:
 	//
 	// LITERAL
 	AclResourcePatternType *string `json:"AclResourcePatternType,omitempty" xml:"AclResourcePatternType,omitempty"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
 	// - **Topic**
 	//
@@ -102,17 +112,17 @@ type DescribeAclsRequest struct {
 	AclResourceType *string `json:"AclResourceType,omitempty" xml:"AclResourceType,omitempty"`
 	// The source IP address.
 	//
-	// > - You can set this parameter to a specific IP address or an asterisk (\\*). An asterisk (\\*) indicates all IP addresses. CIDR blocks are not supported.
 	//
-	// >
 	//
-	// > - This parameter is available only for Serverless instances.
+	// >- You can specify only a specific IP address or an asterisk (*) to allow all IP addresses. CIDR blocks are not supported.
+	//
+	// > - This parameter is supported only for serverless instances.
 	//
 	// example:
 	//
-	// *
+	// 127.0.0.1
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -120,7 +130,7 @@ type DescribeAclsRequest struct {
 	//
 	// alikafka_pre-cn-v0h1cng****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the region.
+	// The region ID.
 	//
 	// This parameter is required.
 	//
@@ -130,9 +140,11 @@ type DescribeAclsRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The username.
 	//
-	// - An asterisk (\\*) can be used to represent all users.
+	// - You can use an asterisk (*) to specify all users.
 	//
-	// > 	- A query with an asterisk (\\*) returns authorizations only if authorization has been granted to all users.
+	// >
+	//
+	// > - You can query the authorized users by using an asterisk (*) only after you grant permissions to all users.
 	//
 	// This parameter is required.
 	//

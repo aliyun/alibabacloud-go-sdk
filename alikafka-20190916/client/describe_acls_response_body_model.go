@@ -22,7 +22,7 @@ type iDescribeAclsResponseBody interface {
 }
 
 type DescribeAclsResponseBody struct {
-	// The HTTP status code. A value of 200 indicates that the request was successful.
+	// The HTTP status code. A status code of 200 indicates a successful call.
 	//
 	// example:
 	//
@@ -35,13 +35,13 @@ type DescribeAclsResponseBody struct {
 	//
 	// operation success.
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 46496E38-881E-4719-A2F3-F3DA6AE****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//

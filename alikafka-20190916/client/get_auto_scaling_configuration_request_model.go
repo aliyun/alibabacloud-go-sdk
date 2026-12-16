@@ -16,7 +16,7 @@ type iGetAutoScalingConfigurationRequest interface {
 }
 
 type GetAutoScalingConfigurationRequest struct {
-	// Instance ID.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetAutoScalingConfigurationRequest struct {
 	//
 	// alikafka_serverless-cn-vxxxxxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
 	// This parameter is required.
 	//
