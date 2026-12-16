@@ -16,13 +16,13 @@ type iRerunWorkflowInstancesResponseBody interface {
 }
 
 type RerunWorkflowInstancesResponseBody struct {
-	// The operation ID. You can use this field to call the GetRerunWorkflowInstancesResult operation to query the result of the operation.
+	// The ID of the asynchronous rerun operation. Pass this ID as the `OperationId` parameter to [GetRerunWorkflowInstancesResult](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetRerunWorkflowInstancesResult) to query the rerun result.
 	//
 	// example:
 	//
 	// e15ad21c-b0e9-4792-8f55-b037xxxxxxxx
 	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
-	// The ID of the request. You can use this ID to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

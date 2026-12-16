@@ -28,7 +28,7 @@ type SubmitFileRequest struct {
 	//
 	// Submit a task for the first time
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The file ID. You can call the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to obtain the ID.
+	// The ID of the file. You can call the [ListFiles](https://help.aliyun.com/document_detail/173942.html) operation to query the ID of the file.
 	//
 	// This parameter is required.
 	//
@@ -36,23 +36,23 @@ type SubmitFileRequest struct {
 	//
 	// 1000000
 	FileId *int64 `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// The DataWorks workspace ID. You can log on to the DataWorks console and go to the workspace configuration page to query the ID. You must specify either this parameter or the ProjectIdentifier parameter to identify the DataWorks workspace when you call this operation.
+	// The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. You must specify either this parameter or the ProjectIdentifier parameter to determine the DataWorks workspace on which the API operation is performed.
 	//
 	// example:
 	//
 	// 100001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The name of the DataWorks workspace. You can log on to the DataWorks console and go to the workspace configuration page to query the workspace name. You must specify either this parameter or the ProjectId parameter to identify the DataWorks workspace when you call this operation.
+	// The name of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace name. You must specify either this parameter or the ProjectId parameter to determine the DataWorks workspace on which the API operation is performed.
 	//
 	// example:
 	//
 	// dw_project
 	ProjectIdentifier *string `json:"ProjectIdentifier,omitempty" xml:"ProjectIdentifier,omitempty"`
-	// Whether to skip the pre-deployment check after the file is submitted:
+	// Specifies whether to skip the pre-publish check after the file is submitted. Valid values:
 	//
-	// - false: Do not skip. After the file is submitted, the system automatically triggers the pre-deployment check. The file becomes available for deployment only after the check is passed.
+	// - false: Does not skip the check. After the file is submitted, the pre-publish check is automatically triggered. The file enters the publishable state only after it passes the check.
 	//
-	// - true: Skip. After the file is submitted, the system does not trigger the pre-deployment check. The file can proceed directly to deployment.
+	// - true: Skips the check. After the file is submitted, the pre-publish check is not triggered, and the file can directly enter the publishing process.
 	//
 	// example:
 	//

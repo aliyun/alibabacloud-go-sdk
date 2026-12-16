@@ -13,10 +13,14 @@ type iListNodesRequest interface {
 	GetContainerId() *string
 	SetName(v string) *ListNodesRequest
 	GetName() *string
+	SetOrderBy(v string) *ListNodesRequest
+	GetOrderBy() *string
 	SetPageNumber(v int32) *ListNodesRequest
 	GetPageNumber() *int32
 	SetPageSize(v int32) *ListNodesRequest
 	GetPageSize() *int32
+	SetPath(v string) *ListNodesRequest
+	GetPath() *string
 	SetProjectId(v int64) *ListNodesRequest
 	GetProjectId() *int64
 	SetRecurrence(v string) *ListNodesRequest
@@ -30,7 +34,7 @@ type iListNodesRequest interface {
 type ListNodesRequest struct {
 	// The ID of the container. This parameter is used as a filter condition to query nodes in a specified container. If you do not specify this parameter, leave it empty. This parameter is independent of the ResourceGroupId parameter.
 	//
-	// 	Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
+	// 	Notice: The data type of this parameter is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
@@ -42,6 +46,12 @@ type ListNodesRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The field by which to sort nodes. Valid values: CreateTime and ModifyTime. Nodes are sorted in descending order based on the specified field. If you do not specify this parameter, nodes are sorted by creation time by default.
+	//
+	// example:
+	//
+	// ModifyTime
+	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
 	// The page number of the requested data.
 	//
 	// example:
@@ -54,7 +64,13 @@ type ListNodesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the workspace ID.
+	// The full path of the directory. Only direct child nodes in the directory are returned. To query the root directory, set this parameter to /. To query a subdirectory, set this parameter to the full path of the subdirectory. The Path and ContainerId parameters are mutually exclusive.
+	//
+	// example:
+	//
+	// Business flow/Order analysis
+	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Configuration page to obtain the workspace ID.
 	//
 	// This parameter is required.
 	//
@@ -64,13 +80,13 @@ type ListNodesRequest struct {
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The scheduling type. This parameter is used as a filter condition. Valid values:
 	//
-	// - Normal: The node runs as expected.
+	// - Normal: The node runs normally.
 	//
-	// - Pause: The node is paused, and the execution of its downstream nodes is blocked.
+	// - Pause: The node is paused, and the execution of downstream nodes that depend on the current node is blocked.
 	//
 	//
 	//
-	// - Skip: The node is set to dry run. The system directly returns a success response with an execution duration of 0 seconds. This does not block the execution of downstream nodes or consume resources.
+	// - Skip: The node is set to dry run. The system directly returns a success response with an execution duration of 0 seconds. The execution of downstream nodes is not blocked, and no resources are consumed.
 	//
 	// example:
 	//
@@ -82,7 +98,7 @@ type ListNodesRequest struct {
 	//
 	//
 	//
-	// - FailureAllowed: The node can be rerun only after it fails to run.
+	// - FailureAllowed: The node cannot be rerun after it is successfully run, but can be rerun after it fails to run.
 	//
 	//
 	//
@@ -122,12 +138,20 @@ func (s *ListNodesRequest) GetName() *string {
 	return s.Name
 }
 
+func (s *ListNodesRequest) GetOrderBy() *string {
+	return s.OrderBy
+}
+
 func (s *ListNodesRequest) GetPageNumber() *int32 {
 	return s.PageNumber
 }
 
 func (s *ListNodesRequest) GetPageSize() *int32 {
 	return s.PageSize
+}
+
+func (s *ListNodesRequest) GetPath() *string {
+	return s.Path
 }
 
 func (s *ListNodesRequest) GetProjectId() *int64 {
@@ -156,6 +180,11 @@ func (s *ListNodesRequest) SetName(v string) *ListNodesRequest {
 	return s
 }
 
+func (s *ListNodesRequest) SetOrderBy(v string) *ListNodesRequest {
+	s.OrderBy = &v
+	return s
+}
+
 func (s *ListNodesRequest) SetPageNumber(v int32) *ListNodesRequest {
 	s.PageNumber = &v
 	return s
@@ -163,6 +192,11 @@ func (s *ListNodesRequest) SetPageNumber(v int32) *ListNodesRequest {
 
 func (s *ListNodesRequest) SetPageSize(v int32) *ListNodesRequest {
 	s.PageSize = &v
+	return s
+}
+
+func (s *ListNodesRequest) SetPath(v string) *ListNodesRequest {
+	s.Path = &v
 	return s
 }
 

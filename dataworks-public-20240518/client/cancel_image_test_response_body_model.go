@@ -18,13 +18,13 @@ type iCancelImageTestResponseBody interface {
 }
 
 type CancelImageTestResponseBody struct {
-	// The result of the API request.
+	// The API request result.
 	//
 	// example:
 	//
 	// {"ProcessId": "582d4896-d224-413b-b883-239eeebe0bc5", "Success": true}
 	Data *CancelImageTestResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID, which is used to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

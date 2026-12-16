@@ -83,13 +83,13 @@ func (s *PublishImageResponseBody) Validate() error {
 }
 
 type PublishImageResponseBodyData struct {
-	// The image publishing execution ID.
+	// The image publication execution ID.
 	//
 	// example:
 	//
 	// 582d4896-d224-413b-b883-239eeebe0bc5
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
-	// Indicates whether the operation was triggered successfully.
+	// Indicates whether the trigger was successful.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iListFunctionsResponseBody interface {
 type ListFunctionsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListFunctionsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. Used for troubleshooting when an error occurs.
+	// The request ID. You can use this ID to troubleshoot errors.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ func (s *ListFunctionsResponseBody) Validate() error {
 type ListFunctionsResponseBodyPagingInfo struct {
 	// The list of functions.
 	Functions []*ListFunctionsResponseBodyPagingInfoFunctions `json:"Functions,omitempty" xml:"Functions,omitempty" type:"Repeated"`
-	// The page number of the returned data. Used for pagination.
+	// The page number of the returned data.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
@@ -142,33 +142,33 @@ func (s *ListFunctionsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListFunctionsResponseBodyPagingInfoFunctions struct {
-	// The list of resource files for the ARM cluster.
+	// The list of ARM cluster resource files.
 	//
 	// example:
 	//
 	// xxx.jar,yyy.jar
 	ArmResource *string `json:"ArmResource,omitempty" xml:"ArmResource,omitempty"`
-	// The fully qualified class name of the UDF function.
+	// The fully qualified class name of the UDF.
 	//
 	// example:
 	//
 	// com.demo.Main
 	ClassName *string `json:"ClassName,omitempty" xml:"ClassName,omitempty"`
-	// The command description.
+	// The description of the command.
 	//
 	// example:
 	//
 	// testUdf(xx,yy)
 	CommandDescription *string `json:"CommandDescription,omitempty" xml:"CommandDescription,omitempty"`
-	// The timestamp when the UDF function was created.
+	// The timestamp when the UDF was created.
 	//
 	// example:
 	//
 	// 1655953028000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The data source information of the UDF function.
+	// The data source information of the UDF.
 	DataSource *ListFunctionsResponseBodyPagingInfoFunctionsDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The database name. This field is used only when the function type is EMR Function.
+	// The name of the database. This parameter is used only when the function type is EMR Function.
 	//
 	// example:
 	//
@@ -180,13 +180,13 @@ type ListFunctionsResponseBodyPagingInfoFunctions struct {
 	//
 	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The embedded function code content.
+	// The content of the embedded function code.
 	//
 	// example:
 	//
-	// print(\\"hello,world!\\")
+	// print(\"hello,world!\")
 	EmbeddedCode *string `json:"EmbeddedCode,omitempty" xml:"EmbeddedCode,omitempty"`
-	// The embedded code type.
+	// The type of the embedded code.
 	//
 	// Valid values:
 	//
@@ -204,11 +204,11 @@ type ListFunctionsResponseBodyPagingInfoFunctions struct {
 	//
 	// Python2
 	EmbeddedCodeType *string `json:"EmbeddedCodeType,omitempty" xml:"EmbeddedCodeType,omitempty"`
-	// The embedded resource type.
+	// The type of the embedded resource.
 	//
 	// Valid values:
 	//
-	// - File: common resource file
+	// - File: regular resource file
 	//
 	// - Embedded: embedded resource
 	//
@@ -216,7 +216,7 @@ type ListFunctionsResponseBodyPagingInfoFunctions struct {
 	//
 	// File
 	EmbeddedResourceType *string `json:"EmbeddedResourceType,omitempty" xml:"EmbeddedResourceType,omitempty"`
-	// The example description.
+	// The description of the example.
 	//
 	// example:
 	//
@@ -224,41 +224,41 @@ type ListFunctionsResponseBodyPagingInfoFunctions struct {
 	//
 	// abc
 	ExampleDescription *string `json:"ExampleDescription,omitempty" xml:"ExampleDescription,omitempty"`
-	// The implementation code of the function. The list of resource files.
+	// The implementation code of the function and the list of resource files.
 	//
 	// example:
 	//
 	// xxx.jar,yyy.jar
 	FileResource *string `json:"FileResource,omitempty" xml:"FileResource,omitempty"`
-	// The unique identifier of the UDF function.
+	// The unique identifier of the UDF.
 	//
-	// 	Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+	// 	Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
 	// 580667964888595XXXX
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The modification time.
+	// The time when the UDF was updated.
 	//
-	// The value is a 13-digit number, such as `1655953028000`.
+	// The value is a 13-digit timestamp, such as `1655953028000`.
 	//
 	// example:
 	//
 	// 1655953028000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The name of the UDF function.
+	// The name of the UDF.
 	//
 	// example:
 	//
 	// Function name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The owner of the UDF function.
+	// The owner of the UDF.
 	//
 	// example:
 	//
 	// 110755000425XXXX
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The parameter description.
+	// The description of the parameters.
 	//
 	// example:
 	//
@@ -266,37 +266,37 @@ type ListFunctionsResponseBodyPagingInfoFunctions struct {
 	//
 	// yy: parameter information YYY
 	ParameterDescription *string `json:"ParameterDescription,omitempty" xml:"ParameterDescription,omitempty"`
-	// The ID of the project to which the UDF function belongs.
+	// The ID of the project to which the UDF belongs.
 	//
 	// example:
 	//
 	// 307XXX
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The return value description.
+	// The description of the return value.
 	//
 	// example:
 	//
 	// The return value is a string.
 	ReturnValueDescription *string `json:"ReturnValueDescription,omitempty" xml:"ReturnValueDescription,omitempty"`
-	// The runtime resource group information.
+	// The information about the runtime resource group.
 	RuntimeResource *ListFunctionsResponseBodyPagingInfoFunctionsRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The script information of the UDF function.
+	// The script information of the UDF.
 	Script *ListFunctionsResponseBodyPagingInfoFunctionsScript `json:"Script,omitempty" xml:"Script,omitempty" type:"Struct"`
-	// The type of the UDF function.
+	// The type of the UDF.
 	//
 	// Valid values:
 	//
-	// - Math: mathematical operation function
+	// - Math: mathematical operation functions
 	//
 	// - Aggregate: aggregate functions
 	//
-	// - String: character string processing function
+	// - String: string processing functions
 	//
-	// - Date: date function
+	// - Date: date functions
 	//
-	// - Analytic: window function
+	// - Analytic: window functions
 	//
-	// - Other: other function
+	// - Other: other functions
 	//
 	// example:
 	//
@@ -605,15 +605,15 @@ func (s *ListFunctionsResponseBodyPagingInfoFunctionsRuntimeResource) Validate()
 }
 
 type ListFunctionsResponseBodyPagingInfoFunctionsScript struct {
-	// The script ID.
+	// The ID of the script.
 	//
-	// 	Notice: This field was of the Long type in SDK versions earlier than 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect normal SDK usage. The parameter is still returned in the type defined in the SDK**. Only when you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures, and you need to manually correct the data type.
+	// 	Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
 	// 652567824470354XXXX
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The script path.
+	// The path of the script.
 	//
 	// example:
 	//

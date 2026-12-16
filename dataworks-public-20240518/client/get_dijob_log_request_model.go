@@ -26,35 +26,35 @@ type iGetDIJobLogRequest interface {
 type GetDIJobLogRequest struct {
 	// Deprecated
 	//
-	// **[Deprecated]*	- This parameter is deprecated. Use the Id parameter instead.
+	// **[Deprecated]*	- Use the Id field instead.
 	//
 	// example:
 	//
 	// 10000
 	DIJobId *int64 `json:"DIJobId,omitempty" xml:"DIJobId,omitempty"`
-	// The failover ID.
+	// The ID of the failover.
 	//
 	// example:
 	//
 	// 10
 	FailoverId *int64 `json:"FailoverId,omitempty" xml:"FailoverId,omitempty"`
-	// The task ID.
+	// The ID of the data integration synchronization task for which you want to query runtime logs. This parameter is required. You can obtain the ID from the PagingInfo.DIJobs[].Id field in the response of the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation.
 	//
 	// example:
 	//
 	// 10000
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
 	// 6153616438
 	InstanceId *int64 `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The node type. This parameter is applicable only to tasks that run on resource group 2.0. Valid values:
+	// The node type. This parameter is applicable only to tasks in Resource Group 2.0. Valid values:
 	//
-	// 	- **MASTER**: retrieves the JobManager logs.
+	// 	- **MASTER**: Retrieves JobManager logs.
 	//
-	// 	- **WORKER**: retrieves the TaskManager logs.
+	// 	- **WORKER**: Retrieves TaskManager logs.
 	//
 	// example:
 	//

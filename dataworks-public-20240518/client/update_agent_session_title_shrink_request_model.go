@@ -18,13 +18,13 @@ type iUpdateAgentSessionTitleShrinkRequest interface {
 }
 
 type UpdateAgentSessionTitleShrinkRequest struct {
-	// The JSON-RPC correlation ID for the current request. It is specified by the caller and used to correlate the request and response.
+	// The JSON-RPC correlation ID for the current request. This ID is specified by the caller and used to associate the request with the response.
 	//
 	// example:
 	//
 	// updateagentsessiontitle-rpc-001
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC protocol version. Set the value to 2.0.
+	// The JSON-RPC protocol version. Valid value: 2.0.
 	//
 	// example:
 	//

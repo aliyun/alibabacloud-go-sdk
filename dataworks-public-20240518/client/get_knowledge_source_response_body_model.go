@@ -109,7 +109,7 @@ func (s *GetKnowledgeSourceResponseBody) Validate() error {
 }
 
 type GetKnowledgeSourceResponseBodyData struct {
-	// The creation time. The value is a timestamp in milliseconds.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type GetKnowledgeSourceResponseBodyData struct {
 	//
 	// example:
 	//
-	// Sales metrics and policy documents
+	// Sales Metrics and Policy Documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The document information. This field exists only when Type is set to DOCUMENT.
 	Document *GetKnowledgeSourceResponseBodyDataDocument `json:"Document,omitempty" xml:"Document,omitempty" type:"Struct"`
@@ -137,7 +137,7 @@ type GetKnowledgeSourceResponseBodyData struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The last modification time. The value is a timestamp in milliseconds.
+	// The last modification time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ type GetKnowledgeSourceResponseBodyData struct {
 	//
 	// example:
 	//
-	// Sales topic project
+	// Sales Topic Project
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The project information. This field exists only when Type is set to PROJECT.
 	Project *GetKnowledgeSourceResponseBodyDataProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
@@ -157,7 +157,7 @@ type GetKnowledgeSourceResponseBodyData struct {
 	//
 	// src-001
 	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
+	// The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
 	//
 	// example:
 	//
@@ -292,7 +292,7 @@ func (s *GetKnowledgeSourceResponseBodyData) Validate() error {
 }
 
 type GetKnowledgeSourceResponseBodyDataDataSource struct {
-	// The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+	// The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
 	//
 	// example:
 	//
@@ -566,7 +566,7 @@ func (s *GetKnowledgeSourceResponseBodyDataDocumentLark) Validate() error {
 }
 
 type GetKnowledgeSourceResponseBodyDataDocumentWeCom struct {
-	// The WeCom bot ID.
+	// The ID of the WeCom bot.
 	//
 	// example:
 	//
@@ -626,7 +626,7 @@ type GetKnowledgeSourceResponseBodyDataDocumentWeComSpaces struct {
 	//
 	// example:
 	//
-	// R&D knowledge
+	// R&D Knowledge
 	SpaceName *string `json:"SpaceName,omitempty" xml:"SpaceName,omitempty"`
 }
 
@@ -661,7 +661,7 @@ func (s *GetKnowledgeSourceResponseBodyDataDocumentWeComSpaces) Validate() error
 }
 
 type GetKnowledgeSourceResponseBodyDataDocumentYuque struct {
-	// The Yuque team configuration. Each team independently selects the synchronization scope.
+	// The Yuque team configurations. Each team independently selects the synchronization scope.
 	Teams []*GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams `json:"Teams,omitempty" xml:"Teams,omitempty" type:"Repeated"`
 }
 
@@ -696,7 +696,7 @@ func (s *GetKnowledgeSourceResponseBodyDataDocumentYuque) Validate() error {
 }
 
 type GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams struct {
-	// The team site address.
+	// The URL of the team site.
 	//
 	// example:
 	//
@@ -720,7 +720,7 @@ type GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams struct {
 	//
 	// example:
 	//
-	// Sample team
+	// Sample Team
 	TeamName *string `json:"TeamName,omitempty" xml:"TeamName,omitempty"`
 }
 
@@ -782,13 +782,13 @@ func (s *GetKnowledgeSourceResponseBodyDataDocumentYuqueTeams) Validate() error 
 }
 
 type GetKnowledgeSourceResponseBodyDataProject struct {
-	// The optional environment type that restricts read access to Dev or Prod. If this field is not specified, it does not mean that cross-environment read access is granted.
+	// The environment type. This optional field restricts the read environment to Dev or Prod. If this field is not specified, it does not mean that you have the permissions to read both environments.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The DataWorks workspace ID. This is a source location field.
+	// The ID of the DataWorks workspace. This field is used to locate the source.
 	//
 	// example:
 	//

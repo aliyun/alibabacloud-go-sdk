@@ -36,7 +36,7 @@ type UpdateDataAssetTagRequest struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The list of tag administrators.
 	Managers []*string `json:"Managers,omitempty" xml:"Managers,omitempty" type:"Repeated"`
-	// The list of tag values.
+	// The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

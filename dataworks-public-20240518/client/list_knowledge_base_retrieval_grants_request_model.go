@@ -20,7 +20,7 @@ type iListKnowledgeBaseRetrievalGrantsRequest interface {
 }
 
 type ListKnowledgeBaseRetrievalGrantsRequest struct {
-	// The knowledge base ID.
+	// The ID of the knowledge base.
 	//
 	// This parameter is required.
 	//
@@ -28,19 +28,19 @@ type ListKnowledgeBaseRetrievalGrantsRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The number of entries per page. This parameter is optional. Default value: 20. Valid values: 1 to 100.
+	// The number of entries per page. Default value: 20. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The cursor returned from the previous page. Do not specify this parameter for the first request.
+	// The pagination token returned from the previous call. Do not specify this parameter for the first request.
 	//
 	// example:
 	//
 	// eyJvZmZzZXQiOjIwfQ
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The type of the principal that receives the share. This parameter is optional. Default value: USER. Only USER is supported in the initial release.
+	// The type of principal receiving the share. This field is optional and defaults to `USER`, the only supported value in the initial release.
 	//
 	// example:
 	//

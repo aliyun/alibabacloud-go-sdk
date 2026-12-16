@@ -18,7 +18,7 @@ type iPromptAgentSessionShrinkRequest interface {
 }
 
 type PromptAgentSessionShrinkRequest struct {
-	// The ID passed by the requester, which is echoed back as is.
+	// The ID passed by the requester. This value is echoed back as is.
 	//
 	// example:
 	//

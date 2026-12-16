@@ -20,13 +20,13 @@ type iCreateCodeReviewRequest interface {
 }
 
 type CreateCodeReviewRequest struct {
-	// The description of the code review. The maximum length is 1,024 characters.
+	// The review description. The maximum length is 1,024 characters.
 	//
 	// example:
 	//
 	// Code review
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of a single release pipeline.
+	// The ID of a single deployment pipeline run.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type CreateCodeReviewRequest struct {
 	//
 	// 23620
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Specifies the reviewers. Separate multiple accounts with commas (,). At least one reviewer is required, and the maximum length is 512 characters after deduplication.
+	// The reviewers. Specify at least one account. Separate multiple accounts with commas (,). After duplicate accounts are removed, the comma-separated list can be up to 512 characters long.
 	//
 	// This parameter is required.
 	//

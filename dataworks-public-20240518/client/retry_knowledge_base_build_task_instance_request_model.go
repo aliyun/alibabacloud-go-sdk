@@ -18,13 +18,13 @@ type iRetryKnowledgeBaseBuildTaskInstanceRequest interface {
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceRequest struct {
-	// The idempotency key for the retry operation. Keep the original value when you resend the same request, and use a new token when you initiate another retry.
+	// The idempotency token for this retry operation. To resend the same request, reuse the token. For a new retry, use a new token.
 	//
 	// example:
 	//
 	// retry-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the knowledge base.
+	// The ID of the associated knowledge base.
 	//
 	// This parameter is required.
 	//

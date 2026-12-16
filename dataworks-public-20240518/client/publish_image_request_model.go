@@ -16,7 +16,7 @@ type iPublishImageRequest interface {
 }
 
 type PublishImageRequest struct {
-	// The image ID.
+	// The ID of the image.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type PublishImageRequest struct {
 	//
 	// Custom_image_xxxx_xxxx
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the image publishing execution, which is used as an idempotency token.
+	// The image publication execution ID, which is used as an idempotency token.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iUpdateDataQualityTemplateRequest interface {
 }
 
 type UpdateDataQualityTemplateRequest struct {
-	// The ID of the custom rule template.
+	// The ID of the custom rule template. You can obtain the ID from the `PageInfo.DataQualityTemplates[].Id` parameter in the response of the [ListDataQualityTemplates](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityTemplates) operation.
 	//
 	// example:
 	//
@@ -38,23 +38,15 @@ type UpdateDataQualityTemplateRequest struct {
 	//
 	// 100001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Detailed configuration Spec code of the rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+	// The rule template configuration, passed as a string in YAML format. For more information about the configuration items, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
 	//
 	// example:
 	//
-	// {
+	// name: Order table row count check
 	//
-	//     "assertion": "anomaly detection fro id_not_null_cnt",
+	// catalog: Data quality/Completeness
 	//
-	//     "id_not_null_cnt": {
-	//
-	//         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-	//
-	//     },
-	//
-	//     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-	//
-	// }
+	// assertion: "row_count > 0"
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
 }
 

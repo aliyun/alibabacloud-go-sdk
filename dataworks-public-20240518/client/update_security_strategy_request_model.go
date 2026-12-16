@@ -24,13 +24,13 @@ type iUpdateSecurityStrategyRequest interface {
 }
 
 type UpdateSecurityStrategyRequest struct {
-	// A client token to ensure request idempotence.
+	// The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
 	//
 	// example:
 	//
 	// 1AFAE64E-D1BE-432B-A9*****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The policy content, which is constrained by the `SecurityStrategySchema`.
+	// The policy content. The content is constrained by SecurityStrategySchema.
 	//
 	// This parameter is required.
 	Content *UpdateSecurityStrategyRequestContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
@@ -38,7 +38,7 @@ type UpdateSecurityStrategyRequest struct {
 	//
 	// example:
 	//
-	// Controls the security behavior of query results in the Data Analysis module
+	// Controls the security behavior of query results in the DataAnalysis module
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// **The policy ID.**
 	//
@@ -52,9 +52,9 @@ type UpdateSecurityStrategyRequest struct {
 	//
 	// example:
 	//
-	// Default data analysis policy
+	// Default DataAnalysis policy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// **A list of associated workspace IDs.**
+	// **The list of associated workspace IDs.**
 	Workspaces []*int64 `json:"Workspaces,omitempty" xml:"Workspaces,omitempty" type:"Repeated"`
 }
 
@@ -130,9 +130,9 @@ func (s *UpdateSecurityStrategyRequest) Validate() error {
 }
 
 type UpdateSecurityStrategyRequestContent struct {
-	// A list of controllers.
+	// The list of control items.
 	//
-	// Note: The valid controllers depend on the selected schema. For more information, see the controller definition and the list of controllers for each schema.
+	// Note: Valid control items depend on the selected schema. Refer to the controller definition and the control item list for each schema.
 	//
 	// This parameter is required.
 	Controllers []*UpdateSecurityStrategyRequestContentControllers `json:"Controllers,omitempty" xml:"Controllers,omitempty" type:"Repeated"`
@@ -169,21 +169,21 @@ func (s *UpdateSecurityStrategyRequestContent) Validate() error {
 }
 
 type UpdateSecurityStrategyRequestContentControllers struct {
-	// The default value for the Basic edition.
+	// The default value for Basic Edition.
 	//
 	// example:
 	//
 	// 10000
 	BasicEditionDefaultValue interface{} `json:"BasicEditionDefaultValue,omitempty" xml:"BasicEditionDefaultValue,omitempty"`
-	// The value range for the Basic edition, specified as `[min, max]`.
+	// The valid value interval [min, max] for Basic Edition.
 	BasicEditionIntervalValue []*int32 `json:"BasicEditionIntervalValue,omitempty" xml:"BasicEditionIntervalValue,omitempty" type:"Repeated"`
-	// The controller identifier. For valid values, see the list of controllers for each schema.
+	// The control item identifier. For valid values, see the control item list for each schema.
 	//
 	// example:
 	//
 	// viewCount
 	Controller *string `json:"Controller,omitempty" xml:"Controller,omitempty"`
-	// The data type of the controller\\"s value. Valid values: `Boolean`, `Integer`, `Long`, and `String`.
+	// The controller value type (Boolean, Integer, Long, or String).
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type UpdateSecurityStrategyRequestContentControllers struct {
 	//
 	// example:
 	//
-	// Query results - Maximum number of records per display
+	// Query results - Maximum number of records displayed per query
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The English display name.
 	//
@@ -201,37 +201,37 @@ type UpdateSecurityStrategyRequestContentControllers struct {
 	//
 	// Query Results - Single Display Record Limit
 	DisplayNameEn *string `json:"DisplayNameEn,omitempty" xml:"DisplayNameEn,omitempty"`
-	// Indicates whether the controller is enabled.
+	// Specifies whether to enable the control item.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
-	// The default value for the Enterprise edition.
+	// The default value for Enterprise Edition.
 	//
 	// example:
 	//
 	// 10000
 	EnterpriseEditionDefaultValue interface{} `json:"EnterpriseEditionDefaultValue,omitempty" xml:"EnterpriseEditionDefaultValue,omitempty"`
-	// The value range for the Enterprise edition, specified as `[min, max]`.
+	// The valid value interval [min, max] for Enterprise Edition.
 	EnterpriseEditionIntervalValue []*int32 `json:"EnterpriseEditionIntervalValue,omitempty" xml:"EnterpriseEditionIntervalValue,omitempty" type:"Repeated"`
-	// The default value for the Professional edition.
+	// The default value for Professional Edition.
 	//
 	// example:
 	//
 	// 10000
 	ProfessionalEditionDefaultValue interface{} `json:"ProfessionalEditionDefaultValue,omitempty" xml:"ProfessionalEditionDefaultValue,omitempty"`
-	// The value range for the Professional edition, specified as `[min, max]`.
+	// The valid value interval [min, max] for Professional Edition.
 	ProfessionalEditionIntervalValue []*int32 `json:"ProfessionalEditionIntervalValue,omitempty" xml:"ProfessionalEditionIntervalValue,omitempty" type:"Repeated"`
-	// The default value for the Standard edition.
+	// The default value for Standard Edition.
 	//
 	// example:
 	//
 	// 10000
 	StandardEditionDefaultValue interface{} `json:"StandardEditionDefaultValue,omitempty" xml:"StandardEditionDefaultValue,omitempty"`
-	// The value range for the Standard edition, specified as `[min, max]`.
+	// The valid value interval [min, max] for Standard Edition.
 	StandardEditionIntervalValue []*int32 `json:"StandardEditionIntervalValue,omitempty" xml:"StandardEditionIntervalValue,omitempty" type:"Repeated"`
-	// The user-configured value. The type of this value is determined by the `ControllerValueType` parameter.
+	// The user-configured value. The data type depends on ControllerValueType.
 	//
 	// example:
 	//

@@ -24,33 +24,37 @@ type iUpdateAlertRuleShrinkRequest interface {
 }
 
 type UpdateAlertRuleShrinkRequest struct {
-	// Specifies whether to enable the rule.
+	// Specifies whether to enable the alert rule. This parameter is required. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The rule ID.
+	// The ID of the alert rule to update. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the [ListAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules) operation.
 	//
 	// example:
 	//
 	// 105412
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the rule.
+	// The name of the alert rule. This parameter is required.
 	//
 	// example:
 	//
 	// collection_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The configuration for the alert notification.
+	// The alert notification configuration.
 	NotificationShrink *string `json:"Notification,omitempty" xml:"Notification,omitempty"`
-	// The ID of the Alibaba Cloud account used by the owner of the rule.
+	// The UID of the Alibaba Cloud account of the alert rule owner. This parameter is required.
 	//
 	// example:
 	//
 	// 193379****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The alert triggering condition.
+	// The condition that triggers the alert. This parameter is required.
 	TriggerConditionShrink *string `json:"TriggerCondition,omitempty" xml:"TriggerCondition,omitempty"`
 }
 

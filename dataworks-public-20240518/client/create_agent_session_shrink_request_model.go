@@ -18,7 +18,7 @@ type iCreateAgentSessionShrinkRequest interface {
 }
 
 type CreateAgentSessionShrinkRequest struct {
-	// The ID passed by the requester. The value is returned as is.
+	// The ID passed by the requester, which is returned as-is.
 	//
 	// example:
 	//

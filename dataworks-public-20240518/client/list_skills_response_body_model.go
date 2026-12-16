@@ -16,7 +16,7 @@ type iListSkillsResponseBody interface {
 }
 
 type ListSkillsResponseBody struct {
-	// The pagination information.
+	// The pagination result.
 	PagingInfo *ListSkillsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *ListSkillsResponseBody) Validate() error {
 }
 
 type ListSkillsResponseBodyPagingInfo struct {
-	// The maximum number of entries returned in the current response.
+	// The maximum number of entries returned in this request.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListSkillsResponseBodyPagingInfo struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The list of skills.
 	Skills []*ListSkillsResponseBodyPagingInfoSkills `json:"Skills,omitempty" xml:"Skills,omitempty" type:"Repeated"`
-	// The total number of entries that meet the specified conditions.
+	// The total number of entries that meet the conditions.
 	//
 	// example:
 	//
@@ -176,6 +176,12 @@ type ListSkillsResponseBodyPagingInfoSkills struct {
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The stable resource identifier of the skill.
+	//
+	// example:
+	//
+	// skill_mj7a4p2x9k3q
+	SkillId *string `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
 	// **The visibility level.**
 	//
 	// example:
@@ -212,6 +218,10 @@ func (s *ListSkillsResponseBodyPagingInfoSkills) GetName() *string {
 	return s.Name
 }
 
+func (s *ListSkillsResponseBodyPagingInfoSkills) GetSkillId() *string {
+	return s.SkillId
+}
+
 func (s *ListSkillsResponseBodyPagingInfoSkills) GetVisibility() *string {
 	return s.Visibility
 }
@@ -238,6 +248,11 @@ func (s *ListSkillsResponseBodyPagingInfoSkills) SetModifierId(v string) *ListSk
 
 func (s *ListSkillsResponseBodyPagingInfoSkills) SetName(v string) *ListSkillsResponseBodyPagingInfoSkills {
 	s.Name = &v
+	return s
+}
+
+func (s *ListSkillsResponseBodyPagingInfoSkills) SetSkillId(v string) *ListSkillsResponseBodyPagingInfoSkills {
+	s.SkillId = &v
 	return s
 }
 

@@ -22,9 +22,9 @@ type iListServerIdeEcsSpecsRequest interface {
 type ListServerIdeEcsSpecsRequest struct {
 	// The accelerator type. Valid values:
 	//
-	// - CPU: uses only CPU.
+	// - CPU: Uses only CPUs.
 	//
-	// - GPU: uses GPU acceleration.
+	// - GPU: Uses GPU acceleration.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type ListServerIdeEcsSpecsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token used to retrieve the next page of results. You do not need to specify this parameter for the first request.
+	// The pagination token for subsequent queries. You do not need to specify this parameter for the first call.
 	//
 	// example:
 	//
 	// CAESG****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+	// The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
 	//
 	// This parameter is required.
 	//

@@ -22,7 +22,7 @@ type UpdateCodeReviewResponseBody struct {
 	//
 	// request-id
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the approval is successful. This does not indicate that the publish process is complete.
+	// Indicates whether the approval is successful. This does not mean that the release process is complete.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

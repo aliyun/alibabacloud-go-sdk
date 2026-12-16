@@ -24,7 +24,7 @@ type iSubmitFileResponseBody interface {
 }
 
 type SubmitFileResponseBody struct {
-	// The deployment package ID. You must specify this ID as a parameter when you call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation to query the details of the deployment.
+	// The deployment package ID. Pass this ID to `GetDeployment` to retrieve the deployment details.
 	//
 	// example:
 	//
@@ -54,11 +54,11 @@ type SubmitFileResponseBody struct {
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful.
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: success.
+	// - true: The call was successful.
 	//
-	// - false: failure.
+	// - false: The call failed.
 	//
 	// example:
 	//

@@ -56,7 +56,7 @@ type iListTaskInstancesRequest interface {
 }
 
 type ListTaskInstancesRequest struct {
-	// The business date. Typically, this is 00:00:00 of the day before the scheduled time of the scheduled instance, in the format of a millisecond-level timestamp, such as 1743350400000.
+	// The business date. Typically, this is 00:00:00 of the day before the scheduled time of the periodic instance, in the format of a millisecond-level timestamp, such as 1743350400000.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type ListTaskInstancesRequest struct {
 	//
 	// 1710239005403
 	Bizdate *int64 `json:"Bizdate,omitempty" xml:"Bizdate,omitempty"`
-	// The filter conditions. The value must be in JSON format. Multiple filter conditions are connected by the logical AND operator. Supported fields: `startedTimeStart`, `startedTimeEnd`, `finishedTimeStart`, `finishedTimeEnd`, `createTimeStart`, and `createTimeEnd`.
+	// The filter conditions in JSON format. Multiple filter conditions are connected by the AND logical operator. Supported fields: startedTimeStart, startedTimeEnd, finishedTimeStart, finishedTimeEnd, createTimeStart, and createTimeEnd.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ type ListTaskInstancesRequest struct {
 	//
 	// }
 	Filter *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// The task instance ID. Task instances may be rerun. If you specify this parameter, the response includes historical information about reruns. Each piece of historical information is distinguished by RunNumber.
+	// If you specify a single task instance ID, the operation returns the paginated run history of the instance. You can use the returned `RunNumber` to distinguish the initial run from reruns.
 	//
 	// example:
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The list of task instance IDs. You can use this parameter to query multiple task instances in batches based on task instance IDs.
+	// The list of task instance IDs to query. Specify this parameter to query multiple instances in batches and omit the `Id` parameter.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
 	// The account ID of the task owner.
 	//
@@ -110,17 +110,17 @@ type ListTaskInstancesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The project environment.
+	// The project environment. Valid values:
 	//
-	// - Prod: Production.
+	// - Prod: Production environment.
 	//
-	// - Dev: Development.
+	// - Dev: Development environment.
 	//
 	// example:
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// This parameter is required.
 	//
@@ -134,19 +134,19 @@ type ListTaskInstancesRequest struct {
 	//
 	// S_res_group_524258031846018_1684XXXXXXXXX
 	RuntimeResource *string `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty"`
-	// The sort field. Fields such as scheduled time and start time are supported. The format is "Sort field + Sort order (Desc/Asc)" (Asc can be omitted). The valid values for the sort field are as follows:
+	// The sort field. Fields such as scheduled time and start time are supported. The format is Sort field + Sort order (Desc/Asc). Asc can be omitted. Valid values for the sort field:
 	//
-	// - `TriggerTime (Desc/Asc)`
+	// - TriggerTime (Desc/Asc)
 	//
-	// - `StartedTime (Desc/Asc)`
+	// - StartedTime (Desc/Asc)
 	//
-	// - `FinishedTime (Desc/Asc)`
+	// - FinishedTime (Desc/Asc)
 	//
-	// - `CreateTime (Desc/Asc)`
+	// - CreateTime (Desc/Asc)
 	//
-	// - `Id (Desc/Asc)`
+	// - Id (Desc/Asc)
 	//
-	//   Default value: `Id Desc`.
+	// Default value: Id Desc.
 	//
 	// example:
 	//
@@ -154,17 +154,17 @@ type ListTaskInstancesRequest struct {
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
 	// The status of the task instance. Valid values:
 	//
-	// - `NotRun`: Not run.
+	// - NotRun: Not run.
 	//
-	// - `Running`: Running.
+	// - Running: Running.
 	//
-	// - `Failure`: Failed.
+	// - Failure: Failed.
 	//
-	// - `Success`: Successful.
+	// - Success: Succeeded.
 	//
-	// - `WaitTime`: Waiting for scheduled time.
+	// - WaitTime: Waiting for the scheduled time.
 	//
-	// - `WaitResource`: Waiting for resources.
+	// - WaitResource: Waiting for resources.
 	//
 	// example:
 	//
@@ -176,33 +176,33 @@ type ListTaskInstancesRequest struct {
 	//
 	// 1234
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The list of task IDs. You can use this parameter to query task instances in batches based on task IDs.
+	// The IDs of the tasks. You can specify multiple task IDs to query task instances in batches.
 	TaskIds []*int64 `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
-	// The name of the task. Fuzzy match is supported.
+	// The name of the task. Fuzzy search is supported.
 	//
 	// example:
 	//
 	// SQL node
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The task type. For the valid values of TaskType for different nodes, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+	// The task type. For the valid values of TaskType for each node, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
 	//
 	// example:
 	//
 	// ODPS_SQL
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.
+	// The run mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
 	//
 	// - Pause: Paused.
 	//
 	// - Skip: Dry run.
 	//
-	// - Normal: Normal execution.
+	// - Normal: Normal run.
 	//
 	// example:
 	//
 	// Normal
 	TriggerRecurrence *string `json:"TriggerRecurrence,omitempty" xml:"TriggerRecurrence,omitempty"`
-	// The trigger type.
+	// The trigger type. Valid values:
 	//
 	// - Scheduler: Triggered by periodic scheduling.
 	//
@@ -218,21 +218,21 @@ type ListTaskInstancesRequest struct {
 	//
 	// 1234
 	UnifiedWorkflowInstanceId *int64 `json:"UnifiedWorkflowInstanceId,omitempty" xml:"UnifiedWorkflowInstanceId,omitempty"`
-	// The ID of the workflow to which the task belongs.
+	// The ID of the associated workflow.
 	//
 	// example:
 	//
 	// 1234
 	WorkflowId *int64 `json:"WorkflowId,omitempty" xml:"WorkflowId,omitempty"`
-	// The ID of the workflow instance.
+	// The ID of the associated workflow instance.
 	//
 	// example:
 	//
 	// 1234
 	WorkflowInstanceId *int64 `json:"WorkflowInstanceId,omitempty" xml:"WorkflowInstanceId,omitempty"`
-	// The type of the workflow instance.
+	// The type of the workflow instance to which the task belongs. Valid values:
 	//
-	// - SmokeTest: Test.
+	// - SmokeTest: Smoke test.
 	//
 	// - Manual: Manual task.
 	//

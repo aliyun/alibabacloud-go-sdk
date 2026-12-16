@@ -22,13 +22,13 @@ type iListDataQualityAlertRulesRequest interface {
 }
 
 type ListDataQualityAlertRulesRequest struct {
-	// The ID of the data quality monitor that the alert rule targets.
+	// The ID of the data quality scan used to filter alert rules. You can use the `PageInfo.DataQualityScans[].Id` value returned by [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans).
 	//
 	// example:
 	//
 	// 10001
 	DataQualityScanId *int64 `json:"DataQualityScanId,omitempty" xml:"DataQualityScanId,omitempty"`
-	// The page number of the results.
+	// The page number.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type ListDataQualityAlertRulesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records to return on each page.
+	// The number of entries per page.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type ListDataQualityAlertRulesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type ListDataQualityAlertRulesRequest struct {
 	//
 	// 10001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of sorting fields. Supports fields such as last modified time and creation time. Format: "SortField+SortOrder (Desc/Asc)", where Asc is the default. Valid values:
+	// The list of fields by which to sort the results. You can sort by fields such as modification time and creation time. The format is "Sort field + Sort order (Desc/Asc)". The default sort order is Asc and can be omitted. Valid values for the sort field:
 	//
 	// - CreateTime (Desc/Asc)
 	//

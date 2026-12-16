@@ -62,7 +62,7 @@ func (s *CreateSkillResponseBody) Validate() error {
 }
 
 type CreateSkillResponseBodySkill struct {
-	// The body of the SKILL.md file.
+	// The body of SKILL.md.
 	//
 	// example:
 	//
@@ -78,19 +78,19 @@ type CreateSkillResponseBodySkill struct {
 	//
 	// Summarize the text provided by the user
 	Body *string `json:"Body,omitempty" xml:"Body,omitempty"`
-	// The ID of the creator.
+	// The creator ID.
 	//
 	// example:
 	//
 	// 123456
 	CreatorId *string `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
-	// The description of the skill.
+	// The skill description.
 	//
 	// example:
 	//
 	// Data analytics skill
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The creation time. The value is a UNIX timestamp in milliseconds.
+	// The creation time (UNIX timestamp in milliseconds).
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -98,7 +98,7 @@ type CreateSkillResponseBodySkill struct {
 	//
 	// 1780555634000
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The update time. The value is a UNIX timestamp in milliseconds.
+	// The update time in milliseconds.
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -112,12 +112,36 @@ type CreateSkillResponseBodySkill struct {
 	//
 	// 123456
 	ModifierId *string `json:"ModifierId,omitempty" xml:"ModifierId,omitempty"`
-	// The name of the skill.
+	// The skill name.
 	//
 	// example:
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The integer version number of the currently published skill. This field is empty if the skill has not been published. If `PublishImmediately` is `true` and publishing succeeds, this field contains the version saved by this request.
+	//
+	// example:
+	//
+	// 1
+	PublishedVersion *int32 `json:"PublishedVersion,omitempty" xml:"PublishedVersion,omitempty"`
+	// The stable resource identifier of the skill.
+	//
+	// example:
+	//
+	// skill_mj7a4p2x9k3q
+	SkillId *string `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
+	// The integer definition version saved in this request. This value can be used as ExpectedVersion for concurrency control in subsequent updates.
+	//
+	// example:
+	//
+	// 1
+	SkillVersion *int32 `json:"SkillVersion,omitempty" xml:"SkillVersion,omitempty"`
+	// The current status of the skill. Saving a new draft does not automatically clear the existing publish pointer. Check this status together with SkillVersion and PublishedVersion.
+	//
+	// example:
+	//
+	// PUBLISHED
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The visibility level.
 	//
 	// example:
@@ -164,6 +188,22 @@ func (s *CreateSkillResponseBodySkill) GetName() *string {
 	return s.Name
 }
 
+func (s *CreateSkillResponseBodySkill) GetPublishedVersion() *int32 {
+	return s.PublishedVersion
+}
+
+func (s *CreateSkillResponseBodySkill) GetSkillId() *string {
+	return s.SkillId
+}
+
+func (s *CreateSkillResponseBodySkill) GetSkillVersion() *int32 {
+	return s.SkillVersion
+}
+
+func (s *CreateSkillResponseBodySkill) GetStatus() *string {
+	return s.Status
+}
+
 func (s *CreateSkillResponseBodySkill) GetVisibility() *string {
 	return s.Visibility
 }
@@ -207,6 +247,26 @@ func (s *CreateSkillResponseBodySkill) SetName(v string) *CreateSkillResponseBod
 	return s
 }
 
+func (s *CreateSkillResponseBodySkill) SetPublishedVersion(v int32) *CreateSkillResponseBodySkill {
+	s.PublishedVersion = &v
+	return s
+}
+
+func (s *CreateSkillResponseBodySkill) SetSkillId(v string) *CreateSkillResponseBodySkill {
+	s.SkillId = &v
+	return s
+}
+
+func (s *CreateSkillResponseBodySkill) SetSkillVersion(v int32) *CreateSkillResponseBodySkill {
+	s.SkillVersion = &v
+	return s
+}
+
+func (s *CreateSkillResponseBodySkill) SetStatus(v string) *CreateSkillResponseBodySkill {
+	s.Status = &v
+	return s
+}
+
 func (s *CreateSkillResponseBodySkill) SetVisibility(v string) *CreateSkillResponseBodySkill {
 	s.Visibility = &v
 	return s
@@ -227,9 +287,9 @@ func (s *CreateSkillResponseBodySkill) Validate() error {
 }
 
 type CreateSkillResponseBodySkillVisibilityScope struct {
-	// The IDs of the projects in which the skill is visible.
+	// The list of visible project IDs.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The IDs of the users who can see the skill. This field takes effect when Visibility is set to USER.
+	// The list of visible user IDs. This field applies when `Visibility` is set to `USER`.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 

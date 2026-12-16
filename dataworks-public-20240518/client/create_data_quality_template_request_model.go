@@ -24,29 +24,21 @@ type CreateDataQualityTemplateRequest struct {
 	//
 	// 1000000000001
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The Spec code for the detailed configuration of the rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+	// The detailed configuration spec code of the rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
 	//
 	// example:
 	//
-	// {
+	// name: Order table row count check
 	//
-	//     "assertion": "anomaly detection fro id_not_null_cnt",
+	// catalog: Data quality/Completeness
 	//
-	//     "id_not_null_cnt": {
-	//
-	//         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-	//
-	//     },
-	//
-	//     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-	//
-	// }
+	// assertion: "row_count > 0"
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
 }
 

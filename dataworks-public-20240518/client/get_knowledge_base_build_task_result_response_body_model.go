@@ -30,13 +30,13 @@ type GetKnowledgeBaseBuildTaskResultResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The business data returned when the request is successful.
 	Data *GetKnowledgeBaseBuildTaskResultResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message returned when the request fails.
+	// The security error message returned when the request fails.
 	//
 	// example:
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used for troubleshooting.
+	// The unique identifier of the request, which can be used to troubleshoot issues.
 	//
 	// example:
 	//
@@ -109,13 +109,13 @@ func (s *GetKnowledgeBaseBuildTaskResultResponseBody) Validate() error {
 }
 
 type GetKnowledgeBaseBuildTaskResultResponseBodyData struct {
-	// The temporary Object Storage Service (OSS) download URL issued to the current caller when this operation is called. The URL is not stored.
+	// The short-term Object Storage Service (OSS) download URL issued to the current caller for GET requests. This URL is not persisted.
 	//
 	// example:
 	//
 	// https://example.invalid/short-lived-result-download
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// The validity period of the download URL, in seconds. Request a new URL after it expires.
+	// The validity period of the download URL, in seconds. Retrieve a new URL after the current one expires.
 	//
 	// example:
 	//

@@ -70,19 +70,21 @@ type UpdateAgentResponseBodyAgent struct {
 	AgentVersion *int32 `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
 	// The bound expert suites.
 	ExpertSuites []*UpdateAgentResponseBodyAgentExpertSuites `json:"ExpertSuites,omitempty" xml:"ExpertSuites,omitempty" type:"Repeated"`
-	// The time when the agent was created. The value is a UNIX timestamp in milliseconds.
+	// The agent creation time. It is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1780555634000
 	GmtCreateTime *int64 `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.
+	// The last time the agent was modified. It is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1780555634000
 	GmtModifiedTime *int64 `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
-	// The name of the agent.
+	// The default configurations of the agent after the current save operation. Sessions and single-turn prompts can overwrite these settings by field.
+	InitialConfigOptions *UpdateAgentResponseBodyAgentInitialConfigOptions `json:"InitialConfigOptions,omitempty" xml:"InitialConfigOptions,omitempty" type:"Struct"`
+	// The agent name.
 	//
 	// example:
 	//
@@ -116,6 +118,10 @@ func (s *UpdateAgentResponseBodyAgent) GetGmtModifiedTime() *int64 {
 	return s.GmtModifiedTime
 }
 
+func (s *UpdateAgentResponseBodyAgent) GetInitialConfigOptions() *UpdateAgentResponseBodyAgentInitialConfigOptions {
+	return s.InitialConfigOptions
+}
+
 func (s *UpdateAgentResponseBodyAgent) GetName() *string {
 	return s.Name
 }
@@ -144,6 +150,11 @@ func (s *UpdateAgentResponseBodyAgent) SetGmtModifiedTime(v int64) *UpdateAgentR
 	return s
 }
 
+func (s *UpdateAgentResponseBodyAgent) SetInitialConfigOptions(v *UpdateAgentResponseBodyAgentInitialConfigOptions) *UpdateAgentResponseBodyAgent {
+	s.InitialConfigOptions = v
+	return s
+}
+
 func (s *UpdateAgentResponseBodyAgent) SetName(v string) *UpdateAgentResponseBodyAgent {
 	s.Name = &v
 	return s
@@ -164,6 +175,11 @@ func (s *UpdateAgentResponseBodyAgent) Validate() error {
 			}
 		}
 	}
+	if s.InitialConfigOptions != nil {
+		if err := s.InitialConfigOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Skills != nil {
 		for _, item := range s.Skills {
 			if item != nil {
@@ -181,7 +197,7 @@ type UpdateAgentResponseBodyAgentExpertSuites struct {
 	//
 	// example:
 	//
-	// Data analytics expert capability collection
+	// Data analytics expert capability set
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The display name of the bound version.
 	//
@@ -201,13 +217,13 @@ type UpdateAgentResponseBodyAgentExpertSuites struct {
 	//
 	// 1.2.0
 	SemanticVersion *string `json:"SemanticVersion,omitempty" xml:"SemanticVersion,omitempty"`
-	// The source of the expert suite.
+	// The expert suite source.
 	//
 	// example:
 	//
 	// OFFICIAL
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The ID of the expert suite.
+	// The expert suite ID.
 	//
 	// example:
 	//
@@ -311,6 +327,66 @@ func (s *UpdateAgentResponseBodyAgentExpertSuites) Validate() error {
 	return dara.Validate(s)
 }
 
+type UpdateAgentResponseBodyAgentInitialConfigOptions struct {
+	// The default execution mode.
+	//
+	// example:
+	//
+	// plan
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The default model identifier.
+	//
+	// example:
+	//
+	// qwen4-max
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The default reasoning effort.
+	//
+	// example:
+	//
+	// high
+	ReasoningEffort *string `json:"ReasoningEffort,omitempty" xml:"ReasoningEffort,omitempty"`
+}
+
+func (s UpdateAgentResponseBodyAgentInitialConfigOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateAgentResponseBodyAgentInitialConfigOptions) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAgentResponseBodyAgentInitialConfigOptions) GetMode() *string {
+	return s.Mode
+}
+
+func (s *UpdateAgentResponseBodyAgentInitialConfigOptions) GetModel() *string {
+	return s.Model
+}
+
+func (s *UpdateAgentResponseBodyAgentInitialConfigOptions) GetReasoningEffort() *string {
+	return s.ReasoningEffort
+}
+
+func (s *UpdateAgentResponseBodyAgentInitialConfigOptions) SetMode(v string) *UpdateAgentResponseBodyAgentInitialConfigOptions {
+	s.Mode = &v
+	return s
+}
+
+func (s *UpdateAgentResponseBodyAgentInitialConfigOptions) SetModel(v string) *UpdateAgentResponseBodyAgentInitialConfigOptions {
+	s.Model = &v
+	return s
+}
+
+func (s *UpdateAgentResponseBodyAgentInitialConfigOptions) SetReasoningEffort(v string) *UpdateAgentResponseBodyAgentInitialConfigOptions {
+	s.ReasoningEffort = &v
+	return s
+}
+
+func (s *UpdateAgentResponseBodyAgentInitialConfigOptions) Validate() error {
+	return dara.Validate(s)
+}
+
 type UpdateAgentResponseBodyAgentSkills struct {
 	// The name of the bound custom skill.
 	//
@@ -324,7 +400,7 @@ type UpdateAgentResponseBodyAgentSkills struct {
 	//
 	// dataworks-semantic
 	SkillId *string `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
-	// The source of the skill.
+	// The skill source.
 	//
 	// example:
 	//

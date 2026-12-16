@@ -16,9 +16,9 @@ type iUpdateAgentSessionTitleResponseBody interface {
 }
 
 type UpdateAgentSessionTitleResponseBody struct {
-	// The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
+	// The JSON-RPC response. It returns Result on success and Error on protocol errors.
 	JsonRpcResponse *UpdateAgentSessionTitleResponseBodyJsonRpcResponse `json:"JsonRpcResponse,omitempty" xml:"JsonRpcResponse,omitempty" type:"Struct"`
-	// The unique ID of the current OpenAPI request. You can use it to troubleshoot request issues.
+	// The unique ID of the current OpenAPI request. You can use this ID to troubleshoot request issues.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ func (s *UpdateAgentSessionTitleResponseBody) Validate() error {
 }
 
 type UpdateAgentSessionTitleResponseBodyJsonRpcResponse struct {
-	// The JSON-RPC error message. This field is not returned upon success.
+	// The JSON-RPC fault message. This field is not returned on success.
 	Error *UpdateAgentSessionTitleResponseBodyJsonRpcResponseError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The JSON-RPC correlation ID for the current request. It is passed by the caller and returned as is.
+	// The JSON-RPC correlation ID for the current request. This ID is passed by the caller and returned as is.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type UpdateAgentSessionTitleResponseBodyJsonRpcResponseError struct {
 	//
 	// example:
 	//
-	// The session does not exist or the current account is not authorized to access it. Return to the session list and select another session
+	// The session does not exist or the current account does not have access permissions. Return to the session list and select another session
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 }
 
@@ -229,7 +229,7 @@ func (s *UpdateAgentSessionTitleResponseBodyJsonRpcResponseError) Validate() err
 }
 
 type UpdateAgentSessionTitleResponseBodyJsonRpcResponseResult struct {
-	// The ID of the agent session whose title is modified. It corresponds to the SessionId in the request.
+	// The ID of the agent session whose title is modified. This corresponds to the SessionId in the request.
 	//
 	// example:
 	//

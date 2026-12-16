@@ -36,7 +36,7 @@ type UpdateKnowledgeObjectRequest struct {
 	//
 	// edit-document-text-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.
+	// The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.
 	Content *UpdateKnowledgeObjectRequestContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
 	// The new description. An empty string clears the description. If this parameter is not specified, the original value is retained.
 	//
@@ -44,7 +44,7 @@ type UpdateKnowledgeObjectRequest struct {
 	//
 	// Actual paid amount
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.
+	// The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.
 	//
 	// example:
 	//
@@ -232,17 +232,17 @@ func (s *UpdateKnowledgeObjectRequestContent) Validate() error {
 }
 
 type UpdateKnowledgeObjectRequestContentDocument struct {
-	// The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+	// The content format. This parameter is required when Text is specified. Valid values: MARKDOWN and TEXT.
 	//
 	// example:
 	//
 	// MARKDOWN
 	ContentFormat *string `json:"ContentFormat,omitempty" xml:"ContentFormat,omitempty"`
-	// The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+	// The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
 	//
 	// example:
 	//
-	// Updated full body text
+	// Updated full text
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -277,11 +277,11 @@ func (s *UpdateKnowledgeObjectRequestContentDocument) Validate() error {
 }
 
 type UpdateKnowledgeObjectRequestContentSemanticModel struct {
-	// The logical datasets contained in the model. This is an empty array if no public datasets are available.
+	// The logical datasets contained in the model. This is an empty array if no public datasets exist.
 	Datasets []*UpdateKnowledgeObjectRequestContentSemanticModelDatasets `json:"Datasets,omitempty" xml:"Datasets,omitempty" type:"Repeated"`
-	// The executable metrics in the model. This is an empty array if no metrics are available. Metrics with only candidate formulas are not included.
+	// The executable metrics in the model. This is an empty array if no metrics exist. Metrics with only candidate formulas are not included.
 	Metrics []*UpdateKnowledgeObjectRequestContentSemanticModelMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
-	// The defined relationships in the model expressed by field pairs. This is an empty array if no relationships are available. Relationships are not inferred from graph paths.
+	// The defined relationships in the model expressed by field pairs. This is an empty array if no relationships exist. Relationships are not inferred from graph paths.
 	Relationships []*UpdateKnowledgeObjectRequestContentSemanticModelRelationships `json:"Relationships,omitempty" xml:"Relationships,omitempty" type:"Repeated"`
 }
 
@@ -358,7 +358,7 @@ type UpdateKnowledgeObjectRequestContentSemanticModelDatasets struct {
 	//
 	// Actual paid amount
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The DataWorks Data Map table entity ID. This field is returned when a reliable association exists. If the ID is omitted for an existing dataset of the same name, the existing ID is retained. Submitted values are processed according to the semantic layer rules for saving data.
+	// The DataWorks Data Map table entity ID. This ID is returned when a reliable association exists. If an existing dataset with the same name is not passed, the original value is retained. Submitted values are processed according to semantic layer saving rules.
 	//
 	// example:
 	//
@@ -503,19 +503,19 @@ func (s *UpdateKnowledgeObjectRequestContentSemanticModelDatasetsFields) Validat
 }
 
 type UpdateKnowledgeObjectRequestContentSemanticModelMetrics struct {
-	// The name of the associated SemanticDataset. This must be locatable within the Datasets of this model.
+	// The name of the SemanticDataset to which the metric belongs. This dataset must be locatable in the Datasets of this model.
 	//
 	// example:
 	//
 	// orders
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The description of the metric calculation logic. This parameter is optional.
+	// The description of the metric definition. This parameter is optional.
 	//
 	// example:
 	//
 	// Actual paid amount minus refund amount
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The executable expression. This must include at least one dialect version and is not auto-generated by the model.
+	// The executable expression. This parameter must contain at least one dialect version and is not auto-generated by the model.
 	Expression *UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpression `json:"Expression,omitempty" xml:"Expression,omitempty" type:"Struct"`
 	// The name of the metric.
 	//
@@ -594,7 +594,7 @@ func (s *UpdateKnowledgeObjectRequestContentSemanticModelMetrics) Validate() err
 }
 
 type UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpression struct {
-	// The expressions for the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.
+	// The expressions of the same metric in different SQL dialects. At least one item is required. Dialects cannot be duplicated.
 	Dialects []*UpdateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDialects `json:"Dialects,omitempty" xml:"Dialects,omitempty" type:"Repeated"`
 }
 
@@ -680,7 +680,7 @@ type UpdateKnowledgeObjectRequestContentSemanticModelRelationships struct {
 	//
 	// orders
 	FromDataset *string `json:"FromDataset,omitempty" xml:"FromDataset,omitempty"`
-	// The equi-join key pairs for the fields at both ends. At least one item is required. Composite joins are listed item by item.
+	// The equi-join key pairs of fields at both ends. At least one pair is required. Composite joins are listed pair by pair.
 	JoinKeys []*UpdateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKeys `json:"JoinKeys,omitempty" xml:"JoinKeys,omitempty" type:"Repeated"`
 	// The name of the relationship within the model.
 	//
@@ -688,7 +688,7 @@ type UpdateKnowledgeObjectRequestContentSemanticModelRelationships struct {
 	//
 	// orders
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The name of the target SemanticDataset.
+	// The name of the destination SemanticDataset.
 	//
 	// example:
 	//

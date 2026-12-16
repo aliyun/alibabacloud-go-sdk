@@ -18,7 +18,7 @@ type iListCrossProjectPipelineRunItemsResponseBody interface {
 }
 
 type ListCrossProjectPipelineRunItemsResponseBody struct {
-	// The business response.
+	// The response data.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ListCrossProjectPipelineRunItemsResponseBody struct {
 	//
 	// 735894D1-D5E5-50B8-8A6D-041C90A98B23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Specifies whether the request is successful.
 	//
 	// example:
 	//
@@ -89,13 +89,13 @@ type ListCrossProjectPipelineRunItemsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of items per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of deployment items for the root object and its child objects snapshotted in the cross-workspace deployment pipeline.
+	// The list of deployment items recorded in the cross-workspace deployment pipeline for the root object and its child objects.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ func (s *ListCrossProjectPipelineRunItemsResponseBodyData) Validate() error {
 }
 
 type ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems struct {
-	// The type of the change.
+	// The change type.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type ListCrossProjectPipelineRunItemsResponseBodyDataPipelineRunItems struct {
 	//
 	// Deployment failed
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Indicates whether the object is a root object.
+	// Specifies whether the object is a root object.
 	//
 	// example:
 	//

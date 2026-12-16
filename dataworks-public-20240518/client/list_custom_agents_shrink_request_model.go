@@ -39,10 +39,6 @@ type ListCustomAgentsShrinkRequest struct {
 	// analysis
 	Q *string `json:"Q,omitempty" xml:"Q,omitempty"`
 	// The visibility levels used to filter results. You can specify multiple values.
-	//
-	// example:
-	//
-	// -
 	VisibilityShrink *string `json:"Visibility,omitempty" xml:"Visibility,omitempty"`
 }
 

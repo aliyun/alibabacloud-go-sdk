@@ -16,7 +16,7 @@ type iStopKnowledgeBaseBuildTaskInstanceRequest interface {
 }
 
 type StopKnowledgeBaseBuildTaskInstanceRequest struct {
-	// The knowledge base.
+	// The ID of the knowledge base.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type StopKnowledgeBaseBuildTaskInstanceRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The execution ID.
+	// The ID of the task instance.
 	//
 	// This parameter is required.
 	//

@@ -18,7 +18,7 @@ type iGetDataQualityTemplateResponseBody interface {
 type GetDataQualityTemplateResponseBody struct {
 	// The data quality rule template.
 	DataQualityTemplate *GetDataQualityTemplateResponseBodyDataQualityTemplate `json:"DataQualityTemplate,omitempty" xml:"DataQualityTemplate,omitempty" type:"Struct"`
-	// The API request ID, which is generated as a UUID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *GetDataQualityTemplateResponseBody) Validate() error {
 }
 
 type GetDataQualityTemplateResponseBodyDataQualityTemplate struct {
-	// The time when the data quality rule template was created.
+	// The creation time of the rule template. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -78,15 +78,15 @@ type GetDataQualityTemplateResponseBodyDataQualityTemplate struct {
 	//
 	// example:
 	//
-	// 10001
+	// USER_DEFINED:2001
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The time when the data quality rule template was updated.
+	// The last modification time of the rule template. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1606724043000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The last updater of the data quality rule template.
+	// The user who last updated the data quality rule template.
 	//
 	// example:
 	//
@@ -104,23 +104,15 @@ type GetDataQualityTemplateResponseBodyDataQualityTemplate struct {
 	//
 	// 97535
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Specific configurations of the data quality rule template. For more information, see [Data quality Spec configuration description](~2963394~).
+	// The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration instructions](https://help.aliyun.com/document_detail/2963394.html).
 	//
 	// example:
 	//
-	// {
+	// name: Order table row count check
 	//
-	//     "assertion": "anomaly detection fro id_not_null_cnt",
+	// catalog: Data quality/Completeness
 	//
-	//     "id_not_null_cnt": {
-	//
-	//         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-	//
-	//     },
-	//
-	//     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-	//
-	// }
+	// assertion: "row_count > 0"
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
 }
 

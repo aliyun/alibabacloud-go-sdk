@@ -26,7 +26,7 @@ type iUpdateKnowledgeSourceShrinkRequest interface {
 }
 
 type UpdateKnowledgeSourceShrinkRequest struct {
-	// The complete configuration for Type=DATA_SOURCE.
+	// The full configuration for Type=DATA_SOURCE.
 	DataSourceShrink *string `json:"DataSource,omitempty" xml:"DataSource,omitempty"`
 	// The new description.
 	//
@@ -34,7 +34,7 @@ type UpdateKnowledgeSourceShrinkRequest struct {
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+	// The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
 	DocumentShrink *string `json:"Document,omitempty" xml:"Document,omitempty"`
 	// The ID of the knowledge base to which the source belongs.
 	//
@@ -50,9 +50,9 @@ type UpdateKnowledgeSourceShrinkRequest struct {
 	//
 	// Sales Project
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The complete configuration for Type=PROJECT.
+	// The full configuration for Type=PROJECT.
 	ProjectShrink *string `json:"Project,omitempty" xml:"Project,omitempty"`
-	// The source ID.
+	// The ID of the source.
 	//
 	// This parameter is required.
 	//

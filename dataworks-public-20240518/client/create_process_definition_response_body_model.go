@@ -16,7 +16,7 @@ type iCreateProcessDefinitionResponseBody interface {
 }
 
 type CreateProcessDefinitionResponseBody struct {
-	// The ID of the flow definition.
+	// The ID of the process definition.
 	//
 	// example:
 	//

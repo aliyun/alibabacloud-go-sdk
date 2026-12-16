@@ -16,17 +16,17 @@ type iRenameWorkflowDefinitionResponseBody interface {
 }
 
 type RenameWorkflowDefinitionResponseBody struct {
-	// The request ID. You can troubleshoot issues based on the ID.
+	// The request ID. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// 975BD43D-C421-595C-A29C-565A8AD5XXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true
+	// - true: The call was successful.
 	//
-	// - false
+	// - false: The call failed.
 	//
 	// example:
 	//

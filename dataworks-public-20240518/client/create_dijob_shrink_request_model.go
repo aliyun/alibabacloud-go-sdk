@@ -52,7 +52,7 @@ type CreateDIJobShrinkRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The list of destination data source settings.
 	DestinationDataSourceSettingsShrink *string `json:"DestinationDataSourceSettings,omitempty" xml:"DestinationDataSourceSettings,omitempty"`
-	// The type of the destination data source. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, Hive.
+	// The type of the destination data source. Valid values: Hologres, OSS-HDFS, OSS, MaxCompute, LogHub, StarRocks, DataHub, AnalyticDB_For_MySQL, Kafka, and Hive.
 	//
 	// example:
 	//
@@ -334,19 +334,19 @@ type CreateDIJobShrinkRequest struct {
 	//
 	// );
 	//
-	// CALL SET_TABLE_PROPERTY(\\"public.auto_holo_2661647_dst\\", \\"time_to_live_in_seconds\\", \\"3153600000\\");
+	// CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"time_to_live_in_seconds\", \"3153600000\");
 	//
-	// CALL SET_TABLE_PROPERTY(\\"public.auto_holo_2661647_dst\\", \\"orientation\\", \\"column\\");
+	// CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"orientation\", \"column\");
 	//
-	// CALL SET_TABLE_PROPERTY(\\"public.auto_holo_2661647_dst\\", \\"binlog.level\\", \\"replica\\");
+	// CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"binlog.level\", \"replica\");
 	//
-	// CALL SET_TABLE_PROPERTY(\\"public.auto_holo_2661647_dst\\", \\"binlog.ttl\\", \\"2592000\\");
+	// CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"binlog.ttl\", \"2592000\");
 	//
-	// CALL SET_TABLE_PROPERTY(\\"public.auto_holo_2661647_dst\\", \\"bitmap_columns\\", \\""text","char","varchar"\\");
+	// CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"bitmap_columns\", \""text","char","varchar"\");
 	//
-	// CALL SET_TABLE_PROPERTY(\\"public.auto_holo_2661647_dst\\", \\"dictionary_encoding_columns\\", \\""text":auto,"bytea":auto,"char":auto,"varchar":auto\\");
+	// CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"dictionary_encoding_columns\", \""text":auto,"bytea":auto,"char":auto,"varchar":auto\");
 	//
-	// CALL SET_TABLE_PROPERTY(\\"public.auto_holo_2661647_dst\\", \\"distribution_key\\", \\""id"\\");
+	// CALL SET_TABLE_PROPERTY(\"public.auto_holo_2661647_dst\", \"distribution_key\", \""id"\");
 	//
 	// COMMIT;
 	//
@@ -422,15 +422,17 @@ type CreateDIJobShrinkRequest struct {
 	//
 	// mysql_to_holo_sync_8772
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
-	// The task-level settings, including DDL handling policies, source-to-destination column data type mapping policies, and task runtime parameters.
+	// The settings at the synchronization task level, including DDL processing policies, column data type mapping policies between the source and destination, and task runtime parameters.
 	JobSettingsShrink *string `json:"JobSettings,omitempty" xml:"JobSettings,omitempty"`
 	// The task type. Valid values:
 	//
-	//  - DatabaseRealtimeMigration: real-time migration of entire databases. Performs streaming synchronization of multiple tables from multiple source databases. Supports full-only, incremental-only, or full and incremental synchronization.
+	// - DatabaseRealtimeMigration: Real-time synchronization of an entire database. This type synchronizes multiple tables from multiple source databases in streaming mode. It supports full synchronization only, incremental synchronization only, or both full and incremental synchronization.
 	//
-	//  - DatabaseOfflineMigration: offline migration of entire databases. Performs batch synchronization of multiple tables from multiple source databases. Supports full-only, incremental-only, or full and incremental synchronization.
+	// - DatabaseOfflineMigration: Offline synchronization of an entire database. This type synchronizes multiple tables from multiple source databases in batch mode. It supports full synchronization only, incremental synchronization only, or both full and incremental synchronization.
 	//
-	//  - SingleTableRealtimeMigration: real-time migration of a single table. Performs streaming synchronization of a single source table.
+	// - SingleTableRealtimeMigration: Real-time synchronization of a single table. This type synchronizes a single source table in streaming mode.
+	//
+	// The task type must be used in combination with the source data source type, destination data source type, and MigrationType. For example, to synchronize an entire MySQL database to Hologres in real time, set SourceDataSourceType to MySQL, DestinationDataSourceType to Hologres, JobType to DatabaseRealtimeMigration, and MigrationType to FullAndRealtimeIncremental. This configuration performs full synchronization first and then continuous incremental synchronization. For other source and destination data sources, refer to [Supported data source types and read and write operations](https://www.alibabacloud.com/help/en/dataworks/user-guide/supported-data-source-types-and-read-and-write-operations/) to select a synchronization scenario.
 	//
 	// example:
 	//
@@ -438,15 +440,15 @@ type CreateDIJobShrinkRequest struct {
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
 	// The synchronization type. Valid values:
 	//
-	// - FullAndRealtimeIncremental: full and real-time incremental synchronization for entire databases in real time.
+	// - FullAndRealtimeIncremental: Full and real-time incremental synchronization, which applies to real-time synchronization of an entire database.
 	//
-	// - RealtimeIncremental: real-time incremental synchronization for single tables in real time.
+	// - RealtimeIncremental: Real-time incremental synchronization, which applies to real-time synchronization of a single table.
 	//
-	// - Full: full synchronization for entire databases offline.
+	// - Full: Full synchronization, which applies to offline synchronization of an entire database.
 	//
-	// - OfflineIncremental: offline incremental synchronization for entire databases offline.
+	// - OfflineIncremental: Offline incremental synchronization, which applies to offline synchronization of an entire database.
 	//
-	// - FullAndOfflineIncremental: full and offline incremental synchronization for entire databases offline.
+	// - FullAndOfflineIncremental: Full and offline incremental synchronization, which applies to offline synchronization of an entire database.
 	//
 	// example:
 	//
@@ -466,27 +468,27 @@ type CreateDIJobShrinkRequest struct {
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
 	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to obtain the ID.
 	//
-	// This parameter specifies the DataWorks workspace for this API call.
+	// This parameter is used to determine the DataWorks workspace used when you invoke this API.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The resource settings.
+	// The resource settings of the synchronization task. This parameter is required when you configure the task by using request parameters. When you use FileSpec to create a task, specify the resource settings in the resourceSettings node of the script.
 	ResourceSettingsShrink *string `json:"ResourceSettings,omitempty" xml:"ResourceSettings,omitempty"`
 	// The list of source data source settings.
 	SourceDataSourceSettingsShrink *string `json:"SourceDataSourceSettings,omitempty" xml:"SourceDataSourceSettings,omitempty"`
-	// The type of the source data source. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, ClickHouse.
+	// The type of the source data source. Valid values: PolarDB, MySQL, Kafka, LogHub, Hologres, Oracle, OceanBase, MongoDB, RedShift, Hive, SQLServer, Doris, and ClickHouse.
 	//
 	// example:
 	//
 	// MySQL
 	SourceDataSourceType *string `json:"SourceDataSourceType,omitempty" xml:"SourceDataSourceType,omitempty"`
-	// The list of synchronization object transformation mappings. Each element describes a group of source object selection rules and the transformation rules applied to that group.
+	// The list of transformation mappings for synchronization objects. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.
 	//
 	// > [ { "SourceObjectSelectionRules":[ { "ObjectType":"Database", "Action":"Include", "ExpressionType":"Exact", "Expression":"biz_db" }, { "ObjectType":"Schema", "Action":"Include", "ExpressionType":"Exact", "Expression":"s1" }, { "ObjectType":"Table", "Action":"Include", "ExpressionType":"Exact", "Expression":"table1" } ], "TransformationRuleNames":[ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema" } ] } ]
 	TableMappingsShrink *string `json:"TableMappings,omitempty" xml:"TableMappings,omitempty"`
-	// The list of synchronization object transformation rule definitions.
+	// The list of transformation rule definitions for synchronization objects.
 	//
 	// >[ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema", "RuleExpression":"{"expression":"${srcDatasoureName}_${srcDatabaseName}"}" } ]
 	TransformationRulesShrink *string `json:"TransformationRules,omitempty" xml:"TransformationRules,omitempty"`

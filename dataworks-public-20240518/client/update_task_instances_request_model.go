@@ -22,7 +22,7 @@ type UpdateTaskInstancesRequest struct {
 	//
 	// this is a comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The list of task instances.
+	// The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.
 	TaskInstances []*UpdateTaskInstancesRequestTaskInstances `json:"TaskInstances,omitempty" xml:"TaskInstances,omitempty" type:"Repeated"`
 }
 
@@ -66,9 +66,9 @@ func (s *UpdateTaskInstancesRequest) Validate() error {
 }
 
 type UpdateTaskInstancesRequestTaskInstances struct {
-	// The associated data source information.
+	// The information about the associated data source.
 	DataSource *UpdateTaskInstancesRequestTaskInstancesDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The node instance ID.
+	// The ID of the task instance to update. You can obtain the ID from the `PagingInfo.TaskInstances[].Id` field in the response to [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances).
 	//
 	// This parameter is required.
 	//

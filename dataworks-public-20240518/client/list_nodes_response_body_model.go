@@ -70,13 +70,13 @@ type ListNodesResponseBodyPagingInfo struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries displayed per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries that meet the conditions.
+	// The total number of entries that meet the specified conditions.
 	//
 	// example:
 	//
@@ -158,13 +158,13 @@ type ListNodesResponseBodyPagingInfoNodes struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The unique identifier of the data development node.
 	//
-	// 	Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+	// 	Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.*	- The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
 	// 860438872620113XXXX
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The node input.
+	// The node inputs.
 	Inputs *ListNodesResponseBodyPagingInfoNodesInputs `json:"Inputs,omitempty" xml:"Inputs,omitempty" type:"Struct"`
 	// The timestamp when the data development node was last modified.
 	//
@@ -178,7 +178,7 @@ type ListNodesResponseBodyPagingInfoNodes struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The node output.
+	// The output of the node.
 	Outputs *ListNodesResponseBodyPagingInfoNodesOutputs `json:"Outputs,omitempty" xml:"Outputs,omitempty" type:"Struct"`
 	// The owner of the data development node.
 	//
@@ -186,7 +186,7 @@ type ListNodesResponseBodyPagingInfoNodes struct {
 	//
 	// 110755000425XXXX
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace storage management page to view the ID.
+	// The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the storage management page to view the ID.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ type ListNodesResponseBodyPagingInfoNodes struct {
 	Script *ListNodesResponseBodyPagingInfoNodesScript `json:"Script,omitempty" xml:"Script,omitempty" type:"Struct"`
 	// The scheduling policy.
 	Strategy *ListNodesResponseBodyPagingInfoNodesStrategy `json:"Strategy,omitempty" xml:"Strategy,omitempty" type:"Struct"`
-	// The tag information. This field is currently not used.
+	// The tag information. This field is not used.
 	Tags []*ListNodesResponseBodyPagingInfoNodesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The ID of the scheduling task.
 	//
@@ -552,7 +552,7 @@ func (s *ListNodesResponseBodyPagingInfoNodesInputs) Validate() error {
 }
 
 type ListNodesResponseBodyPagingInfoNodesInputsNodeOutputs struct {
-	// The node output.
+	// The output of the node.
 	//
 	// example:
 	//
@@ -635,7 +635,7 @@ type ListNodesResponseBodyPagingInfoNodesInputsVariables struct {
 	ArtifactType *string `json:"ArtifactType,omitempty" xml:"ArtifactType,omitempty"`
 	// The ID of the variable.
 	//
-	// 	Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+	// 	Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
@@ -768,7 +768,7 @@ func (s *ListNodesResponseBodyPagingInfoNodesInputsVariables) Validate() error {
 }
 
 type ListNodesResponseBodyPagingInfoNodesInputsVariablesNode struct {
-	// The node output.
+	// The output of the node.
 	//
 	// example:
 	//
@@ -873,7 +873,7 @@ func (s *ListNodesResponseBodyPagingInfoNodesOutputs) Validate() error {
 }
 
 type ListNodesResponseBodyPagingInfoNodesOutputsNodeOutputs struct {
-	// The node output.
+	// The output of the node.
 	//
 	// example:
 	//
@@ -956,7 +956,7 @@ type ListNodesResponseBodyPagingInfoNodesOutputsVariables struct {
 	ArtifactType *string `json:"ArtifactType,omitempty" xml:"ArtifactType,omitempty"`
 	// The ID of the variable.
 	//
-	// 	Notice: This field is of the Long type in SDK versions earlier than 8.0.0, and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+	// 	Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK, and the parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
@@ -970,7 +970,7 @@ type ListNodesResponseBodyPagingInfoNodesOutputsVariables struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The node to which the variable belongs.
 	Node *ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode `json:"Node,omitempty" xml:"Node,omitempty" type:"Struct"`
-	// The scope of the variable. Valid values:
+	// The scope of the variable.
 	//
 	// - NodeParameter
 	//
@@ -984,7 +984,7 @@ type ListNodesResponseBodyPagingInfoNodesOutputsVariables struct {
 	//
 	// NodeParameter
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
-	// The type of the variable. Valid values:
+	// The type of the variable.
 	//
 	// - NoKvVariableExpression
 	//
@@ -1089,7 +1089,7 @@ func (s *ListNodesResponseBodyPagingInfoNodesOutputsVariables) Validate() error 
 }
 
 type ListNodesResponseBodyPagingInfoNodesOutputsVariablesNode struct {
-	// The node output.
+	// The output of the node.
 	//
 	// example:
 	//
@@ -1166,7 +1166,7 @@ func (s *ListNodesResponseBodyPagingInfoNodesRuntimeResource) Validate() error {
 type ListNodesResponseBodyPagingInfoNodesScript struct {
 	// The script ID.
 	//
-	// 	Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+	// 	Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.*	- The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
@@ -1227,7 +1227,7 @@ func (s *ListNodesResponseBodyPagingInfoNodesScript) Validate() error {
 }
 
 type ListNodesResponseBodyPagingInfoNodesScriptRuntime struct {
-	// The command used to distinguish node types.
+	// The command, which is used to distinguish node types.
 	//
 	// example:
 	//
@@ -1257,7 +1257,7 @@ func (s *ListNodesResponseBodyPagingInfoNodesScriptRuntime) Validate() error {
 }
 
 type ListNodesResponseBodyPagingInfoNodesStrategy struct {
-	// The mode for generating instances. Valid values:
+	// The mode in which instances are generated.
 	//
 	// - T+1
 	//
@@ -1267,13 +1267,13 @@ type ListNodesResponseBodyPagingInfoNodesStrategy struct {
 	//
 	// T+1
 	InstanceMode *string `json:"InstanceMode,omitempty" xml:"InstanceMode,omitempty"`
-	// The retry time interval, in milliseconds.
+	// The retry time interval. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 180000
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// The rerun mode. Valid values:
+	// The rerun mode.
 	//
 	// - Allowed
 	//
@@ -1291,7 +1291,7 @@ type ListNodesResponseBodyPagingInfoNodesStrategy struct {
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The timeout period.
+	// The timeout period. Unit: seconds.
 	//
 	// example:
 	//
@@ -1416,7 +1416,7 @@ type ListNodesResponseBodyPagingInfoNodesTrigger struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The trigger ID.
 	//
-	// 	Notice: This field is of the Long type in SDK versions earlier than 8.0.0 and of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. The type change may cause project compilation to fail only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
+	// 	Notice: This field was of the Long type before SDK 8.0.0 and is of the String type in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK.*	- The type change may cause project compilation failures only when you upgrade the SDK across version 8.0.0. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
@@ -1436,11 +1436,11 @@ type ListNodesResponseBodyPagingInfoNodesTrigger struct {
 	Timezone *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
 	// The trigger type. Valid values:
 	//
-	// - Scheduler: periodic scheduling.
+	// - Scheduler: Periodic scheduling.
 	//
-	// - Manual: manual trigger.
+	// - Manual: Manual trigger.
 	//
-	// - Steaming: streaming task.
+	// - Steaming: Streaming task.
 	//
 	// example:
 	//

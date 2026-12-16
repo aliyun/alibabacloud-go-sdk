@@ -18,19 +18,19 @@ type iGetAgentSessionArtifactMetaRequest interface {
 }
 
 type GetAgentSessionArtifactMetaRequest struct {
-	// A client-provided ID that is echoed in the response.
+	// The ID provided by the requester. This value is returned as-is.
 	//
 	// example:
 	//
 	// 900335678024
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC version. The value is `2.0`.
+	// The JSON-RPC version. Fixed at 2.0.
 	//
 	// example:
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The container for business parameters.
+	// The business parameters.
 	Params *GetAgentSessionArtifactMetaRequestParams `json:"Params,omitempty" xml:"Params,omitempty" type:"Struct"`
 }
 
@@ -79,13 +79,13 @@ func (s *GetAgentSessionArtifactMetaRequest) Validate() error {
 }
 
 type GetAgentSessionArtifactMetaRequestParams struct {
-	// The path of the artifact. Required.
+	// The artifact path. This parameter is required.
 	//
 	// example:
 	//
 	// mock/mock_report.md
 	ArtifactPath *string `json:"ArtifactPath,omitempty" xml:"ArtifactPath,omitempty"`
-	// The ID of the session. Required.
+	// The session ID. This parameter is required.
 	//
 	// example:
 	//

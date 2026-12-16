@@ -20,7 +20,7 @@ type iCreateDataQualityScanRunShrinkRequest interface {
 }
 
 type CreateDataQualityScanRunShrinkRequest struct {
-	// The ID of the data quality monitoring task.
+	// The ID of the data quality monitoring task to run. This parameter is required. Call the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation to query the quality monitoring tasks in the destination workspace, read the `Id` from the target record in `PageInfo.DataQualityScans[]`, and use the corresponding `ProjectId` to submit the run.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateDataQualityScanRunShrinkRequest struct {
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.
+	// The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.
 	RuntimeResourceShrink *string `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty"`
 }
 

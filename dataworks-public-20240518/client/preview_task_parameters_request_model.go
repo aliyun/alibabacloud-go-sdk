@@ -56,11 +56,11 @@ type PreviewTaskParametersRequest struct {
 	//
 	// 3
 	PreviewCount *int32 `json:"PreviewCount,omitempty" xml:"PreviewCount,omitempty"`
-	// The project environment. Valid values:
+	// The workspace environment. Valid values:
 	//
-	// - Prod: production
+	// - Prod: production environment.
 	//
-	// - Dev: development
+	// - Dev: development environment.
 	//
 	// Default value: Prod.
 	//
@@ -68,7 +68,7 @@ type PreviewTaskParametersRequest struct {
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The workspace ID. The workspace must belong to the current tenant.
+	// The workspace ID. It must belong to the current calling tenant. You can call the ListProjects operation to query the ID.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type PreviewTaskParametersRequest struct {
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily schedules and is used to filter out cycles that occur before this time on the first scheduling day.
+	// The preview start time for the first scheduling day. The format is HH:mm:ss. Default value: 00:00:00. This parameter takes effect only for non-daily scheduling and is used to filter out cycles earlier than this time on the first scheduling day.
 	//
 	// example:
 	//

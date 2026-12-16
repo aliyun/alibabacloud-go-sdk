@@ -20,19 +20,19 @@ type iCreateDIJobResponseBody interface {
 type CreateDIJobResponseBody struct {
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use the Id response parameter instead.
+	// **[Deprecated]*	- Use the Id parameter instead.
 	//
 	// example:
 	//
 	// 11792
 	DIJobId *int64 `json:"DIJobId,omitempty" xml:"DIJobId,omitempty"`
-	// The ID of the data integration task.
+	// The ID of the Data Integration task.
 	//
 	// example:
 	//
 	// 11792
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The request ID. You can use this ID to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

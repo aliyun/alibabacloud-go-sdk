@@ -18,7 +18,7 @@ type iListCrossProjectDeploymentCandidatesResponseBody interface {
 }
 
 type ListCrossProjectDeploymentCandidatesResponseBody struct {
-	// The response data.
+	// The business response.
 	//
 	// example:
 	//

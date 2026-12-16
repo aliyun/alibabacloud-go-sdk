@@ -111,13 +111,13 @@ func (s *CreateKnowledgeObjectResponseBody) Validate() error {
 type CreateKnowledgeObjectResponseBodyData struct {
 	// The current valid typed knowledge content. Returns the document or semantic model structure based on the Type.
 	Content *CreateKnowledgeObjectResponseBodyDataContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// The time when the object was first created.
+	// The time when the object was first created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1790200800000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description. This field is editable. Pass an empty string to clear the description.
+	// The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
 	//
 	// example:
 	//
@@ -125,15 +125,15 @@ type CreateKnowledgeObjectResponseBodyData struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The download items for multi-file specification YAMLs, including file names and temporary download URLs.
 	DownloadFiles []*CreateKnowledgeObjectResponseBodyDataDownloadFiles `json:"DownloadFiles,omitempty" xml:"DownloadFiles,omitempty" type:"Repeated"`
-	// The temporary download URL for the original uploaded file of the DOCUMENT or the current specification YAML of the SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.
+	// The temporary download URL for the uploaded original file of a DOCUMENT or the current specification YAML of a SEMANTIC_MODEL returned by GetKnowledgeObject. This is not a persistent property.
 	//
 	// example:
 	//
 	// https://example.invalid/short-lived-result-download
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.
+	// Indicates whether the caller has full editing permissions for the content. The value is true for `OWNER` and `ADMIN`, and false for `VIEWER`. The service checks authorization again for write operations.
 	Editable *bool `json:"Editable,omitempty" xml:"Editable,omitempty"`
-	// The validity period of the download URL, in seconds. This field is returned together with DownloadUrl.
+	// The validity period of the download URL in seconds. This field is returned together with DownloadUrl.
 	//
 	// example:
 	//
@@ -151,25 +151,25 @@ type CreateKnowledgeObjectResponseBodyData struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.
+	// The ID used to look up the knowledge object. For a semantic model, use the `modelId` from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.
 	//
 	// example:
 	//
 	// obj-document-001
 	KnowledgeObjectId *string `json:"KnowledgeObjectId,omitempty" xml:"KnowledgeObjectId,omitempty"`
-	// The time when the object was last modified, in milliseconds. This value is used for conditional updates of the DOCUMENT body. This field does not indicate that optimistic locking updates are supported for semantic models.
+	// The time when the object was last modified. The value is a UNIX timestamp in milliseconds. This value is used for conditional updates of DOCUMENT content. This field does not indicate that optimistic locking updates are supported for semantic models.
 	//
 	// example:
 	//
 	// 1790200800000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+	// The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
 	//
 	// example:
 	//
 	// Business description
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body.
+	// The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited content.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type CreateKnowledgeObjectResponseBodyData struct {
 	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 	// The array of source references. Currently, an empty array is returned.
 	SourceReferences []*CreateKnowledgeObjectResponseBodyDataSourceReferences `json:"SourceReferences,omitempty" xml:"SourceReferences,omitempty" type:"Repeated"`
-	// The object type. The value is fixed to DOCUMENT.
+	// The type of the knowledge object. The value is fixed to DOCUMENT.
 	//
 	// example:
 	//
@@ -373,7 +373,7 @@ func (s *CreateKnowledgeObjectResponseBodyData) Validate() error {
 type CreateKnowledgeObjectResponseBodyDataContent struct {
 	// This operation returns only the document content.
 	Document *CreateKnowledgeObjectResponseBodyDataContentDocument `json:"Document,omitempty" xml:"Document,omitempty" type:"Struct"`
-	// The semantic model. This field exists only when Type is set to SEMANTIC_MODEL.
+	// The semantic model structure. This field exists only when Type is set to SEMANTIC_MODEL.
 	SemanticModel *CreateKnowledgeObjectResponseBodyDataContentSemanticModel `json:"SemanticModel,omitempty" xml:"SemanticModel,omitempty" type:"Struct"`
 }
 
@@ -418,17 +418,17 @@ func (s *CreateKnowledgeObjectResponseBodyDataContent) Validate() error {
 }
 
 type CreateKnowledgeObjectResponseBodyDataContentDocument struct {
-	// The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+	// Required when Text is present. Valid values: MARKDOWN or TEXT.
 	//
 	// example:
 	//
 	// MARKDOWN
 	ContentFormat *string `json:"ContentFormat,omitempty" xml:"ContentFormat,omitempty"`
-	// The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+	// The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
 	//
 	// example:
 	//
-	// Updated full text
+	// Updated full body
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -467,7 +467,7 @@ type CreateKnowledgeObjectResponseBodyDataContentSemanticModel struct {
 	Datasets []*CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets `json:"Datasets,omitempty" xml:"Datasets,omitempty" type:"Repeated"`
 	// The executable metrics in the model. If no metrics exist, this is an empty array. Metrics with only candidate formulas are not included.
 	Metrics []*CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
-	// The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.
+	// The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.
 	Relationships []*CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships `json:"Relationships,omitempty" xml:"Relationships,omitempty" type:"Repeated"`
 }
 
@@ -538,13 +538,13 @@ func (s *CreateKnowledgeObjectResponseBodyDataContentSemanticModel) Validate() e
 }
 
 type CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets struct {
-	// The description. This field is editable. Pass an empty string to clear the description.
+	// The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
 	//
 	// example:
 	//
 	// Sales metrics and policy document
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.
+	// The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.
 	//
 	// example:
 	//
@@ -552,13 +552,13 @@ type CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets struct {
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
 	// The defined and publicly available fields of the dataset. If no field definitions are provided, this is an empty array.
 	Fields []*CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields `json:"Fields,omitempty" xml:"Fields,omitempty" type:"Repeated"`
-	// The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+	// The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
 	//
 	// example:
 	//
 	// Business description
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.
+	// The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.
 	PrimaryKey []*string `json:"PrimaryKey,omitempty" xml:"PrimaryKey,omitempty" type:"Repeated"`
 }
 
@@ -629,19 +629,19 @@ func (s *CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasets) Vali
 }
 
 type CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields struct {
-	// The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.
+	// The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.
 	//
 	// example:
 	//
 	// BIGINT
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The description. This field is editable. Pass an empty string to clear the description.
+	// The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
 	//
 	// example:
 	//
 	// Sales metrics and policy document
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+	// The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
 	//
 	// example:
 	//
@@ -689,21 +689,21 @@ func (s *CreateKnowledgeObjectResponseBodyDataContentSemanticModelDatasetsFields
 }
 
 type CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics struct {
-	// The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.
+	// The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.
 	//
 	// example:
 	//
 	// orders
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The description. This field is editable. Pass an empty string to clear the description.
+	// The description of the knowledge object. This field is editable. Pass an empty string to clear the description.
 	//
 	// example:
 	//
 	// Sales metrics and policy document
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The executable expression. It must include at least one dialect version and is not auto-completed by the model.
+	// The executable expression. It must include at least one dialect version and is not auto-generated by the model.
 	Expression *CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression `json:"Expression,omitempty" xml:"Expression,omitempty" type:"Struct"`
-	// The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+	// The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
 	//
 	// example:
 	//
@@ -780,7 +780,7 @@ func (s *CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetrics) Valid
 }
 
 type CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpression struct {
-	// The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.
+	// The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
 	Dialects []*CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpressionDialects `json:"Dialects,omitempty" xml:"Dialects,omitempty" type:"Repeated"`
 }
 
@@ -860,7 +860,7 @@ func (s *CreateKnowledgeObjectResponseBodyDataContentSemanticModelMetricsExpress
 }
 
 type CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships struct {
-	// The SemanticDataset.Name of the starting point.
+	// The name of the starting SemanticDataset.
 	//
 	// example:
 	//
@@ -868,13 +868,13 @@ type CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationships stru
 	FromDataset *string `json:"FromDataset,omitempty" xml:"FromDataset,omitempty"`
 	// The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired item by item.
 	JoinKeys []*CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationshipsJoinKeys `json:"JoinKeys,omitempty" xml:"JoinKeys,omitempty" type:"Repeated"`
-	// The user-facing name. This field is editable. Renaming the object does not change the KnowledgeObjectId.
+	// The user-facing name of the knowledge object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
 	//
 	// example:
 	//
 	// Business description
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The SemanticDataset.Name of the ending point.
+	// The name of the destination SemanticDataset.
 	//
 	// example:
 	//
@@ -946,7 +946,7 @@ type CreateKnowledgeObjectResponseBodyDataContentSemanticModelRelationshipsJoinK
 	//
 	// customer_id
 	FromField *string `json:"FromField,omitempty" xml:"FromField,omitempty"`
-	// The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
+	// The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
 	//
 	// example:
 	//
@@ -1030,7 +1030,7 @@ func (s *CreateKnowledgeObjectResponseBodyDataDownloadFiles) Validate() error {
 }
 
 type CreateKnowledgeObjectResponseBodyDataSourceReferences struct {
-	// The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.
+	// The source ID registered in the knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.
 	//
 	// example:
 	//

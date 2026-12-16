@@ -18,13 +18,13 @@ type iCreateNetworkResponseBody interface {
 }
 
 type CreateNetworkResponseBody struct {
-	// The network ID.
+	// The ID of the created network resource.
 	//
 	// example:
 	//
 	// 1000
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The request ID.
+	// The ID of the request, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

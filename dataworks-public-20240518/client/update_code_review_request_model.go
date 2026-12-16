@@ -34,7 +34,7 @@ type UpdateCodeReviewRequest struct {
 	//
 	// 23620
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The final decision. Valid values: Accepted, Rejected.
+	// The final decision. Valid values: Accepted and Rejected.
 	//
 	// This parameter is required.
 	//

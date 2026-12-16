@@ -159,9 +159,9 @@ type FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategy struct {
 	//
 	// example:
 	//
-	// Controls the security behavior of query results in the Data Analysis module
+	// Controls the security behavior of query results in the DataAnalysis module
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the policy is **enabled**.
+	// **Indicates whether*	- the policy is enabled.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategy struct {
 	//
 	// example:
 	//
-	// Default Data Analysis policy
+	// Default DataAnalysis policy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The source ID of the system default policy.
 	//
@@ -386,7 +386,7 @@ type FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyContent struct
 	//
 	// example:
 	//
-	// Data Analysis
+	// DataAnalysis
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The **English display name**.
 	//
@@ -406,7 +406,7 @@ type FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyContent struct
 	//
 	// Default system generate data query policy
 	SystemPolicyDisplayName *string `json:"SystemPolicyDisplayName,omitempty" xml:"SystemPolicyDisplayName,omitempty"`
-	// The system policy name. If this parameter is not empty, automatic creation of a default policy is triggered.
+	// The system policy name. If this parameter is not empty, automatic creation of a default policy is performed.
 	//
 	// example:
 	//
@@ -549,7 +549,7 @@ type FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyContentControl
 	//
 	// Query Results - Single Display Record Limit
 	DisplayNameEn *string `json:"DisplayNameEn,omitempty" xml:"DisplayNameEn,omitempty"`
-	// Indicates whether the control item is **enabled**.
+	// **Indicates whether*	- the control item is enabled.
 	//
 	// example:
 	//
@@ -579,7 +579,7 @@ type FindBestMatchSecurityStrategyResponseBodyDataSecurityStrategyContentControl
 	StandardEditionDefaultValue interface{} `json:"StandardEditionDefaultValue,omitempty" xml:"StandardEditionDefaultValue,omitempty"`
 	// The valid value range [min, max] for Standard Edition.
 	StandardEditionIntervalValue []*int32 `json:"StandardEditionIntervalValue,omitempty" xml:"StandardEditionIntervalValue,omitempty" type:"Repeated"`
-	// The **user-configured value. The data type depends on the ControllerValueType**.
+	// The **user-configured value**. The data type depends on ControllerValueType.
 	//
 	// example:
 	//

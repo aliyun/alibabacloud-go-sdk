@@ -16,7 +16,7 @@ type iGetDataQualityAlertRuleResponseBody interface {
 }
 
 type GetDataQualityAlertRuleResponseBody struct {
-	// Data quality monitoring alert rules.
+	// The data quality alert rule.
 	DataQualityAlertRule *GetDataQualityAlertRuleResponseBodyDataQualityAlertRule `json:"DataQualityAlertRule,omitempty" xml:"DataQualityAlertRule,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,27 +62,27 @@ func (s *GetDataQualityAlertRuleResponseBody) Validate() error {
 }
 
 type GetDataQualityAlertRuleResponseBodyDataQualityAlertRule struct {
-	// Alert conditions of the data quality monitoring alert rule.
+	// The alert condition of the data quality alert rule.
 	//
 	// example:
 	//
-	// results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+	// results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
-	// The ID of the data quality monitoring alert rule.
+	// The ID of the data quality alert rule.
 	//
 	// example:
 	//
 	// 21045
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Alert notification settings.
+	// The alert notification configuration.
 	Notification *GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification `json:"Notification,omitempty" xml:"Notification,omitempty" type:"Struct"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 90912
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The monitored target of the data quality monitoring alert rule.
+	// The target of the data quality alert rule.
 	Target *GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
 }
 
@@ -154,9 +154,9 @@ func (s *GetDataQualityAlertRuleResponseBodyDataQualityAlertRule) Validate() err
 }
 
 type GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification struct {
-	// In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.
+	// The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
-	// The alert recipients.
+	// The list of recipients for this alert rule. The list contains one recipient.
 	Receivers []*GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceivers `json:"Receivers,omitempty" xml:"Receivers,omitempty" type:"Repeated"`
 }
 
@@ -200,13 +200,13 @@ func (s *GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotification) Va
 }
 
 type GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceivers struct {
-	// Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set `{"atAll":true}` to mention all members.
+	// The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set this parameter to `{"atAll":true}` to mention all members.
 	//
 	// example:
 	//
 	// {"atAll":true}
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
-	// The type of alert recipients.
+	// The type of the alert recipient. Valid values:
 	//
 	// - ShiftSchedule
 	//
@@ -228,7 +228,7 @@ type GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationReceiver
 	//
 	// TaskOwner
 	ReceiverType *string `json:"ReceiverType,omitempty" xml:"ReceiverType,omitempty"`
-	// The value of alert recipients.
+	// The value of the alert recipient.
 	ReceiverValues []*string `json:"ReceiverValues,omitempty" xml:"ReceiverValues,omitempty" type:"Repeated"`
 }
 
@@ -272,9 +272,9 @@ func (s *GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleNotificationRece
 }
 
 type GetDataQualityAlertRuleResponseBodyDataQualityAlertRuleTarget struct {
-	// The list of monitored target IDs.
+	// The list of data quality monitoring IDs associated with this alert rule. The list contains one ID.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
-	// The type of the monitored target. Only `DataQualityScan` is supported.
+	// The type of the monitored object. Only `DataQualityScan` is supported.
 	//
 	// example:
 	//

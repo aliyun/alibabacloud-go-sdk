@@ -18,7 +18,7 @@ type iSubmitBatchChangeTableOwnerResponseBody interface {
 }
 
 type SubmitBatchChangeTableOwnerResponseBody struct {
-	// The submit result of the batch table ownership transfer task.
+	// The submission result of the batch table owner transfer task.
 	Data *SubmitBatchChangeTableOwnerResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -79,7 +79,7 @@ func (s *SubmitBatchChangeTableOwnerResponseBody) Validate() error {
 }
 
 type SubmitBatchChangeTableOwnerResponseBodyData struct {
-	// The batch transfer task ID. You can use this ID to call GetBatchChangeTableOwnerStatus to query the task progress.
+	// The ID of the batch transfer task. You can use this ID to call GetBatchChangeTableOwnerStatus to query the progress.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type SubmitBatchChangeTableOwnerResponseBodyData struct {
 	//
 	// SUBMITTED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The total number of tables submitted in this batch.
+	// The total number of tables submitted in the current batch.
 	//
 	// example:
 	//

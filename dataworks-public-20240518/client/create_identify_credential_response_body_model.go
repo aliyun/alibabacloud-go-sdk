@@ -16,13 +16,13 @@ type iCreateIdentifyCredentialResponseBody interface {
 }
 
 type CreateIdentifyCredentialResponseBody struct {
-	// success true or false
+	// The additional response fields. A successful response may only include `RequestId`. The result of the call is determined by the HTTP status code.
 	//
 	// example:
 	//
 	// {   "HttpStatusCode": 200,   "Success": true }
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Id of the request
+	// The request ID, which is used to troubleshoot API call issues.
 	//
 	// example:
 	//

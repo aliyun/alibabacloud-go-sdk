@@ -24,7 +24,7 @@ type iGetBusinessResponseBody interface {
 }
 
 type GetBusinessResponseBody struct {
-	// The details of the business flow.
+	// The details of the workflow.
 	Data *GetBusinessResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -44,7 +44,7 @@ type GetBusinessResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. You can use the ID to troubleshoot issues when an error occurs.
+	// The request ID. It is used to troubleshoot issues.
 	//
 	// example:
 	//
@@ -134,37 +134,37 @@ func (s *GetBusinessResponseBody) Validate() error {
 }
 
 type GetBusinessResponseBodyData struct {
-	// The ID of the business flow.
+	// The ID of the workflow.
 	//
 	// example:
 	//
 	// 1000001
 	BusinessId *int64 `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The name of the business flow. The name must be unique within the same workspace.
+	// The name of the workflow. The workflow name must be unique within the same workspace.
 	//
 	// example:
 	//
 	// The first business process
 	BusinessName *string `json:"BusinessName,omitempty" xml:"BusinessName,omitempty"`
-	// The description of the business flow.
+	// The description of the workflow.
 	//
 	// example:
 	//
 	// This is my first business process.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The Alibaba Cloud user ID of the business flow owner.
+	// The Alibaba Cloud user ID of the workflow owner.
 	//
 	// example:
 	//
 	// 20000****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The ID of the DataWorks workspace to which the business flow belongs.
+	// The ID of the DataWorks workspace to which the workflow belongs.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The functional module to which the business flow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manual business flow).
+	// The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
 	//
 	// example:
 	//

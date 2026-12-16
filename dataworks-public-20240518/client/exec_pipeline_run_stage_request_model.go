@@ -15,10 +15,12 @@ type iExecPipelineRunStageRequest interface {
   GetId() *string 
   SetProjectId(v int64) *ExecPipelineRunStageRequest
   GetProjectId() *int64 
+  SetSkip(v bool) *ExecPipelineRunStageRequest
+  GetSkip() *bool 
 }
 
 type ExecPipelineRunStageRequest struct {
-  // The code of the stage in the deployment pipeline. For the specific value, refer to the return values of the GetPipelineRun operation.
+  // The code of the deployment pipeline stage. For more information, see the response of the GetPipelineRun operation.
   // 
   // This parameter is required.
   // 
@@ -42,6 +44,12 @@ type ExecPipelineRunStageRequest struct {
   // 
   // 10000
   ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+  // Specifies whether to skip the DeleteNode stage. A value of true indicates that the deletion is skipped and the node is retained. A value of false or no value indicates that the original logic is executed. This parameter takes effect only for the DeleteNode stage.
+  // 
+  // example:
+  // 
+  // false
+  Skip *bool `json:"Skip,omitempty" xml:"Skip,omitempty"`
 }
 
 func (s ExecPipelineRunStageRequest) String() string {
@@ -64,6 +72,10 @@ func (s *ExecPipelineRunStageRequest) GetProjectId() *int64  {
   return s.ProjectId
 }
 
+func (s *ExecPipelineRunStageRequest) GetSkip() *bool  {
+  return s.Skip
+}
+
 func (s *ExecPipelineRunStageRequest) SetCode(v string) *ExecPipelineRunStageRequest {
   s.Code = &v
   return s
@@ -76,6 +88,11 @@ func (s *ExecPipelineRunStageRequest) SetId(v string) *ExecPipelineRunStageReque
 
 func (s *ExecPipelineRunStageRequest) SetProjectId(v int64) *ExecPipelineRunStageRequest {
   s.ProjectId = &v
+  return s
+}
+
+func (s *ExecPipelineRunStageRequest) SetSkip(v bool) *ExecPipelineRunStageRequest {
+  s.Skip = &v
   return s
 }
 

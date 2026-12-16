@@ -16,7 +16,7 @@ type iDeleteAgentSessionResponseBody interface {
 }
 
 type DeleteAgentSessionResponseBody struct {
-	// The JSON-RPC response. It returns Result upon success and Error upon protocol errors.
+	// The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
 	JsonRpcResponse *DeleteAgentSessionResponseBodyJsonRpcResponse `json:"JsonRpcResponse,omitempty" xml:"JsonRpcResponse,omitempty" type:"Struct"`
 	// The OpenAPI request ID, which can be used to troubleshoot call failures.
 	//
@@ -64,7 +64,7 @@ func (s *DeleteAgentSessionResponseBody) Validate() error {
 type DeleteAgentSessionResponseBodyJsonRpcResponse struct {
 	// The JSON-RPC fault message. This field is not returned upon success.
 	Error *DeleteAgentSessionResponseBodyJsonRpcResponseError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The JSON-RPC correlation identifier for the current request. It is passed by the caller and returned as-is.
+	// The JSON-RPC correlation identifier for the current request, which is passed by the caller and returned as-is.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type DeleteAgentSessionResponseBodyJsonRpcResponse struct {
 	//
 	// {}
 	Result interface{} `json:"Result,omitempty" xml:"Result,omitempty"`
-	// The response time. It is a UNIX timestamp in milliseconds.
+	// The response time, which is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

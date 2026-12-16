@@ -24,7 +24,7 @@ type RemoveKnowledgeBaseAdministratorRequest struct {
 	//
 	// 1000000000000000
 	AdministratorUserId *string `json:"AdministratorUserId,omitempty" xml:"AdministratorUserId,omitempty"`
-	// The ID of the knowledge base.
+	// The knowledge base ID.
 	//
 	// This parameter is required.
 	//

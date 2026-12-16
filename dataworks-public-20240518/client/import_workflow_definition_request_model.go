@@ -176,7 +176,7 @@ type ImportWorkflowDefinitionRequest struct {
 	//
 	//                             },
 	//
-	//                             "content": "select now();\\n"
+	//                             "content": "select now();\n"
 	//
 	//                         },
 	//
@@ -246,7 +246,7 @@ type ImportWorkflowDefinitionRequest struct {
 	//
 	//                             },
 	//
-	//                             "content": "select now();\\n select 1;"
+	//                             "content": "select now();\n select 1;"
 	//
 	//                         },
 	//

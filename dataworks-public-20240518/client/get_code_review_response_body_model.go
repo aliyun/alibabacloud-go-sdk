@@ -68,7 +68,7 @@ type GetCodeReviewResponseBodyCodeReview struct {
 	//
 	// WORKFLOW
 	Command *string `json:"Command,omitempty" xml:"Command,omitempty"`
-	// The creation time. The value is a UNIX timestamp in milliseconds.
+	// The creation time. The value is a millisecond timestamp.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetCodeReviewResponseBodyCodeReview struct {
 	//
 	// Code review
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The account ID of the final approver. This field is empty if no approval decision has been made.
+	// The account ID of the final reviewer. This field is empty if the review has not been approved.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type GetCodeReviewResponseBodyCodeReview struct {
 	//
 	// review-id
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The update time. The value is a UNIX timestamp in milliseconds.
+	// The modification time. The value is a millisecond timestamp.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type GetCodeReviewResponseBodyCodeReview struct {
 	//
 	// sales_workflow
 	ObjectName *string `json:"ObjectName,omitempty" xml:"ObjectName,omitempty"`
-	// The object type of the root object.
+	// The root object type.
 	//
 	// example:
 	//
@@ -134,13 +134,13 @@ type GetCodeReviewResponseBodyCodeReview struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The approval time. This field is empty if no approval decision has been made.
+	// The review time. This field is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1793145660000
 	ReviewTime *int64 `json:"ReviewTime,omitempty" xml:"ReviewTime,omitempty"`
-	// The account IDs of the designated reviewers.
+	// The list of account IDs of the specified reviewers.
 	Reviewers []*string `json:"Reviewers,omitempty" xml:"Reviewers,omitempty" type:"Repeated"`
 	// The review status.
 	//

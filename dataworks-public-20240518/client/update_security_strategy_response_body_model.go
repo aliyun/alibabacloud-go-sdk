@@ -14,7 +14,7 @@ type iUpdateSecurityStrategyResponseBody interface {
 }
 
 type UpdateSecurityStrategyResponseBody struct {
-	// The request ID.
+	// The API request ID.
 	//
 	// example:
 	//

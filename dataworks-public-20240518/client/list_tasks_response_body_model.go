@@ -18,7 +18,7 @@ type iListTasksResponseBody interface {
 type ListTasksResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListTasksResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use this ID to locate logs and troubleshoot issues.
+	// The request ID, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListTasksResponseBodyPagingInfo struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The list of tasks.
 	Tasks []*ListTasksResponseBodyPagingInfoTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total number of scheduling tasks that match the query conditions.
 	//
 	// example:
 	//
@@ -148,9 +148,7 @@ type ListTasksResponseBodyPagingInfoTasks struct {
 	//
 	// 1234
 	BaselineId *int64 `json:"BaselineId,omitempty" xml:"BaselineId,omitempty"`
-	// The creation time.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The creation time of the scheduling task. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -186,15 +184,13 @@ type ListTasksResponseBodyPagingInfoTasks struct {
 	//
 	// T+1
 	InstanceMode *string `json:"InstanceMode,omitempty" xml:"InstanceMode,omitempty"`
-	// The modification time.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The last modification time of the scheduling task. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the user who modified the task.
+	// The account ID of the user who last modified the task.
 	//
 	// example:
 	//
@@ -224,7 +220,7 @@ type ListTasksResponseBodyPagingInfoTasks struct {
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
@@ -236,7 +232,7 @@ type ListTasksResponseBodyPagingInfoTasks struct {
 	//
 	// 60
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// The rerun configuration of the task.
+	// The configuration that specifies whether the task can be rerun.
 	//
 	// example:
 	//
@@ -262,7 +258,7 @@ type ListTasksResponseBodyPagingInfoTasks struct {
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The trigger type of the task.
+	// The task trigger method.
 	Trigger *ListTasksResponseBodyPagingInfoTasksTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
 	// The task type.
 	//
@@ -543,19 +539,19 @@ func (s *ListTasksResponseBodyPagingInfoTasksDataSource) Validate() error {
 }
 
 type ListTasksResponseBodyPagingInfoTasksRuntimeResource struct {
-	// The number of compute units (CUs) consumed by the task run configuration.
+	// The compute unit (CU) consumption configured for task execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for the task runtime.
+	// The ID of the image configured for task execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The identifier of the scheduling resource group configured for the task runtime.
+	// The identifier of the scheduling resource group configured for task execution.
 	//
 	// example:
 	//
@@ -609,7 +605,7 @@ type ListTasksResponseBodyPagingInfoTasksTrigger struct {
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The expiration time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+	// The expiration time for periodic triggering. This parameter takes effect only when type is set to Scheduler.
 	//
 	// The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
 	//
@@ -617,15 +613,15 @@ type ListTasksResponseBodyPagingInfoTasksTrigger struct {
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode upon trigger. This parameter takes effect only when type is set to Scheduler.
+	// The running mode upon triggering. This parameter takes effect only when type is set to Scheduler.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The effective time for periodic triggers. This parameter takes effect only when type is set to Scheduler.
+	// The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
 	//
-	// The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
 	//
 	// example:
 	//

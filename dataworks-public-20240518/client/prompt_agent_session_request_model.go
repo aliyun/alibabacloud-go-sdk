@@ -18,7 +18,7 @@ type iPromptAgentSessionRequest interface {
 }
 
 type PromptAgentSessionRequest struct {
-	// The ID passed by the requester, which is echoed back as is.
+	// The ID passed by the requester. This value is echoed back as is.
 	//
 	// example:
 	//
@@ -81,7 +81,7 @@ func (s *PromptAgentSessionRequest) Validate() error {
 type PromptAgentSessionRequestParams struct {
 	// The extended metadata.
 	//
-	// 	Notice: If the agent name bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
+	// 	Notice: If the name of the agent bound to the specified session is dataworks_ai_assistant_agent (AI Assistant Service), you must provide the instance ID of the AI Assistant Service in the Context.agent.instanceId field of the extended metadata.</notice>
 	Meta *PromptAgentSessionRequestParamsMeta `json:"Meta,omitempty" xml:"Meta,omitempty" type:"Struct"`
 	// The array of user message content blocks. For more information, see https://agentclientprotocol.com/protocol/content.
 	Prompt []*PromptAgentSessionRequestParamsPrompt `json:"Prompt,omitempty" xml:"Prompt,omitempty" type:"Repeated"`
@@ -147,7 +147,7 @@ func (s *PromptAgentSessionRequestParams) Validate() error {
 }
 
 type PromptAgentSessionRequestParamsMeta struct {
-	// A map. In custom agent scenarios, you can use this value to replace specific placeholder parameters.
+	// The map type. In custom agent scenarios, some placeholder parameters can be replaced by using this value.
 	//
 	// example:
 	//
@@ -159,6 +159,14 @@ type PromptAgentSessionRequestParamsMeta struct {
 	//
 	// }
 	Context interface{} `json:"Context,omitempty" xml:"Context,omitempty"`
+	// Applies only to Data Agent runtimes that support turn-level configuration. A value of true requests up to three suggestions, false disables suggestions for the current turn, and omitting or passing null inherits the runtime settings. This value applies only to the current turn and is not saved as a session configuration. Subscribe to followup_suggestion through GetAgentSessionEvents, and display the suggestions for the current turn after receiving the successful final state of the Prompt. The absence of suggestions does not affect the completion of the response.
+	//
+	// example:
+	//
+	// true
+	EnableFollowupSuggestions *bool `json:"EnableFollowupSuggestions,omitempty" xml:"EnableFollowupSuggestions,omitempty"`
+	// Model, Mode, and ReasoningEffort can be specified independently to overwrite the session and agent default configurations by field. These values participate only in the configuration parse for the current turn and are not saved as default values for the session or agent.
+	InitialConfigOptions *PromptAgentSessionRequestParamsMetaInitialConfigOptions `json:"InitialConfigOptions,omitempty" xml:"InitialConfigOptions,omitempty" type:"Struct"`
 }
 
 func (s PromptAgentSessionRequestParamsMeta) String() string {
@@ -173,12 +181,95 @@ func (s *PromptAgentSessionRequestParamsMeta) GetContext() interface{} {
 	return s.Context
 }
 
+func (s *PromptAgentSessionRequestParamsMeta) GetEnableFollowupSuggestions() *bool {
+	return s.EnableFollowupSuggestions
+}
+
+func (s *PromptAgentSessionRequestParamsMeta) GetInitialConfigOptions() *PromptAgentSessionRequestParamsMetaInitialConfigOptions {
+	return s.InitialConfigOptions
+}
+
 func (s *PromptAgentSessionRequestParamsMeta) SetContext(v interface{}) *PromptAgentSessionRequestParamsMeta {
 	s.Context = v
 	return s
 }
 
+func (s *PromptAgentSessionRequestParamsMeta) SetEnableFollowupSuggestions(v bool) *PromptAgentSessionRequestParamsMeta {
+	s.EnableFollowupSuggestions = &v
+	return s
+}
+
+func (s *PromptAgentSessionRequestParamsMeta) SetInitialConfigOptions(v *PromptAgentSessionRequestParamsMetaInitialConfigOptions) *PromptAgentSessionRequestParamsMeta {
+	s.InitialConfigOptions = v
+	return s
+}
+
 func (s *PromptAgentSessionRequestParamsMeta) Validate() error {
+	if s.InitialConfigOptions != nil {
+		if err := s.InitialConfigOptions.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type PromptAgentSessionRequestParamsMetaInitialConfigOptions struct {
+	// Supports plan, default, auto-edit, auto, and yolo. The permission mode is not changed due to model downgrade.
+	//
+	// example:
+	//
+	// plan
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// Specifies the model identifier to use for the current turn. If the model is offline, the runtime attempts to use the currently available default model.
+	//
+	// example:
+	//
+	// qwen4-max
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// Supports none, default, low, medium, high, xhigh, and max. If the selected model does not support the specified reasoning effort, the default value of the model is used.
+	//
+	// example:
+	//
+	// high
+	ReasoningEffort *string `json:"ReasoningEffort,omitempty" xml:"ReasoningEffort,omitempty"`
+}
+
+func (s PromptAgentSessionRequestParamsMetaInitialConfigOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s PromptAgentSessionRequestParamsMetaInitialConfigOptions) GoString() string {
+	return s.String()
+}
+
+func (s *PromptAgentSessionRequestParamsMetaInitialConfigOptions) GetMode() *string {
+	return s.Mode
+}
+
+func (s *PromptAgentSessionRequestParamsMetaInitialConfigOptions) GetModel() *string {
+	return s.Model
+}
+
+func (s *PromptAgentSessionRequestParamsMetaInitialConfigOptions) GetReasoningEffort() *string {
+	return s.ReasoningEffort
+}
+
+func (s *PromptAgentSessionRequestParamsMetaInitialConfigOptions) SetMode(v string) *PromptAgentSessionRequestParamsMetaInitialConfigOptions {
+	s.Mode = &v
+	return s
+}
+
+func (s *PromptAgentSessionRequestParamsMetaInitialConfigOptions) SetModel(v string) *PromptAgentSessionRequestParamsMetaInitialConfigOptions {
+	s.Model = &v
+	return s
+}
+
+func (s *PromptAgentSessionRequestParamsMetaInitialConfigOptions) SetReasoningEffort(v string) *PromptAgentSessionRequestParamsMetaInitialConfigOptions {
+	s.ReasoningEffort = &v
+	return s
+}
+
+func (s *PromptAgentSessionRequestParamsMetaInitialConfigOptions) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -187,43 +278,43 @@ type PromptAgentSessionRequestParamsPrompt struct {
 	//
 	// example:
 	//
-	// Valid when Type is set to resource_link. Example: Sales order details.csv
+	// Takes effect when Type is set to resource_link. Example value: Sales order details.csv
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The DataWorks extended prompt metadata.
+	// The prompt metadata extended by DataWorks.
 	Meta *PromptAgentSessionRequestParamsPromptMeta `json:"Meta,omitempty" xml:"Meta,omitempty" type:"Struct"`
 	// The MIME type of the file.
 	//
 	// example:
 	//
-	// Valid when Type is set to resource_link. Example: text/csv
+	// Takes effect when Type is set to resource_link. Example value: text/csv
 	MimeType *string `json:"MimeType,omitempty" xml:"MimeType,omitempty"`
 	// The file name.
 	//
 	// example:
 	//
-	// Valid when Type is set to resource_link. Example: xxx.csv
+	// Takes effect when Type is set to resource_link. Example value: xxx.csv
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The size of the file, in bytes.
 	//
-	// Valid only when Type is set to `resource_link`.
+	// Takes effect only when Type is set to `resource_link`.
 	//
 	// example:
 	//
 	// 1231231
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// **Text content**
+	// **The text content.**
 	//
 	// example:
 	//
-	// Valid when Type is set to text. Example: Sales amount in the last 7 days
+	// Takes effect when Type is set to text. Example value: Sales in the last 7 days
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 	// The file title.
 	//
 	// example:
 	//
-	// Valid when Type is set to resource_link. Example: Sales order details.csv
+	// Takes effect when Type is set to resource_link. Example value: Sales order details.csv
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// **Content block type**
+	// **The content block type.**
 	//
 	// example:
 	//
@@ -233,7 +324,7 @@ type PromptAgentSessionRequestParamsPrompt struct {
 	//
 	// example:
 	//
-	// Valid when Type is set to resource_link. Example: oss://${bucket}/${ossKey}
+	// Takes effect when Type is set to resource_link. Example value: oss://${bucket}/${ossKey}
 	Uri *string `json:"Uri,omitempty" xml:"Uri,omitempty"`
 }
 
@@ -336,7 +427,7 @@ func (s *PromptAgentSessionRequestParamsPrompt) Validate() error {
 }
 
 type PromptAgentSessionRequestParamsPromptMeta struct {
-	// Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales amount in the last 7 days", and the calling system retrieves business domain knowledge through RAG before calling the API operation to supplement the agent context without displaying it to the user, set this parameter to true.
+	// Specifies whether to hide the prompt from the user. For example, if a user asks a question in the chat dialog box, such as "Sales in the last 7 days", and the calling system retrieves some business domain knowledge through RAG before calling the API operation, this knowledge needs to be added to the agent context but not displayed to the user. In this case, you can set this value to true.
 	//
 	// example:
 	//

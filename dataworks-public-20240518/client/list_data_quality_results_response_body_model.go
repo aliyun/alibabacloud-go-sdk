@@ -708,13 +708,13 @@ type ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleCheckingC
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
-	// - \\<
+	// - \<
 	//
-	// - \\<=
+	// - \<=
 	//
 	// - !=
 	//
@@ -790,13 +790,13 @@ type ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleCheckingC
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
-	// - \\<
+	// - \<
 	//
-	// - \\<=
+	// - \<=
 	//
 	// - !=
 	//
@@ -872,13 +872,13 @@ type ListDataQualityResultsResponseBodyPagingInfoDataQualityResultsRuleCheckingC
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
-	// - \\<
+	// - \<
 	//
-	// - \\<=
+	// - \<=
 	//
 	// - !=
 	//

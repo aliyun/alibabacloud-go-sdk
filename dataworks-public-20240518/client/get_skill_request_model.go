@@ -14,7 +14,7 @@ type iGetSkillRequest interface {
 }
 
 type GetSkillRequest struct {
-	// The unique name of the Skill.
+	// The name of the skill to retrieve.
 	//
 	// This parameter is required.
 	//

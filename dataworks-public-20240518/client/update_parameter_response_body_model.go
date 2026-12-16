@@ -22,7 +22,7 @@ type UpdateParameterResponseBody struct {
 	//
 	// 6A6CBE87-9F91-1323-B680-E7A7065XXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The new version number.
+	// The version number of the parameter generated after the update. You can query this version by calling the [ListParameterVersions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameterVersions) operation.
 	//
 	// example:
 	//

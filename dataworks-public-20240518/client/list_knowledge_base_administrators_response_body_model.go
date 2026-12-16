@@ -111,13 +111,13 @@ func (s *ListKnowledgeBaseAdministratorsResponseBody) Validate() error {
 type ListKnowledgeBaseAdministratorsResponseBodyData struct {
 	// The administrators on the current page, excluding the owner.
 	KnowledgeBaseAdministrators []*ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdministrators `json:"KnowledgeBaseAdministrators,omitempty" xml:"KnowledgeBaseAdministrators,omitempty" type:"Repeated"`
-	// The maximum number of entries per page used for the current request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
+	// The maximum number of entries per page used for this request. If the input parameter is omitted, the value is 20. This is not the actual number of entries returned on the current page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The cursor for the next page. If no subsequent pages exist, null is returned.
+	// The pagination token for the next page. If no subsequent pages exist, null is returned.
 	//
 	// example:
 	//
@@ -174,13 +174,13 @@ func (s *ListKnowledgeBaseAdministratorsResponseBodyData) Validate() error {
 }
 
 type ListKnowledgeBaseAdministratorsResponseBodyDataKnowledgeBaseAdministrators struct {
-	// The creation time of the record, represented as a UNIX timestamp in milliseconds.
+	// The time when the record was created, represented as a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1790200400000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The display name of the user. This field is optional and is not used to verify the user’s identity.
+	// The display name of the user. This parameter is optional and is not used to identify the user.
 	//
 	// example:
 	//

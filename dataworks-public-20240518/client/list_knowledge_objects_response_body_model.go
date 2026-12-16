@@ -176,9 +176,9 @@ func (s *ListKnowledgeObjectsResponseBodyData) Validate() error {
 }
 
 type ListKnowledgeObjectsResponseBodyDataObjects struct {
-	// The typed content of the knowledge object. The semantic model content or document content is returned based on the Type.
+	// The typed content of the knowledge object. Returns semantic model content or document content based on the Type.
 	Content *ListKnowledgeObjectsResponseBodyDataObjectsContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// The time when the object was first created.
+	// The time when the object was first created, in Unix milliseconds.
 	//
 	// example:
 	//
@@ -192,15 +192,15 @@ type ListKnowledgeObjectsResponseBodyDataObjects struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The download items for multi-file specification YAMLs, including file names and temporary download URLs.
 	DownloadFiles []*ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles `json:"DownloadFiles,omitempty" xml:"DownloadFiles,omitempty" type:"Repeated"`
-	// The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.
+	// The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.
 	//
 	// example:
 	//
 	// https://example.invalid/short-lived-result-download
 	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
-	// Indicates whether the current caller has full content editing permissions. The value is true for OWNER and ADMIN and false for VIEWER. Authorization is checked again for write operations.
+	// Indicates whether the caller has full editing permissions for the content. The value is true for `OWNER` and `ADMIN`, and false for `VIEWER`. The service checks authorization again for write operations.
 	Editable *bool `json:"Editable,omitempty" xml:"Editable,omitempty"`
-	// The validity period of the knowledge object download URL in seconds. The current value is 300 seconds.
+	// The validity period of the download URL for the knowledge object, in seconds. The current value is 300 seconds.
 	//
 	// example:
 	//
@@ -212,19 +212,19 @@ type ListKnowledgeObjectsResponseBodyDataObjects struct {
 	//
 	// policy.md
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The knowledge base to which the object belongs.
+	// The ID of the knowledge base to which the object belongs.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The ID of the knowledge object. For semantic models, use the model ID from the semantic layer. For documents, use the stable ID from the local document table. Callers must treat the ID as opaque and must not use a retrieval ID in its place.
+	// The ID used to look up the knowledge object. For a semantic model, use the `modelId` from the semantic layer. For a document, use the stable ID generated from the local document table. Do not parse the ID or substitute an ID from a retrieval result.
 	//
 	// example:
 	//
 	// obj-001
 	KnowledgeObjectId *string `json:"KnowledgeObjectId,omitempty" xml:"KnowledgeObjectId,omitempty"`
-	// The time when the current content was last updated.
+	// The time when the current content was last updated, in Unix milliseconds.
 	//
 	// example:
 	//
@@ -236,7 +236,7 @@ type ListKnowledgeObjectsResponseBodyDataObjects struct {
 	//
 	// Sales policy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The size of the uploaded original file in bytes. This field is read-only and does not represent the length of the edited body text.
+	// The size of the original uploaded file in bytes. This field is read-only and does not represent the length of the edited text.
 	//
 	// example:
 	//
@@ -244,13 +244,13 @@ type ListKnowledgeObjectsResponseBodyDataObjects struct {
 	SizeBytes *int64 `json:"SizeBytes,omitempty" xml:"SizeBytes,omitempty"`
 	// The array of source references. Currently, an empty array is returned.
 	SourceReferences []*ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences `json:"SourceReferences,omitempty" xml:"SourceReferences,omitempty" type:"Repeated"`
-	// The knowledge object type. The current values are SEMANTIC_MODEL and DOCUMENT. More types may be added in the future.
+	// The type of the object. Current valid values are SEMANTIC_MODEL and DOCUMENT. This field is extensible in the future.
 	//
 	// example:
 	//
 	// DOCUMENT
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.
+	// The current version of the semantic model being read. Pass this value when updating content. The version can be edited in place.
 	//
 	// example:
 	//
@@ -485,17 +485,17 @@ func (s *ListKnowledgeObjectsResponseBodyDataObjectsContent) Validate() error {
 }
 
 type ListKnowledgeObjectsResponseBodyDataObjectsContentDocument struct {
-	// The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+	// The content format. This field is required when Text exists. Valid values: MARKDOWN and TEXT.
 	//
 	// example:
 	//
 	// MARKDOWN
 	ContentFormat *string `json:"ContentFormat,omitempty" xml:"ContentFormat,omitempty"`
-	// The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+	// The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
 	//
 	// example:
 	//
-	// Updated full body text
+	// Updated full text
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -530,11 +530,11 @@ func (s *ListKnowledgeObjectsResponseBodyDataObjectsContentDocument) Validate() 
 }
 
 type ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModel struct {
-	// The logical datasets included in the model. An empty array is returned if no public datasets are available.
+	// The logical datasets contained in the model. An empty array is returned if no public datasets are available.
 	Datasets []*ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelDatasets `json:"Datasets,omitempty" xml:"Datasets,omitempty" type:"Repeated"`
-	// The executable metrics in the model. An empty array is returned if no metrics are available. Metrics with only candidate formulas are not included.
+	// The executable metrics in the model. An empty array is returned if no metrics exist. Metrics with only candidate formulas are not included.
 	Metrics []*ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
-	// The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships are available. Relationships are not inferred from graph paths.
+	// The defined relationships in the model expressed by field pairs. An empty array is returned if no relationships exist. Relationships are not inferred from graph paths.
 	Relationships []*ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationships `json:"Relationships,omitempty" xml:"Relationships,omitempty" type:"Repeated"`
 }
 
@@ -611,7 +611,7 @@ type ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelDatasets str
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The metadata entity ID returned by Data Map. Clients must pass this value as is and must not concatenate it.
+	// The metadata entity ID returned by Data Map. Clients must pass this value as-is and must not concatenate it.
 	//
 	// example:
 	//
@@ -756,7 +756,7 @@ func (s *ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelDatasets
 }
 
 type ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics struct {
-	// The name of the semantic dataset to which the metric belongs. This value must be locatable in the Datasets of the current model.
+	// The name of the semantic dataset to which the metric belongs. This name must be locatable in the Datasets of the current model.
 	//
 	// example:
 	//
@@ -847,7 +847,7 @@ func (s *ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetrics)
 }
 
 type ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpression struct {
-	// The expressions of the same metric in different SQL dialects. At least one item is required. Dialects are not duplicated.
+	// The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
 	Dialects []*ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelMetricsExpressionDialects `json:"Dialects,omitempty" xml:"Dialects,omitempty" type:"Repeated"`
 }
 
@@ -933,7 +933,7 @@ type ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationship
 	//
 	// orders
 	FromDataset *string `json:"FromDataset,omitempty" xml:"FromDataset,omitempty"`
-	// The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired one by one.
+	// The equi-join key pairs for the fields at both ends of the relationship. For composite relationships, fields are paired one by one.
 	JoinKeys []*ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelationshipsJoinKeys `json:"JoinKeys,omitempty" xml:"JoinKeys,omitempty" type:"Repeated"`
 	// The user-facing name of the object. This field is editable. Renaming the object does not change the KnowledgeObjectId.
 	//
@@ -1052,7 +1052,7 @@ func (s *ListKnowledgeObjectsResponseBodyDataObjectsContentSemanticModelRelation
 }
 
 type ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles struct {
-	// The temporary download URL of the specification YAML file. The validity period is subject to ExpiresIn.
+	// The temporary download URL for the specification YAML file. The validity period is determined by ExpiresIn.
 	//
 	// example:
 	//
@@ -1097,7 +1097,7 @@ func (s *ListKnowledgeObjectsResponseBodyDataObjectsDownloadFiles) Validate() er
 }
 
 type ListKnowledgeObjectsResponseBodyDataObjectsSourceReferences struct {
-	// The source ID. This field exists only when the type is KNOWLEDGE_SOURCE. It represents the SourceId of the KnowledgeSource registered in the current knowledge base.
+	// The ID of the knowledge source registered in the current knowledge base. This field exists only when the type is KNOWLEDGE_SOURCE.
 	//
 	// example:
 	//

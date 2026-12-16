@@ -22,7 +22,7 @@ type iCreateKnowledgeBaseBuildTaskResponseBody interface {
 }
 
 type CreateKnowledgeBaseBuildTaskResponseBody struct {
-	// The business error code, which is used to determine the error type when the request fails.
+	// The business error code. You can use this code to determine the error type when the request fails.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type CreateKnowledgeBaseBuildTaskResponseBody struct {
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot issues.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -109,13 +109,13 @@ func (s *CreateKnowledgeBaseBuildTaskResponseBody) Validate() error {
 }
 
 type CreateKnowledgeBaseBuildTaskResponseBodyData struct {
-	// The language of the content for this task. This parameter is optional and is explicitly selected when the task is created.
+	// The content language selected when the task was created. This field is optional.
 	//
 	// example:
 	//
 	// zh-CN
 	ContentLocale *string `json:"ContentLocale,omitempty" xml:"ContentLocale,omitempty"`
-	// The creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type CreateKnowledgeBaseBuildTaskResponseBodyData struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The input scope specified based on the task type.
 	Input *CreateKnowledgeBaseBuildTaskResponseBodyDataInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The ID of the knowledge base to which the task belongs.
+	// The ID of the knowledge base that the task belongs to.
 	//
 	// example:
 	//
@@ -141,7 +141,7 @@ type CreateKnowledgeBaseBuildTaskResponseBodyData struct {
 	//
 	// model-001
 	LlmModel *string `json:"LlmModel,omitempty" xml:"LlmModel,omitempty"`
-	// The time when the definition was last modified.
+	// The time when the definition was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type CreateKnowledgeBaseBuildTaskResponseBodyData struct {
 	//
 	// Project space knowledge building
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the DataWorks workspace where the task runs. This is different from the build asset scope specified by Input.ProjectIds.
+	// The ID of the DataWorks workspace where the task runs. This is different from the building asset scope specified by Input.ProjectIds.
 	//
 	// example:
 	//
@@ -169,7 +169,7 @@ type CreateKnowledgeBaseBuildTaskResponseBodyData struct {
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 	// The manual or periodic trigger configuration.
 	Trigger *CreateKnowledgeBaseBuildTaskResponseBodyDataTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
-	// The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is used only for YAML imports.
+	// The task type. Valid values: PROJECT_SPACE_BUILD, SEMANTIC_GRAPH, DOCUMENT_GRAPH, DOCUMENT_SYNC, DOCUMENT_SYNC_AND_GRAPH, and SEMANTIC_MODEL. SEMANTIC_MODEL is only used for YAML import.
 	//
 	// example:
 	//
@@ -322,11 +322,11 @@ func (s *CreateKnowledgeBaseBuildTaskResponseBodyData) Validate() error {
 }
 
 type CreateKnowledgeBaseBuildTaskResponseBodyDataInput struct {
-	// The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.
+	// The Data Map entities, such as databases, schemas, and tables, selected for data asset-scoped building. The list cannot be empty and must contain unique values.
 	Entities []*CreateKnowledgeBaseBuildTaskResponseBodyDataInputEntities `json:"Entities,omitempty" xml:"Entities,omitempty" type:"Repeated"`
-	// Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
+	// The IDs of the knowledge objects. This parameter is required, cannot be empty, and must contain unique values when building from document objects in the current knowledge base. Each item is the KnowledgeObjectId of a DOCUMENT type object in the current knowledge base. This parameter cannot be mixed with SourceIds for external connector synchronization scopes.
 	KnowledgeObjectIds []*string `json:"KnowledgeObjectIds,omitempty" xml:"KnowledgeObjectIds,omitempty" type:"Repeated"`
-	// The IDs of the DataWorks workspaces selected for workspace-scoped builds. The list cannot be empty and must contain unique values.
+	// The IDs of the DataWorks workspaces selected for workspace-scoped building. The list cannot be empty and must contain unique values.
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The IDs of the registered sources in the current knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.
 	SourceIds []*string `json:"SourceIds,omitempty" xml:"SourceIds,omitempty" type:"Repeated"`
@@ -405,13 +405,13 @@ func (s *CreateKnowledgeBaseBuildTaskResponseBodyDataInput) Validate() error {
 }
 
 type CreateKnowledgeBaseBuildTaskResponseBodyDataInputEntities struct {
-	// The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.
+	// The metadata entity ID returned by Data Map. The client must pass this ID as is and must not concatenate database, schema, or table identifiers.
 	//
 	// example:
 	//
 	// maxcompute-table:::project_name:schema_name:table_name
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server verifies this value by using the Data Map identity. The presence of an enumerated value does not guarantee that all engines support it.
 	//
 	// example:
 	//
@@ -450,13 +450,13 @@ func (s *CreateKnowledgeBaseBuildTaskResponseBodyDataInputEntities) Validate() e
 }
 
 type CreateKnowledgeBaseBuildTaskResponseBodyDataRuntimeResource struct {
-	// The Builder compute specifications. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The actual valid value is returned in read operations.
+	// The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
 	//
 	// example:
 	//
 	// 4
 	Cu *int32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the DataWorks resource group used by the actual Builder nodes. The server validates that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
+	// The ID of the DataWorks resource group used by the actual Builder nodes. The server verifies that the resource group is available in the workspace corresponding to the top-level ProjectId of the task.
 	//
 	// example:
 	//
@@ -495,15 +495,15 @@ func (s *CreateKnowledgeBaseBuildTaskResponseBodyDataRuntimeResource) Validate()
 }
 
 type CreateKnowledgeBaseBuildTaskResponseBodyDataTrigger struct {
-	// The DataWorks scheduling cron expression. This parameter is provided only when the mode is set to PERIODIC.
+	// The cron expression for DataWorks scheduling. This parameter is only provided when the trigger mode is PERIODIC.
 	//
 	// example:
 	//
 	// 0 0 2 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// Specifies whether to enable or disable automatic periodic triggering. This parameter is provided only when the mode is set to PERIODIC and does not indicate the instance status.
+	// Specifies whether to enable or disable automatic periodic triggering. This parameter is only provided when the trigger mode is PERIODIC and does not indicate the instance status.
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+	// The trigger mode. Valid values: `MANUAL` and `PERIODIC`. Manual tasks do not create instances automatically.
 	//
 	// example:
 	//

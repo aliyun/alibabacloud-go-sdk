@@ -24,19 +24,13 @@ type iCreateBusinessResponseBody interface {
 }
 
 type CreateBusinessResponseBody struct {
-	// The ID of the business process.
+	// The ID of the workflow.
 	//
 	// example:
 	//
 	// 100001
 	BusinessId *int64 `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The error code. Description:
-	//
-	// - If the request was successful, this parameter is not returned.
-	//
-	// - If the request failed, this parameter is returned.
-	//
-	// For more information, see the error codes in this topic.
+	// The error code. The `ErrorCode` field is returned only when the request fails. For details, see the error code list for this operation.
 	//
 	// example:
 	//
@@ -54,17 +48,17 @@ type CreateBusinessResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The unique ID of the request. You can use this ID to troubleshoot issues.
+	// The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Specifies whether the call was successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The call was successful.
 	//
-	// - false: The request failed.
+	// - false: The call failed.
 	//
 	// example:
 	//

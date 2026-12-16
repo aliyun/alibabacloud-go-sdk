@@ -50,17 +50,17 @@ type CreateFileResponseBody struct {
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
 	// The unique ID of the request.
 	//
-	// You can use this ID to troubleshoot issues when an error occurs.
+	// You can use this ID to troubleshoot issues if an error occurs.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call is successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: The call is successful.
+	// - true: The call was successful.
 	//
-	// - false: The call fails.
+	// - false: The call failed.
 	//
 	// example:
 	//

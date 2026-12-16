@@ -19,6 +19,8 @@ type iUpdateAgentShrinkRequest interface {
 	GetExpectedVersion() *int32
 	SetExpertSuitesShrink(v string) *UpdateAgentShrinkRequest
 	GetExpertSuitesShrink() *string
+	SetInitialConfigOptionsShrink(v string) *UpdateAgentShrinkRequest
+	GetInitialConfigOptionsShrink() *string
 	SetMetadataShrink(v string) *UpdateAgentShrinkRequest
 	GetMetadataShrink() *string
 	SetModelShrink(v string) *UpdateAgentShrinkRequest
@@ -40,7 +42,7 @@ type iUpdateAgentShrinkRequest interface {
 }
 
 type UpdateAgentShrinkRequest struct {
-	// The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.
+	// The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
 	//
 	// example:
 	//
@@ -58,19 +60,21 @@ type UpdateAgentShrinkRequest struct {
 	//
 	// My Assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
+	// The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
 	//
 	// example:
 	//
 	// 2
 	ExpectedVersion *int32 `json:"ExpectedVersion,omitempty" xml:"ExpectedVersion,omitempty"`
-	// The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
+	// The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
 	//
 	// example:
 	//
 	// [{"SuiteId":"suite_example","Version":3}]
 	ExpertSuitesShrink *string `json:"ExpertSuites,omitempty" xml:"ExpertSuites,omitempty"`
-	// The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.
+	// Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.
+	InitialConfigOptionsShrink *string `json:"InitialConfigOptions,omitempty" xml:"InitialConfigOptions,omitempty"`
+	// The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.
 	//
 	// example:
 	//
@@ -94,13 +98,19 @@ type UpdateAgentShrinkRequest struct {
 	//
 	// my-agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.
+	// Specifies whether to publish the agent immediately after the update. Valid values:
+	//
+	// - true: Saves a new draft version and then requests publication.
+	//
+	// - false or omitted: Saves only the definition.
+	//
+	// Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.
 	//
 	// example:
 	//
 	// false
 	PublishImmediately *bool `json:"PublishImmediately,omitempty" xml:"PublishImmediately,omitempty"`
-	// The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
+	// The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
 	//
 	// example:
 	//
@@ -112,19 +122,19 @@ type UpdateAgentShrinkRequest struct {
 	//
 	// You are an excellent ETL engineer
 	SystemPrompt *string `json:"SystemPrompt,omitempty" xml:"SystemPrompt,omitempty"`
-	// The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
+	// The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
 	//
 	// example:
 	//
 	// [{"Kind":"MCP_TOOLSET","McpServerName":"mcp-a","McpItems":["only-this-tool"]}]
 	ToolsShrink *string `json:"Tools,omitempty" xml:"Tools,omitempty"`
-	// The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.
+	// The visibility level.<br>Valid values:<br>- `TENANT`: Visible within the account.<br>- `PROJECT`: Visible to specified projects.<br>- `USER`: Visible to specified users.
 	//
 	// example:
 	//
 	// TENANT
 	Visibility *string `json:"Visibility,omitempty" xml:"Visibility,omitempty"`
-	// The visibility scope. The corresponding field is used based on the Visibility value.
+	// The visibility scope. The applicable fields depend on the Visibility value.
 	VisibilityScopeShrink *string `json:"VisibilityScope,omitempty" xml:"VisibilityScope,omitempty"`
 }
 
@@ -154,6 +164,10 @@ func (s *UpdateAgentShrinkRequest) GetExpectedVersion() *int32 {
 
 func (s *UpdateAgentShrinkRequest) GetExpertSuitesShrink() *string {
 	return s.ExpertSuitesShrink
+}
+
+func (s *UpdateAgentShrinkRequest) GetInitialConfigOptionsShrink() *string {
+	return s.InitialConfigOptionsShrink
 }
 
 func (s *UpdateAgentShrinkRequest) GetMetadataShrink() *string {
@@ -214,6 +228,11 @@ func (s *UpdateAgentShrinkRequest) SetExpectedVersion(v int32) *UpdateAgentShrin
 
 func (s *UpdateAgentShrinkRequest) SetExpertSuitesShrink(v string) *UpdateAgentShrinkRequest {
 	s.ExpertSuitesShrink = &v
+	return s
+}
+
+func (s *UpdateAgentShrinkRequest) SetInitialConfigOptionsShrink(v string) *UpdateAgentShrinkRequest {
+	s.InitialConfigOptionsShrink = &v
 	return s
 }
 

@@ -68,7 +68,7 @@ type GetProjectMemberResponseBodyProjectMember struct {
 	//
 	// 88757
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of workspace roles assigned to the workspace member.
+	// The list of workspace roles granted to the workspace member.
 	Roles []*GetProjectMemberResponseBodyProjectMemberRoles `json:"Roles,omitempty" xml:"Roles,omitempty" type:"Repeated"`
 	// The status of the workspace member. Valid values:
 	//
@@ -80,7 +80,7 @@ type GetProjectMemberResponseBodyProjectMember struct {
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the DataWorks account.
+	// The DataWorks account ID.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ func (s *GetProjectMemberResponseBodyProjectMember) Validate() error {
 }
 
 type GetProjectMemberResponseBodyProjectMemberRoles struct {
-	// The code of the workspace role. Built-in workspace roles in DataWorks:
+	// The code of the workspace role. The following built-in workspace roles are provided in DataWorks:
 	//
 	// - role_project_admin: workspace administrator
 	//
@@ -195,7 +195,7 @@ type GetProjectMemberResponseBodyProjectMemberRoles struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type of the workspace role. Valid values:
 	//
-	// - UserCustom: custom role
+	// - UserCustom: user-defined role
 	//
 	// - System: system role
 	//

@@ -20,13 +20,13 @@ type iUpdateParameterShrinkRequest interface {
 }
 
 type UpdateParameterShrinkRequest struct {
-	// The parameter description.
+	// The description.
 	//
 	// example:
 	//
-	// This is a test parameter.
+	// This is a test parameter
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The parameter ID.
+	// The ID of the parameter to be updated. You can obtain the ID from the `PagingInfo.Parameters[].Id` field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
 	//
 	// This parameter is required.
 	//
@@ -34,13 +34,13 @@ type UpdateParameterShrinkRequest struct {
 	//
 	// 12345
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The owner\\"s account ID.
+	// The account ID of the owner.
 	//
 	// example:
 	//
 	// 123456789
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The parameter value configuration. This parameter is required for the production environment. If you specify the same environment multiple times, only the first configuration is used.
+	// The property configurations of the parameter values to be updated. You can omit this parameter if you only update the owner or description. If you specify `Prod`, the value cannot be empty. If the same environment is specified multiple times, the last item is used.
 	PropertiesShrink *string `json:"Properties,omitempty" xml:"Properties,omitempty"`
 }
 

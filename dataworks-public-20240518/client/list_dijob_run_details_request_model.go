@@ -28,7 +28,7 @@ type iListDIJobRunDetailsRequest interface {
 }
 
 type ListDIJobRunDetailsRequest struct {
-	// The ID of the synchronization task.
+	// The ID of the data integration task. To obtain the ID, call the [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) operation by using a workspace ID (`ProjectId`) and obtain the ID from the `PagingInfo.DIJobs[].Id` parameter in the response. If you want to find the workspace from a general resource group, call the [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) operation to obtain the resource group ID, and then call the [ListResourceGroupAssociateProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroupAssociateProjects) operation by using the resource group ID to obtain the associated workspace ID from the `ProjectIdList` parameter.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type ListDIJobRunDetailsRequest struct {
 	//
 	// 11265
 	DIJobId *int64 `json:"DIJobId,omitempty" xml:"DIJobId,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
 	// 1234
 	InstanceId *int64 `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The page number.
+	// The page number of the requested data.
 	//
 	// example:
 	//
@@ -54,25 +54,25 @@ type ListDIJobRunDetailsRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the source.
+	// The name of the source data source used for filtering.
 	//
 	// example:
 	//
 	// ds_name
 	SourceDataSourceName *string `json:"SourceDataSourceName,omitempty" xml:"SourceDataSourceName,omitempty"`
-	// The name of the database in the source.
+	// The name of the source database used for filtering.
 	//
 	// example:
 	//
 	// db_name
 	SourceDatabaseName *string `json:"SourceDatabaseName,omitempty" xml:"SourceDatabaseName,omitempty"`
-	// The name of the schema of the source.
+	// The name of the source schema used for filtering.
 	//
 	// example:
 	//
 	// schema_name
 	SourceSchemaName *string `json:"SourceSchemaName,omitempty" xml:"SourceSchemaName,omitempty"`
-	// The name of the table in the source.
+	// The name of the source table used for filtering.
 	//
 	// example:
 	//

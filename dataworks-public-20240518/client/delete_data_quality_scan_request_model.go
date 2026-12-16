@@ -16,13 +16,15 @@ type iDeleteDataQualityScanRequest interface {
 }
 
 type DeleteDataQualityScanRequest struct {
+	// Deprecated
+	//
 	// The deprecated parameter. No configuration is required.
 	//
 	// example:
 	//
 	// null
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the data quality monitor.
+	// The ID of the data quality monitoring.
 	//
 	// example:
 	//

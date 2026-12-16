@@ -24,13 +24,13 @@ type iUpdateSecurityStrategyShrinkRequest interface {
 }
 
 type UpdateSecurityStrategyShrinkRequest struct {
-	// A client token to ensure request idempotence.
+	// The idempotence parameter. Used to prevent duplicate operations caused by multiple calls.
 	//
 	// example:
 	//
 	// 1AFAE64E-D1BE-432B-A9*****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The policy content, which is constrained by the `SecurityStrategySchema`.
+	// The policy content. The content is constrained by SecurityStrategySchema.
 	//
 	// This parameter is required.
 	ContentShrink *string `json:"Content,omitempty" xml:"Content,omitempty"`
@@ -38,7 +38,7 @@ type UpdateSecurityStrategyShrinkRequest struct {
 	//
 	// example:
 	//
-	// Controls the security behavior of query results in the Data Analysis module
+	// Controls the security behavior of query results in the DataAnalysis module
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// **The policy ID.**
 	//
@@ -52,9 +52,9 @@ type UpdateSecurityStrategyShrinkRequest struct {
 	//
 	// example:
 	//
-	// Default data analysis policy
+	// Default DataAnalysis policy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// **A list of associated workspace IDs.**
+	// **The list of associated workspace IDs.**
 	WorkspacesShrink *string `json:"Workspaces,omitempty" xml:"Workspaces,omitempty"`
 }
 

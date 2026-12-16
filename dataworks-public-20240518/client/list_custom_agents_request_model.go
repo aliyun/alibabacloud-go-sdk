@@ -39,10 +39,6 @@ type ListCustomAgentsRequest struct {
 	// analysis
 	Q *string `json:"Q,omitempty" xml:"Q,omitempty"`
 	// The visibility levels used to filter results. You can specify multiple values.
-	//
-	// example:
-	//
-	// -
 	Visibility []*string `json:"Visibility,omitempty" xml:"Visibility,omitempty" type:"Repeated"`
 }
 

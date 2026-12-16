@@ -18,7 +18,7 @@ type iListWorkflowsResponseBody interface {
 type ListWorkflowsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListWorkflowsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ func (s *ListWorkflowsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListWorkflowsResponseBodyPagingInfoWorkflows struct {
-	// The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+	// The client unique code of the workflow. This code is used to implement asynchronous processing and idempotence. If you do not specify this code when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this code when updating or deleting a resource, it must match the client unique code used during creation.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type ListWorkflowsResponseBodyPagingInfoWorkflows struct {
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The task tags.
+	// The node tags.
 	Tags []*ListWorkflowsResponseBodyPagingInfoWorkflowsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The trigger method.
 	Trigger *ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
@@ -434,13 +434,13 @@ type ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger struct {
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
 	// The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
 	//
-	// The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. This example does not include a time zone identifier.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+	// The running mode of the workflow when it is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
 	//
 	// - Pause: Paused.
 	//
@@ -452,9 +452,9 @@ type ListWorkflowsResponseBodyPagingInfoWorkflowsTrigger struct {
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
+	// The time when the periodic trigger becomes active. This field applies only when `Type` is set to `Scheduler`.
 	//
-	// The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+	// Use the format `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example contains no time zone identifier.
 	//
 	// example:
 	//

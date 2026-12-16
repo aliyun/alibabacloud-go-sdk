@@ -16,7 +16,7 @@ type iListMcpServersResponseBody interface {
 }
 
 type ListMcpServersResponseBody struct {
-	// The paging information.
+	// The pagination information.
 	PagingInfo *ListMcpServersResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,21 +62,21 @@ func (s *ListMcpServersResponseBody) Validate() error {
 }
 
 type ListMcpServersResponseBodyPagingInfo struct {
-	// The maximum number of results returned on the current page.****
+	// **The maximum number of entries returned in this response.**
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A list of MCP Server objects.
+	// The list of MCP servers.
 	McpServers []*ListMcpServersResponseBodyPagingInfoMcpServers `json:"McpServers,omitempty" xml:"McpServers,omitempty" type:"Repeated"`
-	// The token for the next page of results. A null value indicates that all results have been returned.****
+	// **The token for the next page. An empty value indicates that the last page has been reached.**
 	//
 	// example:
 	//
 	// 2
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The total count of entries that match the filter criteria.
+	// The total number of entries that meet the filter conditions.
 	//
 	// example:
 	//
@@ -142,15 +142,15 @@ func (s *ListMcpServersResponseBodyPagingInfo) Validate() error {
 }
 
 type ListMcpServersResponseBodyPagingInfoMcpServers struct {
-	// The connection configuration of the MCP Server.
+	// The connection configuration of the MCP server.
 	Config *ListMcpServersResponseBodyPagingInfoMcpServersConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The creator ID.
+	// The ID of the creator.
 	//
 	// example:
 	//
 	// 805298765622151
 	CreatorId *string `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
-	// The creation time, as a millisecond timestamp.****
+	// **The creation time (UNIX timestamp in milliseconds).**
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -158,7 +158,7 @@ type ListMcpServersResponseBodyPagingInfoMcpServers struct {
 	//
 	// 1780555634000
 	GmtCreateTime *string `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The last modified time, as a millisecond timestamp.****
+	// **The last modification time (UNIX timestamp in milliseconds).**
 	//
 	// Use the UTC time format: yyyy-MM-ddTHH:mmZ
 	//
@@ -166,19 +166,19 @@ type ListMcpServersResponseBodyPagingInfoMcpServers struct {
 	//
 	// 1780555634000
 	GmtModifiedTime *string `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
-	// The ID of the user who last modified the server.
+	// The ID of the last modifier.
 	//
 	// example:
 	//
 	// 123456
 	ModifierId *string `json:"ModifierId,omitempty" xml:"ModifierId,omitempty"`
-	// The name of the MCP Server.
+	// The name of the MCP server.
 	//
 	// example:
 	//
 	// my-mcp-server
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The visibility level.****
+	// **The visibility level.**
 	//
 	// example:
 	//
@@ -267,7 +267,7 @@ func (s *ListMcpServersResponseBodyPagingInfoMcpServers) Validate() error {
 }
 
 type ListMcpServersResponseBodyPagingInfoMcpServersConfig struct {
-	// The custom headers.
+	// The custom request headers.
 	//
 	// example:
 	//
@@ -279,7 +279,7 @@ type ListMcpServersResponseBodyPagingInfoMcpServersConfig struct {
 	//
 	// SSE
 	Transport *string `json:"Transport,omitempty" xml:"Transport,omitempty"`
-	// The service address of the MCP Server.
+	// The service URL of the MCP server.
 	//
 	// example:
 	//

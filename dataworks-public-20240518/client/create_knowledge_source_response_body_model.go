@@ -22,13 +22,13 @@ type iCreateKnowledgeSourceResponseBody interface {
 }
 
 type CreateKnowledgeSourceResponseBody struct {
-	// The business error code. It is used to determine the error type when the request fails.
+	// The business error code. You can use this code to determine the error type when a request fails.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data returned upon success.
+	// The business data returned when the request succeeds.
 	Data *CreateKnowledgeSourceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message returned when the request fails.
 	//
@@ -36,7 +36,7 @@ type CreateKnowledgeSourceResponseBody struct {
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot issues.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type CreateKnowledgeSourceResponseBodyData struct {
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
 	// This field is present only when Type is DATA_SOURCE.
 	DataSource *CreateKnowledgeSourceResponseBodyDataDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The description of the source’s purpose. This field is optional.
+	// The description of the purpose. This field is optional.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type CreateKnowledgeSourceResponseBodyData struct {
 	//
 	// 1790200300000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The name used to identify the source.
+	// The name used by users to identify the source.
 	//
 	// example:
 	//
@@ -157,7 +157,7 @@ type CreateKnowledgeSourceResponseBodyData struct {
 	//
 	// src-001
 	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
-	// The type of the source. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
+	// The source type. Valid values: PROJECT (workspace), DATA_SOURCE (DataWorks data source), and DOCUMENT (external document source).
 	//
 	// example:
 	//
@@ -322,7 +322,7 @@ func (s *CreateKnowledgeSourceResponseBodyDataDataSource) Validate() error {
 }
 
 type CreateKnowledgeSourceResponseBodyDataDocument struct {
-	// The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
+	// The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
 	//
 	// example:
 	//
@@ -449,7 +449,7 @@ type CreateKnowledgeSourceResponseBodyDataDocumentDingTalk struct {
 	//
 	// app-001
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 }
 
@@ -490,7 +490,7 @@ type CreateKnowledgeSourceResponseBodyDataDocumentFeishu struct {
 	//
 	// app-001
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 }
 
@@ -531,7 +531,7 @@ type CreateKnowledgeSourceResponseBodyDataDocumentLark struct {
 	//
 	// app-001
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 }
 
@@ -702,7 +702,7 @@ type CreateKnowledgeSourceResponseBodyDataDocumentYuqueTeams struct {
 	//
 	// https://www.yuque.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 	// The team ID verified by the server.
 	//

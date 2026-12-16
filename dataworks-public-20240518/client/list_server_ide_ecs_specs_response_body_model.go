@@ -22,7 +22,7 @@ type iListServerIdeEcsSpecsResponseBody interface {
 type ListServerIdeEcsSpecsResponseBody struct {
 	// The list of available ECS instance types for personal development environments.
 	EcsSpecs []*ListServerIdeEcsSpecsResponseBodyEcsSpecs `json:"EcsSpecs,omitempty" xml:"EcsSpecs,omitempty" type:"Repeated"`
-	// The maximum number of records returned in this response.
+	// The maximum number of records returned in the response.
 	//
 	// example:
 	//
@@ -102,9 +102,9 @@ func (s *ListServerIdeEcsSpecsResponseBody) Validate() error {
 type ListServerIdeEcsSpecsResponseBodyEcsSpecs struct {
 	// The accelerator type. Valid values:
 	//
-	// - CPU: uses only CPU.
+	// - CPU: Uses only CPUs.
 	//
-	// - GPU: uses GPU acceleration.
+	// - GPU: Uses GPU acceleration.
 	//
 	// example:
 	//
@@ -116,13 +116,13 @@ type ListServerIdeEcsSpecsResponseBodyEcsSpecs struct {
 	//
 	// 4
 	Cpu *int64 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// The number of compute units (CUs) consumed by this instance type.
+	// The number of compute units (CUs) occupied by the instance type.
 	//
 	// example:
 	//
 	// 10
 	Cu *float32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The number of GPU cards.
+	// The number of GPUs.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type ListServerIdeEcsSpecsResponseBodyEcsSpecs struct {
 	//
 	// ecs.g6.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Indicates whether the instance type is available.
+	// Indicates whether the current instance type is available.
 	IsAvailable *bool `json:"IsAvailable,omitempty" xml:"IsAvailable,omitempty"`
 	// The memory size, in GB.
 	//

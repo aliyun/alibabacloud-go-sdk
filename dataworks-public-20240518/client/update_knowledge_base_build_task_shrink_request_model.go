@@ -44,9 +44,9 @@ type UpdateKnowledgeBaseBuildTaskShrinkRequest struct {
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The input configuration that completely replaces the original input.
+	// The new input configuration that completely replaces the original input.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The associated knowledge base.
+	// The ID of the knowledge base that the task belongs to.
 	//
 	// This parameter is required.
 	//
@@ -60,11 +60,11 @@ type UpdateKnowledgeBaseBuildTaskShrinkRequest struct {
 	//
 	// AUTO
 	LlmModel *string `json:"LlmModel,omitempty" xml:"LlmModel,omitempty"`
-	// The new task name.
+	// The new name of the task.
 	//
 	// example:
 	//
-	// Sales Project Knowledge Building
+	// Sales Project Knowledge Build
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The workspace used for future runs.
 	//
@@ -82,7 +82,7 @@ type UpdateKnowledgeBaseBuildTaskShrinkRequest struct {
 	//
 	// 10001
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The trigger configuration that completely replaces the original trigger.
+	// The new trigger configuration that completely replaces the original trigger.
 	TriggerShrink *string `json:"Trigger,omitempty" xml:"Trigger,omitempty"`
 }
 

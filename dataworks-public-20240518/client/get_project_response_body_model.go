@@ -16,9 +16,9 @@ type iGetProjectResponseBody interface {
 }
 
 type GetProjectResponseBody struct {
-	// The details of the workspace.
+	// The workspace details.
 	Project *GetProjectResponseBodyProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
-	// The request ID, which is used to locate logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -70,15 +70,15 @@ type GetProjectResponseBodyProject struct {
 	AliyunResourceGroupId *string `json:"AliyunResourceGroupId,omitempty" xml:"AliyunResourceGroupId,omitempty"`
 	// The tags.
 	AliyunResourceTags []*GetProjectResponseBodyProjectAliyunResourceTags `json:"AliyunResourceTags,omitempty" xml:"AliyunResourceTags,omitempty" type:"Repeated"`
-	// The description of the workspace.
+	// The workspace description.
 	//
 	// example:
 	//
 	// Financial analysis group project data development
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the development environment is enabled. Valid values:
+	// Specifies whether the development environment is enabled. Valid values:
 	//
-	// - true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.
+	// - true: The development environment is enabled for the workspace. This supports isolation between the development and production environments.
 	//
 	// - false: Only the production environment is used.
 	//
@@ -86,7 +86,7 @@ type GetProjectResponseBodyProject struct {
 	//
 	// true
 	DevEnvironmentEnabled *bool `json:"DevEnvironmentEnabled,omitempty" xml:"DevEnvironmentEnabled,omitempty"`
-	// Indicates whether the development role is disabled. Valid values:
+	// Specifies whether the development role is disabled. Valid values:
 	//
 	// - false: The development role is enabled.
 	//
@@ -106,7 +106,7 @@ type GetProjectResponseBodyProject struct {
 	//
 	// example:
 	//
-	// 28477242
+	// 123456
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The workspace name.
 	//
@@ -120,9 +120,9 @@ type GetProjectResponseBodyProject struct {
 	//
 	// 207947397706614299
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// Indicates whether PAI task scheduling is enabled. Valid values:
+	// Specifies whether Machine Learning Platform for AI (PAI) task scheduling is enabled. Valid values:
 	//
-	// - true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.
+	// - true: PAI task scheduling is enabled. You can create PAI nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.
 	//
 	// - false: PAI task scheduling is disabled.
 	//
@@ -136,19 +136,19 @@ type GetProjectResponseBodyProject struct {
 	//
 	// - Initializing: The workspace is being initialized.
 	//
-	// - InitFailed: The workspace failed to be initialized.
+	// - InitFailed: The workspace initialization failed.
 	//
 	// - Forbidden: The workspace is manually disabled.
 	//
 	// - Deleting: The workspace is being deleted.
 	//
-	// - DeleteFailed: The workspace failed to be deleted.
+	// - DeleteFailed: The workspace deletion failed.
 	//
-	// - Frozen: The workspace is frozen due to overdue payment.
+	// - Frozen: The workspace is frozen due to an overdue payment.
 	//
 	// - Updating: The workspace is being updated.
 	//
-	// - UpdateFailed: The workspace failed to be updated.
+	// - UpdateFailed: The workspace update failed.
 	//
 	// example:
 	//

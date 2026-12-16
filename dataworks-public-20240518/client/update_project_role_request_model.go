@@ -20,13 +20,13 @@ type iUpdateProjectRoleRequest interface {
 }
 
 type UpdateProjectRoleRequest struct {
-	// A reserved field.
+	// Reserved field.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The unique identifier of the custom role.
+	// The identifier of the custom role in the target workspace. You can call the [ListProjectRoles](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectRoles) operation and obtain the value from `PagingInfo.ProjectRoles[].Code`.
 	//
 	// This parameter is required.
 	//
@@ -34,16 +34,13 @@ type UpdateProjectRoleRequest struct {
 	//
 	// base_role_xx
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The list of DataWorks module permissions.
+	// The list of DataWorks module permissions to update. For each item, specify the module identifier `ModuleId` and the permission type `PermissionType`.
 	//
 	// This parameter is required.
 	ModulePermissions []*UpdateProjectRoleRequestModulePermissions `json:"ModulePermissions,omitempty" xml:"ModulePermissions,omitempty" type:"Repeated"`
-	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the Workspace Management page to obtain the ID.
+	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the workspace management page to obtain the ID.
 	//
-	//
-	//
-	//
-	// This parameter specifies the DataWorks workspace for this API invocation.
+	// This parameter specifies the DataWorks workspace used for this API call.
 	//
 	// This parameter is required.
 	//
@@ -111,18 +108,15 @@ func (s *UpdateProjectRoleRequest) Validate() error {
 }
 
 type UpdateProjectRoleRequestModulePermissions struct {
-	// The DataWorks module ID. Valid values:
-	//
-	//
-	//
+	// The DataWorks module IDs are as follows:
 	//
 	// - 2: HoloStudio
 	//
 	// - 3: StreamStudio
 	//
-	// - 4: Deploy Management
+	// - 4: Deployment
 	//
-	// - 6: Data Protection Umbrella
+	// - 6: Data Security Guard
 	//
 	// - 7: Data Map
 	//
@@ -132,7 +126,7 @@ type UpdateProjectRoleRequestModulePermissions struct {
 	//
 	// - 10: Data Modeling (DataBlau DDM)
 	//
-	// - 11: Data Studio
+	// - 11: DataStudio
 	//
 	// - 12: Data Quality
 	//

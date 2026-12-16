@@ -466,11 +466,11 @@ func (s *GetProcessDefinitionResponseBodyProcessDefinitionNotificationServices) 
 }
 
 type GetProcessDefinitionResponseBodyProcessDefinitionRuleConditions struct {
-	// The conditional expression in the `((#type==\\"typeValue\\"))` format, such as `((#odpsProject==\\"PX_BEIJING_TEST\\"))`.
+	// The conditional expression in the `((#type==\"typeValue\"))` format, such as `((#odpsProject==\"PX_BEIJING_TEST\"))`.
 	//
 	// example:
 	//
-	// ((#odpsProject==\\"PX_BEIJING_TEST\\"))
+	// ((#odpsProject==\"PX_BEIJING_TEST\"))
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The effective stage of the rule. Valid values:
 	//

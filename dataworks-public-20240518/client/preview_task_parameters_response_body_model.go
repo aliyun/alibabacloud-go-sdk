@@ -84,7 +84,7 @@ type PreviewTaskParametersResponseBodyItems struct {
 	//
 	// para1=20261020 para2=00
 	Parameters *string `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
-	// Specifies whether the scheduling parameters for the cycle are parsed successfully. Valid values:
+	// Indicates whether the scheduling parameters for the cycle are parsed successfully. Valid values:
 	//
 	// - true: The parsing is successful.
 	//

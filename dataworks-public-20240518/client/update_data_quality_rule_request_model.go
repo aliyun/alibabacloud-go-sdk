@@ -364,13 +364,13 @@ type UpdateDataQualityRuleRequestCheckingConfigThresholdsCritical struct {
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
-	// - \\<
+	// - \<
 	//
-	// - \\<=
+	// - \<=
 	//
 	// - !=
 	//
@@ -444,9 +444,9 @@ type UpdateDataQualityRuleRequestCheckingConfigThresholdsExpected struct {
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
 	// - <
 	//
@@ -524,13 +524,13 @@ type UpdateDataQualityRuleRequestCheckingConfigThresholdsWarned struct {
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
-	// - \\<
+	// - \<
 	//
-	// - \\<=
+	// - \<=
 	//
 	// - !=
 	//

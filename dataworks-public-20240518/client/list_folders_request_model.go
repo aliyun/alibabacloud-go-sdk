@@ -22,7 +22,7 @@ type iListFoldersRequest interface {
 }
 
 type ListFoldersRequest struct {
-	// The page number for pagination.
+	// The number of the page to return.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type ListFoldersRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Default value: 10. Maximum value: 100.
+	// The number of entries to return on each page. Default value: 10. Maximum value: 100.
 	//
 	// This parameter is required.
 	//
@@ -46,17 +46,13 @@ type ListFoldersRequest struct {
 	//
 	// Business_process/my_first_business_process/MaxCompute
 	ParentFolderPath *string `json:"ParentFolderPath,omitempty" xml:"ParentFolderPath,omitempty"`
-	// The ID of the DataWorks workspace.
-	//
-	// You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or ProjectIdentifier to determine the DataWorks workspace for this API call.
+	// The ID of the DataWorks workspace. You can obtain the ID from the workspace configuration in the DataWorks console. You must specify at least `ProjectId` or `ProjectIdentifier` when you call this operation. If both are specified, `ProjectId` takes precedence.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The name of the DataWorks workspace.
-	//
-	// You can log on to the DataWorks console and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or ProjectId to determine the DataWorks workspace for this API call.
+	// The name of the DataWorks workspace. You can obtain the name from the workspace configuration in the DataWorks console. If `ProjectId` is not specified, you must specify `ProjectIdentifier`. The system searches for the workspace by name.
 	//
 	// example:
 	//

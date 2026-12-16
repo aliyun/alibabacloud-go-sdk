@@ -16,7 +16,7 @@ type iUpdateServerIdeInstanceResponseBody interface {
 }
 
 type UpdateServerIdeInstanceResponseBody struct {
-	// The personal development environment instance ID.
+	// The ID of the personal development environment instance.
 	//
 	// example:
 	//

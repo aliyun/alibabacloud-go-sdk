@@ -20,29 +20,25 @@ type iUpdateIDEEventResultRequest interface {
 }
 
 type UpdateIDEEventResultRequest struct {
-	// The check status of the extension for this extension point event. Valid values:
+	// The check status of the extension for the current extension point event. Valid values:
 	//
-	// - OK: The extension check for this extension point event passed.
+	// - OK: The extension passes the check for the current extension point event.
 	//
-	// - FAIL: The extension check for this extension point event failed. View and resolve the error promptly to avoid affecting the normal execution of subsequent programs.
+	// - FAIL: The extension fails the check for the current extension point event. You must view and handle the error promptly to avoid affecting the normal execution of subsequent programs.
 	//
-	// - WARN: The extension check for this extension point event passed, but warnings exist.
+	// - WARN: The extension passes the check for the current extension point event, but a warning is generated.
 	//
 	// example:
 	//
 	// OK
 	CheckResult *string `json:"CheckResult,omitempty" xml:"CheckResult,omitempty"`
-	// The summary of the check performed by the extension on this extension point event.
-	//
-	// This information is displayed on your current development page. If the check has warnings or fails, you can use this summary to quickly identify the cause.
+	// The summary information of the check performed by the extension on the current extension point event. This information is displayed on your current development page. When a warning is generated or the check fails, you can use this summary information to quickly locate the cause.
 	//
 	// example:
 	//
 	// Succeeded
 	CheckResultTip *string `json:"CheckResultTip,omitempty" xml:"CheckResultTip,omitempty"`
-	// The unique identifier of the extension.
-	//
-	// You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and view the identifier on the Extensions tab of the Open Platform page.
+	// The unique identifier of the extension. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Extensions tab of the Open Platform to view the identifier.
 	//
 	// example:
 	//
@@ -50,8 +46,7 @@ type UpdateIDEEventResultRequest struct {
 	ExtensionCode *string `json:"ExtensionCode,omitempty" xml:"ExtensionCode,omitempty"`
 	// The message ID of the DataWorks open message. After an extension point event is triggered, you can obtain the message ID from the received event message.
 	//
-	//
-	// <props="china">For more information about the message format, see [Message format](https://help.aliyun.com/document_detail/215367.html).
+	// <props="china">For the message format, refer to [Message format](https://help.aliyun.com/document_detail/215367.html).
 	//
 	// example:
 	//

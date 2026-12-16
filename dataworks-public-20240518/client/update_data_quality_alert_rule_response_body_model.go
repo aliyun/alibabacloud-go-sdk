@@ -16,7 +16,7 @@ type iUpdateDataQualityAlertRuleResponseBody interface {
 }
 
 type UpdateDataQualityAlertRuleResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

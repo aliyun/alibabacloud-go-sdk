@@ -18,7 +18,7 @@ type iGetKnowledgeObjectRequest interface {
 }
 
 type GetKnowledgeObjectRequest struct {
-	// The ID of the knowledge base.
+	// The knowledge base ID.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type GetKnowledgeObjectRequest struct {
 	//
 	// obj-001
 	KnowledgeObjectId *string `json:"KnowledgeObjectId,omitempty" xml:"KnowledgeObjectId,omitempty"`
-	// Applies only to semantic models. Specifies the version to read. If omitted, the operation returns the published version if available, or the latest version otherwise.
+	// The version to retrieve. This field is supported only for semantic models. If omitted, the service returns the published version if one exists, or the latest version otherwise.
 	//
 	// example:
 	//

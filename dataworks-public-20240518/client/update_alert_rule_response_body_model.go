@@ -16,13 +16,13 @@ type iUpdateAlertRuleResponseBody interface {
 }
 
 type UpdateAlertRuleResponseBody struct {
-	// The request ID.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// D85FEE2B-6174-5817-AF9E-FDD02FEDA5BC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the alert rule is updated.
 	//
 	// example:
 	//

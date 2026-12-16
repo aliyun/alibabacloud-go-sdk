@@ -24,7 +24,7 @@ type iExecuteAdhocWorkflowInstanceRequest interface {
 }
 
 type ExecuteAdhocWorkflowInstanceRequest struct {
-  // The business date. The value is a timestamp.
+  // The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
   // 
   // example:
   // 
@@ -32,9 +32,9 @@ type ExecuteAdhocWorkflowInstanceRequest struct {
   BizDate *int64 `json:"BizDate,omitempty" xml:"BizDate,omitempty"`
   // The project environment. Valid values:
   // 
-  // - Prod: production.
+  // - Prod: Production.
   // 
-  // - Dev: development.
+  // - Dev: Development.
   // 
   // example:
   // 
@@ -56,7 +56,7 @@ type ExecuteAdhocWorkflowInstanceRequest struct {
   // 
   // 1000
   Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-  // The project ID.
+  // The ID of the DataWorks workspace.
   // 
   // This parameter is required.
   // 
@@ -146,7 +146,7 @@ func (s *ExecuteAdhocWorkflowInstanceRequest) Validate() error {
 }
 
 type ExecuteAdhocWorkflowInstanceRequestTasks struct {
-  // The client unique code of the task, which uniquely identifies the task.
+  // The unique identifier specified by the client for the task. The `ClientUniqueCode` of each task must be unique within the same request.
   // 
   // This parameter is required.
   // 
@@ -178,7 +178,7 @@ type ExecuteAdhocWorkflowInstanceRequestTasks struct {
   // 
   // 1000
   Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-  // The runtime environment configurations, such as the resource group information.
+  // The runtime environment configuration, such as the resource group information.
   // 
   // This parameter is required.
   RuntimeResource *ExecuteAdhocWorkflowInstanceRequestTasksRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
@@ -376,7 +376,7 @@ func (s *ExecuteAdhocWorkflowInstanceRequestTasksDataSource) Validate() error {
 }
 
 type ExecuteAdhocWorkflowInstanceRequestTasksDependencies struct {
-  // The output identifier of the upstream task. Required when DependencyType is set to Normal.
+  // The output identifier of the upstream task.
   // 
   // example:
   // 
@@ -447,7 +447,7 @@ type ExecuteAdhocWorkflowInstanceRequestTasksInputsVariables struct {
   // 
   // key1
   Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-  // The variable value. Specify it in the `Upstream task Output:upstream task output variable name` format.
+  // The variable value. Specify the upstream task output identifier and the upstream task output variable name, separated by a colon (`:`).
   // 
   // example:
   // 
@@ -486,7 +486,7 @@ func (s *ExecuteAdhocWorkflowInstanceRequestTasksInputsVariables) Validate() err
 }
 
 type ExecuteAdhocWorkflowInstanceRequestTasksOutputs struct {
-  // The list of task output definitions.
+  // The list of node output definitions.
   TaskOutputs []*ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs `json:"TaskOutputs,omitempty" xml:"TaskOutputs,omitempty" type:"Repeated"`
   // The list of variable definitions.
   Variables []*ExecuteAdhocWorkflowInstanceRequestTasksOutputsVariables `json:"Variables,omitempty" xml:"Variables,omitempty" type:"Repeated"`
@@ -541,7 +541,7 @@ func (s *ExecuteAdhocWorkflowInstanceRequestTasksOutputs) Validate() error {
 }
 
 type ExecuteAdhocWorkflowInstanceRequestTasksOutputsTaskOutputs struct {
-  // The output identifier. Example: pre.odps_sql_demo_0.
+  // The output identifier.
   // 
   // example:
   // 

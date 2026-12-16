@@ -30,9 +30,9 @@ type iListMyApplicationsShrinkRequest interface {
 type ListMyApplicationsShrinkRequest struct {
 	// Filters by resource type.
 	//
-	// Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+	// Note: The resource types supported by the system for applications are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
 	//
-	// For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type ListMyApplicationsShrinkRequest struct {
 	//
 	// MaxCompute
 	DefSchema *string `json:"DefSchema,omitempty" xml:"DefSchema,omitempty"`
-	// The end of the request submission time range, as a timestamp in milliseconds.
+	// The end of the application submission time range, as a timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -60,19 +60,19 @@ type ListMyApplicationsShrinkRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Filters by exact or generalized resource. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
+	// Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
 	//
-	// For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	ResourceShrink *string `json:"Resource,omitempty" xml:"Resource,omitempty"`
-	// Filters by least privilege resource type.
+	// Filters by the least privilege resource type.
 	//
 	// Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
 	//
-	// For more information, see [ResourceSchema documentation for Alibaba Cloud International site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions).
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// This parameter is required.
 	ResourceTypeShrink *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The start of the request submission time range, as a timestamp in milliseconds.
+	// The start of the application submission time range, as a timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//
@@ -82,23 +82,23 @@ type ListMyApplicationsShrinkRequest struct {
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// Filters by approval status. Valid values:
 	//
-	// - WaitApproval: pending approval
+	// - WaitApproval: Pending approval.
 	//
-	// - Confirmed: pending authorization
+	// - Confirmed: Pending authorization.
 	//
-	// - RejectApproval: approval rejected
+	// - RejectApproval: Approval rejected.
 	//
-	// - AuthorizeSucceed: authorization succeeded
+	// - AuthorizeSucceed: Authorization succeeded.
 	//
-	// - AuthorizeFailed: authorization failed
+	// - AuthorizeFailed: Authorization failed.
 	//
-	// - Deleted: deleted
+	// - Deleted: Deleted.
 	//
-	// - Canceled: withdrawn
+	// - Canceled: Withdrawn.
 	//
 	// example:
 	//
-	// Deleted
+	// ["Deleted"]
 	StatusesShrink *string `json:"Statuses,omitempty" xml:"Statuses,omitempty"`
 }
 

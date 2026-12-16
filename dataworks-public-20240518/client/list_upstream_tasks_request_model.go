@@ -20,7 +20,7 @@ type iListUpstreamTasksRequest interface {
 }
 
 type ListUpstreamTasksRequest struct {
-	// The task ID.
+	// The ID of the node whose upstream dependencies you want to query. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ListUpstreamTasksRequest struct {
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -40,11 +40,7 @@ type ListUpstreamTasksRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The environment of the workspace. Valid values:
-	//
-	// - Prod: production environment
-	//
-	// - Dev: development environment
+	// The workspace environment where the node resides. `Prod` indicates the production environment, and `Dev` indicates the development environment. Default value: `Prod`.
 	//
 	// example:
 	//

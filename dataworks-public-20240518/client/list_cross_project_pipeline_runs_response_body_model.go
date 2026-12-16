@@ -18,11 +18,11 @@ type iListCrossProjectPipelineRunsResponseBody interface {
 }
 
 type ListCrossProjectPipelineRunsResponseBody struct {
-	// The business response data.
+	// The business response.
 	//
 	// example:
 	//
-	// {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"PipelineRuns":[{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish objects that have been published in the source project to the target project","Creator":"creator","CreateTime":1788739200000}]}
+	// {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"PipelineRuns":[{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish published objects from the source project to the destination project","Creator":"creator","CreateTime":1788739200000}]}
 	Data *ListCrossProjectPipelineRunsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID, which is used to locate and troubleshoot this API call.
 	//
@@ -30,7 +30,7 @@ type ListCrossProjectPipelineRunsResponseBody struct {
 	//
 	// 735894D1-D5E5-50B8-8A6D-041C90A98B23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -89,17 +89,17 @@ type ListCrossProjectPipelineRunsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of cross-workspace publish pipelines that match the query conditions.
+	// The list of cross-workspace publishing pipelines that meet the query conditions.
 	//
 	// example:
 	//
-	// [{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish objects that have been published in the source project to the target project","Creator":"creator","CreateTime":1788739200000}]
+	// [{"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Publish published objects from the source project to the destination project","Creator":"creator","CreateTime":1788739200000}]
 	PipelineRuns []*ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns `json:"PipelineRuns,omitempty" xml:"PipelineRuns,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -182,7 +182,7 @@ func (s *ListCrossProjectPipelineRunsResponseBodyData) Validate() error {
 }
 
 type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
-	// The termination time. This value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
+	// The termination time. The value is a UNIX timestamp in milliseconds. This parameter is returned only after the pipeline is terminated.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
 	//
 	// ADD
 	ChangeType *string `json:"ChangeType,omitempty" xml:"ChangeType,omitempty"`
-	// The creation time. This value is a UNIX timestamp in milliseconds.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -212,17 +212,17 @@ type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
 	//
 	// creator
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The cross-workspace publish environment ID.
+	// The cross-workspace publishing environment ID.
 	//
 	// example:
 	//
 	// 101
 	DeploymentEnvironmentId *int64 `json:"DeploymentEnvironmentId,omitempty" xml:"DeploymentEnvironmentId,omitempty"`
-	// The description of the publish operation.
+	// The publishing description.
 	//
 	// example:
 	//
-	// Publish objects that have been published in the source project to the target project
+	// Publish published objects from the source project to the destination project
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The error code.
 	//
@@ -236,7 +236,7 @@ type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
 	//
 	// Deployment failed
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The execution time. This value is a UNIX timestamp in milliseconds.
+	// The execution time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -248,13 +248,13 @@ type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
 	//
 	// executor
 	Executor *string `json:"Executor,omitempty" xml:"Executor,omitempty"`
-	// The completion time. This value is a UNIX timestamp in milliseconds.
+	// The completion time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1788739320000
 	FinishTime *int64 `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The publish object ID.
+	// The publishing object ID.
 	//
 	// example:
 	//
@@ -266,7 +266,7 @@ type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
 	//
 	// object-1
 	ObjectName *string `json:"ObjectName,omitempty" xml:"ObjectName,omitempty"`
-	// The publish object type.
+	// The publishing object type.
 	//
 	// example:
 	//
@@ -278,7 +278,7 @@ type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
 	//
 	// 7
 	ObjectVersion *string `json:"ObjectVersion,omitempty" xml:"ObjectVersion,omitempty"`
-	// The ID of the cross-workspace publish pipeline.
+	// The ID of the cross-workspace publishing pipeline.
 	//
 	// example:
 	//
@@ -290,19 +290,7 @@ type ListCrossProjectPipelineRunsResponseBodyDataPipelineRuns struct {
 	//
 	// 735894D1-D5E5-50B8-8A6D-041C90A98B23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The publish flow status. Valid values:
-	//
-	// - Building: Building.
-	//
-	// - Ready: Ready and waiting for execution.
-	//
-	// - Running: Running.
-	//
-	// - Termination: Terminated.
-	//
-	// - Success: Succeeded.
-	//
-	// - Fail: Failed.
+	// The publishing flow status.
 	//
 	// example:
 	//

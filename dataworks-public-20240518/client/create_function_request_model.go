@@ -46,7 +46,7 @@ type CreateFunctionRequest struct {
 	//
 	//         "script": {
 	//
-	//           "content": "{\\"name\\": \\"function name\\", \\"datasource\\": {\\"type\\": \\"ODPS\\", \\"name\\": \\"ODPS_first\\"}, \\"runtimeResource\\": {\\"resourceGroup\\": \\"s_res_group_xx_xxxx\\"}}",
+	//           "content": "{\"name\": \"function name\", \"datasource\": {\"type\": \"ODPS\", \"name\": \"ODPS_first\"}, \"runtimeResource\": {\"resourceGroup\": \"s_res_group_xx_xxxx\"}}",
 	//
 	//           "path": "XXX/OpenAPI/function/function name",
 	//

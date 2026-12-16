@@ -20,7 +20,7 @@ type iUpdateComputeResourceAuthUserMappingsShrinkRequest interface {
 }
 
 type UpdateComputeResourceAuthUserMappingsShrinkRequest struct {
-	// The compute resource ID.
+	// The ID of the compute resource.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type UpdateComputeResourceAuthUserMappingsShrinkRequest struct {
 	//
 	// 123455
 	ComputeResourceId *int64 `json:"ComputeResourceId,omitempty" xml:"ComputeResourceId,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace.
 	//
 	// This parameter is required.
 	//

@@ -24,7 +24,7 @@ type GetKnowledgeSourceRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The source ID.
+	// The ID of the source.
 	//
 	// This parameter is required.
 	//

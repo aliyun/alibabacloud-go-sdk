@@ -70,7 +70,7 @@ type ListDIJobsResponseBodyPagingInfo struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -170,17 +170,17 @@ type ListDIJobsResponseBodyPagingInfoDIJobs struct {
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
 	// The synchronization status. Valid values:
 	//
-	// - Finished: finished successfully
+	// - Finished: The task completed successfully.
 	//
-	// - Initialized: initialized
+	// - Initialized: The task initialization is complete.
 	//
-	// - Stopped: stopped
+	// - Stopped: The task is stopped.
 	//
-	// - Failed: failed
+	// - Failed: The task failed.
 	//
-	// - Running: running
+	// - Running: The task is running.
 	//
-	// - Stopping: stopping
+	// - Stopping: The task is being stopped.
 	//
 	// example:
 	//
@@ -188,15 +188,15 @@ type ListDIJobsResponseBodyPagingInfoDIJobs struct {
 	JobStatus *string `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
 	// The synchronization type. Valid values:
 	//
-	// - FullAndRealtimeIncremental: full and real-time incremental synchronization
+	// - FullAndRealtimeIncremental: full and real-time incremental synchronization.
 	//
-	// - RealtimeIncremental: real-time incremental synchronization
+	// - RealtimeIncremental: real-time incremental synchronization.
 	//
-	// - Full: full synchronization
+	// - Full: full synchronization.
 	//
-	// - OfflineIncremental: batch incremental synchronization
+	// - OfflineIncremental: batch incremental synchronization.
 	//
-	// - FullAndOfflineIncremental: full and batch incremental synchronization
+	// - FullAndOfflineIncremental: full and batch incremental synchronization.
 	//
 	// example:
 	//

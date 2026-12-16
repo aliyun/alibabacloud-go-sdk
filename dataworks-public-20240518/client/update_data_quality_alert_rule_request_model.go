@@ -26,9 +26,9 @@ type UpdateDataQualityAlertRuleRequest struct {
 	//
 	// example:
 	//
-	// results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+	// results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
-	// The ID of the alert rule.
+	// The ID of the data quality monitoring alert rule. You can obtain the ID from the `PageInfo.DataQualityAlertRules[].Id` parameter returned by the [ListDataQualityAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityAlertRules) operation.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type UpdateDataQualityAlertRuleRequest struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The alert notification configuration.
 	Notification *UpdateDataQualityAlertRuleRequestNotification `json:"Notification,omitempty" xml:"Notification,omitempty" type:"Struct"`
-	// The ID of the project.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
@@ -114,11 +114,11 @@ func (s *UpdateDataQualityAlertRuleRequest) Validate() error {
 }
 
 type UpdateDataQualityAlertRuleRequestNotification struct {
-	// The list of notification channels. You can configure both Email and Sms simultaneously. For other cases, only one channel can be configured.
+	// The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
 	//
 	// This parameter is required.
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
-	// The alert recipients.
+	// The list of alert recipients. Specify only one recipient.
 	Receivers []*UpdateDataQualityAlertRuleRequestNotificationReceivers `json:"Receivers,omitempty" xml:"Receivers,omitempty" type:"Repeated"`
 }
 
@@ -162,13 +162,13 @@ func (s *UpdateDataQualityAlertRuleRequestNotification) Validate() error {
 }
 
 type UpdateDataQualityAlertRuleRequestNotificationReceivers struct {
-	// The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+	// The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set `{"atAll":true}` to mention everyone.
 	//
 	// example:
 	//
 	// {"atAll":true}
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
-	// The type of the alert recipient.
+	// The type of the alert recipient. Valid values:
 	//
 	// - AliUid
 	//
@@ -236,7 +236,7 @@ func (s *UpdateDataQualityAlertRuleRequestNotificationReceivers) Validate() erro
 }
 
 type UpdateDataQualityAlertRuleRequestTarget struct {
-	// The list of monitored target IDs. Currently, only one ID is supported.
+	// The ID of the data quality scan currently associated with the rule. Specify only one ID. The ID must be the same as the `DataQualityAlertRule.Target.Ids` parameter returned by the [GetDataQualityAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetDataQualityAlertRule) operation.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
 	// The type of the monitored object. Only DataQualityScan is supported.
 	//

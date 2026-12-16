@@ -16,13 +16,13 @@ type iStopTaskInstancesResponseBody interface {
 }
 
 type StopTaskInstancesResponseBody struct {
-	// The ID of the request. You can use this ID to query logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result information of the batch operation. The structure is a map with the task instance ID as the key and the result information as the value.
+	// The batch operation results, keyed by task instance ID. For each instance, `Success` indicates whether the instance stopped successfully. If the operation fails, check `Message` for details.
 	//
 	// example:
 	//

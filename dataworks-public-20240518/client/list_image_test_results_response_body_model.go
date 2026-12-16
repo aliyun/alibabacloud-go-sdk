@@ -20,13 +20,13 @@ type iListImageTestResultsResponseBody interface {
 type ListImageTestResultsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListImageTestResultsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID, which is used to locate logs and troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 6A6CBE87-9F91-1323-B680-E7A7065XXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -167,7 +167,7 @@ type ListImageTestResultsResponseBodyPagingInfoTestResultList struct {
 	//
 	// test finished
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The operation time, which is a 64-bit timestamp.
+	// The operation time. The value is a 64-bit timestamp.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iListFoldersResponseBody interface {
 }
 
 type ListFoldersResponseBody struct {
-	// The list of folders that meet the specified conditions.
+	// The list of folders that meet the query conditions.
 	Data *ListFoldersResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -44,7 +44,7 @@ type ListFoldersResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. You can use this ID to troubleshoot issues.
+	// The request ID. You can use the ID to troubleshoot issues.
 	//
 	// example:
 	//

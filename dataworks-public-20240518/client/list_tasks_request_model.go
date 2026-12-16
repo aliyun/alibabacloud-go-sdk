@@ -38,7 +38,7 @@ type iListTasksRequest interface {
 }
 
 type ListTasksRequest struct {
-	// The list of task IDs. You can query multiple tasks at a time by specifying task IDs.
+	// The list of task IDs. You can use this parameter to query multiple tasks in a batch.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
 	// The name. Fuzzy match is supported.
 	//
@@ -70,7 +70,7 @@ type ListTasksRequest struct {
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// This parameter is required.
 	//
@@ -84,7 +84,7 @@ type ListTasksRequest struct {
 	//
 	// S_res_group_524258031846018_1684XXXXXXXXX
 	RuntimeResource *string `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty"`
-	// The sort field. You can sort by fields such as modification time and creation time. The format is "Sort field + Sort order (Desc/Asc)". Asc can be omitted. Valid values for the sort field:
+	// The sort field. Fields such as modification time and creation time are supported. The format is "Sort field + Sort order (Desc/Asc)" (Asc can be omitted). Valid values for the sort field:
 	//
 	// - `ModifyTime (Desc/Asc)`
 	//
@@ -144,13 +144,13 @@ type ListTasksRequest struct {
 	//
 	// ODPS_SQL
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The running mode upon triggering. This parameter takes effect only when TriggerType is set to Scheduler.
+	// The running mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler.
 	//
 	// example:
 	//
 	// Normal
 	TriggerRecurrence *string `json:"TriggerRecurrence,omitempty" xml:"TriggerRecurrence,omitempty"`
-	// The trigger type.
+	// Filters tasks by trigger type. `Scheduler` indicates a periodically scheduled task, and `Manual` indicates a manually triggered task.
 	//
 	// example:
 	//

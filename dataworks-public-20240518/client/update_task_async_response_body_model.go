@@ -16,13 +16,13 @@ type iUpdateTaskAsyncResponseBody interface {
 }
 
 type UpdateTaskAsyncResponseBody struct {
-	// The operation ID, which is used to query the result of the asynchronous node update. You can obtain this ID from the `UpdateTaskAsync` operation.
+	// The ID of the asynchronous update operation. Pass this ID to the `OperationId` parameter of [GetUpdateTaskResult](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetUpdateTaskResult) to query the update result.
 	//
 	// example:
 	//
 	// e15ad21c-b0e9-4792-8f55-b037xxxxxxxx
 	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
-	// The unique ID of the request. If an error occurs, you can use this ID to troubleshoot the issue.
+	// The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
 	//
 	// example:
 	//

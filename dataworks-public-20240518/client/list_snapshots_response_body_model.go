@@ -16,7 +16,7 @@ type iListSnapshotsResponseBody interface {
 }
 
 type ListSnapshotsResponseBody struct {
-	// The pagination information.
+	// The paging information.
 	PagingInfo *ListSnapshotsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -148,7 +148,7 @@ type ListSnapshotsResponseBodyPagingInfoSnapshots struct {
 	//
 	// snapshot comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The snapshot creation time, in millisecond UNIX timestamp.
+	// The time when the snapshot was generated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

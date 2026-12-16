@@ -24,13 +24,13 @@ type iListFunctionsRequest interface {
 }
 
 type ListFunctionsRequest struct {
-	// The filter condition: the UDF function name. Fuzzy match is supported.
+	// The name of the UDF used as a filter condition. Fuzzy search is supported.
 	//
 	// example:
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The filter condition: the ID of the UDF function owner.
+	// The ID of the UDF owner used as a filter condition.
 	//
 	// example:
 	//
@@ -48,12 +48,9 @@ type ListFunctionsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID.
+	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to obtain the ID.
 	//
-	//
-	//
-	//
-	// This parameter specifies the DataWorks workspace for this API call operation.
+	// This parameter specifies the DataWorks workspace used to invoke this API operation.
 	//
 	// This parameter is required.
 	//
@@ -61,21 +58,21 @@ type ListFunctionsRequest struct {
 	//
 	// 12345
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The filter condition: the function type.
+	// The type of the function used as a filter condition.
 	//
 	// Valid values:
 	//
-	// - Math: mathematical operation function
+	// - Math: mathematical operation functions
 	//
 	// - Aggregate: aggregate functions
 	//
-	// - String: character string processing function
+	// - String: string processing functions
 	//
-	// - Date: date function
+	// - Date: date functions
 	//
-	// - Analytic: window function
+	// - Analytic: window functions
 	//
-	// - Other: other function
+	// - Other: other functions
 	//
 	// example:
 	//

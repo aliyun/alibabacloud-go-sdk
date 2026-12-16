@@ -16,7 +16,7 @@ type iCreateParameterResponseBody interface {
 }
 
 type CreateParameterResponseBody struct {
-	// The parameter ID.
+	// The ID of the created parameter. You can pass this ID to [GetParameter](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetParameter) to query the parameter details.
 	//
 	// example:
 	//

@@ -74,9 +74,9 @@ type ListParametersResponseBodyPagingInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of parameters.
+	// The parameter list.
 	Parameters []*ListParametersResponseBodyPagingInfoParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total number of parameters that meet the query conditions.
 	//
 	// example:
 	//
@@ -142,9 +142,7 @@ func (s *ListParametersResponseBodyPagingInfo) Validate() error {
 }
 
 type ListParametersResponseBodyPagingInfoParameters struct {
-	// The creation time.
-	//
-	// The value is a 13-digit number, such as `1640000000000`.
+	// The creation time of the parameter. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -168,9 +166,7 @@ type ListParametersResponseBodyPagingInfoParameters struct {
 	//
 	// 12345
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The modification time.
-	//
-	// The value is a 13-digit number, such as `1640000000000`.
+	// The modification time of the parameter settings for this version. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -208,13 +204,13 @@ type ListParametersResponseBodyPagingInfoParameters struct {
 	//
 	// Project
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
-	// The parameter type. Valid values:
+	// The type of the parameter. Valid values:
 	//
-	// - PlainConstant: plaintext constant.
+	// - PlainConstant: plaintext constant
 	//
-	// - SecretConstant: ciphertext constant.
+	// - SecretConstant: ciphertext constant
 	//
-	// - Variable: variable.
+	// - Variable: variable
 	//
 	// example:
 	//
@@ -369,9 +365,9 @@ func (s *ListParametersResponseBodyPagingInfoParameters) Validate() error {
 type ListParametersResponseBodyPagingInfoParametersProperties struct {
 	// The project environment. Valid values:
 	//
-	// - Prod: production environment.
+	// - Prod: production
 	//
-	// - Dev: development environment.
+	// - Dev: development
 	//
 	// example:
 	//

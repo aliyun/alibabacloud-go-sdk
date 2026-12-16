@@ -34,7 +34,7 @@ type CreateKnowledgeSourceShrinkRequest struct {
 	//
 	// source-create-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+	// The data source configuration. Required when Type is set to DATA_SOURCE.
 	DataSourceShrink *string `json:"DataSource,omitempty" xml:"DataSource,omitempty"`
 	// The description.
 	//
@@ -42,7 +42,7 @@ type CreateKnowledgeSourceShrinkRequest struct {
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The document configuration. This parameter is required when Type is set to DOCUMENT.
+	// The document configuration. Required when Type is set to DOCUMENT.
 	DocumentShrink *string `json:"Document,omitempty" xml:"Document,omitempty"`
 	// The ID of the knowledge base.
 	//
@@ -60,9 +60,9 @@ type CreateKnowledgeSourceShrinkRequest struct {
 	//
 	// Sales topic project
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The project configuration. This parameter is required when Type is set to PROJECT.
+	// The project configuration. Required when Type is set to PROJECT.
 	ProjectShrink *string `json:"Project,omitempty" xml:"Project,omitempty"`
-	// The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+	// The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
 	//
 	// This parameter is required.
 	//

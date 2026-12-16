@@ -105,7 +105,7 @@ type GetImageTestResultResponseBodyTestResult struct {
 	ProcessId *string `json:"ProcessId,omitempty" xml:"ProcessId,omitempty"`
 	// The image publishing status. Valid values:
 	//
-	// - Untest: Not tested.
+	// - Untest: Untested.
 	//
 	// - Testing: Testing.
 	//
@@ -117,7 +117,7 @@ type GetImageTestResultResponseBodyTestResult struct {
 	//
 	// - Published: Published.
 	//
-	// - PublishFailed: Publishing failed.
+	// - PublishFailed: Publish failed.
 	//
 	// - Building: Building.
 	//
@@ -143,13 +143,13 @@ type GetImageTestResultResponseBodyTestResult struct {
 	ResourceGroupId *int64 `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The test process status. Valid values:
 	//
-	// - running: Running.
+	// - running: The process is running.
 	//
-	// - completed: Completed.
+	// - completed: The process is completed.
 	//
-	// - failed: Failed.
+	// - failed: The process failed.
 	//
-	// - cancelled: Canceled.
+	// - cancelled: The process is canceled.
 	//
 	// example:
 	//

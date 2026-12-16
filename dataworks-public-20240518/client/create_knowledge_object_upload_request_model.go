@@ -32,7 +32,7 @@ type CreateKnowledgeObjectUploadRequest struct {
 	//
 	// upload-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The Base64-encoded MD5 hash value of the original file.
+	// The Base64-encoded MD5 hash of the original file.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type CreateKnowledgeObjectUploadRequest struct {
 	//
 	// text/markdown
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The original file name, which is not used as the object ID.
+	// The original file name. This is not used as the object ID.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type CreateKnowledgeObjectUploadRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The size of the original file in bytes. This parameter reuses the existing maximum size limit for single-file uploads, which defaults to 100 MiB. If the size exceeds the limit, the InputTooLarge error is returned.
+	// The size of the original file in bytes. The existing maximum size configured for single-file uploads applies, with a default of 100 MiB. If the size exceeds this limit, the InputTooLarge error is returned.
 	//
 	// This parameter is required.
 	//

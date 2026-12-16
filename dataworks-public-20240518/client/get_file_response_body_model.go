@@ -24,37 +24,37 @@ type iGetFileResponseBody interface {
 }
 
 type GetFileResponseBody struct {
-	// Details of the file.
+	// The details of the file.
 	Data *GetFileResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Error code.
+	// The error code.
 	//
 	// example:
 	//
 	// Invalid.Tenant.ConnectionNotExists
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// Error message.
+	// The error message.
 	//
 	// example:
 	//
 	// The connection does not exist.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// HTTP status code.
+	// The HTTP status code.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// Request ID. Used for troubleshooting when a fault occurs.
+	// The request ID. You can use the ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the invocation succeeded. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: The invocation succeeded.
+	// - true: The call was successful.
 	//
-	// - false: Failed to invoke.
+	// - false: The call failed.
 	//
 	// example:
 	//
@@ -134,11 +134,11 @@ func (s *GetFileResponseBody) Validate() error {
 }
 
 type GetFileResponseBodyData struct {
-	// Basic information about the file.
+	// The basic information about the file.
 	File *GetFileResponseBodyDataFile `json:"File,omitempty" xml:"File,omitempty" type:"Struct"`
-	// The schedule configuration of the file.
+	// The scheduling configurations of the file.
 	NodeConfiguration *GetFileResponseBodyDataNodeConfiguration `json:"NodeConfiguration,omitempty" xml:"NodeConfiguration,omitempty" type:"Struct"`
-	// Resource download link.
+	// The resource download URL.
 	ResourceDownloadLink *GetFileResponseBodyDataResourceDownloadLink `json:"ResourceDownloadLink,omitempty" xml:"ResourceDownloadLink,omitempty" type:"Struct"`
 }
 
@@ -197,77 +197,69 @@ func (s *GetFileResponseBodyData) Validate() error {
 }
 
 type GetFileResponseBodyDataFile struct {
-	// Advanced configuration of the job.
-	//
-	// This parameter corresponds to "Advanced Settings" in the right-side navigation bar on the editing page of an EMR Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
-	//
-	// > Currently, EMR Shell jobs do not support advanced parameters.
-	//
-	// For details about advanced parameters for different EMR job types, see [EMR Job Development](https://help.aliyun.com/document_detail/473077.html).
+	// The advanced settings for an EMR data development node. These correspond to Advanced Settings in the right-side pane of the node editor in the DataWorks console. EMR Shell nodes do not support advanced settings. For details about the available settings for other EMR nodes, see Develop EMR nodes.
 	//
 	// example:
 	//
-	// {\\"priority\\":\\"1\\",\\"ENABLE_SPARKSQL_JDBC\\":false,\\"FLOW_SKIP_SQL_ANALYZE\\":false,\\"queue\\":\\"default\\"}
+	// {\"priority\":\"1\",\"ENABLE_SPARKSQL_JDBC\":false,\"FLOW_SKIP_SQL_ANALYZE\":false,\"queue\":\"default\"}
 	AdvancedSettings *string `json:"AdvancedSettings,omitempty" xml:"AdvancedSettings,omitempty"`
-	// Indicates whether automatic parsing is enabled for the file. Valid values:
+	// Indicates whether the automatic parsing feature is enabled for the file. Valid values:
 	//
-	// - true: The code in the file is automatically parsed.
+	// - true: The system automatically parses the code in the file.
 	//
-	// - false: The code in the file is not automatically parsed.
+	// - false: The system does not automatically parse the code in the file.
 	//
-	// This parameter corresponds to the "Code Parsing" option in the DataWorks console (https\\://workbench.data.aliyun.com/console) when you select "Same Cycle" under Schedule Configuration > Schedule Dependency for a Data Development job.
+	// This parameter corresponds to the Code Parsing setting when you select Same Cycle for Scheduling Dependencies in the Scheduling Configuration section of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// true
 	AutoParsing *bool `json:"AutoParsing,omitempty" xml:"AutoParsing,omitempty"`
-	// The ID of the Business Process to which the file belongs. This field is deprecated. Use the BusinessId field instead.
+	// Deprecated
+	//
+	// **[Deprecated]*	- The ID of the workflow to which the file belongs. Use the BusinessId parameter instead.
 	//
 	// example:
 	//
 	// 1000001
 	BizId *int64 `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The Business Process ID of the file.
+	// The ID of the workflow to which the file belongs.
 	//
 	// example:
 	//
 	// 1000001
 	BusinessId *int64 `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The current commit status of the file. Valid values:
-	//
-	// - 0: The latest code has not been submitted.
-	//
-	// - 1: The latest code has been submitted.
+	// The current commit status of the file. A value of 0 indicates that the latest code is not committed. A value of 1 indicates that the latest code is committed.
 	//
 	// example:
 	//
 	// 0
 	CommitStatus *int32 `json:"CommitStatus,omitempty" xml:"CommitStatus,omitempty"`
-	// The name of the data source used when executing the job corresponding to the file.
+	// The name of the data source used when the node corresponding to the file is executed.
 	//
 	// example:
 	//
 	// odps_source
 	ConnectionName *string `json:"ConnectionName,omitempty" xml:"ConnectionName,omitempty"`
-	// The code of the file.
+	// The code in the file.
 	//
 	// example:
 	//
 	// SHOW TABLES;
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// UNIX timestamp when the file was created, in milliseconds.
+	// The timestamp when the file was created. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1593879116000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The Alibaba Cloud User ID of the file creator.
+	// The Alibaba Cloud user ID of the user who created the file.
 	//
 	// example:
 	//
 	// 424732****
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// Version number of the latest submitted version of the file.
+	// The latest committed version number of the file.
 	//
 	// example:
 	//
@@ -303,13 +295,13 @@ type GetFileResponseBodyDataFile struct {
 	//
 	// 100000001
 	FileId *int64 `json:"FileId,omitempty" xml:"FileId,omitempty"`
-	// Name of the file.
+	// The name of the file.
 	//
 	// example:
 	//
 	// ods_user_info_d
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The code type of the file. Different file types use different code. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+	// The code type of the file. Different file types use different code. For more information, see [DataWorks node types](https://help.aliyun.com/document_detail/600169.html).
 	//
 	// example:
 	//
@@ -317,58 +309,55 @@ type GetFileResponseBodyDataFile struct {
 	FileType *int32 `json:"FileType,omitempty" xml:"FileType,omitempty"`
 	// Indicates whether the resource file needs to be uploaded to MaxCompute.
 	//
-	// Configure this parameter only when the file is a MaxCompute resource file.
+	// This parameter is required only when the file is a MaxCompute resource file.
 	//
 	// example:
 	//
 	// true
 	IsMaxCompute *bool `json:"IsMaxCompute,omitempty" xml:"IsMaxCompute,omitempty"`
-	// The UNIX timestamp of the most recent edit to the file, in milliseconds.
+	// The timestamp when the file was last edited. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1593879116000
 	LastEditTime *int64 `json:"LastEditTime,omitempty" xml:"LastEditTime,omitempty"`
-	// The Alibaba Cloud User ID of the user who last edited the file.
+	// The Alibaba Cloud user ID of the user who last edited the file.
 	//
 	// example:
 	//
 	// 424732****
 	LastEditUser *string `json:"LastEditUser,omitempty" xml:"LastEditUser,omitempty"`
-	// The ID of the scheduling task generated in the scheduling system after the file is submitted.
+	// The ID of the scheduling node generated in the scheduling system after the file is committed.
 	//
 	// example:
 	//
 	// 300001
 	NodeId *int64 `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// Alibaba Cloud User ID of the file owner.
+	// The Alibaba Cloud user ID of the file owner.
 	//
 	// example:
 	//
 	// 7775674356****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// If the current file is an internal file of a combined node file, this field identifies the ID of the corresponding combined node file.
+	// The ID of the combo node file to which the current file belongs, if the current file is an internal file of a combo node.
 	//
 	// example:
 	//
 	// -1
 	ParentId *int64 `json:"ParentId,omitempty" xml:"ParentId,omitempty"`
-	// The function module to which the file belongs. Valid values:
+	// The functional module to which the file belongs. Valid values:
 	//
+	// - NORMAL: Data development.
 	//
-	//
-	//
-	// - NORMAL: Data Studio.
-	//
-	// - MANUAL: Manually triggered task.
+	// - MANUAL: Manually triggered node.
 	//
 	// - MANUAL_BIZ: Manually triggered workflow.
 	//
-	// - SKIP: Dry-run scheduling in Data Studio.
+	// - SKIP: Dry-run scheduling in data development.
 	//
-	// - ADHOCQUERY: Ad-hoc query.
+	// - ADHOCQUERY: Ad hoc query.
 	//
-	// - COMPONENT: Component Management.
+	// - COMPONENT: Component management.
 	//
 	// example:
 	//
@@ -596,187 +585,161 @@ func (s *GetFileResponseBodyDataFile) Validate() error {
 }
 
 type GetFileResponseBodyDataNodeConfiguration struct {
-	// Whether to apply the schedule configuration immediately after publishing.
+	// Indicates whether the scheduling configurations take effect immediately after the node is published.
 	//
 	// example:
 	//
 	// true
 	ApplyScheduleImmediately *string `json:"ApplyScheduleImmediately,omitempty" xml:"ApplyScheduleImmediately,omitempty"`
-	// The time interval between automatic reruns after an error, in milliseconds.
+	// The interval between automatic reruns after an error occurs. Unit: milliseconds.
 	//
-	// This parameter corresponds to the "Rerun Interval" setting under "Schedule Configuration > Time Properties > Auto Rerun on Error" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).<br>
+	// This parameter corresponds to the Rerun Interval setting in the Auto Rerun upon Error section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
-	// Note that the time unit for "Rerun Interval" in the console is minutes; convert the time accordingly when invoking the API.
+	// The time unit for the Rerun Interval setting in the console is minutes. Convert the time unit when you call the operation.
 	//
 	// example:
 	//
 	// 120000
 	AutoRerunIntervalMillis *int32 `json:"AutoRerunIntervalMillis,omitempty" xml:"AutoRerunIntervalMillis,omitempty"`
-	// The number of automatic reruns after an error.
+	// The number of automatic reruns after an error occurs.
 	//
 	// example:
 	//
 	// 3
 	AutoRerunTimes *int32 `json:"AutoRerunTimes,omitempty" xml:"AutoRerunTimes,omitempty"`
-	// The Cron Expression for timed scheduling of the file.
+	// The cron expression for the timed scheduling of the file.
 	//
 	// example:
 	//
 	// 00 05 00 	- 	- ?
 	CronExpress *string `json:"CronExpress,omitempty" xml:"CronExpress,omitempty"`
-	// The type of scheduling cycle, including NOT_DAY (minute, hour) and DAY (day, week, month).
+	// The type of the scheduling cycle. Valid values: NOT_DAY (minute and hour) and DAY (day, week, and month).
 	//
-	//
-	//
-	//
-	// This parameter corresponds to "Schedule Configuration &gt; Time Properties &gt; Scheduling Cycle" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Scheduling Cycle setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// DAY
 	CycleType *string `json:"CycleType,omitempty" xml:"CycleType,omitempty"`
-	// When the DependentType parameter is set to USER_DEFINE, this parameter specifies the IDs of the nodes on which the current file depends. Separate multiple node IDs with commas (,).
-	//
-	// This parameter corresponds to the configuration when, in the [DataWorks console](https://workbench.data.aliyun.com/console), the "Schedule Configuration > Schedule Dependency" of a Data Development job is set to "Previous Cycle" and the dependency option is set to "Other Nodes".
+	// The IDs of the nodes on which the current file depends when `DependentType` is `USER_DEFINE`. Separate multiple IDs with commas (,). This corresponds to selecting Other Nodes as the dependency for the previous cycle in the scheduling dependencies of a data development node.
 	//
 	// example:
 	//
 	// 5,10,15,20
 	DependentNodeIdList *string `json:"DependentNodeIdList,omitempty" xml:"DependentNodeIdList,omitempty"`
-	// The method of depending on the previous cycle. Valid values:
+	// The dependency on the previous cycle. Valid values:
 	//
-	// - SELF: The dependency is the current node itself.
+	// - SELF: The node depends on itself.
 	//
-	// - CHILD: The dependency is direct child nodes.
+	// - CHILD: The node depends on its level-1 child nodes.
 	//
-	// - USER_DEFINE: The dependency is other specified nodes.
+	// - USER_DEFINE: The node depends on other nodes.
 	//
-	// - NONE: No dependency is selected, meaning the node does not depend on the previous cycle.
+	// - NONE: The node does not depend on the previous cycle.
 	//
 	// example:
 	//
 	// USER_DEFINE
 	DependentType *string `json:"DependentType,omitempty" xml:"DependentType,omitempty"`
-	// The UNIX timestamp, in milliseconds, when automatic scheduling stops.
+	// The timestamp when automatic scheduling stops. Unit: milliseconds.
 	//
-	//
-	//
-	//
-	// This parameter corresponds to the millisecond UNIX timestamp of the end time configured in the "Schedule Configuration &gt; Time Properties &gt; Effective Date" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the end time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// 4155787800000
 	EndEffectDate *int64 `json:"EndEffectDate,omitempty" xml:"EndEffectDate,omitempty"`
-	// Schedule Configuration > Previous Cycle > Whether to ignore the upstream dry-run property.
+	// Indicates whether to skip the dry-run property of upstream nodes in the previous cycle.
 	//
 	// example:
 	//
 	// true
 	IgnoreParentSkipRunningProperty *string `json:"IgnoreParentSkipRunningProperty,omitempty" xml:"IgnoreParentSkipRunningProperty,omitempty"`
-	// Custom image ID
+	// The ID of the custom image.
 	//
 	// example:
 	//
 	// m-bp1h4b5a8ogkbll2f3tr
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// Information about outputs from upstream files on which this file depends.
+	// The output information of the upstream files on which the file depends.
 	InputList []*GetFileResponseBodyDataNodeConfigurationInputList `json:"InputList,omitempty" xml:"InputList,omitempty" type:"Repeated"`
-	// Return Result.
+	// The returned result.
 	InputParameters []*GetFileResponseBodyDataNodeConfigurationInputParameters `json:"InputParameters,omitempty" xml:"InputParameters,omitempty" type:"Repeated"`
-	// Output information of the file.
+	// The output information of the file.
 	OutputList []*GetFileResponseBodyDataNodeConfigurationOutputList `json:"OutputList,omitempty" xml:"OutputList,omitempty" type:"Repeated"`
-	// Return Result.
+	// The returned result.
 	OutputParameters []*GetFileResponseBodyDataNodeConfigurationOutputParameters `json:"OutputParameters,omitempty" xml:"OutputParameters,omitempty" type:"Repeated"`
-	// Schedule parameter.
+	// The scheduling parameters.
 	//
-	//
-	//
-	//
-	// This parameter corresponds to the "Schedule Configuration &gt; Parameters" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console). You can refer to the [Schedule Parameters](https://help.aliyun.com/document_detail/137548.html) documentation for configuration details.
+	// This parameter corresponds to the Parameters section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console). For more information, see [Configure scheduling parameters](https://help.aliyun.com/document_detail/137548.html).
 	//
 	// example:
 	//
 	// a=x b=y
 	ParaValue *string `json:"ParaValue,omitempty" xml:"ParaValue,omitempty"`
-	// Rerun property. Valid values:
+	// The rerun policy. Valid values:
 	//
+	// - ALL_ALLOWED: The node can be rerun after it succeeds or fails.
 	//
+	// - FAILURE_ALLOWED: The node cannot be rerun after it succeeds, but can be rerun after it fails.
 	//
+	// - ALL_DENIED: The node cannot be rerun regardless of whether it succeeds or fails.
 	//
-	// - ALL_ALLOWED: The job can be rerun regardless of whether it previously Succeeded or failed.
-	//
-	// - FAILURE_ALLOWED: The job cannot be rerun if it previously Succeeded, but can be rerun if it previously failed.
-	//
-	// - ALL_DENIED: The job cannot be rerun regardless of whether it previously Succeeded or failed.
-	//
-	//
-	//
-	//
-	// This parameter corresponds to the "Schedule Configuration &gt; Time Properties &gt; Rerun Property" setting for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Rerun parameter in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// ALL_ALLOWED
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The resource group used when the file is published as a Job and executed. You can call [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) to obtain the list of available resource groups in the workspace.
+	// The resource group used when the node is executed after the file is published as a node. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/173913.html) operation to query the available resource groups in the workspace.
 	//
 	// example:
 	//
 	// 375827434852437
 	ResourceGroupId *int64 `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The schedule type. Valid values:
+	// The scheduling type. Valid values:
 	//
+	// - NORMAL: Regular scheduling node.
 	//
+	// - MANUAL: Manually triggered node. It is not triggered by routine scheduling and corresponds to a node in a manually triggered workflow.
 	//
+	// - PAUSE: Paused node.
 	//
-	// - NORMAL: Normal scheduling task.
-	//
-	// - MANUAL: Manually triggered task, which is not included in regular scheduling and corresponds to a node in a manually triggered workflow.
-	//
-	// - PAUSE: Paused task.
-	//
-	// - SKIP: Dry-run task, which is included in regular scheduling but is immediately marked as Succeeded when scheduled.
+	// - SKIP: Dry-run node. It is triggered by routine scheduling, but its status is directly set to successful when the scheduling is started.
 	//
 	// example:
 	//
 	// NORMAL
 	SchedulerType *string `json:"SchedulerType,omitempty" xml:"SchedulerType,omitempty"`
-	// The UNIX timestamp (in milliseconds) indicating when automatic scheduling starts.
+	// The timestamp when automatic scheduling starts. Unit: milliseconds.
 	//
-	// This parameter corresponds to the start time (as a UNIX timestamp in milliseconds) configured under "Schedule Configuration > Time Properties > Effective Date" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the start time in the Effective Date setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// 936923400000
 	StartEffectDate *int64 `json:"StartEffectDate,omitempty" xml:"StartEffectDate,omitempty"`
-	// Indicates whether to start immediately after publishing.
+	// Indicates whether the node starts immediately after it is published.
 	//
-	// This parameter corresponds to the "Start Method" setting under "Configuration > Time Properties" in the right-side navigation bar on the editing page for EMR Spark Streaming and EMR Streaming SQL Data Development jobs in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Startup Method setting in the Schedule section of the Configuration tab for an EMR Spark Streaming or EMR Streaming SQL data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// true
 	StartImmediately *bool `json:"StartImmediately,omitempty" xml:"StartImmediately,omitempty"`
-	// Indicates whether to pause scheduling. Valid values:
+	// Indicates whether scheduling is paused. Valid values:
 	//
+	// - true: Scheduling is paused.
 	//
+	// - false: Scheduling is not paused.
 	//
-	//
-	// - true: Pause scheduling.
-	//
-	// - false: Do not pause scheduling.
-	//
-	//
-	//
-	//
-	// This parameter corresponds to the setting "Schedule Type" under "Schedule Configuration &gt; Time Properties" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console), when it is set to "pause scheduling".
+	// This parameter corresponds to the Pause Scheduling setting in the Schedule section of the Scheduling Configuration tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// false
 	Stop *bool `json:"Stop,omitempty" xml:"Stop,omitempty"`
-	// Timeout definition for scheduling configuration.
+	// The timeout definition in the scheduling configurations.
 	//
 	// example:
 	//
@@ -1031,19 +994,19 @@ func (s *GetFileResponseBodyDataNodeConfiguration) Validate() error {
 }
 
 type GetFileResponseBodyDataNodeConfigurationInputList struct {
-	// The output name of the upstream file on which this file depends.
+	// The output name of the upstream file on which the file depends.
 	//
-	// This parameter corresponds to "Parent Node Output Name" when "Same Cycle" is selected under "Schedule Configuration > Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Parent Node Output Name setting when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// project.001_out
 	Input *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The method for configuring file dependencies. Valid values:
+	// The method used to configure the dependencies of the file. Valid values:
 	//
-	// - MANUAL: Manually configured.
+	// - MANUAL: Manual configuration.
 	//
-	// - AUTO: Automatically parsed.
+	// - AUTO: Automatic parsing.
 	//
 	// example:
 	//
@@ -1082,9 +1045,9 @@ func (s *GetFileResponseBodyDataNodeConfigurationInputList) Validate() error {
 }
 
 type GetFileResponseBodyDataNodeConfigurationInputParameters struct {
-	// The parameter name of the input parameter in the node context. You can reference this parameter in code by using the ${...} syntax.
+	// The name of the input parameter in the node context. You can reference this parameter in the code by using the ${...} format.
 	//
-	// This parameter corresponds to the "Parameter Name" field under "Schedule Configuration > Node Context > Input Parameters of This Node" in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Parameter Name setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
@@ -1092,7 +1055,7 @@ type GetFileResponseBodyDataNodeConfigurationInputParameters struct {
 	ParameterName *string `json:"ParameterName,omitempty" xml:"ParameterName,omitempty"`
 	// The value source of the input parameter in the node context.
 	//
-	// This parameter corresponds to the "Value Source" field under "Schedule Configuration > Node Context > Input Parameters of This Node" in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Value Source setting in the Input Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
@@ -1131,23 +1094,17 @@ func (s *GetFileResponseBodyDataNodeConfigurationInputParameters) Validate() err
 }
 
 type GetFileResponseBodyDataNodeConfigurationOutputList struct {
-	// Output name of the file.
+	// The output name of the file.
 	//
-	//
-	//
-	//
-	// This parameter corresponds to the value in the "Output Name" column when "Same Cycle" is selected under "Schedule Configuration &gt; Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the value in the Output Name of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// dw_project.002_out
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
-	// Output value of the file.
+	// The output value of the file.
 	//
-	//
-	//
-	//
-	// This parameter corresponds to the value in the "Output Table" column when "Same Cycle" is selected under "Schedule Configuration &gt; Schedule Dependency" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the value in the Output Table of Current Node column when you select Same Cycle for Scheduling Dependencies of a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
@@ -1190,31 +1147,25 @@ type GetFileResponseBodyDataNodeConfigurationOutputParameters struct {
 	//
 	// example:
 	//
-	// It\\"s a context output parameter.
+	// It\"s a context output parameter.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The parameter name of the output parameter in the node context.
+	// The name of the output parameter in the node context.
 	//
-	// This parameter corresponds to the "Parameter Name" field under "Schedule Configuration > Node Context > Output Parameters of This Node" for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Parameter Name setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// output
 	ParameterName *string `json:"ParameterName,omitempty" xml:"ParameterName,omitempty"`
-	// The type of the expression for the node context output parameter. Valid values are as follows:
+	// The type of the expression for the output parameter in the node context. Valid values:
 	//
+	// - 1: Constant.
 	//
+	// - 2: Variable.
 	//
+	// - 3: Pass-through variable of a parameter node.
 	//
-	// - 1: constant
-	//
-	// - 2: variable
-	//
-	// - 3: pass-through variable from a parameter node
-	//
-	//
-	//
-	//
-	// This parameter corresponds to the "Type" field in the "Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node" section for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Type setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
@@ -1222,10 +1173,7 @@ type GetFileResponseBodyDataNodeConfigurationOutputParameters struct {
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The expression of the output parameter in the node context.
 	//
-	//
-	//
-	//
-	// This parameter corresponds to the "Value" field in the "Schedule Configuration &gt; Node Context &gt; Output Parameters of This Node" section for a Data Development job in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Value setting in the Output Parameters of Current Node section of the Node Context tab for a data development node in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
@@ -1282,7 +1230,7 @@ func (s *GetFileResponseBodyDataNodeConfigurationOutputParameters) Validate() er
 }
 
 type GetFileResponseBodyDataResourceDownloadLink struct {
-	// Link for downloading the resource.
+	// The link to the resource download URL.
 	//
 	// example:
 	//

@@ -42,7 +42,7 @@ type CreateDataQualityScanRequest struct {
 	//
 	// a-customized-uuid
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.
+	// The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
 	ComputeResource *CreateDataQualityScanRequestComputeResource `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty" type:"Struct"`
 	// The description of the data quality monitor.
 	//
@@ -50,7 +50,7 @@ type CreateDataQualityScanRequest struct {
 	//
 	// Daily data quality scanning of ods tables.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The configuration for hooks that run after the data quality monitor finishes.
+	// The hook configurations after the data quality monitor finishes running.
 	Hooks []*CreateDataQualityScanRequestHooks `json:"Hooks,omitempty" xml:"Hooks,omitempty" type:"Repeated"`
 	// The name of the data quality monitor.
 	//
@@ -64,9 +64,9 @@ type CreateDataQualityScanRequest struct {
 	//
 	// 95279527****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The execution parameter definitions of the data quality monitor.
+	// The execution parameters for the data quality monitor.
 	Parameters []*CreateDataQualityScanRequestParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Repeated"`
-	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.
+	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type CreateDataQualityScanRequest struct {
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The resource group used when the data quality monitor runs.
 	RuntimeResource *CreateDataQualityScanRequestRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The Spec code that defines the data quality monitor. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+	// The spec code for the data quality monitor. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type CreateDataQualityScanRequest struct {
 	//
 	// }
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
-	// The trigger settings of the data quality monitor.
+	// The trigger settings for the data quality monitor.
 	Trigger *CreateDataQualityScanRequestTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
 }
 
@@ -295,7 +295,7 @@ type CreateDataQualityScanRequestComputeResource struct {
 	//
 	// emr_first
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The additional settings for the data quality monitor at runtime.
+	// The advanced settings for the data quality monitor at runtime.
 	Runtime *CreateDataQualityScanRequestComputeResourceRuntime `json:"Runtime,omitempty" xml:"Runtime,omitempty" type:"Struct"`
 }
 
@@ -344,7 +344,7 @@ func (s *CreateDataQualityScanRequestComputeResource) Validate() error {
 }
 
 type CreateDataQualityScanRequestComputeResourceRuntime struct {
-	// The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
+	// The type of the engine. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
 	//
 	// - Hive: Hive SQL
 	//
@@ -356,13 +356,13 @@ type CreateDataQualityScanRequestComputeResourceRuntime struct {
 	//
 	// Hive
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The additional parameter settings when the Hive engine is used. Currently, only the queue can be set by using mapreduce.job.queuename.
+	// The advanced parameter settings for the Hive engine. Currently, you can only use mapreduce.job.queuename to specify a queue.
 	//
 	// example:
 	//
 	// {"mapreduce.job.queuename": "dq_queue"}
 	HiveConf map[string]interface{} `json:"HiveConf,omitempty" xml:"HiveConf,omitempty"`
-	// The additional parameter settings when the Spark engine is used. Currently, only the queue can be set by using spark.yarn.queue.
+	// The advanced parameter settings for the Spark engine. Currently, you can only use spark.yarn.queue to specify a queue.
 	//
 	// example:
 	//
@@ -410,17 +410,17 @@ func (s *CreateDataQualityScanRequestComputeResourceRuntime) Validate() error {
 }
 
 type CreateDataQualityScanRequestHooks struct {
-	// The condition that triggers the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
+	// The trigger condition for the hook. When this condition is met, the hook is triggered. Currently, only one expression syntax is supported:
 	//
-	// Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }` indicates that among the executed rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enumerations of severity in the conditional expression are consistent with those in the spec, and the enumerations of status are consistent with those in DataQualityResult.
+	// Specify multiple groups of rule severity levels and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that the condition is met if any of the executed rules has a severity of Normal and a check result of Fail, a severity of High and a check result of Error, or a severity of High and a check result of Warn. The enumerations for severity in the conditional expression are the same as those in the spec, and the enumerations for status are the same as those in DataQualityResult.
 	//
 	// example:
 	//
-	// results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }
+	// results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
 	// The type of the hook. Valid values:
 	//
-	// - BlockTaskInstance: blocks task instance scheduling.
+	// - BlockTaskInstance: Blocks the scheduling of task instances.
 	//
 	// example:
 	//
@@ -504,7 +504,7 @@ func (s *CreateDataQualityScanRequestParameters) Validate() error {
 }
 
 type CreateDataQualityScanRequestRuntimeResource struct {
-	// The compute unit (CU) consumption of the runtime configuration.
+	// The number of compute units (CUs) consumed by the runtime configuration.
 	//
 	// example:
 	//
@@ -516,7 +516,7 @@ type CreateDataQualityScanRequestRuntimeResource struct {
 	//
 	// 0525242e-d0ee-4bda-bc73-765d82f6a34a
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The image ID of the runtime configuration.
+	// The ID of the image used in the runtime configuration.
 	//
 	// example:
 	//
@@ -566,11 +566,11 @@ func (s *CreateDataQualityScanRequestRuntimeResource) Validate() error {
 type CreateDataQualityScanRequestTrigger struct {
 	// The IDs of the scheduled tasks that trigger the data quality monitor when the trigger method is set to BySchedule.
 	TaskIds []*int64 `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
-	// The trigger method of the data quality monitor. Valid values:
+	// The trigger method for the data quality monitor. Valid values:
 	//
-	// - ByManual: manual trigger. This is the default value.
+	// - ByManual: Manual trigger. This is the default value.
 	//
-	// - BySchedule: scheduled task instance trigger.
+	// - BySchedule: Triggered by a scheduled task instance.
 	//
 	// example:
 	//

@@ -32,17 +32,17 @@ type iListMyRelatedApprovalsShrinkRequest interface {
 }
 
 type ListMyRelatedApprovalsShrinkRequest struct {
-	// Filters by the requested permissions.
+	// Filters by requested permissions.
 	//
-	// Note: The types of permissions that can be requested vary based on the resource level and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+	// Note: The types of permissions that can be requested for resources at different levels vary and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	AccessTypesShrink *string `json:"AccessTypes,omitempty" xml:"AccessTypes,omitempty"`
 	// Filters by resource type.
 	//
-	// Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+	// Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ListMyRelatedApprovalsShrinkRequest struct {
 	//
 	// MaxCompute
 	DefSchema *string `json:"DefSchema,omitempty" xml:"DefSchema,omitempty"`
-	// The end time of the application. The value is a UNIX timestamp in milliseconds.
+	// The end of the application submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type ListMyRelatedApprovalsShrinkRequest struct {
 	//
 	// Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	GranteeShrink *string `json:"Grantee,omitempty" xml:"Grantee,omitempty"`
-	// The pagination cursor.
+	// The pagination token.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type ListMyRelatedApprovalsShrinkRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	ResourceShrink *string `json:"Resource,omitempty" xml:"Resource,omitempty"`
 	// Filters by least privilege resource type.
 	//
 	// Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// This parameter is required.
 	//
@@ -90,7 +90,7 @@ type ListMyRelatedApprovalsShrinkRequest struct {
 	//
 	// ["table", "column"]
 	ResourceTypeShrink *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The start time of the application. The value is a UNIX timestamp in milliseconds.
+	// The start of the application submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -98,23 +98,23 @@ type ListMyRelatedApprovalsShrinkRequest struct {
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// Filters by approval status. Valid values:
 	//
-	// - WaitApproval: Pending approval.
+	// - WaitApproval: pending approval
 	//
-	// - Confirmed: Pending authorization.
+	// - Confirmed: pending authorization
 	//
-	// - RejectApproval: Rejected.
+	// - RejectApproval: rejected
 	//
-	// - AuthorizeSucceed: Authorized.
+	// - AuthorizeSucceed: authorized
 	//
-	// - AuthorizeFailed: Authorization failed.
+	// - AuthorizeFailed: authorization failed
 	//
-	// - Deleted: Deleted.
+	// - Deleted: deleted
 	//
-	// - Canceled: Withdrawn.
+	// - Canceled: withdrawn
 	//
 	// example:
 	//
-	// WAIT_APPROVAL
+	// ["Deleted"]
 	StatusesShrink *string `json:"Statuses,omitempty" xml:"Statuses,omitempty"`
 }
 

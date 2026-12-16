@@ -36,7 +36,7 @@ type iCreateResourceFileRequest interface {
 }
 
 type CreateResourceFileRequest struct {
-	// The code content of the file. The code format varies depending on the code type (fileType). You can locate a job of the corresponding type in the Operation Center, right-click it, and select View Code to check the specific code format.
+	// The code content of the file. The code format varies based on the file type. You can find a task of the corresponding type in Operation Center, right-click the task, and select View Code to view the specific code format.
 	//
 	// example:
 	//
@@ -64,11 +64,7 @@ type CreateResourceFileRequest struct {
 	//
 	// Filename
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The code type of the file.
-	//
-	// Different file types correspond to different code types. For more information, see [DataWorks Node Types](https://help.aliyun.com/document_detail/600169.html).<br>
-	//
-	// You can also invoke the [ListFileType](https://help.aliyun.com/document_detail/212428.html) API to query the code types of files.
+	// The code type of the file. The code format depends on the file type. For more information, see DataWorks node types. To query the code type, call `ListFileType`.
 	//
 	// This parameter is required.
 	//
@@ -84,13 +80,13 @@ type CreateResourceFileRequest struct {
 	//
 	// origin_file_name.sql
 	OriginResourceName *string `json:"OriginResourceName,omitempty" xml:"OriginResourceName,omitempty"`
-	// The Alibaba Cloud User ID of the file owner. If this parameter is empty, the Alibaba Cloud User ID of the caller is used by default.
+	// The Alibaba Cloud user ID of the file owner. If this parameter is left empty, the Alibaba Cloud user ID of the caller is used by default.
 	//
 	// example:
 	//
 	// 1000000000001
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The ID of the DataWorks workspace. You can log on to the DataWorks console, go to the workspace configuration page, and obtain the workspace ID. This parameter is required to identify the DataWorks workspace for this API call.
+	// The ID of the DataWorks workspace. You can log on to the DataWorks console and go to the Workspace Management page to obtain the workspace ID. This parameter is used to determine the DataWorks workspace for the current API operation.
 	//
 	// This parameter is required.
 	//
@@ -98,7 +94,7 @@ type CreateResourceFileRequest struct {
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Indicates whether to synchronize and upload the resource to the compute engine.
+	// Specifies whether to synchronously upload the resource to the compute engine.
 	//
 	// This parameter is required.
 	//
@@ -106,23 +102,23 @@ type CreateResourceFileRequest struct {
 	//
 	// false
 	RegisterToCalcEngine *bool `json:"RegisterToCalcEngine,omitempty" xml:"RegisterToCalcEngine,omitempty"`
-	// The OSS URL for file upload provided by POP.
+	// The OSS URL provided by POP for uploading the file.
 	//
 	// example:
 	//
 	// http://bucketname1.oss-cn-shanghai.aliyuncs.com/example
 	ResourceFile *string `json:"ResourceFile,omitempty" xml:"ResourceFile,omitempty"`
-	// The Storage Path of the resource file on the compute engine. This field is currently used only by EMR and CDH. The EMR format is [osshdfs]://path/to/object, and for CDH, the default value must be /user/admin/lib.
+	// The storage path of the resource file in the compute engine. This field is used only by EMR and CDH. The EMR format is [osshdfs]://path/to/object, and the default value for CDH is /user/admin/lib.
 	//
 	// example:
 	//
 	// oss://oss-cn-shanghai.aliyuncs.com/emr-test
 	StorageURL *string `json:"StorageURL,omitempty" xml:"StorageURL,omitempty"`
-	// The upload mode for the resource file. This parameter currently applies only to File-type files in MaxCompute. Valid values:
+	// The upload mode of the file resource. This parameter takes effect only for File-type files in MaxCompute. Valid values:
 	//
-	// - true: Downloadable resource mode.
+	// - true: Uses the downloadable resource mode.
 	//
-	// - false: Online-editable text mode.
+	// - false: Uses the online editing text mode.
 	//
 	// example:
 	//

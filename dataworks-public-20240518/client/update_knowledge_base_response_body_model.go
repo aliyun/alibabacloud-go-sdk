@@ -109,19 +109,19 @@ func (s *UpdateKnowledgeBaseResponseBody) Validate() error {
 }
 
 type UpdateKnowledgeBaseResponseBodyData struct {
-	// The access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This field is read-only and cannot be set in a request.
+	// The read-only access role of the current caller. Valid values: OWNER, ADMIN, and VIEWER. This is not a write parameter.
 	//
 	// example:
 	//
 	// OWNER
 	AccessRole *string `json:"AccessRole,omitempty" xml:"AccessRole,omitempty"`
-	// The creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1790200400000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The user-maintained description. This parameter is optional.
+	// The user-maintained description. This field is optional.
 	//
 	// example:
 	//
@@ -133,7 +133,7 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The time of the last configuration modification.
+	// The time when the configuration was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -151,13 +151,13 @@ type UpdateKnowledgeBaseResponseBodyData struct {
 	//
 	// 1000000000000000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The public status. Valid values: ACTIVE (normal) and DELETED (deleted). The Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.
+	// The public status. Valid values: ACTIVE (normal) and DELETED (deleted). Get and List operations return only normal and visible knowledge bases. A successful deletion returns DELETED.
 	//
 	// example:
 	//
 	// ACTIVE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The personal or enterprise type of the knowledge base. The valid values are aligned with the existing permission rules.
+	// The personal or enterprise type of the knowledge base. The valid values align with the existing permission rules.
 	//
 	// example:
 	//

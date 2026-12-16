@@ -20,7 +20,7 @@ type iListServerIdeImagesResponseBody interface {
 }
 
 type ListServerIdeImagesResponseBody struct {
-	// The maximum number of records returned in this response.
+	// The maximum number of entries returned in the current response.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListServerIdeImagesResponseBody struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The pagination information.
 	PagingInfo *ListServerIdeImagesResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *ListServerIdeImagesResponseBody) Validate() error {
 }
 
 type ListServerIdeImagesResponseBodyPagingInfo struct {
-	// The list of images available for personal development environments.
+	// The list of available images for personal development environments.
 	Images []*ListServerIdeImagesResponseBodyPagingInfoImages `json:"Images,omitempty" xml:"Images,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -104,13 +104,13 @@ type ListServerIdeImagesResponseBodyPagingInfo struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of records that match the filter conditions.
+	// The total number of entries that meet the conditions.
 	//
 	// example:
 	//
@@ -176,25 +176,25 @@ func (s *ListServerIdeImagesResponseBodyPagingInfo) Validate() error {
 }
 
 type ListServerIdeImagesResponseBodyPagingInfoImages struct {
-	// The image ID used by the instance.
+	// The ID of the image used by the instance.
 	//
 	// example:
 	//
 	// System_serveride_notebook_20240822
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image name.
+	// The name of the image.
 	//
 	// example:
 	//
 	// serveride_notebook
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The image URL.
+	// The URL of the image.
 	//
 	// example:
 	//
 	// registry.cn-hangzhou.aliyuncs.com/example/serveride:latest
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// The image status.
+	// The status of the image.
 	//
 	// example:
 	//

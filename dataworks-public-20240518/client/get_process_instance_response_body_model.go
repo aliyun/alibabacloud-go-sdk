@@ -68,7 +68,7 @@ type GetProcessInstanceResponseBodyProcessInstance struct {
 	//
 	// 1107558004253538
 	Applicator *string `json:"Applicator,omitempty" xml:"Applicator,omitempty"`
-	// The username of the applicant\\"s Alibaba Cloud account.
+	// The Alibaba Cloud account name of the applicant.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetProcessInstanceResponseBodyProcessInstance struct {
 	//
 	// S-400007:ODPS acl auth failed. odps table acl auth failed
 	AuthErrorMessage *string `json:"AuthErrorMessage,omitempty" xml:"AuthErrorMessage,omitempty"`
-	// The process instance ID.
+	// The ID of the process instance.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type GetProcessInstanceResponseBodyProcessInstance struct {
 	//
 	// Business need
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The time when the approval process started.
+	// The time when the application was initiated.
 	//
 	// example:
 	//
@@ -106,11 +106,11 @@ type GetProcessInstanceResponseBodyProcessInstance struct {
 	StartTime interface{} `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The status of the process instance. Valid values:
 	//
-	// - `Completed`: The request is approved.
+	// - Completed: Approved.
 	//
-	// - `Running`: The request is in the approval process.
+	// - Running: Under approval.
 	//
-	// - `Aborted`: The request is withdrawn.
+	// - Aborted: Withdrawn.
 	//
 	// example:
 	//
@@ -261,7 +261,7 @@ type GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinition stru
 	//
 	// 323861511451222099
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the approval policy.
+	// The approval policy name.
 	//
 	// example:
 	//
@@ -440,29 +440,29 @@ func (s *GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinition)
 type GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionApprovalNodes struct {
 	// The type of the approver for the node. Valid values:
 	//
-	// - `DataWorksProjectRole`: A workspace role
+	// - DataWorksProjectRole: workspace role
 	//
-	// - `DataWorksProjectMember`: A workspace member
+	// - DataWorksProjectMember: workspace member
 	//
-	// - `TableAdministrator`: A table administrator
+	// - TableAdministrator: table owner
 	//
-	// - `TableOrProjectAdministrator`: A table or workspace administrator
+	// - TableOrProjectAdministrator: table or workspace administrator
 	//
-	// - `AliyunResourceOwner`: An Alibaba Cloud account
+	// - AliyunResourceOwner: Alibaba Cloud account
 	//
-	// - `MaxComputeRole`: A MaxCompute role
+	// - MaxComputeRole: MaxCompute role
 	//
-	// - `DLFAdmin`: A DlfLegacy administrator
+	// - DLFAdmin: DlfLegacy administrator
 	//
-	// - `DLFNextAdmin`: A DLFNext administrator
+	// - DLFNextAdmin: DLFNext administrator
 	//
-	// - `TenantRole`: A tenant role
+	// - TenantRole: tenant role
 	//
-	// - `EmrAdministrator`: An Emr administrator
+	// - EmrAdministrator: EMR administrator
 	//
-	// - `LindormAdministrator`: A Lindorm administrator
+	// - LindormAdministrator: Lindorm administrator
 	//
-	// - `AliyunRamUser`: A RAM user
+	// - AliyunRamUser: RAM user
 	//
 	// example:
 	//
@@ -628,11 +628,11 @@ func (s *GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionN
 }
 
 type GetProcessInstanceResponseBodyProcessInstanceApprovalProcessDefinitionRuleConditions struct {
-	// The expression of the rule condition. Format: `((#type==\\"typeValue\\"))`.
+	// The conditional expression for the policy to take effect, such as `((#type==\"typeValue\"))`.
 	//
 	// example:
 	//
-	// ((#odpsProject==\\"PX_BEIJING_TEST\\"))
+	// ((#odpsProject==\"PX_BEIJING_TEST\"))
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The rule scope. Valid values:
 	//
@@ -734,11 +734,15 @@ type GetProcessInstanceResponseBodyProcessInstanceApprovalTasks struct {
 	AssigneeName *string `json:"AssigneeName,omitempty" xml:"AssigneeName,omitempty"`
 	// The time when the task was completed.
 	//
+	// The value is a 13-digit number, such as `1715590800000`.
+	//
 	// example:
 	//
 	// 1715590800000
 	CompleteTime *int64 `json:"CompleteTime,omitempty" xml:"CompleteTime,omitempty"`
 	// The time when the task was created.
+	//
+	// The value is a 13-digit number, such as `1715587200000`.
 	//
 	// example:
 	//
@@ -885,29 +889,29 @@ func (s *GetProcessInstanceResponseBodyProcessInstanceApprovalTasks) Validate() 
 type GetProcessInstanceResponseBodyProcessInstanceApprovalTasksApprovalNode struct {
 	// The type of the approver for the node. Valid values:
 	//
-	// - `DataWorksProjectRole`: A workspace role
+	// - DataWorksProjectRole: workspace role
 	//
-	// - `DataWorksProjectMember`: A workspace member
+	// - DataWorksProjectMember: workspace member
 	//
-	// - `TableAdministrator`: A table administrator
+	// - TableAdministrator: table owner
 	//
-	// - `TableOrProjectAdministrator`: A table or workspace administrator
+	// - TableOrProjectAdministrator: table or workspace administrator
 	//
-	// - `AliyunResourceOwner`: An Alibaba Cloud account
+	// - AliyunResourceOwner: Alibaba Cloud account
 	//
-	// - `MaxComputeRole`: A MaxCompute role
+	// - MaxComputeRole: MaxCompute role
 	//
-	// - `DLFAdmin`: A DlfLegacy administrator
+	// - DLFAdmin: DlfLegacy administrator
 	//
-	// - `DLFNextAdmin`: A DLFNext administrator
+	// - DLFNextAdmin: DLFNext administrator
 	//
-	// - `TenantRole`: A tenant role
+	// - TenantRole: tenant role
 	//
-	// - `EmrAdministrator`: An Emr administrator
+	// - EmrAdministrator: EMR administrator
 	//
-	// - `LindormAdministrator`: A Lindorm administrator
+	// - LindormAdministrator: Lindorm administrator
 	//
-	// - `AliyunRamUser`: A RAM user
+	// - AliyunRamUser: RAM user
 	//
 	// example:
 	//

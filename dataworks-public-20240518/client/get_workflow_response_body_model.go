@@ -62,7 +62,7 @@ func (s *GetWorkflowResponseBody) Validate() error {
 }
 
 type GetWorkflowResponseBodyWorkflow struct {
-	// The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
+	// The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the workflow, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type GetWorkflowResponseBodyWorkflow struct {
 	ClientUniqueCode *string `json:"ClientUniqueCode,omitempty" xml:"ClientUniqueCode,omitempty"`
 	// The creation time.
 	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The time is a 13-digit timestamp, such as `1710239005403`.
 	//
 	// example:
 	//
@@ -92,9 +92,9 @@ type GetWorkflowResponseBodyWorkflow struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The project environment. Valid values:
 	//
-	// - Prod: production.
+	// - Prod: Production.
 	//
-	// - Dev: development.
+	// - Dev: Development.
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type GetWorkflowResponseBodyWorkflow struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The modification time.
 	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The time is a 13-digit timestamp, such as `1710239005403`.
 	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the user who modified the workflow.
+	// The account ID of the user who last modified the workflow.
 	//
 	// example:
 	//
@@ -148,9 +148,9 @@ type GetWorkflowResponseBodyWorkflow struct {
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The list of tags.
 	Tags []*GetWorkflowResponseBodyWorkflowTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The list of tasks.
+	// The list of nodes.
 	Tasks []*GetWorkflowResponseBodyWorkflowTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
-	// The trigger method.
+	// The trigger configuration.
 	Trigger *GetWorkflowResponseBodyWorkflowTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
 }
 
@@ -359,25 +359,25 @@ func (s *GetWorkflowResponseBodyWorkflow) Validate() error {
 type GetWorkflowResponseBodyWorkflowDependencies struct {
 	// The dependency type. Valid values:
 	//
-	// - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.
+	// - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes
 	//
-	// - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself.
+	// - CrossCycleDependsOnSelf: cross-cycle dependency on itself
 	//
-	// - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.
+	// - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
 	//
-	// - Normal: same-cycle dependency.
+	// - Normal: same-cycle dependency
 	//
 	// example:
 	//
 	// Normal
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The output identifier of the upstream task. This field is returned when the dependency type is same-cycle dependency and the input content is configured.
+	// The output identifier of the upstream task. This field is returned when the dependency type is Normal and the input content is configured.
 	//
 	// example:
 	//
 	// pre.odps_sql_demo_0
 	UpstreamOutput *string `json:"UpstreamOutput,omitempty" xml:"UpstreamOutput,omitempty"`
-	// The ID of the upstream task. This field is returned when the dependency type is cross-cycle dependency on other nodes or same-cycle dependency without input content configured. It is not returned in other cases.
+	// The ID of the upstream task. This field is returned when the dependency type is CrossCycleDependsOnOtherNode or Normal without input content configured. It is not returned in other cases.
 	//
 	// example:
 	//
@@ -425,7 +425,7 @@ func (s *GetWorkflowResponseBodyWorkflowDependencies) Validate() error {
 }
 
 type GetWorkflowResponseBodyWorkflowOutputs struct {
-	// The list of task output definitions.
+	// The list of node output definitions.
 	TaskOutputs []*GetWorkflowResponseBodyWorkflowOutputsTaskOutputs `json:"TaskOutputs,omitempty" xml:"TaskOutputs,omitempty" type:"Repeated"`
 }
 
@@ -541,7 +541,7 @@ type GetWorkflowResponseBodyWorkflowTasks struct {
 	//
 	// 1234
 	BaselineId *int64 `json:"BaselineId,omitempty" xml:"BaselineId,omitempty"`
-	// The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the task, the system automatically generates one and uniquely binds the code to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
+	// The client unique code of the node, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating the node, the system automatically generates a code and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting the resource, it must be the same as the client unique code used during creation.
 	//
 	// example:
 	//
@@ -549,13 +549,13 @@ type GetWorkflowResponseBodyWorkflowTasks struct {
 	ClientUniqueCode *string `json:"ClientUniqueCode,omitempty" xml:"ClientUniqueCode,omitempty"`
 	// The creation time.
 	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The time is a 13-digit timestamp, such as `1710239005403`.
 	//
 	// example:
 	//
 	// 1710239005403
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The account ID of the user who created the task.
+	// The account ID of the user who created the node.
 	//
 	// example:
 	//
@@ -571,15 +571,15 @@ type GetWorkflowResponseBodyWorkflowTasks struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The project environment. Valid values:
 	//
-	// - Prod: production.
+	// - Prod: Production.
 	//
-	// - Dev: development.
+	// - Dev: Development.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The ID of the task.
+	// The ID of the node.
 	//
 	// example:
 	//
@@ -587,31 +587,31 @@ type GetWorkflowResponseBodyWorkflowTasks struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The modification time.
 	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The time is a 13-digit timestamp, such as `1710239005403`.
 	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the user who modified the task.
+	// The account ID of the user who last modified the node.
 	//
 	// example:
 	//
 	// 1000
 	ModifyUser *string `json:"ModifyUser,omitempty" xml:"ModifyUser,omitempty"`
-	// The name of the task.
+	// The name of the node.
 	//
 	// example:
 	//
 	// SQL node
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The account ID of the task owner.
+	// The account ID of the node owner.
 	//
 	// example:
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+	// The priority of the node. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
 	//
 	// example:
 	//
@@ -629,19 +629,19 @@ type GetWorkflowResponseBodyWorkflowTasks struct {
 	//
 	// 60
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// Specifies whether the task can be rerun. Valid values:
+	// The configuration that specifies whether a node can be rerun. Valid values:
 	//
-	// - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+	// - AllDenied: Neither failed nor successful nodes can be rerun.
 	//
-	// - FailureAllowed: The task can be rerun only when it fails.
+	// - FailureAllowed: Only failed nodes can be rerun.
 	//
-	// - AllAllowed: The task can be rerun after either success or failure.
+	// - AllAllowed: Both failed and successful nodes can be rerun.
 	//
 	// example:
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of retries. This parameter takes effect only when the task is configured to allow reruns.
+	// The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
 	//
 	// example:
 	//
@@ -649,31 +649,31 @@ type GetWorkflowResponseBodyWorkflowTasks struct {
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
 	// The runtime environment configuration, such as the resource group information.
 	RuntimeResource *GetWorkflowResponseBodyWorkflowTasksRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The timeout period for task execution, in seconds.
+	// The timeout period for node execution, in seconds.
 	//
 	// example:
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The running mode when the task is triggered. Valid values:
+	// The running mode when the trigger is fired. Valid values:
 	//
-	// - Pause: paused.
+	// - Pause: Paused.
 	//
-	// - Skip: dry run.
+	// - Skip: Dry run.
 	//
-	// - Normal: normal running.
+	// - Normal: Normal operation.
 	//
 	// example:
 	//
 	// Normal
 	TriggerRecurrence *string `json:"TriggerRecurrence,omitempty" xml:"TriggerRecurrence,omitempty"`
-	// The type of the task.
+	// The type of the node.
 	//
 	// example:
 	//
 	// ODPS_SQL
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The ID of the workflow to which the task belongs.
+	// The ID of the workflow to which the node belongs.
 	//
 	// example:
 	//
@@ -932,19 +932,19 @@ func (s *GetWorkflowResponseBodyWorkflowTasksDataSource) Validate() error {
 }
 
 type GetWorkflowResponseBodyWorkflowTasksRuntimeResource struct {
-	// The number of compute units (CUs) consumed during task execution.
+	// The CU consumption configured for node execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for task execution.
+	// The ID of the image configured for node execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The identifier of the scheduling resource group configured for task execution.
+	// The identifier of the resource group for scheduling configured for node execution.
 	//
 	// example:
 	//
@@ -1000,37 +1000,37 @@ type GetWorkflowResponseBodyWorkflowTrigger struct {
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
 	// The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
 	//
-	// The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+	// The time is in the `yyyy-MM-dd HH:mm:ss` format, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
 	//
 	// example:
 	//
 	// 1970-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode when the workflow is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+	// The execution mode when triggered. This parameter takes effect when type is set to Scheduler. Valid values:
 	//
-	// - Pause: paused.
+	// - Pause: The workflow is paused.
 	//
-	// - Skip: dry run.
+	// - Skip: The workflow performs a dry run.
 	//
-	// - Normal: normal running.
+	// - Normal: The workflow runs normally.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler.
+	// The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler.
 	//
-	// The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
+	// The time is in the `yyyy-MM-dd HH:mm:ss` format, such as `1970-01-01 00:00:00`. The example does not include a time zone identifier.
 	//
 	// example:
 	//
 	// 1970-01-01 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The trigger type. Valid values:
+	// The type of the trigger method. Valid values:
 	//
-	// - Scheduler: triggered by a scheduling period.
+	// - Scheduler: Triggered periodically by scheduling.
 	//
-	// - Manual: manually triggered.
+	// - Manual: Triggered manually.
 	//
 	// example:
 	//

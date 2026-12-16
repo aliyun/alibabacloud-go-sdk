@@ -50,7 +50,7 @@ type ListCodeReviewsRequest struct {
 	//
 	// 23620
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The account ID of the specified reviewer. Exact match is used.
+	// The account ID of the specified reviewer for an exact match.
 	//
 	// example:
 	//

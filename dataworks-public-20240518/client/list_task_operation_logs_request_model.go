@@ -22,13 +22,13 @@ type iListTaskOperationLogsRequest interface {
 }
 
 type ListTaskOperationLogsRequest struct {
-	// The operation date, accurate to the day. Default value: the current day. Only operation logs from the past 31 days can be queried. The value is a timestamp.
+	// The date for which you want to query operation logs. Specify a UNIX timestamp in milliseconds. The query is performed on a daily basis. By default, the operation logs generated on the current day are queried. You can query only operation logs from the past 31 days.
 	//
 	// example:
 	//
 	// 1710239005403
 	Date *int64 `json:"Date,omitempty" xml:"Date,omitempty"`
-	// The task ID.
+	// The ID of the scheduled task. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type ListTaskOperationLogsRequest struct {
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The page number. Pages start from 1. Default value: 1.
+	// The page number. Pages start from page 1. Default value: 1.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type ListTaskOperationLogsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The project environment. Valid values:
 	//
-	// - Prod: production.
+	// - Prod: production
 	//
-	// - Dev: development.
+	// - Dev: development
 	//
 	// example:
 	//

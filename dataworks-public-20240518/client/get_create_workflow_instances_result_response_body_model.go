@@ -16,13 +16,13 @@ type iGetCreateWorkflowInstancesResultResponseBody interface {
 }
 
 type GetCreateWorkflowInstancesResultResponseBody struct {
-	// The request ID.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17XXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The creation result of the workflow instance.
+	// The workflow instance creation results.
 	Result *GetCreateWorkflowInstancesResultResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -62,23 +62,29 @@ func (s *GetCreateWorkflowInstancesResultResponseBody) Validate() error {
 }
 
 type GetCreateWorkflowInstancesResultResponseBodyResult struct {
-	// The error message. This parameter is returned only if the creation fails.
+	// The reason for the creation failure.
 	//
 	// example:
 	//
 	// Invalid Param xxx
 	FailureMessage *string `json:"FailureMessage,omitempty" xml:"FailureMessage,omitempty"`
-	// The creation status. Valid values: Creating (creation in progress), Created (creation succeeded), and CreateFailure (creation failed).
+	// The creation status. Valid values:
+	//
+	// - Creating: The creation is in progress.
+	//
+	// - Created: The creation succeeded.
+	//
+	// - CreateFailure: The creation failed.
 	//
 	// example:
 	//
 	// Created
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Unified workflow instance ID. For all task instances triggered under the same business date in a single trigger, the value of this field is identical. This field is returned after successful creation.
+	// The unified workflow instance IDs. The value of this field is the same for all task instances within a specific business date for a single trigger. This field is returned after the creation succeeds.
 	UnifiedWorkflowInstanceIds []*int64 `json:"UnifiedWorkflowInstanceIds,omitempty" xml:"UnifiedWorkflowInstanceIds,omitempty" type:"Repeated"`
-	// The workflow instance IDs. This parameter is returned only if the creation is successful.
+	// The IDs of the successfully created workflow instances. You can pass an ID to [GetWorkflowInstance](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance) to query the instance details.
 	WorkflowInstanceIds []*int64 `json:"WorkflowInstanceIds,omitempty" xml:"WorkflowInstanceIds,omitempty" type:"Repeated"`
-	// The list of task instance IDs corresponding to the workflow instance. This field is returned after successful creation.
+	// The IDs of the task instances associated with the workflows. The IDs correspond to the values in `WorkflowInstanceIds` in sequence. This parameter is returned when the creation succeeds.
 	WorkflowTaskInstanceIds []*int64 `json:"WorkflowTaskInstanceIds,omitempty" xml:"WorkflowTaskInstanceIds,omitempty" type:"Repeated"`
 }
 

@@ -50,7 +50,7 @@ type iUpdateTaskAsyncRequest interface {
 }
 
 type UpdateTaskAsyncRequest struct {
-	// The client unique code of the node, which is used to uniquely identify a node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create a node, the system automatically generates one. This code is uniquely bound to the resource ID. If you specify this parameter when you update or delete a resource, it must be the same as the client unique code used when the resource was created.
+	// The client unique code of the node, which is used to uniquely identify the node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the node, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.
 	//
 	// example:
 	//
@@ -66,17 +66,17 @@ type UpdateTaskAsyncRequest struct {
 	//
 	// This is a description.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The project environment. Valid values:
+	// The workspace environment. Valid values:
 	//
-	// - Prod: production.
+	// - `Prod`: production
 	//
-	// - Dev: development.
+	// - `Dev`: development
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The node ID.
+	// The ID of the node to be updated. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
 	//
 	// This parameter is required.
 	//
@@ -88,9 +88,9 @@ type UpdateTaskAsyncRequest struct {
 	Inputs *UpdateTaskAsyncRequestInputs `json:"Inputs,omitempty" xml:"Inputs,omitempty" type:"Struct"`
 	// The instance generation mode. Valid values:
 	//
-	// - T+1: generates instances on the next day.
+	// - T+1: Generates instances on the next day.
 	//
-	// - Immediately: generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish nodes, but new nodes are not automatically converted into instances.
+	// - Immediately: Generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is released. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and release nodes, but new nodes are not automatically converted into instances.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type UpdateTaskAsyncRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The output information.
 	Outputs *UpdateTaskAsyncRequestOutputs `json:"Outputs,omitempty" xml:"Outputs,omitempty" type:"Struct"`
-	// The Alibaba Cloud account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the mouse over the profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the invoker is used by default.
+	// The account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the pointer over the user profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type UpdateTaskAsyncRequest struct {
 	//
 	// 60000
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// Specifies whether the node can be rerun. Valid values:
+	// The configuration that specifies whether the node can be rerun. Valid values:
 	//
 	// - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
 	//
@@ -128,19 +128,19 @@ type UpdateTaskAsyncRequest struct {
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of retries. This parameter takes effect when the node is configured to be rerunnable.
+	// The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
 	//
 	// example:
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The runtime environment configuration, such as the resource group information.
+	// The runtime environment configurations, such as the resource group information.
 	RuntimeResource *UpdateTaskAsyncRequestRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The information about the script to be run.
+	// The runtime script information.
 	Script *UpdateTaskAsyncRequestScript `json:"Script,omitempty" xml:"Script,omitempty" type:"Struct"`
-	// The list of data asset tags to be bound.
+	// The list of data asset tags to be associated.
 	Tags []*UpdateTaskAsyncRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The timeout period defined in the scheduling configuration.
+	// The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.
 	//
 	// example:
 	//
@@ -414,13 +414,13 @@ func (s *UpdateTaskAsyncRequestDataSource) Validate() error {
 type UpdateTaskAsyncRequestDependencies struct {
 	// The dependency type. Valid values:
 	//
-	// - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes.
+	// - CrossCycleDependsOnChildren: cross-cycle dependency on first-level child nodes
 	//
-	// - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself.
+	// - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
 	//
-	// - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes.
+	// - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
 	//
-	// - Normal: same-cycle dependency.
+	// - Normal: same-cycle dependency
 	//
 	// This parameter is required.
 	//
@@ -428,13 +428,13 @@ type UpdateTaskAsyncRequestDependencies struct {
 	//
 	// Normal
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The output identifier of the upstream node. This field is returned when the dependency is a same-cycle dependency and the input content is set.
+	// The output identifier of the upstream node. This field is returned when the dependency is a same-cycle dependency and the input content is specified.
 	//
 	// example:
 	//
 	// pre.odps_sql_demo_0
 	UpstreamOutput *string `json:"UpstreamOutput,omitempty" xml:"UpstreamOutput,omitempty"`
-	// The ID of the upstream node. This field is returned when the dependency is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not set. It is not returned in other cases.
+	// The ID of the upstream node. This field is returned when the dependency is a cross-cycle dependency on other nodes or a same-cycle dependency and the input content is not specified. It is not returned in other cases.
 	//
 	// example:
 	//
@@ -742,13 +742,13 @@ func (s *UpdateTaskAsyncRequestOutputsVariables) Validate() error {
 }
 
 type UpdateTaskAsyncRequestRuntimeResource struct {
-	// The number of compute units (CUs) consumed by the node runtime configuration.
+	// The CU consumption for the node runtime configuration.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The image ID of the node runtime configuration.
+	// The image ID for the node runtime configuration.
 	//
 	// example:
 	//
@@ -804,7 +804,7 @@ func (s *UpdateTaskAsyncRequestRuntimeResource) Validate() error {
 type UpdateTaskAsyncRequestScript struct {
 	// Deprecated
 	//
-	// The content of the script.
+	// The script content.
 	//
 	// example:
 	//
@@ -896,43 +896,41 @@ func (s *UpdateTaskAsyncRequestTags) Validate() error {
 }
 
 type UpdateTaskAsyncRequestTrigger struct {
-	// The cron expression. This parameter takes effect when the Type parameter is set to Scheduler.
+	// The cron expression. This parameter takes effect only when the Type parameter is set to Scheduler.
 	//
 	// example:
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The cycle type. This parameter takes effect when Type is set to Scheduler and the cron expression specifies scheduling at a specific hour. Valid values:
+	// The scheduling cycle. This parameter takes effect when `Type` is set to `Scheduler` and the cron expression schedules the node for a specific hour. Default value: `Daily`. Valid values:
 	//
-	// - Daily: Specifies daily scheduling.
+	// - `Daily`: daily scheduling.
 	//
-	// - NotDaily: Specifies hourly scheduling.
-	//
-	// Default value: Daily.
+	// - `NotDaily`: hourly scheduling.
 	//
 	// example:
 	//
 	// Daily
 	CycleType *string `json:"CycleType,omitempty" xml:"CycleType,omitempty"`
-	// The expiration time of the periodic trigger. This parameter takes effect when the type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
+	// The expiration time of the periodic trigger. This parameter takes effect only when the Type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode when the node is triggered. This parameter takes effect when the type parameter is set to Scheduler. Valid values:
+	// The running mode upon triggering. This parameter takes effect only when the Type parameter is set to Scheduler. Valid values:
 	//
-	// - Pause: paused.
+	// - Pause: pauses the node.
 	//
-	// - Skip: dry run.
+	// - Skip: runs a dry-run instance.
 	//
-	// - Normal: normal running.
+	// - Normal: runs the node normally.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The start time of the recurring trigger. This parameter takes effect when the type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
+	// The start time of the periodic trigger. This parameter takes effect only when the Type parameter is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
 	//
 	// example:
 	//
@@ -942,7 +940,7 @@ type UpdateTaskAsyncRequestTrigger struct {
 	//
 	// - Scheduler: triggered by a scheduling cycle.
 	//
-	// - Manual: manually triggered.
+	// - Manual: triggered manually.
 	//
 	// example:
 	//

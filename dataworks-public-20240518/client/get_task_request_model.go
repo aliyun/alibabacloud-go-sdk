@@ -16,7 +16,7 @@ type iGetTaskRequest interface {
 }
 
 type GetTaskRequest struct {
-	// The task ID.
+	// The ID of the scheduled task. You can obtain the ID from `PagingInfo.Tasks[].Id` returned by [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks).
 	//
 	// This parameter is required.
 	//
@@ -24,11 +24,11 @@ type GetTaskRequest struct {
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The environment of the workspace. Valid values:
+	// The project environment. Valid values:
 	//
-	// - Prod: production environment
+	// - Prod: production
 	//
-	// - Dev: development environment
+	// - Dev: development
 	//
 	// example:
 	//

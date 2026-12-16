@@ -24,7 +24,7 @@ type iListFilesResponseBody interface {
 }
 
 type ListFilesResponseBody struct {
-	// The returned data details.
+	// The details of the response data.
 	Data *ListFilesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -44,7 +44,7 @@ type ListFilesResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. You can use this ID to troubleshoot issues.
+	// The request ID. You can use this ID to troubleshoot errors.
 	//
 	// example:
 	//
@@ -134,21 +134,21 @@ func (s *ListFilesResponseBody) Validate() error {
 }
 
 type ListFilesResponseBodyData struct {
-	// The file details.
+	// The details of the files.
 	Files []*ListFilesResponseBodyDataFiles `json:"Files,omitempty" xml:"Files,omitempty" type:"Repeated"`
-	// The page number of the returned data.
+	// The page number of the requested data.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of data entries returned on each page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries that meet the conditions.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -214,31 +214,27 @@ func (s *ListFilesResponseBodyData) Validate() error {
 }
 
 type ListFilesResponseBodyDataFiles struct {
-	// The path of the folder where the file is stored.
+	// The path of the folder where the file is located.
 	//
 	// example:
 	//
 	// Business_process/my_first_business_process/MaxCompute/ods_layer
 	AbsoluteFolderPath *string `json:"AbsoluteFolderPath,omitempty" xml:"AbsoluteFolderPath,omitempty"`
-	// Indicates whether the automatic parsing feature is enabled for the file. Valid values:
-	//
-	//
-	//
+	// Specifies whether the automatic parsing feature is enabled for the file. Valid values:
 	//
 	// - true: The file automatically parses code.
 	//
 	// - false: The file does not automatically parse code.
 	//
-	//
-	//
-	//
-	// This parameter corresponds to the "Code Parsing" option when you select "Same Cycle" in "Scheduling Configuration &gt; Scheduling Dependencies" for a Data Studio task in the [DataWorks console](https://workbench.data.aliyun.com/console).
+	// This parameter corresponds to the Code Parsing setting when you select Same Cycle for Schedule Dependencies in the Schedule section of the Data Studio page in the [DataWorks console](https://workbench.data.aliyun.com/console).
 	//
 	// example:
 	//
 	// true
 	AutoParsing *bool `json:"AutoParsing,omitempty" xml:"AutoParsing,omitempty"`
-	// **[Deprecated]*	- The ID of the workflow to which the file belongs. This field is deprecated. Use the BusinessId field instead.
+	// Deprecated
+	//
+	// **[Deprecated]*	- The ID of the workflow to which the file belongs. Use the BusinessId field instead.
 	//
 	// example:
 	//
@@ -250,25 +246,31 @@ type ListFilesResponseBodyDataFiles struct {
 	//
 	// 300000
 	BusinessId *int64 `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The current commit status of the file. Valid values: 0 (the latest code has not been committed) and 1 (the latest code has been committed).
+	// The current commit status of the file. Valid values:
+	//
+	// - 0: The latest code is not committed.
+	//
+	// - 1: The latest code is committed.
 	//
 	// example:
 	//
 	// 1
 	CommitStatus *int32 `json:"CommitStatus,omitempty" xml:"CommitStatus,omitempty"`
-	// The name of the data source used when the task corresponding to the file is executed.
+	// The name of the data source used to run the task corresponding to the file.
 	//
 	// example:
 	//
 	// odps_source
 	ConnectionName *string `json:"ConnectionName,omitempty" xml:"ConnectionName,omitempty"`
-	// **[Deprecated]*	- This parameter is deprecated. You can call the [GetFile](https://help.aliyun.com/document_detail/173954.html) operation to query file content.
+	// Deprecated
+	//
+	// Deprecated. Call `GetFile` to retrieve the file content.
 	//
 	// example:
 	//
 	// SHOW TABLES;
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The timestamp when the file was created, in milliseconds.
+	// The timestamp in milliseconds when the file was created.
 	//
 	// example:
 	//
@@ -292,7 +294,7 @@ type ListFilesResponseBodyDataFiles struct {
 	//
 	// my test datastudio file
 	FileDescription *string `json:"FileDescription,omitempty" xml:"FileDescription,omitempty"`
-	// The ID of the folder where the file is stored.
+	// The ID of the folder where the file is located.
 	//
 	// example:
 	//
@@ -310,21 +312,21 @@ type ListFilesResponseBodyDataFiles struct {
 	//
 	// ods_user_info_d
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The file type. Different file types have different codes. For more information, see [DataWorks nodes](https://help.aliyun.com/document_detail/600169.html).
+	// The type of the file. Different file types use different code types. For more information, see [DataWorks node types](https://help.aliyun.com/document_detail/600169.html).
 	//
 	// example:
 	//
 	// 10
 	FileType *int32 `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// If the current file is a MaxCompute resource file, this field indicates whether the resource file needs to be uploaded to MaxCompute.
+	// Indicates whether the resource file needs to be uploaded to MaxCompute if the current file is a MaxCompute resource file.
 	//
-	// This parameter needs to be configured only when the file is a MaxCompute resource file.
+	// You need to configure this parameter only when the file is a MaxCompute resource file.
 	//
 	// example:
 	//
 	// false
 	IsMaxCompute *bool `json:"IsMaxCompute,omitempty" xml:"IsMaxCompute,omitempty"`
-	// The timestamp of the last file edit, in milliseconds.
+	// The timestamp in milliseconds when the file was last edited.
 	//
 	// example:
 	//
@@ -348,7 +350,7 @@ type ListFilesResponseBodyDataFiles struct {
 	//
 	// 3872572****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// If the current file is an internal file of a combined node, this field indicates the ID of the corresponding combined node file.
+	// The ID of the corresponding combination node file if the current file is an internal file of a combination node file.
 	//
 	// example:
 	//
@@ -356,20 +358,17 @@ type ListFilesResponseBodyDataFiles struct {
 	ParentId *int64 `json:"ParentId,omitempty" xml:"ParentId,omitempty"`
 	// The functional module to which the file belongs. Valid values:
 	//
-	//
-	//
-	//
 	// - NORMAL: Data Studio.
 	//
-	// - MANUAL: manual node.
+	// - MANUAL: Manual task.
 	//
-	// - MANUAL_BIZ: manual workflow.
+	// - MANUAL_BIZ: Manual workflow.
 	//
-	// - SKIP: dry-run scheduling in Data Studio.
+	// - SKIP: Dry run in Data Studio.
 	//
-	// - ADHOCQUERY: ad hoc query.
+	// - ADHOCQUERY: Ad hoc query.
 	//
-	// - COMPONENT: component management.
+	// - COMPONENT: Component management.
 	//
 	// example:
 	//

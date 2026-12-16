@@ -26,7 +26,7 @@ type iUpdateKnowledgeSourceRequest interface {
 }
 
 type UpdateKnowledgeSourceRequest struct {
-	// The complete configuration for Type=DATA_SOURCE.
+	// The full configuration for Type=DATA_SOURCE.
 	DataSource *UpdateKnowledgeSourceRequestDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
 	// The new description.
 	//
@@ -34,7 +34,7 @@ type UpdateKnowledgeSourceRequest struct {
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The complete configuration for Type=DOCUMENT. Credentials are not returned after they are written.
+	// The full configuration for Type=DOCUMENT. Credentials are not returned in the response after being saved.
 	Document *UpdateKnowledgeSourceRequestDocument `json:"Document,omitempty" xml:"Document,omitempty" type:"Struct"`
 	// The ID of the knowledge base to which the source belongs.
 	//
@@ -50,9 +50,9 @@ type UpdateKnowledgeSourceRequest struct {
 	//
 	// Sales Project
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The complete configuration for Type=PROJECT.
+	// The full configuration for Type=PROJECT.
 	Project *UpdateKnowledgeSourceRequestProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
-	// The source ID.
+	// The ID of the source.
 	//
 	// This parameter is required.
 	//
@@ -153,7 +153,7 @@ func (s *UpdateKnowledgeSourceRequest) Validate() error {
 }
 
 type UpdateKnowledgeSourceRequestDataSource struct {
-	// The DataWorks data source ID. The server uses this ID to resolve the associated workspace, environment, and data source type.
+	// The ID of the DataWorks data source. The server uses this ID to resolve the associated workspace, environment, and data source type.
 	//
 	// example:
 	//
@@ -183,21 +183,21 @@ func (s *UpdateKnowledgeSourceRequestDataSource) Validate() error {
 }
 
 type UpdateKnowledgeSourceRequestDocument struct {
-	// The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. This value cannot be changed after creation.
+	// The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The value cannot be changed after creation.
 	//
 	// example:
 	//
 	// WECOM
 	ConnectorType *string `json:"ConnectorType,omitempty" xml:"ConnectorType,omitempty"`
-	// The DingTalk configuration. This parameter is present only when the connector type is DINGTALK.
+	// Present only when the connector type is DingTalk.
 	DingTalk *UpdateKnowledgeSourceRequestDocumentDingTalk `json:"DingTalk,omitempty" xml:"DingTalk,omitempty" type:"Struct"`
-	// The Feishu configuration. This parameter is present only when the connector type is FEISHU.
+	// Present only when the connector type is Feishu.
 	Feishu *UpdateKnowledgeSourceRequestDocumentFeishu `json:"Feishu,omitempty" xml:"Feishu,omitempty" type:"Struct"`
-	// The Lark configuration. This parameter is present only when the connector type is LARK.
+	// Present only when the connector type is Lark.
 	Lark *UpdateKnowledgeSourceRequestDocumentLark `json:"Lark,omitempty" xml:"Lark,omitempty" type:"Struct"`
-	// The WeCom configuration. This parameter is present only when the connector type is WECOM.
+	// Present only when the connector type is WeCom.
 	WeCom *UpdateKnowledgeSourceRequestDocumentWeCom `json:"WeCom,omitempty" xml:"WeCom,omitempty" type:"Struct"`
-	// The Yuque configuration. This parameter is present only when the connector type is YUQUE.
+	// Present only when the connector type is Yuque.
 	Yuque *UpdateKnowledgeSourceRequestDocumentYuque `json:"Yuque,omitempty" xml:"Yuque,omitempty" type:"Struct"`
 }
 
@@ -293,7 +293,7 @@ func (s *UpdateKnowledgeSourceRequestDocument) Validate() error {
 }
 
 type UpdateKnowledgeSourceRequestDocumentDingTalk struct {
-	// The MCP authorization credential for the DingTalk document connector. This credential is used only for creation or updates and is not returned in the response.
+	// The MCP authorization credential for the DingTalk document connector. It is used only for creation or updates and is not returned in the response.
 	//
 	// example:
 	//
@@ -334,13 +334,13 @@ func (s *UpdateKnowledgeSourceRequestDocumentDingTalk) Validate() error {
 }
 
 type UpdateKnowledgeSourceRequestDocumentFeishu struct {
-	// The application ID of Feishu or Lark. This is not the AppSecret.
+	// The ID of the Feishu or Lark application. This is not the AppSecret.
 	//
 	// example:
 	//
 	// app-001
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+	// The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
 	//
 	// example:
 	//
@@ -390,13 +390,13 @@ func (s *UpdateKnowledgeSourceRequestDocumentFeishu) Validate() error {
 }
 
 type UpdateKnowledgeSourceRequestDocumentLark struct {
-	// The application ID of Feishu or Lark. This is not the AppSecret.
+	// The ID of the Feishu or Lark application. This is not the AppSecret.
 	//
 	// example:
 	//
 	// app-001
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The secret of the Feishu or Lark application. This secret is used only for creation or updates and is not returned in the response.
+	// The secret of the Feishu or Lark application. It is used only for creation or updates and is not returned in the response.
 	//
 	// example:
 	//
@@ -446,13 +446,13 @@ func (s *UpdateKnowledgeSourceRequestDocumentLark) Validate() error {
 }
 
 type UpdateKnowledgeSourceRequestDocumentWeCom struct {
-	// The WeCom bot ID.
+	// The ID of the WeCom bot.
 	//
 	// example:
 	//
 	// bot-001
 	BotId *string `json:"BotId,omitempty" xml:"BotId,omitempty"`
-	// The secret of the WeCom bot. This secret is used only for creation or updates and is not returned in the response.
+	// The secret of the WeCom bot. It is used only for creation or updates and is not returned in the response.
 	//
 	// example:
 	//
@@ -545,7 +545,7 @@ type UpdateKnowledgeSourceRequestDocumentYuqueTeams struct {
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
 	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
-	// The Yuque team access credential. This credential is used only for creation or updates and is not returned in the response.
+	// The access credential for the Yuque team. It is used only for creation or updates and is not returned in the response.
 	//
 	// example:
 	//
@@ -593,13 +593,13 @@ func (s *UpdateKnowledgeSourceRequestDocumentYuqueTeams) Validate() error {
 }
 
 type UpdateKnowledgeSourceRequestProject struct {
-	// Optional. Limits the read environment to Dev or Prod. If this parameter is not specified, cross-environment read access is not granted.
+	// Optional. Restricts reads to `Dev` or `Prod`. If this field is omitted, the caller still needs authorization to read either environment.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The DataWorks workspace ID, which is used to locate the source.
+	// The ID of the DataWorks workspace. This field is used to locate the source.
 	//
 	// example:
 	//

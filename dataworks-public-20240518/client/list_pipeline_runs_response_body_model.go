@@ -166,15 +166,15 @@ type ListPipelineRunsResponseBodyPagingInfoPipelineRuns struct {
 	//
 	// 097c73fe-ed6e-4fb1-b109-a5d59e46cd58
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The error message returned when an error occurs during a deployment stage.
+	// The error message returned when an error occurs in the deployment stage.
 	//
 	// example:
 	//
 	// Error message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The time when the deployment pipeline was updated.
+	// The update time.
 	//
-	// The value is a 13-digit timestamp, such as `1702736654000`.
+	// The value is a 13-digit number, such as `1702736654000`.
 	//
 	// example:
 	//
@@ -192,17 +192,17 @@ type ListPipelineRunsResponseBodyPagingInfoPipelineRuns struct {
 	//
 	// Valid values:
 	//
-	// - Init: Initialized.
+	// - Init: The pipeline is initialized.
 	//
-	// - Running: Running.
+	// - Running: The pipeline is running.
 	//
-	// - Success: Succeeded.
+	// - Success: The pipeline succeeded.
 	//
-	// - Fail: Failed.
+	// - Fail: The pipeline failed.
 	//
-	// - Termination: Terminated.
+	// - Termination: The pipeline is terminated.
 	//
-	// - Cancel: Canceled.
+	// - Cancel: The pipeline is canceled.
 	//
 	// example:
 	//
@@ -319,7 +319,7 @@ type ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages struct {
 	//
 	// DEV_CHECK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The description of the deployment stage.
+	// The description of the stage.
 	//
 	// example:
 	//
@@ -331,13 +331,13 @@ type ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages struct {
 	//
 	// {"checkerList": [{"code": "BuildPackageChecker", "name": "package check"}, {"code": "NodeParentDependency", "name": "downstream dependency check"}, {"code": "NodeInProcess", "name": "offline process check"}]}
 	Detail map[string]interface{} `json:"Detail,omitempty" xml:"Detail,omitempty"`
-	// The error message returned when an error occurs during a deployment stage.
+	// The error message returned when an error occurs in the deployment stage.
 	//
 	// example:
 	//
 	// Error message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The name of the deployment stage.
+	// The name of the stage.
 	//
 	// example:
 	//
@@ -347,17 +347,17 @@ type ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages struct {
 	//
 	// Valid values:
 	//
-	// - Init: Initialized.
+	// - Init: The stage is initialized.
 	//
-	// - Running: Running.
+	// - Running: The stage is running.
 	//
-	// - Success: Succeeded.
+	// - Success: The stage succeeded.
 	//
-	// - Fail: Failed.
+	// - Fail: The stage failed.
 	//
-	// - Termination: Terminated.
+	// - Termination: The stage is terminated.
 	//
-	// - Cancel: Canceled.
+	// - Cancel: The stage is canceled.
 	//
 	// example:
 	//
@@ -369,19 +369,19 @@ type ListPipelineRunsResponseBodyPagingInfoPipelineRunsStages struct {
 	//
 	// 1
 	Step *int32 `json:"Step,omitempty" xml:"Step,omitempty"`
-	// The type of the deployment stage. This parameter categorizes the operation type of the deployment stage.
+	// The type of the deployment stage. This parameter classifies the operation type of the deployment stage.
 	//
 	// Valid values:
 	//
-	// - Deploy: Deployment operation.
+	// - Deploy: The deployment operation.
 	//
-	// - Check: Check operation.
+	// - Check: The check operation.
 	//
-	// - Offline: Undeployment operation.
+	// - Offline: The offline operation.
 	//
-	// - Build: Build operation.
+	// - Build: The build operation.
 	//
-	// - Delete: Delete operation.
+	// - Delete: The delete operation.
 	//
 	// example:
 	//

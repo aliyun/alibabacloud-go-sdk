@@ -18,7 +18,7 @@ type iListUpstreamTasksResponseBody interface {
 type ListUpstreamTasksResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListUpstreamTasksResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -74,15 +74,17 @@ type ListUpstreamTasksResponseBodyPagingInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The tasks. This parameter is deprecated and replaced by the UpstreamTasks parameter.
+	// Deprecated
+	//
+	// **[Deprecated]*	- The list of nodes. Use UpstreamTasks instead.
 	Tasks []*ListUpstreamTasksResponseBodyPagingInfoTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of upstream nodes for this node.
 	//
 	// example:
 	//
 	// 100
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The ancestor tasks.
+	// The list of upstream nodes. Each item contains the node information and dependency type.
 	UpstreamTasks []*ListUpstreamTasksResponseBodyPagingInfoUpstreamTasks `json:"UpstreamTasks,omitempty" xml:"UpstreamTasks,omitempty" type:"Repeated"`
 }
 
@@ -170,37 +172,47 @@ type ListUpstreamTasksResponseBodyPagingInfoTasks struct {
 	BaselineId *int64 `json:"BaselineId,omitempty" xml:"BaselineId,omitempty"`
 	// The creation time.
 	//
+	// The value is a 13-digit number, such as `1710239005403`.
+	//
 	// example:
 	//
 	// 1710239005403
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The account ID of the creator.
+	// The account ID of the user who created the node.
 	//
 	// example:
 	//
 	// 1000
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// The information about the associated data source.
+	// The associated data source information.
 	DataSource *ListUpstreamTasksResponseBodyPagingInfoTasksDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The description of the task.
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The environment of the workspace. Valid values: Prod (production) and Dev (development).
+	// The project environment.
+	//
+	// - Prod: Production.
+	//
+	// - Dev: Development.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The task ID.
+	// The unique identifier of the node.
 	//
 	// example:
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The instance generation mode. Valid values: T+1 (generate the next day) and Immediately (generate immediately).
+	// The instance generation mode.
+	//
+	// - T+1: Generated on the next day.
+	//
+	// - Immediately: Generated immediately.
 	//
 	// example:
 	//
@@ -208,29 +220,31 @@ type ListUpstreamTasksResponseBodyPagingInfoTasks struct {
 	InstanceMode *string `json:"InstanceMode,omitempty" xml:"InstanceMode,omitempty"`
 	// The modification time.
 	//
+	// The value is a 13-digit number, such as `1710239005403`.
+	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the modifier.
+	// The account ID of the user who modified the node.
 	//
 	// example:
 	//
 	// 1000
 	ModifyUser *string `json:"ModifyUser,omitempty" xml:"ModifyUser,omitempty"`
-	// The name of the task.
+	// The name.
 	//
 	// example:
 	//
 	// SQL node
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The account ID of the task owner.
+	// The account ID of the node owner.
 	//
 	// example:
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+	// The node priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
 	//
 	// example:
 	//
@@ -238,77 +252,63 @@ type ListUpstreamTasksResponseBodyPagingInfoTasks struct {
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// Deprecated
 	//
-	// The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter.
-	//
-	// Valid values:
-	//
-	// - Prod
-	//
-	// - Dev
+	// **[Deprecated]*	- The project environment. Use EnvType instead.
 	//
 	// example:
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The workspace ID.
+	// The project ID.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The rerun interval. Unit: seconds.
+	// The retry time interval, in seconds.
 	//
 	// example:
 	//
 	// 60
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// The rerun mode.
-	//
-	// Valid values:
-	//
-	// - AllDenied: The task cannot be rerun regardless of whether it is successfully run or fails to run.
-	//
-	// - FailureAllowed: The task can be rerun only after it fails to run.
-	//
-	// - AllAllowed: The task can be rerun regardless of whether it is successfully run or fails to run.
+	// The rerun configuration for the node.
 	//
 	// example:
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+	// The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
 	//
 	// example:
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The configurations of the runtime environment, such as the resource group information.
+	// The runtime environment configuration, such as the resource group information.
 	RuntimeResource *ListUpstreamTasksResponseBodyPagingInfoTasksRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The scheduling dependency type. Valid values:
+	// The dependency type.
 	//
-	// - Normal: same-cycle scheduling dependency
+	// - Normal: Same-cycle dependency.
 	//
-	// - CrossCycle: cross-cycle scheduling dependency
+	// - CrossCycle: Cross-cycle dependency.
 	//
 	// example:
 	//
 	// Normal
 	StepType *string `json:"StepType,omitempty" xml:"StepType,omitempty"`
-	// The timeout period of task running. Unit: seconds.
+	// The node execution timeout period, in seconds.
 	//
 	// example:
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The method to trigger task scheduling.
+	// The trigger type of the node.
 	Trigger *ListUpstreamTasksResponseBodyPagingInfoTasksTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
-	// The type of the task.
+	// The node type.
 	//
 	// example:
 	//
 	// ODPS_SQL
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The ID of the workflow to which the task belongs.
+	// The ID of the workflow to which the node belongs.
 	//
 	// example:
 	//
@@ -590,19 +590,19 @@ func (s *ListUpstreamTasksResponseBodyPagingInfoTasksDataSource) Validate() erro
 }
 
 type ListUpstreamTasksResponseBodyPagingInfoTasksRuntimeResource struct {
-	// The number of compute units (CUs) configured for task running.
+	// The compute unit (CU) consumption configured for node execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for task running.
+	// The ID of the image configured for node execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The ID of the resource group for scheduling configured for task running.
+	// The identifier of the scheduling resource group configured for node execution.
 	//
 	// example:
 	//
@@ -650,33 +650,29 @@ func (s *ListUpstreamTasksResponseBodyPagingInfoTasksRuntimeResource) Validate()
 }
 
 type ListUpstreamTasksResponseBodyPagingInfoTasksTrigger struct {
-	// The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The cron expression. This parameter takes effect only when Type is set to Scheduler.
 	//
 	// example:
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The expiration time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. This example does not include a time zone identifier.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler.
-	//
-	// Valid values:
-	//
-	// - Pause
-	//
-	// - Skip
-	//
-	// - Normal
+	// The running mode upon triggering. This parameter takes effect only when Type is set to Scheduler.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The start time of the periodic trigger. This field applies when `Type` is set to `Scheduler`.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, for example, `1970-01-01 00:00:00`. The example does not include a time zone identifier.
 	//
 	// example:
 	//
@@ -689,12 +685,6 @@ type ListUpstreamTasksResponseBodyPagingInfoTasksTrigger struct {
 	// Asia/Shanghai
 	Timezone *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
 	// The trigger type.
-	//
-	// Valid values:
-	//
-	// - Scheduler: scheduling cycle-based trigger
-	//
-	// - Manual: manual trigger
 	//
 	// example:
 	//
@@ -769,17 +759,17 @@ func (s *ListUpstreamTasksResponseBodyPagingInfoTasksTrigger) Validate() error {
 }
 
 type ListUpstreamTasksResponseBodyPagingInfoUpstreamTasks struct {
-	// The scheduling dependency type. Valid values:
+	// The dependency type.
 	//
-	// - Normal: same-cycle scheduling dependency
+	// - Normal: Same-cycle dependency.
 	//
-	// - CrossCycle: cross-cycle scheduling dependency
+	// - CrossCycle: Cross-cycle dependency.
 	//
 	// example:
 	//
 	// Normal
 	DependencyType *string `json:"DependencyType,omitempty" xml:"DependencyType,omitempty"`
-	// The information about the task.
+	// The detailed information of the node.
 	Task *ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTask `json:"Task,omitempty" xml:"Task,omitempty" type:"Struct"`
 }
 
@@ -827,37 +817,43 @@ type ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTask struct {
 	BaselineId *int64 `json:"BaselineId,omitempty" xml:"BaselineId,omitempty"`
 	// The creation time.
 	//
+	// The value is a 13-digit number, such as `1710239005403`.
+	//
 	// example:
 	//
 	// 1710239005403
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The account ID of the creator.
+	// The account ID of the user who created the node.
 	//
 	// example:
 	//
 	// 1000
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// The information about the associated data source.
+	// The associated data source information.
 	DataSource *ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The description of the task.
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The environment of the workspace. Valid values: Prod (production) and Dev (development).
+	// The project environment.
+	//
+	// - Prod: Production.
+	//
+	// - Dev: Development.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The task ID.
+	// The unique identifier of the node.
 	//
 	// example:
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The instance generation mode. Valid values:
+	// The instance generation mode.
 	//
 	// - T+1
 	//
@@ -869,81 +865,83 @@ type ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTask struct {
 	InstanceMode *string `json:"InstanceMode,omitempty" xml:"InstanceMode,omitempty"`
 	// The modification time.
 	//
+	// The format is a 13-digit number, such as `1710239005403`.
+	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the modifier.
+	// The account ID of the user who modified the node.
 	//
 	// example:
 	//
 	// 1000
 	ModifyUser *string `json:"ModifyUser,omitempty" xml:"ModifyUser,omitempty"`
-	// The name of the task.
+	// The name.
 	//
 	// example:
 	//
 	// SQL node
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The account ID of the task owner.
+	// The account ID of the node owner.
 	//
 	// example:
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The priority of the task. Valid values: 1 to 8.
+	// The node priority. Valid values: 1 to 8.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The workspace ID.
+	// The project ID.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The rerun interval. Unit: seconds.
+	// The retry time interval, in seconds.
 	//
 	// example:
 	//
 	// 60
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// The rerun mode. Valid values:
+	// The rerun configuration for the node.
 	//
-	// - AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to run.
+	// - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
 	//
-	// - FailureAllowed: The task can be rerun only after it fails to run.
+	// - FailureAllowed: The node can be rerun only when it fails.
 	//
-	// - AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to run.
+	// - AllAllowed: The node can be rerun regardless of whether it succeeds or fails.
 	//
 	// example:
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+	// The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
 	//
 	// example:
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The configurations of the runtime environment, such as the resource group information.
+	// The runtime environment configuration, such as the resource group information.
 	RuntimeResource *ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The timeout period of task running. Unit: seconds.
+	// The node execution timeout period, in seconds.
 	//
 	// example:
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The trigger method.
+	// The trigger type of the node.
 	Trigger *ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
-	// The type of the task.
+	// The node type.
 	//
 	// example:
 	//
 	// ODPS_SQL
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The ID of the workflow to which the task belongs.
+	// The ID of the workflow to which the node belongs.
 	//
 	// example:
 	//
@@ -1207,19 +1205,19 @@ func (s *ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskDataSource) Val
 }
 
 type ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskRuntimeResource struct {
-	// The number of compute units (CUs) configured for task running.
+	// The compute unit (CU) consumption configured for node execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for task running.
+	// The ID of the image configured for node execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The ID of the resource group for scheduling configured for task running.
+	// The identifier of the scheduling resource group configured for node execution.
 	//
 	// example:
 	//
@@ -1267,25 +1265,35 @@ func (s *ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskRuntimeResource
 }
 
 type ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskTrigger struct {
-	// The CRON expression. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The cron expression. This parameter takes effect only when Type is set to Scheduler.
 	//
 	// example:
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The expiration time of periodic triggering. This parameter takes effect only when Type is set to Scheduler.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. This example does not include a time zone identifier.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values: Pause (paused), Skip (dry run), and Normal (normal execution).
+	// The execution mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+	//
+	// - Pause: The task is paused.
+	//
+	// - Skip: The task performs a dry run.
+	//
+	// - Normal: The task runs normally.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The start time of the periodic trigger. This field applies when `Type` is set to `Scheduler`.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, for example, `1970-01-01 00:00:00`. The example does not include a time zone identifier.
 	//
 	// example:
 	//
@@ -1299,9 +1307,9 @@ type ListUpstreamTasksResponseBodyPagingInfoUpstreamTasksTaskTrigger struct {
 	Timezone *string `json:"Timezone,omitempty" xml:"Timezone,omitempty"`
 	// The trigger type. Valid values:
 	//
-	// - Scheduler: scheduling cycle-based trigger
+	// - Scheduler: The task is triggered by a scheduling cycle.
 	//
-	// - Manual: manual trigger
+	// - Manual: The task is triggered manually.
 	//
 	// example:
 	//

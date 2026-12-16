@@ -13,6 +13,8 @@ type iRetrieveKnowledgePointsRequest interface {
 	GetFocusObjects() []*RetrieveKnowledgePointsRequestFocusObjects
 	SetKnowledgeBaseIds(v []*string) *RetrieveKnowledgePointsRequest
 	GetKnowledgeBaseIds() []*string
+	SetKnowledgePointTypes(v []*string) *RetrieveKnowledgePointsRequest
+	GetKnowledgePointTypes() []*string
 	SetMaxResults(v int32) *RetrieveKnowledgePointsRequest
 	GetMaxResults() *int32
 	SetQuery(v string) *RetrieveKnowledgePointsRequest
@@ -22,15 +24,17 @@ type iRetrieveKnowledgePointsRequest interface {
 type RetrieveKnowledgePointsRequest struct {
 	// The graph objects to focus the search on. You can specify up to 2 unique objects. The objects must be within the current authorized search scope and do not expand permissions.
 	FocusObjects []*RetrieveKnowledgePointsRequestFocusObjects `json:"FocusObjects,omitempty" xml:"FocusObjects,omitempty" type:"Repeated"`
-	// A list of 1 to 50 unique knowledge base IDs that restricts the search. If you omit this parameter, the operation discovers knowledge bases within the caller’s authorized scope. If you provide IDs, the operation checks access to each knowledge base and the entire request fails if the caller lacks access to any of them.
+	// The list of knowledge base IDs to search. Specify 1 to 50 unique IDs. If omitted, the service discovers knowledge bases that the caller is authorized to access. If specified, the service checks access to each knowledge base. The entire request fails if the caller lacks access to any of them.
 	KnowledgeBaseIds []*string `json:"KnowledgeBaseIds,omitempty" xml:"KnowledgeBaseIds,omitempty" type:"Repeated"`
-	// The maximum number of hits across all knowledge bases. Default value: 10. Valid values: 1 to 50. This parameter does not specify the quota for each knowledge base or the page size.
+	// The types of knowledge points to include in the search. Specify 1 to 3 distinct types: `GRAPH` (knowledge graph), `WIKI` (wiki page), or `KNOWLEDGE_CONTENT` (knowledge content). If omitted, no type filter is applied. If you specify `FocusObjects`, the list must include `GRAPH`. The service returns results for a selected type only if it finds relevant matches of that type.
+	KnowledgePointTypes []*string `json:"KnowledgePointTypes,omitempty" xml:"KnowledgePointTypes,omitempty" type:"Repeated"`
+	// The maximum number of hits across all knowledge bases combined. Default value: 10. Valid values: 1 to 50. This is not a quota per knowledge base, nor is it a page size.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The natural language question. The length cannot exceed 256 Unicode code points after leading and trailing whitespaces are removed.
+	// The natural language question. After trimming leading and trailing whitespace, the question must be non-empty and contain no more than 256 Unicode code points.
 	//
 	// This parameter is required.
 	//
@@ -56,6 +60,10 @@ func (s *RetrieveKnowledgePointsRequest) GetKnowledgeBaseIds() []*string {
 	return s.KnowledgeBaseIds
 }
 
+func (s *RetrieveKnowledgePointsRequest) GetKnowledgePointTypes() []*string {
+	return s.KnowledgePointTypes
+}
+
 func (s *RetrieveKnowledgePointsRequest) GetMaxResults() *int32 {
 	return s.MaxResults
 }
@@ -71,6 +79,11 @@ func (s *RetrieveKnowledgePointsRequest) SetFocusObjects(v []*RetrieveKnowledgeP
 
 func (s *RetrieveKnowledgePointsRequest) SetKnowledgeBaseIds(v []*string) *RetrieveKnowledgePointsRequest {
 	s.KnowledgeBaseIds = v
+	return s
+}
+
+func (s *RetrieveKnowledgePointsRequest) SetKnowledgePointTypes(v []*string) *RetrieveKnowledgePointsRequest {
+	s.KnowledgePointTypes = v
 	return s
 }
 
@@ -98,7 +111,7 @@ func (s *RetrieveKnowledgePointsRequest) Validate() error {
 }
 
 type RetrieveKnowledgePointsRequestFocusObjects struct {
-	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
+	// The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
 	//
 	// This parameter is required.
 	//
@@ -106,7 +119,7 @@ type RetrieveKnowledgePointsRequestFocusObjects struct {
 	//
 	// node-sales
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+	// The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
 	//
 	// This parameter is required.
 	//
@@ -114,7 +127,7 @@ type RetrieveKnowledgePointsRequestFocusObjects struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
+	// The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
 	//
 	// This parameter is required.
 	//

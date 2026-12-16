@@ -18,7 +18,7 @@ type iUploadAgentSessionFileShrinkRequest interface {
 }
 
 type UploadAgentSessionFileShrinkRequest struct {
-	// The JSON-RPC correlation identifier for the current request. The Id in the response returns this value as is to correlate the request and response.
+	// The JSON-RPC correlation ID for the current request. The Id in the response returns this value exactly as passed to correlate the request and response.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type UploadAgentSessionFileShrinkRequest struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The parameter object for the upload stage. The prepare step issues the upload URL, and the complete step confirms that the file has been written to the target session instance.
+	// The parameter object for the upload stage. The prepare stage issues an upload URL, and the complete stage confirms that the file is written to the target session instance.
 	//
 	// This parameter is required.
 	ParamsShrink *string `json:"Params,omitempty" xml:"Params,omitempty"`

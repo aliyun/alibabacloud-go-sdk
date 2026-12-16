@@ -26,19 +26,19 @@ type iListAlertRulesRequest interface {
 }
 
 type ListAlertRulesRequest struct {
-	// The name of the rule.
+	// Filters by alert rule name. Partial name matching is supported.
 	//
 	// example:
 	//
 	// error_rule
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the Alibaba Cloud account used by the owner of the rule.
+	// The Alibaba Cloud UID of the owner of the custom rule.
 	//
 	// example:
 	//
 	// 1933790683****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The page number. Pages start from page 1.
+	// The page number. Minimum value: 1.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type ListAlertRulesRequest struct {
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the Alibaba Cloud account used by the alert recipient.
+	// The Alibaba Cloud UID of the alert recipient.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListAlertRulesRequest struct {
 	Receiver *string `json:"Receiver,omitempty" xml:"Receiver,omitempty"`
 	// The IDs of the scheduling tasks.
 	TaskIds []*int64 `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
-	// The list of alert types.
+	// The list of alert trigger types.
 	Types []*string `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`
 }
 

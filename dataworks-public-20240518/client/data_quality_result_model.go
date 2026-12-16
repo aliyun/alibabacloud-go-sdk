@@ -536,9 +536,9 @@ func (s *DataQualityResultRuleCheckingConfigThresholds) Validate() error {
 type DataQualityResultRuleCheckingConfigThresholdsCritical struct {
 	// The comparison operator. Valid values:
 	//
-	// 	- \\>
+	// 	- \>
 	//
-	// 	- \\>=
+	// 	- \>=
 	//
 	// 	- <
 	//
@@ -546,7 +546,7 @@ type DataQualityResultRuleCheckingConfigThresholdsCritical struct {
 	//
 	// 	- !=
 	//
-	// 	- \\=
+	// 	- \=
 	//
 	// example:
 	//
@@ -593,9 +593,9 @@ func (s *DataQualityResultRuleCheckingConfigThresholdsCritical) Validate() error
 type DataQualityResultRuleCheckingConfigThresholdsExpected struct {
 	// The comparison operator. Valid values:
 	//
-	// 	- \\>
+	// 	- \>
 	//
-	// 	- \\>=
+	// 	- \>=
 	//
 	// 	- <
 	//
@@ -603,7 +603,7 @@ type DataQualityResultRuleCheckingConfigThresholdsExpected struct {
 	//
 	// 	- !=
 	//
-	// 	- \\=
+	// 	- \=
 	//
 	// example:
 	//
@@ -650,9 +650,9 @@ func (s *DataQualityResultRuleCheckingConfigThresholdsExpected) Validate() error
 type DataQualityResultRuleCheckingConfigThresholdsWarned struct {
 	// The comparison operator. Valid values:
 	//
-	// 	- \\>
+	// 	- \>
 	//
-	// 	- \\>=
+	// 	- \>=
 	//
 	// 	- <
 	//
@@ -660,7 +660,7 @@ type DataQualityResultRuleCheckingConfigThresholdsWarned struct {
 	//
 	// 	- !=
 	//
-	// 	- \\=
+	// 	- \=
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iListKnowledgeObjectsRequest interface {
 }
 
 type ListKnowledgeObjectsRequest struct {
-	// The target knowledge base.
+	// The ID of the target knowledge base.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type ListKnowledgeObjectsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination cursor.
+	// The pagination token.
 	//
 	// example:
 	//

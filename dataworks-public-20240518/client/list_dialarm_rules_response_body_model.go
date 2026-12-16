@@ -18,7 +18,7 @@ type iListDIAlarmRulesResponseBody interface {
 type ListDIAlarmRulesResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListDIAlarmRulesResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use the ID to query logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,21 +62,21 @@ func (s *ListDIAlarmRulesResponseBody) Validate() error {
 }
 
 type ListDIAlarmRulesResponseBodyPagingInfo struct {
-	// The alert rules.
+	// The list of alert rules.
 	DIJobAlarmRules []*ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRules `json:"DIJobAlarmRules,omitempty" xml:"DIJobAlarmRules,omitempty" type:"Repeated"`
-	// The page number. Pages start from page 1.
+	// The page number. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries that meet the conditions.
+	// The total number of entries that meet the specified conditions.
 	//
 	// example:
 	//
@@ -144,13 +144,13 @@ func (s *ListDIAlarmRulesResponseBodyPagingInfo) Validate() error {
 type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRules struct {
 	// Deprecated
 	//
-	// This parameter is deprecated. Use the Id parameter instead.
+	// **[Deprecated]*	- Use the Id field instead.
 	//
 	// example:
 	//
 	// 72402
 	DIAlarmRuleId *int64 `json:"DIAlarmRuleId,omitempty" xml:"DIAlarmRuleId,omitempty"`
-	// The ID of the synchronization task.
+	// The ID of the task.
 	//
 	// example:
 	//
@@ -160,9 +160,9 @@ type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRules struct {
 	//
 	// example:
 	//
-	// rule descrition
+	// rule description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether the alert rule is enabled. Valid values: True and False.
+	// Specifies whether the alert rule is enabled.
 	//
 	// example:
 	//
@@ -174,16 +174,13 @@ type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRules struct {
 	//
 	// 72402
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The metric type in the alert rule. Valid values:
-	//
-	//
-	//
+	// The type of the alert metric. Valid values:
 	//
 	// - Heartbeat: task status alert
 	//
 	// - FailoverCount: failover count alert
 	//
-	// - Delay: task latency alert
+	// - Delay: task delay alert
 	//
 	// - DdlReport: DDL notification
 	//
@@ -199,9 +196,9 @@ type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRules struct {
 	//
 	// rule_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The alert notification method and recipient settings.
+	// The alert notification channels and recipient settings.
 	NotificationSettings *ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettings `json:"NotificationSettings,omitempty" xml:"NotificationSettings,omitempty" type:"Struct"`
-	// The conditions that are used to trigger the alert rule.
+	// The list of alert trigger conditions. Multiple trigger conditions are supported.
 	TriggerConditions []*ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesTriggerConditions `json:"TriggerConditions,omitempty" xml:"TriggerConditions,omitempty" type:"Repeated"`
 }
 
@@ -315,21 +312,21 @@ func (s *ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRules) Validate() error
 type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettings struct {
 	// Deprecated
 	//
-	// This parameter is deprecated and replaced by the MuteInterval parameter.
+	// **[Deprecated]*	- Use the MuteInterval field instead.
 	//
 	// example:
 	//
 	// 5
 	InhibitionInterval *int64 `json:"InhibitionInterval,omitempty" xml:"InhibitionInterval,omitempty"`
-	// The duration of the alert suppression interval. Unit: minutes.
+	// The alert mute interval, in minutes.
 	//
 	// example:
 	//
 	// 5
 	MuteInterval *int64 `json:"MuteInterval,omitempty" xml:"MuteInterval,omitempty"`
-	// The alert notification methods.
+	// The array of alert notification channels.
 	NotificationChannels []*ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsNotificationChannels `json:"NotificationChannels,omitempty" xml:"NotificationChannels,omitempty" type:"Repeated"`
-	// The settings of alert notification recipients.
+	// The alert notification recipients.
 	NotificationReceivers []*ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsNotificationReceivers `json:"NotificationReceivers,omitempty" xml:"NotificationReceivers,omitempty" type:"Repeated"`
 }
 
@@ -400,7 +397,7 @@ func (s *ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettin
 }
 
 type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsNotificationChannels struct {
-	// The alert notification methods.
+	// The array of alert channel settings.
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
 	// The severity level. Valid values:
 	//
@@ -445,17 +442,17 @@ func (s *ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettin
 }
 
 type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettingsNotificationReceivers struct {
-	// The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
+	// The type of the recipient. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
 	//
 	// example:
 	//
 	// DingToken
 	ReceiverType *string `json:"ReceiverType,omitempty" xml:"ReceiverType,omitempty"`
-	// The recipient.
+	// The value of the recipient.
 	//
-	// - If the value of the ReceiverType parameter is AliyunUid, the value of this parameter is the Alibaba Cloud account ID of a user.
+	// - If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.
 	//
-	// - If the value of the ReceiverType parameter is DingToken, the value of this parameter is the token of a DingTalk chatbot.
+	// - If the recipient type is DingToken, the value is the specific DingTalk token.
 	ReceiverValues []*string `json:"ReceiverValues,omitempty" xml:"ReceiverValues,omitempty" type:"Repeated"`
 }
 
@@ -492,11 +489,11 @@ func (s *ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesNotificationSettin
 type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesTriggerConditions struct {
 	// Deprecated
 	//
-	// This parameter is deprecated and replaced by the DdlTypes parameter.
+	// **[Deprecated]*	- Use the DdlTypes field instead.
 	DdlReportTags []*string `json:"DdlReportTags,omitempty" xml:"DdlReportTags,omitempty" type:"Repeated"`
-	// The types of DDL operations for which the alert rule takes effect. This parameter is returned only if the MetricType parameter is set to DdlReport.
+	// The list of DDL operations to take effect. This parameter is returned only when MetricType is set to DdlReport.
 	DdlTypes []*string `json:"DdlTypes,omitempty" xml:"DdlTypes,omitempty" type:"Repeated"`
-	// The time interval for alert calculation. Unit: minutes.
+	// The time interval for alert calculation, in minutes.
 	//
 	// example:
 	//
@@ -514,11 +511,11 @@ type ListDIAlarmRulesResponseBodyPagingInfoDIJobAlarmRulesTriggerConditions stru
 	Severity *string `json:"Severity,omitempty" xml:"Severity,omitempty"`
 	// The alert threshold.
 	//
-	// - If the alert rule is for task status, no threshold is used.
+	// - Task status alert: no threshold
 	//
-	// - If the alert rule is for failovers, the threshold is the number of failovers.
+	// - Failover count alert: the number of failovers
 	//
-	// - If the alert rule is for latency, the threshold is the latency duration, in seconds.
+	// - Task delay alert: the delay duration, in seconds
 	//
 	// example:
 	//

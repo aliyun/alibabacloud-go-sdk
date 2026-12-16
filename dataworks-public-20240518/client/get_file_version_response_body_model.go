@@ -44,7 +44,7 @@ type GetFileVersionResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The unique ID of the request. You can use this ID to troubleshoot issues.
+	// The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
 	//
 	// example:
 	//
@@ -146,31 +146,31 @@ type GetFileVersionResponseBodyData struct {
 	//
 	// Second version submission
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The timestamp when the file version was generated, in milliseconds.
+	// The millisecond timestamp when the file version was generated.
 	//
 	// example:
 	//
 	// 1593881265000
 	CommitTime *int64 `json:"CommitTime,omitempty" xml:"CommitTime,omitempty"`
-	// The Alibaba Cloud user ID that generated this file version.
+	// The ID of the Alibaba Cloud user that generated this file version.
 	//
 	// example:
 	//
 	// 7384234****
 	CommitUser *string `json:"CommitUser,omitempty" xml:"CommitUser,omitempty"`
-	// The file code that generated this file version.
+	// The file code in this version.
 	//
 	// example:
 	//
 	// SHOW TABLES;
 	FileContent *string `json:"FileContent,omitempty" xml:"FileContent,omitempty"`
-	// The name of the file that generated this file version.
+	// The file name in this version.
 	//
 	// example:
 	//
 	// ods_user_info_d
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The basic file information when this file version was generated.
+	// The basic properties of the file in this version.
 	//
 	// example:
 	//
@@ -182,11 +182,11 @@ type GetFileVersionResponseBodyData struct {
 	//
 	// 2
 	FileVersion *int32 `json:"FileVersion,omitempty" xml:"FileVersion,omitempty"`
-	// Indicates whether this file version is the latest version in the production environment. Valid values:
+	// Indicates whether this file version is the latest version in the current production environment. Valid values:
 	//
-	// - true: The version is the latest version.
+	// - true: It is the latest version.
 	//
-	// - false: The version is not the latest version.
+	// - false: It is not the latest version.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ type GetFileVersionResponseBodyData struct {
 	//
 	// {"cycleType":0,"cronExpress":"00 05 00 	- 	- ?"}
 	NodeContent *string `json:"NodeContent,omitempty" xml:"NodeContent,omitempty"`
-	// The ID of the scheduling node associated with the file version when it was generated.
+	// The ID of the scheduling node that corresponds to the file version when it was generated.
 	//
 	// example:
 	//
@@ -206,17 +206,17 @@ type GetFileVersionResponseBodyData struct {
 	NodeId *int64 `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
 	// The current status of the file version. Valid values:
 	//
-	// - COMMITTING: The version is being committed.
+	// - COMMITTING: committing
 	//
-	// - COMMITTED or CHECK_OK: The version has been committed.
+	// - COMMITTED or CHECK_OK: committed
 	//
-	// - PACKAGED: The version is ready for deployment.
+	// - PACKAGED: ready for deployment
 	//
-	// - DEPLOYING: The version is being deployed.
+	// - DEPLOYING: deploying
 	//
-	// - DEPLOYED: The version has been deployed.
+	// - DEPLOYED: deployed
 	//
-	// - CANCELLED: The deployment has been canceled.
+	// - CANCELLED: canceled
 	//
 	// example:
 	//
@@ -224,16 +224,13 @@ type GetFileVersionResponseBodyData struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The functional module to which the file belongs. Valid values:
 	//
+	// - 0: NORMAL (DataStudio)
 	//
-	//
-	//
-	// - 0: NORMAL (Data Studio)
-	//
-	// - 1: MANUAL (manual node)
+	// - 1: MANUAL (manual task)
 	//
 	// - 2: MANUAL_BIZ (manual workflow)
 	//
-	// - 3: SKIP (dry-run scheduling in Data Studio)
+	// - 3: SKIP (dry-run scheduling in DataStudio)
 	//
 	// - 10: ADHOCQUERY (ad hoc query)
 	//

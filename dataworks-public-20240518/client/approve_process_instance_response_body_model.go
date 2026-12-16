@@ -14,7 +14,7 @@ type iApproveProcessInstanceResponseBody interface {
 }
 
 type ApproveProcessInstanceResponseBody struct {
-	// The request ID. Used to locate logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

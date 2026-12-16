@@ -22,7 +22,7 @@ type DeleteAlertRuleResponseBody struct {
 	//
 	// 8754EE08-4AA2-5F77-ADD7-754DBBDA9F75
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful.
+	// Indicates whether the alert rule was successfully deleted.
 	//
 	// example:
 	//

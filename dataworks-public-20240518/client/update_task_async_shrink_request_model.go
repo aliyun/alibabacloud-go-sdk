@@ -50,7 +50,7 @@ type iUpdateTaskAsyncShrinkRequest interface {
 }
 
 type UpdateTaskAsyncShrinkRequest struct {
-	// The client unique code of the node, which is used to uniquely identify a node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create a node, the system automatically generates one. This code is uniquely bound to the resource ID. If you specify this parameter when you update or delete a resource, it must be the same as the client unique code used when the resource was created.
+	// The client unique code of the node, which is used to uniquely identify the node. This parameter is used to implement asynchronous processing and idempotence. If you do not specify this parameter when you create the node, the system automatically generates a client unique code and uniquely binds it to the resource ID. If you specify this parameter when you update or delete the resource, the value must be the same as the client unique code used when the resource was created.
 	//
 	// example:
 	//
@@ -66,17 +66,17 @@ type UpdateTaskAsyncShrinkRequest struct {
 	//
 	// This is a description.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The project environment. Valid values:
+	// The workspace environment. Valid values:
 	//
-	// - Prod: production.
+	// - `Prod`: production
 	//
-	// - Dev: development.
+	// - `Dev`: development
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The node ID.
+	// The ID of the node to be updated. You can obtain the ID from the PagingInfo.Tasks[].Id parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
 	//
 	// This parameter is required.
 	//
@@ -88,9 +88,9 @@ type UpdateTaskAsyncShrinkRequest struct {
 	InputsShrink *string `json:"Inputs,omitempty" xml:"Inputs,omitempty"`
 	// The instance generation mode. Valid values:
 	//
-	// - T+1: generates instances on the next day.
+	// - T+1: Generates instances on the next day.
 	//
-	// - Immediately: generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish nodes, but new nodes are not automatically converted into instances.
+	// - Immediately: Generates instances immediately. Note: Periodic instances are generated normally only if the scheduled time of the node is at least 10 minutes after the node is released. During the full instance generation period (22:00 to 24:00), real-time instance generation is not supported. You can submit and release nodes, but new nodes are not automatically converted into instances.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type UpdateTaskAsyncShrinkRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The output information.
 	OutputsShrink *string `json:"Outputs,omitempty" xml:"Outputs,omitempty"`
-	// The Alibaba Cloud account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the mouse over the profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the invoker is used by default.
+	// The account ID of the node owner. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and move the pointer over the user profile picture in the upper-right corner of the top menu bar to view the account ID. If this parameter is left empty, the Alibaba Cloud account ID of the caller is used by default.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type UpdateTaskAsyncShrinkRequest struct {
 	//
 	// 60000
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// Specifies whether the node can be rerun. Valid values:
+	// The configuration that specifies whether the node can be rerun. Valid values:
 	//
 	// - AllDenied: The node cannot be rerun regardless of whether it succeeds or fails.
 	//
@@ -128,19 +128,19 @@ type UpdateTaskAsyncShrinkRequest struct {
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of retries. This parameter takes effect when the node is configured to be rerunnable.
+	// The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
 	//
 	// example:
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The runtime environment configuration, such as the resource group information.
+	// The runtime environment configurations, such as the resource group information.
 	RuntimeResourceShrink *string `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty"`
-	// The information about the script to be run.
+	// The runtime script information.
 	ScriptShrink *string `json:"Script,omitempty" xml:"Script,omitempty"`
-	// The list of data asset tags to be bound.
+	// The list of data asset tags to be associated.
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The timeout period defined in the scheduling configuration.
+	// The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The number of seconds you specify is rounded down to the nearest hour.
 	//
 	// example:
 	//

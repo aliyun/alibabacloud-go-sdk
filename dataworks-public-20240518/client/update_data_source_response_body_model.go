@@ -16,17 +16,17 @@ type iUpdateDataSourceResponseBody interface {
 }
 
 type UpdateDataSourceResponseBody struct {
-	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 102E8E24-0387-531D-8A75-1C0AE7DD03E5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the data source was updated. Valid values:
+	// Indicates whether the data source is updated. Valid values:
 	//
-	// - true: yes.
+	// - true: Yes.
 	//
-	// - false: no.
+	// - false: No.
 	//
 	// example:
 	//

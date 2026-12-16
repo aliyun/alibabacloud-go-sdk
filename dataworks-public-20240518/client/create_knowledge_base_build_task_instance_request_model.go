@@ -18,13 +18,13 @@ type iCreateKnowledgeBaseBuildTaskInstanceRequest interface {
 }
 
 type CreateKnowledgeBaseBuildTaskInstanceRequest struct {
-	// The idempotency key for this creation request. We recommend providing it for automatic retries. Reuse the same value when retrying the same operation.
+	// The idempotency token for this creation request. We recommend providing it for automatic retries. Use the same token when retrying the same operation.
 	//
 	// example:
 	//
 	// run-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The knowledge base ID.
+	// The ID of the associated knowledge base.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type CreateKnowledgeBaseBuildTaskInstanceRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The source task ID.
+	// The ID of the source task.
 	//
 	// This parameter is required.
 	//

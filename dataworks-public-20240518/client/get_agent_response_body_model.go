@@ -16,7 +16,7 @@ type iGetAgentResponseBody interface {
 }
 
 type GetAgentResponseBody struct {
-	// The details of the created agent.
+	// The details of the agent.
 	Agent *GetAgentResponseBodyAgent `json:"Agent,omitempty" xml:"Agent,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *GetAgentResponseBody) Validate() error {
 }
 
 type GetAgentResponseBodyAgent struct {
-	// The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion for UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.
+	// The definition version read in this request. When updating the current definition, use this value as the ExpectedVersion parameter of UpdateAgent to prevent overwriting new versions submitted by other callers. The version read from a historical snapshot does not represent the current version.
 	//
 	// example:
 	//
@@ -88,20 +88,22 @@ type GetAgentResponseBodyAgent struct {
 	//
 	// My assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The expert suites bound to the agent definition, including a fixed integer revision number or a version selection policy. Official resources continue to use PackageVersion to indicate the artifact version.
+	// The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.
 	ExpertSuites []*GetAgentResponseBodyAgentExpertSuites `json:"ExpertSuites,omitempty" xml:"ExpertSuites,omitempty" type:"Repeated"`
-	// The creation time, expressed as a timestamp in milliseconds.
+	// The creation time (millisecond timestamp).
 	//
 	// example:
 	//
 	// 1780555634000
 	GmtCreateTime *int64 `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The last modified time, expressed as a timestamp in milliseconds.
+	// The last modified time (millisecond timestamp).
 	//
 	// example:
 	//
 	// 1780555634000
 	GmtModifiedTime *int64 `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
+	// The normalized default values for the agent. Sessions and single-turn prompts can override these values by field.
+	InitialConfigOptions *GetAgentResponseBodyAgentInitialConfigOptions `json:"InitialConfigOptions,omitempty" xml:"InitialConfigOptions,omitempty" type:"Struct"`
 	// **The extended metadata.**
 	//
 	// example:
@@ -184,6 +186,10 @@ func (s *GetAgentResponseBodyAgent) GetGmtModifiedTime() *int64 {
 	return s.GmtModifiedTime
 }
 
+func (s *GetAgentResponseBodyAgent) GetInitialConfigOptions() *GetAgentResponseBodyAgentInitialConfigOptions {
+	return s.InitialConfigOptions
+}
+
 func (s *GetAgentResponseBodyAgent) GetMetadata() map[string]interface{} {
 	return s.Metadata
 }
@@ -264,6 +270,11 @@ func (s *GetAgentResponseBodyAgent) SetGmtModifiedTime(v int64) *GetAgentRespons
 	return s
 }
 
+func (s *GetAgentResponseBodyAgent) SetInitialConfigOptions(v *GetAgentResponseBodyAgentInitialConfigOptions) *GetAgentResponseBodyAgent {
+	s.InitialConfigOptions = v
+	return s
+}
+
 func (s *GetAgentResponseBodyAgent) SetMetadata(v map[string]interface{}) *GetAgentResponseBodyAgent {
 	s.Metadata = v
 	return s
@@ -333,6 +344,11 @@ func (s *GetAgentResponseBodyAgent) Validate() error {
 			}
 		}
 	}
+	if s.InitialConfigOptions != nil {
+		if err := s.InitialConfigOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Model != nil {
 		if err := s.Model.Validate(); err != nil {
 			return err
@@ -365,29 +381,29 @@ func (s *GetAgentResponseBodyAgent) Validate() error {
 }
 
 type GetAgentResponseBodyAgentCallableAgents struct {
-	// The display name of the sub-agent.
+	// The sub-agent display name.
 	//
 	// example:
 	//
 	// Sub-assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The name of the sub-agent.
+	// The sub-agent name.
 	//
 	// example:
 	//
 	// sub-agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The source of the sub-agent.
+	// The sub-agent source.
 	//
 	// example:
 	//
 	// custom
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The version number of the sub-agent.
+	// The sub-agent version number.
 	//
 	// example:
 	//
-	// -
+	// 1
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
 }
 
@@ -464,7 +480,7 @@ type GetAgentResponseBodyAgentExpertSuites struct {
 	//
 	// 0.1.0.202610211408
 	PackageVersion *string `json:"PackageVersion,omitempty" xml:"PackageVersion,omitempty"`
-	// An optional suite summary field that is not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version for UpdateAgent and must be omitted when writing back references. For the fixed version of official artifacts, read PackageVersion.
+	// An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
 	//
 	// example:
 	//
@@ -476,19 +492,19 @@ type GetAgentResponseBodyAgentExpertSuites struct {
 	//
 	// OFFICIAL
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The ID of the expert suite.
+	// The expert suite ID.
 	//
 	// example:
 	//
 	// suite_example
 	SuiteId *string `json:"SuiteId,omitempty" xml:"SuiteId,omitempty"`
-	// Returned only when a personal or enterprise suite explicitly specifies a fixed integer version in the reference. Not returned for official suites. A missing value is not 0. If the SDK initializes a missing integer to 0, it must be omitted when writing back. For official items, only Source and SuiteId are written back, and Version, VersionSelector, SemanticVersion, or PackageVersion are not passed.
+	// Returned only for personal or enterprise suites when a fixed integer version is explicitly specified. Not returned for official suites. An unreturned value does not mean 0. If the SDK initializes the default integer to 0, it must be omitted during write-back. For official items, only Source and SuiteId are written back. Do not pass Version, VersionSelector, SemanticVersion, or PackageVersion.
 	//
 	// example:
 	//
 	// 3
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.
+	// Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.
 	//
 	// example:
 	//
@@ -589,8 +605,68 @@ func (s *GetAgentResponseBodyAgentExpertSuites) Validate() error {
 	return dara.Validate(s)
 }
 
+type GetAgentResponseBodyAgentInitialConfigOptions struct {
+	// The default execution mode.
+	//
+	// example:
+	//
+	// plan
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The default model identifier.
+	//
+	// example:
+	//
+	// qwen4-max
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The default reasoning effort.
+	//
+	// example:
+	//
+	// high
+	ReasoningEffort *string `json:"ReasoningEffort,omitempty" xml:"ReasoningEffort,omitempty"`
+}
+
+func (s GetAgentResponseBodyAgentInitialConfigOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetAgentResponseBodyAgentInitialConfigOptions) GoString() string {
+	return s.String()
+}
+
+func (s *GetAgentResponseBodyAgentInitialConfigOptions) GetMode() *string {
+	return s.Mode
+}
+
+func (s *GetAgentResponseBodyAgentInitialConfigOptions) GetModel() *string {
+	return s.Model
+}
+
+func (s *GetAgentResponseBodyAgentInitialConfigOptions) GetReasoningEffort() *string {
+	return s.ReasoningEffort
+}
+
+func (s *GetAgentResponseBodyAgentInitialConfigOptions) SetMode(v string) *GetAgentResponseBodyAgentInitialConfigOptions {
+	s.Mode = &v
+	return s
+}
+
+func (s *GetAgentResponseBodyAgentInitialConfigOptions) SetModel(v string) *GetAgentResponseBodyAgentInitialConfigOptions {
+	s.Model = &v
+	return s
+}
+
+func (s *GetAgentResponseBodyAgentInitialConfigOptions) SetReasoningEffort(v string) *GetAgentResponseBodyAgentInitialConfigOptions {
+	s.ReasoningEffort = &v
+	return s
+}
+
+func (s *GetAgentResponseBodyAgentInitialConfigOptions) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetAgentResponseBodyAgentModel struct {
-	// The additional configuration of the model.
+	// The additional configuration for the model.
 	//
 	// example:
 	//
@@ -602,7 +678,7 @@ type GetAgentResponseBodyAgentModel struct {
 	//
 	// 8192
 	MaxTokens *int32 `json:"MaxTokens,omitempty" xml:"MaxTokens,omitempty"`
-	// The name of the model.
+	// The model name.
 	//
 	// example:
 	//
@@ -695,37 +771,37 @@ func (s *GetAgentResponseBodyAgentModel) Validate() error {
 }
 
 type GetAgentResponseBodyAgentSkills struct {
-	// The name of the skill.
+	// The skill name.
 	//
 	// example:
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Returns the fixed official artifact version when querying a published snapshot with a specified AgentVersion. Not returned when querying a draft or a custom skill.
+	// Returns the fixed official artifact version when querying a published snapshot by specifying AgentVersion. Not returned when querying a draft or a custom skill.
 	//
 	// example:
 	//
 	// 0.6.0.202608201110
 	PackageVersion *string `json:"PackageVersion,omitempty" xml:"PackageVersion,omitempty"`
-	// The ID of the official skill.
+	// The official skill ID.
 	//
 	// example:
 	//
 	// dataworks-semantic
 	SkillId *string `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
-	// OFFICIAL indicates an official catalog resource. Omitted or DB indicates an original personal or enterprise resource.
+	// OFFICIAL indicates an official catalog resource. Omitted or DB indicates an existing personal or enterprise resource.
 	//
 	// example:
 	//
 	// OFFICIAL
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The version number of the skill.
+	// The skill version number.
 	//
 	// example:
 	//
-	// -
+	// 1
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// Returned only for personal or enterprise resources to indicate the saved version selection policy, which is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. Not returned for official resources.
+	// Returned only for personal or enterprise resources to indicate the saved version selection policy. This parameter is mutually exclusive with the fixed integer Version and does not represent the specific revision actually loaded in a session. Not returned for official resources.
 	//
 	// example:
 	//
@@ -800,7 +876,7 @@ func (s *GetAgentResponseBodyAgentSkills) Validate() error {
 }
 
 type GetAgentResponseBodyAgentTools struct {
-	// **The name of the built-in tool. Valid when Kind is builtin.**
+	// **The built-in tool name. Valid only when Kind is `builtin`.**
 	//
 	// example:
 	//
@@ -812,9 +888,9 @@ type GetAgentResponseBodyAgentTools struct {
 	//
 	// builtin
 	Kind *string `json:"Kind,omitempty" xml:"Kind,omitempty"`
-	// **The selected MCP tool items. Valid when Kind is mcp.**
+	// **The selected MCP tool items. Valid only when Kind is `mcp`.**
 	McpItems []*string `json:"McpItems,omitempty" xml:"McpItems,omitempty" type:"Repeated"`
-	// **The name of the associated MCP server. Valid when Kind is mcp.**
+	// **The name of the associated MCP server. Valid only when Kind is `mcp`.**
 	//
 	// example:
 	//

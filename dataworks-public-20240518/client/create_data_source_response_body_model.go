@@ -16,7 +16,7 @@ type iCreateDataSourceResponseBody interface {
 }
 
 type CreateDataSourceResponseBody struct {
-	// The ID of the created data source, which is the unique identifier of the data source.
+	// The ID of the created data source, which identifies the data source created for the development or production environment.
 	//
 	// example:
 	//

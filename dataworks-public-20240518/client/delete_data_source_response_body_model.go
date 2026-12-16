@@ -16,17 +16,17 @@ type iDeleteDataSourceResponseBody interface {
 }
 
 type DeleteDataSourceResponseBody struct {
-	// The request ID. You can locate logs and troubleshoot issues based on the ID.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
-	// B56432E0-2112-5C97-88D0-AA0AE5C75C74
+	// B56432E0-2112-5C97-88D0-AA0AE5****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Whether the call is successful.
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: Successful
+	// - true: Successful.
 	//
-	// - false: Failed
+	// - false: Failed.
 	//
 	// example:
 	//

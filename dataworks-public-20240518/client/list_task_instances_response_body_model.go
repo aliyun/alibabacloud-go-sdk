@@ -18,7 +18,7 @@ type iListTaskInstancesResponseBody interface {
 type ListTaskInstancesResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListTaskInstancesResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use this ID to locate logs and troubleshoot issues.
+	// The request ID, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListTaskInstancesResponseBodyPagingInfo struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The list of task instances.
 	TaskInstances []*ListTaskInstancesResponseBodyPagingInfoTaskInstances `json:"TaskInstances,omitempty" xml:"TaskInstances,omitempty" type:"Repeated"`
-	// The total number of entries.
+	// The total number of records that meet the query conditions. If `Id` is specified, this value indicates the total number of run history records for the instance.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The modification time.
+	// The update time.
 	//
 	// The value is a 13-digit number, such as `1710239005403`.
 	//
@@ -200,7 +200,7 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the user who modified the instance.
+	// The account ID of the user who updated the instance.
 	//
 	// example:
 	//
@@ -218,47 +218,47 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The cycle number. It indicates which scheduling cycle of the day the task instance belongs to.
+	// The cycle sequence number, which indicates the cycle round of the task instance on the current day.
 	//
 	// example:
 	//
 	// 1
 	PeriodNumber *int32 `json:"PeriodNumber,omitempty" xml:"PeriodNumber,omitempty"`
-	// The priority of the task run. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+	// The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The project environment.
+	// The project environment. Valid values:
 	//
-	// - Prod: Production.
+	// - Prod: Production environment.
 	//
-	// - Dev: Development.
+	// - Dev: Development environment.
 	//
 	// example:
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Specifies whether the task can be rerun. Valid values:
+	// The rerun configuration for the task. Valid values:
 	//
-	// - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
+	// - AllDenied: rerun is not allowed regardless of success or failure
 	//
-	// - FailureAllowed: The task can be rerun only when it fails.
+	// - FailureAllowed: only failed runs can be rerun
 	//
-	// - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
+	// - AllAllowed: rerun is allowed regardless of success or failure
 	//
 	// example:
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The current number of runs. Default value: 1.
+	// The run sequence number of the task instance, starting from `1`. The number increments each time the instance is rerun.
 	//
 	// example:
 	//
@@ -274,7 +274,7 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// para1=val1 para2=val2
 	ScriptParameters *string `json:"ScriptParameters,omitempty" xml:"ScriptParameters,omitempty"`
-	// The start time of the run.
+	// The start time.
 	//
 	// The value is a 13-digit number, such as `1710239005403`.
 	//
@@ -282,25 +282,25 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// 1710239005403
 	StartedTime *int64 `json:"StartedTime,omitempty" xml:"StartedTime,omitempty"`
-	// The run status of the instance. Valid values:
+	// The execution status of the instance. Valid values:
 	//
-	// - NotRun: Not run.
+	// - NotRun: not run
 	//
-	// - Running: Running.
+	// - Running: running
 	//
-	// - WaitTime: Waiting for the trigger time.
+	// - WaitTime: waiting for the trigger time
 	//
-	// - CheckingCondition: Checking branch conditions.
+	// - CheckingCondition: checking branch conditions
 	//
-	// - WaitResource: Waiting for resources.
+	// - WaitResource: waiting for resources
 	//
-	// - Failure: Failed.
+	// - Failure: failed
 	//
-	// - Success: Successful.
+	// - Success: successful
 	//
-	// - Checking: Submitted for data quality check.
+	// - Checking: submitted for data quality check
 	//
-	// - WaitTrigger: Waiting for an external trigger. A trigger node changes to this status after the waiting period.
+	// - WaitTrigger: waiting for an external trigger (a trigger node changes to this status after the waiting period)
 	//
 	// example:
 	//
@@ -332,13 +332,13 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The run mode when the node is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+	// The run mode when triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
 	//
-	// - Pause: Paused.
+	// - Pause: paused
 	//
-	// - Skip: Dry run.
+	// - Skip: dry run
 	//
-	// - Normal: Normal run.
+	// - Normal: normal run
 	//
 	// example:
 	//
@@ -354,9 +354,9 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	TriggerTime *int64 `json:"TriggerTime,omitempty" xml:"TriggerTime,omitempty"`
 	// The trigger type. Valid values:
 	//
-	// - Scheduler: Triggered by a scheduling cycle.
+	// - Scheduler: scheduled trigger
 	//
-	// - Manual: Triggered manually.
+	// - Manual: manual trigger
 	//
 	// example:
 	//
@@ -368,13 +368,13 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// 1234
 	UnifiedWorkflowInstanceId *int64 `json:"UnifiedWorkflowInstanceId,omitempty" xml:"UnifiedWorkflowInstanceId,omitempty"`
-	// The time when the instance starts waiting for resources.
+	// The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	WaitingResourceTime *int64 `json:"WaitingResourceTime,omitempty" xml:"WaitingResourceTime,omitempty"`
-	// The time when the instance starts waiting for the scheduled time.
+	// The time when the instance entered the trigger time waiting state.
 	//
 	// The value is a 13-digit number, such as `1710239005403`.
 	//
@@ -382,13 +382,13 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	//
 	// 1710239005403
 	WaitingTriggerTime *int64 `json:"WaitingTriggerTime,omitempty" xml:"WaitingTriggerTime,omitempty"`
-	// The ID of the workflow to which the task belongs.
+	// The ID of the associated workflow.
 	//
 	// example:
 	//
 	// 1234
 	WorkflowId *int64 `json:"WorkflowId,omitempty" xml:"WorkflowId,omitempty"`
-	// The ID of the workflow instance.
+	// The ID of the associated workflow instance.
 	//
 	// example:
 	//
@@ -396,17 +396,17 @@ type ListTaskInstancesResponseBodyPagingInfoTaskInstances struct {
 	WorkflowInstanceId *int64 `json:"WorkflowInstanceId,omitempty" xml:"WorkflowInstanceId,omitempty"`
 	// The type of the workflow instance to which the task belongs. Valid values:
 	//
-	// - SmokeTest: Test.
+	// - SmokeTest: smoke test
 	//
-	// - SupplementData: Data backfill.
+	// - SupplementData: data backfill
 	//
-	// - Manual: Manual.
+	// - Manual: manual
 	//
-	// - ManualWorkflow: Manual workflow.
+	// - ManualWorkflow: manual workflow
 	//
-	// - Normal: Scheduled cycle.
+	// - Normal: scheduled
 	//
-	// - ManualFlow: Manually executed business flow.
+	// - ManualFlow: manually executed business flow
 	//
 	// example:
 	//
@@ -811,13 +811,13 @@ func (s *ListTaskInstancesResponseBodyPagingInfoTaskInstancesDataSource) Validat
 }
 
 type ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime struct {
-	// The gateway machine.
+	// The execution machine.
 	//
 	// example:
 	//
 	// cn-shanghai.1.2
 	Gateway *string `json:"Gateway,omitempty" xml:"Gateway,omitempty"`
-	// The unique ID of the run.
+	// The unique run ID.
 	//
 	// example:
 	//
@@ -856,19 +856,19 @@ func (s *ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntime) Validate()
 }
 
 type ListTaskInstancesResponseBodyPagingInfoTaskInstancesRuntimeResource struct {
-	// The number of compute units (CUs) consumed by the task run configuration.
+	// The CU consumption configured for task execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for the task run.
+	// The ID of the image configured for task execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The identifier of the scheduling resource group configured for the task run.
+	// The identifier of the scheduling resource group configured for task execution.
 	//
 	// example:
 	//

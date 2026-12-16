@@ -32,7 +32,7 @@ type CreateParameterRequest struct {
 	//
 	// This is a test parameter
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the parameter. It must be unique within the workspace. It must start with "workspace.". The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.
+	// The name of the parameter. The name must be unique within the workspace. It must start with "workspace.". The subsequent content must start with a letter and can contain only letters, underscores, and digits. The total length of the name cannot exceed 255 characters.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type CreateParameterRequest struct {
 	//
 	// workspace.para
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The account ID of the owner.
+	// The ID of the account of the owner.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type CreateParameterRequest struct {
 	//
 	// 123456789
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The workspace ID. This parameter is required when Scope is set to Project.
+	// The ID of the workspace. This parameter is required when Scope is set to Project.
 	//
 	// This parameter is required.
 	//
@@ -56,11 +56,11 @@ type CreateParameterRequest struct {
 	//
 	// 1000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The parameter value configurations. This parameter is required for the production environment. If duplicate environment configurations exist in the array, the subsequent configurations do not take effect.
+	// Sets the values of the parameter in different environments. When you create a parameter, you must specify a production environment configuration by setting EnvType to Prod and providing a non-empty Value. To configure the development environment, add another configuration with EnvType set to Dev. If multiple configurations are specified for the same environment, the last one takes precedence.
 	//
 	// This parameter is required.
 	Properties []*CreateParameterRequestProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Repeated"`
-	// The scope of the parameter. Default value: Project. Other types are currently not supported.
+	// The scope of the parameter. Default value: Project. Other types are not supported.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type CreateParameterRequest struct {
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
 	// The type. Valid values:
 	//
-	// - PlainConstant: plaintext constant.
+	// - PlainConstant: Constant (plaintext).
 	//
-	// - SecretConstant: ciphertext constant.
+	// - SecretConstant: Constant (ciphertext).
 	//
-	// - Variable: variable.
+	// - Variable: Variable.
 	//
 	// This parameter is required.
 	//
@@ -169,15 +169,15 @@ func (s *CreateParameterRequest) Validate() error {
 type CreateParameterRequestProperties struct {
 	// The project environment. Valid values:
 	//
-	// - Prod: production.
+	// - Prod: Production.
 	//
-	// - Dev: development.
+	// - Dev: Development.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The parameter value. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, \\, \\", ", _, =, ?, space, carriage return, line feed, +, -, *, %, &, @, !, $, #, {, and }.
+	// The value of the parameter. Only Chinese characters, letters, digits, and specific special characters are allowed, such as /, :, ., [, ], ,, \, \", ", _, =, ?, space, carriage return, line feed, +, -, *, %, &, @, !, $, #, {, and }.
 	//
 	// example:
 	//

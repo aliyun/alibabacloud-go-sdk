@@ -34,17 +34,13 @@ type iRerunWorkflowInstancesRequest interface {
 }
 
 type RerunWorkflowInstancesRequest struct {
-	// The data timestamp specified for the manual workflow instance run, used for matching.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The business date of the manual workflow instances to be filtered. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	Bizdate *int64 `json:"Bizdate,omitempty" xml:"Bizdate,omitempty"`
-	// The end trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with StartTriggerTime.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The end time of the creation time range used to filter manual workflow instances. This parameter must be used together with StartTriggerTime. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -52,25 +48,25 @@ type RerunWorkflowInstancesRequest struct {
 	EndTriggerTime *int64 `json:"EndTriggerTime,omitempty" xml:"EndTriggerTime,omitempty"`
 	// The project environment. Valid values:
 	//
-	// - Prod: Production.
+	// - Prod: production.
 	//
-	// - Dev: Development.
+	// - Dev: development.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The matching conditions for the internal instances of the manual workflow instance.
+	// The filter conditions for the internal instances of the manual workflow instance.
 	Filter *RerunWorkflowInstancesRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Struct"`
-	// The list of manual workflow instance IDs used for matching.
+	// The list of manual workflow instance IDs to match.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
-	// The name of the manual workflow used for fuzzy matching.
+	// The name of the manual workflow for fuzzy matching.
 	//
 	// example:
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// This parameter is required.
 	//
@@ -78,15 +74,13 @@ type RerunWorkflowInstancesRequest struct {
 	//
 	// 123
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The start trigger time (creation time) of the manual workflow instance used for matching. This parameter must be used together with EndTriggerTime.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The start time of the creation time range used to filter manual workflow instances. This parameter must be used together with EndTriggerTime. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	StartTriggerTime *int64 `json:"StartTriggerTime,omitempty" xml:"StartTriggerTime,omitempty"`
-	// The running status of the manual workflow instance used for matching.
+	// The running status of the manual workflow instances to match.
 	//
 	// example:
 	//
@@ -94,7 +88,7 @@ type RerunWorkflowInstancesRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The type of the workflow instance. Valid values:
 	//
-	// - ManualWorkflow: Manual workflow.
+	// - ManualWorkflow: manual workflow.
 	//
 	// This parameter is required.
 	//
@@ -235,17 +229,17 @@ type RerunWorkflowInstancesRequestFilter struct {
 	//
 	// false
 	RerunDownstreamEnabled *bool `json:"RerunDownstreamEnabled,omitempty" xml:"RerunDownstreamEnabled,omitempty"`
-	// The task IDs of the internal tasks in the manual workflow used for matching.
+	// The IDs of the internal tasks in the manual workflow to match.
 	TaskIds []*int64 `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
-	// The running statuses of the internal instances of the manual workflow instance used for matching.
+	// The running statuses of the internal instances of the manual workflow instance to match.
 	TaskInstanceStatuses []*string `json:"TaskInstanceStatuses,omitempty" xml:"TaskInstanceStatuses,omitempty" type:"Repeated"`
-	// The name of the internal task in the manual workflow used for matching.
+	// The name of the internal task in the manual workflow to match.
 	//
 	// example:
 	//
 	// test
 	TaskName *string `json:"TaskName,omitempty" xml:"TaskName,omitempty"`
-	// The types of the internal tasks in the manual workflow used for matching.
+	// The types of the internal tasks in the manual workflow to match.
 	TaskTypes []*string `json:"TaskTypes,omitempty" xml:"TaskTypes,omitempty" type:"Repeated"`
 }
 

@@ -18,7 +18,7 @@ type iListMyRelatedApprovalsResponseBody interface {
 type ListMyRelatedApprovalsResponseBody struct {
 	// The paginated results.
 	Data *ListMyRelatedApprovalsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the API request. The ID is a UUID.
+	// The API request ID, generated as a UUID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ListMyRelatedApprovalsResponseBody) Validate() error {
 }
 
 type ListMyRelatedApprovalsResponseBodyData struct {
-	// The permission request details.
+	// The application ticket details.
 	Data []*ListMyRelatedApprovalsResponseBodyDataData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// Indicates whether more data exists.
 	//
@@ -70,7 +70,7 @@ type ListMyRelatedApprovalsResponseBodyData struct {
 	//
 	// false
 	HasMore *bool `json:"HasMore,omitempty" xml:"HasMore,omitempty"`
-	// The pagination cursor.
+	// The pagination token.
 	//
 	// example:
 	//
@@ -142,13 +142,15 @@ func (s *ListMyRelatedApprovalsResponseBodyData) Validate() error {
 }
 
 type ListMyRelatedApprovalsResponseBodyDataData struct {
-	// The time when the request was submitted.
+	// The time when the application was initiated.
+	//
+	// The value is a 13-digit number, such as `1779695088000`.
 	//
 	// example:
 	//
 	// 1779695088000
 	ApplicationTime *int64 `json:"ApplicationTime,omitempty" xml:"ApplicationTime,omitempty"`
-	// The request details.
+	// The application content.
 	Contents []*ListMyRelatedApprovalsResponseBodyDataDataContents `json:"Contents,omitempty" xml:"Contents,omitempty" type:"Repeated"`
 	// The resource type.
 	//
@@ -162,7 +164,7 @@ type ListMyRelatedApprovalsResponseBodyDataData struct {
 	//
 	// 176906667488145
 	ProcessInstanceId *string `json:"ProcessInstanceId,omitempty" xml:"ProcessInstanceId,omitempty"`
-	// The reason for the request.
+	// The reason for the application.
 	//
 	// example:
 	//
@@ -170,19 +172,19 @@ type ListMyRelatedApprovalsResponseBodyDataData struct {
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 	// Filters by approval status. Valid values:
 	//
-	// - WaitApproval: Pending approval.
+	// - WaitApproval: pending approval
 	//
-	// - Confirmed: Pending authorization.
+	// - Confirmed: pending authorization
 	//
-	// - RejectApproval: Rejected.
+	// - RejectApproval: rejected
 	//
-	// - AuthorizeSucceed: Authorized.
+	// - AuthorizeSucceed: authorized
 	//
-	// - AuthorizeFailed: Authorization failed.
+	// - AuthorizeFailed: authorization failed
 	//
-	// - Deleted: Deleted.
+	// - Deleted: deleted
 	//
-	// - Canceled: Withdrawn.
+	// - Canceled: withdrawn
 	//
 	// example:
 	//
@@ -266,7 +268,7 @@ func (s *ListMyRelatedApprovalsResponseBodyDataData) Validate() error {
 }
 
 type ListMyRelatedApprovalsResponseBodyDataDataContents struct {
-	// The permissions requested for the resource operations.
+	// The resource operation permissions requested in the application.
 	AccessTypes []*string `json:"AccessTypes,omitempty" xml:"AccessTypes,omitempty" type:"Repeated"`
 	// The authorization method.
 	//
@@ -274,11 +276,11 @@ type ListMyRelatedApprovalsResponseBodyDataDataContents struct {
 	//
 	// default
 	AuthMethod *string `json:"AuthMethod,omitempty" xml:"AuthMethod,omitempty"`
-	// The creation time.
+	// The creation time of the application content. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2025-09-11 10:13:21
+	// 1779695088000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The resource type.
 	//
@@ -302,7 +304,7 @@ type ListMyRelatedApprovalsResponseBodyDataDataContents struct {
 	//
 	// 1009516415
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the approval process instance for the request.
+	// The ID of the approval workflow instance for the application.
 	//
 	// example:
 	//
@@ -318,19 +320,19 @@ type ListMyRelatedApprovalsResponseBodyDataDataContents struct {
 	ResourceName *string `json:"ResourceName,omitempty" xml:"ResourceName,omitempty"`
 	// Filters by approval status. Valid values:
 	//
-	// - WaitApproval: Pending approval.
+	// - WaitApproval: pending approval
 	//
-	// - Confirmed: Pending authorization.
+	// - Confirmed: pending authorization
 	//
-	// - RejectApproval: Rejected.
+	// - RejectApproval: rejected
 	//
-	// - AuthorizeSucceed: Authorized.
+	// - AuthorizeSucceed: authorized
 	//
-	// - AuthorizeFailed: Authorization failed.
+	// - AuthorizeFailed: authorization failed
 	//
-	// - Deleted: Deleted.
+	// - Deleted: deleted
 	//
-	// - Canceled: Withdrawn.
+	// - Canceled: withdrawn
 	//
 	// example:
 	//
@@ -342,11 +344,11 @@ type ListMyRelatedApprovalsResponseBodyDataDataContents struct {
 	//
 	// 69973837489
 	TenantId *string `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The update time.
+	// The update time of the application content. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2024-03-05 18:24:13
+	// 1779695148000
 	UpdateTime *int64 `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
 }
 
@@ -499,13 +501,13 @@ func (s *ListMyRelatedApprovalsResponseBodyDataDataContents) Validate() error {
 }
 
 type ListMyRelatedApprovalsResponseBodyDataDataContentsGrantee struct {
-	// The ID of the principal.
+	// The principal ID.
 	//
-	// Note: The meaning of the ID varies based on the principal type:
+	// Note: The semantics vary based on the principal type:
 	//
 	// - RamUser: DataWorks user ID.
 	//
-	// - RamRole: DataWorks user ID that starts with "ROLE_".
+	// - RamRole: DataWorks user ID starting with "ROLE_".
 	//
 	// - DataworksTenantMember: DataWorks user ID.
 	//
@@ -515,13 +517,13 @@ type ListMyRelatedApprovalsResponseBodyDataDataContentsGrantee struct {
 	//
 	// - DataworksProjectMember: DataWorks user ID.
 	//
-	// - DlfRole: DLF Next role name.
+	// - DlfRole: DlfNext role name.
 	//
 	// example:
 	//
 	// ROLE_3133343434
 	PrincipalId *string `json:"PrincipalId,omitempty" xml:"PrincipalId,omitempty"`
-	// The type of the principal. Valid values:
+	// The principal type. Valid values:
 	//
 	// - RamRole
 	//

@@ -14,7 +14,7 @@ type iDeleteCalendarRequest interface {
 }
 
 type DeleteCalendarRequest struct {
-	// The ID of the scheduling calendar.
+	// The ID of the scheduling calendar to delete. You can obtain the ID from the `PagingInfo.Calendars[].Id` field returned by the [ListCalendars](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars) operation. Dissociate tasks from the calendar before deletion.
 	//
 	// This parameter is required.
 	//

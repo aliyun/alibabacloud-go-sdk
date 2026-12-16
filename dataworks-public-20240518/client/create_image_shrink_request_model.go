@@ -62,9 +62,9 @@ type CreateImageShrinkRequest struct {
 	//
 	// acr_instance_id
 	AcrInstanceId *string `json:"AcrInstanceId,omitempty" xml:"AcrInstanceId,omitempty"`
-	// The build configuration of the image.
+	// The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.
 	BuildConfigShrink *string `json:"BuildConfig,omitempty" xml:"BuildConfig,omitempty"`
-	// The client token that is used to ensure idempotence.
+	// The client token for idempotence.
 	//
 	// This parameter is required.
 	//
@@ -106,13 +106,13 @@ type CreateImageShrinkRequest struct {
 	//
 	// namespace_name
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.
+	// The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.
 	//
 	// example:
 	//
 	// System_shell_20251201
 	ProviderImageId *string `json:"ProviderImageId,omitempty" xml:"ProviderImageId,omitempty"`
-	// The reference data type of the image. Valid values:
+	// The reference type of the image. Valid values:
 	//
 	// - ACR: ACR image repository.
 	//

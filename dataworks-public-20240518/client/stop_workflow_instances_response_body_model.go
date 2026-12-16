@@ -16,13 +16,13 @@ type iStopWorkflowInstancesResponseBody interface {
 }
 
 type StopWorkflowInstancesResponseBody struct {
-	// The ID of the request. You can use this ID to locate logs and troubleshoot issues.
+	// The request ID, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result information of the batch operation. The structure is a map with the workflow instance ID as the key and the result information as the value.
+	// The batch stop results keyed by workflow instance ID. For each instance, `Success` indicates whether the operation succeeded, and `Message` describes the result.
 	//
 	// example:
 	//

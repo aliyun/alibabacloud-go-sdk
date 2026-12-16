@@ -14,7 +14,7 @@ type iGetProcessInstanceRequest interface {
 }
 
 type GetProcessInstanceRequest struct {
-	// The ID of the process instance.
+	// The process instance ID.
 	//
 	// This parameter is required.
 	//

@@ -24,7 +24,7 @@ type CreateImageResponseBody struct {
 	//
 	// Custom_image_xxxx_xxxx
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The ID of the request. You can use the ID to query logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

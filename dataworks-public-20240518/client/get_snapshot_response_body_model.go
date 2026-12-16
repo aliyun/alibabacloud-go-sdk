@@ -68,15 +68,15 @@ type GetSnapshotResponseBodySnapshot struct {
 	//
 	// snapshot comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The structured snapshot content. This parameter is mutually exclusive with ContentUrl.
+	// The structured content of the snapshot. This parameter is mutually exclusive with ContentUrl.
 	Content *GetSnapshotResponseBodySnapshotContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// The pre-signed OSS download URL. This parameter is mutually exclusive with Content.
+	// The pre-signed OSS URL for downloading the snapshot. This parameter is mutually exclusive with Content.
 	//
 	// example:
 	//
 	// https://oss.example.com/presigned
 	ContentUrl *string `json:"ContentUrl,omitempty" xml:"ContentUrl,omitempty"`
-	// The timestamp when the snapshot was generated, in milliseconds.
+	// The time when the snapshot was generated, represented as a millisecond timestamp.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type GetSnapshotResponseBodySnapshot struct {
 	//
 	// 1389623
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The unique ID of the parent object.
+	// The unique ID of the object to which the snapshot belongs.
 	//
 	// example:
 	//
@@ -228,7 +228,7 @@ func (s *GetSnapshotResponseBodySnapshot) Validate() error {
 }
 
 type GetSnapshotResponseBodySnapshotContent struct {
-	// The node script content.
+	// The script content of the node.
 	//
 	// example:
 	//

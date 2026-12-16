@@ -20,7 +20,7 @@ type iCreateDIAlarmRuleResponseBody interface {
 type CreateDIAlarmRuleResponseBody struct {
 	// Deprecated
 	//
-	// **[Deprecated]*	- Use the Id parameter instead.
+	// **[Deprecated]*	- Use the Id field instead.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CreateDIAlarmRuleResponseBody struct {
 	//
 	// 1
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The request ID. Used for locating logs and troubleshooting issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iListCalendarsRequest interface {
 }
 
 type ListCalendarsRequest struct {
-	// The name of the scheduling calendar. Partial match is supported.
+	// The name of the scheduling calendar. Substring match is supported.
 	//
 	// example:
 	//
@@ -42,13 +42,13 @@ type ListCalendarsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of items per page. Default value: 10. Valid values: 1 to 100.
+	// The number of entries per page. Default value: 10. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The workspace ID. Queries the calendars applicable to this workspace, including those applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
+	// The workspace ID. Queries the calendars applicable to the workspace, including calendars applicable to all workspaces. If this parameter is not specified, the calendars of the current tenant are queried.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListCalendarsRequest struct {
 	//
 	// - Field: ModifyTime, Name, or Id.
 	//
-	// - Direction: Asc for ascending order, or Desc for descending order. If this parameter is not specified, Asc is used.
+	// - Direction: Asc (ascending order) or Desc (descending order). If not specified, the default value is Asc.
 	//
 	// Default value: ModifyTime Desc.
 	//

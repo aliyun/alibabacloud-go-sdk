@@ -24,7 +24,7 @@ type iListBusinessResponseBody interface {
 }
 
 type ListBusinessResponseBody struct {
-	// Details of workflows.
+	// The details of the workflows.
 	Data *ListBusinessResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -44,13 +44,13 @@ type ListBusinessResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. Used for troubleshooting when an error occurs.
+	// The request ID, which is used to troubleshoot issues.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *ListBusinessResponseBody) Validate() error {
 }
 
 type ListBusinessResponseBodyData struct {
-	// Information about the workflow list.
+	// The information about the workflows.
 	Business []*ListBusinessResponseBodyDataBusiness `json:"Business,omitempty" xml:"Business,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -138,13 +138,13 @@ type ListBusinessResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records on the current page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of records that meet the query conditions.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ func (s *ListBusinessResponseBodyData) Validate() error {
 }
 
 type ListBusinessResponseBodyDataBusiness struct {
-	// The workflow ID.
+	// The ID of the workflow.
 	//
 	// example:
 	//
@@ -240,7 +240,7 @@ type ListBusinessResponseBodyDataBusiness struct {
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (Manually Triggered Workflow).
+	// The functional module to which the workflow belongs. Valid values: NORMAL (Data Studio) and MANUAL_BIZ (manual workflow).
 	//
 	// example:
 	//

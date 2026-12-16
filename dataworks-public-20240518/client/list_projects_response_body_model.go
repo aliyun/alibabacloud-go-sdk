@@ -18,7 +18,7 @@ type iListProjectsResponseBody interface {
 type ListProjectsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListProjectsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,21 +62,21 @@ func (s *ListProjectsResponseBody) Validate() error {
 }
 
 type ListProjectsResponseBodyPagingInfo struct {
-	// The page number.
+	// The page number of the requested data.
 	//
 	// example:
 	//
-	// 10
+	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries per page.
 	//
 	// example:
 	//
-	// 1
+	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The workspaces.
+	// The list of workspaces.
 	Projects []*ListProjectsResponseBodyPagingInfoProjects `json:"Projects,omitempty" xml:"Projects,omitempty" type:"Repeated"`
-	// The total number of entries returned.
+	// The total number of entries that meet the conditions.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ListProjectsResponseBodyPagingInfoProjects struct {
 	AliyunResourceGroupId *string `json:"AliyunResourceGroupId,omitempty" xml:"AliyunResourceGroupId,omitempty"`
 	// The tags.
 	AliyunResourceTags []*ListProjectsResponseBodyPagingInfoProjectsAliyunResourceTags `json:"AliyunResourceTags,omitempty" xml:"AliyunResourceTags,omitempty" type:"Repeated"`
-	// The description of the workspace.
+	// The workspace description.
 	//
 	// example:
 	//
@@ -158,15 +158,19 @@ type ListProjectsResponseBodyPagingInfoProjects struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Indicates whether the development environment is enabled. Valid values:
 	//
-	// - true: The development environment is enabled. In this case, the development environment is isolated from the production environment in the workspace.
+	// - true: The development environment is enabled. The workspace supports the isolation of the development and production environments.
 	//
-	// - false: The development environment is disabled. In this case, only the production environment is used in the workspace.
+	// - false: The development environment is disabled. Only the production environment is used.
 	//
 	// example:
 	//
 	// true
 	DevEnvironmentEnabled *bool `json:"DevEnvironmentEnabled,omitempty" xml:"DevEnvironmentEnabled,omitempty"`
-	// Indicates whether the developer role is disabled. Valid values: false (enabled) and true (disabled).
+	// Indicates whether the development role is disabled. Valid values:
+	//
+	// - false: The development role is enabled.
+	//
+	// - true: The development role is disabled.
 	//
 	// example:
 	//
@@ -184,29 +188,47 @@ type ListProjectsResponseBodyPagingInfoProjects struct {
 	//
 	// 123456
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the workspace.
+	// The workspace name.
 	//
 	// example:
 	//
 	// sora_finance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the Alibaba Cloud account to which the workspace belongs.
+	// The user ID of the workspace owner, which is the Alibaba Cloud account ID.
 	//
 	// example:
 	//
 	// 123532153125
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// Indicates whether scheduling of PAI tasks is enabled. Valid values:
+	// Indicates whether PAI node scheduling is enabled. Valid values:
 	//
-	// - true: Scheduling of PAI tasks is enabled. In this case, you can create a PAI node in a DataWorks workspace and configure scheduling properties for the node to implement periodic scheduling of PAI tasks.
+	// - true: PAI node scheduling is enabled. You can create machine learning (PAI) nodes in the DataWorks workspace and run them on a recurring schedule based on the node configurations.
 	//
-	// - false: Scheduling of PAI tasks is disabled.
+	// - false: PAI node scheduling is disabled.
 	//
 	// example:
 	//
 	// true
 	PaiTaskEnabled *bool `json:"PaiTaskEnabled,omitempty" xml:"PaiTaskEnabled,omitempty"`
-	// The status of the workspace. Valid values: Available (running normally), Initializing (initializing), InitFailed (initialization failed), Forbidden (manually disabled), Deleting (being deleted), DeleteFailed (deletion failed), Frozen (frozen due to overdue payments), Updating (being updated), and UpdateFailed (update failed).
+	// The workspace status. Valid values:
+	//
+	// - Available: The workspace runs normally.
+	//
+	// - Initializing: The workspace is being initialized.
+	//
+	// - InitFailed: The workspace fails to be initialized.
+	//
+	// - Forbidden: The workspace is manually disabled.
+	//
+	// - Deleting: The workspace is being deleted.
+	//
+	// - DeleteFailed: The workspace fails to be deleted.
+	//
+	// - Frozen: The workspace is frozen due to an overdue payment.
+	//
+	// - Updating: The workspace is being updated.
+	//
+	// - UpdateFailed: The workspace fails to be updated.
 	//
 	// example:
 	//

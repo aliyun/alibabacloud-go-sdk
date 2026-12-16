@@ -34,7 +34,7 @@ type CreateKnowledgeSourceRequest struct {
 	//
 	// source-create-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The data source configuration. This parameter is required when Type is set to DATA_SOURCE.
+	// The data source configuration. Required when Type is set to DATA_SOURCE.
 	DataSource *CreateKnowledgeSourceRequestDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
 	// The description.
 	//
@@ -42,7 +42,7 @@ type CreateKnowledgeSourceRequest struct {
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The document configuration. This parameter is required when Type is set to DOCUMENT.
+	// The document configuration. Required when Type is set to DOCUMENT.
 	Document *CreateKnowledgeSourceRequestDocument `json:"Document,omitempty" xml:"Document,omitempty" type:"Struct"`
 	// The ID of the knowledge base.
 	//
@@ -60,9 +60,9 @@ type CreateKnowledgeSourceRequest struct {
 	//
 	// Sales topic project
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The project configuration. This parameter is required when Type is set to PROJECT.
+	// The project configuration. Required when Type is set to PROJECT.
 	Project *CreateKnowledgeSourceRequestProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
-	// The type of the knowledge source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
+	// The type of the source. Valid values: PROJECT, DATA_SOURCE, and DOCUMENT.
 	//
 	// This parameter is required.
 	//
@@ -202,7 +202,7 @@ func (s *CreateKnowledgeSourceRequestDataSource) Validate() error {
 }
 
 type CreateKnowledgeSourceRequestDocument struct {
-	// The type of the connector. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
+	// The connector type. Valid values: DINGTALK, FEISHU, LARK, WECOM, and YUQUE. The connector type cannot be changed after creation.
 	//
 	// example:
 	//
@@ -318,7 +318,7 @@ type CreateKnowledgeSourceRequestDocumentDingTalk struct {
 	//
 	// 123456****
 	McpKey *string `json:"McpKey,omitempty" xml:"McpKey,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 }
 
@@ -365,7 +365,7 @@ type CreateKnowledgeSourceRequestDocumentFeishu struct {
 	//
 	// 123456****
 	AppSecret *string `json:"AppSecret,omitempty" xml:"AppSecret,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 }
 
@@ -421,7 +421,7 @@ type CreateKnowledgeSourceRequestDocumentLark struct {
 	//
 	// 123456****
 	AppSecret *string `json:"AppSecret,omitempty" xml:"AppSecret,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 }
 
@@ -562,7 +562,7 @@ type CreateKnowledgeSourceRequestDocumentYuqueTeams struct {
 	//
 	// https://www.yuque.com
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization settings.
+	// The URLs of the knowledge bases, spaces, or documents selected for this connector. The actual allowed scope is determined by the connector and authorization.
 	SourceUrls []*string `json:"SourceUrls,omitempty" xml:"SourceUrls,omitempty" type:"Repeated"`
 	// The access token for the Yuque team. This token is used only for creation or updates and is not returned in the response.
 	//

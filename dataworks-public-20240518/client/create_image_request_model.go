@@ -62,9 +62,9 @@ type CreateImageRequest struct {
 	//
 	// acr_instance_id
 	AcrInstanceId *string `json:"AcrInstanceId,omitempty" xml:"AcrInstanceId,omitempty"`
-	// The build configuration of the image.
+	// The build configuration of the image. This parameter is required when ProviderType is set to DataWorks. If this parameter is missing, the operation returns error code 100701.
 	BuildConfig *CreateImageRequestBuildConfig `json:"BuildConfig,omitempty" xml:"BuildConfig,omitempty" type:"Struct"`
-	// The client token that is used to ensure idempotence.
+	// The client token for idempotence.
 	//
 	// This parameter is required.
 	//
@@ -106,13 +106,13 @@ type CreateImageRequest struct {
 	//
 	// namespace_name
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The ID of the image provided by the image provider. This parameter is required if you reference a DataWorks official image.
+	// The image ID provided by the image provider. This parameter is required if you reference a DataWorks official image.
 	//
 	// example:
 	//
 	// System_shell_20251201
 	ProviderImageId *string `json:"ProviderImageId,omitempty" xml:"ProviderImageId,omitempty"`
-	// The reference data type of the image. Valid values:
+	// The reference type of the image. Valid values:
 	//
 	// - ACR: ACR image repository.
 	//
@@ -293,7 +293,7 @@ type CreateImageRequestBuildConfig struct {
 	//
 	// PackageInstallation
 	BuildType *string `json:"BuildType,omitempty" xml:"BuildType,omitempty"`
-	// The list of pre-installation execution scripts.
+	// The list of pre-installation scripts. This parameter is required and must be a non-empty array when BuildType is set to PackageInstallation.
 	PackageInstallationScripts []*CreateImageRequestBuildConfigPackageInstallationScripts `json:"PackageInstallationScripts,omitempty" xml:"PackageInstallationScripts,omitempty" type:"Repeated"`
 }
 
@@ -337,13 +337,13 @@ func (s *CreateImageRequestBuildConfig) Validate() error {
 }
 
 type CreateImageRequestBuildConfigPackageInstallationScripts struct {
-	// The content of the script. If the content is a list of installation package names, separate the names with commas (,).
+	// The content of the script. When you specify package names, separate multiple package names with commas (,). To find the supported package names for a specific type, log on to the DataWorks console in the target region, go to the Image Management page, and view the package drop-down list when you create a custom image. For more information, see [Custom image](https://www.alibabacloud.com/help/en/dataworks/user-guide/custom-image/). If an unsupported package name is specified, error code 100701 (Not supported package name) is returned.
 	//
 	// example:
 	//
 	// requests
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The type of the script.
+	// The script type. Specify the value with the exact capitalization as the enumerated value. When you construct a request based on the response of an image query operation, use the corresponding enumerated value. For example, write PYTHON3 as Python3.
 	//
 	// example:
 	//
@@ -384,7 +384,7 @@ func (s *CreateImageRequestBuildConfigPackageInstallationScripts) Validate() err
 type CreateImageRequestSupported struct {
 	// The sub-module of the image. Valid values:
 	//
-	// - Scheduler: Data Studio.
+	// - Scheduler: DataStudio.
 	//
 	// example:
 	//

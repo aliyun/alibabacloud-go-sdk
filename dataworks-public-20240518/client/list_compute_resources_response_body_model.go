@@ -211,7 +211,7 @@ type ListComputeResourcesResponseBodyPagingInfoComputeResourcesComputeResource s
 	//
 	// example:
 	//
-	// {\\n    \\"clusterIdentifier\\": \\"c-da123456\\",\\n    \\"database\\": \\"testdb\\",\\n    \\"loginMode\\":\\"Anonymous\\",\\n    \\"defaultFS\\":\\"127.0.0.1\\",\\n    \\"envType\\": \\"Prod\\"\\n}
+	// {\n    \"clusterIdentifier\": \"c-da123456\",\n    \"database\": \"testdb\",\n    \"loginMode\":\"Anonymous\",\n    \"defaultFS\":\"127.0.0.1\",\n    \"envType\": \"Prod\"\n}
 	ConnectionProperties interface{} `json:"ConnectionProperties,omitempty" xml:"ConnectionProperties,omitempty"`
 	// The specific connection configuration details for the computing resource, including the connection address, access identity, and environment information. envType, which specifies the computing resource environment, is a property of this object. Valid values:
 	//

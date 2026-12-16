@@ -46,11 +46,11 @@ type UpdateFileResponseBody struct {
 	//
 	// 0000-ABCD-EFGH-IJKLMNOPQ
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - true: The call was successful.
+	// - true: The request is successful.
 	//
-	// - false: The call failed.
+	// - false: The request fails.
 	//
 	// example:
 	//

@@ -552,9 +552,9 @@ type UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfigThresho
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
 	// - <
 	//
@@ -634,9 +634,9 @@ type UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfigThresho
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
 	// - <
 	//
@@ -716,13 +716,13 @@ type UpdateDataQualityEvaluationTaskRequestDataQualityRulesCheckingConfigThresho
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
-	// - \\<
+	// - \<
 	//
-	// - \\<=
+	// - \<=
 	//
 	// - !=
 	//
@@ -784,7 +784,7 @@ type UpdateDataQualityEvaluationTaskRequestDataQualityRulesErrorHandlers struct 
 	//
 	// example:
 	//
-	// SELECT 	- FROM ods_d_openapi_log WHERE status = \\"Error\\"
+	// SELECT 	- FROM ods_d_openapi_log WHERE status = \"Error\"
 	ErrorDataFilter *string `json:"ErrorDataFilter,omitempty" xml:"ErrorDataFilter,omitempty"`
 	// The handler type. Valid values:
 	//
@@ -873,7 +873,7 @@ type UpdateDataQualityEvaluationTaskRequestDataQualityRulesSamplingConfig struct
 	//
 	// example:
 	//
-	// status != \\"Succeeded\\"
+	// status != \"Succeeded\"
 	SamplingFilter *string `json:"SamplingFilter,omitempty" xml:"SamplingFilter,omitempty"`
 	// The runtime parameter setting statements inserted before the execution of sampling statements. The maximum length is 1,000 characters. Only MaxCompute is supported.
 	//

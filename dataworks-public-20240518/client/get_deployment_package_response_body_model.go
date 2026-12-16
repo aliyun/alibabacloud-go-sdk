@@ -44,7 +44,7 @@ type GetDeploymentPackageResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. You can use this ID to locate logs and troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -199,22 +199,19 @@ type GetDeploymentPackageResponseBodyDataDeployedItems struct {
 	FileVersion *int64 `json:"FileVersion,omitempty" xml:"FileVersion,omitempty"`
 	// The status of the deployed item. Valid values:
 	//
+	// 	- UNPUBLISHED(0): Unpublished.
 	//
+	// 	- SUCCESS(1): Deployed successfully.
 	//
+	// 	- ERROR(2): Deployment failed.
 	//
-	// - UNPUBLISHED(0): not deployed
+	// 	- CLONED(3): Cloned successfully.
 	//
-	// - SUCCESS(1): deployed successfully
+	// 	- DEPLOY_ERROR(4): Deployment failed.
 	//
-	// - ERROR(2): deployment failed
+	// 	- CLONING(5): Cloning.
 	//
-	// - CLONED(3): cloned successfully
-	//
-	// - DEPLOY_ERROR(4): deployment failed
-	//
-	// - CLONING(5): cloning in progress
-	//
-	// - REJECT(6): deployment rejected
+	// 	- REJECT(6): Deployment rejected.
 	//
 	// example:
 	//
@@ -262,20 +259,17 @@ func (s *GetDeploymentPackageResponseBodyDataDeployedItems) Validate() error {
 }
 
 type GetDeploymentPackageResponseBodyDataDeployment struct {
-	// The check status of the nodes involved in the deployment package. When the target environment is the development environment (toEnvironment=1), you can deploy the file to the production environment only when the Status of the deployment package is 1 and CheckingStatus is empty.
+	// The check status of the nodes involved in the current deployment package. If the target environment of the deployment package is the development environment (ToEnvironment is 1), you can continue to deploy the files to the production environment only when the Status of the deployment package is 1 and the CheckingStatus is empty. Valid values:
 	//
+	// - 7: Check failed.
 	//
-	//
-	//
-	// - 7: The check failed.
-	//
-	// - 8: The check is in progress.
+	// - 8: Checking.
 	//
 	// example:
 	//
 	// 7
 	CheckingStatus *int32 `json:"CheckingStatus,omitempty" xml:"CheckingStatus,omitempty"`
-	// The timestamp when the deployment package was generated, in milliseconds.
+	// The timestamp in milliseconds when the deployment package was generated.
 	//
 	// example:
 	//
@@ -287,23 +281,19 @@ type GetDeploymentPackageResponseBodyDataDeployment struct {
 	//
 	// 20030****
 	CreatorId *string `json:"CreatorId,omitempty" xml:"CreatorId,omitempty"`
-	// The error message recorded when the deployment package fails to run (status is 2).
+	// The specific error message recorded when the execution of the deployment package fails (the Status parameter is set to 2).
 	//
 	// example:
 	//
 	// Success
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The timestamp when the deployment package started to run, in milliseconds.
+	// The timestamp in milliseconds when the execution of the deployment package started.
 	//
 	// example:
 	//
 	// 1593877765000
 	ExecuteTime *int64 `json:"ExecuteTime,omitempty" xml:"ExecuteTime,omitempty"`
-	// The environment from which the deployment is initiated. Valid values:
-	//
-	// - 0: local
-	//
-	// - 1: development environment
+	// The environment where the current deployment is executed. Valid values: 0 (Local) and 1 (Development).
 	//
 	// example:
 	//
@@ -315,32 +305,19 @@ type GetDeploymentPackageResponseBodyDataDeployment struct {
 	//
 	// 2003****
 	HandlerId *string `json:"HandlerId,omitempty" xml:"HandlerId,omitempty"`
-	// The name of the deployment package, which is displayed on the Task Publish > Deployment Package List page.
+	// The name of the deployment package, which is displayed on the Task Deployment > Deployment Package List page.
 	//
 	// example:
 	//
 	// ods_user_info_d-2020-07-04_20030****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The current status of the deployment package. Valid values:
-	//
-	// - 0: ready
-	//
-	// - 1: successful
-	//
-	// - 2: failed
+	// The current status of the deployment package. Valid values: 0 (Ready), 1 (Successful), and 2 (Failed).
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The target environment to which the file information is deployed. Valid values:
-	//
-	//
-	//
-	//
-	// - 1: development environment
-	//
-	// - 2: production environment
+	// The target environment for publishing the file information. Valid values: 1 (Development environment) and 2 (Production environment).
 	//
 	// example:
 	//

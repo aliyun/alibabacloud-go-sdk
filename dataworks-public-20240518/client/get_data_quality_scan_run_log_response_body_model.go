@@ -70,7 +70,7 @@ type GetDataQualityScanRunLogResponseBodyLogSegment struct {
 	//
 	// Begin to check rule ***
 	Log *string `json:"Log,omitempty" xml:"Log,omitempty"`
-	// The start offset of the next log segment. A value of -1 indicates that all logs have been read.
+	// The starting offset of the next log segment. A value of -1 indicates that all logs have been read.
 	//
 	// example:
 	//

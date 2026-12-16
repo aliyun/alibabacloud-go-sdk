@@ -36,23 +36,21 @@ type ListDIJobsRequest struct {
 	DestinationDataSourceType *string `json:"DestinationDataSourceType,omitempty" xml:"DestinationDataSourceType,omitempty"`
 	// The synchronization type. Valid values:
 	//
-	// - FullAndRealtimeIncremental: full and real-time incremental synchronization
+	// - FullAndRealtimeIncremental: full and real-time incremental synchronization.
 	//
-	// - RealtimeIncremental: real-time incremental synchronization
+	// - RealtimeIncremental: real-time incremental synchronization.
 	//
-	// - Full: full synchronization
+	// - Full: full synchronization.
 	//
-	// - OfflineIncremental: batch incremental synchronization
+	// - OfflineIncremental: batch incremental synchronization.
 	//
-	// - FullAndOfflineIncremental: full and batch incremental synchronization
+	// - FullAndOfflineIncremental: full and batch incremental synchronization.
 	//
 	// example:
 	//
 	// FullAndRealtimeIncremental
 	MigrationType *string `json:"MigrationType,omitempty" xml:"MigrationType,omitempty"`
-	// The name of the export task.
-	//
-	// The name must be unique within the current DataWorks workspace. Duplicate names are not allowed.
+	// Filters tasks by synchronization task name. Partial name matching is supported.
 	//
 	// example:
 	//
@@ -64,7 +62,7 @@ type ListDIJobsRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Default value: 10. Maximum value: 100.
+	// The number of entries per page. Default value: 10. Maximum value: 100.
 	//
 	// example:
 	//
@@ -84,7 +82,13 @@ type ListDIJobsRequest struct {
 	//
 	// MySQL
 	SourceDataSourceType *string `json:"SourceDataSourceType,omitempty" xml:"SourceDataSourceType,omitempty"`
-	// The task configuration specification type. Valid values: FILESPEC, CLASSIC, and ALL. FILESPEC: new-version tasks based on structured filespec. CLASSIC: tasks in the traditional configuration mode.
+	// The task configuration specification type. Default value: `FILESPEC`.
+	//
+	// - `FILESPEC`: queries only new-version tasks that use FileSpec configurations.
+	//
+	// - `CLASSIC`: queries only tasks that use legacy configurations.
+	//
+	// - `ALL`: queries both types of tasks.
 	//
 	// example:
 	//

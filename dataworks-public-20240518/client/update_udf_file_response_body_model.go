@@ -40,17 +40,17 @@ type UpdateUdfFileResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The unique ID of the request. You can use the ID to troubleshoot issues when an error occurs.
+	// The unique ID of the request. If an error occurs, you can use the ID to troubleshoot the issue.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - true: The request is successful.
+	// - true: The request was successful.
 	//
-	// - false: The request fails.
+	// - false: The request failed.
 	//
 	// example:
 	//

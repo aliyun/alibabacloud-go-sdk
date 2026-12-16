@@ -19,6 +19,8 @@ type iUpdateSkillRequest interface {
 	GetExtra() map[string]interface{}
 	SetName(v string) *UpdateSkillRequest
 	GetName() *string
+	SetPublishImmediately(v bool) *UpdateSkillRequest
+	GetPublishImmediately() *bool
 	SetSkillMdOverride(v string) *UpdateSkillRequest
 	GetSkillMdOverride() *string
 	SetVersionNote(v string) *UpdateSkillRequest
@@ -28,13 +30,13 @@ type iUpdateSkillRequest interface {
 }
 
 type UpdateSkillRequest struct {
-	// The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.
+	// The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.
 	//
 	// example:
 	//
 	// https://example.com/skill.zip
 	BundleUrl *string `json:"BundleUrl,omitempty" xml:"BundleUrl,omitempty"`
-	// The Skill description.
+	// The description of the skill.
 	//
 	// example:
 	//
@@ -46,13 +48,13 @@ type UpdateSkillRequest struct {
 	//
 	// 1
 	ExpectedVersion *int32 `json:"ExpectedVersion,omitempty" xml:"ExpectedVersion,omitempty"`
-	// The extended metadata (key-value pairs).
+	// The extended metadata as key-value pairs.
 	//
 	// example:
 	//
-	// {\\"appId\\":\\"APP_Q2SDWKIGFWNZTR68K1GQ\\"}
+	// {"appId": "APP_Q2SDWKIGFWNZTR68K1GQ"}
 	Extra map[string]interface{} `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The name of the Skill to update.
+	// The name of the skill to update.
 	//
 	// This parameter is required.
 	//
@@ -60,11 +62,17 @@ type UpdateSkillRequest struct {
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The SKILL.md body content. Mutually exclusive with BundleUrl.
+	// Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.
 	//
 	// example:
 	//
-	// Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
+	// false
+	PublishImmediately *bool `json:"PublishImmediately,omitempty" xml:"PublishImmediately,omitempty"`
+	// The body of SKILL.md. Mutually exclusive with BundleUrl.
+	//
+	// example:
+	//
+	// Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
 	SkillMdOverride *string `json:"SkillMdOverride,omitempty" xml:"SkillMdOverride,omitempty"`
 	// The version note.
 	//
@@ -72,7 +80,7 @@ type UpdateSkillRequest struct {
 	//
 	// Revision note
 	VersionNote *string `json:"VersionNote,omitempty" xml:"VersionNote,omitempty"`
-	// The visibility scope. The corresponding field is used based on the visibility level.
+	// The visibility scope. The corresponding fields are used based on the visibility level.
 	VisibilityScope *UpdateSkillRequestVisibilityScope `json:"VisibilityScope,omitempty" xml:"VisibilityScope,omitempty" type:"Struct"`
 }
 
@@ -102,6 +110,10 @@ func (s *UpdateSkillRequest) GetExtra() map[string]interface{} {
 
 func (s *UpdateSkillRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *UpdateSkillRequest) GetPublishImmediately() *bool {
+	return s.PublishImmediately
 }
 
 func (s *UpdateSkillRequest) GetSkillMdOverride() *string {
@@ -141,6 +153,11 @@ func (s *UpdateSkillRequest) SetName(v string) *UpdateSkillRequest {
 	return s
 }
 
+func (s *UpdateSkillRequest) SetPublishImmediately(v bool) *UpdateSkillRequest {
+	s.PublishImmediately = &v
+	return s
+}
+
 func (s *UpdateSkillRequest) SetSkillMdOverride(v string) *UpdateSkillRequest {
 	s.SkillMdOverride = &v
 	return s
@@ -166,9 +183,9 @@ func (s *UpdateSkillRequest) Validate() error {
 }
 
 type UpdateSkillRequestVisibilityScope struct {
-	// The IDs of the projects in which the Skill is visible.
+	// The list of visible project IDs.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The IDs of the users to whom the Skill is visible.
+	// The list of visible user IDs.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 

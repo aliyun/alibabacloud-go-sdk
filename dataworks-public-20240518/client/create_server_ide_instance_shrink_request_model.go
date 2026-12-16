@@ -34,23 +34,23 @@ type iCreateServerIdeInstanceShrinkRequest interface {
 }
 
 type CreateServerIdeInstanceShrinkRequest struct {
-	// The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+	// The credential injection configuration of the instance. After this feature is enabled, you can use the default Resource Access Management (RAM) role chain or specify a custom RAM role.
 	CredentialConfigShrink *string `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
-	// The number of CUs used by the instance.
+	// The number of compute units (CUs) used by the instance.
 	//
 	// example:
 	//
 	// 10
 	Cu *int32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The list of datasets mounted to the instance.
+	// The datasets mounted to the instance.
 	DatasetsShrink *string `json:"Datasets,omitempty" xml:"Datasets,omitempty"`
-	// The image ID. You can call ListServerIdeImages to obtain the image ID.
+	// The image ID. You can call the ListServerIdeImages operation to obtain the image ID.
 	//
 	// example:
 	//
 	// System_serveride_notebook_20240822
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image URL. This parameter is required when you use a non-official DataWorks image.
+	// The image URL. Specify this parameter when you use an image other than an official DataWorks image.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type CreateServerIdeInstanceShrinkRequest struct {
 	//
 	// notebook_dev
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The Alibaba Cloud account ID of the user who owns the instance. If this parameter is not specified, the current caller is used by default.
+	// The Alibaba Cloud account ID of the instance owner. If omitted, the default is the account ID of the current caller.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type CreateServerIdeInstanceShrinkRequest struct {
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The DataWorks resource group identifier. You can specify the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
+	// The DataWorks resource group identifier. Supports the numeric ID of the resource group or the full identifier in the Serverless_res_group_{tenantId}_{resgId} format.
 	//
 	// This parameter is required.
 	//
@@ -86,9 +86,9 @@ type CreateServerIdeInstanceShrinkRequest struct {
 	//
 	// Serverless_res_group_123456789012345_9876543210****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The user command configuration to be executed when the instance starts.
+	// The configuration for user commands to run when the instance starts.
 	UserCommandShrink *string `json:"UserCommand,omitempty" xml:"UserCommand,omitempty"`
-	// The Virtual Private Cloud (VPC) configuration used by the instance.
+	// The virtual private cloud (VPC) configuration used by the instance.
 	UserVpcShrink *string `json:"UserVpc,omitempty" xml:"UserVpc,omitempty"`
 }
 

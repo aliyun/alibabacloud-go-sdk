@@ -36,7 +36,9 @@ type iUpdateCalendarRequest interface {
 }
 
 type UpdateCalendarRequest struct {
-	// Specifies whether the calendar applies to all workspaces. Default value: false. Valid values:
+	// Specifies whether the calendar applies to all workspaces. Default value: false.
+	//
+	// Valid values:
 	//
 	// - true: All workspaces.
 	//
@@ -54,13 +56,15 @@ type UpdateCalendarRequest struct {
 	//
 	// Weekday scheduling calendar
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end date of the calendar validity period, in the `yyyy-mm-dd` format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
+	// The end date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
 	//
 	// example:
 	//
 	// 2026-10-09
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The expiration reminder. Required when Type is set to StrongConstraint. Valid values:
+	// The expiration reminder. Required when Type is set to StrongConstraint.
+	//
+	// Valid values:
 	//
 	// - OneMonthBefore: One month in advance.
 	//
@@ -72,7 +76,9 @@ type UpdateCalendarRequest struct {
 	//
 	// OneMonthBefore
 	ExpirationReminder *string `json:"ExpirationReminder,omitempty" xml:"ExpirationReminder,omitempty"`
-	// The default scheduling policy for dates that are not configured. Required when Type is set to WeakConstraint. Valid values:
+	// The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint.
+	//
+	// Valid values:
 	//
 	// - Normal: Normal scheduling.
 	//
@@ -84,7 +90,7 @@ type UpdateCalendarRequest struct {
 	//
 	// Normal
 	FallbackPolicy *string `json:"FallbackPolicy,omitempty" xml:"FallbackPolicy,omitempty"`
-	// The ID of the scheduling calendar.
+	// The ID of the scheduling calendar to be updated. You can obtain the ID from the PagingInfo.Calendars[].Id field returned by the [ListCalendars](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCalendars) operation.
 	//
 	// This parameter is required.
 	//
@@ -92,7 +98,9 @@ type UpdateCalendarRequest struct {
 	//
 	// 12345
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:
+	// The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint.
+	//
+	// Valid values:
 	//
 	// - Normal: Normal scheduling.
 	//
@@ -122,13 +130,15 @@ type UpdateCalendarRequest struct {
 	//
 	// This parameter is required.
 	SchedulePolicy *UpdateCalendarRequestSchedulePolicy `json:"SchedulePolicy,omitempty" xml:"SchedulePolicy,omitempty" type:"Struct"`
-	// The start date of the calendar validity period, in the `yyyy-mm-dd` format. Required when Type is set to StrongConstraint.
+	// The start date of the calendar validity period, in the yyyy-MM-dd format. Required when Type is set to StrongConstraint.
 	//
 	// example:
 	//
 	// 2026-10-08
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The calendar type. Valid values:
+	// The calendar type.
+	//
+	// Valid values:
 	//
 	// - StrongConstraint: Strong constraint calendar.
 	//
@@ -268,7 +278,7 @@ func (s *UpdateCalendarRequest) Validate() error {
 }
 
 type UpdateCalendarRequestSchedulePolicy struct {
-	// The list of normal scheduling dates.
+	// The list of normal scheduling dates. For a weak constraint calendar, you must specify at least one normal scheduling date.
 	NormalDates []*string `json:"NormalDates,omitempty" xml:"NormalDates,omitempty" type:"Repeated"`
 	// The list of non-scheduling dates. Tasks perform dry runs on these dates. Used only for strong constraint calendars.
 	SkipDates []*string `json:"SkipDates,omitempty" xml:"SkipDates,omitempty" type:"Repeated"`

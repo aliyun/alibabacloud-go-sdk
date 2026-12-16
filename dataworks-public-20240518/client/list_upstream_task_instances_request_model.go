@@ -18,7 +18,7 @@ type iListUpstreamTaskInstancesRequest interface {
 }
 
 type ListUpstreamTaskInstancesRequest struct {
-	// The instance ID.
+	// The task instance ID.
 	//
 	// This parameter is required.
 	//

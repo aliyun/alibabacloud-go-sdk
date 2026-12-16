@@ -14,7 +14,7 @@ type iDeleteDataSourceRequest interface {
 }
 
 type DeleteDataSourceRequest struct {
-	// The data source ID.
+	// The ID of the data source to delete. Call the [ListDataSources](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataSources) operation and obtain the data source ID of the corresponding environment from `PagingInfo.DataSources[].DataSource[].Id`.
 	//
 	// This parameter is required.
 	//

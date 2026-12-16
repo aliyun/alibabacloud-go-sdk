@@ -129,7 +129,7 @@ func (s *GetComputeResourceAuthUserMappingsResponseBodyData) Validate() error {
 }
 
 type GetComputeResourceAuthUserMappingsResponseBodyDataAccounts struct {
-	// The Alibaba Cloud user ID.
+	// The Alibaba Cloud UID.
 	//
 	// example:
 	//

@@ -38,9 +38,11 @@ type iCreateCalendarRequest interface {
 type CreateCalendarRequest struct {
 	// Specifies whether the calendar applies to all workspaces. Default value: false.
 	//
-	// - true: all workspaces.
+	// Valid values:
 	//
-	// - false: the workspaces specified by ProjectIds.
+	// - true: All workspaces.
+	//
+	// - false: The workspaces specified by ProjectIds.
 	//
 	// example:
 	//
@@ -52,15 +54,15 @@ type CreateCalendarRequest struct {
 	//
 	// example:
 	//
-	// Weekday scheduling calendar
+	// Workday scheduling calendar
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
+	// The end date of the calendar validity period. Format: `yyyy-MM-dd`. Required when Type is set to StrongConstraint. The end date cannot be earlier than the start date, and the interval between the start date and the end date must be less than 5 years.
 	//
 	// example:
 	//
 	// 2026-10-09
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The expiration reminder. This parameter is required when Type is set to StrongConstraint.
+	// The expiration reminder. Required when Type is set to StrongConstraint. Valid values:
 	//
 	// - OneMonthBefore: one month in advance.
 	//
@@ -72,7 +74,7 @@ type CreateCalendarRequest struct {
 	//
 	// OneMonthBefore
 	ExpirationReminder *string `json:"ExpirationReminder,omitempty" xml:"ExpirationReminder,omitempty"`
-	// The default scheduling policy for dates that are not configured. This parameter is required when Type is set to WeakConstraint.
+	// The default scheduling policy for unspecified dates. Required when Type is set to WeakConstraint. Valid values:
 	//
 	// - Normal: normal scheduling.
 	//
@@ -92,7 +94,7 @@ type CreateCalendarRequest struct {
 	//
 	// work_calendar
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The scheduling policy after the calendar expires. This parameter is required when Type is set to StrongConstraint.
+	// The scheduling policy after the calendar expires. Required when Type is set to StrongConstraint. Valid values:
 	//
 	// - Normal: normal scheduling.
 	//
@@ -112,23 +114,23 @@ type CreateCalendarRequest struct {
 	//
 	// 123456789
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The list of applicable workspace IDs.
+	// The IDs of the applicable workspaces.
 	//
-	// - If AllProjects is set to false or left empty: This parameter is required and cannot be empty.
+	// - Required and cannot be empty when AllProjects is false or not specified.
 	//
-	// - If AllProjects is set to true: Leave this parameter empty or pass an empty array.
+	// - Leave this parameter empty or pass an empty array when AllProjects is true.
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The date scheduling policy. For a strong constraint calendar, the normal scheduling dates and non-scheduling dates must cover every day within the validity period and cannot overlap.
 	//
 	// This parameter is required.
 	SchedulePolicy *CreateCalendarRequestSchedulePolicy `json:"SchedulePolicy,omitempty" xml:"SchedulePolicy,omitempty" type:"Struct"`
-	// The start date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is required when Type is set to StrongConstraint.
+	// The start date of the calendar validity period. Format: `yyyy-MM-dd`. Required when Type is set to StrongConstraint.
 	//
 	// example:
 	//
 	// 2026-10-08
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The type of the calendar.
+	// The calendar type. Valid values:
 	//
 	// - StrongConstraint: strong constraint calendar.
 	//
@@ -268,9 +270,9 @@ func (s *CreateCalendarRequest) Validate() error {
 }
 
 type CreateCalendarRequestSchedulePolicy struct {
-	// The list of normal scheduling dates.
+	// The list of normal scheduling dates. For a weak constraint calendar, you must specify at least one normal scheduling date.
 	NormalDates []*string `json:"NormalDates,omitempty" xml:"NormalDates,omitempty" type:"Repeated"`
-	// The list of non-scheduling dates. Tasks perform dry runs on these dates. This parameter is used only for strong constraint calendars.
+	// The list of non-scheduling dates. Tasks perform dry runs on these dates. Used only for strong constraint calendars.
 	SkipDates []*string `json:"SkipDates,omitempty" xml:"SkipDates,omitempty" type:"Repeated"`
 }
 

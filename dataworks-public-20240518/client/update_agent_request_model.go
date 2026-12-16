@@ -19,6 +19,8 @@ type iUpdateAgentRequest interface {
 	GetExpectedVersion() *int32
 	SetExpertSuites(v []*UpdateAgentRequestExpertSuites) *UpdateAgentRequest
 	GetExpertSuites() []*UpdateAgentRequestExpertSuites
+	SetInitialConfigOptions(v *UpdateAgentRequestInitialConfigOptions) *UpdateAgentRequest
+	GetInitialConfigOptions() *UpdateAgentRequestInitialConfigOptions
 	SetMetadata(v map[string]interface{}) *UpdateAgentRequest
 	GetMetadata() map[string]interface{}
 	SetModel(v map[string]interface{}) *UpdateAgentRequest
@@ -40,7 +42,7 @@ type iUpdateAgentRequest interface {
 }
 
 type UpdateAgentRequest struct {
-	// The list of callable sub-agent references. For non-empty references, the referenced sub-agents must be visible. The agent cannot reference itself or form a call loop. Omit this parameter if no modification is required. Do not use an empty array to express general retention or clearing semantics.
+	// The list of callable sub-agent references. Non-empty references must be visible, and cannot reference themselves or form call loops. Omit this parameter if no modification is needed. Do not use an empty array to express general retention or clearing semantics.
 	//
 	// example:
 	//
@@ -58,19 +60,21 @@ type UpdateAgentRequest struct {
 	//
 	// My Assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The agent definition version used for concurrency control. We recommend explicitly specifying the AgentVersion you just obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
+	// The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
 	//
 	// example:
 	//
 	// 2
 	ExpectedVersion *int32 `json:"ExpectedVersion,omitempty" xml:"ExpectedVersion,omitempty"`
-	// The list of expert suite references. If omitted, the existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
+	// The list of expert suite references. If omitted, existing references are retained. An explicit empty array clears the references. For official suites, specify only Source=OFFICIAL and SuiteId. Version, VersionSelector, or client artifact fields are not accepted. For custom suites, use SuiteId, and you can explicitly specify an existing integer Version.
 	//
 	// example:
 	//
 	// [{"SuiteId":"suite_example","Version":3}]
 	ExpertSuites []*UpdateAgentRequestExpertSuites `json:"ExpertSuites,omitempty" xml:"ExpertSuites,omitempty" type:"Repeated"`
-	// The extended metadata. If omitted, the existing metadata is retained. If provided, the business metadata is updated, and the server retains the protected system metadata.
+	// Updates the default configurations of the agent by field. Omitted fields retain their original values. If this object is passed together with the legacy Model parameter, the specified fields in this object override the corresponding legacy values.
+	InitialConfigOptions *UpdateAgentRequestInitialConfigOptions `json:"InitialConfigOptions,omitempty" xml:"InitialConfigOptions,omitempty" type:"Struct"`
+	// The extended metadata. If omitted, the existing metadata is retained. If passed, the business metadata is updated, and the server retains the protected system metadata.
 	//
 	// example:
 	//
@@ -94,13 +98,19 @@ type UpdateAgentRequest struct {
 	//
 	// my-agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Specifies whether to publish the agent immediately after the update. If this parameter is set to true, the operation saves a new draft version before requesting publication. If this parameter is set to false or omitted, it saves only the definition. Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying to avoid blindly repeating the update.
+	// Specifies whether to publish the agent immediately after the update. Valid values:
+	//
+	// - true: Saves a new draft version and then requests publication.
+	//
+	// - false or omitted: Saves only the definition.
+	//
+	// Saving and publishing are not atomic operations. If the operation fails, call GetAgent to read the current version before retrying, instead of blindly repeating the update.
 	//
 	// example:
 	//
 	// false
 	PublishImmediately *bool `json:"PublishImmediately,omitempty" xml:"PublishImmediately,omitempty"`
-	// The list of skill references. Omit this parameter if no modification is required. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
+	// The list of skill references. Omit this parameter if no modification is needed. Do not use an empty array to indicate retention or clearing. For official skills, specify only Source=OFFICIAL and SkillId. Name, Version, VersionSelector, or client artifact fields are not accepted. For custom skills, specify Name, and you can explicitly specify an existing integer Version.
 	//
 	// example:
 	//
@@ -112,19 +122,19 @@ type UpdateAgentRequest struct {
 	//
 	// You are an excellent ETL engineer
 	SystemPrompt *string `json:"SystemPrompt,omitempty" xml:"SystemPrompt,omitempty"`
-	// The list of tool references. Omit this parameter if no modification is required. The current new backend retains existing tools even for an empty array. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot include only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
+	// The list of tool references. Omit this parameter if no modification is needed. The new backend retains existing tools even if an empty array is passed. A non-empty array replaces the references. Each item must include Kind and the corresponding configuration, and cannot contain only Name. Replace the MCP service and tool names in the example with actual values available to the current identity.
 	//
 	// example:
 	//
 	// [{"Kind":"MCP_TOOLSET","McpServerName":"mcp-a","McpItems":["only-this-tool"]}]
 	Tools []*UpdateAgentRequestTools `json:"Tools,omitempty" xml:"Tools,omitempty" type:"Repeated"`
-	// The visibility level.<br>TENANT: visible within the account.<br>PROJECT: visible to specified projects.<br>USER: visible to specified users.
+	// The visibility level.<br>Valid values:<br>- `TENANT`: Visible within the account.<br>- `PROJECT`: Visible to specified projects.<br>- `USER`: Visible to specified users.
 	//
 	// example:
 	//
 	// TENANT
 	Visibility *string `json:"Visibility,omitempty" xml:"Visibility,omitempty"`
-	// The visibility scope. The corresponding field is used based on the Visibility value.
+	// The visibility scope. The applicable fields depend on the Visibility value.
 	VisibilityScope *UpdateAgentRequestVisibilityScope `json:"VisibilityScope,omitempty" xml:"VisibilityScope,omitempty" type:"Struct"`
 }
 
@@ -154,6 +164,10 @@ func (s *UpdateAgentRequest) GetExpectedVersion() *int32 {
 
 func (s *UpdateAgentRequest) GetExpertSuites() []*UpdateAgentRequestExpertSuites {
 	return s.ExpertSuites
+}
+
+func (s *UpdateAgentRequest) GetInitialConfigOptions() *UpdateAgentRequestInitialConfigOptions {
+	return s.InitialConfigOptions
 }
 
 func (s *UpdateAgentRequest) GetMetadata() map[string]interface{} {
@@ -214,6 +228,11 @@ func (s *UpdateAgentRequest) SetExpectedVersion(v int32) *UpdateAgentRequest {
 
 func (s *UpdateAgentRequest) SetExpertSuites(v []*UpdateAgentRequestExpertSuites) *UpdateAgentRequest {
 	s.ExpertSuites = v
+	return s
+}
+
+func (s *UpdateAgentRequest) SetInitialConfigOptions(v *UpdateAgentRequestInitialConfigOptions) *UpdateAgentRequest {
+	s.InitialConfigOptions = v
 	return s
 }
 
@@ -281,6 +300,11 @@ func (s *UpdateAgentRequest) Validate() error {
 			}
 		}
 	}
+	if s.InitialConfigOptions != nil {
+		if err := s.InitialConfigOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Skills != nil {
 		for _, item := range s.Skills {
 			if item != nil {
@@ -338,7 +362,7 @@ func (s *UpdateAgentRequestCallableAgents) Validate() error {
 }
 
 type UpdateAgentRequestExpertSuites struct {
-	// The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and the version fields apply only to custom resources.
+	// The source of the expert suite. OFFICIAL: official suite. DB or omitted: custom suite. Both types of references use SuiteId, and version fields apply only to custom resources.
 	//
 	// example:
 	//
@@ -356,7 +380,7 @@ type UpdateAgentRequestExpertSuites struct {
 	//
 	// 3
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
+	// The semantic version selection expression of the custom expert suite, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
 	//
 	// example:
 	//
@@ -412,6 +436,66 @@ func (s *UpdateAgentRequestExpertSuites) Validate() error {
 	return dara.Validate(s)
 }
 
+type UpdateAgentRequestInitialConfigOptions struct {
+	// The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.
+	//
+	// example:
+	//
+	// plan
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.
+	//
+	// example:
+	//
+	// qwen4-max
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.
+	//
+	// example:
+	//
+	// high
+	ReasoningEffort *string `json:"ReasoningEffort,omitempty" xml:"ReasoningEffort,omitempty"`
+}
+
+func (s UpdateAgentRequestInitialConfigOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateAgentRequestInitialConfigOptions) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateAgentRequestInitialConfigOptions) GetMode() *string {
+	return s.Mode
+}
+
+func (s *UpdateAgentRequestInitialConfigOptions) GetModel() *string {
+	return s.Model
+}
+
+func (s *UpdateAgentRequestInitialConfigOptions) GetReasoningEffort() *string {
+	return s.ReasoningEffort
+}
+
+func (s *UpdateAgentRequestInitialConfigOptions) SetMode(v string) *UpdateAgentRequestInitialConfigOptions {
+	s.Mode = &v
+	return s
+}
+
+func (s *UpdateAgentRequestInitialConfigOptions) SetModel(v string) *UpdateAgentRequestInitialConfigOptions {
+	s.Model = &v
+	return s
+}
+
+func (s *UpdateAgentRequestInitialConfigOptions) SetReasoningEffort(v string) *UpdateAgentRequestInitialConfigOptions {
+	s.ReasoningEffort = &v
+	return s
+}
+
+func (s *UpdateAgentRequestInitialConfigOptions) Validate() error {
+	return dara.Validate(s)
+}
+
 type UpdateAgentRequestSkills struct {
 	// The name of the custom skill. Use the Name of a visible custom skill. For official skills, use SkillId.
 	//
@@ -437,7 +521,7 @@ type UpdateAgentRequestSkills struct {
 	//
 	// 1
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the target server has deployed the custom resource version selection capability. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
+	// The semantic version selection expression of the custom skill, such as ^1.2.3. Use this parameter only when the custom resource version selection capability is deployed on the target server. This parameter is mutually exclusive with Version. This field is not accepted when Source is set to OFFICIAL. To ensure compatibility with servers of unconfirmed versions, use an existing integer Version.
 	//
 	// example:
 	//
@@ -509,25 +593,25 @@ type UpdateAgentRequestTools struct {
 	//
 	// web_search
 	BuiltinName *string `json:"BuiltinName,omitempty" xml:"BuiltinName,omitempty"`
-	// The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.
+	// The type of the tool. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For BUILTIN_TOOLSET, BuiltinName must also be specified. For MCP_TOOLSET, McpServerName must also be specified. The target server validates the reference based on the tool type.
 	//
 	// example:
 	//
 	// MCP_TOOLSET
 	Kind *string `json:"Kind,omitempty" xml:"Kind,omitempty"`
-	// The list of selected MCP tool names. If this parameter is omitted or an empty array is provided, no filtering by tool name is performed. Each item must be an actual tool name in the target service.
+	// The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.
 	//
 	// example:
 	//
 	// ["only-this-tool"]
 	McpItems []*string `json:"McpItems,omitempty" xml:"McpItems,omitempty" type:"Repeated"`
-	// The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and that has an active published version.
+	// The MCP service name. This parameter is required when Kind is set to MCP_TOOLSET. The service must be one that the current invoker has permissions to reference and has an active published version.
 	//
 	// example:
 	//
 	// mcp-a
 	McpServerName *string `json:"McpServerName,omitempty" xml:"McpServerName,omitempty"`
-	// A field retained from the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
+	// A reserved field for the legacy model. Specifying only Name does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
 	//
 	// example:
 	//
@@ -593,9 +677,9 @@ func (s *UpdateAgentRequestTools) Validate() error {
 }
 
 type UpdateAgentRequestVisibilityScope struct {
-	// The list of visible project IDs. This parameter takes effect when Visibility is set to PROJECT.
+	// The list of visible project IDs. This parameter takes effect only when Visibility is set to `PROJECT`.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The list of visible user IDs. This parameter is used when Visibility is set to USER.
+	// The list of visible user IDs. This parameter takes effect only when Visibility is set to USER.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 

@@ -48,17 +48,17 @@ type CreateFolderResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. Used for troubleshooting when errors occur.
+	// The request ID. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call succeeded. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// true
+	// - true: The call was successful.
 	//
-	// false
+	// - false: The call failed.
 	//
 	// example:
 	//

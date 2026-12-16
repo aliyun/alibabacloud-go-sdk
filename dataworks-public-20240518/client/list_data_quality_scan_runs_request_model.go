@@ -30,13 +30,13 @@ type iListDataQualityScanRunsRequest interface {
 }
 
 type ListDataQualityScanRunsRequest struct {
-	// The earliest start time of the data quality monitoring run.
+	// The earliest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	CreateTimeFrom *int64 `json:"CreateTimeFrom,omitempty" xml:"CreateTimeFrom,omitempty"`
-	// The latest start time of the data quality monitoring run.
+	// The latest creation time used to filter run records. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -48,11 +48,11 @@ type ListDataQualityScanRunsRequest struct {
 	//
 	// 10001
 	DataQualityScanId *int64 `json:"DataQualityScanId,omitempty" xml:"DataQualityScanId,omitempty"`
-	// The extension query filter. The following filter parameters are supported:
+	// Additional filters for the query. Supported filters:
 	//
-	// - TaskInstanceId: the scheduled task instance ID.
+	// - `TaskInstanceId`: the ID of the scheduled task instance.
 	//
-	// - RunNumber: the number of times the instance has run.
+	// - `RunNumber`: the number of times the instance has run.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type ListDataQualityScanRunsRequest struct {
 	//
 	// 12345
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of sort fields. Fields such as modification time and creation time are supported. The format is "SortField+SortOrder(Desc/Asc)". The default value is Asc, which can be omitted. Valid values for the sort field:
+	// The list of sort fields. Fields such as modification time and creation time are supported. The format is sort field + sort order (Desc/Asc). The default value is Asc, which can be omitted. Valid values for the sort field:
 	//
 	// - CreateTime (Desc/Asc)
 	//

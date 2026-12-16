@@ -20,9 +20,9 @@ type GetDIJobLogResponseBody struct {
 	//
 	// example:
 	//
-	// >>>>>>>> stdout:n++++++++++++++++++executing sql: create database if not exists jindo_test location \\"oss://pangbei-hdfs/tmp/hive\\" n++n
+	// >>>>>>>> stdout:n++++++++++++++++++executing sql: create database if not exists jindo_test location \"oss://pangbei-hdfs/tmp/hive\" n++n
 	Log *string `json:"Log,omitempty" xml:"Log,omitempty"`
-	// The request ID. You can use this ID to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

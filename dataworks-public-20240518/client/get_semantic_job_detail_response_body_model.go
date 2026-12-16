@@ -18,15 +18,15 @@ type iGetSemanticJobDetailResponseBody interface {
 }
 
 type GetSemanticJobDetailResponseBody struct {
-	// The job details returned by the executor. Used to determine the run status and view the actual runtime configuration.
+	// The job details returned by the executor. You can use these details to determine the run status and view the effective runtime configuration.
 	Data *GetSemanticJobDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID. Used for locating logs and troubleshooting issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 676271D6-53B4-57BE-89FA-72F7AE1418DF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -76,14 +76,18 @@ func (s *GetSemanticJobDetailResponseBody) Validate() error {
 
 type GetSemanticJobDetailResponseBodyData struct {
 	// The advanced runtime settings returned by the executor.
+	//
+	// example:
+	//
+	// {}
 	AdvanceSettings map[string]interface{} `json:"AdvanceSettings,omitempty" xml:"AdvanceSettings,omitempty"`
-	// The code parameter information returned by the executor. Used to troubleshoot the runtime configuration of this run.
+	// The code parameter information returned by the executor. You can use this information to troubleshoot the runtime configuration of the current run.
 	//
 	// example:
 	//
 	// --limit 100
 	CodeParameters *string `json:"CodeParameters,omitempty" xml:"CodeParameters,omitempty"`
-	// The index of the SQL fragment currently being processed by the executor.
+	// The index of the SQL snippet currently processed by the executor.
 	//
 	// example:
 	//
@@ -95,7 +99,7 @@ type GetSemanticJobDetailResponseBodyData struct {
 	//
 	// meta_semantic
 	CustomerName *string `json:"CustomerName,omitempty" xml:"CustomerName,omitempty"`
-	// The data source identifier used by the executor job.
+	// The identifier of the data source used by the executor job.
 	//
 	// example:
 	//
@@ -115,19 +119,19 @@ type GetSemanticJobDetailResponseBodyData struct {
 	//
 	// exec-job-demo
 	ExecutorJobId *string `json:"ExecutorJobId,omitempty" xml:"ExecutorJobId,omitempty"`
-	// The node type code of the executor. Semantic jobs use Shell node code 6.
+	// The code of the executor node type. Semantic jobs use the Shell node code 6.
 	//
 	// example:
 	//
 	// 6
 	FileType *int32 `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The DataWorks workspace ID associated with the executor job.
+	// The ID of the DataWorks workspace associated with the executor job.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The ID of the resource group that actually executed the job.
+	// The identifier of the resource group that actually executes the job.
 	//
 	// example:
 	//
@@ -135,7 +139,7 @@ type GetSemanticJobDetailResponseBodyData struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The list of resource URLs associated with the executor job.
 	ResourceUrls []map[string]interface{} `json:"ResourceUrls,omitempty" xml:"ResourceUrls,omitempty" type:"Repeated"`
-	// The list of status codes returned by the executor. Used to determine the current or final status of the job.
+	// The list of status codes returned by the executor. You can use this list to determine the current or final status of the job.
 	Statuses []*int32 `json:"Statuses,omitempty" xml:"Statuses,omitempty" type:"Repeated"`
 }
 

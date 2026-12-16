@@ -60,13 +60,13 @@ type ListServerIdeInstancesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the DataWorks workspace.
+	// The DataWorks workspace ID.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The account ID of the user who owns the instance. This parameter is used to filter instances.
+	// The account ID of the user who owns the instance, used for filtering.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type ListServerIdeInstancesRequest struct {
 	//
 	// Serverless_res_group_123456789012345_9876543210****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The subtype of the instance. Valid values:
+	// The instance subtype. Valid values:
 	//
 	// - PERSONAL_DEV: personal development environment
 	//

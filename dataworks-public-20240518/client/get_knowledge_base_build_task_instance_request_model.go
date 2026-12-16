@@ -16,7 +16,7 @@ type iGetKnowledgeBaseBuildTaskInstanceRequest interface {
 }
 
 type GetKnowledgeBaseBuildTaskInstanceRequest struct {
-	// The ID of the knowledge base.
+	// The ID of the associated knowledge base.
 	//
 	// This parameter is required.
 	//

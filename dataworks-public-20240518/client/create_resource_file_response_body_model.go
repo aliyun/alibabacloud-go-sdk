@@ -16,13 +16,13 @@ type iCreateResourceFileResponseBody interface {
 }
 
 type CreateResourceFileResponseBody struct {
-	// The ID of the file after successful creation.
+	// The ID of the file after it is created.
 	//
 	// example:
 	//
 	// 1000001
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The unique ID of this request. If an error occurs, you can use this ID to troubleshoot the issue.
+	// The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
 	//
 	// example:
 	//

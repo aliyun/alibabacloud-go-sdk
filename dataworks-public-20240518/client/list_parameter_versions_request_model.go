@@ -20,7 +20,7 @@ type iListParameterVersionsRequest interface {
 }
 
 type ListParameterVersionsRequest struct {
-	// The parameter ID.
+	// The ID of the parameter whose version records you want to query. You can obtain the ID from the `PagingInfo.Parameters[].Id` field in the response of the [ListParameters](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListParameters) operation.
 	//
 	// This parameter is required.
 	//
@@ -28,21 +28,25 @@ type ListParameterVersionsRequest struct {
 	//
 	// 12345
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Specifies the page number of the results to return. Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// Specifies the number of entries to return per page. Default value: 20.
+	// The number of entries to return on each page. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Specifies the sort criterion in the format \\<sort field> \\<sort order>. You can omit Asc for ascending order. The only valid value for the sort field is:
+	// The sort order by version number. Valid values:
 	//
-	// - Version (Desc/Asc)
+	// - `Version Desc`: descending order.
+	//
+	// - `Version Asc`: ascending order.
+	//
+	// If you omit this parameter or specify only `Version`, the versions are sorted in descending order.
 	//
 	// example:
 	//

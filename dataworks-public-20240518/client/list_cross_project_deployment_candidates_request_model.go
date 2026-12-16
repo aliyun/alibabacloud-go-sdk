@@ -40,13 +40,13 @@ type ListCrossProjectDeploymentCandidatesRequest struct {
 	//
 	// ADD
 	ChangeType *string `json:"ChangeType,omitempty" xml:"ChangeType,omitempty"`
-	// The start time of the commit. The value is a UNIX timestamp in milliseconds.
+	// The start commit time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1788739200000
 	CommitTimeFrom *int64 `json:"CommitTimeFrom,omitempty" xml:"CommitTimeFrom,omitempty"`
-	// The end time of the commit. The value is a UNIX timestamp in milliseconds.
+	// The end commit time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

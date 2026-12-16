@@ -18,7 +18,7 @@ type iCreateAgentSessionResponseBody interface {
 type CreateAgentSessionResponseBody struct {
 	// The JSON-RPC response result.
 	JsonRpcResponse *CreateAgentSessionResponseBodyJsonRpcResponse `json:"JsonRpcResponse,omitempty" xml:"JsonRpcResponse,omitempty" type:"Struct"`
-	// The request ID for this OpenAPI call. You can use it to troubleshoot issues with the call.
+	// The request ID of this API call, which is used to troubleshoot call issues.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ func (s *CreateAgentSessionResponseBody) Validate() error {
 }
 
 type CreateAgentSessionResponseBodyJsonRpcResponse struct {
-	// The JSON-RPC error message. This field is not returned when the request is successful.
+	// The JSON-RPC error message. Not returned on success.
 	Error *CreateAgentSessionResponseBodyJsonRpcResponseError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The ID passed by the requester. The value is returned as is.
+	// The ID passed by the requester, which is returned as-is.
 	//
 	// example:
 	//
@@ -76,9 +76,9 @@ type CreateAgentSessionResponseBodyJsonRpcResponse struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The business data. The value is null when an error occurs.
+	// The business data. Null if an error occurs.
 	Result *CreateAgentSessionResponseBodyJsonRpcResponseResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// The response time. It is a UNIX timestamp in milliseconds.
+	// The response time, which is a Unix timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type CreateAgentSessionResponseBodyJsonRpcResponseError struct {
 	//
 	// example:
 	//
-	// To create a DataAgent instance, you must specify a resource group. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request
+	// A resource group must be specified to create a DataAgent instance. Pass the resource group ID in _meta.dataAgent.resourceGroupId of the request
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 }
 

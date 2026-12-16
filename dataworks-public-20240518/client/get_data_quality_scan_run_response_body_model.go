@@ -16,7 +16,7 @@ type iGetDataQualityScanRunResponseBody interface {
 }
 
 type GetDataQualityScanRunResponseBody struct {
-	// The run record of the data quality monitor.
+	// The data quality scan run.
 	DataQualityScanRun *GetDataQualityScanRunResponseBodyDataQualityScanRun `json:"DataQualityScanRun,omitempty" xml:"DataQualityScanRun,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,23 +62,19 @@ func (s *GetDataQualityScanRunResponseBody) Validate() error {
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRun struct {
-	// The time when the data quality monitoring run started.
-	//
-	// The value is a 13-digit number, such as `1706247622000`.
+	// The time when the scan run was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1706247622000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the data quality monitoring run ended.
-	//
-	// The value is a 13-digit number, such as `1706247622000`.
+	// The time when the scan run was last updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1706247622000
 	FinishTime *int64 `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The ID of the run record.
+	// The ID of the scan run.
 	//
 	// example:
 	//
@@ -86,11 +82,11 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRun struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The parameter settings used during the actual run.
 	Parameters []*GetDataQualityScanRunResponseBodyDataQualityScanRunParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Repeated"`
-	// The check results for individual rules.
+	// The check results of each rule.
 	Results []*GetDataQualityScanRunResponseBodyDataQualityScanRunResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-	// The snapshot of the data quality monitoring configuration at the start of the check.
+	// The snapshot of the data quality scan configuration at the start of the check.
 	Scan *GetDataQualityScanRunResponseBodyDataQualityScanRunScan `json:"Scan,omitempty" xml:"Scan,omitempty" type:"Struct"`
-	// The current run status. Valid values:
+	// The current status of the scan run. Valid values:
 	//
 	// - Pass
 	//
@@ -207,13 +203,13 @@ func (s *GetDataQualityScanRunResponseBodyDataQualityScanRun) Validate() error {
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRunParameters struct {
-	// The parameter name.
+	// The name of the parameter.
 	//
 	// example:
 	//
 	// dt
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The parameter value.
+	// The value of the parameter.
 	//
 	// example:
 	//
@@ -252,9 +248,7 @@ func (s *GetDataQualityScanRunResponseBodyDataQualityScanRunParameters) Validate
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRunResults struct {
-	// The time when the check result was generated.
-	//
-	// The value is a 13-digit number, such as `1725506795000`.
+	// The time when the check result was generated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -262,7 +256,7 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunResults struct {
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The details of the current check.
 	Details []*GetDataQualityScanRunResponseBodyDataQualityScanRunResultsDetails `json:"Details,omitempty" xml:"Details,omitempty" type:"Repeated"`
-	// The snapshot of the rule spec at the start of the check.
+	// The snapshot of the rule specification at the start of the check.
 	//
 	// example:
 	//
@@ -381,7 +375,7 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunResultsDetails struct {
 	//
 	// 100.0
 	CheckValue *string `json:"CheckValue,omitempty" xml:"CheckValue,omitempty"`
-	// The baseline value from the referenced sample used to calculate CheckedValue.
+	// The baseline value that is used to calculate the CheckedValue based on the referenced sample.
 	//
 	// example:
 	//
@@ -443,17 +437,15 @@ func (s *GetDataQualityScanRunResponseBodyDataQualityScanRunResultsDetails) Vali
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRunScan struct {
-	// The compute resource settings of the data quality monitoring task.
+	// The compute resource settings of the data quality scan.
 	ComputeResource *GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResource `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty" type:"Struct"`
-	// The time when the data quality monitoring task was created.
-	//
-	// The value is a 13-digit number, such as `1706247622000`.
+	// The time when the data quality scan was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1706247622000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The user who created the data quality monitoring task.
+	// The user who created the data quality scan.
 	//
 	// example:
 	//
@@ -465,23 +457,21 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunScan struct {
 	//
 	// This is a hourly run data quality evaluation plan.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The configuration for hooks that run after the data quality monitor finishes.
+	// The hook configuration after the data quality scan finishes.
 	Hooks []*GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks `json:"Hooks,omitempty" xml:"Hooks,omitempty" type:"Repeated"`
-	// The ID of the data quality monitor.
+	// The ID of the data quality scan.
 	//
 	// example:
 	//
 	// 21077
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The time when the data quality monitoring task was updated.
-	//
-	// The value is a 13-digit number, such as `1706247622000`.
+	// The time when the data quality scan was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1706247622000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The user who last updated the data quality monitoring task.
+	// The user who last updated the data quality scan.
 	//
 	// example:
 	//
@@ -493,23 +483,23 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunScan struct {
 	//
 	// Hourly partition quality monitoring
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The owner of the data quality monitoring task.
+	// The owner of the data quality scan.
 	//
 	// example:
 	//
 	// 7892346529452
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The parameter settings of the data quality monitoring task.
+	// The parameter settings of the data quality scan.
 	Parameters []*GetDataQualityScanRunResponseBodyDataQualityScanRunScanParameters `json:"Parameters,omitempty" xml:"Parameters,omitempty" type:"Repeated"`
-	// The project ID.
+	// The ID of the project.
 	//
 	// example:
 	//
 	// 164024
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The resource group used when the data quality monitoring task runs.
+	// The resource group used when the data quality scan runs.
 	RuntimeResource *GetDataQualityScanRunResponseBodyDataQualityScanRunScanRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The spec of the data quality monitoring task. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+	// The specification of the data quality scan. For more information, see [Data quality specification configuration](https://help.aliyun.com/document_detail/2963394.html).
 	//
 	// example:
 	//
@@ -565,7 +555,7 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunScan struct {
 	//
 	// }
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
-	// The trigger configuration of the data quality monitoring task.
+	// The trigger configuration of the data quality scan.
 	Trigger *GetDataQualityScanRunResponseBodyDataQualityScanRunScanTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
 }
 
@@ -766,7 +756,7 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResource stru
 	//
 	// emr_cluster_001
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The additional runtime settings for the data quality monitoring task.
+	// The additional runtime settings of the data quality scan.
 	Runtime *GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceRuntime `json:"Runtime,omitempty" xml:"Runtime,omitempty" type:"Struct"`
 }
 
@@ -815,7 +805,7 @@ func (s *GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResource)
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceRuntime struct {
-	// The type of the engine used. Only the E-MapReduce (EMR) compute engine supports this setting. Valid values:
+	// The type of the engine used. This parameter can be configured only when the EMR compute engine is used. Valid values:
 	//
 	// - Hive
 	//
@@ -827,13 +817,13 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceRunti
 	//
 	// Hive
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The additional parameter settings when the Hive engine is used. Currently, only the queue can be configured by using mapreduce.job.queuename.
+	// The additional parameter settings when the Hive engine is used. Currently, you can only set the queue by using mapreduce.job.queuename.
 	//
 	// example:
 	//
 	// {"mapreduce.job.queuename": "dq_queue"}
 	HiveConf map[string]interface{} `json:"HiveConf,omitempty" xml:"HiveConf,omitempty"`
-	// The additional parameter settings when the Spark engine is used. Currently, only the queue can be configured by using spark.yarn.queue.
+	// The additional parameter settings when the Spark engine is used. Currently, you can only set the queue by using spark.yarn.queue.
 	//
 	// example:
 	//
@@ -881,15 +871,15 @@ func (s *GetDataQualityScanRunResponseBodyDataQualityScanRunScanComputeResourceR
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks struct {
-	// The condition that triggers the hook. Currently, only one expression syntax is supported:
+	// The trigger condition of the hook. When this condition is met, the hook is triggered. Currently, only one expression format is supported:
 	//
-	// 	- Specify multiple groups of rule severity types and rule check statuses. For example, `results.any { r -> r.status == \\"Fail\\" && r.rule.severity == \\"Normal\\" || r.status == \\"Error\\" && r.rule.severity == \\"High\\" || r.status == \\"Warn\\" && r.rule.severity == \\"High\\" }` indicates that the condition is met if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn among the executed rules. The enum values of severity in the conditional expression are the same as those in the spec, and the enum values of status are the same as those in DataQualityResult.
+	// 	- Specify multiple groups of rule severity types and rule check statuses. For example, `results.any { r -> r.status == \"Fail\" && r.rule.severity == \"Normal\" || r.status == \"Error\" && r.rule.severity == \"High\" || r.status == \"Warn\" && r.rule.severity == \"High\" }` indicates that when you execute the rules, if the check result of a rule with the severity of Normal is Fail, the check result of a rule with the severity of High is Error, or the check result of a rule with the severity of High is Warn, the condition is met. The enum values of severity in the conditional expression are the same as those in the specification, and the enum values of status are the same as those in DataQualityResult.
 	//
 	// example:
 	//
-	// results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+	// results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
-	// The hook type. Valid values:
+	// The type of the hook. Valid values:
 	//
 	// - BlockTaskInstance
 	//
@@ -930,13 +920,13 @@ func (s *GetDataQualityScanRunResponseBodyDataQualityScanRunScanHooks) Validate(
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRunScanParameters struct {
-	// The parameter name.
+	// The name of the parameter.
 	//
 	// example:
 	//
 	// dt
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The parameter value.
+	// The value of the parameter.
 	//
 	// example:
 	//
@@ -987,7 +977,7 @@ type GetDataQualityScanRunResponseBodyDataQualityScanRunScanRuntimeResource stru
 	//
 	// 60597
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the image used for the run configuration.
+	// The ID of the image used for the runtime configuration.
 	//
 	// example:
 	//
@@ -1035,9 +1025,9 @@ func (s *GetDataQualityScanRunResponseBodyDataQualityScanRunScanRuntimeResource)
 }
 
 type GetDataQualityScanRunResponseBodyDataQualityScanRunScanTrigger struct {
-	// The IDs of the scheduling tasks that trigger the data quality monitoring task when the trigger method is set to BySchedule.
+	// The IDs of the scheduled tasks that trigger the data quality scan. This parameter is required when the trigger method is BySchedule.
 	TaskIds []*int64 `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
-	// The trigger method of the data quality monitoring task. Valid values:
+	// The trigger method of the data quality scan. Valid values:
 	//
 	// - ByManual
 	//

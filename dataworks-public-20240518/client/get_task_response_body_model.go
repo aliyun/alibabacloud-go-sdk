@@ -16,13 +16,13 @@ type iGetTaskResponseBody interface {
 }
 
 type GetTaskResponseBody struct {
-	// The request ID.
+	// The request ID, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17XXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details of the task.
+	// The detailed information about the task.
 	Task *GetTaskResponseBodyTask `json:"Task,omitempty" xml:"Task,omitempty" type:"Struct"`
 }
 
@@ -68,33 +68,33 @@ type GetTaskResponseBodyTask struct {
 	//
 	// 1234
 	BaselineId *int64 `json:"BaselineId,omitempty" xml:"BaselineId,omitempty"`
-	// The creation time.
+	// The creation time of the scheduled task. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The account ID of the creator.
+	// The account ID of the user who created the task.
 	//
 	// example:
 	//
 	// 1000
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// The information about the associated data source.
+	// The associated data source information.
 	DataSource *GetTaskResponseBodyTaskDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
 	// The dependency information.
 	Dependencies []*GetTaskResponseBodyTaskDependencies `json:"Dependencies,omitempty" xml:"Dependencies,omitempty" type:"Repeated"`
-	// The description of the task.
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The environment of the workspace. Valid values:
+	// The project environment. Valid values:
 	//
-	// - Prod: production environment
+	// - Prod: production
 	//
-	// - Dev: development environment
+	// - Dev: development
 	//
 	// example:
 	//
@@ -113,30 +113,27 @@ type GetTaskResponseBodyTask struct {
 	Inputs *GetTaskResponseBodyTaskInputs `json:"Inputs,omitempty" xml:"Inputs,omitempty" type:"Struct"`
 	// The instance generation mode. Valid values:
 	//
+	// - T+1: Generated on the next day.
 	//
-	//
-	//
-	// - T+1: generated the next day
-	//
-	// - Immediately: generated immediately
+	// - Immediately: Generated immediately.
 	//
 	// example:
 	//
 	// T+1
 	InstanceMode *string `json:"InstanceMode,omitempty" xml:"InstanceMode,omitempty"`
-	// The modification time.
+	// The last update time of the scheduled task. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the modifier.
+	// The account ID of the user who updated the task.
 	//
 	// example:
 	//
 	// 1000
 	ModifyUser *string `json:"ModifyUser,omitempty" xml:"ModifyUser,omitempty"`
-	// The name of the task.
+	// The name.
 	//
 	// example:
 	//
@@ -150,7 +147,7 @@ type GetTaskResponseBodyTask struct {
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+	// The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
 	//
 	// example:
 	//
@@ -158,63 +155,63 @@ type GetTaskResponseBodyTask struct {
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// Deprecated
 	//
-	// The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:
+	// The project environment. **[Deprecated]*	- Use EnvType instead. Valid values:
 	//
-	// - Prod: production environment
+	// - Prod: production
 	//
-	// - Dev: development environment
+	// - Dev: development
 	//
 	// example:
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The workspace ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The rerun interval. Unit: seconds.
+	// The retry time interval, in seconds.
 	//
 	// example:
 	//
 	// 60
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// The rerun mode. Valid values:
+	// The configuration that specifies whether the task can be rerun. Valid values:
 	//
-	// - AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.
+	// - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
 	//
-	// - FailureAllowed: The task can be rerun only after it fails to be run.
+	// - FailureAllowed: The task can be rerun only when it fails.
 	//
-	// - AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.
+	// - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
 	//
 	// example:
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+	// The number of retries. This parameter takes effect only when the task is configured to allow reruns.
 	//
 	// example:
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The configurations of the runtime environment, such as the resource group information.
+	// The runtime environment configuration, such as resource group information.
 	RuntimeResource *GetTaskResponseBodyTaskRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
 	// The script information.
 	Script *GetTaskResponseBodyTaskScript `json:"Script,omitempty" xml:"Script,omitempty" type:"Struct"`
-	// The configurations of the subtasks, such as a do-while node.
+	// The nested configuration for complex tasks, such as loop nodes.
 	SubTasks *GetTaskResponseBodyTaskSubTasks `json:"SubTasks,omitempty" xml:"SubTasks,omitempty" type:"Struct"`
-	// The tags.
+	// The list of node tags.
 	Tags []*GetTaskResponseBodyTaskTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The timeout period of task running. Unit: seconds.
+	// The task execution timeout period, in seconds.
 	//
 	// example:
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The method to trigger task scheduling.
+	// The task trigger method.
 	Trigger *GetTaskResponseBodyTaskTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
-	// The type of the task.
+	// The task type.
 	//
 	// example:
 	//
@@ -587,25 +584,25 @@ func (s *GetTaskResponseBodyTaskDataSource) Validate() error {
 type GetTaskResponseBodyTaskDependencies struct {
 	// The dependency type. Valid values:
 	//
-	// - CrossCycleDependsOnChildren: cross-cycle dependency on level-1 descendant nodes
+	// - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
 	//
-	// - CrossCycleDependsOnSelf: cross-cycle dependency on the current node
+	// - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
 	//
-	// - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
+	// - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
 	//
-	// - Normal: same-cycle scheduling dependency
+	// - Normal: Same-cycle dependency.
 	//
 	// example:
 	//
 	// Normal
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The identifier of the output of the ancestor task. This parameter is returned only if `same-cycle scheduling dependencies` and the node input are configured.
+	// The output identifier of the upstream task. This field is returned when the dependency type is `Normal` and the input content is specified.
 	//
 	// example:
 	//
 	// pre.odps_sql_demo_0
 	UpstreamOutput *string `json:"UpstreamOutput,omitempty" xml:"UpstreamOutput,omitempty"`
-	// The ID of the upstream task. This field is returned for cross-cycle dependencies on other nodes, or for same-cycle dependencies when input content is not configured. It is not returned in other cases.
+	// The ID of the upstream task. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
 	//
 	// example:
 	//
@@ -653,7 +650,7 @@ func (s *GetTaskResponseBodyTaskDependencies) Validate() error {
 }
 
 type GetTaskResponseBodyTaskInputs struct {
-	// The variables.
+	// The list of variable definitions.
 	Variables []*GetTaskResponseBodyTaskInputsVariables `json:"Variables,omitempty" xml:"Variables,omitempty" type:"Repeated"`
 }
 
@@ -696,16 +693,13 @@ type GetTaskResponseBodyTaskInputsVariables struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type. Valid values:
 	//
+	// - Constant: Constant.
 	//
+	// - PassThrough: Parameter node output.
 	//
+	// - System: Variable.
 	//
-	// - Constant: constant
-	//
-	// - PassThrough: parameter node output
-	//
-	// - System: variable
-	//
-	// - NodeOutput: script output
+	// - NodeOutput: Script output.
 	//
 	// example:
 	//
@@ -759,9 +753,9 @@ func (s *GetTaskResponseBodyTaskInputsVariables) Validate() error {
 }
 
 type GetTaskResponseBodyTaskOutputs struct {
-	// The task outputs.
+	// The list of task output definitions.
 	TaskOutputs []*GetTaskResponseBodyTaskOutputsTaskOutputs `json:"TaskOutputs,omitempty" xml:"TaskOutputs,omitempty" type:"Repeated"`
-	// The variables.
+	// The list of variable definitions.
 	Variables []*GetTaskResponseBodyTaskOutputsVariables `json:"Variables,omitempty" xml:"Variables,omitempty" type:"Repeated"`
 }
 
@@ -814,7 +808,7 @@ func (s *GetTaskResponseBodyTaskOutputs) Validate() error {
 }
 
 type GetTaskResponseBodyTaskOutputsTaskOutputs struct {
-	// The identifier of the output.
+	// The output identifier.
 	//
 	// example:
 	//
@@ -852,16 +846,13 @@ type GetTaskResponseBodyTaskOutputsVariables struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type. Valid values:
 	//
+	// - Constant: Constant.
 	//
+	// - PassThrough: Parameter node output.
 	//
+	// - System: Variable.
 	//
-	// - Constant: constant
-	//
-	// - PassThrough: parameter node output
-	//
-	// - System: variable
-	//
-	// - NodeOutput: script output
+	// - NodeOutput: Script output.
 	//
 	// example:
 	//
@@ -915,19 +906,19 @@ func (s *GetTaskResponseBodyTaskOutputsVariables) Validate() error {
 }
 
 type GetTaskResponseBodyTaskRuntimeResource struct {
-	// The number of compute units (CUs) configured for task running.
+	// The compute unit (CU) consumption configured for task execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for task running.
+	// The ID of the image configured for task execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The ID of the resource group for scheduling configured for task running.
+	// The identifier of the scheduling resource group configured for task execution.
 	//
 	// example:
 	//
@@ -981,7 +972,7 @@ type GetTaskResponseBodyTaskScript struct {
 	//
 	// echo "helloWorld"
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The script parameters.
+	// The list of script parameters.
 	//
 	// example:
 	//
@@ -1020,13 +1011,13 @@ func (s *GetTaskResponseBodyTaskScript) Validate() error {
 }
 
 type GetTaskResponseBodyTaskSubTasks struct {
-	// The subtasks.
+	// The list of subtasks.
 	SubTasks []*GetTaskResponseBodyTaskSubTasksSubTasks `json:"SubTasks,omitempty" xml:"SubTasks,omitempty" type:"Repeated"`
-	// The type of the subtask. Valid values:
+	// The subtask type. Valid values:
 	//
 	// - DoWhile: do-while node
 	//
-	// - Combined: node group
+	// - Combined: combined node
 	//
 	// - ForEach: for-each node
 	//
@@ -1080,51 +1071,51 @@ type GetTaskResponseBodyTaskSubTasksSubTasks struct {
 	//
 	// example:
 	//
-	// The baseline ID.
+	// 12345
 	BaselineId *int64 `json:"BaselineId,omitempty" xml:"BaselineId,omitempty"`
-	// The creation time.
+	// The creation time. The value is a 13-digit number, such as `1710239005403`.
 	//
 	// example:
 	//
 	// 1710239005403
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The account ID of the creator.
+	// The account ID of the user who created the task.
 	//
 	// example:
 	//
 	// 1000
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// The information about the associated data source.
+	// The associated data source information.
 	DataSource *GetTaskResponseBodyTaskSubTasksSubTasksDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The description of the task.
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The environment of the workspace. Valid values:
+	// The project environment. Valid values:
 	//
-	// - Prod: production environment
+	// - Prod: production
 	//
-	// - Dev: development environment
+	// - Dev: development
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The task ID.
+	// The unique identifier of the task.
 	//
 	// example:
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The modification time.
+	// The update time. The value is a 13-digit number, such as `1710239005403`.
 	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the modifier.
+	// The account ID of the user who updated the task.
 	//
 	// example:
 	//
@@ -1142,7 +1133,7 @@ type GetTaskResponseBodyTaskSubTasksSubTasks struct {
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+	// The task priority. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
 	//
 	// example:
 	//
@@ -1150,57 +1141,57 @@ type GetTaskResponseBodyTaskSubTasksSubTasks struct {
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// Deprecated
 	//
-	// The environment of the workspace. This parameter is deprecated and replaced by the EnvType parameter. Valid values:
+	// The project environment. **[Deprecated]*	- Use EnvType instead. Valid values:
 	//
-	// - Prod: production environment
+	// - Prod: production
 	//
-	// - Dev: development environment
+	// - Dev: development
 	//
 	// example:
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The workspace ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The rerun interval. Unit: seconds.
+	// The retry time interval in seconds.
 	//
 	// example:
 	//
 	// 180
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// The rerun mode. Valid values:
+	// The configuration that specifies whether the task can be rerun. Valid values:
 	//
-	// - AllDenied: The task cannot be rerun regardless of whether the task is successfully run or fails to be run.
+	// - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
 	//
-	// - FailureAllowed: The task can be rerun only after it fails to be run.
+	// - FailureAllowed: The task can be rerun only when it fails.
 	//
-	// - AllAllowed: The task can be rerun regardless of whether the task is successfully run or fails to be run.
+	// - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
 	//
 	// example:
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of times that the task is rerun. This parameter takes effect only if the RerunMode parameter is set to AllAllowed or FailureAllowed.
+	// The number of retries. This parameter takes effect only when the task is configured to allow reruns.
 	//
 	// example:
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The runtime environment configuration of the task, such as the resource group.
+	// The runtime environment configuration, such as resource group information.
 	RuntimeResource *GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The timeout period of task running. Unit: seconds.
+	// The task execution timeout period, in seconds.
 	//
 	// example:
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The method to trigger task scheduling.
+	// The task trigger method.
 	Trigger *GetTaskResponseBodyTaskSubTasksSubTasksTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
-	// The type of the task.
+	// The task type.
 	//
 	// example:
 	//
@@ -1470,19 +1461,19 @@ func (s *GetTaskResponseBodyTaskSubTasksSubTasksDataSource) Validate() error {
 }
 
 type GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource struct {
-	// The number of CUs configured for task running.
+	// The compute unit (CU) consumption configured for task execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for task running.
+	// The ID of the image configured for task execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The ID of the resource group for scheduling configured for task running.
+	// The identifier of the scheduling resource group configured for task execution.
 	//
 	// example:
 	//
@@ -1530,34 +1521,35 @@ func (s *GetTaskResponseBodyTaskSubTasksSubTasksRuntimeResource) Validate() erro
 }
 
 type GetTaskResponseBodyTaskSubTasksSubTasksTrigger struct {
-	// The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The cron expression. This parameter takes effect only when Type is set to Scheduler.
 	//
 	// example:
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:
+	// The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
 	//
+	// - Pause: Paused.
 	//
+	// - Skip: Dry run.
 	//
-	//
-	// - Pause: paused
-	//
-	// - Skip: dry run
-	//
-	// - Normal: normal operation
+	// - Normal: Normal execution.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
 	//
 	// example:
 	//
@@ -1565,9 +1557,9 @@ type GetTaskResponseBodyTaskSubTasksSubTasksTrigger struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The trigger type. Valid values:
 	//
-	// - Scheduler: periodic scheduling
+	// - Scheduler: Triggered by a scheduling cycle.
 	//
-	// - Manual: manual scheduling
+	// - Manual: Triggered manually.
 	//
 	// example:
 	//
@@ -1678,34 +1670,35 @@ func (s *GetTaskResponseBodyTaskTags) Validate() error {
 }
 
 type GetTaskResponseBodyTaskTrigger struct {
-	// The CRON expression of the task. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The cron expression. This parameter takes effect only when Type is set to Scheduler.
 	//
 	// example:
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The end time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The expiration time of the cycle trigger. This parameter takes effect only when Type is set to Scheduler.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `9999-01-01 00:00:00`. The example does not include a time zone identifier.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The running mode of the task after it is triggered. This parameter takes effect only if the Type parameter is set to Scheduler. Valid values:
+	// The running mode when triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
 	//
+	// - Pause: Paused.
 	//
+	// - Skip: Dry run.
 	//
-	//
-	// - Pause: paused
-	//
-	// - Skip: dry run
-	//
-	// - Normal: normal operation
+	// - Normal: Normal execution.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The start time of the time range during which the task is periodically scheduled. This parameter takes effect only if the Type parameter is set to Scheduler.
+	// The time when periodic triggering starts. This parameter applies only when `Type` is set to `Scheduler`.
+	//
+	// The format is `yyyy-MM-dd HH:mm:ss`, such as `1970-01-01 00:00:00`. This example does not include a time zone identifier.
 	//
 	// example:
 	//
@@ -1713,9 +1706,9 @@ type GetTaskResponseBodyTaskTrigger struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The trigger type. Valid values:
 	//
-	// - Scheduler: periodic scheduling
+	// - Scheduler: Triggered by a scheduling cycle.
 	//
-	// - Manual: manual scheduling
+	// - Manual: Triggered manually.
 	//
 	// example:
 	//

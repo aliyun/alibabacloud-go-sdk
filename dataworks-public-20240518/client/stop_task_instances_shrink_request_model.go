@@ -22,7 +22,7 @@ type StopTaskInstancesShrinkRequest struct {
 	//
 	// this is a comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The list of task instance IDs.
+	// The IDs of the task instances to stop. You can specify up to 100 IDs per request. You can obtain the IDs from the `PagingInfo.TaskInstances[].Id` field in the response to [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances).
 	IdsShrink *string `json:"Ids,omitempty" xml:"Ids,omitempty"`
 }
 

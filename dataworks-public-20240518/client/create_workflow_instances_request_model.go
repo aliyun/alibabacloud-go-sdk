@@ -38,13 +38,13 @@ type iCreateWorkflowInstancesRequest interface {
 }
 
 type CreateWorkflowInstancesRequest struct {
-	// Specifies whether to run the workflow instance immediately after it is created. Default value: true.
+	// Specifies whether to run the instance immediately after it is created. Default value: true.
 	//
 	// example:
 	//
 	// true
 	AutoStartEnabled *bool `json:"AutoStartEnabled,omitempty" xml:"AutoStartEnabled,omitempty"`
-	// The reason for the creation.
+	// The reason for creation.
 	//
 	// example:
 	//
@@ -54,9 +54,9 @@ type CreateWorkflowInstancesRequest struct {
 	DefaultRunProperties *CreateWorkflowInstancesRequestDefaultRunProperties `json:"DefaultRunProperties,omitempty" xml:"DefaultRunProperties,omitempty" type:"Struct"`
 	// The project environment. Valid values:
 	//
-	// - Prod: production
+	// - Prod: Production.
 	//
-	// - Dev: development
+	// - Dev: Development.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type CreateWorkflowInstancesRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The data backfill period settings.
 	Periods *CreateWorkflowInstancesRequestPeriods `json:"Periods,omitempty" xml:"Periods,omitempty" type:"Struct"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// This parameter is required.
 	//
@@ -82,17 +82,17 @@ type CreateWorkflowInstancesRequest struct {
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The tag creation policy.
 	//
-	// - Append: Append mode. Inherits existing tags from the manual workflow and appends new tags.
+	// - Append: Append mode. Inherits the existing tags of the manual workflow and appends new tags.
 	//
-	// - Overwrite: Overwrite mode. Does not inherit existing tags from the manual workflow and directly creates tags.
+	// - Overwrite: Overwrite mode. Does not inherit the existing tags of the manual workflow and directly creates tags.
 	//
 	// example:
 	//
 	// Append
 	TagCreationPolicy *string `json:"TagCreationPolicy,omitempty" xml:"TagCreationPolicy,omitempty"`
-	// The list of tags for the task.
+	// The list of node tags.
 	Tags []*CreateWorkflowInstancesRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The parameters for specific tasks, in JSON format. Each key is a task ID, and each value follows the format of the task script parameters (Task.Script.Parameter in the response of the GetTask operation).
+	// The task parameters used to set parameters for specific tasks. The value is in JSON format. The key is the task ID, and the value format refers to the task script parameters (Task.Script.Parameter in the response of the GetTask operation).
 	//
 	// example:
 	//
@@ -106,15 +106,15 @@ type CreateWorkflowInstancesRequest struct {
 	TaskParameters *string `json:"TaskParameters,omitempty" xml:"TaskParameters,omitempty"`
 	// The type of the workflow instance. Valid values:
 	//
-	// - SupplementData: Indicates data backfill. The methods for specifying RootTaskIds and IncludeTaskIds vary based on the data backfill mode. For more information, see the parameter description of DefaultRunProperties.Mode.
+	// - SupplementData: Data backfill. How you specify `RootTaskIds` and `IncludeTaskIds` depends on the data backfill mode. See the description of `DefaultRunProperties.Mode`.
 	//
-	// - ManualWorkflow: Indicates a manual business flow. Set WorkflowId to the ID of the manual business flow. RootTaskIds is optional. If you do not specify RootTaskIds, the default root node list of the manual business flow is used.
+	// - ManualWorkflow: Manual workflow. You must set WorkflowId to the ID of the manual workflow. RootTaskIds is optional. If you do not specify RootTaskIds, the default root node list of the manual workflow is used.
 	//
-	// - Manual: Indicates a manual task. You only need to specify RootTaskIds, which is the list of manual tasks to be run.
+	// - Manual: Manual task. You only need to specify RootTaskIds, which is the list of manual tasks to be run.
 	//
-	// - SmokeTest: Indicates a smoke test. You only need to specify RootTaskIds, which is the list of test tasks to be run.
+	// - SmokeTest: Smoke test. You only need to specify RootTaskIds, which is the list of test tasks to be run.
 	//
-	// - TriggerWorkflow: Indicates an event-triggered workflow. Set WorkflowId to the ID of the event-triggered workflow. IncludeTaskIds is optional. If you do not specify IncludeTaskIds, the entire workflow is run.
+	// - TriggerWorkflow: Triggered workflow. You must set WorkflowId to the ID of the triggered workflow. IncludeTaskIds is optional. If you do not specify IncludeTaskIds, the entire workflow is run.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +122,7 @@ type CreateWorkflowInstancesRequest struct {
 	//
 	// SupplementData
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The ID of the workflow to which the task belongs. The WorkflowId of all scheduled tasks is 1.
+	// The ID of the workflow to which the instance belongs. The WorkflowId for periodic tasks is always 1.
 	//
 	// This parameter is required.
 	//
@@ -130,7 +130,7 @@ type CreateWorkflowInstancesRequest struct {
 	//
 	// 1
 	WorkflowId *int64 `json:"WorkflowId,omitempty" xml:"WorkflowId,omitempty"`
-	// The workflow parameters. This parameter takes effect only when a specific workflow is specified (WorkflowId != 1). For a periodic workflow or an event-triggered workflow, the format is `key=value`, and the priority is lower than that of task parameters. For a manual business flow, the format is JSON, and the priority is higher than that of task parameters.
+	// The workflow parameters. This parameter takes effect only when a specific workflow is specified (`WorkflowId != 1`). For periodic workflows and triggered workflows, the format is key=value, and the priority is lower than that of task parameters. For manual workflows, the format is JSON, and the priority is higher than that of task parameters.
 	//
 	// example:
 	//
@@ -297,7 +297,7 @@ type CreateWorkflowInstancesRequestDefaultRunProperties struct {
 	Alert *CreateWorkflowInstancesRequestDefaultRunPropertiesAlert `json:"Alert,omitempty" xml:"Alert,omitempty" type:"Struct"`
 	// The analysis configurations. This parameter is required when Type is set to SupplementData.
 	Analysis *CreateWorkflowInstancesRequestDefaultRunPropertiesAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
-	// The data source name mappings used during data backfill runs. The key in the map is DataSource.Name in the task definition, and the value is DataSource.Name used during the data backfill run. This parameter takes effect only when Type is set to SupplementData. If this parameter is not configured, an empty map is passed, or the key does not match, the task continues to use the original data source. Currently, only EMR Spark SQL, EMR Shell, and EMR Spark tasks are supported.
+	// The data source name mapping for data backfill runs. The key of the map is DataSource.Name in the task definition, and the value is the DataSource.Name used during the data backfill run. This parameter takes effect only when Type is set to SupplementData. If this parameter is not configured, an empty map is passed, or the key is not matched, the task continues to use the original data source. Currently, only EMR Spark SQL, EMR Shell, and EMR Spark tasks are supported.
 	//
 	// example:
 	//
@@ -311,15 +311,15 @@ type CreateWorkflowInstancesRequestDefaultRunProperties struct {
 	IncludeProjectIds []*int64 `json:"IncludeProjectIds,omitempty" xml:"IncludeProjectIds,omitempty" type:"Repeated"`
 	// The list of task IDs to include in the run.
 	IncludeTaskIds []*int64 `json:"IncludeTaskIds,omitempty" xml:"IncludeTaskIds,omitempty" type:"Repeated"`
-	// The data backfill mode. Default value: ManualSelection. This parameter is required when Type is set to SupplementData. Valid values:
+	// The data backfill mode. Default value: `ManualSelection`. This parameter is required when `Type` is `SupplementData`. Valid values:
 	//
-	// - General: Indicates the general mode. You can specify only one value for RootTaskIds. IncludeTaskIds is optional. If you do not specify IncludeTaskIds, the value of RootTaskIds is included by default.
+	// - `General`: General mode. Specify exactly one task ID in `RootTaskIds`. If you omit `IncludeTaskIds`, it defaults to the contents of `RootTaskIds`.
 	//
-	// - ManualSelection: Indicates the manual selection mode. You can specify multiple values for RootTaskIds. IncludeTaskIds is optional. If you do not specify IncludeTaskIds, the values of RootTaskIds are included by default.
+	// - `ManualSelection`: Manual selection mode. You can specify multiple task IDs in `RootTaskIds`. If you omit `IncludeTaskIds`, it defaults to the contents of `RootTaskIds`.
 	//
-	// - Chain: Indicates the chain mode. RootTaskIds must be left empty. You must specify two IDs for IncludeTaskIds, which are the start and end tasks.
+	// - `Chain`: Chain mode. Leave `RootTaskIds` empty and specify two task IDs in `IncludeTaskIds`, one for the start task and one for the end task.
 	//
-	// - AllDownstream: Indicates the all downstream mode. You can specify only one value for RootTaskIds.
+	// - `AllDownstream`: All downstream tasks. Specify exactly one task ID in `RootTaskIds`.
 	//
 	// example:
 	//
@@ -335,23 +335,23 @@ type CreateWorkflowInstancesRequestDefaultRunProperties struct {
 	//
 	// Asc
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The number of tasks to run in parallel. Use a value from 2 to 10 for parallel execution, or 1 for sequential execution. This parameter is required when Type is set to SupplementData.
+	// The number of parallel tasks. A value from 2 to 10 indicates the parallelism, and a value of 1 indicates serial execution. This parameter is required when Type is set to SupplementData.
 	//
 	// example:
 	//
 	// 2
 	Parallelism *int32 `json:"Parallelism,omitempty" xml:"Parallelism,omitempty"`
-	// The run priority. Valid values: 1 to 11. A larger value indicates a higher priority. These parameter settings are supported only for manual business flows and event-triggered workflows.
+	// The run priority. Valid values: 1 to 11. A larger value indicates a higher priority. (These parameter settings are supported only for manual workflows and triggered workflows.)
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The priority weight policy. These parameter settings are supported only for manual business flows and event-triggered workflows. Valid values:
+	// The priority weight strategy. This parameter configuration is supported only for manual workflows and triggered workflows. Valid values:
 	//
-	// - Disable: Disables the priority weight policy. This is the default value.
+	// - `Disable`: Disabled (default).
 	//
-	// - Upstream: Calculates the sum of the weights of the upstream nodes of the current node. A deeper hierarchy indicates a higher weight.
+	// - `Upstream`: Calculates the sum of weights of the upstream nodes for the current node. A deeper hierarchy indicates a higher weight.
 	//
 	// example:
 	//
@@ -361,15 +361,15 @@ type CreateWorkflowInstancesRequestDefaultRunProperties struct {
 	//
 	// - When Type is set to SupplementData, RootTaskIds is required except when Mode is set to Chain.
 	//
-	// - When Type is set to ManualWorkflow, RootTaskIds is optional. If you do not specify RootTaskIds, the default root node list of the manual business flow is used.
+	// - When Type is set to ManualWorkflow, RootTaskIds is optional. If you do not specify RootTaskIds, the default root node list of the manual workflow is used.
 	//
 	// - When Type is set to Manual, RootTaskIds is required and specifies the list of manual tasks to be run.
 	//
 	// - When Type is set to SmokeTest, RootTaskIds is required and specifies the list of test tasks to be run.
 	RootTaskIds []*int64 `json:"RootTaskIds,omitempty" xml:"RootTaskIds,omitempty" type:"Repeated"`
-	// The run policy. If this field is left empty, the task configuration is used.
+	// The run policy. If this field is empty, the task configuration is used.
 	RunPolicy *CreateWorkflowInstancesRequestDefaultRunPropertiesRunPolicy `json:"RunPolicy,omitempty" xml:"RunPolicy,omitempty" type:"Struct"`
-	// The identifier of the custom scheduling resource group. If this field is left empty, the task configuration is used.
+	// The identifier of the custom scheduling resource group. If this field is empty, the task configuration is used.
 	//
 	// example:
 	//
@@ -542,11 +542,11 @@ func (s *CreateWorkflowInstancesRequestDefaultRunProperties) Validate() error {
 type CreateWorkflowInstancesRequestDefaultRunPropertiesAlert struct {
 	// The notification method. Valid values:
 	//
-	// - Sms: Sends SMS messages only.
+	// - Sms: Text message only.
 	//
-	// - Mail: Sends emails only.
+	// - Mail: Email only.
 	//
-	// - SmsMail: Sends both SMS messages and emails.
+	// - SmsMail: Text message and email.
 	//
 	// example:
 	//
@@ -642,29 +642,29 @@ func (s *CreateWorkflowInstancesRequestDefaultRunPropertiesAnalysis) Validate() 
 }
 
 type CreateWorkflowInstancesRequestDefaultRunPropertiesRunPolicy struct {
-	// The end run time. Specify the time in the `hh:mm:ss` format (24-hour clock). This field is required if a run policy is configured.
+	// The end run time in the 24-hour format of `hh:mm:ss`. This field is required if the run policy is set.
 	//
 	// example:
 	//
 	// 23:59:59
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Specifies whether the run can be started immediately if the run time is in the future. Default value: false.
+	// Specifies whether the task can be run immediately if the run time is in the future. Default value: false.
 	//
 	// example:
 	//
 	// false
 	Immediately *bool `json:"Immediately,omitempty" xml:"Immediately,omitempty"`
-	// The start run time. Specify the time in the `hh:mm:ss` format (24-hour clock). This field is required if a run policy is configured.
+	// The start run time in the 24-hour format of `hh:mm:ss`. This field is required if the run policy is set.
 	//
 	// example:
 	//
 	// 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time period type. This field is required if a run policy is configured. Valid values:
+	// The period type. This field is required if the run policy is set. Valid values:
 	//
-	// - Daily: Runs every day.
+	// - Daily: Every day.
 	//
-	// - Weekend: Runs on weekends only.
+	// - Weekend: Weekends only.
 	//
 	// example:
 	//
@@ -725,17 +725,13 @@ type CreateWorkflowInstancesRequestPeriods struct {
 	//
 	// This parameter is required.
 	BizDates []*CreateWorkflowInstancesRequestPeriodsBizDates `json:"BizDates,omitempty" xml:"BizDates,omitempty" type:"Repeated"`
-	// The end time of the period. Specify the time in the `hh:mm:ss` format (24-hour clock). Default value: 23:59:59.
-	//
-	// If you specify this field, you must also specify StartTime.
+	// The end time of the period in the 24-hour format of `hh:mm:ss`. Default value: 23:59:59. If you specify this field, you must also specify StartTime.
 	//
 	// example:
 	//
 	// 23:59:59
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The start time of the period. Specify the time in the `hh:mm:ss` format (24-hour clock). Default value: 00:00:00.
-	//
-	// If you specify this field, you must also specify EndTime.
+	// The start time of the period in the 24-hour format of `hh:mm:ss`. Default value: 00:00:00. If you specify this field, you must also specify EndTime.
 	//
 	// example:
 	//
@@ -792,7 +788,7 @@ func (s *CreateWorkflowInstancesRequestPeriods) Validate() error {
 }
 
 type CreateWorkflowInstancesRequestPeriodsBizDates struct {
-	// The end business date. Format: `yyyy-mm-dd`.
+	// The end business date, inclusive. The format is `yyyy-MM-dd`. This date must be the same as or later than the start business date.
 	//
 	// This parameter is required.
 	//
@@ -800,7 +796,7 @@ type CreateWorkflowInstancesRequestPeriodsBizDates struct {
 	//
 	// 2024-11-24
 	EndBizDate *string `json:"EndBizDate,omitempty" xml:"EndBizDate,omitempty"`
-	// The start business date. Format: `yyyy-mm-dd`.
+	// The start business date, inclusive. The format is `yyyy-MM-dd`.
 	//
 	// This parameter is required.
 	//

@@ -210,7 +210,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Stops the cross-workspace deployment pipeline.
+// Terminates a cross-workspace deployment pipeline run.
 //
 // @param request - AbolishCrossProjectPipelineRunRequest
 //
@@ -262,7 +262,7 @@ func (client *Client) AbolishCrossProjectPipelineRunWithOptions(request *Abolish
 
 // Summary:
 //
-// Stops the cross-workspace deployment pipeline.
+// Terminates a cross-workspace deployment pipeline run.
 //
 // @param request - AbolishCrossProjectPipelineRunRequest
 //
@@ -436,7 +436,7 @@ func (client *Client) AddEntityIntoMetaCollection(request *AddEntityIntoMetaColl
 //
 // Description:
 //
-// Adds an administrator. Only the owner or an administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+// Adds an administrator. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
 //
 // @param request - AddKnowledgeBaseAdministratorRequest
 //
@@ -488,7 +488,7 @@ func (client *Client) AddKnowledgeBaseAdministratorWithOptions(request *AddKnowl
 //
 // Description:
 //
-// Adds an administrator. Only the owner or an administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+// Adds an administrator. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
 //
 // @param request - AddKnowledgeBaseAdministratorRequest
 //
@@ -632,11 +632,11 @@ func (client *Client) ApplyResourceAccessPermission(request *ApplyResourceAccess
 //
 // ## Request description
 //
-// - This operation allows you to approve or reject a specified approval process instance by passing in the ProcessInstanceId and approval information (including ApprovalComment and ApprovalAction).
+// - This operation allows you to approve or reject a specified approval process instance by specifying the `ProcessInstanceId` and approval information, including `ApprovalComment` and `ApprovalAction`.
 //
-// - ApprovalAction can be `Agree` or `Deny`, indicating approval or rejection respectively.
+// - You can set `ApprovalAction` to `Agree` or `Deny` to approve or reject the request.
 //
-// - ApprovalComment is required and records the specific approval opinion.
+// - The `ApprovalComment` parameter is required and used to record specific comments for the approval.
 //
 // @param request - ApproveProcessInstanceRequest
 //
@@ -702,11 +702,11 @@ func (client *Client) ApproveProcessInstanceWithOptions(request *ApproveProcessI
 //
 // ## Request description
 //
-// - This operation allows you to approve or reject a specified approval process instance by passing in the ProcessInstanceId and approval information (including ApprovalComment and ApprovalAction).
+// - This operation allows you to approve or reject a specified approval process instance by specifying the `ProcessInstanceId` and approval information, including `ApprovalComment` and `ApprovalAction`.
 //
-// - ApprovalAction can be `Agree` or `Deny`, indicating approval or rejection respectively.
+// - You can set `ApprovalAction` to `Agree` or `Deny` to approve or reject the request.
 //
-// - ApprovalComment is required and records the specific approval opinion.
+// - The `ApprovalComment` parameter is required and used to record specific comments for the approval.
 //
 // @param request - ApproveProcessInstanceRequest
 //
@@ -724,7 +724,7 @@ func (client *Client) ApproveProcessInstance(request *ApproveProcessInstanceRequ
 
 // Summary:
 //
-// Sets the archive status of a specified agent session to archived or unarchived. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
+// Sets the archive status of a specified agent session. You can archive or unarchive the session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
 //
 // Description:
 //
@@ -732,7 +732,7 @@ func (client *Client) ApproveProcessInstance(request *ApproveProcessInstanceRequ
 //
 // Archiving only modifies the archive flag of the session and does not stop or delete the session. If Archived is set to true, the session is archived. If Archived is set to false, the session is unarchived. If this parameter is omitted, the default value true is used. You can use the Archived parameter of ListAgentSessions to query archived and unarchived sessions separately.
 //
-// The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate that the business operation is successful. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
+// The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
 //
 // @param tmpReq - ArchiveAgentSessionRequest
 //
@@ -790,7 +790,7 @@ func (client *Client) ArchiveAgentSessionWithOptions(tmpReq *ArchiveAgentSession
 
 // Summary:
 //
-// Sets the archive status of a specified agent session to archived or unarchived. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
+// Sets the archive status of a specified agent session. You can archive or unarchive the session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the destination region.
 //
 // Description:
 //
@@ -798,7 +798,7 @@ func (client *Client) ArchiveAgentSessionWithOptions(tmpReq *ArchiveAgentSession
 //
 // Archiving only modifies the archive flag of the session and does not stop or delete the session. If Archived is set to true, the session is archived. If Archived is set to false, the session is unarchived. If this parameter is omitted, the default value true is used. You can use the Archived parameter of ListAgentSessions to query archived and unarchived sessions separately.
 //
-// The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate that the business operation is successful. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
+// The caller must have access permissions on the current session and the corresponding OpenAPI action permissions. An HTTP 200 status code does not indicate a successful business operation. You must check JsonRpcResponse.Error. The successful result is located in JsonRpcResponse.Result.
 //
 // @param request - ArchiveAgentSessionRequest
 //
@@ -820,9 +820,9 @@ func (client *Client) ArchiveAgentSession(request *ArchiveAgentSessionRequest) (
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// 1. DataWorks Basic Edition or higher is required.
 //
-// 2. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks has been created.**
+// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
 // @param request - AssociateProjectToImageRequest
 //
@@ -874,9 +874,9 @@ func (client *Client) AssociateProjectToImageWithOptions(request *AssociateProje
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// 1. DataWorks Basic Edition or higher is required.
 //
-// 2. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks has been created.**
+// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
 // @param request - AssociateProjectToImageRequest
 //
@@ -1065,11 +1065,11 @@ func (client *Client) AttachDataQualityRulesToEvaluationTask(request *AttachData
 
 // Summary:
 //
-// Creates metadata entities in batches. All entities in the same batch must be of the same type. Currently, only custom entity types and extension table types (corresponding to Database/Table) are supported.
+// Creates metadata entities in batches. All entities in a batch must be of the same type. Currently, only pure custom types and extended table types (corresponding to databases and tables) are supported.
 //
 // Description:
 //
-// DataWorks Professional Edition or a higher edition is required.
+// DataWorks Professional Edition or higher is required to use this feature.
 //
 // @param tmpReq - BatchCreateMetaEntitiesRequest
 //
@@ -1119,11 +1119,11 @@ func (client *Client) BatchCreateMetaEntitiesWithOptions(tmpReq *BatchCreateMeta
 
 // Summary:
 //
-// Creates metadata entities in batches. All entities in the same batch must be of the same type. Currently, only custom entity types and extension table types (corresponding to Database/Table) are supported.
+// Creates metadata entities in batches. All entities in a batch must be of the same type. Currently, only pure custom types and extended table types (corresponding to databases and tables) are supported.
 //
 // Description:
 //
-// DataWorks Professional Edition or a higher edition is required.
+// DataWorks Professional Edition or higher is required to use this feature.
 //
 // @param request - BatchCreateMetaEntitiesRequest
 //
@@ -1141,11 +1141,11 @@ func (client *Client) BatchCreateMetaEntities(request *BatchCreateMetaEntitiesRe
 
 // Summary:
 //
-// Deletes metadata entity objects in batches. Supports deleting custom entities and extension table type objects (Database/Table). Does not support deleting columns individually. You can delete associated Column objects by deleting the Table.
+// Deletes metadata entity objects in batches. This operation supports deleting purely custom entities and extended table-type objects (Database/Table). It does not support deleting columns individually. To delete associated columns, delete the parent table.
 //
 // Description:
 //
-// Requires DataWorks Professional Edition or a higher edition.
+// You must purchase DataWorks Professional Edition or higher to use this operation.
 //
 // @param tmpReq - BatchDeleteMetaEntitiesRequest
 //
@@ -1195,11 +1195,11 @@ func (client *Client) BatchDeleteMetaEntitiesWithOptions(tmpReq *BatchDeleteMeta
 
 // Summary:
 //
-// Deletes metadata entity objects in batches. Supports deleting custom entities and extension table type objects (Database/Table). Does not support deleting columns individually. You can delete associated Column objects by deleting the Table.
+// Deletes metadata entity objects in batches. This operation supports deleting purely custom entities and extended table-type objects (Database/Table). It does not support deleting columns individually. To delete associated columns, delete the parent table.
 //
 // Description:
 //
-// Requires DataWorks Professional Edition or a higher edition.
+// You must purchase DataWorks Professional Edition or higher to use this operation.
 //
 // @param request - BatchDeleteMetaEntitiesRequest
 //
@@ -1217,11 +1217,11 @@ func (client *Client) BatchDeleteMetaEntities(request *BatchDeleteMetaEntitiesRe
 
 // Summary:
 //
-// Applies incremental updates to multiple tasks in a batch.
+// Applies incremental updates to multiple nodes.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param tmpReq - BatchUpdateTasksRequest
 //
@@ -1275,11 +1275,11 @@ func (client *Client) BatchUpdateTasksWithOptions(tmpReq *BatchUpdateTasksReques
 
 // Summary:
 //
-// Applies incremental updates to multiple tasks in a batch.
+// Applies incremental updates to multiple nodes.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param request - BatchUpdateTasksRequest
 //
@@ -1479,7 +1479,7 @@ func (client *Client) CancelAgentSession(request *CancelAgentSessionRequest) (_r
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or a higher edition is required.
+// 1. You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
@@ -1533,7 +1533,7 @@ func (client *Client) CancelImageTestWithOptions(request *CancelImageTestRequest
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or a higher edition is required.
+// 1. You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
@@ -1553,15 +1553,15 @@ func (client *Client) CancelImageTest(request *CancelImageTestRequest) (_result 
 
 // Summary:
 //
-// Clones an existing data source to create a new one.
+// Clones a data source based on an existing data source.
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or higher is required.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant owner, workspace administrator, project owner, or O&M engineer.
+// - tenant owner, workspace administrator, project owner, or operator.
 //
 // @param request - CloneDataSourceRequest
 //
@@ -1609,15 +1609,15 @@ func (client *Client) CloneDataSourceWithOptions(request *CloneDataSourceRequest
 
 // Summary:
 //
-// Clones an existing data source to create a new one.
+// Clones a data source based on an existing data source.
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or higher is required.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant owner, workspace administrator, project owner, or O&M engineer.
+// - tenant owner, workspace administrator, project owner, or operator.
 //
 // @param request - CloneDataSourceRequest
 //
@@ -1639,17 +1639,11 @@ func (client *Client) CloneDataSource(request *CloneDataSourceRequest) (_result 
 //
 // Description:
 //
-// ## Request description
+// Creates a custom agent. Name must be unique within the current account. Tools use the same tool type configuration as UpdateAgent.
 //
-// - **Agent name**: Must be unique within the current account.
+// For official skills, only specify Source=OFFICIAL and SkillId. For official expert suites, only specify Source=OFFICIAL and SuiteId. Do not include Name, Version, VersionSelector, or client artifact fields. For custom resources, the integer Version and VersionSelector cannot be passed at the same time. The version selection capability is subject to the deployment on the target server. Replace the sample resource identifiers with real values that the current identity has permission to use.
 //
-// - **Model configuration**: Optional. Specifies the model used by the agent and its related settings.
-//
-// - **Visibility level**: Defines who can access the agent. Supports account-wide, project-specific, or user-specific visibility.
-//
-// - **Visibility scope**: When `PROJECT` or `USER` is selected as the visibility level, you must specify the specific project IDs or user IDs.
-//
-// - **Other parameters**: Parameters such as the display name and description are optional. Specify them as needed.
+// If PublishImmediately is omitted or set to false, only a draft is saved. If set to true, the draft is saved first and then a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back first. Do not blindly retry creation.
 //
 // @param tmpReq - CreateAgentRequest
 //
@@ -1671,6 +1665,10 @@ func (client *Client) CreateAgentWithOptions(tmpReq *CreateAgentRequest, runtime
 
 	if !dara.IsNil(tmpReq.ExpertSuites) {
 		request.ExpertSuitesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExpertSuites, dara.String("ExpertSuites"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.InitialConfigOptions) {
+		request.InitialConfigOptionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.InitialConfigOptions, dara.String("InitialConfigOptions"), dara.String("json"))
 	}
 
 	if !dara.IsNil(tmpReq.Metadata) {
@@ -1708,6 +1706,10 @@ func (client *Client) CreateAgentWithOptions(tmpReq *CreateAgentRequest, runtime
 
 	if !dara.IsNil(request.ExpertSuitesShrink) {
 		body["ExpertSuites"] = request.ExpertSuitesShrink
+	}
+
+	if !dara.IsNil(request.InitialConfigOptionsShrink) {
+		body["InitialConfigOptions"] = request.InitialConfigOptionsShrink
 	}
 
 	if !dara.IsNil(request.MetadataShrink) {
@@ -1775,17 +1777,11 @@ func (client *Client) CreateAgentWithOptions(tmpReq *CreateAgentRequest, runtime
 //
 // Description:
 //
-// ## Request description
+// Creates a custom agent. Name must be unique within the current account. Tools use the same tool type configuration as UpdateAgent.
 //
-// - **Agent name**: Must be unique within the current account.
+// For official skills, only specify Source=OFFICIAL and SkillId. For official expert suites, only specify Source=OFFICIAL and SuiteId. Do not include Name, Version, VersionSelector, or client artifact fields. For custom resources, the integer Version and VersionSelector cannot be passed at the same time. The version selection capability is subject to the deployment on the target server. Replace the sample resource identifiers with real values that the current identity has permission to use.
 //
-// - **Model configuration**: Optional. Specifies the model used by the agent and its related settings.
-//
-// - **Visibility level**: Defines who can access the agent. Supports account-wide, project-specific, or user-specific visibility.
-//
-// - **Visibility scope**: When `PROJECT` or `USER` is selected as the visibility level, you must specify the specific project IDs or user IDs.
-//
-// - **Other parameters**: Parameters such as the display name and description are optional. Specify them as needed.
+// If PublishImmediately is omitted or set to false, only a draft is saved. If set to true, the draft is saved first and then a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back first. Do not blindly retry creation.
 //
 // @param request - CreateAgentRequest
 //
@@ -1811,19 +1807,19 @@ func (client *Client) CreateAgent(request *CreateAgentRequest) (_result *CreateA
 //
 // - This operation creates a new agent session.
 //
-// - Specify the name of the bound agent by using `Params.Meta.Agent.AgentName`. This parameter is required.
+// - Specify the bound agent name in `Params.Meta.Agent.AgentName`. This parameter is required.
 //
-//   - dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
+//   - dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
 //
-//   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
+//   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
 //
-//   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
+//   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
 //
-// - You can specify the session source by using `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
+// - You can specify the session source in `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
 //
-// - You can pass session tags by using `Params.Meta.Config.SessionTags[].SessionTagCode`.
+// - You can pass session tags in `Params.Meta.Config.SessionTags[].SessionTagCode`.
 //
-// - Set optional initial session configurations by using `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
+// - Set optional initial session configurations in `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
 //
 // @param tmpReq - CreateAgentSessionRequest
 //
@@ -1889,19 +1885,19 @@ func (client *Client) CreateAgentSessionWithOptions(tmpReq *CreateAgentSessionRe
 //
 // - This operation creates a new agent session.
 //
-// - Specify the name of the bound agent by using `Params.Meta.Agent.AgentName`. This parameter is required.
+// - Specify the bound agent name in `Params.Meta.Agent.AgentName`. This parameter is required.
 //
-//   - dataworks_data_agent: DataWorks built-in agent - Data Agent. It provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
+//   - dataworks_data_agent: DataWorks built-in agent - Data Agent, which provides AI capabilities for the entire data development lifecycle, including data integration, development, O&M, governance, and analysis.
 //
-//   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI. Based on natural language processing and intelligent analysis technologies, it automates the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
+//   - dataworks_chatbi_agent: DataWorks built-in agent - ChatBI, which uses natural language processing and intelligent analysis technologies to automate the entire analysis process from requirement parsing, data extraction, and automatic code generation to visual report output through conversational interaction.
 //
-//   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant. An enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
+//   - dataworks_ai_assistant_agent: DataWorks built-in agent - AI Assistant Service, an enterprise-grade AI assistant for DataWorks built on open-source frameworks such as OpenClaw and Hermes Agent.
 //
-// - You can specify the session source by using `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
+// - You can specify the session source in `Params.Meta.Config.SessionSource` to facilitate subsequent retrieval by source.
 //
-// - You can pass session tags by using `Params.Meta.Config.SessionTags[].SessionTagCode`.
+// - You can pass session tags in `Params.Meta.Config.SessionTags[].SessionTagCode`.
 //
-// - Set optional initial session configurations by using `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
+// - Set optional initial session configurations in `Params.Meta.InitialConfigOptions`. Use `Model`, `Mode`, and `ReasoningEffort` for the model, authorization mode, and reasoning configuration, respectively. After the session is created, save the session ID from the response to send prompts or subscribe to session events later.
 //
 // @param request - CreateAgentSessionRequest
 //
@@ -2007,7 +2003,7 @@ func (client *Client) CreateAlertRule(request *CreateAlertRuleRequest) (_result 
 
 // Summary:
 //
-// Creates a business process in Data Studio for data development.
+// Creates a workflow in Data Studio.
 //
 // @param request - CreateBusinessRequest
 //
@@ -2071,7 +2067,7 @@ func (client *Client) CreateBusinessWithOptions(request *CreateBusinessRequest, 
 
 // Summary:
 //
-// Creates a business process in Data Studio for data development.
+// Creates a workflow in Data Studio.
 //
 // @param request - CreateBusinessRequest
 //
@@ -2093,7 +2089,7 @@ func (client *Client) CreateBusiness(request *CreateBusinessRequest) (_result *C
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition to use this feature.
+// DataWorks Enterprise Edition is required.
 //
 // @param tmpReq - CreateCalendarRequest
 //
@@ -2195,7 +2191,7 @@ func (client *Client) CreateCalendarWithOptions(tmpReq *CreateCalendarRequest, r
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition to use this feature.
+// DataWorks Enterprise Edition is required.
 //
 // @param request - CreateCalendarRequest
 //
@@ -2369,13 +2365,13 @@ func (client *Client) CreateComponent(request *CreateComponentRequest) (_result 
 
 // Summary:
 //
-// Creates a compute resource in a specified workspace. The compute resource can be used in the development or production environment.
+// Creates a compute resource in a specified workspace for the development or production environment.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
-// You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+// You must have at least one of the following roles in the DataWorks workspace: Tenant Owner, Workspace Administrator, Project Owner, or O&M engineer.
 //
 // @param request - CreateComputeResourceRequest
 //
@@ -2439,13 +2435,13 @@ func (client *Client) CreateComputeResourceWithOptions(request *CreateComputeRes
 
 // Summary:
 //
-// Creates a compute resource in a specified workspace. The compute resource can be used in the development or production environment.
+// Creates a compute resource in a specified workspace for the development or production environment.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
-// You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+// You must have at least one of the following roles in the DataWorks workspace: Tenant Owner, Workspace Administrator, Project Owner, or O&M engineer.
 //
 // @param request - CreateComputeResourceRequest
 //
@@ -2611,11 +2607,276 @@ func (client *Client) CreateCrawler(request *CreateCrawlerRequest) (_result *Cre
 
 // Summary:
 //
-// Creates a cross-workspace deployment pipeline.
+// Creates an export pipeline run for a cross-cloud deployment package.
+//
+// @param tmpReq - CreateCrossCloudExportPipelineRunRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateCrossCloudExportPipelineRunResponse
+func (client *Client) CreateCrossCloudExportPipelineRunWithOptions(tmpReq *CreateCrossCloudExportPipelineRunRequest, runtime *dara.RuntimeOptions) (_result *CreateCrossCloudExportPipelineRunResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateCrossCloudExportPipelineRunShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ObjectIds) {
+		request.ObjectIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ObjectIds, dara.String("ObjectIds"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DeploymentEnvironmentId) {
+		body["DeploymentEnvironmentId"] = request.DeploymentEnvironmentId
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ObjectIdsShrink) {
+		body["ObjectIds"] = request.ObjectIdsShrink
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateCrossCloudExportPipelineRun"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateCrossCloudExportPipelineRunResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an export pipeline run for a cross-cloud deployment package.
+//
+// @param request - CreateCrossCloudExportPipelineRunRequest
+//
+// @return CreateCrossCloudExportPipelineRunResponse
+func (client *Client) CreateCrossCloudExportPipelineRun(request *CreateCrossCloudExportPipelineRunRequest) (_result *CreateCrossCloudExportPipelineRunResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateCrossCloudExportPipelineRunResponse{}
+	_body, _err := client.CreateCrossCloudExportPipelineRunWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an import pipeline for a cross-cloud release package.
+//
+// @param request - CreateCrossCloudImportPipelineRunRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateCrossCloudImportPipelineRunResponse
+func (client *Client) CreateCrossCloudImportPipelineRunWithOptions(request *CreateCrossCloudImportPipelineRunRequest, runtime *dara.RuntimeOptions) (_result *CreateCrossCloudImportPipelineRunResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Description) {
+		body["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PackageSource) {
+		body["PackageSource"] = request.PackageSource
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateCrossCloudImportPipelineRun"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateCrossCloudImportPipelineRunResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an import pipeline for a cross-cloud release package.
+//
+// @param request - CreateCrossCloudImportPipelineRunRequest
+//
+// @return CreateCrossCloudImportPipelineRunResponse
+func (client *Client) CreateCrossCloudImportPipelineRun(request *CreateCrossCloudImportPipelineRunRequest) (_result *CreateCrossCloudImportPipelineRunResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateCrossCloudImportPipelineRunResponse{}
+	_body, _err := client.CreateCrossCloudImportPipelineRunWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) CreateCrossCloudImportPipelineRunAdvance(request *CreateCrossCloudImportPipelineRunAdvanceRequest, runtime *dara.RuntimeOptions) (_result *CreateCrossCloudImportPipelineRunResponse, _err error) {
+	// Step 0: init client
+	if dara.IsNil(client.Credential) {
+		_err = &openapi.ClientError{
+			Code:    dara.String("InvalidCredentials"),
+			Message: dara.String("Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."),
+		}
+		return _result, _err
+	}
+
+	credentialModel, _err := client.Credential.GetCredential()
+	if _err != nil {
+		return _result, _err
+	}
+
+	accessKeyId := dara.StringValue(credentialModel.AccessKeyId)
+	accessKeySecret := dara.StringValue(credentialModel.AccessKeySecret)
+	securityToken := dara.StringValue(credentialModel.SecurityToken)
+	credentialType := dara.StringValue(credentialModel.Type)
+	openPlatformEndpoint := dara.StringValue(client.OpenPlatformEndpoint)
+	if dara.IsNil(dara.String(openPlatformEndpoint)) || openPlatformEndpoint == "" {
+		openPlatformEndpoint = "openplatform.aliyuncs.com"
+	}
+
+	if dara.IsNil(dara.String(credentialType)) {
+		credentialType = "access_key"
+	}
+
+	authConfig := &openapiutil.Config{
+		AccessKeyId:     dara.String(accessKeyId),
+		AccessKeySecret: dara.String(accessKeySecret),
+		SecurityToken:   dara.String(securityToken),
+		Type:            dara.String(credentialType),
+		Endpoint:        dara.String(openPlatformEndpoint),
+		Protocol:        client.Protocol,
+		RegionId:        client.RegionId,
+	}
+	authClient, _err := openapi.NewClient(authConfig)
+	if _err != nil {
+		return _result, _err
+	}
+
+	authRequest := map[string]*string{
+		"Product":  dara.String("dataworks-public"),
+		"RegionId": client.RegionId,
+	}
+	authReq := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(authRequest),
+	}
+	authParams := &openapiutil.Params{
+		Action:      dara.String("AuthorizeFileUpload"),
+		Version:     dara.String("2019-12-19"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	authResponse := map[string]interface{}{}
+	fileObj := &dara.FileField{}
+	ossHeader := map[string]interface{}{}
+	tmpBody := map[string]interface{}{}
+	useAccelerate := false
+	authResponseBody := make(map[string]*string)
+	createCrossCloudImportPipelineRunReq := &CreateCrossCloudImportPipelineRunRequest{}
+	openapiutil.Convert(request, createCrossCloudImportPipelineRunReq)
+	if !dara.IsNil(request.PackageSourceObject) {
+		authResponse, _err = authClient.CallApi(authParams, authReq, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+
+		tmpBody = dara.ToMap(authResponse["body"])
+		useAccelerate = dara.ForceBoolean(tmpBody["UseAccelerate"])
+		authResponseBody = openapiutil.StringifyMapValue(tmpBody)
+		fileObj = &dara.FileField{
+			Filename:    authResponseBody["ObjectKey"],
+			Content:     request.PackageSourceObject,
+			ContentType: dara.String(""),
+		}
+		ossHeader = map[string]interface{}{
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
+			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
+			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
+			"Signature":             dara.StringValue(authResponseBody["Signature"]),
+			"key":                   dara.StringValue(authResponseBody["ObjectKey"]),
+			"file":                  fileObj,
+			"success_action_status": "201",
+		}
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		createCrossCloudImportPipelineRunReq.PackageSource = dara.String("http://" + dara.StringValue(authResponseBody["Bucket"]) + "." + dara.StringValue(authResponseBody["Endpoint"]) + "/" + dara.StringValue(authResponseBody["ObjectKey"]))
+	}
+
+	createCrossCloudImportPipelineRunResp, _err := client.CreateCrossCloudImportPipelineRunWithOptions(createCrossCloudImportPipelineRunReq, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+
+	_result = createCrossCloudImportPipelineRunResp
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a cross-workspace deployment pipeline run.
 //
 // Description:
 //
-// Creates and finalizes a cross-workspace deployment pipeline. The ObjectIds parameter must contain one and only one top-level object ID from the source workspace. Sub-objects of composite objects such as workflows are automatically included by the system. Passing multiple objects causes parameter validation to fail. You can call ListCrossProjectDeploymentCandidates to query candidate objects. After creation, call ExecCrossProjectPipelineRun to execute the deployment, and call GetCrossProjectPipelineRun to query the status.
+// Creates and finalizes a cross-workspace deployment pipeline run. `ObjectIds` must contain exactly one top-level object ID from the source workspace. Child objects of composite objects such as workflows are included automatically. Specifying more than one object causes parameter validation to fail. Call ListCrossProjectDeploymentCandidates to list candidate objects. After you create the run, call ExecCrossProjectPipelineRun to execute it and GetCrossProjectPipelineRun to check its status.
 //
 // @param tmpReq - CreateCrossProjectPipelineRunRequest
 //
@@ -2681,11 +2942,11 @@ func (client *Client) CreateCrossProjectPipelineRunWithOptions(tmpReq *CreateCro
 
 // Summary:
 //
-// Creates a cross-workspace deployment pipeline.
+// Creates a cross-workspace deployment pipeline run.
 //
 // Description:
 //
-// Creates and finalizes a cross-workspace deployment pipeline. The ObjectIds parameter must contain one and only one top-level object ID from the source workspace. Sub-objects of composite objects such as workflows are automatically included by the system. Passing multiple objects causes parameter validation to fail. You can call ListCrossProjectDeploymentCandidates to query candidate objects. After creation, call ExecCrossProjectPipelineRun to execute the deployment, and call GetCrossProjectPipelineRun to query the status.
+// Creates and finalizes a cross-workspace deployment pipeline run. `ObjectIds` must contain exactly one top-level object ID from the source workspace. Child objects of composite objects such as workflows are included automatically. Specifying more than one object causes parameter validation to fail. Call ListCrossProjectDeploymentCandidates to list candidate objects. After you create the run, call ExecCrossProjectPipelineRun to execute it and GetCrossProjectPipelineRun to check its status.
 //
 // @param request - CreateCrossProjectPipelineRunRequest
 //
@@ -2803,11 +3064,17 @@ func (client *Client) CreateCustomAttribute(request *CreateCustomAttributeReques
 
 // Summary:
 //
-// Creates an alert rule for a data integration task.
+// Creates a Data Integration alert rule.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// DataWorks Basic Edition or a higher edition is required.
+//
+// ## Before you begin
+//
+// Use [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) to query the target workspace and obtain the ID of an existing synchronization task from `PagingInfo.DIJobs[].Id`. Then, specify the ID in `DIJobId`. The target task must be a new-version Data Integration task that supports alerting. Some offline synchronization channels do not support alert creation.
+//
+// To create a synchronization task, use [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query the workspace ID, and configure an available resource group for the task according to the resource settings required by [CreateDIJob](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateDIJob). After the task is created, use the `Id` in the response as `DIJobId`.
 //
 // @param tmpReq - CreateDIAlarmRuleRequest
 //
@@ -2857,11 +3124,17 @@ func (client *Client) CreateDIAlarmRuleWithOptions(tmpReq *CreateDIAlarmRuleRequ
 
 // Summary:
 //
-// Creates an alert rule for a data integration task.
+// Creates a Data Integration alert rule.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// DataWorks Basic Edition or a higher edition is required.
+//
+// ## Before you begin
+//
+// Use [ListDIJobs](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDIJobs) to query the target workspace and obtain the ID of an existing synchronization task from `PagingInfo.DIJobs[].Id`. Then, specify the ID in `DIJobId`. The target task must be a new-version Data Integration task that supports alerting. Some offline synchronization channels do not support alert creation.
+//
+// To create a synchronization task, use [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query the workspace ID, and configure an available resource group for the task according to the resource settings required by [CreateDIJob](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateDIJob). After the task is created, use the `Id` in the response as `DIJobId`.
 //
 // @param request - CreateDIAlarmRuleRequest
 //
@@ -2879,13 +3152,13 @@ func (client *Client) CreateDIAlarmRule(request *CreateDIAlarmRuleRequest) (_res
 
 // Summary:
 //
-// Creates a task in the new version of Data Integration.
+// Creates a Data Integration task.
 //
 // Description:
 //
-// - You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// - You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
 //
-// - This operation creates a data integration synchronization task. Parameters include the source configuration SourceDataSourceSettings and the destination configuration DestinationDataSourceSettings, the supported synchronization type MigrationType, transformation rules defined through TransformationRules for mapping operations such as adding columns and renaming tables, specific tables to synchronize and the mapping rules to apply defined in TableMappings, and task-level settings such as column mappings and scheduling configurations defined in JobSettings.
+// - This operation creates a Data Integration synchronization task. The parameters include the source data source settings (SourceDataSourceSettings) and destination data source settings (DestinationDataSourceSettings) of the synchronization task, as well as the supported synchronization type (MigrationType). TransformationRules defines mapping rules applied to synchronized tables, such as adding columns and replacing table names. TableMappings defines the specific tables to be synchronized and the mapping rules to be applied to the tables. JobSettings defines the column mappings and cycle settings of the task.
 //
 // @param tmpReq - CreateDIJobRequest
 //
@@ -3017,13 +3290,13 @@ func (client *Client) CreateDIJobWithOptions(tmpReq *CreateDIJobRequest, runtime
 
 // Summary:
 //
-// Creates a task in the new version of Data Integration.
+// Creates a Data Integration task.
 //
 // Description:
 //
-// - You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// - You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
 //
-// - This operation creates a data integration synchronization task. Parameters include the source configuration SourceDataSourceSettings and the destination configuration DestinationDataSourceSettings, the supported synchronization type MigrationType, transformation rules defined through TransformationRules for mapping operations such as adding columns and renaming tables, specific tables to synchronize and the mapping rules to apply defined in TableMappings, and task-level settings such as column mappings and scheduling configurations defined in JobSettings.
+// - This operation creates a Data Integration synchronization task. The parameters include the source data source settings (SourceDataSourceSettings) and destination data source settings (DestinationDataSourceSettings) of the synchronization task, as well as the supported synchronization type (MigrationType). TransformationRules defines mapping rules applied to synchronized tables, such as adding columns and replacing table names. TableMappings defines the specific tables to be synchronized and the mapping rules to be applied to the tables. JobSettings defines the column mappings and cycle settings of the task.
 //
 // @param request - CreateDIJobRequest
 //
@@ -3137,11 +3410,11 @@ func (client *Client) CreateDataAssetTag(request *CreateDataAssetTagRequest) (_r
 
 // Summary:
 //
-// Creates a data quality monitoring alert rule in a specified project.
+// Creates a data quality monitoring alert rule in a specified workspace.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param tmpReq - CreateDataQualityAlertRuleRequest
 //
@@ -3207,11 +3480,11 @@ func (client *Client) CreateDataQualityAlertRuleWithOptions(tmpReq *CreateDataQu
 
 // Summary:
 //
-// Creates a data quality monitoring alert rule in a specified project.
+// Creates a data quality monitoring alert rule in a specified workspace.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - CreateDataQualityAlertRuleRequest
 //
@@ -3693,7 +3966,7 @@ func (client *Client) CreateDataQualityRuleTemplate(request *CreateDataQualityRu
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // @param tmpReq - CreateDataQualityScanRequest
 //
@@ -3803,7 +4076,7 @@ func (client *Client) CreateDataQualityScanWithOptions(tmpReq *CreateDataQuality
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // @param request - CreateDataQualityScanRequest
 //
@@ -3825,7 +4098,7 @@ func (client *Client) CreateDataQualityScan(request *CreateDataQualityScanReques
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // @param tmpReq - CreateDataQualityScanRunRequest
 //
@@ -3895,7 +4168,7 @@ func (client *Client) CreateDataQualityScanRunWithOptions(tmpReq *CreateDataQual
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // @param request - CreateDataQualityScanRunRequest
 //
@@ -3913,11 +4186,11 @@ func (client *Client) CreateDataQualityScanRun(request *CreateDataQualityScanRun
 
 // Summary:
 //
-// Creates a data quality rule template in a specified project.
+// Creates a data quality rule template in a specified workspace.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - CreateDataQualityTemplateRequest
 //
@@ -3969,11 +4242,11 @@ func (client *Client) CreateDataQualityTemplateWithOptions(request *CreateDataQu
 
 // Summary:
 //
-// Creates a data quality rule template in a specified project.
+// Creates a data quality rule template in a specified workspace.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - CreateDataQualityTemplateRequest
 //
@@ -3995,7 +4268,7 @@ func (client *Client) CreateDataQualityTemplate(request *CreateDataQualityTempla
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this API.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
@@ -4067,7 +4340,7 @@ func (client *Client) CreateDataSourceWithOptions(request *CreateDataSourceReque
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this API.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
@@ -4355,7 +4628,7 @@ func (client *Client) CreateDatasetVersion(request *CreateDatasetVersionRequest)
 
 // Summary:
 //
-// Creates a file in Data Studio. This operation does not support creating data integration node tasks.
+// Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
 //
 // @param request - CreateFileRequest
 //
@@ -4535,7 +4808,7 @@ func (client *Client) CreateFileWithOptions(request *CreateFileRequest, runtime 
 
 // Summary:
 //
-// Creates a file in Data Studio. This operation does not support creating data integration node tasks.
+// Creates a file in Data Studio. This operation does not support creating Data Integration nodes.
 //
 // @param request - CreateFileRequest
 //
@@ -4697,6 +4970,146 @@ func (client *Client) CreateFunction(request *CreateFunctionRequest) (_result *C
 
 // Summary:
 //
+// Initiates a merge request preview.
+//
+// @param request - CreateGitMergeRequestRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateGitMergeRequestResponse
+func (client *Client) CreateGitMergeRequestWithOptions(request *CreateGitMergeRequestRequest, runtime *dara.RuntimeOptions) (_result *CreateGitMergeRequestResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.GitRepositoryId) {
+		body["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	if !dara.IsNil(request.SourceBranchName) {
+		body["SourceBranchName"] = request.SourceBranchName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateGitMergeRequest"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateGitMergeRequestResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Initiates a merge request preview.
+//
+// @param request - CreateGitMergeRequestRequest
+//
+// @return CreateGitMergeRequestResponse
+func (client *Client) CreateGitMergeRequest(request *CreateGitMergeRequestRequest) (_result *CreateGitMergeRequestResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateGitMergeRequestResponse{}
+	_body, _err := client.CreateGitMergeRequestWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a code repository configuration.
+//
+// @param request - CreateGitRepositoryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateGitRepositoryResponse
+func (client *Client) CreateGitRepositoryWithOptions(request *CreateGitRepositoryRequest, runtime *dara.RuntimeOptions) (_result *CreateGitRepositoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConnectionProperties) {
+		body["ConnectionProperties"] = request.ConnectionProperties
+	}
+
+	if !dara.IsNil(request.ConnectionPropertiesMode) {
+		body["ConnectionPropertiesMode"] = request.ConnectionPropertiesMode
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateGitRepository"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateGitRepositoryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a code repository configuration.
+//
+// @param request - CreateGitRepositoryRequest
+//
+// @return CreateGitRepositoryResponse
+func (client *Client) CreateGitRepository(request *CreateGitRepositoryRequest) (_result *CreateGitRepositoryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateGitRepositoryResponse{}
+	_body, _err := client.CreateGitRepositoryWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates an identity credential.
 //
 // Description:
@@ -4777,7 +5190,7 @@ func (client *Client) CreateIdentifyCredential(request *CreateIdentifyCredential
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
@@ -4889,7 +5302,7 @@ func (client *Client) CreateImageWithOptions(tmpReq *CreateImageRequest, runtime
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
@@ -4909,7 +5322,7 @@ func (client *Client) CreateImage(request *CreateImageRequest) (_result *CreateI
 
 // Summary:
 //
-// Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. This operation does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
+// Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. The creation process does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
 //
 // Description:
 //
@@ -4969,7 +5382,7 @@ func (client *Client) CreateKnowledgeBaseWithOptions(request *CreateKnowledgeBas
 
 // Summary:
 //
-// Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. This operation does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
+// Creates a knowledge base and returns the knowledge base ID, name, ownership, and the access role of the current caller. The creation process does not automatically add sources, build knowledge, or generate retrieval results. You can continue to configure knowledge sources and build tasks. The tenant and owner of the knowledge base are determined by the current caller identity. You do not need to specify a workspace or resource group.
 //
 // Description:
 //
@@ -4991,11 +5404,11 @@ func (client *Client) CreateKnowledgeBase(request *CreateKnowledgeBaseRequest) (
 
 // Summary:
 //
-// Creates a repeatable knowledge build task and configures the input scope, trigger mode, and runtime resources.
+// Creates a reusable knowledge base build task with the specified input scope, trigger mode, and runtime resources.
 //
 // Description:
 //
-// Creates a knowledge base build task. The tenant and caller identities are determined by the POP authentication context.
+// Creates a knowledge base build task. The POP authentication context identifies the tenant and the caller.
 //
 // @param tmpReq - CreateKnowledgeBaseBuildTaskRequest
 //
@@ -5093,11 +5506,11 @@ func (client *Client) CreateKnowledgeBaseBuildTaskWithOptions(tmpReq *CreateKnow
 
 // Summary:
 //
-// Creates a repeatable knowledge build task and configures the input scope, trigger mode, and runtime resources.
+// Creates a reusable knowledge base build task with the specified input scope, trigger mode, and runtime resources.
 //
 // Description:
 //
-// Creates a knowledge base build task. The tenant and caller identities are determined by the POP authentication context.
+// Creates a knowledge base build task. The POP authentication context identifies the tenant and the caller.
 //
 // @param request - CreateKnowledgeBaseBuildTaskRequest
 //
@@ -5115,7 +5528,7 @@ func (client *Client) CreateKnowledgeBaseBuildTask(request *CreateKnowledgeBaseB
 
 // Summary:
 //
-// Creates a build instance based on the current configuration of a specified task, and freezes the input and runtime configurations for this execution.
+// Creates a build instance based on the current configuration of a specified task and freezes the input and runtime configurations for the current execution.
 //
 // Description:
 //
@@ -5171,7 +5584,7 @@ func (client *Client) CreateKnowledgeBaseBuildTaskInstanceWithOptions(request *C
 
 // Summary:
 //
-// Creates a build instance based on the current configuration of a specified task, and freezes the input and runtime configurations for this execution.
+// Creates a build instance based on the current configuration of a specified task and freezes the input and runtime configurations for the current execution.
 //
 // Description:
 //
@@ -5193,7 +5606,7 @@ func (client *Client) CreateKnowledgeBaseBuildTaskInstance(request *CreateKnowle
 
 // Summary:
 //
-// Creates a document object in a knowledge base by using the document body or an uploaded file.
+// Creates a document object in a knowledge base by using the document content or an uploaded file.
 //
 // Description:
 //
@@ -5271,7 +5684,7 @@ func (client *Client) CreateKnowledgeObjectWithOptions(tmpReq *CreateKnowledgeOb
 
 // Summary:
 //
-// Creates a document object in a knowledge base by using the document body or an uploaded file.
+// Creates a document object in a knowledge base by using the document content or an uploaded file.
 //
 // Description:
 //
@@ -5391,7 +5804,7 @@ func (client *Client) CreateKnowledgeObjectUpload(request *CreateKnowledgeObject
 //
 // Description:
 //
-// Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in query responses.
+// Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
 //
 // @param tmpReq - CreateKnowledgeSourceRequest
 //
@@ -5481,7 +5894,7 @@ func (client *Client) CreateKnowledgeSourceWithOptions(tmpReq *CreateKnowledgeSo
 //
 // Description:
 //
-// Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in query responses.
+// Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
 //
 // @param request - CreateKnowledgeSourceRequest
 //
@@ -5873,11 +6286,11 @@ func (client *Client) CreateMetaEntityDef(request *CreateMetaEntityDefRequest) (
 
 // Summary:
 //
-// Creates a network and associates the network with a general resource group.
+// Creates and associates a network resource with a general-purpose resource group.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - CreateNetworkRequest
 //
@@ -5933,11 +6346,11 @@ func (client *Client) CreateNetworkWithOptions(request *CreateNetworkRequest, ru
 
 // Summary:
 //
-// Creates a network and associates the network with a general resource group.
+// Creates and associates a network resource with a general-purpose resource group.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - CreateNetworkRequest
 //
@@ -6041,7 +6454,7 @@ func (client *Client) CreateNode(request *CreateNodeRequest) (_result *CreateNod
 //
 // Description:
 //
-// DataWorks Professional Edition or higher is required.
+// You must purchase DataWorks Professional Edition or higher to use this feature.
 //
 // @param tmpReq - CreateParameterRequest
 //
@@ -6119,7 +6532,7 @@ func (client *Client) CreateParameterWithOptions(tmpReq *CreateParameterRequest,
 //
 // Description:
 //
-// DataWorks Professional Edition or higher is required.
+// You must purchase DataWorks Professional Edition or higher to use this feature.
 //
 // @param request - CreateParameterRequest
 //
@@ -6237,21 +6650,25 @@ func (client *Client) CreatePipelineRun(request *CreatePipelineRunRequest) (_res
 
 // Summary:
 //
-// Creates an approval flow definition with custom approval rules and notification services.
+// Creates an approval process definition with custom approval rules and notification services.
 //
 // Description:
 //
+// ## Before you begin
+//
+// Activate DataWorks in the target region and call this operation by using an identity that has the permission to manage approval policies in the current tenant. The process definition is created in the tenant to which the calling identity belongs.
+//
 // ## Request description
 //
-// - This API allows you to create an approval flow definition, including setting basic information such as the policy name, description, type, and subtype.
+// - This operation allows you to create an approval process definition, including settings such as the policy name, description, type, and subtype.
 //
-// - You can define a list of condition rules (RuleConditions) to specify the conditions under which the approval flow is triggered.
+// - You can define a list of rule conditions (RuleConditions) to specify the conditions under which the approval process is triggered.
 //
-// - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval flow.
+// - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval process.
 //
-// - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information.
+// - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information for each node.
 //
-// - You can choose whether to immediately enable the newly created approval flow definition.
+// - The approval process definition is enabled immediately after it is created. To disable it, you can call [DisableProcessDefinition](https://api.aliyun.com/document/dataworks-public/2024-05-18/DisableProcessDefinition) by using the returned Id.
 //
 // - Note: Some fields, such as Type, have specific value limits. Refer to the constraint description section in the documentation.
 //
@@ -6343,21 +6760,25 @@ func (client *Client) CreateProcessDefinitionWithOptions(tmpReq *CreateProcessDe
 
 // Summary:
 //
-// Creates an approval flow definition with custom approval rules and notification services.
+// Creates an approval process definition with custom approval rules and notification services.
 //
 // Description:
 //
+// ## Before you begin
+//
+// Activate DataWorks in the target region and call this operation by using an identity that has the permission to manage approval policies in the current tenant. The process definition is created in the tenant to which the calling identity belongs.
+//
 // ## Request description
 //
-// - This API allows you to create an approval flow definition, including setting basic information such as the policy name, description, type, and subtype.
+// - This operation allows you to create an approval process definition, including settings such as the policy name, description, type, and subtype.
 //
-// - You can define a list of condition rules (RuleConditions) to specify the conditions under which the approval flow is triggered.
+// - You can define a list of rule conditions (RuleConditions) to specify the conditions under which the approval process is triggered.
 //
-// - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval flow.
+// - You can configure multiple notification services (NotificationServices) to send notifications to relevant personnel at different stages of the approval process.
 //
-// - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information.
+// - The list of approval nodes (ApprovalNodes) defines the nodes that the approval process must pass through and the approver information for each node.
 //
-// - You can choose whether to immediately enable the newly created approval flow definition.
+// - The approval process definition is enabled immediately after it is created. To disable it, you can call [DisableProcessDefinition](https://api.aliyun.com/document/dataworks-public/2024-05-18/DisableProcessDefinition) by using the returned Id.
 //
 // - Note: Some fields, such as Type, have specific value limits. Refer to the constraint description section in the documentation.
 //
@@ -6381,7 +6802,7 @@ func (client *Client) CreateProcessDefinition(request *CreateProcessDefinitionRe
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param tmpReq - CreateProjectRequest
 //
@@ -6463,7 +6884,7 @@ func (client *Client) CreateProjectWithOptions(tmpReq *CreateProjectRequest, run
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - CreateProjectRequest
 //
@@ -6481,11 +6902,11 @@ func (client *Client) CreateProject(request *CreateProjectRequest) (_result *Cre
 
 // Summary:
 //
-// Adds a workspace member and grants workspace roles to the member.
+// Adds a member to a workspace and assigns workspace roles.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param tmpReq - CreateProjectMemberRequest
 //
@@ -6543,11 +6964,11 @@ func (client *Client) CreateProjectMemberWithOptions(tmpReq *CreateProjectMember
 
 // Summary:
 //
-// Adds a workspace member and grants workspace roles to the member.
+// Adds a member to a workspace and assigns workspace roles.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - CreateProjectMemberRequest
 //
@@ -6642,6 +7063,201 @@ func (client *Client) CreateProjectRole(request *CreateProjectRoleRequest) (_res
 		return _result, _err
 	}
 	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a local document knowledge reference file.
+//
+// Description:
+//
+// Creates a reference file under a node or workflow. The maximum file size is 10 MiB. A successful creation indicates that the upload task has been accepted. You must call GetReferenceFile or ListReferenceFiles to query the UploadingStatus. The file content is fully uploaded only when the status is Uploaded. Files with the same name cannot be repeatedly created within the same object.
+//
+// @param request - CreateReferenceFileRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateReferenceFileResponse
+func (client *Client) CreateReferenceFileWithOptions(request *CreateReferenceFileRequest, runtime *dara.RuntimeOptions) (_result *CreateReferenceFileResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		body["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.FileName) {
+		body["FileName"] = request.FileName
+	}
+
+	if !dara.IsNil(request.ObjectId) {
+		body["ObjectId"] = request.ObjectId
+	}
+
+	if !dara.IsNil(request.ResourceFile) {
+		body["ResourceFile"] = request.ResourceFile
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateReferenceFile"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateReferenceFileResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a local document knowledge reference file.
+//
+// Description:
+//
+// Creates a reference file under a node or workflow. The maximum file size is 10 MiB. A successful creation indicates that the upload task has been accepted. You must call GetReferenceFile or ListReferenceFiles to query the UploadingStatus. The file content is fully uploaded only when the status is Uploaded. Files with the same name cannot be repeatedly created within the same object.
+//
+// @param request - CreateReferenceFileRequest
+//
+// @return CreateReferenceFileResponse
+func (client *Client) CreateReferenceFile(request *CreateReferenceFileRequest) (_result *CreateReferenceFileResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateReferenceFileResponse{}
+	_body, _err := client.CreateReferenceFileWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) CreateReferenceFileAdvance(request *CreateReferenceFileAdvanceRequest, runtime *dara.RuntimeOptions) (_result *CreateReferenceFileResponse, _err error) {
+	// Step 0: init client
+	if dara.IsNil(client.Credential) {
+		_err = &openapi.ClientError{
+			Code:    dara.String("InvalidCredentials"),
+			Message: dara.String("Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."),
+		}
+		return _result, _err
+	}
+
+	credentialModel, _err := client.Credential.GetCredential()
+	if _err != nil {
+		return _result, _err
+	}
+
+	accessKeyId := dara.StringValue(credentialModel.AccessKeyId)
+	accessKeySecret := dara.StringValue(credentialModel.AccessKeySecret)
+	securityToken := dara.StringValue(credentialModel.SecurityToken)
+	credentialType := dara.StringValue(credentialModel.Type)
+	openPlatformEndpoint := dara.StringValue(client.OpenPlatformEndpoint)
+	if dara.IsNil(dara.String(openPlatformEndpoint)) || openPlatformEndpoint == "" {
+		openPlatformEndpoint = "openplatform.aliyuncs.com"
+	}
+
+	if dara.IsNil(dara.String(credentialType)) {
+		credentialType = "access_key"
+	}
+
+	authConfig := &openapiutil.Config{
+		AccessKeyId:     dara.String(accessKeyId),
+		AccessKeySecret: dara.String(accessKeySecret),
+		SecurityToken:   dara.String(securityToken),
+		Type:            dara.String(credentialType),
+		Endpoint:        dara.String(openPlatformEndpoint),
+		Protocol:        client.Protocol,
+		RegionId:        client.RegionId,
+	}
+	authClient, _err := openapi.NewClient(authConfig)
+	if _err != nil {
+		return _result, _err
+	}
+
+	authRequest := map[string]*string{
+		"Product":  dara.String("dataworks-public"),
+		"RegionId": client.RegionId,
+	}
+	authReq := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(authRequest),
+	}
+	authParams := &openapiutil.Params{
+		Action:      dara.String("AuthorizeFileUpload"),
+		Version:     dara.String("2019-12-19"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	authResponse := map[string]interface{}{}
+	fileObj := &dara.FileField{}
+	ossHeader := map[string]interface{}{}
+	tmpBody := map[string]interface{}{}
+	useAccelerate := false
+	authResponseBody := make(map[string]*string)
+	createReferenceFileReq := &CreateReferenceFileRequest{}
+	openapiutil.Convert(request, createReferenceFileReq)
+	if !dara.IsNil(request.ResourceFileObject) {
+		authResponse, _err = authClient.CallApi(authParams, authReq, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+
+		tmpBody = dara.ToMap(authResponse["body"])
+		useAccelerate = dara.ForceBoolean(tmpBody["UseAccelerate"])
+		authResponseBody = openapiutil.StringifyMapValue(tmpBody)
+		fileObj = &dara.FileField{
+			Filename:    authResponseBody["ObjectKey"],
+			Content:     request.ResourceFileObject,
+			ContentType: dara.String(""),
+		}
+		ossHeader = map[string]interface{}{
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
+			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
+			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
+			"Signature":             dara.StringValue(authResponseBody["Signature"]),
+			"key":                   dara.StringValue(authResponseBody["ObjectKey"]),
+			"file":                  fileObj,
+			"success_action_status": "201",
+		}
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		createReferenceFileReq.ResourceFile = dara.String("http://" + dara.StringValue(authResponseBody["Bucket"]) + "." + dara.StringValue(authResponseBody["Endpoint"]) + "/" + dara.StringValue(authResponseBody["ObjectKey"]))
+	}
+
+	createReferenceFileResp, _err := client.CreateReferenceFileWithOptions(createReferenceFileReq, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+
+	_result = createReferenceFileResp
 	return _result, _err
 }
 
@@ -6806,7 +7422,7 @@ func (client *Client) CreateResourceAdvance(request *CreateResourceAdvanceReques
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -6814,7 +7430,7 @@ func (client *Client) CreateResourceAdvance(request *CreateResourceAdvanceReques
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -6832,7 +7448,7 @@ func (client *Client) CreateResourceAdvance(request *CreateResourceAdvanceReques
 
 // Summary:
 //
-// Supports users in specifying their own files (such as JAR, PY, archive, or file) to create Data Studio resource files.
+// Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
 //
 // @param request - CreateResourceFileRequest
 //
@@ -6920,7 +7536,7 @@ func (client *Client) CreateResourceFileWithOptions(request *CreateResourceFileR
 
 // Summary:
 //
-// Supports users in specifying their own files (such as JAR, PY, archive, or file) to create Data Studio resource files.
+// Creates a resource file in Data Studio from a file you provide, such as a JAR file, Python file, archive, or other file.
 //
 // @param request - CreateResourceFileRequest
 //
@@ -7019,7 +7635,7 @@ func (client *Client) CreateResourceFileAdvance(request *CreateResourceFileAdvan
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -7027,7 +7643,7 @@ func (client *Client) CreateResourceFileAdvance(request *CreateResourceFileAdvan
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -7523,7 +8139,7 @@ func (client *Client) CreateSemanticJob(request *CreateSemanticJobRequest) (_res
 //
 // Description:
 //
-// Creates a personal development environment (ServerIDE) instance. After you specify the DataWorks workspace, resource group, image, and specifications, the instance is created and the instance ID is returned.
+// Creates a personal development environment (ServerIDE) instance using the specified DataWorks workspace, resource group, image, and specifications. Returns the instance ID.
 //
 // @param tmpReq - CreateServerIdeInstanceRequest
 //
@@ -7629,7 +8245,7 @@ func (client *Client) CreateServerIdeInstanceWithOptions(tmpReq *CreateServerIde
 //
 // Description:
 //
-// Creates a personal development environment (ServerIDE) instance. After you specify the DataWorks workspace, resource group, image, and specifications, the instance is created and the instance ID is returned.
+// Creates a personal development environment (ServerIDE) instance using the specified DataWorks workspace, resource group, image, and specifications. Returns the instance ID.
 //
 // @param request - CreateServerIdeInstanceRequest
 //
@@ -7647,7 +8263,7 @@ func (client *Client) CreateServerIdeInstance(request *CreateServerIdeInstanceRe
 
 // Summary:
 //
-// Creates a skill in DataWorks.
+// Creates a new skill in DataWorks.
 //
 // Description:
 //
@@ -7655,9 +8271,9 @@ func (client *Client) CreateServerIdeInstance(request *CreateServerIdeInstanceRe
 //
 // - You must specify either the SkillMdOverride or BundleUrl parameter.
 //
-// - You can set Visibility to TENANT, PROJECT, or USER, which indicates that the skill is visible within the account, visible to specified projects, or visible to specified users, respectively.
+// - The Visibility parameter can be set to TENANT, PROJECT, or USER. These values indicate that the skill is visible to the tenant, specific projects, or specific users, respectively.
 //
-// - If Visibility is set to PROJECT, you must specify the IDs of the projects in which the skill is visible by using VisibilityScope.ProjectIds. If Visibility is set to USER, you must specify the IDs of the users who can see the skill by using VisibilityScope.UserIds.
+// - When Visibility is set to PROJECT, you must use VisibilityScope.ProjectIds to specify the list of visible project IDs. When Visibility is set to USER, you must use VisibilityScope.UserIds to specify the list of visible user IDs.
 //
 // @param tmpReq - CreateSkillRequest
 //
@@ -7696,6 +8312,10 @@ func (client *Client) CreateSkillWithOptions(tmpReq *CreateSkillRequest, runtime
 
 	if !dara.IsNil(request.Name) {
 		body["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.PublishImmediately) {
+		body["PublishImmediately"] = request.PublishImmediately
 	}
 
 	if !dara.IsNil(request.SkillMdOverride) {
@@ -7739,7 +8359,7 @@ func (client *Client) CreateSkillWithOptions(tmpReq *CreateSkillRequest, runtime
 
 // Summary:
 //
-// Creates a skill in DataWorks.
+// Creates a new skill in DataWorks.
 //
 // Description:
 //
@@ -7747,9 +8367,9 @@ func (client *Client) CreateSkillWithOptions(tmpReq *CreateSkillRequest, runtime
 //
 // - You must specify either the SkillMdOverride or BundleUrl parameter.
 //
-// - You can set Visibility to TENANT, PROJECT, or USER, which indicates that the skill is visible within the account, visible to specified projects, or visible to specified users, respectively.
+// - The Visibility parameter can be set to TENANT, PROJECT, or USER. These values indicate that the skill is visible to the tenant, specific projects, or specific users, respectively.
 //
-// - If Visibility is set to PROJECT, you must specify the IDs of the projects in which the skill is visible by using VisibilityScope.ProjectIds. If Visibility is set to USER, you must specify the IDs of the users who can see the skill by using VisibilityScope.UserIds.
+// - When Visibility is set to PROJECT, you must use VisibilityScope.ProjectIds to specify the list of visible project IDs. When Visibility is set to USER, you must use VisibilityScope.UserIds to specify the list of visible user IDs.
 //
 // @param request - CreateSkillRequest
 //
@@ -7767,7 +8387,7 @@ func (client *Client) CreateSkill(request *CreateSkillRequest) (_result *CreateS
 
 // Summary:
 //
-// Creates a file for a function in Data Studio.
+// Creates a function file in Data Studio.
 //
 // @param request - CreateUdfFileRequest
 //
@@ -7859,7 +8479,7 @@ func (client *Client) CreateUdfFileWithOptions(request *CreateUdfFileRequest, ru
 
 // Summary:
 //
-// Creates a file for a function in Data Studio.
+// Creates a function file in Data Studio.
 //
 // @param request - CreateUdfFileRequest
 //
@@ -7955,7 +8575,7 @@ func (client *Client) CreateWorkflowDefinition(request *CreateWorkflowDefinition
 
 // Summary:
 //
-// Creates a workflow instance from the specified configuration, for example, a data backfill workflow instance.
+// Creates a workflow instance based on configurations, such as a data backfill workflow instance.
 //
 // Description:
 //
@@ -8065,7 +8685,7 @@ func (client *Client) CreateWorkflowInstancesWithOptions(tmpReq *CreateWorkflowI
 
 // Summary:
 //
-// Creates a workflow instance from the specified configuration, for example, a data backfill workflow instance.
+// Creates a workflow instance based on configurations, such as a data backfill workflow instance.
 //
 // Description:
 //
@@ -8161,11 +8781,11 @@ func (client *Client) DeleteAgent(request *DeleteAgentRequest) (_result *DeleteA
 
 // Summary:
 //
-// Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
 //
 // Description:
 //
-// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
 //
 // Verify the target session before proceeding. A deleted session cannot be recovered by unarchiving it through ArchiveAgentSession. To temporarily hide a session, use ArchiveAgentSession. To stop the current execution, use CancelAgentSession.
 //
@@ -8227,11 +8847,11 @@ func (client *Client) DeleteAgentSessionWithOptions(tmpReq *DeleteAgentSessionRe
 
 // Summary:
 //
-// Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// Deletes a specified agent session. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
 //
 // Description:
 //
-// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for the current account and the target region.
 //
 // Verify the target session before proceeding. A deleted session cannot be recovered by unarchiving it through ArchiveAgentSession. To temporarily hide a session, use ArchiveAgentSession. To stop the current execution, use CancelAgentSession.
 //
@@ -8315,7 +8935,7 @@ func (client *Client) DeleteAlertRule(request *DeleteAlertRuleRequest) (_result 
 
 // Summary:
 //
-// Deletes a workflow.
+// Deletes a business flow.
 //
 // @param request - DeleteBusinessRequest
 //
@@ -8367,7 +8987,7 @@ func (client *Client) DeleteBusinessWithOptions(request *DeleteBusinessRequest, 
 
 // Summary:
 //
-// Deletes a workflow.
+// Deletes a business flow.
 //
 // @param request - DeleteBusinessRequest
 //
@@ -8391,7 +9011,7 @@ func (client *Client) DeleteBusiness(request *DeleteBusinessRequest) (_result *D
 //
 // DataWorks Enterprise Edition is required.
 //
-// You cannot delete a scheduling calendar that is referenced by nodes. Remove the node references first.
+// You cannot delete a scheduling calendar that is referenced by nodes. Dissociate the nodes from the calendar first.
 //
 // @param request - DeleteCalendarRequest
 //
@@ -8441,7 +9061,7 @@ func (client *Client) DeleteCalendarWithOptions(request *DeleteCalendarRequest, 
 //
 // DataWorks Enterprise Edition is required.
 //
-// You cannot delete a scheduling calendar that is referenced by nodes. Remove the node references first.
+// You cannot delete a scheduling calendar that is referenced by nodes. Dissociate the nodes from the calendar first.
 //
 // @param request - DeleteCalendarRequest
 //
@@ -9077,7 +9697,7 @@ func (client *Client) DeleteDataAssetTag(request *DeleteDataAssetTagRequest) (_r
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - DeleteDataQualityAlertRuleRequest
 //
@@ -9125,7 +9745,7 @@ func (client *Client) DeleteDataQualityAlertRuleWithOptions(request *DeleteDataQ
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - DeleteDataQualityAlertRuleRequest
 //
@@ -9375,11 +9995,11 @@ func (client *Client) DeleteDataQualityRuleTemplate(request *DeleteDataQualityRu
 
 // Summary:
 //
-// Deletes a data quality monitor.
+// Deletes data quality monitoring.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param request - DeleteDataQualityScanRequest
 //
@@ -9427,11 +10047,11 @@ func (client *Client) DeleteDataQualityScanWithOptions(request *DeleteDataQualit
 
 // Summary:
 //
-// Deletes a data quality monitor.
+// Deletes data quality monitoring.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param request - DeleteDataQualityScanRequest
 //
@@ -9531,15 +10151,15 @@ func (client *Client) DeleteDataQualityTemplate(request *DeleteDataQualityTempla
 
 // Summary:
 //
-// Deletes a data source by data source ID.
+// Deletes a specified data source based on the data source ID.
 //
 // Description:
 //
 // 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
-// 2. To call this operation, you must have one of the following roles in DataWorks:
+// 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Workspace Administrator, Workspace Owner, and O&amp;M
+// - tenant owner, workspace administrator, project owner, or operator.
 //
 // @param request - DeleteDataSourceRequest
 //
@@ -9579,15 +10199,15 @@ func (client *Client) DeleteDataSourceWithOptions(request *DeleteDataSourceReque
 
 // Summary:
 //
-// Deletes a data source by data source ID.
+// Deletes a specified data source based on the data source ID.
 //
 // Description:
 //
 // 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
-// 2. To call this operation, you must have one of the following roles in DataWorks:
+// 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Workspace Administrator, Workspace Owner, and O&amp;M
+// - tenant owner, workspace administrator, project owner, or operator.
 //
 // @param request - DeleteDataSourceRequest
 //
@@ -9807,7 +10427,7 @@ func (client *Client) DeleteDatasetVersion(request *DeleteDatasetVersionRequest)
 
 // Summary:
 //
-// Deletes a file from Data Studio. If the file has been committed, an asynchronous process is triggered to delete the file in the scheduling system. The value of the DeploymentId parameter returned is used to call the GetDeployment operation to poll the status of the asynchronous process.
+// Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
 //
 // @param request - DeleteFileRequest
 //
@@ -9859,7 +10479,7 @@ func (client *Client) DeleteFileWithOptions(request *DeleteFileRequest, runtime 
 
 // Summary:
 //
-// Deletes a file from Data Studio. If the file has been committed, an asynchronous process is triggered to delete the file in the scheduling system. The value of the DeploymentId parameter returned is used to call the GetDeployment operation to poll the status of the asynchronous process.
+// Deletes a file in Data Studio. If the file has been committed, this operation also starts an asynchronous deletion in the scheduling system. To check its status, call `GetDeployment` with the `DeploymentId` returned by `DeleteFile`.
 //
 // @param request - DeleteFileRequest
 //
@@ -9877,7 +10497,7 @@ func (client *Client) DeleteFile(request *DeleteFileRequest) (_result *DeleteFil
 
 // Summary:
 //
-// Invoke DeleteFolder to delete a folder on the Data Studio page.
+// Deletes a folder in Data Studio.
 //
 // @param request - DeleteFolderRequest
 //
@@ -9929,7 +10549,7 @@ func (client *Client) DeleteFolderWithOptions(request *DeleteFolderRequest, runt
 
 // Summary:
 //
-// Invoke DeleteFolder to delete a folder on the Data Studio page.
+// Deletes a folder in Data Studio.
 //
 // @param request - DeleteFolderRequest
 //
@@ -10016,6 +10636,72 @@ func (client *Client) DeleteFunction(request *DeleteFunctionRequest) (_result *D
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteFunctionResponse{}
 	_body, _err := client.DeleteFunctionWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes the code repository configuration.
+//
+// @param request - DeleteGitRepositoryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteGitRepositoryResponse
+func (client *Client) DeleteGitRepositoryWithOptions(request *DeleteGitRepositoryRequest, runtime *dara.RuntimeOptions) (_result *DeleteGitRepositoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Id) {
+		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteGitRepository"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteGitRepositoryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes the code repository configuration.
+//
+// @param request - DeleteGitRepositoryRequest
+//
+// @return DeleteGitRepositoryResponse
+func (client *Client) DeleteGitRepository(request *DeleteGitRepositoryRequest) (_result *DeleteGitRepositoryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteGitRepositoryResponse{}
+	_body, _err := client.DeleteGitRepositoryWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10243,7 +10929,7 @@ func (client *Client) DeleteKnowledgeBaseBuildTask(request *DeleteKnowledgeBaseB
 
 // Summary:
 //
-// Removes a document object from a knowledge base or archives a semantic model object.
+// Removes document objects from a knowledge base, or archives semantic model objects.
 //
 // Description:
 //
@@ -10295,7 +10981,7 @@ func (client *Client) DeleteKnowledgeObjectWithOptions(request *DeleteKnowledgeO
 
 // Summary:
 //
-// Removes a document object from a knowledge base or archives a semantic model object.
+// Removes document objects from a knowledge base, or archives semantic model objects.
 //
 // Description:
 //
@@ -10321,7 +11007,7 @@ func (client *Client) DeleteKnowledgeObject(request *DeleteKnowledgeObjectReques
 //
 // Description:
 //
-// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
 //
 // @param request - DeleteKnowledgeSourceRequest
 //
@@ -10373,7 +11059,7 @@ func (client *Client) DeleteKnowledgeSourceWithOptions(request *DeleteKnowledgeS
 //
 // Description:
 //
-// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
 //
 // @param request - DeleteKnowledgeSourceRequest
 //
@@ -10461,19 +11147,15 @@ func (client *Client) DeleteLineageRelationship(request *DeleteLineageRelationsh
 
 // Summary:
 //
-// # Delete MCP Server
+// Deletes an MCP server.
 //
 // Description:
 //
-// ## Request Description
+// ## Request description
 //
-// This API allows you to delete the corresponding MCP Server instance based on the provided MCP Server name. Make sure you have the appropriate permissions and verify that the MCP Server name to be deleted is correct before calling.
+// Deletes a custom MCP server of the current tenant by using the name of the MCP server (`Name`). The caller must have the `dataworks:DeleteMcpServer` permission. Built-in MCP servers cannot be deleted by calling this operation.
 //
-// ### Notes
-//
-// - The deletion operation is irreversible. Proceed with caution.
-//
-// - Ensure that you have sufficient permissions (`dataworks:DeleteMcpServer`) to perform this operation.
+// Before deleting an MCP server, remove the references to the target MCP server from agents. If the MCP server is still referenced by any agent, the deletion request fails. The deletion operation is irreversible.
 //
 // @param request - DeleteMcpServerRequest
 //
@@ -10517,19 +11199,15 @@ func (client *Client) DeleteMcpServerWithOptions(request *DeleteMcpServerRequest
 
 // Summary:
 //
-// # Delete MCP Server
+// Deletes an MCP server.
 //
 // Description:
 //
-// ## Request Description
+// ## Request description
 //
-// This API allows you to delete the corresponding MCP Server instance based on the provided MCP Server name. Make sure you have the appropriate permissions and verify that the MCP Server name to be deleted is correct before calling.
+// Deletes a custom MCP server of the current tenant by using the name of the MCP server (`Name`). The caller must have the `dataworks:DeleteMcpServer` permission. Built-in MCP servers cannot be deleted by calling this operation.
 //
-// ### Notes
-//
-// - The deletion operation is irreversible. Proceed with caution.
-//
-// - Ensure that you have sufficient permissions (`dataworks:DeleteMcpServer`) to perform this operation.
+// Before deleting an MCP server, remove the references to the target MCP server from agents. If the MCP server is still referenced by any agent, the deletion request fails. The deletion operation is irreversible.
 //
 // @param request - DeleteMcpServerRequest
 //
@@ -10699,7 +11377,11 @@ func (client *Client) DeleteMetaEntityDef(request *DeleteMetaEntityDefRequest) (
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// Requires DataWorks Basic Edition or higher.
+//
+// ## Pre-deletion checks
+//
+// Use [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) to check the `Status` of the general-purpose resource group to which the network resource belongs. The resource group must be in the `Normal` state and must have completed the current creation or modification process. If the resource group creation fails or the resource group is frozen, resolve the resource group status before you delete the network binding.
 //
 // @param request - DeleteNetworkRequest
 //
@@ -10747,7 +11429,11 @@ func (client *Client) DeleteNetworkWithOptions(request *DeleteNetworkRequest, ru
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// Requires DataWorks Basic Edition or higher.
+//
+// ## Pre-deletion checks
+//
+// Use [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups) to check the `Status` of the general-purpose resource group to which the network resource belongs. The resource group must be in the `Normal` state and must have completed the current creation or modification process. If the resource group creation fails or the resource group is frozen, resolve the resource group status before you delete the network binding.
 //
 // @param request - DeleteNetworkRequest
 //
@@ -10843,7 +11529,7 @@ func (client *Client) DeleteNode(request *DeleteNodeRequest) (_result *DeleteNod
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition and later versions.
+// Requires DataWorks Professional Edition or higher.
 //
 // @param request - DeleteParameterRequest
 //
@@ -10891,7 +11577,7 @@ func (client *Client) DeleteParameterWithOptions(request *DeleteParameterRequest
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition and later versions.
+// Requires DataWorks Professional Edition or higher.
 //
 // @param request - DeleteParameterRequest
 //
@@ -11065,11 +11751,11 @@ func (client *Client) DeleteProject(request *DeleteProjectRequest) (_result *Del
 
 // Summary:
 //
-// Removes a workspace member and the workspace roles granted to the member.
+// Removes a workspace member and the workspace roles assigned to the member.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - DeleteProjectMemberRequest
 //
@@ -11117,11 +11803,11 @@ func (client *Client) DeleteProjectMemberWithOptions(request *DeleteProjectMembe
 
 // Summary:
 //
-// Removes a workspace member and the workspace roles granted to the member.
+// Removes a workspace member and the workspace roles assigned to the member.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - DeleteProjectMemberRequest
 //
@@ -11196,6 +11882,84 @@ func (client *Client) DeleteProjectRole(request *DeleteProjectRoleRequest) (_res
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteProjectRoleResponse{}
 	_body, _err := client.DeleteProjectRoleWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a resource file.
+//
+// Description:
+//
+// Deletes a resource file with a specified name in the associated object.
+//
+// @param request - DeleteReferenceFileRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteReferenceFileResponse
+func (client *Client) DeleteReferenceFileWithOptions(request *DeleteReferenceFileRequest, runtime *dara.RuntimeOptions) (_result *DeleteReferenceFileResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
+	}
+
+	if !dara.IsNil(request.ObjectId) {
+		query["ObjectId"] = request.ObjectId
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteReferenceFile"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteReferenceFileResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a resource file.
+//
+// Description:
+//
+// Deletes a resource file with a specified name in the associated object.
+//
+// @param request - DeleteReferenceFileRequest
+//
+// @return DeleteReferenceFileResponse
+func (client *Client) DeleteReferenceFile(request *DeleteReferenceFileRequest) (_result *DeleteReferenceFileResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteReferenceFileResponse{}
+	_body, _err := client.DeleteReferenceFileWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -11287,11 +12051,21 @@ func (client *Client) DeleteResource(request *DeleteResourceRequest) (_result *D
 //
 // Description:
 //
-// 1. This operation requires DataWorks Basic Edition or a later version.
+// 1. Before calling this operation, make sure that DataWorks is activated in the requested region. The Basic Edition is sufficient.
 //
-// 2. **Before you use this operation, ensure you understand the billing method and [pricing](https://help.aliyun.com/document_detail/2680173.html) for DataWorks general-purpose resource groups.**
+// 2. **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2680173.html) of DataWorks general-purpose resource groups.**
 //
-// 3. **Before you use this operation, ensure you have created the Service-Linked Role AliyunServiceRoleForDataWorks.**
+// 3. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
+//
+// ## Troubleshoot 403 errors
+//
+// If `AccessDeniedDetail.AuthAction` in the response is `dataworks:DeleteResourceGroup`, troubleshoot RAM permissions by following these steps.
+//
+// 1. Use `PolicyType` to determine the policy to check. For `AccountLevelIdentityBasedPolicy`, check the RAM access policy of the identity used to invoke the operation. For `SessionPolicy`, check the session policy attached when assuming a role. For `ControlPolicy`, check the control policy of the resource directory. For other types, refer to [Troubleshoot access denied errors in RAM](https://www.alibabacloud.com/help/en/ram/support/how-to-troubleshoot-an-access-denied-error).
+//
+// 2. Use `NoPermissionType` to determine the rule to check. If the value is `ImplicitDeny`, check whether the `Allow` rule covers the current operation, resource, and condition. If the value is `ExplicitDeny`, check the matched `Deny` rule. If it is a control policy of the resource directory, also check whether the operation is within the allowed scope.
+//
+// If the response only returns a generic 403 error, the error code itself cannot distinguish between RAM permission issues and service activation issues. You can switch to the requested region in the DataWorks console and check the DataWorks edition and activation status for that region in the Purchased Resources and Services section.
 //
 // @param request - DeleteResourceGroupRequest
 //
@@ -11339,11 +12113,21 @@ func (client *Client) DeleteResourceGroupWithOptions(request *DeleteResourceGrou
 //
 // Description:
 //
-// 1. This operation requires DataWorks Basic Edition or a later version.
+// 1. Before calling this operation, make sure that DataWorks is activated in the requested region. The Basic Edition is sufficient.
 //
-// 2. **Before you use this operation, ensure you understand the billing method and [pricing](https://help.aliyun.com/document_detail/2680173.html) for DataWorks general-purpose resource groups.**
+// 2. **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/2680173.html) of DataWorks general-purpose resource groups.**
 //
-// 3. **Before you use this operation, ensure you have created the Service-Linked Role AliyunServiceRoleForDataWorks.**
+// 3. **Before calling this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
+//
+// ## Troubleshoot 403 errors
+//
+// If `AccessDeniedDetail.AuthAction` in the response is `dataworks:DeleteResourceGroup`, troubleshoot RAM permissions by following these steps.
+//
+// 1. Use `PolicyType` to determine the policy to check. For `AccountLevelIdentityBasedPolicy`, check the RAM access policy of the identity used to invoke the operation. For `SessionPolicy`, check the session policy attached when assuming a role. For `ControlPolicy`, check the control policy of the resource directory. For other types, refer to [Troubleshoot access denied errors in RAM](https://www.alibabacloud.com/help/en/ram/support/how-to-troubleshoot-an-access-denied-error).
+//
+// 2. Use `NoPermissionType` to determine the rule to check. If the value is `ImplicitDeny`, check whether the `Allow` rule covers the current operation, resource, and condition. If the value is `ExplicitDeny`, check the matched `Deny` rule. If it is a control policy of the resource directory, also check whether the operation is within the allowed scope.
+//
+// If the response only returns a generic 403 error, the error code itself cannot distinguish between RAM permission issues and service activation issues. You can switch to the requested region in the DataWorks console and check the DataWorks edition and activation status for that region in the Purchased Resources and Services section.
 //
 // @param request - DeleteResourceGroupRequest
 //
@@ -11677,19 +12461,19 @@ func (client *Client) DeleteServerIdeInstance(request *DeleteServerIdeInstanceRe
 
 // Summary:
 //
-// # Delete Skill
+// Deletes a skill.
 //
 // Description:
 //
-// ## Request Description
+// ## Operation description
 //
-// This API is used to delete a Skill with the specified name from DataWorks. The exact name of the Skill to delete must be provided when invoking this API.
+// This operation deletes a skill with a specified name from DataWorks. You must specify the exact name of the skill to delete when you call this operation.
 //
-// ### Notes
+// ### Precautions
 //
 // - Ensure that you have sufficient permissions to perform the delete operation.
 //
-// - The delete operation is irreversible. Use it with caution.
+// - The delete operation is irreversible. Proceed with caution.
 //
 // @param request - DeleteSkillRequest
 //
@@ -11733,19 +12517,19 @@ func (client *Client) DeleteSkillWithOptions(request *DeleteSkillRequest, runtim
 
 // Summary:
 //
-// # Delete Skill
+// Deletes a skill.
 //
 // Description:
 //
-// ## Request Description
+// ## Operation description
 //
-// This API is used to delete a Skill with the specified name from DataWorks. The exact name of the Skill to delete must be provided when invoking this API.
+// This operation deletes a skill with a specified name from DataWorks. You must specify the exact name of the skill to delete when you call this operation.
 //
-// ### Notes
+// ### Precautions
 //
 // - Ensure that you have sufficient permissions to perform the delete operation.
 //
-// - The delete operation is irreversible. Use it with caution.
+// - The delete operation is irreversible. Proceed with caution.
 //
 // @param request - DeleteSkillRequest
 //
@@ -11767,7 +12551,7 @@ func (client *Client) DeleteSkill(request *DeleteSkillRequest) (_result *DeleteS
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param request - DeleteTaskRequest
 //
@@ -11819,7 +12603,7 @@ func (client *Client) DeleteTaskWithOptions(request *DeleteTaskRequest, runtime 
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param request - DeleteTaskRequest
 //
@@ -12158,6 +12942,72 @@ func (client *Client) DetachDataQualityRulesFromEvaluationTask(request *DetachDa
 
 // Summary:
 //
+// Disables code synchronization.
+//
+// @param request - DisableGitRepositoryCodeSyncRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DisableGitRepositoryCodeSyncResponse
+func (client *Client) DisableGitRepositoryCodeSyncWithOptions(request *DisableGitRepositoryCodeSyncRequest, runtime *dara.RuntimeOptions) (_result *DisableGitRepositoryCodeSyncResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Id) {
+		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DisableGitRepositoryCodeSync"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DisableGitRepositoryCodeSyncResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Disables code synchronization.
+//
+// @param request - DisableGitRepositoryCodeSyncRequest
+//
+// @return DisableGitRepositoryCodeSyncResponse
+func (client *Client) DisableGitRepositoryCodeSync(request *DisableGitRepositoryCodeSyncRequest) (_result *DisableGitRepositoryCodeSyncResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DisableGitRepositoryCodeSyncResponse{}
+	_body, _err := client.DisableGitRepositoryCodeSyncWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Disables an image.
 //
 // Description:
@@ -12318,13 +13168,19 @@ func (client *Client) DisableProcessDefinition(request *DisableProcessDefinition
 
 // Summary:
 //
-// Disassociates an image from a workspace.
+// Dissociates an image from a workspace.
 //
 // Description:
 //
-// 1. This operation requires DataWorks Basic Edition or a later version.
+// 1. DataWorks Basic Edition or a higher edition is required.
 //
-// 2. **Before calling this operation, ensure you have created the AliyunServiceRoleForDataWorks service-linked role.**
+// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+//
+// ## Before dissociation
+//
+// Call [ListImageAssociatedProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageAssociatedProjects) to query the workspaces associated with a custom image. Specify the ID of the image to be dissociated and the workspace ID in the `Id` and `ProjectId` parameters, respectively. To associate an image with a workspace, call [AssociateProjectToImage](https://api.aliyun.com/document/dataworks-public/2024-05-18/AssociateProjectToImage).
+//
+// If the association between the image and the workspace is not deleted after the pre-check, the returned value of `Data` is `false`.
 //
 // @param request - DissociateProjectFromImageRequest
 //
@@ -12372,13 +13228,19 @@ func (client *Client) DissociateProjectFromImageWithOptions(request *DissociateP
 
 // Summary:
 //
-// Disassociates an image from a workspace.
+// Dissociates an image from a workspace.
 //
 // Description:
 //
-// 1. This operation requires DataWorks Basic Edition or a later version.
+// 1. DataWorks Basic Edition or a higher edition is required.
 //
-// 2. **Before calling this operation, ensure you have created the AliyunServiceRoleForDataWorks service-linked role.**
+// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+//
+// ## Before dissociation
+//
+// Call [ListImageAssociatedProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageAssociatedProjects) to query the workspaces associated with a custom image. Specify the ID of the image to be dissociated and the workspace ID in the `Id` and `ProjectId` parameters, respectively. To associate an image with a workspace, call [AssociateProjectToImage](https://api.aliyun.com/document/dataworks-public/2024-05-18/AssociateProjectToImage).
+//
+// If the association between the image and the workspace is not deleted after the pre-check, the returned value of `Data` is `false`.
 //
 // @param request - DissociateProjectFromImageRequest
 //
@@ -12580,6 +13442,72 @@ func (client *Client) DownloadSemanticResults(request *DownloadSemanticResultsRe
 
 // Summary:
 //
+// Enables code synchronization.
+//
+// @param request - EnableGitRepositoryCodeSyncRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return EnableGitRepositoryCodeSyncResponse
+func (client *Client) EnableGitRepositoryCodeSyncWithOptions(request *EnableGitRepositoryCodeSyncRequest, runtime *dara.RuntimeOptions) (_result *EnableGitRepositoryCodeSyncResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Id) {
+		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("EnableGitRepositoryCodeSync"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &EnableGitRepositoryCodeSyncResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Enables code synchronization.
+//
+// @param request - EnableGitRepositoryCodeSyncRequest
+//
+// @return EnableGitRepositoryCodeSyncResponse
+func (client *Client) EnableGitRepositoryCodeSync(request *EnableGitRepositoryCodeSyncRequest) (_result *EnableGitRepositoryCodeSyncResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &EnableGitRepositoryCodeSyncResponse{}
+	_body, _err := client.EnableGitRepositoryCodeSyncWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Enables an image.
 //
 // Description:
@@ -12732,7 +13660,13 @@ func (client *Client) EnableProcessDefinition(request *EnableProcessDefinitionRe
 
 // Summary:
 //
-// Imports a table to a workflow. Calling this operation is equivalent to right-clicking a workflow on the Data Studio page and selecting Import Table.
+// Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
+//
+// Description:
+//
+// ## Prerequisites and common errors when you invoke the API
+//
+// - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
 //
 // @param request - EstablishRelationTableToBusinessRequest
 //
@@ -12792,7 +13726,13 @@ func (client *Client) EstablishRelationTableToBusinessWithOptions(request *Estab
 
 // Summary:
 //
-// Imports a table to a workflow. Calling this operation is equivalent to right-clicking a workflow on the Data Studio page and selecting Import Table.
+// Imports a table to a workflow. This operation is equivalent to right-clicking a workflow on the DataStudio page and selecting Import Table.
+//
+// Description:
+//
+// ## Prerequisites and common errors when you invoke the API
+//
+// - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
 //
 // @param request - EstablishRelationTableToBusinessRequest
 //
@@ -12810,7 +13750,73 @@ func (client *Client) EstablishRelationTableToBusiness(request *EstablishRelatio
 
 // Summary:
 //
-// Executes a cross-workspace deployment flow.
+// Executes the import pipeline run for a cross-cloud deployment package.
+//
+// @param request - ExecCrossCloudImportPipelineRunRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExecCrossCloudImportPipelineRunResponse
+func (client *Client) ExecCrossCloudImportPipelineRunWithOptions(request *ExecCrossCloudImportPipelineRunRequest, runtime *dara.RuntimeOptions) (_result *ExecCrossCloudImportPipelineRunResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ImportPipelineRunId) {
+		body["ImportPipelineRunId"] = request.ImportPipelineRunId
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExecCrossCloudImportPipelineRun"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExecCrossCloudImportPipelineRunResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Executes the import pipeline run for a cross-cloud deployment package.
+//
+// @param request - ExecCrossCloudImportPipelineRunRequest
+//
+// @return ExecCrossCloudImportPipelineRunResponse
+func (client *Client) ExecCrossCloudImportPipelineRun(request *ExecCrossCloudImportPipelineRunRequest) (_result *ExecCrossCloudImportPipelineRunResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ExecCrossCloudImportPipelineRunResponse{}
+	_body, _err := client.ExecCrossCloudImportPipelineRunWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Runs a cross-workspace deployment flow.
 //
 // @param request - ExecCrossProjectPipelineRunRequest
 //
@@ -12858,7 +13864,7 @@ func (client *Client) ExecCrossProjectPipelineRunWithOptions(request *ExecCrossP
 
 // Summary:
 //
-// Executes a cross-workspace deployment flow.
+// Runs a cross-workspace deployment flow.
 //
 // @param request - ExecCrossProjectPipelineRunRequest
 //
@@ -12876,13 +13882,83 @@ func (client *Client) ExecCrossProjectPipelineRun(request *ExecCrossProjectPipel
 
 // Summary:
 //
+// Executes a merge request.
+//
+// @param request - ExecGitMergeRequestRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExecGitMergeRequestResponse
+func (client *Client) ExecGitMergeRequestWithOptions(request *ExecGitMergeRequestRequest, runtime *dara.RuntimeOptions) (_result *ExecGitMergeRequestResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.GitRepositoryId) {
+		body["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.Id) {
+		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExecGitMergeRequest"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExecGitMergeRequestResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Executes a merge request.
+//
+// @param request - ExecGitMergeRequestRequest
+//
+// @return ExecGitMergeRequestResponse
+func (client *Client) ExecGitMergeRequest(request *ExecGitMergeRequestRequest) (_result *ExecGitMergeRequestResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ExecGitMergeRequestResponse{}
+	_body, _err := client.ExecGitMergeRequestWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Executes a specified stage of a deployment pipeline.
 //
 // Description:
 //
-//	Notice: The stages in a deployment pipeline are sequential. For more information, see the return values of GetPipelineRun. You cannot skip or repeatedly execute a stage.
+//	Notice: The stages in a deployment pipeline are executed in sequence. For more information, see the response of GetPipelineRun. You cannot skip or repeatedly execute a stage.
 //
-//	Notice: The execution process is asynchronous. The return value only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. The execution result is subject to the return values of GetPipelineRun.
+//	Notice: The execution is asynchronous. The response only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. Check the response of GetPipelineRun for the actual execution result.
 //
 //	Notice: This operation may not be available in earlier SDK versions. In this case, use the ExecDeploymentStage operation, which uses the same parameters as described in this document.
 //
@@ -12910,6 +13986,10 @@ func (client *Client) ExecPipelineRunStageWithOptions(request *ExecPipelineRunSt
 
 	if !dara.IsNil(request.Id) {
 		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.Skip) {
+		body["Skip"] = request.Skip
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -12942,9 +14022,9 @@ func (client *Client) ExecPipelineRunStageWithOptions(request *ExecPipelineRunSt
 //
 // Description:
 //
-//	Notice: The stages in a deployment pipeline are sequential. For more information, see the return values of GetPipelineRun. You cannot skip or repeatedly execute a stage.
+//	Notice: The stages in a deployment pipeline are executed in sequence. For more information, see the response of GetPipelineRun. You cannot skip or repeatedly execute a stage.
 //
-//	Notice: The execution process is asynchronous. The return value only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. The execution result is subject to the return values of GetPipelineRun.
+//	Notice: The execution is asynchronous. The response only indicates whether the execution is successfully triggered, not whether the stage is successfully executed. Check the response of GetPipelineRun for the actual execution result.
 //
 //	Notice: This operation may not be available in earlier SDK versions. In this case, use the ExecDeploymentStage operation, which uses the same parameters as described in this document.
 //
@@ -12964,11 +14044,11 @@ func (client *Client) ExecPipelineRunStage(request *ExecPipelineRunStageRequest)
 
 // Summary:
 //
-// Creates a temporary workflow instance based on the specified configurations.
+// Creates a temporary workflow instance based on the configuration.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param tmpReq - ExecuteAdhocWorkflowInstanceRequest
 //
@@ -13038,11 +14118,11 @@ func (client *Client) ExecuteAdhocWorkflowInstanceWithOptions(tmpReq *ExecuteAdh
 
 // Summary:
 //
-// Creates a temporary workflow instance based on the specified configurations.
+// Creates a temporary workflow instance based on the configuration.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ExecuteAdhocWorkflowInstanceRequest
 //
@@ -13060,13 +14140,17 @@ func (client *Client) ExecuteAdhocWorkflowInstance(request *ExecuteAdhocWorkflow
 
 // Summary:
 //
-// Queries the best-matching security policy based on specified conditions.
+// Retrieves the best-matching security policy based on the specified conditions.
 //
 // Description:
 //
-// ## Operation description
+// ## Before you begin
 //
-// This API operation queries the most suitable security policy based on the provided control module, submodule, and workspace ID. If a workspace ID is provided, the system preferentially matches policies at the specified workspace level. Otherwise, tenant-level policies are returned. Note that system policies cannot be deleted or modified.
+// Activate DataWorks in the target region. To query the effective policy for a workspace, obtain the workspace ID from PagingInfo.Projects[].Id in the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) API and specify it in WorkspaceId.
+//
+// ## Matching rules
+//
+// If WorkspaceId is specified, the system preferentially matches custom policies applicable to the workspace, and then matches tenant-level global policies. If no custom policy is matched, the system default policy is used. If WorkspaceId is omitted, the service matches policies by module and submodule under the current tenant without filtering by workspace. If ControlSubModule is specified, an exact match is required. If it is omitted, only policies without a specified submodule are matched.
 //
 // @param request - FindBestMatchSecurityStrategyRequest
 //
@@ -13118,13 +14202,17 @@ func (client *Client) FindBestMatchSecurityStrategyWithOptions(request *FindBest
 
 // Summary:
 //
-// Queries the best-matching security policy based on specified conditions.
+// Retrieves the best-matching security policy based on the specified conditions.
 //
 // Description:
 //
-// ## Operation description
+// ## Before you begin
 //
-// This API operation queries the most suitable security policy based on the provided control module, submodule, and workspace ID. If a workspace ID is provided, the system preferentially matches policies at the specified workspace level. Otherwise, tenant-level policies are returned. Note that system policies cannot be deleted or modified.
+// Activate DataWorks in the target region. To query the effective policy for a workspace, obtain the workspace ID from PagingInfo.Projects[].Id in the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) API and specify it in WorkspaceId.
+//
+// ## Matching rules
+//
+// If WorkspaceId is specified, the system preferentially matches custom policies applicable to the workspace, and then matches tenant-level global policies. If no custom policy is matched, the system default policy is used. If WorkspaceId is omitted, the service matches policies by module and submodule under the current tenant without filtering by workspace. If ControlSubModule is specified, an exact match is required. If it is omitted, only policies without a specified submodule are matched.
 //
 // @param request - FindBestMatchSecurityStrategyRequest
 //
@@ -13148,7 +14236,9 @@ func (client *Client) FindBestMatchSecurityStrategy(request *FindBestMatchSecuri
 //
 // ## Request description
 //
-// This API operation retrieves the detailed configuration information of an agent by its name, including but not limited to model configurations, system prompts, and tool lists. You must provide the exact agent name as a parameter in the request.
+// This API operation retrieves the detailed configuration information of an agent based on the specified agent name. The configuration information includes but is not limited to the model configuration, system prompt, and tool list. You must provide the exact agent name as a parameter in the request.
+//
+// To query a custom agent, you can first call [ListCustomAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCustomAgents) to obtain the agent name. [ListAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgents) returns the agents available for a session. However, you may not be able to retrieve the configurations of system agents by using this API operation.
 //
 // @param request - GetAgentRequest
 //
@@ -13202,7 +14292,9 @@ func (client *Client) GetAgentWithOptions(request *GetAgentRequest, runtime *dar
 //
 // ## Request description
 //
-// This API operation retrieves the detailed configuration information of an agent by its name, including but not limited to model configurations, system prompts, and tool lists. You must provide the exact agent name as a parameter in the request.
+// This API operation retrieves the detailed configuration information of an agent based on the specified agent name. The configuration information includes but is not limited to the model configuration, system prompt, and tool list. You must provide the exact agent name as a parameter in the request.
+//
+// To query a custom agent, you can first call [ListCustomAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListCustomAgents) to obtain the agent name. [ListAgents](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgents) returns the agents available for a session. However, you may not be able to retrieve the configurations of system agents by using this API operation.
 //
 // @param request - GetAgentRequest
 //
@@ -13220,15 +14312,25 @@ func (client *Client) GetAgent(request *GetAgentRequest) (_result *GetAgentRespo
 
 // Summary:
 //
-// Retrieves the metadata and content of an artifact based on a session ID and artifact path.
+// Retrieves the metadata and body content of an artifact based on the session ID and file path.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - This operation retrieves the metadata and content of a single artifact based on `SessionId` and `ArtifactPath`.
+// Retrieves the metadata and body content of a single artifact by using `Params.SessionId` and `Params.ArtifactPath`. Both parameters are required.
 //
-// - `SessionId` and `ArtifactPath` are required.
+// ## Before you begin
+//
+// If you do not have a session and an artifact, obtain them in the following order:
+//
+// 1. Call [CreateAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateAgentSession) to create a session and record the returned `JsonRpcResponse.Result.SessionId`.
+//
+// 2. Use the session ID to call [PromptAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/PromptAgentSession) to instruct the agent to generate an artifact. Use the ACS v3 signature when you call this streaming API operation.
+//
+// 3. After the artifact is generated, call [ListAgentSessionArtifacts](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgentSessionArtifacts) to list the artifacts in the session.
+//
+// 4. Pass the same session ID and the `JsonRpcResponse.Result.Artifacts[].ArtifactPath` returned in the list to this API operation. If you already have these two values, you can directly call this API operation.
 //
 // @param tmpReq - GetAgentSessionArtifactMetaRequest
 //
@@ -13286,15 +14388,25 @@ func (client *Client) GetAgentSessionArtifactMetaWithOptions(tmpReq *GetAgentSes
 
 // Summary:
 //
-// Retrieves the metadata and content of an artifact based on a session ID and artifact path.
+// Retrieves the metadata and body content of an artifact based on the session ID and file path.
 //
 // Description:
 //
-// ## Description
+// ## Request description
 //
-// - This operation retrieves the metadata and content of a single artifact based on `SessionId` and `ArtifactPath`.
+// Retrieves the metadata and body content of a single artifact by using `Params.SessionId` and `Params.ArtifactPath`. Both parameters are required.
 //
-// - `SessionId` and `ArtifactPath` are required.
+// ## Before you begin
+//
+// If you do not have a session and an artifact, obtain them in the following order:
+//
+// 1. Call [CreateAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/CreateAgentSession) to create a session and record the returned `JsonRpcResponse.Result.SessionId`.
+//
+// 2. Use the session ID to call [PromptAgentSession](https://api.aliyun.com/document/dataworks-public/2024-05-18/PromptAgentSession) to instruct the agent to generate an artifact. Use the ACS v3 signature when you call this streaming API operation.
+//
+// 3. After the artifact is generated, call [ListAgentSessionArtifacts](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAgentSessionArtifacts) to list the artifacts in the session.
+//
+// 4. Pass the same session ID and the `JsonRpcResponse.Result.Artifacts[].ArtifactPath` returned in the list to this API operation. If you already have these two values, you can directly call this API operation.
 //
 // @param request - GetAgentSessionArtifactMetaRequest
 //
@@ -13312,21 +14424,105 @@ func (client *Client) GetAgentSessionArtifactMeta(request *GetAgentSessionArtifa
 
 // Summary:
 //
-// Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+// Queries the active model, execution mode, and reasoning effort of a ready agent session.
 //
 // Description:
 //
-// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+// Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
 //
-// This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
+// @param tmpReq - GetAgentSessionConfigRequest
 //
-// Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
+// @param runtime - runtime options for this request RuntimeOptions
 //
-// When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
+// @return GetAgentSessionConfigResponse
+func (client *Client) GetAgentSessionConfigWithOptions(tmpReq *GetAgentSessionConfigRequest, runtime *dara.RuntimeOptions) (_result *GetAgentSessionConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetAgentSessionConfigShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Params) {
+		request.ParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Params, dara.String("Params"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Id) {
+		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.Jsonrpc) {
+		body["Jsonrpc"] = request.Jsonrpc
+	}
+
+	if !dara.IsNil(request.ParamsShrink) {
+		body["Params"] = request.ParamsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAgentSessionConfig"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAgentSessionConfigResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
 //
-// The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
+// Queries the active model, execution mode, and reasoning effort of a ready agent session.
 //
-// Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+// Description:
+//
+// Retrieves the active model, execution mode, and reasoning effort of a ready session. You can query sessions created asynchronously after the first runtime binding is complete. The query does not load history or start an instance.
+//
+// @param request - GetAgentSessionConfigRequest
+//
+// @return GetAgentSessionConfigResponse
+func (client *Client) GetAgentSessionConfig(request *GetAgentSessionConfigRequest) (_result *GetAgentSessionConfigResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetAgentSessionConfigResponse{}
+	_body, _err := client.GetAgentSessionConfigWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+//
+// Description:
+//
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+//
+// This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
+//
+// The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
+//
+// When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
+//
+// Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
+//
+// Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
 //
 // @param request - GetAgentSessionEventsRequest
 //
@@ -13341,21 +14537,21 @@ func (client *Client) GetAgentSessionEventsWithSSE(request *GetAgentSessionEvent
 
 // Summary:
 //
-// Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+// Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
 //
 // Description:
 //
-// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
 //
-// This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
+// This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
 //
-// Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
+// The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
 //
-// When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
+// When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
 //
-// The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
+// Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
 //
-// Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+// Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
 //
 // @param request - GetAgentSessionEventsRequest
 //
@@ -13403,21 +14599,21 @@ func (client *Client) GetAgentSessionEventsWithOptions(request *GetAgentSessionE
 
 // Summary:
 //
-// Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resumption using a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+// Subscribes to real-time Server-Sent Events (SSE) for a specified agent session independently, with support for resuming via a remote cursor. This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
 //
 // Description:
 //
-// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the corresponding canary release is enabled for your account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
 //
-// This API operation provides a read-only SSE subscription and does not submit questions. Use a GET request and maintain streaming reads. Do not read the response as a standard JSON object at once. For long-running tasks that may exceed the timeout of a single request, establish an independent event subscription before calling PromptAgentSession. After creating a session, set SessionCode to the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the built-in SSE of the Prompt stream is used to read the final state and business errors of the current turn.
+// This API operation provides a read-only SSE subscription and does not submit prompts. Use the GET method and maintain streaming reads. Do not read the response as a single JSON object. When initiating direct HTTP requests, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`). For long-running tasks that may exceed a single request timeout, establish an independent event subscription before sending PromptAgentSession. After creating the session, populate SessionCode with the SessionId and read both streams in parallel. The Events stream displays real-time progress, while the Prompt SSE stream provides the final state and business errors for the current turn.
 //
-// Events display messages, tool invoke, and execution progress. The establishment of a subscription connection, heartbeats, or an HTTP 200 status code does not indicate task completion. Determine task completion based on the actual final state events and the Prompt invoke results.
+// The Events stream displays messages, tool calls, and execution progress. Use the final-state events and the result of the Prompt call to determine whether the task has completed. A subscription connection, a heartbeat, and an HTTP 200 status code only indicate connection or response status.
 //
-// When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if the server has returned it. When subscribing for the first time without a cursor, omit these two parameters to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id to 0 attempts to replay from the starting point still in the cache, which does not mean the complete history can be retrieved. Retrieve the complete history by calling LoadAgentSession. Do not generate cursors or epochs yourself, or use local message sequence numbers as replacements.
+// When resuming after a disconnection, pass the ID of the last consumed remote event as Last-Event-Id. Also, save and pass back the EventEpoch of the same event stream if returned by the server. Omit both parameters during the initial subscription when no cursor is available to receive only real-time events after the subscription is established. Explicitly setting Last-Event-Id=0 attempts to replay from the starting point still in the cache, which does not guarantee retrieval of the complete history. Retrieve the complete history by using LoadAgentSession. Do not generate cursors or epochs, or use local message sequence numbers as replacements.
 //
-// The event cache is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor is no longer available, restore the history by calling LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refreshing and exception recovery, and should not be called repeatedly to replace real-time event subscriptions. If the Prompt stream times out or disconnects before receiving the business final state, the result of the current turn is unknown, and you can continue to observe the progress through the Events stream. Avoid automatically resending the Prompt. Closing the Events subscription does not trigger CancelAgentSession.
+// Event caching is bounded. If you receive a resynchronization prompt such as state_resync_required or the cursor becomes unavailable, restore the history by using LoadAgentSession and then re-establish the subscription. LoadAgentSession is used for refresh and exception recovery. Do not call it repeatedly to replace real-time event subscriptions. If the Prompt times out or the stream disconnects before receiving the business final state, the result of the current turn is unknown. You can continue to monitor progress through Events. Avoid automatically resending the Prompt. Closing the Events subscription does not initiate CancelAgentSession.
 //
-// Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session, and cannot be reused across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
+// Servers that support epoch information return eventEpoch in the data of the stream_open control frame and provide a mapping between the business sessionId and nativeSessionId. Save the identifiers returned by the server. Do not assume that the business session ID is the same as the native session ID. The cursor and eventEpoch must come from the same event stream epoch of the same native session. Do not reuse them across native sessions or epochs. Do not advance the cursor when the control frame does not have an ID.
 //
 // @param request - GetAgentSessionEventsRequest
 //
@@ -13665,6 +14861,10 @@ func (client *Client) GetApplicationContents(request *GetApplicationContentsRequ
 //
 // Queries the status of a batch table owner transfer task.
 //
+// Description:
+//
+// Queries the progress of a batch table owner transfer task. First, prepare a DataWorks workspace and the MaxCompute tables. Then call SubmitBatchChangeTableOwner to submit the transfer and obtain the BatchId. Use the BatchId to poll this operation until the task reaches a terminal state.
+//
 // @param request - GetBatchChangeTableOwnerStatusRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -13709,6 +14909,10 @@ func (client *Client) GetBatchChangeTableOwnerStatusWithOptions(request *GetBatc
 //
 // Queries the status of a batch table owner transfer task.
 //
+// Description:
+//
+// Queries the progress of a batch table owner transfer task. First, prepare a DataWorks workspace and the MaxCompute tables. Then call SubmitBatchChangeTableOwner to submit the transfer and obtain the BatchId. Use the BatchId to poll this operation until the task reaches a terminal state.
+//
 // @param request - GetBatchChangeTableOwnerStatusRequest
 //
 // @return GetBatchChangeTableOwnerStatusResponse
@@ -13725,7 +14929,7 @@ func (client *Client) GetBatchChangeTableOwnerStatus(request *GetBatchChangeTabl
 
 // Summary:
 //
-// Queries the details of a business flow.
+// Queries the details of a workflow.
 //
 // @param request - GetBusinessRequest
 //
@@ -13777,7 +14981,7 @@ func (client *Client) GetBusinessWithOptions(request *GetBusinessRequest, runtim
 
 // Summary:
 //
-// Queries the details of a business flow.
+// Queries the details of a workflow.
 //
 // @param request - GetBusinessRequest
 //
@@ -13799,7 +15003,7 @@ func (client *Client) GetBusiness(request *GetBusinessRequest) (_result *GetBusi
 //
 // Description:
 //
-// DataWorks Enterprise Edition is required to use this API.
+// DataWorks Enterprise Edition is required.
 //
 // @param request - GetCalendarRequest
 //
@@ -13847,7 +15051,7 @@ func (client *Client) GetCalendarWithOptions(request *GetCalendarRequest, runtim
 //
 // Description:
 //
-// DataWorks Enterprise Edition is required to use this API.
+// DataWorks Enterprise Edition is required.
 //
 // @param request - GetCalendarRequest
 //
@@ -14289,15 +15493,15 @@ func (client *Client) GetComputeResource(request *GetComputeResourceRequest) (_r
 
 // Summary:
 //
-// Queries the user mappings for compute resources, supporting EMR and Serverless Spark resource types.
+// Queries the user mappings for compute resources. EMR and Serverless Spark resources are supported.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
+//   - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
 //
 // @param request - GetComputeResourceAuthUserMappingsRequest
 //
@@ -14345,15 +15549,15 @@ func (client *Client) GetComputeResourceAuthUserMappingsWithOptions(request *Get
 
 // Summary:
 //
-// Queries the user mappings for compute resources, supporting EMR and Serverless Spark resource types.
+// Queries the user mappings for compute resources. EMR and Serverless Spark resources are supported.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
+//   - Tenant owner, workspace administrator, deployer, developer, project owner, or operator.
 //
 // @param request - GetComputeResourceAuthUserMappingsRequest
 //
@@ -14572,11 +15776,11 @@ func (client *Client) GetCrawlerTypeCapabilities(request *GetCrawlerTypeCapabili
 
 // Summary:
 //
-// Queries the result of asynchronously creating a workflow instance.
+// Queries the results of asynchronously creating workflow instances.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// DataWorks Basic Edition or higher is required to use this operation.
 //
 // @param request - GetCreateWorkflowInstancesResultRequest
 //
@@ -14616,11 +15820,11 @@ func (client *Client) GetCreateWorkflowInstancesResultWithOptions(request *GetCr
 
 // Summary:
 //
-// Queries the result of asynchronously creating a workflow instance.
+// Queries the results of asynchronously creating workflow instances.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// DataWorks Basic Edition or higher is required to use this operation.
 //
 // @param request - GetCreateWorkflowInstancesResultRequest
 //
@@ -14629,6 +15833,138 @@ func (client *Client) GetCreateWorkflowInstancesResult(request *GetCreateWorkflo
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetCreateWorkflowInstancesResultResponse{}
 	_body, _err := client.GetCreateWorkflowInstancesResultWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries an export run for a cross-cloud deployment package.
+//
+// @param request - GetCrossCloudExportPipelineRunRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCrossCloudExportPipelineRunResponse
+func (client *Client) GetCrossCloudExportPipelineRunWithOptions(request *GetCrossCloudExportPipelineRunRequest, runtime *dara.RuntimeOptions) (_result *GetCrossCloudExportPipelineRunResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ExportPipelineRunId) {
+		body["ExportPipelineRunId"] = request.ExportPipelineRunId
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCrossCloudExportPipelineRun"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCrossCloudExportPipelineRunResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries an export run for a cross-cloud deployment package.
+//
+// @param request - GetCrossCloudExportPipelineRunRequest
+//
+// @return GetCrossCloudExportPipelineRunResponse
+func (client *Client) GetCrossCloudExportPipelineRun(request *GetCrossCloudExportPipelineRunRequest) (_result *GetCrossCloudExportPipelineRunResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetCrossCloudExportPipelineRunResponse{}
+	_body, _err := client.GetCrossCloudExportPipelineRunWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the import pipeline run for a cross-cloud deployment package.
+//
+// @param request - GetCrossCloudImportPipelineRunRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCrossCloudImportPipelineRunResponse
+func (client *Client) GetCrossCloudImportPipelineRunWithOptions(request *GetCrossCloudImportPipelineRunRequest, runtime *dara.RuntimeOptions) (_result *GetCrossCloudImportPipelineRunResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ImportPipelineRunId) {
+		body["ImportPipelineRunId"] = request.ImportPipelineRunId
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCrossCloudImportPipelineRun"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCrossCloudImportPipelineRunResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the import pipeline run for a cross-cloud deployment package.
+//
+// @param request - GetCrossCloudImportPipelineRunRequest
+//
+// @return GetCrossCloudImportPipelineRunResponse
+func (client *Client) GetCrossCloudImportPipelineRun(request *GetCrossCloudImportPipelineRunRequest) (_result *GetCrossCloudImportPipelineRunResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetCrossCloudImportPipelineRunResponse{}
+	_body, _err := client.GetCrossCloudImportPipelineRunWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -14766,11 +16102,11 @@ func (client *Client) GetCustomAttribute(request *GetCustomAttributeRequest) (_r
 
 // Summary:
 //
-// Queries the details of a data integration task.
+// Queries a data integration task.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetDIJobRequest
 //
@@ -14810,11 +16146,11 @@ func (client *Client) GetDIJobWithOptions(request *GetDIJobRequest, runtime *dar
 
 // Summary:
 //
-// Queries the details of a data integration task.
+// Queries a data integration task.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetDIJobRequest
 //
@@ -14836,7 +16172,7 @@ func (client *Client) GetDIJob(request *GetDIJobRequest) (_result *GetDIJobRespo
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - GetDIJobLogRequest
 //
@@ -14880,7 +16216,7 @@ func (client *Client) GetDIJobLogWithOptions(request *GetDIJobLogRequest, runtim
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - GetDIJobLogRequest
 //
@@ -14898,11 +16234,11 @@ func (client *Client) GetDIJobLog(request *GetDIJobLogRequest) (_result *GetDIJo
 
 // Summary:
 //
-// Retrieves the details of a data quality alert rule by rule ID.
+// Queries the details of a data quality alert rule by alert rule ID.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetDataQualityAlertRuleRequest
 //
@@ -14946,11 +16282,11 @@ func (client *Client) GetDataQualityAlertRuleWithOptions(request *GetDataQuality
 
 // Summary:
 //
-// Retrieves the details of a data quality alert rule by rule ID.
+// Queries the details of a data quality alert rule by alert rule ID.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetDataQualityAlertRuleRequest
 //
@@ -15252,11 +16588,11 @@ func (client *Client) GetDataQualityRuleTemplate(request *GetDataQualityRuleTemp
 
 // Summary:
 //
-// Gets data quality monitoring details.
+// Retrieves the details of a data quality scan.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetDataQualityScanRequest
 //
@@ -15300,11 +16636,11 @@ func (client *Client) GetDataQualityScanWithOptions(request *GetDataQualityScanR
 
 // Summary:
 //
-// Gets data quality monitoring details.
+// Retrieves the details of a data quality scan.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetDataQualityScanRequest
 //
@@ -15322,11 +16658,11 @@ func (client *Client) GetDataQualityScan(request *GetDataQualityScanRequest) (_r
 
 // Summary:
 //
-// Creates a data quality monitoring run instance.
+// Queries the details of a specified data quality scan run.
 //
 // Description:
 //
-// DataWorks Basic Edition or higher is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // @param request - GetDataQualityScanRunRequest
 //
@@ -15370,11 +16706,11 @@ func (client *Client) GetDataQualityScanRunWithOptions(request *GetDataQualitySc
 
 // Summary:
 //
-// Creates a data quality monitoring run instance.
+// Queries the details of a specified data quality scan run.
 //
 // Description:
 //
-// DataWorks Basic Edition or higher is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
 //
 // @param request - GetDataQualityScanRunRequest
 //
@@ -15396,7 +16732,7 @@ func (client *Client) GetDataQualityScanRun(request *GetDataQualityScanRunReques
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this API.
 //
 // @param request - GetDataQualityScanRunLogRequest
 //
@@ -15448,7 +16784,7 @@ func (client *Client) GetDataQualityScanRunLogWithOptions(request *GetDataQualit
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this API.
 //
 // @param request - GetDataQualityScanRunLogRequest
 //
@@ -15466,11 +16802,11 @@ func (client *Client) GetDataQualityScanRunLog(request *GetDataQualityScanRunLog
 
 // Summary:
 //
-// Retrieves the details of a data quality rule template by template ID.
+// Queries the details of a specified data quality rule template by ID.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - GetDataQualityTemplateRequest
 //
@@ -15514,11 +16850,11 @@ func (client *Client) GetDataQualityTemplateWithOptions(request *GetDataQualityT
 
 // Summary:
 //
-// Retrieves the details of a data quality rule template by template ID.
+// Queries the details of a specified data quality rule template by ID.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - GetDataQualityTemplateRequest
 //
@@ -15536,15 +16872,15 @@ func (client *Client) GetDataQualityTemplate(request *GetDataQualityTemplateRequ
 
 // Summary:
 //
-// Queries a specified data source by data source ID.
+// Queries a specified data source by its ID.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Workspace Administrator, Deployment, Developer, Project Owner, or O&M Engineer
+// - tenant owner, workspace administrator, deployer, developer, project owner, or operator.
 //
 // @param request - GetDataSourceRequest
 //
@@ -15584,15 +16920,15 @@ func (client *Client) GetDataSourceWithOptions(request *GetDataSourceRequest, ru
 
 // Summary:
 //
-// Queries a specified data source by data source ID.
+// Queries a specified data source by its ID.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Workspace Administrator, Deployment, Developer, Project Owner, or O&M Engineer
+// - tenant owner, workspace administrator, deployer, developer, project owner, or operator.
 //
 // @param request - GetDataSourceRequest
 //
@@ -15802,6 +17138,12 @@ func (client *Client) GetDatasetVersion(request *GetDatasetVersionRequest) (_res
 //
 // Retrieves the details of a deployment package.
 //
+// Description:
+//
+// ## Invocation prerequisites and common errors
+//
+// - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+//
 // @param request - GetDeploymentPackageRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -15853,6 +17195,12 @@ func (client *Client) GetDeploymentPackageWithOptions(request *GetDeploymentPack
 // Summary:
 //
 // Retrieves the details of a deployment package.
+//
+// Description:
+//
+// ## Invocation prerequisites and common errors
+//
+// - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
 //
 // @param request - GetDeploymentPackageRequest
 //
@@ -16018,7 +17366,7 @@ func (client *Client) GetFileVersion(request *GetFileVersionRequest) (_result *G
 
 // Summary:
 //
-// Queries the information about a folder.
+// Retrieves the details of a folder.
 //
 // @param request - GetFolderRequest
 //
@@ -16074,7 +17422,7 @@ func (client *Client) GetFolderWithOptions(request *GetFolderRequest, runtime *d
 
 // Summary:
 //
-// Queries the information about a folder.
+// Retrieves the details of a folder.
 //
 // @param request - GetFolderRequest
 //
@@ -16150,7 +17498,217 @@ func (client *Client) GetFunction(request *GetFunctionRequest) (_result *GetFunc
 
 // Summary:
 //
-// Queries the data snapshot of an extension point based on the ID of a message in DataWorks OpenEvent when the related extension point event is triggered.
+// Retrieves a merge request.
+//
+// @param request - GetGitMergeRequestRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetGitMergeRequestResponse
+func (client *Client) GetGitMergeRequestWithOptions(request *GetGitMergeRequestRequest, runtime *dara.RuntimeOptions) (_result *GetGitMergeRequestResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GitRepositoryId) {
+		query["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetGitMergeRequest"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetGitMergeRequestResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a merge request.
+//
+// @param request - GetGitMergeRequestRequest
+//
+// @return GetGitMergeRequestResponse
+func (client *Client) GetGitMergeRequest(request *GetGitMergeRequestRequest) (_result *GetGitMergeRequestResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetGitMergeRequestResponse{}
+	_body, _err := client.GetGitMergeRequestWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the code repository configuration.
+//
+// @param request - GetGitRepositoryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetGitRepositoryResponse
+func (client *Client) GetGitRepositoryWithOptions(request *GetGitRepositoryRequest, runtime *dara.RuntimeOptions) (_result *GetGitRepositoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Id) {
+		query["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetGitRepository"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetGitRepositoryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the code repository configuration.
+//
+// @param request - GetGitRepositoryRequest
+//
+// @return GetGitRepositoryResponse
+func (client *Client) GetGitRepository(request *GetGitRepositoryRequest) (_result *GetGitRepositoryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetGitRepositoryResponse{}
+	_body, _err := client.GetGitRepositoryWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the code synchronization logs.
+//
+// @param request - GetGitRepositoryLogRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetGitRepositoryLogResponse
+func (client *Client) GetGitRepositoryLogWithOptions(request *GetGitRepositoryLogRequest, runtime *dara.RuntimeOptions) (_result *GetGitRepositoryLogResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GitRepositoryId) {
+		query["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.Length) {
+		query["Length"] = request.Length
+	}
+
+	if !dara.IsNil(request.Offset) {
+		query["Offset"] = request.Offset
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetGitRepositoryLog"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetGitRepositoryLogResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the code synchronization logs.
+//
+// @param request - GetGitRepositoryLogRequest
+//
+// @return GetGitRepositoryLogResponse
+func (client *Client) GetGitRepositoryLog(request *GetGitRepositoryLogRequest) (_result *GetGitRepositoryLogResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetGitRepositoryLogResponse{}
+	_body, _err := client.GetGitRepositoryLogWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
 //
 // @param request - GetIDEEventDetailRequest
 //
@@ -16198,7 +17756,7 @@ func (client *Client) GetIDEEventDetailWithOptions(request *GetIDEEventDetailReq
 
 // Summary:
 //
-// Queries the data snapshot of an extension point based on the ID of a message in DataWorks OpenEvent when the related extension point event is triggered.
+// Retrieves the data snapshot captured when an extension point event was triggered. Use the ID of the DataWorks event message to retrieve the snapshot.
 //
 // @param request - GetIDEEventDetailRequest
 //
@@ -16294,13 +17852,13 @@ func (client *Client) GetImage(request *GetImageRequest) (_result *GetImageRespo
 
 // Summary:
 //
-// Retrieves the details of the image test result.
+// Retrieves the details of image test results.
 //
 // Description:
 //
 // 1. DataWorks Basic Edition or higher is required.
 //
-// 2. **Ensure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
 // @param request - GetImageTestResultRequest
 //
@@ -16348,13 +17906,13 @@ func (client *Client) GetImageTestResultWithOptions(request *GetImageTestResultR
 
 // Summary:
 //
-// Retrieves the details of the image test result.
+// Retrieves the details of image test results.
 //
 // Description:
 //
 // 1. DataWorks Basic Edition or higher is required.
 //
-// 2. **Ensure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
 //
 // @param request - GetImageTestResultRequest
 //
@@ -16430,7 +17988,7 @@ func (client *Client) GetJobStatus(request *GetJobStatusRequest) (_result *GetJo
 
 // Summary:
 //
-// Retrieves information about a specified knowledge base and the current caller’s access role.
+// Retrieves the information of a specified knowledge base and the access role of the current caller.
 //
 // Description:
 //
@@ -16478,7 +18036,7 @@ func (client *Client) GetKnowledgeBaseWithOptions(request *GetKnowledgeBaseReque
 
 // Summary:
 //
-// Retrieves information about a specified knowledge base and the current caller’s access role.
+// Retrieves the information of a specified knowledge base and the access role of the current caller.
 //
 // Description:
 //
@@ -16504,7 +18062,7 @@ func (client *Client) GetKnowledgeBase(request *GetKnowledgeBaseRequest) (_resul
 //
 // Description:
 //
-// Reads a knowledge base build task or instance. The tenant and caller identity are determined by the POP authentication context.
+// Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
 //
 // @param request - GetKnowledgeBaseBuildTaskRequest
 //
@@ -16556,7 +18114,7 @@ func (client *Client) GetKnowledgeBaseBuildTaskWithOptions(request *GetKnowledge
 //
 // Description:
 //
-// Reads a knowledge base build task or instance. The tenant and caller identity are determined by the POP authentication context.
+// Retrieves a knowledge base build task or instance. The tenant and caller identities are determined by the POP authentication context.
 //
 // @param request - GetKnowledgeBaseBuildTaskRequest
 //
@@ -16574,7 +18132,7 @@ func (client *Client) GetKnowledgeBaseBuildTask(request *GetKnowledgeBaseBuildTa
 
 // Summary:
 //
-// Retrieves the execution status, input and configuration snapshots, and failure details for a build.
+// Retrieves the running status, input and configuration snapshots, and failure information of a build.
 //
 // Description:
 //
@@ -16626,7 +18184,7 @@ func (client *Client) GetKnowledgeBaseBuildTaskInstanceWithOptions(request *GetK
 
 // Summary:
 //
-// Retrieves the execution status, input and configuration snapshots, and failure details for a build.
+// Retrieves the running status, input and configuration snapshots, and failure information of a build.
 //
 // Description:
 //
@@ -16648,11 +18206,11 @@ func (client *Client) GetKnowledgeBaseBuildTaskInstance(request *GetKnowledgeBas
 
 // Summary:
 //
-// Retrieves the original artifact information and temporary download URL of a successful build.
+// Retrieves the original artifact information and temporary download URL for a successful build.
 //
 // Description:
 //
-// Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not included in the TGZ result of this API.
+// Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not part of the TGZ result returned by this API.
 //
 // @param request - GetKnowledgeBaseBuildTaskResultRequest
 //
@@ -16700,11 +18258,11 @@ func (client *Client) GetKnowledgeBaseBuildTaskResultWithOptions(request *GetKno
 
 // Summary:
 //
-// Retrieves the original artifact information and temporary download URL of a successful build.
+// Retrieves the original artifact information and temporary download URL for a successful build.
 //
 // Description:
 //
-// Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not included in the TGZ result of this API.
+// Retrieves the temporary download link for the original artifact package of a successful build instance. The model YAML is obtained through the knowledge object API and is not part of the TGZ result returned by this API.
 //
 // @param request - GetKnowledgeBaseBuildTaskResultRequest
 //
@@ -16726,7 +18284,7 @@ func (client *Client) GetKnowledgeBaseBuildTaskResult(request *GetKnowledgeBaseB
 //
 // Description:
 //
-// Retrieves a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+// Retrieves a knowledge object. The tenant and caller identity are determined by the POP authentication context.
 //
 // @param request - GetKnowledgeObjectRequest
 //
@@ -16782,7 +18340,7 @@ func (client *Client) GetKnowledgeObjectWithOptions(request *GetKnowledgeObjectR
 //
 // Description:
 //
-// Retrieves a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+// Retrieves a knowledge object. The tenant and caller identity are determined by the POP authentication context.
 //
 // @param request - GetKnowledgeObjectRequest
 //
@@ -16890,7 +18448,7 @@ func (client *Client) GetKnowledgePoint(request *GetKnowledgePointRequest) (_res
 //
 // Description:
 //
-// Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
 //
 // @param request - GetKnowledgeSourceRequest
 //
@@ -16942,7 +18500,7 @@ func (client *Client) GetKnowledgeSourceWithOptions(request *GetKnowledgeSourceR
 //
 // Description:
 //
-// Manages knowledge sources for a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
 //
 // @param request - GetKnowledgeSourceRequest
 //
@@ -17426,11 +18984,11 @@ func (client *Client) GetNode(request *GetNodeRequest) (_result *GetNodeResponse
 
 // Summary:
 //
-// Gets the details of a parameter by its ID.
+// Retrieves the details of a parameter by ID.
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition or later.
+// DataWorks Professional Edition or higher is required.
 //
 // @param request - GetParameterRequest
 //
@@ -17474,11 +19032,11 @@ func (client *Client) GetParameterWithOptions(request *GetParameterRequest, runt
 
 // Summary:
 //
-// Gets the details of a parameter by its ID.
+// Retrieves the details of a parameter by ID.
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition or later.
+// DataWorks Professional Edition or higher is required.
 //
 // @param request - GetParameterRequest
 //
@@ -17722,9 +19280,19 @@ func (client *Client) GetProcessDefinition(request *GetProcessDefinitionRequest)
 //
 // Description:
 //
-// ## Request
+// ## Request description
 //
-// This API is used to monitor and manage the status of an approval process. By providing the approval process instance ID, you can query for related information, such as the approval process definition, current approval nodes, and the tasks on each node.
+// By providing the approval process instance ID, you can query all related information about the instance, such as the approval process definition, approval nodes in the current state, and details of approval tasks on each node. This API operation is primarily used to monitor and manage the status of approval processes.
+//
+// ## Before you begin
+//
+// Before calling this API operation, you must activate DataWorks and have the permissions to view the target approval ticket. If the approval ticket involves a workspace, make sure that the calling account has been added to the corresponding workspace.
+//
+// You can obtain the `ProcessInstanceId` required for this API operation from the following sources:
+//
+// - After submitting a resource permission application, you can obtain the approval process instance ID from `Data[]` in the response of [ApplyResourceAccessPermission](https://api.aliyun.com/document/dataworks-public/2024-05-18/ApplyResourceAccessPermission).
+//
+// - When querying existing approval tickets, you can use [ListMyApplications](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyApplications), [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals), or [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) and extract `Data.Data[].ProcessInstanceId` from the list items. When querying the list, you must pass in `DefSchema` and `ResourceType`.
 //
 // @param request - GetProcessInstanceRequest
 //
@@ -17772,9 +19340,19 @@ func (client *Client) GetProcessInstanceWithOptions(request *GetProcessInstanceR
 //
 // Description:
 //
-// ## Request
+// ## Request description
 //
-// This API is used to monitor and manage the status of an approval process. By providing the approval process instance ID, you can query for related information, such as the approval process definition, current approval nodes, and the tasks on each node.
+// By providing the approval process instance ID, you can query all related information about the instance, such as the approval process definition, approval nodes in the current state, and details of approval tasks on each node. This API operation is primarily used to monitor and manage the status of approval processes.
+//
+// ## Before you begin
+//
+// Before calling this API operation, you must activate DataWorks and have the permissions to view the target approval ticket. If the approval ticket involves a workspace, make sure that the calling account has been added to the corresponding workspace.
+//
+// You can obtain the `ProcessInstanceId` required for this API operation from the following sources:
+//
+// - After submitting a resource permission application, you can obtain the approval process instance ID from `Data[]` in the response of [ApplyResourceAccessPermission](https://api.aliyun.com/document/dataworks-public/2024-05-18/ApplyResourceAccessPermission).
+//
+// - When querying existing approval tickets, you can use [ListMyApplications](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyApplications), [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals), or [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) and extract `Data.Data[].ProcessInstanceId` from the list items. When querying the list, you must pass in `DefSchema` and `ResourceType`.
 //
 // @param request - GetProcessInstanceRequest
 //
@@ -17796,7 +19374,7 @@ func (client *Client) GetProcessInstance(request *GetProcessInstanceRequest) (_r
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - GetProjectRequest
 //
@@ -17840,7 +19418,7 @@ func (client *Client) GetProjectWithOptions(request *GetProjectRequest, runtime 
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - GetProjectRequest
 //
@@ -17862,7 +19440,7 @@ func (client *Client) GetProject(request *GetProjectRequest) (_result *GetProjec
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetProjectMemberRequest
 //
@@ -17914,7 +19492,7 @@ func (client *Client) GetProjectMemberWithOptions(request *GetProjectMemberReque
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetProjectMemberRequest
 //
@@ -18006,7 +19584,85 @@ func (client *Client) GetProjectRole(request *GetProjectRoleRequest) (_result *G
 
 // Summary:
 //
-// # Query the result of an asynchronous rerun workflow instance
+// Queries the reference file and its upload status.
+//
+// Description:
+//
+// Queries the metadata and upload status of a reference file. If the file content exists, returns a temporary HTTPS download URL valid for 5 minutes.
+//
+// @param request - GetReferenceFileRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetReferenceFileResponse
+func (client *Client) GetReferenceFileWithOptions(request *GetReferenceFileRequest, runtime *dara.RuntimeOptions) (_result *GetReferenceFileResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileName) {
+		query["FileName"] = request.FileName
+	}
+
+	if !dara.IsNil(request.ObjectId) {
+		query["ObjectId"] = request.ObjectId
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetReferenceFile"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetReferenceFileResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the reference file and its upload status.
+//
+// Description:
+//
+// Queries the metadata and upload status of a reference file. If the file content exists, returns a temporary HTTPS download URL valid for 5 minutes.
+//
+// @param request - GetReferenceFileRequest
+//
+// @return GetReferenceFileResponse
+func (client *Client) GetReferenceFile(request *GetReferenceFileRequest) (_result *GetReferenceFileResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetReferenceFileResponse{}
+	_body, _err := client.GetReferenceFileWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the result of an asynchronous workflow instance rerun operation.
 //
 // @param request - GetRerunWorkflowInstancesResultRequest
 //
@@ -18050,7 +19706,7 @@ func (client *Client) GetRerunWorkflowInstancesResultWithOptions(request *GetRer
 
 // Summary:
 //
-// # Query the result of an asynchronous rerun workflow instance
+// Queries the result of an asynchronous workflow instance rerun operation.
 //
 // @param request - GetRerunWorkflowInstancesResultRequest
 //
@@ -18420,19 +20076,19 @@ func (client *Client) GetSecurityStrategy(request *GetSecurityStrategyRequest) (
 //
 // ## Scenarios
 //
-// Queries the detailed status and runtime information of a semantic job run on the executor side. This is used to poll execution progress or troubleshoot run failures.
+// Queries the detailed status and runtime information of a specific semantic job run on the executor side to poll the execution progress or troubleshoot run failures.
 //
-// ## Procedure
+// ## Call procedure
 //
 // 1. Call `RunSemanticJob` or `ListSemanticJobRuns` to obtain the `ExecutorJobId`.
 //
 // 2. Use the `ProjectId` returned by the job definition as the `ProjectId` for this operation.
 //
-// 3. Determine the current status based on the executor details in `Data`. If the job is still running, continue polling this operation.
+// 3. Determine the current status based on the executor details in `Data`. If the job is still running, you can continue to poll this operation.
 //
 // ## Related operations
 //
-// To retrieve logs, call `GetSemanticJobLog`. To stop a run, call `KillSemanticJob`.
+// Call `GetSemanticJobLog` to retrieve logs. Call `KillSemanticJob` to stop the run.
 //
 // @param request - GetSemanticJobDetailRequest
 //
@@ -18486,19 +20142,19 @@ func (client *Client) GetSemanticJobDetailWithOptions(request *GetSemanticJobDet
 //
 // ## Scenarios
 //
-// Queries the detailed status and runtime information of a semantic job run on the executor side. This is used to poll execution progress or troubleshoot run failures.
+// Queries the detailed status and runtime information of a specific semantic job run on the executor side to poll the execution progress or troubleshoot run failures.
 //
-// ## Procedure
+// ## Call procedure
 //
 // 1. Call `RunSemanticJob` or `ListSemanticJobRuns` to obtain the `ExecutorJobId`.
 //
 // 2. Use the `ProjectId` returned by the job definition as the `ProjectId` for this operation.
 //
-// 3. Determine the current status based on the executor details in `Data`. If the job is still running, continue polling this operation.
+// 3. Determine the current status based on the executor details in `Data`. If the job is still running, you can continue to poll this operation.
 //
 // ## Related operations
 //
-// To retrieve logs, call `GetSemanticJobLog`. To stop a run, call `KillSemanticJob`.
+// Call `GetSemanticJobLog` to retrieve logs. Call `KillSemanticJob` to stop the run.
 //
 // @param request - GetSemanticJobDetailRequest
 //
@@ -18622,7 +20278,7 @@ func (client *Client) GetSemanticJobLog(request *GetSemanticJobLogRequest) (_res
 //
 // Description:
 //
-// Queries the basic information, running status, image, network, dataset, and credential configurations of a specified personal development environment (ServerIDE) instance.
+// Queries the basic information, running status, image, network, datasets, and credential configurations of a specified personal development environment (ServerIDE) instance.
 //
 // @param request - GetServerIdeInstanceRequest
 //
@@ -18670,7 +20326,7 @@ func (client *Client) GetServerIdeInstanceWithOptions(request *GetServerIdeInsta
 //
 // Description:
 //
-// Queries the basic information, running status, image, network, dataset, and credential configurations of a specified personal development environment (ServerIDE) instance.
+// Queries the basic information, running status, image, network, datasets, and credential configurations of a specified personal development environment (ServerIDE) instance.
 //
 // @param request - GetServerIdeInstanceRequest
 //
@@ -18688,17 +20344,17 @@ func (client *Client) GetServerIdeInstance(request *GetServerIdeInstanceRequest)
 
 // Summary:
 //
-// Retrieves the details of a specified Skill by name, including the body of the SKILL.md file and the bundle\\"s download link.
+// Retrieves the details of a single skill by name, including the SKILL.md body and the bundle download URL.
 //
 // Description:
 //
-// ## Overview
+// ## Request description
 //
-// - **request parameters**: The name of the target Skill.
+// - **Request parameters**: The name of the skill to retrieve is required.
 //
-// - **response parameters**: The details of the Skill, including its name, description, creator ID, modifier ID, visibility level, visibility scope, the body of the SKILL.md file, a temporary download link for bundle.zip (which requires no authentication and will expire), the creation time, and the last modified time.
+// - **Response parameters**: Returns the details of the skill, including the name, description, creator ID, last modifier ID, visibility level and scope, SKILL.md body, temporary download URL for bundle.zip (no additional authentication is required, but the URL has an expiration time), creation time, and last modification time.
 //
-// - **Note**: The `BundleUrl` is a temporary download link. Once the link expires, you must call this operation again to get a new one.
+// - **Precautions**: BundleUrl is a temporary download URL. If the URL expires, you must call this operation again to obtain a new URL.
 //
 // @param request - GetSkillRequest
 //
@@ -18742,17 +20398,17 @@ func (client *Client) GetSkillWithOptions(request *GetSkillRequest, runtime *dar
 
 // Summary:
 //
-// Retrieves the details of a specified Skill by name, including the body of the SKILL.md file and the bundle\\"s download link.
+// Retrieves the details of a single skill by name, including the SKILL.md body and the bundle download URL.
 //
 // Description:
 //
-// ## Overview
+// ## Request description
 //
-// - **request parameters**: The name of the target Skill.
+// - **Request parameters**: The name of the skill to retrieve is required.
 //
-// - **response parameters**: The details of the Skill, including its name, description, creator ID, modifier ID, visibility level, visibility scope, the body of the SKILL.md file, a temporary download link for bundle.zip (which requires no authentication and will expire), the creation time, and the last modified time.
+// - **Response parameters**: Returns the details of the skill, including the name, description, creator ID, last modifier ID, visibility level and scope, SKILL.md body, temporary download URL for bundle.zip (no additional authentication is required, but the URL has an expiration time), creation time, and last modification time.
 //
-// - **Note**: The `BundleUrl` is a temporary download link. Once the link expires, you must call this operation again to get a new one.
+// - **Precautions**: BundleUrl is a temporary download URL. If the URL expires, you must call this operation again to obtain a new URL.
 //
 // @param request - GetSkillRequest
 //
@@ -18898,11 +20554,11 @@ func (client *Client) GetTable(request *GetTableRequest) (_result *GetTableRespo
 
 // Summary:
 //
-// Queries the information about a task.
+// Retrieves the details of a specified task.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - GetTaskRequest
 //
@@ -18942,11 +20598,11 @@ func (client *Client) GetTaskWithOptions(request *GetTaskRequest, runtime *dara.
 
 // Summary:
 //
-// Queries the information about a task.
+// Retrieves the details of a specified task.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - GetTaskRequest
 //
@@ -18968,7 +20624,7 @@ func (client *Client) GetTask(request *GetTaskRequest) (_result *GetTaskResponse
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - GetTaskInstanceRequest
 //
@@ -19012,7 +20668,7 @@ func (client *Client) GetTaskInstanceWithOptions(request *GetTaskInstanceRequest
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - GetTaskInstanceRequest
 //
@@ -19030,11 +20686,11 @@ func (client *Client) GetTaskInstance(request *GetTaskInstanceRequest) (_result 
 
 // Summary:
 //
-// Queries the run log generated during a specific run of an instance.
+// Retrieves the runtime log of a specific run for a specified task instance.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// This operation requires DataWorks Basic Edition or higher.
 //
 // @param request - GetTaskInstanceLogRequest
 //
@@ -19074,11 +20730,11 @@ func (client *Client) GetTaskInstanceLogWithOptions(request *GetTaskInstanceLogR
 
 // Summary:
 //
-// Queries the run log generated during a specific run of an instance.
+// Retrieves the runtime log of a specific run for a specified task instance.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// This operation requires DataWorks Basic Edition or higher.
 //
 // @param request - GetTaskInstanceLogRequest
 //
@@ -19096,11 +20752,11 @@ func (client *Client) GetTaskInstanceLog(request *GetTaskInstanceLogRequest) (_r
 
 // Summary:
 //
-// Queries the result of asynchronously creating a workflow instance.
+// Queries the result of an asynchronous task update.
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param request - GetUpdateTaskResultRequest
 //
@@ -19144,11 +20800,11 @@ func (client *Client) GetUpdateTaskResultWithOptions(request *GetUpdateTaskResul
 
 // Summary:
 //
-// Queries the result of asynchronously creating a workflow instance.
+// Queries the result of an asynchronous task update.
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param request - GetUpdateTaskResultRequest
 //
@@ -19170,7 +20826,7 @@ func (client *Client) GetUpdateTaskResult(request *GetUpdateTaskResultRequest) (
 //
 // Description:
 //
-// DataWorks Basic Edition or higher is required to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetWorkflowRequest
 //
@@ -19214,7 +20870,7 @@ func (client *Client) GetWorkflowWithOptions(request *GetWorkflowRequest, runtim
 //
 // Description:
 //
-// DataWorks Basic Edition or higher is required to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - GetWorkflowRequest
 //
@@ -19290,11 +20946,11 @@ func (client *Client) GetWorkflowDefinition(request *GetWorkflowDefinitionReques
 
 // Summary:
 //
-// Queries the information about a workflow instance.
+// Retrieves the details of a specified workflow instance.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// This feature requires DataWorks Basic Edition or higher. Before calling this operation, call ListWorkflowInstances with ProjectId and BizDate to obtain the workflow instance ID. You can query ProjectId by calling ListProjects.
 //
 // @param request - GetWorkflowInstanceRequest
 //
@@ -19334,11 +20990,11 @@ func (client *Client) GetWorkflowInstanceWithOptions(request *GetWorkflowInstanc
 
 // Summary:
 //
-// Queries the information about a workflow instance.
+// Retrieves the details of a specified workflow instance.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// This feature requires DataWorks Basic Edition or higher. Before calling this operation, call ListWorkflowInstances with ProjectId and BizDate to obtain the workflow instance ID. You can query ProjectId by calling ListProjects.
 //
 // @param request - GetWorkflowInstanceRequest
 //
@@ -19356,7 +21012,7 @@ func (client *Client) GetWorkflowInstance(request *GetWorkflowInstanceRequest) (
 
 // Summary:
 //
-// Grants a specified user retrieval access to a knowledge base.
+// Grants knowledge base retrieval permissions to a specified user.
 //
 // Description:
 //
@@ -19412,7 +21068,7 @@ func (client *Client) GrantKnowledgeBaseRetrievalWithOptions(request *GrantKnowl
 
 // Summary:
 //
-// Grants a specified user retrieval access to a knowledge base.
+// Grants knowledge base retrieval permissions to a specified user.
 //
 // Description:
 //
@@ -19434,11 +21090,11 @@ func (client *Client) GrantKnowledgeBaseRetrieval(request *GrantKnowledgeBaseRet
 
 // Summary:
 //
-// Assigns roles to members in a workspace.
+// Grants workspace roles to a workspace member.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param tmpReq - GrantMemberProjectRolesRequest
 //
@@ -19496,11 +21152,11 @@ func (client *Client) GrantMemberProjectRolesWithOptions(tmpReq *GrantMemberProj
 
 // Summary:
 //
-// Assigns roles to members in a workspace.
+// Grants workspace roles to a workspace member.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - GrantMemberProjectRolesRequest
 //
@@ -19522,9 +21178,51 @@ func (client *Client) GrantMemberProjectRoles(request *GrantMemberProjectRolesRe
 //
 // Description:
 //
-// 1. This feature requires DataWorks Basic Edition or a higher edition.
+// 1. You must purchase DataWorks Basic Edition or higher to use this feature.
 //
-// 2. You must be assigned one of the following roles in the DataWorks project: Tenant Owner, Space Administrator, Project Owner, or O&amp;M.
+// 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+//
+// ## Java SDK file upload example
+//
+// Pass the `client` initialized for the target region. Before you call the operation, replace `0L` in the example with the ID of the DataWorks workspace where you want to import the certificate, and update the local certificate file path `ca.crt` as needed. This method does not require an OSS bucket or a public download URL.
+//
+// ```java
+//
+// import com.aliyun.dataworks_public20240518.Client;
+//
+// import com.aliyun.dataworks_public20240518.models.ImportCertificateAdvanceRequest;
+//
+// import com.aliyun.teautil.models.RuntimeOptions;
+//
+// import java.io.InputStream;
+//
+// import java.nio.file.Files;
+//
+// import java.nio.file.Paths;
+//
+// public final class ImportCertificateExample {
+//
+//	public static void importLocalCertificate(Client client) throws Exception {
+//
+//	    try (InputStream file = Files.newInputStream(Paths.get("ca.crt"))) {
+//
+//	        ImportCertificateAdvanceRequest request = new ImportCertificateAdvanceRequest()
+//
+//	            .setProjectId(0L) // Replace with your DataWorks workspace ID
+//
+//	            .setName("ca.crt")
+//
+//	            .setCertificateFileObject(file);
+//
+//	        client.importCertificateAdvance(request, new RuntimeOptions());
+//
+//	    }
+//
+//	}
+//
+// }
+//
+// ```
 //
 // @param request - ImportCertificateRequest
 //
@@ -19584,9 +21282,51 @@ func (client *Client) ImportCertificateWithOptions(request *ImportCertificateReq
 //
 // Description:
 //
-// 1. This feature requires DataWorks Basic Edition or a higher edition.
+// 1. You must purchase DataWorks Basic Edition or higher to use this feature.
 //
-// 2. You must be assigned one of the following roles in the DataWorks project: Tenant Owner, Space Administrator, Project Owner, or O&amp;M.
+// 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, project owner, or O&M engineer.
+//
+// ## Java SDK file upload example
+//
+// Pass the `client` initialized for the target region. Before you call the operation, replace `0L` in the example with the ID of the DataWorks workspace where you want to import the certificate, and update the local certificate file path `ca.crt` as needed. This method does not require an OSS bucket or a public download URL.
+//
+// ```java
+//
+// import com.aliyun.dataworks_public20240518.Client;
+//
+// import com.aliyun.dataworks_public20240518.models.ImportCertificateAdvanceRequest;
+//
+// import com.aliyun.teautil.models.RuntimeOptions;
+//
+// import java.io.InputStream;
+//
+// import java.nio.file.Files;
+//
+// import java.nio.file.Paths;
+//
+// public final class ImportCertificateExample {
+//
+//	public static void importLocalCertificate(Client client) throws Exception {
+//
+//	    try (InputStream file = Files.newInputStream(Paths.get("ca.crt"))) {
+//
+//	        ImportCertificateAdvanceRequest request = new ImportCertificateAdvanceRequest()
+//
+//	            .setProjectId(0L) // Replace with your DataWorks workspace ID
+//
+//	            .setName("ca.crt")
+//
+//	            .setCertificateFileObject(file);
+//
+//	        client.importCertificateAdvance(request, new RuntimeOptions());
+//
+//	    }
+//
+//	}
+//
+// }
+//
+// ```
 //
 // @param request - ImportCertificateRequest
 //
@@ -19685,7 +21425,7 @@ func (client *Client) ImportCertificateAdvance(request *ImportCertificateAdvance
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -19693,7 +21433,7 @@ func (client *Client) ImportCertificateAdvance(request *ImportCertificateAdvance
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -19894,6 +21634,80 @@ func (client *Client) KillSemanticJob(request *KillSemanticJobRequest) (_result 
 	runtime := &dara.RuntimeOptions{}
 	_result = &KillSemanticJobResponse{}
 	_body, _err := client.KillSemanticJobWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+//
+// Description:
+//
+// Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+//
+// @param request - ListAgentModelsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentModelsResponse
+func (client *Client) ListAgentModelsWithOptions(request *ListAgentModelsRequest, runtime *dara.RuntimeOptions) (_result *ListAgentModelsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		body["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		body["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentModels"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentModelsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the agent models available to the current caller in the specified region and the reasoning effort levels each model supports.
+//
+// Description:
+//
+// Returns the available models, platform-recommended default model, governance default Fast flag, and thinking capabilities for the current caller, tenant, and region. Uses NextToken to retrieve subsequent pages. Omits NextToken when there are no more pages.
+//
+// @param request - ListAgentModelsRequest
+//
+// @return ListAgentModelsResponse
+func (client *Client) ListAgentModels(request *ListAgentModelsRequest) (_result *ListAgentModelsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListAgentModelsResponse{}
+	_body, _err := client.ListAgentModelsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -20191,7 +22005,7 @@ func (client *Client) ListAgents(request *ListAgentsRequest) (_result *ListAgent
 
 // Summary:
 //
-// Queries a list of custom monitoring alert rules.
+// Retrieves a paginated list of custom monitoring alert rules.
 //
 // @param tmpReq - ListAlertRulesRequest
 //
@@ -20269,7 +22083,7 @@ func (client *Client) ListAlertRulesWithOptions(tmpReq *ListAlertRulesRequest, r
 
 // Summary:
 //
-// Queries a list of custom monitoring alert rules.
+// Retrieves a paginated list of custom monitoring alert rules.
 //
 // @param request - ListAlertRulesRequest
 //
@@ -20288,6 +22102,12 @@ func (client *Client) ListAlertRules(request *ListAlertRulesRequest) (_result *L
 // Summary:
 //
 // Queries a list of workflows.
+//
+// Description:
+//
+// ## Prerequisites and common errors
+//
+// - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
 //
 // @param request - ListBusinessRequest
 //
@@ -20349,6 +22169,12 @@ func (client *Client) ListBusinessWithOptions(request *ListBusinessRequest, runt
 //
 // Queries a list of workflows.
 //
+// Description:
+//
+// ## Prerequisites and common errors
+//
+// - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the calling account lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+//
 // @param request - ListBusinessRequest
 //
 // @return ListBusinessResponse
@@ -20369,7 +22195,7 @@ func (client *Client) ListBusiness(request *ListBusinessRequest) (_result *ListB
 //
 // Description:
 //
-// DataWorks Enterprise Edition is required.
+// DataWorks Enterprise Edition is required. Before calling this operation, you must create a scheduling calendar by calling CreateCalendar, or query existing calendars and obtain the calendar ID by calling ListCalendars.
 //
 // @param request - ListCalendarVersionsRequest
 //
@@ -20425,7 +22251,7 @@ func (client *Client) ListCalendarVersionsWithOptions(request *ListCalendarVersi
 //
 // Description:
 //
-// DataWorks Enterprise Edition is required.
+// DataWorks Enterprise Edition is required. Before calling this operation, you must create a scheduling calendar by calling CreateCalendar, or query existing calendars and obtain the calendar ID by calling ListCalendars.
 //
 // @param request - ListCalendarVersionsRequest
 //
@@ -20443,7 +22269,7 @@ func (client *Client) ListCalendarVersions(request *ListCalendarVersionsRequest)
 
 // Summary:
 //
-// Queries a list of scheduling calendars.
+// Retrieves a list of scheduling calendars.
 //
 // Description:
 //
@@ -20511,7 +22337,7 @@ func (client *Client) ListCalendarsWithOptions(request *ListCalendarsRequest, ru
 
 // Summary:
 //
-// Queries a list of scheduling calendars.
+// Retrieves a list of scheduling calendars.
 //
 // Description:
 //
@@ -20675,7 +22501,7 @@ func (client *Client) ListCertificates(request *ListCertificatesRequest) (_resul
 
 // Summary:
 //
-// Performs a paging query of code reviews.
+// Lists code reviews with pagination.
 //
 // @param request - ListCodeReviewsRequest
 //
@@ -20739,7 +22565,7 @@ func (client *Client) ListCodeReviewsWithOptions(request *ListCodeReviewsRequest
 
 // Summary:
 //
-// Performs a paging query of code reviews.
+// Lists code reviews with pagination.
 //
 // @param request - ListCodeReviewsRequest
 //
@@ -21328,6 +23154,298 @@ func (client *Client) ListCrawlers(request *ListCrawlersRequest) (_result *ListC
 
 // Summary:
 //
+// Queries cross-cloud deployment candidates.
+//
+// @param request - ListCrossCloudDeploymentCandidatesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCrossCloudDeploymentCandidatesResponse
+func (client *Client) ListCrossCloudDeploymentCandidatesWithOptions(request *ListCrossCloudDeploymentCandidatesRequest, runtime *dara.RuntimeOptions) (_result *ListCrossCloudDeploymentCandidatesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DeploymentEnvironmentId) {
+		body["DeploymentEnvironmentId"] = request.DeploymentEnvironmentId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		body["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCrossCloudDeploymentCandidates"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCrossCloudDeploymentCandidatesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries cross-cloud deployment candidates.
+//
+// @param request - ListCrossCloudDeploymentCandidatesRequest
+//
+// @return ListCrossCloudDeploymentCandidatesResponse
+func (client *Client) ListCrossCloudDeploymentCandidates(request *ListCrossCloudDeploymentCandidatesRequest) (_result *ListCrossCloudDeploymentCandidatesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListCrossCloudDeploymentCandidatesResponse{}
+	_body, _err := client.ListCrossCloudDeploymentCandidatesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries cross-cloud deployment environments.
+//
+// @param request - ListCrossCloudDeploymentEnvironmentsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCrossCloudDeploymentEnvironmentsResponse
+func (client *Client) ListCrossCloudDeploymentEnvironmentsWithOptions(request *ListCrossCloudDeploymentEnvironmentsRequest, runtime *dara.RuntimeOptions) (_result *ListCrossCloudDeploymentEnvironmentsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		body["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCrossCloudDeploymentEnvironments"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCrossCloudDeploymentEnvironmentsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries cross-cloud deployment environments.
+//
+// @param request - ListCrossCloudDeploymentEnvironmentsRequest
+//
+// @return ListCrossCloudDeploymentEnvironmentsResponse
+func (client *Client) ListCrossCloudDeploymentEnvironments(request *ListCrossCloudDeploymentEnvironmentsRequest) (_result *ListCrossCloudDeploymentEnvironmentsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListCrossCloudDeploymentEnvironmentsResponse{}
+	_body, _err := client.ListCrossCloudDeploymentEnvironmentsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the deployment items of a cross-cloud export pipeline.
+//
+// @param request - ListCrossCloudExportPipelineRunItemsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCrossCloudExportPipelineRunItemsResponse
+func (client *Client) ListCrossCloudExportPipelineRunItemsWithOptions(request *ListCrossCloudExportPipelineRunItemsRequest, runtime *dara.RuntimeOptions) (_result *ListCrossCloudExportPipelineRunItemsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ExportPipelineRunId) {
+		body["ExportPipelineRunId"] = request.ExportPipelineRunId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		body["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCrossCloudExportPipelineRunItems"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCrossCloudExportPipelineRunItemsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the deployment items of a cross-cloud export pipeline.
+//
+// @param request - ListCrossCloudExportPipelineRunItemsRequest
+//
+// @return ListCrossCloudExportPipelineRunItemsResponse
+func (client *Client) ListCrossCloudExportPipelineRunItems(request *ListCrossCloudExportPipelineRunItemsRequest) (_result *ListCrossCloudExportPipelineRunItemsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListCrossCloudExportPipelineRunItemsResponse{}
+	_body, _err := client.ListCrossCloudExportPipelineRunItemsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the release items of a cross-cloud import pipeline.
+//
+// @param request - ListCrossCloudImportPipelineRunItemsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCrossCloudImportPipelineRunItemsResponse
+func (client *Client) ListCrossCloudImportPipelineRunItemsWithOptions(request *ListCrossCloudImportPipelineRunItemsRequest, runtime *dara.RuntimeOptions) (_result *ListCrossCloudImportPipelineRunItemsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ImportPipelineRunId) {
+		body["ImportPipelineRunId"] = request.ImportPipelineRunId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		body["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCrossCloudImportPipelineRunItems"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCrossCloudImportPipelineRunItemsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the release items of a cross-cloud import pipeline.
+//
+// @param request - ListCrossCloudImportPipelineRunItemsRequest
+//
+// @return ListCrossCloudImportPipelineRunItemsResponse
+func (client *Client) ListCrossCloudImportPipelineRunItems(request *ListCrossCloudImportPipelineRunItemsRequest) (_result *ListCrossCloudImportPipelineRunItemsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListCrossCloudImportPipelineRunItemsResponse{}
+	_body, _err := client.ListCrossCloudImportPipelineRunItemsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries candidate objects for cross-workspace deployment.
 //
 // @param request - ListCrossProjectDeploymentCandidatesRequest
@@ -21500,7 +23618,7 @@ func (client *Client) ListCrossProjectDeploymentEnvironments(request *ListCrossP
 
 // Summary:
 //
-// Queries the deployment items of a cross-workspace deployment pipeline.
+// Lists deployment items in a cross-workspace deployment pipeline.
 //
 // @param request - ListCrossProjectPipelineRunItemsRequest
 //
@@ -21556,7 +23674,7 @@ func (client *Client) ListCrossProjectPipelineRunItemsWithOptions(request *ListC
 
 // Summary:
 //
-// Queries the deployment items of a cross-workspace deployment pipeline.
+// Lists deployment items in a cross-workspace deployment pipeline.
 //
 // @param request - ListCrossProjectPipelineRunItemsRequest
 //
@@ -21574,7 +23692,7 @@ func (client *Client) ListCrossProjectPipelineRunItems(request *ListCrossProject
 
 // Summary:
 //
-// Queries the list of cross-workspace publish flows.
+// Queries cross-workspace publishing flows.
 //
 // @param request - ListCrossProjectPipelineRunsRequest
 //
@@ -21658,7 +23776,7 @@ func (client *Client) ListCrossProjectPipelineRunsWithOptions(request *ListCross
 
 // Summary:
 //
-// Queries the list of cross-workspace publish flows.
+// Queries cross-workspace publishing flows.
 //
 // @param request - ListCrossProjectPipelineRunsRequest
 //
@@ -21864,7 +23982,7 @@ func (client *Client) ListCustomAttributes(request *ListCustomAttributesRequest)
 
 // Summary:
 //
-// Views alert rules configured for a synchronization task.
+// Queries the alert rules for data integration.
 //
 // Description:
 //
@@ -21908,7 +24026,7 @@ func (client *Client) ListDIAlarmRulesWithOptions(request *ListDIAlarmRulesReque
 
 // Summary:
 //
-// Views alert rules configured for a synchronization task.
+// Queries the alert rules for data integration.
 //
 // Description:
 //
@@ -21930,11 +24048,11 @@ func (client *Client) ListDIAlarmRules(request *ListDIAlarmRulesRequest) (_resul
 
 // Summary:
 //
-// Queries events for a synchronization task.
+// Retrieves data integration task events.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param request - ListDIJobEventsRequest
 //
@@ -21974,11 +24092,11 @@ func (client *Client) ListDIJobEventsWithOptions(request *ListDIJobEventsRequest
 
 // Summary:
 //
-// Queries events for a synchronization task.
+// Retrieves data integration task events.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param request - ListDIJobEventsRequest
 //
@@ -21996,11 +24114,11 @@ func (client *Client) ListDIJobEvents(request *ListDIJobEventsRequest) (_result 
 
 // Summary:
 //
-// Queries metrics for a synchronization task.
+// Retrieves the metrics of a data integration task.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// DataWorks Basic Edition or higher is required.
 //
 // @param tmpReq - ListDIJobMetricsRequest
 //
@@ -22046,11 +24164,11 @@ func (client *Client) ListDIJobMetricsWithOptions(tmpReq *ListDIJobMetricsReques
 
 // Summary:
 //
-// Queries metrics for a synchronization task.
+// Retrieves the metrics of a data integration task.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - ListDIJobMetricsRequest
 //
@@ -22068,11 +24186,11 @@ func (client *Client) ListDIJobMetrics(request *ListDIJobMetricsRequest) (_resul
 
 // Summary:
 //
-// Queries the running information about a synchronization task.
+// Retrieves runtime information for data integration tasks.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDIJobRunDetailsRequest
 //
@@ -22112,11 +24230,11 @@ func (client *Client) ListDIJobRunDetailsWithOptions(request *ListDIJobRunDetail
 
 // Summary:
 //
-// Queries the running information about a synchronization task.
+// Retrieves runtime information for data integration tasks.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDIJobRunDetailsRequest
 //
@@ -22134,11 +24252,11 @@ func (client *Client) ListDIJobRunDetails(request *ListDIJobRunDetailsRequest) (
 
 // Summary:
 //
-// Queries synchronization tasks in the new version of Data Integration, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
+// Queries a list of new-version data integration tasks, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// To use this API, you must purchase DataWorks Basic Edition or a higher edition.
 //
 // @param request - ListDIJobsRequest
 //
@@ -22178,11 +24296,11 @@ func (client *Client) ListDIJobsWithOptions(request *ListDIJobsRequest, runtime 
 
 // Summary:
 //
-// Queries synchronization tasks in the new version of Data Integration, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
+// Queries a list of new-version data integration tasks, including full-database real-time synchronization tasks, full-database batch synchronization tasks, and single-table real-time synchronization tasks.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// To use this API, you must purchase DataWorks Basic Edition or a higher edition.
 //
 // @param request - ListDIJobsRequest
 //
@@ -22200,11 +24318,11 @@ func (client *Client) ListDIJobs(request *ListDIJobsRequest) (_result *ListDIJob
 
 // Summary:
 //
-// Queries a list of tags.
+// Queries the list of tags.
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition or higher to use this operation.
+// Requires DataWorks Enterprise Edition or later.
 //
 // @param request - ListDataAssetTagsRequest
 //
@@ -22244,11 +24362,11 @@ func (client *Client) ListDataAssetTagsWithOptions(request *ListDataAssetTagsReq
 
 // Summary:
 //
-// Queries a list of tags.
+// Queries the list of tags.
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition or higher to use this operation.
+// Requires DataWorks Enterprise Edition or later.
 //
 // @param request - ListDataAssetTagsRequest
 //
@@ -22266,7 +24384,7 @@ func (client *Client) ListDataAssetTags(request *ListDataAssetTagsRequest) (_res
 
 // Summary:
 //
-// Performs a paging query on DataWorks data assets associated with tags.
+// Lists DataWorks data assets associated with tags, with pagination.
 //
 // Description:
 //
@@ -22320,7 +24438,7 @@ func (client *Client) ListDataAssetsWithOptions(tmpReq *ListDataAssetsRequest, r
 
 // Summary:
 //
-// Performs a paging query on DataWorks data assets associated with tags.
+// Lists DataWorks data assets associated with tags, with pagination.
 //
 // Description:
 //
@@ -22342,11 +24460,11 @@ func (client *Client) ListDataAssets(request *ListDataAssetsRequest) (_result *L
 
 // Summary:
 //
-// Queries the list of data quality alert rules in a project.
+// Queries the data quality alert rules in a specified workspace.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - ListDataQualityAlertRulesRequest
 //
@@ -22406,11 +24524,11 @@ func (client *Client) ListDataQualityAlertRulesWithOptions(request *ListDataQual
 
 // Summary:
 //
-// Queries the list of data quality alert rules in a project.
+// Queries the data quality alert rules in a specified workspace.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - ListDataQualityAlertRulesRequest
 //
@@ -22783,11 +24901,11 @@ func (client *Client) ListDataQualityRules(request *ListDataQualityRulesRequest)
 
 // Summary:
 //
-// Queries the data quality scan run records of a specified project.
+// Lists data quality scan runs for the specified project.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// This operation is available in DataWorks Basic Edition and higher editions.
 //
 // @param tmpReq - ListDataQualityScanRunsRequest
 //
@@ -22869,11 +24987,11 @@ func (client *Client) ListDataQualityScanRunsWithOptions(tmpReq *ListDataQuality
 
 // Summary:
 //
-// Queries the data quality scan run records of a specified project.
+// Lists data quality scan runs for the specified project.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// This operation is available in DataWorks Basic Edition and higher editions.
 //
 // @param request - ListDataQualityScanRunsRequest
 //
@@ -22891,11 +25009,11 @@ func (client *Client) ListDataQualityScanRuns(request *ListDataQualityScanRunsRe
 
 // Summary:
 //
-// Queries the list of data quality scan tasks in a project.
+// Queries the list of data quality check tasks in a specified project.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDataQualityScansRequest
 //
@@ -22959,11 +25077,11 @@ func (client *Client) ListDataQualityScansWithOptions(request *ListDataQualitySc
 
 // Summary:
 //
-// Queries the list of data quality scan tasks in a project.
+// Queries the list of data quality check tasks in a specified project.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDataQualityScansRequest
 //
@@ -22981,11 +25099,11 @@ func (client *Client) ListDataQualityScans(request *ListDataQualityScansRequest)
 
 // Summary:
 //
-// Queries the list of data quality rule templates in a specified project.
+// Queries the data quality rule templates in a specified workspace.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDataQualityTemplatesRequest
 //
@@ -23045,11 +25163,11 @@ func (client *Client) ListDataQualityTemplatesWithOptions(request *ListDataQuali
 
 // Summary:
 //
-// Queries the list of data quality rule templates in a specified project.
+// Queries the data quality rule templates in a specified workspace.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDataQualityTemplatesRequest
 //
@@ -23141,15 +25259,15 @@ func (client *Client) ListDataSourceSharedRules(request *ListDataSourceSharedRul
 
 // Summary:
 //
-// Retrieves a list of data sources that match the specified filter conditions.
+// Queries the data sources that match the specified business information.
 //
 // Description:
 //
 // 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
-// 2. To call this operation, you must have one of the following roles in DataWorks:
+// 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Workspace Administrator, Deploy, Develop, Visitor, Workspace Owner, O&amp;M, Model Designer, Security Administrator, Data Analyst, OpenPlatform Administrator, and Data Governance Administrator
+// - tenant owner, workspace administrator, deployer, developer, guest, project owner, operator, model designer, security administrator, data analyst, development platform administrator, or data governance administrator.
 //
 // @param tmpReq - ListDataSourcesRequest
 //
@@ -23195,15 +25313,15 @@ func (client *Client) ListDataSourcesWithOptions(tmpReq *ListDataSourcesRequest,
 
 // Summary:
 //
-// Retrieves a list of data sources that match the specified filter conditions.
+// Queries the data sources that match the specified business information.
 //
 // Description:
 //
 // 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
-// 2. To call this operation, you must have one of the following roles in DataWorks:
+// 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Workspace Administrator, Deploy, Develop, Visitor, Workspace Owner, O&amp;M, Model Designer, Security Administrator, Data Analyst, OpenPlatform Administrator, and Data Governance Administrator
+// - tenant owner, workspace administrator, deployer, developer, guest, project owner, operator, model designer, security administrator, data analyst, development platform administrator, or data governance administrator.
 //
 // @param request - ListDataSourcesRequest
 //
@@ -23595,6 +25713,12 @@ func (client *Client) ListDeploymentPackageFiles(request *ListDeploymentPackageF
 //
 // Queries a list of deployment packages.
 //
+// Description:
+//
+// ## Prerequisites and common errors
+//
+// - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+//
 // @param request - ListDeploymentPackagesRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -23675,6 +25799,12 @@ func (client *Client) ListDeploymentPackagesWithOptions(request *ListDeploymentP
 //
 // Queries a list of deployment packages.
 //
+// Description:
+//
+// ## Prerequisites and common errors
+//
+// - This operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke the operation lacks access permissions to the target workspace, the operation returns a 403 `Forbidden.Access` error (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+//
 // @param request - ListDeploymentPackagesRequest
 //
 // @return ListDeploymentPackagesResponse
@@ -23691,11 +25821,11 @@ func (client *Client) ListDeploymentPackages(request *ListDeploymentPackagesRequ
 
 // Summary:
 //
-// Retrieves a paginated list of downstream instances for a specified instance.
+// Retrieves a paginated list of downstream task instances for a specified task instance.
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDownstreamTaskInstancesRequest
 //
@@ -23735,11 +25865,11 @@ func (client *Client) ListDownstreamTaskInstancesWithOptions(request *ListDownst
 
 // Summary:
 //
-// Retrieves a paginated list of downstream instances for a specified instance.
+// Retrieves a paginated list of downstream task instances for a specified task instance.
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListDownstreamTaskInstancesRequest
 //
@@ -23757,11 +25887,11 @@ func (client *Client) ListDownstreamTaskInstances(request *ListDownstreamTaskIns
 
 // Summary:
 //
-// Retrieves a paginated list of downstream tasks for a specified task.
+// Retrieves a paginated list of downstream nodes for a specified node.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param request - ListDownstreamTasksRequest
 //
@@ -23801,11 +25931,11 @@ func (client *Client) ListDownstreamTasksWithOptions(request *ListDownstreamTask
 
 // Summary:
 //
-// Retrieves a paginated list of downstream tasks for a specified task.
+// Retrieves a paginated list of downstream nodes for a specified node.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// This operation requires DataWorks Basic Edition or a higher edition.
 //
 // @param request - ListDownstreamTasksRequest
 //
@@ -23889,7 +26019,13 @@ func (client *Client) ListEntitiesInMetaCollection(request *ListEntitiesInMetaCo
 
 // Summary:
 //
-// Queries the version list of a file.
+// Queries the versions of a file.
+//
+// Description:
+//
+// ## Prerequisites to invoke the operation and common errors
+//
+// - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
 //
 // @param request - ListFileVersionsRequest
 //
@@ -23949,7 +26085,13 @@ func (client *Client) ListFileVersionsWithOptions(request *ListFileVersionsReque
 
 // Summary:
 //
-// Queries the version list of a file.
+// Queries the versions of a file.
+//
+// Description:
+//
+// ## Prerequisites to invoke the operation and common errors
+//
+// - This API operation requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the invoking account lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` error (error code `9990010001`) with the error message `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
 //
 // @param request - ListFileVersionsRequest
 //
@@ -23967,7 +26109,7 @@ func (client *Client) ListFileVersions(request *ListFileVersionsRequest) (_resul
 
 // Summary:
 //
-// Queries a list of files by calling ListFiles.
+// Queries a list of files.
 //
 // @param request - ListFilesRequest
 //
@@ -24071,7 +26213,7 @@ func (client *Client) ListFilesWithOptions(request *ListFilesRequest, runtime *d
 
 // Summary:
 //
-// Queries a list of files by calling ListFiles.
+// Queries a list of files.
 //
 // @param request - ListFilesRequest
 //
@@ -24090,6 +26232,12 @@ func (client *Client) ListFiles(request *ListFilesRequest) (_result *ListFilesRe
 // Summary:
 //
 // Queries a list of folders.
+//
+// Description:
+//
+// ## Prerequisites to invoke and common faults
+//
+// - This API requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` fault (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
 //
 // @param request - ListFoldersRequest
 //
@@ -24151,6 +26299,12 @@ func (client *Client) ListFoldersWithOptions(request *ListFoldersRequest, runtim
 //
 // Queries a list of folders.
 //
+// Description:
+//
+// ## Prerequisites to invoke and common faults
+//
+// - This API requires the tenant to have activated DataWorks Enterprise Edition or Ultimate Edition. If the edition is not activated, or the account used to invoke lacks access permissions to the target workspace, the API returns a 403 `Forbidden.Access` fault (error code `9990010001`), and the error message is `Access is forbidden. Please first activate DataWorks Enterprise Edition or Flagship Edition.`
+//
 // @param request - ListFoldersRequest
 //
 // @return ListFoldersResponse
@@ -24167,7 +26321,11 @@ func (client *Client) ListFolders(request *ListFoldersRequest) (_result *ListFol
 
 // Summary:
 //
-// Retrieves a paginated list of UDF functions in Data Studio. You can also use filter conditions to filter UDF functions.
+// Queries a paginated list of user-defined functions (UDFs) in data development, or filters UDFs based on specified conditions.
+//
+// Description:
+//
+// Use the DataWorks endpoint in the region where the target workspace resides. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) in the same region to obtain the `ProjectId` from `PagingInfo.Projects[].Id`, and then pass `Name`, `Owner`, or `Type` as needed to query data development functions in the workspace. If you encounter a `Forbidden.Access` error, verify the endpoint region, workspace ID, and access permissions of the calling identity.
 //
 // @param request - ListFunctionsRequest
 //
@@ -24207,7 +26365,11 @@ func (client *Client) ListFunctionsWithOptions(request *ListFunctionsRequest, ru
 
 // Summary:
 //
-// Retrieves a paginated list of UDF functions in Data Studio. You can also use filter conditions to filter UDF functions.
+// Queries a paginated list of user-defined functions (UDFs) in data development, or filters UDFs based on specified conditions.
+//
+// Description:
+//
+// Use the DataWorks endpoint in the region where the target workspace resides. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) in the same region to obtain the `ProjectId` from `PagingInfo.Projects[].Id`, and then pass `Name`, `Owner`, or `Type` as needed to query data development functions in the workspace. If you encounter a `Forbidden.Access` error, verify the endpoint region, workspace ID, and access permissions of the calling identity.
 //
 // @param request - ListFunctionsRequest
 //
@@ -24216,6 +26378,384 @@ func (client *Client) ListFunctions(request *ListFunctionsRequest) (_result *Lis
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListFunctionsResponse{}
 	_body, _err := client.ListFunctionsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of change plans.
+//
+// @param request - ListGitMergeRequestChangesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGitMergeRequestChangesResponse
+func (client *Client) ListGitMergeRequestChangesWithOptions(request *ListGitMergeRequestChangesRequest, runtime *dara.RuntimeOptions) (_result *ListGitMergeRequestChangesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GitMergeRequestId) {
+		query["GitMergeRequestId"] = request.GitMergeRequestId
+	}
+
+	if !dara.IsNil(request.GitRepositoryId) {
+		query["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGitMergeRequestChanges"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGitMergeRequestChangesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of change plans.
+//
+// @param request - ListGitMergeRequestChangesRequest
+//
+// @return ListGitMergeRequestChangesResponse
+func (client *Client) ListGitMergeRequestChanges(request *ListGitMergeRequestChangesRequest) (_result *ListGitMergeRequestChangesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListGitMergeRequestChangesResponse{}
+	_body, _err := client.ListGitMergeRequestChangesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the source and target files for changed objects.
+//
+// @param request - ListGitMergeRequestFileDetailsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGitMergeRequestFileDetailsResponse
+func (client *Client) ListGitMergeRequestFileDetailsWithOptions(request *ListGitMergeRequestFileDetailsRequest, runtime *dara.RuntimeOptions) (_result *ListGitMergeRequestFileDetailsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GitMergeRequestId) {
+		query["GitMergeRequestId"] = request.GitMergeRequestId
+	}
+
+	if !dara.IsNil(request.GitRepositoryId) {
+		query["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.LogicalNames) {
+		query["LogicalNames"] = request.LogicalNames
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGitMergeRequestFileDetails"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGitMergeRequestFileDetailsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the source and target files for changed objects.
+//
+// @param request - ListGitMergeRequestFileDetailsRequest
+//
+// @return ListGitMergeRequestFileDetailsResponse
+func (client *Client) ListGitMergeRequestFileDetails(request *ListGitMergeRequestFileDetailsRequest) (_result *ListGitMergeRequestFileDetailsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListGitMergeRequestFileDetailsResponse{}
+	_body, _err := client.ListGitMergeRequestFileDetailsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the paginated object-level execution results.
+//
+// @param request - ListGitMergeRequestResultsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGitMergeRequestResultsResponse
+func (client *Client) ListGitMergeRequestResultsWithOptions(request *ListGitMergeRequestResultsRequest, runtime *dara.RuntimeOptions) (_result *ListGitMergeRequestResultsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GitMergeRequestId) {
+		query["GitMergeRequestId"] = request.GitMergeRequestId
+	}
+
+	if !dara.IsNil(request.GitRepositoryId) {
+		query["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGitMergeRequestResults"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGitMergeRequestResultsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the paginated object-level execution results.
+//
+// @param request - ListGitMergeRequestResultsRequest
+//
+// @return ListGitMergeRequestResultsResponse
+func (client *Client) ListGitMergeRequestResults(request *ListGitMergeRequestResultsRequest) (_result *ListGitMergeRequestResultsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListGitMergeRequestResultsResponse{}
+	_body, _err := client.ListGitMergeRequestResultsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of merge requests.
+//
+// @param request - ListGitMergeRequestsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGitMergeRequestsResponse
+func (client *Client) ListGitMergeRequestsWithOptions(request *ListGitMergeRequestsRequest, runtime *dara.RuntimeOptions) (_result *ListGitMergeRequestsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.GitRepositoryId) {
+		query["GitRepositoryId"] = request.GitRepositoryId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGitMergeRequests"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGitMergeRequestsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of merge requests.
+//
+// @param request - ListGitMergeRequestsRequest
+//
+// @return ListGitMergeRequestsResponse
+func (client *Client) ListGitMergeRequests(request *ListGitMergeRequestsRequest) (_result *ListGitMergeRequestsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListGitMergeRequestsResponse{}
+	_body, _err := client.ListGitMergeRequestsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves code repository configurations with pagination.
+//
+// @param request - ListGitRepositoriesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListGitRepositoriesResponse
+func (client *Client) ListGitRepositoriesWithOptions(request *ListGitRepositoriesRequest, runtime *dara.RuntimeOptions) (_result *ListGitRepositoriesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListGitRepositories"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListGitRepositoriesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves code repository configurations with pagination.
+//
+// @param request - ListGitRepositoriesRequest
+//
+// @return ListGitRepositoriesResponse
+func (client *Client) ListGitRepositories(request *ListGitRepositoriesRequest) (_result *ListGitRepositoriesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListGitRepositoriesResponse{}
+	_body, _err := client.ListGitRepositoriesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -24299,13 +26839,13 @@ func (client *Client) ListImageAssociatedProjects(request *ListImageAssociatedPr
 
 // Summary:
 //
-// Queries a list of image test results.
+// Retrieves a list of image test results.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or later to use this API operation.
+// 1. DataWorks Basic Edition or higher is required.
 //
-// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+// 2. **Before you call this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
 //
 // @param request - ListImageTestResultsRequest
 //
@@ -24357,13 +26897,13 @@ func (client *Client) ListImageTestResultsWithOptions(request *ListImageTestResu
 
 // Summary:
 //
-// Queries a list of image test results.
+// Retrieves a list of image test results.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or later to use this API operation.
+// 1. DataWorks Basic Edition or higher is required.
 //
-// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this API operation.**
+// 2. **Before you call this operation, make sure that the service-linked role AliyunServiceRoleForDataWorks is created.**
 //
 // @param request - ListImageTestResultsRequest
 //
@@ -24611,11 +27151,11 @@ func (client *Client) ListImages(request *ListImagesRequest) (_result *ListImage
 
 // Summary:
 //
-// Lists administrators of a specified knowledge base with pagination.
+// Performs a paging query for the administrators of a specified knowledge base.
 //
 // Description:
 //
-// Lists the administrators. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+// Lists the administrators. Only the knowledge base owner or administrators can perform this operation. The caller and tenant are determined by the POP authentication context.
 //
 // @param request - ListKnowledgeBaseAdministratorsRequest
 //
@@ -24667,11 +27207,11 @@ func (client *Client) ListKnowledgeBaseAdministratorsWithOptions(request *ListKn
 
 // Summary:
 //
-// Lists administrators of a specified knowledge base with pagination.
+// Performs a paging query for the administrators of a specified knowledge base.
 //
 // Description:
 //
-// Lists the administrators. Only the owner or administrators of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
+// Lists the administrators. Only the knowledge base owner or administrators can perform this operation. The caller and tenant are determined by the POP authentication context.
 //
 // @param request - ListKnowledgeBaseAdministratorsRequest
 //
@@ -24689,7 +27229,7 @@ func (client *Client) ListKnowledgeBaseAdministrators(request *ListKnowledgeBase
 
 // Summary:
 //
-// Lists knowledge base build task instances and their run statuses with pagination.
+// Lists knowledge base build task instances and their execution statuses with pagination.
 //
 // Description:
 //
@@ -24749,7 +27289,7 @@ func (client *Client) ListKnowledgeBaseBuildTaskInstancesWithOptions(request *Li
 
 // Summary:
 //
-// Lists knowledge base build task instances and their run statuses with pagination.
+// Lists knowledge base build task instances and their execution statuses with pagination.
 //
 // Description:
 //
@@ -24771,7 +27311,7 @@ func (client *Client) ListKnowledgeBaseBuildTaskInstances(request *ListKnowledge
 
 // Summary:
 //
-// Lists the build tasks for a specified knowledge base with pagination.
+// Lists the build tasks of the specified knowledge base with pagination.
 //
 // Description:
 //
@@ -24827,7 +27367,7 @@ func (client *Client) ListKnowledgeBaseBuildTasksWithOptions(request *ListKnowle
 
 // Summary:
 //
-// Lists the build tasks for a specified knowledge base with pagination.
+// Lists the build tasks of the specified knowledge base with pagination.
 //
 // Description:
 //
@@ -24849,7 +27389,7 @@ func (client *Client) ListKnowledgeBaseBuildTasks(request *ListKnowledgeBaseBuil
 
 // Summary:
 //
-// Lists retrieval grants for a specified knowledge base with pagination.
+// Lists the retrieval grants for a specified knowledge base with pagination.
 //
 // Description:
 //
@@ -24909,7 +27449,7 @@ func (client *Client) ListKnowledgeBaseRetrievalGrantsWithOptions(request *ListK
 
 // Summary:
 //
-// Lists retrieval grants for a specified knowledge base with pagination.
+// Lists the retrieval grants for a specified knowledge base with pagination.
 //
 // Description:
 //
@@ -24931,7 +27471,7 @@ func (client *Client) ListKnowledgeBaseRetrievalGrants(request *ListKnowledgeBas
 
 // Summary:
 //
-// Lists the knowledge bases that the current caller can view in the specified region, with pagination.
+// Performs a paging query for the knowledge bases that the current caller has permission to view in a specified region.
 //
 // Description:
 //
@@ -24983,7 +27523,7 @@ func (client *Client) ListKnowledgeBasesWithOptions(request *ListKnowledgeBasesR
 
 // Summary:
 //
-// Lists the knowledge bases that the current caller can view in the specified region, with pagination.
+// Performs a paging query for the knowledge bases that the current caller has permission to view in a specified region.
 //
 // Description:
 //
@@ -25005,7 +27545,7 @@ func (client *Client) ListKnowledgeBases(request *ListKnowledgeBasesRequest) (_r
 
 // Summary:
 //
-// Lists knowledge objects in a knowledge base with pagination.
+// Lists the knowledge objects in a knowledge base with pagination.
 //
 // Description:
 //
@@ -25065,7 +27605,7 @@ func (client *Client) ListKnowledgeObjectsWithOptions(request *ListKnowledgeObje
 
 // Summary:
 //
-// Lists knowledge objects in a knowledge base with pagination.
+// Lists the knowledge objects in a knowledge base with pagination.
 //
 // Description:
 //
@@ -25087,11 +27627,11 @@ func (client *Client) ListKnowledgeObjects(request *ListKnowledgeObjectsRequest)
 
 // Summary:
 //
-// Lists knowledge points in a knowledge base by type with pagination.
+// Lists the knowledge points in a knowledge base by type, with pagination.
 //
 // Description:
 //
-// Lists the currently visible knowledge points in a knowledge base in a paginated manner. You can filter the knowledge points by type, such as GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+// Lists the currently visible knowledge points in a knowledge base with pagination. You can filter the knowledge points by GRAPH, WIKI, and KNOWLEDGE_CONTENT.
 //
 // @param request - ListKnowledgePointsRequest
 //
@@ -25147,11 +27687,11 @@ func (client *Client) ListKnowledgePointsWithOptions(request *ListKnowledgePoint
 
 // Summary:
 //
-// Lists knowledge points in a knowledge base by type with pagination.
+// Lists the knowledge points in a knowledge base by type, with pagination.
 //
 // Description:
 //
-// Lists the currently visible knowledge points in a knowledge base in a paginated manner. You can filter the knowledge points by type, such as GRAPH, WIKI, and KNOWLEDGE_CONTENT.
+// Lists the currently visible knowledge points in a knowledge base with pagination. You can filter the knowledge points by GRAPH, WIKI, and KNOWLEDGE_CONTENT.
 //
 // @param request - ListKnowledgePointsRequest
 //
@@ -25169,11 +27709,11 @@ func (client *Client) ListKnowledgePoints(request *ListKnowledgePointsRequest) (
 
 // Summary:
 //
-// Lists the registered knowledge sources for a specified knowledge base with pagination.
+// Lists the registered sources for the specified knowledge base with pagination.
 //
 // Description:
 //
-// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+// Manages knowledge sources for a knowledge base. The identity is determined by the POP context. Credentials are not returned in the response.
 //
 // @param request - ListKnowledgeSourcesRequest
 //
@@ -25229,11 +27769,11 @@ func (client *Client) ListKnowledgeSourcesWithOptions(request *ListKnowledgeSour
 
 // Summary:
 //
-// Lists the registered knowledge sources for a specified knowledge base with pagination.
+// Lists the registered sources for the specified knowledge base with pagination.
 //
 // Description:
 //
-// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the query response.
+// Manages knowledge sources for a knowledge base. The identity is determined by the POP context. Credentials are not returned in the response.
 //
 // @param request - ListKnowledgeSourcesRequest
 //
@@ -25387,21 +27927,13 @@ func (client *Client) ListLineages(request *ListLineagesRequest) (_result *ListL
 
 // Summary:
 //
-// Retrieves a paginated list of MCP servers.
+// Lists MCP servers with pagination.
 //
 // Description:
 //
-// ## Request
+// Call this operation in the target region where the MCP server feature is enabled. Results are returned based on the visibility scope of the current caller identity. You can use Q to search by name, or use Visibility to filter by TENANT, PROJECT, or USER.
 //
-// This operation retrieves a paginated list of all MCP Servers within your account. You can filter the list by search keyword and visibility level, and control pagination by specifying the maximum number of results and a next page token.
-//
-// - **Q**: Optional. The search keyword for a fuzzy search on MCP Server names.
-//
-// - **Visibility**: Optional. The visibility levels for filtering the results. You can specify multiple levels, such as TENANT, PROJECT, or USER.
-//
-// - **MaxResults**: Optional. The maximum number of results to return per page. By default, no limit is applied.
-//
-// - **NextToken**: Optional. The next page token from a previous response. Use this parameter to retrieve the next page of results.
+// For pagination, omit NextToken in the first request. The default value of MaxResults is 20, and the maximum value is 100. For subsequent pages, use the PagingInfo.NextToken returned in the previous response. Keep the caller identity, region, and filter conditions consistent within the same pagination session. An empty cursor indicates that the last page has been reached.
 //
 // @param tmpReq - ListMcpServersRequest
 //
@@ -25465,21 +27997,13 @@ func (client *Client) ListMcpServersWithOptions(tmpReq *ListMcpServersRequest, r
 
 // Summary:
 //
-// Retrieves a paginated list of MCP servers.
+// Lists MCP servers with pagination.
 //
 // Description:
 //
-// ## Request
+// Call this operation in the target region where the MCP server feature is enabled. Results are returned based on the visibility scope of the current caller identity. You can use Q to search by name, or use Visibility to filter by TENANT, PROJECT, or USER.
 //
-// This operation retrieves a paginated list of all MCP Servers within your account. You can filter the list by search keyword and visibility level, and control pagination by specifying the maximum number of results and a next page token.
-//
-// - **Q**: Optional. The search keyword for a fuzzy search on MCP Server names.
-//
-// - **Visibility**: Optional. The visibility levels for filtering the results. You can specify multiple levels, such as TENANT, PROJECT, or USER.
-//
-// - **MaxResults**: Optional. The maximum number of results to return per page. By default, no limit is applied.
-//
-// - **NextToken**: Optional. The next page token from a previous response. Use this parameter to retrieve the next page of results.
+// For pagination, omit NextToken in the first request. The default value of MaxResults is 20, and the maximum value is 100. For subsequent pages, use the PagingInfo.NextToken returned in the previous response. Keep the caller identity, region, and filter conditions consistent within the same pagination session. An empty cursor indicates that the last page has been reached.
 //
 // @param request - ListMcpServersRequest
 //
@@ -25753,23 +28277,23 @@ func (client *Client) ListMetaEntityDefs(request *ListMetaEntityDefsRequest) (_r
 
 // Summary:
 //
-// Lists all requests for resource access permissions submitted by the current user.
+// Queries all application tickets for resource access permissions initiated by the current user.
 //
 // Description:
 //
 // ## Request description
 //
-// - Use `NextToken` and `PageSize` to paginate the results.
+// - This operation supports pagination, controlled by the `NextToken` and `PageSize` parameters.
 //
 // - `DefSchema` is required and specifies the resource type.
 //
-// - Specify multiple resource types in `ResourceType` to narrow the results.
+// - The `ResourceType` list can contain multiple resource types for more precise filtering of application tickets.
 //
-// - Use `StartTime` and `EndTime` to restrict the query to a time range.
+// - You can limit the query time range by setting `StartTime` and `EndTime`.
 //
-// - Use `Statuses` to filter requests by status, such as pending approval or authorization succeeded.
+// - `Statuses` allows you to filter application tickets in specific states, such as pending approval or authorized.
 //
-// - To filter by specific resources or grantees, specify the details in `Resource` and `Grantee`.
+// - If you need to filter by specific resources or authorization objects, you can provide detailed information through the `Resource` and `Grantee` fields.
 //
 // @param tmpReq - ListMyApplicationsRequest
 //
@@ -25855,23 +28379,23 @@ func (client *Client) ListMyApplicationsWithOptions(tmpReq *ListMyApplicationsRe
 
 // Summary:
 //
-// Lists all requests for resource access permissions submitted by the current user.
+// Queries all application tickets for resource access permissions initiated by the current user.
 //
 // Description:
 //
 // ## Request description
 //
-// - Use `NextToken` and `PageSize` to paginate the results.
+// - This operation supports pagination, controlled by the `NextToken` and `PageSize` parameters.
 //
 // - `DefSchema` is required and specifies the resource type.
 //
-// - Specify multiple resource types in `ResourceType` to narrow the results.
+// - The `ResourceType` list can contain multiple resource types for more precise filtering of application tickets.
 //
-// - Use `StartTime` and `EndTime` to restrict the query to a time range.
+// - You can limit the query time range by setting `StartTime` and `EndTime`.
 //
-// - Use `Statuses` to filter requests by status, such as pending approval or authorization succeeded.
+// - `Statuses` allows you to filter application tickets in specific states, such as pending approval or authorized.
 //
-// - To filter by specific resources or grantees, specify the details in `Resource` and `Grantee`.
+// - If you need to filter by specific resources or authorization objects, you can provide detailed information through the `Resource` and `Grantee` fields.
 //
 // @param request - ListMyApplicationsRequest
 //
@@ -25889,19 +28413,19 @@ func (client *Client) ListMyApplications(request *ListMyApplicationsRequest) (_r
 
 // Summary:
 //
-// Lists all permission requests for which the current user is an approver or a related party.
+// Queries all permission application tickets where the current user is an approver or a related party.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation lists permission requests for which the current user is an approver, including requests pending approval and requests that have already been reviewed.
+// - This operation retrieves all permission application tickets where the current user is an approver, including pending and approved tickets.
 //
-// - Use `Statuses` to filter requests by status.
+// - You can use the `Statuses` parameter to filter tickets by specific statuses.
 //
-// - For the first page, omit `NextToken` or set it to `null`. For subsequent pages, pass the `NextToken` value returned in the previous response.
+// - `NextToken` is used for pagination. You can omit it or set it to `null` in the first request, and pass the `NextToken` value from the previous response in subsequent requests.
 //
-// - `PageSize` defaults to 10 and supports a maximum of 200.
+// - The default value of `PageSize` is 10, and the maximum value is 200.
 //
 // - `DefSchema` and `ResourceType` are required. Other parameters are optional.
 //
@@ -26005,19 +28529,19 @@ func (client *Client) ListMyRelatedApprovalsWithOptions(tmpReq *ListMyRelatedApp
 
 // Summary:
 //
-// Lists all permission requests for which the current user is an approver or a related party.
+// Queries all permission application tickets where the current user is an approver or a related party.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation lists permission requests for which the current user is an approver, including requests pending approval and requests that have already been reviewed.
+// - This operation retrieves all permission application tickets where the current user is an approver, including pending and approved tickets.
 //
-// - Use `Statuses` to filter requests by status.
+// - You can use the `Statuses` parameter to filter tickets by specific statuses.
 //
-// - For the first page, omit `NextToken` or set it to `null`. For subsequent pages, pass the `NextToken` value returned in the previous response.
+// - `NextToken` is used for pagination. You can omit it or set it to `null` in the first request, and pass the `NextToken` value from the previous response in subsequent requests.
 //
-// - `PageSize` defaults to 10 and supports a maximum of 200.
+// - The default value of `PageSize` is 10, and the maximum value is 200.
 //
 // - `DefSchema` and `ResourceType` are required. Other parameters are optional.
 //
@@ -26161,7 +28685,7 @@ func (client *Client) ListNodeDependencies(request *ListNodeDependenciesRequest)
 
 // Summary:
 //
-// Retrieves a list of data development nodes with paging. You can also perform a filtered query on the list by using specified conditions.
+// Lists data development nodes with pagination and optional filters.
 //
 // @param request - ListNodesRequest
 //
@@ -26201,7 +28725,7 @@ func (client *Client) ListNodesWithOptions(request *ListNodesRequest, runtime *d
 
 // Summary:
 //
-// Retrieves a list of data development nodes with paging. You can also perform a filtered query on the list by using specified conditions.
+// Lists data development nodes with pagination and optional filters.
 //
 // @param request - ListNodesRequest
 //
@@ -26219,11 +28743,11 @@ func (client *Client) ListNodes(request *ListNodesRequest) (_result *ListNodesRe
 
 // Summary:
 //
-// Lists parameter versions.
+// Queries the list of parameter versions.
 //
 // Description:
 //
-// This feature is available in DataWorks Professional Edition and higher editions.
+// You must purchase DataWorks Professional Edition or higher to use this feature.
 //
 // @param request - ListParameterVersionsRequest
 //
@@ -26279,11 +28803,11 @@ func (client *Client) ListParameterVersionsWithOptions(request *ListParameterVer
 
 // Summary:
 //
-// Lists parameter versions.
+// Queries the list of parameter versions.
 //
 // Description:
 //
-// This feature is available in DataWorks Professional Edition and higher editions.
+// You must purchase DataWorks Professional Edition or higher to use this feature.
 //
 // @param request - ListParameterVersionsRequest
 //
@@ -26301,11 +28825,11 @@ func (client *Client) ListParameterVersions(request *ListParameterVersionsReques
 
 // Summary:
 //
-// Queries the list of query parameters.
+// Queries a list of parameters.
 //
 // Description:
 //
-// DataWorks Professional Edition or later is required.
+// You must purchase DataWorks Professional Edition or higher to use this feature.
 //
 // @param tmpReq - ListParametersRequest
 //
@@ -26391,11 +28915,11 @@ func (client *Client) ListParametersWithOptions(tmpReq *ListParametersRequest, r
 
 // Summary:
 //
-// Queries the list of query parameters.
+// Queries a list of parameters.
 //
 // Description:
 //
-// DataWorks Professional Edition or later is required.
+// You must purchase DataWorks Professional Edition or higher to use this feature.
 //
 // @param request - ListParametersRequest
 //
@@ -26487,33 +29011,33 @@ func (client *Client) ListPartitions(request *ListPartitionsRequest) (_result *L
 
 // Summary:
 //
-// Queries the pending permission requests for which the current user is the approver.
+// Retrieves the list of pending permission applications where the current user is the approver.
 //
 // Description:
 //
 // ## Request description
 //
-// This operation queries all pending permission requests for which the current logged-on user is the approver. You can filter the applications by using various conditions, such as resource type, time range, and approval status, to accurately locate specific applications.
+// This operation queries all pending permission applications where the current logged-on user is the approver. You can filter the applications by multiple conditions, such as resource type, time range, and approval status, to locate specific applications.
 //
-// - **ResourceType**: specifies the resource types, such as tables. Multiple values are supported.
+// - **ResourceType**: Specifies the resource types, such as tables. Multiple values are supported.
 //
-// - **Resource**: specifies the exact resource search conditions, such as the project, database, or table name.
+// - **Resource**: Specifies the specific resource search conditions, such as the project, database, or table name.
 //
-// - **StartTime and EndTime**: define the time range when the applications were initiated.
+// - **StartTime and EndTime**: Defines the time range when the applications were initiated.
 //
-// - **Statuses**: filters the results by approval status, such as viewing only the pending approval status.
+// - **Statuses**: Filters the results by approval status, such as viewing only the pending approval status.
 //
-// - **Grantee**: filters the applications based on the grantee information.
+// - **Grantee**: Filters the applications by the grantee information.
 //
-// - **AccessTypes**: filters the applications based on the specific permission types requested, such as read or update.
+// - **AccessTypes**: Filters the applications by the specific permission types requested, such as read or update.
 //
-// - **PageSize and NextToken**: are used for pagination control. PageSize specifies the number of entries to return per page, and NextToken specifies the cursor required to retrieve the next page.
+// - **PageSize and NextToken**: Used for pagination control. Specifies the number of items returned per request and the cursor required to retrieve the next page.
 //
 // Precautions:
 //
 // - If no filter conditions are provided, all matching records are returned by default.
 //
-// - The `NextToken` parameter can be left empty or omitted in the first call. For subsequent page requests, you must use the `NextToken` value provided in the previous response.
+// - The `NextToken` parameter can be empty or omitted in the first call. For subsequent page requests, use the `NextToken` value provided in the previous response.
 //
 // - The default value of `PageSize` is 10, and the maximum value is 200. If the specified value exceeds the maximum limit, the maximum value is used.
 //
@@ -26521,11 +29045,11 @@ func (client *Client) ListPartitions(request *ListPartitionsRequest) (_result *L
 //
 // ## Response description
 //
-// After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. In addition, the status of the approval process and other related metadata are provided.
+// After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. It also provides the status of the approval process and other related metadata.
 //
-// - **Data**: the paginated result set, which includes information such as the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
+// - **Data**: The paginated result set, including the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
 //
-// - **ApplicationQueryResponse**: the specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
+// - **ApplicationQueryResponse**: The specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
 //
 // @param tmpReq - ListPendingApprovalsRequest
 //
@@ -26619,33 +29143,33 @@ func (client *Client) ListPendingApprovalsWithOptions(tmpReq *ListPendingApprova
 
 // Summary:
 //
-// Queries the pending permission requests for which the current user is the approver.
+// Retrieves the list of pending permission applications where the current user is the approver.
 //
 // Description:
 //
 // ## Request description
 //
-// This operation queries all pending permission requests for which the current logged-on user is the approver. You can filter the applications by using various conditions, such as resource type, time range, and approval status, to accurately locate specific applications.
+// This operation queries all pending permission applications where the current logged-on user is the approver. You can filter the applications by multiple conditions, such as resource type, time range, and approval status, to locate specific applications.
 //
-// - **ResourceType**: specifies the resource types, such as tables. Multiple values are supported.
+// - **ResourceType**: Specifies the resource types, such as tables. Multiple values are supported.
 //
-// - **Resource**: specifies the exact resource search conditions, such as the project, database, or table name.
+// - **Resource**: Specifies the specific resource search conditions, such as the project, database, or table name.
 //
-// - **StartTime and EndTime**: define the time range when the applications were initiated.
+// - **StartTime and EndTime**: Defines the time range when the applications were initiated.
 //
-// - **Statuses**: filters the results by approval status, such as viewing only the pending approval status.
+// - **Statuses**: Filters the results by approval status, such as viewing only the pending approval status.
 //
-// - **Grantee**: filters the applications based on the grantee information.
+// - **Grantee**: Filters the applications by the grantee information.
 //
-// - **AccessTypes**: filters the applications based on the specific permission types requested, such as read or update.
+// - **AccessTypes**: Filters the applications by the specific permission types requested, such as read or update.
 //
-// - **PageSize and NextToken**: are used for pagination control. PageSize specifies the number of entries to return per page, and NextToken specifies the cursor required to retrieve the next page.
+// - **PageSize and NextToken**: Used for pagination control. Specifies the number of items returned per request and the cursor required to retrieve the next page.
 //
 // Precautions:
 //
 // - If no filter conditions are provided, all matching records are returned by default.
 //
-// - The `NextToken` parameter can be left empty or omitted in the first call. For subsequent page requests, you must use the `NextToken` value provided in the previous response.
+// - The `NextToken` parameter can be empty or omitted in the first call. For subsequent page requests, use the `NextToken` value provided in the previous response.
 //
 // - The default value of `PageSize` is 10, and the maximum value is 200. If the specified value exceeds the maximum limit, the maximum value is used.
 //
@@ -26653,11 +29177,11 @@ func (client *Client) ListPendingApprovalsWithOptions(tmpReq *ListPendingApprova
 //
 // ## Response description
 //
-// After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. In addition, the status of the approval process and other related metadata are provided.
+// After a successful API call, the response body contains the paginated results and the details of each application, such as the application time, resource description, grantee, and requested permissions. It also provides the status of the approval process and other related metadata.
 //
-// - **Data**: the paginated result set, which includes information such as the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
+// - **Data**: The paginated result set, including the page size (`PageSize`), cursor (`NextToken`), and whether more data is available (`HasMore`).
 //
-// - **ApplicationQueryResponse**: the specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
+// - **ApplicationQueryResponse**: The specific content of each application, including the application reason, initiation time, status, and the detailed list of application contents.
 //
 // @param request - ListPendingApprovalsRequest
 //
@@ -26733,11 +29257,11 @@ func (client *Client) ListPipelineRunItems(request *ListPipelineRunItemsRequest)
 
 // Summary:
 //
-// Retrieves a paginated list of deployment pipelines. You can also filter the results.
+// Queries a paginated list of deployment pipelines and allows you to filter the pipelines by using filter conditions.
 //
 // Description:
 //
-//	Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which uses the same parameters as described in this document.</notice>
+//	Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which has the same parameters as described in this document.
 //
 // @param request - ListPipelineRunsRequest
 //
@@ -26777,11 +29301,11 @@ func (client *Client) ListPipelineRunsWithOptions(request *ListPipelineRunsReque
 
 // Summary:
 //
-// Retrieves a paginated list of deployment pipelines. You can also filter the results.
+// Queries a paginated list of deployment pipelines and allows you to filter the pipelines by using filter conditions.
 //
 // Description:
 //
-//	Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which uses the same parameters as described in this document.</notice>
+//	Notice: This operation may not be available in earlier versions of the SDK. In this case, use the ListDeployments operation, which has the same parameters as described in this document.
 //
 // @param request - ListPipelineRunsRequest
 //
@@ -26889,11 +29413,11 @@ func (client *Client) ListProcessDefinitions(request *ListProcessDefinitionsRequ
 
 // Summary:
 //
-// Performs a paging query on the details of workspace members.
+// Lists workspace members with pagination.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param tmpReq - ListProjectMembersRequest
 //
@@ -26963,11 +29487,11 @@ func (client *Client) ListProjectMembersWithOptions(tmpReq *ListProjectMembersRe
 
 // Summary:
 //
-// Performs a paging query on the details of workspace members.
+// Lists workspace members with pagination.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - ListProjectMembersRequest
 //
@@ -27085,11 +29609,11 @@ func (client *Client) ListProjectRoles(request *ListProjectRolesRequest) (_resul
 
 // Summary:
 //
-// Queries a list of DataWorks workspaces of the tenant to which your account belongs.
+// Queries the DataWorks workspaces in the tenant of the current user.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param tmpReq - ListProjectsRequest
 //
@@ -27183,11 +29707,11 @@ func (client *Client) ListProjectsWithOptions(tmpReq *ListProjectsRequest, runti
 
 // Summary:
 //
-// Queries a list of DataWorks workspaces of the tenant to which your account belongs.
+// Queries the DataWorks workspaces in the tenant of the current user.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - ListProjectsRequest
 //
@@ -27196,6 +29720,88 @@ func (client *Client) ListProjects(request *ListProjectsRequest) (_result *ListP
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListProjectsResponse{}
 	_body, _err := client.ListProjectsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of reference files for an object.
+//
+// Description:
+//
+// Performs a paged query on the metadata of reference files by node or workflow. The paging process does not load the content or generate a download URL.
+//
+// @param request - ListReferenceFilesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListReferenceFilesResponse
+func (client *Client) ListReferenceFilesWithOptions(request *ListReferenceFilesRequest, runtime *dara.RuntimeOptions) (_result *ListReferenceFilesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ObjectId) {
+		query["ObjectId"] = request.ObjectId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListReferenceFiles"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListReferenceFilesResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves a paginated list of reference files for an object.
+//
+// Description:
+//
+// Performs a paged query on the metadata of reference files by node or workflow. The paging process does not load the content or generate a download URL.
+//
+// @param request - ListReferenceFilesRequest
+//
+// @return ListReferenceFilesResponse
+func (client *Client) ListReferenceFiles(request *ListReferenceFilesRequest) (_result *ListReferenceFilesResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListReferenceFilesResponse{}
+	_body, _err := client.ListReferenceFilesWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27975,7 +30581,7 @@ func (client *Client) ListSemanticJobs(request *ListSemanticJobsRequest) (_resul
 //
 // Description:
 //
-// Queries the ECS instance types available when creating a personal development environment (ServerIDE). You can filter by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
+// Queries the available ECS instance types when creating a personal development environment (ServerIDE). You can filter the results by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
 //
 // @param request - ListServerIdeEcsSpecsRequest
 //
@@ -28035,7 +30641,7 @@ func (client *Client) ListServerIdeEcsSpecsWithOptions(request *ListServerIdeEcs
 //
 // Description:
 //
-// Queries the ECS instance types available when creating a personal development environment (ServerIDE). You can filter by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
+// Queries the available ECS instance types when creating a personal development environment (ServerIDE). You can filter the results by CPU or GPU type. If no type is specified, both CPU and GPU instance types are returned.
 //
 // @param request - ListServerIdeEcsSpecsRequest
 //
@@ -28057,7 +30663,7 @@ func (client *Client) ListServerIdeEcsSpecs(request *ListServerIdeEcsSpecsReques
 //
 // Description:
 //
-// Queries the available images for creating a personal development environment (ServerIDE) by using paging. Supports filtering by image name and labels.
+// Queries the available images for creating a personal development environment (ServerIDE) by using paging, and supports filtering by image name and labels.
 //
 // @param request - ListServerIdeImagesRequest
 //
@@ -28125,7 +30731,7 @@ func (client *Client) ListServerIdeImagesWithOptions(request *ListServerIdeImage
 //
 // Description:
 //
-// Queries the available images for creating a personal development environment (ServerIDE) by using paging. Supports filtering by image name and labels.
+// Queries the available images for creating a personal development environment (ServerIDE) by using paging, and supports filtering by image name and labels.
 //
 // @param request - ListServerIdeImagesRequest
 //
@@ -28143,11 +30749,15 @@ func (client *Client) ListServerIdeImages(request *ListServerIdeImagesRequest) (
 
 // Summary:
 //
-// Lists personal development environment instances with pagination. Use the DataWorks endpoint for the region of the target workspace.
+// Queries personal development environment instances by paging. When you call this operation, use the DataWorks endpoint that corresponds to the region of the target workspace.
 //
 // Description:
 //
-// Lists personal development environment (ServerIDE) instances with pagination. You can filter by workspace, resource group, keyword, owner, and instance subtype.
+// Queries personal development environment (ServerIDE) instances by paging. You can filter the instances by workspace, resource group, keyword, owner, and instance subtype.
+//
+// ## Instance visibility
+//
+// When querying by ProjectId, workspace administrators can perform a conditional query of instances in the workspace. Other invokers can only query their own instances. Before querying instances of other members in the workspace, confirm that the invoking account has administrator permissions for the workspace.
 //
 // @param request - ListServerIdeInstancesRequest
 //
@@ -28223,11 +30833,15 @@ func (client *Client) ListServerIdeInstancesWithOptions(request *ListServerIdeIn
 
 // Summary:
 //
-// Lists personal development environment instances with pagination. Use the DataWorks endpoint for the region of the target workspace.
+// Queries personal development environment instances by paging. When you call this operation, use the DataWorks endpoint that corresponds to the region of the target workspace.
 //
 // Description:
 //
-// Lists personal development environment (ServerIDE) instances with pagination. You can filter by workspace, resource group, keyword, owner, and instance subtype.
+// Queries personal development environment (ServerIDE) instances by paging. You can filter the instances by workspace, resource group, keyword, owner, and instance subtype.
+//
+// ## Instance visibility
+//
+// When querying by ProjectId, workspace administrators can perform a conditional query of instances in the workspace. Other invokers can only query their own instances. Before querying instances of other members in the workspace, confirm that the invoking account has administrator permissions for the workspace.
 //
 // @param request - ListServerIdeInstancesRequest
 //
@@ -28245,21 +30859,21 @@ func (client *Client) ListServerIdeInstances(request *ListServerIdeInstancesRequ
 
 // Summary:
 //
-// Returns a paginated list of skills for the current account.
+// Retrieves a paginated list of skills in the current account.
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
-// This operation returns a paginated list of skills for the current account. You can filter the results by search keywords and visibility levels.
+// This API operation queries the list of skills under the current account by paging and supports filtering by conditions such as search keywords and visibility levels.
 //
-// - **Q**: Optional. The search keyword used for fuzzy match by skill name.
+// - **Q**: optional. Used for fuzzy matching by skill name.
 //
-// - **Visibility**: Optional. The visibility levels used to filter the results. You can specify multiple values.
+// - **Visibility**: optional. Used to filter by visibility level. Multiple values can be specified.
 //
-// - **MaxResults**: Optional. The maximum number of entries to return in the current request.
+// - **MaxResults**: optional. Specifies the maximum number of entries to return in this request.
 //
-// - **NextToken**: Optional. The paging token used to retrieve the next page of results. Do not specify this parameter in the first request. In subsequent requests, specify the NextToken value returned in the previous response to retrieve the next page.
+// - **NextToken**: optional. Used to retrieve the next page of data during paging. Do not specify this parameter in the first query. Specify the NextToken returned in the previous query to retrieve the next page.
 //
 // @param tmpReq - ListSkillsRequest
 //
@@ -28323,21 +30937,21 @@ func (client *Client) ListSkillsWithOptions(tmpReq *ListSkillsRequest, runtime *
 
 // Summary:
 //
-// Returns a paginated list of skills for the current account.
+// Retrieves a paginated list of skills in the current account.
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
-// This operation returns a paginated list of skills for the current account. You can filter the results by search keywords and visibility levels.
+// This API operation queries the list of skills under the current account by paging and supports filtering by conditions such as search keywords and visibility levels.
 //
-// - **Q**: Optional. The search keyword used for fuzzy match by skill name.
+// - **Q**: optional. Used for fuzzy matching by skill name.
 //
-// - **Visibility**: Optional. The visibility levels used to filter the results. You can specify multiple values.
+// - **Visibility**: optional. Used to filter by visibility level. Multiple values can be specified.
 //
-// - **MaxResults**: Optional. The maximum number of entries to return in the current request.
+// - **MaxResults**: optional. Specifies the maximum number of entries to return in this request.
 //
-// - **NextToken**: Optional. The paging token used to retrieve the next page of results. Do not specify this parameter in the first request. In subsequent requests, specify the NextToken value returned in the previous response to retrieve the next page.
+// - **NextToken**: optional. Used to retrieve the next page of data during paging. Do not specify this parameter in the first query. Specify the NextToken returned in the previous query to retrieve the next page.
 //
 // @param request - ListSkillsRequest
 //
@@ -28509,9 +31123,9 @@ func (client *Client) ListTables(request *ListTablesRequest) (_result *ListTable
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this API.
+// This operation is available in DataWorks Basic Edition and higher editions.
 //
-// You can only query operation logs generated within the past 31 days.
+// You can query operation logs from the past 31 days.
 //
 // @param request - ListTaskInstanceOperationLogsRequest
 //
@@ -28555,9 +31169,9 @@ func (client *Client) ListTaskInstanceOperationLogsWithOptions(request *ListTask
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a higher edition to use this API.
+// This operation is available in DataWorks Basic Edition and higher editions.
 //
-// You can only query operation logs generated within the past 31 days.
+// You can query operation logs from the past 31 days.
 //
 // @param request - ListTaskInstanceOperationLogsRequest
 //
@@ -28575,11 +31189,11 @@ func (client *Client) ListTaskInstanceOperationLogs(request *ListTaskInstanceOpe
 
 // Summary:
 //
-// Queries a paginated list of task instances. You can also perform a filtered query based on specified conditions.
+// Retrieves a paginated list of task instances. You can also perform a filtered query based on conditions.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param tmpReq - ListTaskInstancesRequest
 //
@@ -28717,11 +31331,11 @@ func (client *Client) ListTaskInstancesWithOptions(tmpReq *ListTaskInstancesRequ
 
 // Summary:
 //
-// Queries a paginated list of task instances. You can also perform a filtered query based on specified conditions.
+// Retrieves a paginated list of task instances. You can also perform a filtered query based on conditions.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - ListTaskInstancesRequest
 //
@@ -28739,13 +31353,13 @@ func (client *Client) ListTaskInstances(request *ListTaskInstancesRequest) (_res
 
 // Summary:
 //
-// Queries a paginated list of operation logs for a specified task.
+// Retrieves a paginated list of operation logs for a specified task.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
-// Only operation logs from the past 31 days can be queried.
+// You can query only operation logs from the past 31 days.
 //
 // @param request - ListTaskOperationLogsRequest
 //
@@ -28785,13 +31399,13 @@ func (client *Client) ListTaskOperationLogsWithOptions(request *ListTaskOperatio
 
 // Summary:
 //
-// Queries a paginated list of operation logs for a specified task.
+// Retrieves a paginated list of operation logs for a specified task.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
-// Only operation logs from the past 31 days can be queried.
+// You can query only operation logs from the past 31 days.
 //
 // @param request - ListTaskOperationLogsRequest
 //
@@ -28809,11 +31423,11 @@ func (client *Client) ListTaskOperationLogs(request *ListTaskOperationLogsReques
 
 // Summary:
 //
-// Queries a paginated list of tasks. You can also filter the results by specifying conditions.
+// Lists tasks with pagination and optional filters.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a later edition to use this feature.
+// DataWorks Basic Edition or higher is required.
 //
 // @param tmpReq - ListTasksRequest
 //
@@ -28911,11 +31525,11 @@ func (client *Client) ListTasksWithOptions(tmpReq *ListTasksRequest, runtime *da
 
 // Summary:
 //
-// Queries a paginated list of tasks. You can also filter the results by specifying conditions.
+// Lists tasks with pagination and optional filters.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a later edition to use this feature.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - ListTasksRequest
 //
@@ -28933,11 +31547,11 @@ func (client *Client) ListTasks(request *ListTasksRequest) (_result *ListTasksRe
 
 // Summary:
 //
-// Retrieves the upstream instances of a specified instance by page.
+// Retrieves a paginated list of upstream task instances for a specified task instance.
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// You must purchase DataWorks Basic Edition or later to use this feature.
 //
 // @param request - ListUpstreamTaskInstancesRequest
 //
@@ -28977,11 +31591,11 @@ func (client *Client) ListUpstreamTaskInstancesWithOptions(request *ListUpstream
 
 // Summary:
 //
-// Retrieves the upstream instances of a specified instance by page.
+// Retrieves a paginated list of upstream task instances for a specified task instance.
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required.
+// You must purchase DataWorks Basic Edition or later to use this feature.
 //
 // @param request - ListUpstreamTaskInstancesRequest
 //
@@ -28999,11 +31613,21 @@ func (client *Client) ListUpstreamTaskInstances(request *ListUpstreamTaskInstanc
 
 // Summary:
 //
-// Queries a list of ancestor tasks of a task by page.
+// Retrieves a paginated list of upstream nodes for a specified node.
 //
 // Description:
 //
 // You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+//
+// ## Before you begin
+//
+// - A DataWorks workspace is activated in the target region, and you have access permissions for the workspace.
+//
+// - The calling identity is assigned the AliyunDataWorksFullAccess policy or an equivalent DataWorks access policy.
+//
+// - The node ID (Id) can be obtained by calling ListTasks.
+//
+// If the preceding prerequisites are not met, the operation returns a 403 Forbidden.Access error.
 //
 // @param request - ListUpstreamTasksRequest
 //
@@ -29043,11 +31667,21 @@ func (client *Client) ListUpstreamTasksWithOptions(request *ListUpstreamTasksReq
 
 // Summary:
 //
-// Queries a list of ancestor tasks of a task by page.
+// Retrieves a paginated list of upstream nodes for a specified node.
 //
 // Description:
 //
 // You must purchase DataWorks Basic Edition or a higher edition to use this operation.
+//
+// ## Before you begin
+//
+// - A DataWorks workspace is activated in the target region, and you have access permissions for the workspace.
+//
+// - The calling identity is assigned the AliyunDataWorksFullAccess policy or an equivalent DataWorks access policy.
+//
+// - The node ID (Id) can be obtained by calling ListTasks.
+//
+// If the preceding prerequisites are not met, the operation returns a 403 Forbidden.Access error.
 //
 // @param request - ListUpstreamTasksRequest
 //
@@ -29065,7 +31699,7 @@ func (client *Client) ListUpstreamTasks(request *ListUpstreamTasksRequest) (_res
 
 // Summary:
 //
-// Queries a paginated list of data development workflows. You can also filter workflows based on specified conditions.
+// Retrieves a paginated list of Data Studio workflows and supports filtering workflows based on specified conditions.
 //
 // @param request - ListWorkflowDefinitionsRequest
 //
@@ -29105,7 +31739,7 @@ func (client *Client) ListWorkflowDefinitionsWithOptions(request *ListWorkflowDe
 
 // Summary:
 //
-// Queries a paginated list of data development workflows. You can also filter workflows based on specified conditions.
+// Retrieves a paginated list of Data Studio workflows and supports filtering workflows based on specified conditions.
 //
 // @param request - ListWorkflowDefinitionsRequest
 //
@@ -29123,11 +31757,13 @@ func (client *Client) ListWorkflowDefinitions(request *ListWorkflowDefinitionsRe
 
 // Summary:
 //
-// Retrieves a list of workflow instances by using paging. You can also perform a filtered query based on conditions.
+// Queries a paginated list of workflow instances and supports filtering by conditions.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this API.
+//
+// The calling identity must have access to the workspace specified by `ProjectId`. You can call the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation in the requested region and check the workspace ID from `PagingInfo.Projects[].Id`. If you still receive a `Forbidden.Access` error, go to the member management page of the workspace in the DataWorks console and check whether the current calling identity has access to the workspace.
 //
 // @param tmpReq - ListWorkflowInstancesRequest
 //
@@ -29233,11 +31869,13 @@ func (client *Client) ListWorkflowInstancesWithOptions(tmpReq *ListWorkflowInsta
 
 // Summary:
 //
-// Retrieves a list of workflow instances by using paging. You can also perform a filtered query based on conditions.
+// Queries a paginated list of workflow instances and supports filtering by conditions.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this feature.
+// You must purchase DataWorks Basic Edition or higher to use this API.
+//
+// The calling identity must have access to the workspace specified by `ProjectId`. You can call the [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) operation in the requested region and check the workspace ID from `PagingInfo.Projects[].Id`. If you still receive a `Forbidden.Access` error, go to the member management page of the workspace in the DataWorks console and check whether the current calling identity has access to the workspace.
 //
 // @param request - ListWorkflowInstancesRequest
 //
@@ -29255,11 +31893,11 @@ func (client *Client) ListWorkflowInstances(request *ListWorkflowInstancesReques
 
 // Summary:
 //
-// Retrieves a paginated list of workflows with optional filters.
+// Lists workflows with pagination and optional filters.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a later edition to use this feature.
+// You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
 //
 // @param tmpReq - ListWorkflowsRequest
 //
@@ -29349,11 +31987,11 @@ func (client *Client) ListWorkflowsWithOptions(tmpReq *ListWorkflowsRequest, run
 
 // Summary:
 //
-// Retrieves a paginated list of workflows with optional filters.
+// Lists workflows with pagination and optional filters.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or a later edition to use this feature.
+// You must purchase DataWorks Basic Edition or a more advanced edition to use this feature.
 //
 // @param request - ListWorkflowsRequest
 //
@@ -29371,21 +32009,25 @@ func (client *Client) ListWorkflows(request *ListWorkflowsRequest) (_result *Lis
 
 // Summary:
 //
-// Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+// Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+// - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
 //
 // - If the target session does not exist, an error frame with the error code 400 is returned.
 //
-// - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
+// - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
 //
-// - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
+// - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
 //
-// - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+// - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+//
+// ## Request signature
+//
+// When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
 //
 // @param tmpReq - LoadAgentSessionRequest
 //
@@ -29400,21 +32042,25 @@ func (client *Client) LoadAgentSessionWithSSE(tmpReq *LoadAgentSessionRequest, r
 
 // Summary:
 //
-// Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+// Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+// - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
 //
 // - If the target session does not exist, an error frame with the error code 400 is returned.
 //
-// - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
+// - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
 //
-// - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
+// - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
 //
-// - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+// - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+//
+// ## Request signature
+//
+// When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
 //
 // @param tmpReq - LoadAgentSessionRequest
 //
@@ -29472,21 +32118,25 @@ func (client *Client) LoadAgentSessionWithOptions(tmpReq *LoadAgentSessionReques
 
 // Summary:
 //
-// Loads the historical messages of an existing agent session and returns them by using Server-Sent Events (SSE) for page refreshes and history recovery after exceptions.
+// Retrieves the historical messages of an existing agent session and returns them over Server-Sent Events (SSE) for page refresh and history recovery after exceptions.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation recovers the details of a specified session and returns the agent response in a streaming manner by using Server-Sent Events (SSE).
+// - This operation is used to recover the details of a specified session and return the agent response in a streaming manner over Server-Sent Events (SSE).
 //
 // - If the target session does not exist, an error frame with the error code 400 is returned.
 //
-// - The response includes processing information about how the agent handles the request, such as message chunks, thinking process, and tool invocation status updates.
+// - The response contains process information about how the agent handles the request, such as message chunks, thinking processes, and tool call status updates.
 //
-// - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum number of turns and being canceled.
+// - The `stopReason` field indicates the reason why the agent stops the current conversation turn. Valid values include but are not limited to reaching the maximum turn limit and being canceled.
 //
-// - The returned content complies with the open source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+// - The returned content conforms to the open source Agent Client Protocol (ACP) specification. For more information, visit https://agentclientprotocol.com.
+//
+// ## Request signature
+//
+// When you call this operation directly over HTTP, use [V3 signatures](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
 //
 // @param request - LoadAgentSessionRequest
 //
@@ -29854,19 +32504,19 @@ func (client *Client) PreviewDatasetVersion(request *PreviewDatasetVersionReques
 
 // Summary:
 //
-// Previews scheduling parameters without creating actual nodes or running instances.
+// Previews scheduling parameters without creating real nodes or running instances.
 //
 // Description:
 //
-// Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. A task ID is not required.
+// Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. No node ID is required.
 //
-// - This operation only performs a simulated preview and does not create or run actual tasks. The simulated cycles returned for weekly and monthly schedules cannot be used as the basis for determining actual trigger dates.
+// - This operation only performs a simulated preview and does not create or run real nodes. The simulated cycles returned for weekly and monthly scheduling cannot be used as the basis for determining actual trigger dates.
 //
 // - `Bizdate` is the starting business date, normalized to 00:00:00 on that date in the time zone of the service region. `TriggerTime` is the scheduled trigger time for the corresponding simulated cycle.
 //
-// - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent an actual task.
+// - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent a real node.
 //
-// - The parsing result for each cycle is indicated by `Success`. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
+// - Each cycle uses `Success` to indicate the parsing result. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
 //
 // @param request - PreviewTaskParametersRequest
 //
@@ -29934,19 +32584,19 @@ func (client *Client) PreviewTaskParametersWithOptions(request *PreviewTaskParam
 
 // Summary:
 //
-// Previews scheduling parameters without creating actual nodes or running instances.
+// Previews scheduling parameters without creating real nodes or running instances.
 //
 // Description:
 //
-// Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. A task ID is not required.
+// Previews the parameter parsing results for each cycle based on the provided script parameters, business date, and scheduling configuration. No node ID is required.
 //
-// - This operation only performs a simulated preview and does not create or run actual tasks. The simulated cycles returned for weekly and monthly schedules cannot be used as the basis for determining actual trigger dates.
+// - This operation only performs a simulated preview and does not create or run real nodes. The simulated cycles returned for weekly and monthly scheduling cannot be used as the basis for determining actual trigger dates.
 //
 // - `Bizdate` is the starting business date, normalized to 00:00:00 on that date in the time zone of the service region. `TriggerTime` is the scheduled trigger time for the corresponding simulated cycle.
 //
-// - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent an actual task.
+// - System identifiers such as `$nodeid` use a simulated context. The preview value of `$nodeid` is `0`, which does not represent a real node.
 //
-// - The parsing result for each cycle is indicated by `Success`. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
+// - Each cycle uses `Success` to indicate the parsing result. If the parsing is successful, `Parameters` is returned. If the parsing fails, `ErrorMessage` is returned, and partial parsing results for the cycle are not returned.
 //
 // @param request - PreviewTaskParametersRequest
 //
@@ -29970,27 +32620,29 @@ func (client *Client) PreviewTaskParameters(request *PreviewTaskParametersReques
 //
 // ## Request description
 //
-// - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
+// - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
 //
-// - The response may include message chunks, thinking procedures, and tool invocation status updates.
+// - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
 //
-// - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+// - The response may include information such as message chunks, reasoning, and tool call status updates.
+//
+// - If the specified session does not exist, an SSE error frame returns a 400 error.
 //
 // - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
 //
-// - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
+// - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
 //
-// - You can optionally provide additional metadata in `Meta` to pass more context to the server.
+// - You can optionally provide additional metadata `Meta` to pass more context to the server.
 //
-// - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+// - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
 //
-// - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+// - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
 //
 // ## Long-running tasks and timeout recovery
 //
-// For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+// For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
 //
-// If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+// If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
 //
 // @param tmpReq - PromptAgentSessionRequest
 //
@@ -30011,27 +32663,29 @@ func (client *Client) PromptAgentSessionWithSSE(tmpReq *PromptAgentSessionReques
 //
 // ## Request description
 //
-// - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
+// - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
 //
-// - The response may include message chunks, thinking procedures, and tool invocation status updates.
+// - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
 //
-// - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+// - The response may include information such as message chunks, reasoning, and tool call status updates.
+//
+// - If the specified session does not exist, an SSE error frame returns a 400 error.
 //
 // - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
 //
-// - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
+// - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
 //
-// - You can optionally provide additional metadata in `Meta` to pass more context to the server.
+// - You can optionally provide additional metadata `Meta` to pass more context to the server.
 //
-// - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+// - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
 //
-// - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+// - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
 //
 // ## Long-running tasks and timeout recovery
 //
-// For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+// For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
 //
-// If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+// If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
 //
 // @param tmpReq - PromptAgentSessionRequest
 //
@@ -30095,27 +32749,29 @@ func (client *Client) PromptAgentSessionWithOptions(tmpReq *PromptAgentSessionRe
 //
 // ## Request description
 //
-// - This API operation sends a user prompt to a specified session ID and accepts the agent response as Server-Sent Events (SSE) streams.
+// - This API operation sends a user prompt to a specified session ID and accepts the response from the agent in a Server-Sent Events (SSE) stream.
 //
-// - The response may include message chunks, thinking procedures, and tool invocation status updates.
+// - When you initiate an HTTP request directly, use [V3 signature](https://www.alibabacloud.com/help/en/sdk/product-overview/v3-request-structure-and-signature) (`ACS3-HMAC-SHA256`).
 //
-// - If the specified session does not exist, a 400 error is returned in an SSE error frame.
+// - The response may include information such as message chunks, reasoning, and tool call status updates.
+//
+// - If the specified session does not exist, an SSE error frame returns a 400 error.
 //
 // - The `stopReason` field indicates the reason why the agent stopped the current conversation turn.
 //
-// - This operation supports multiple types of content blocks as prompt input, such as text and OSS file download links.
+// - Multiple types of content blocks are supported as prompt input, such as text and OSS file download links.
 //
-// - You can optionally provide additional metadata in `Meta` to pass more context to the server.
+// - You can optionally provide additional metadata `Meta` to pass more context to the server.
 //
-// - The returned content complies with the open-source Agent Client Protocol (ACP) specification. For more information, see https://agentclientprotocol.com.
+// - The returned content conforms to the specifications of the open-source Agent Client Protocol (ACP). For more information, see https://agentclientprotocol.com.
 //
-// - **Before you use this API operation, make sure that you fully understand the billing methods and pricing of Data Agent**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
+// - **Make sure that you fully understand the billing methods and pricing of the Data Agent product before you invoke this API operation**: https://www.alibabacloud.com/help/en/dataworks/dataworks-data-agent-agent-billing
 //
 // ## Long-running tasks and timeout recovery
 //
-// For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and target region, first establish an Events subscription and then call PromptAgentSession to read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
+// For long-running tasks that may exceed the single-request timeout, after the GetAgentSessionEvents canary release is enabled for the current account and destination region, establish an Events subscription before sending PromptAgentSession, and read both streams in parallel. Use Events to display real-time progress, and use the Prompt stream to read the final state and business errors of the current turn. Each message is displayed only once.
 //
-// If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Do not automatically resend the prompt.
+// If the Prompt stream times out or disconnects before the final business state is received, the result of the current turn is unknown. Continue to observe Events, and call LoadAgentSession when you need to verify the session history. Avoid automatically resending the Prompt.
 //
 // @param request - PromptAgentSessionRequest
 //
@@ -30137,9 +32793,15 @@ func (client *Client) PromptAgentSession(request *PromptAgentSessionRequest) (_r
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or later to use this operation.
+// 1. You must purchase DataWorks Basic Edition or higher to use this operation.
 //
-// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+// 2. Before calling this operation, create the service-linked role `AliyunServiceRoleForDataWorks`.
+//
+// ## Pre-publish checks
+//
+// 1. Call [RunImageTest](https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest) to test the target image. The test requires a general-purpose resource group ID (`ResourceGroupId`), which you can obtain by calling [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups).
+//
+// 2. Call [ListImageTestResults](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageTestResults) by using the same image ID. After you confirm that the `PublishStage` of the test is `UNPUBLISHED` (the test has passed and the image is pending publication), call this operation.
 //
 // @param request - PublishImageRequest
 //
@@ -30191,9 +32853,15 @@ func (client *Client) PublishImageWithOptions(request *PublishImageRequest, runt
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or later to use this operation.
+// 1. You must purchase DataWorks Basic Edition or higher to use this operation.
 //
-// 2. **Make sure that the service-linked role AliyunServiceRoleForDataWorks is created before you call this operation.**
+// 2. Before calling this operation, create the service-linked role `AliyunServiceRoleForDataWorks`.
+//
+// ## Pre-publish checks
+//
+// 1. Call [RunImageTest](https://api.aliyun.com/document/dataworks-public/2024-05-18/RunImageTest) to test the target image. The test requires a general-purpose resource group ID (`ResourceGroupId`), which you can obtain by calling [ListResourceGroups](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListResourceGroups).
+//
+// 2. Call [ListImageTestResults](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListImageTestResults) by using the same image ID. After you confirm that the `PublishStage` of the test is `UNPUBLISHED` (the test has passed and the image is pending publication), call this operation.
 //
 // @param request - PublishImageRequest
 //
@@ -30363,11 +33031,13 @@ func (client *Client) RemoveKnowledgeBaseAdministrator(request *RemoveKnowledgeB
 
 // Summary:
 //
-// Removes multiple upstream dependencies of a node instance.
+// Removes multiple upstream dependencies of a task instance in batches.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// DataWorks Basic Edition or higher is required.
+//
+// The caller must have the **remove upstream dependencies of instances*	- permission in the workspace to which the target instance belongs. First, call [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) to obtain the ID of the target instance from `PagingInfo.TaskInstances[].Id`. Then, pass this ID to [ListUpstreamTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances) to obtain the IDs of the direct upstream instances to remove from `PagingInfo.UpstreamTaskInstances[].TaskInstance.Id`, and specify them in `UpstreamTaskInstanceIds`.
 //
 // @param tmpReq - RemoveTaskInstanceDependenciesRequest
 //
@@ -30427,11 +33097,13 @@ func (client *Client) RemoveTaskInstanceDependenciesWithOptions(tmpReq *RemoveTa
 
 // Summary:
 //
-// Removes multiple upstream dependencies of a node instance.
+// Removes multiple upstream dependencies of a task instance in batches.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// DataWorks Basic Edition or higher is required.
+//
+// The caller must have the **remove upstream dependencies of instances*	- permission in the workspace to which the target instance belongs. First, call [ListTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTaskInstances) to obtain the ID of the target instance from `PagingInfo.TaskInstances[].Id`. Then, pass this ID to [ListUpstreamTaskInstances](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListUpstreamTaskInstances) to obtain the IDs of the direct upstream instances to remove from `PagingInfo.UpstreamTaskInstances[].TaskInstance.Id`, and specify them in `UpstreamTaskInstanceIds`.
 //
 // @param request - RemoveTaskInstanceDependenciesRequest
 //
@@ -30519,7 +33191,13 @@ func (client *Client) RenameFunction(request *RenameFunctionRequest) (_result *R
 
 // Summary:
 //
-// Renames a node in Data Studio.
+// Renames a data development node.
+//
+// Description:
+//
+// Before calling this operation, ensure that DataWorks is activated in the target region and the caller has permissions to edit data development nodes in the workspace specified by ProjectId. You can obtain the workspace ID from PagingInfo.Projects[].Id returned by [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects). Then, call [ListNodes](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListNodes) in the workspace to get the target node ID from PagingInfo.Nodes[].Id, and submit it with the new Name.
+//
+// If a Forbidden.Access error is returned indicating that Enterprise Edition or Ultimate Edition is required, activate the corresponding edition in the target region before calling this operation. For more information, see [Data development FAQ](https://www.alibabacloud.com/help/en/dataworks/datastudio).
 //
 // @param request - RenameNodeRequest
 //
@@ -30571,7 +33249,13 @@ func (client *Client) RenameNodeWithOptions(request *RenameNodeRequest, runtime 
 
 // Summary:
 //
-// Renames a node in Data Studio.
+// Renames a data development node.
+//
+// Description:
+//
+// Before calling this operation, ensure that DataWorks is activated in the target region and the caller has permissions to edit data development nodes in the workspace specified by ProjectId. You can obtain the workspace ID from PagingInfo.Projects[].Id returned by [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects). Then, call [ListNodes](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListNodes) in the workspace to get the target node ID from PagingInfo.Nodes[].Id, and submit it with the new Name.
+//
+// If a Forbidden.Access error is returned indicating that Enterprise Edition or Ultimate Edition is required, activate the corresponding edition in the target region before calling this operation. For more information, see [Data development FAQ](https://www.alibabacloud.com/help/en/dataworks/datastudio).
 //
 // @param request - RenameNodeRequest
 //
@@ -30659,7 +33343,17 @@ func (client *Client) RenameResource(request *RenameResourceRequest) (_result *R
 
 // Summary:
 //
-// Renames a workflow in Data Studio.
+// Renames a data development workflow.
+//
+// Description:
+//
+// ## Before you begin
+//
+// 1. Activate DataWorks and create a workspace. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query existing workspaces and use the ID of the target workspace in the response as the value of ProjectId.
+//
+// 2. Ensure that the calling account has data development edit permissions for the target workspace.
+//
+// 3. Call [ListWorkflowDefinitions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowDefinitions) in the target workspace to query the workflow that you want to rename, and pass its ID to the Id parameter.
 //
 // @param request - RenameWorkflowDefinitionRequest
 //
@@ -30711,7 +33405,17 @@ func (client *Client) RenameWorkflowDefinitionWithOptions(request *RenameWorkflo
 
 // Summary:
 //
-// Renames a workflow in Data Studio.
+// Renames a data development workflow.
+//
+// Description:
+//
+// ## Before you begin
+//
+// 1. Activate DataWorks and create a workspace. You can call [ListProjects](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjects) to query existing workspaces and use the ID of the target workspace in the response as the value of ProjectId.
+//
+// 2. Ensure that the calling account has data development edit permissions for the target workspace.
+//
+// 3. Call [ListWorkflowDefinitions](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListWorkflowDefinitions) in the target workspace to query the workflow that you want to rename, and pass its ID to the Id parameter.
 //
 // @param request - RenameWorkflowDefinitionRequest
 //
@@ -30733,7 +33437,21 @@ func (client *Client) RenameWorkflowDefinition(request *RenameWorkflowDefinition
 //
 // Description:
 //
-// Replies to a permission_request issued by the DataAgent daemon. Supports submitting answers to ask_user_question or canceling the current interaction. The PermissionRequestId must be obtained from params.data.requestId in the _qwen/notify event (params.kind=permission_request) of the original PromptAgentSession SSE. The reply only returns whether it is accepted. Subsequent execution events are still returned through the original PromptAgentSession SSE. Do not repeatedly submit the same round of prompt.
+// ## Prerequisites
+//
+// - Call CreateAgentSession to create a session, and then call PromptAgentSession to establish a Server-Sent Events (SSE) connection to activate the DataAgent daemon. The daemon shares the same lifecycle as the SSE connection and is immediately released when the connection is disconnected.
+//
+// - If no active SSE connection exists, this operation cannot complete the reply and returns the error code 5225072769238040781.
+//
+// - Complete workflow: CreateAgentSession → PromptAgentSession (SSE) → Wait for the `permission_request` event → ReplyAgentSession.
+//
+// ## Request description
+//
+// - This operation is used to reply to a `permission_request` issued by the DataAgent daemon. You can submit answers to `ask_user_question` or cancel the current interaction.
+//
+// - The `PermissionRequestId` must be obtained from the SSE event of the original PromptAgentSession (the `params.data.requestId` where `params.kind=permission_request` in the `_qwen/notify` event). Do not construct it manually.
+//
+// - The reply result only indicates whether the reply is accepted. Subsequent execution events are still returned through the SSE of the original PromptAgentSession. Do not submit duplicate replies for the same prompt round.
 //
 // @param tmpReq - ReplyAgentSessionRequest
 //
@@ -30795,7 +33513,21 @@ func (client *Client) ReplyAgentSessionWithOptions(tmpReq *ReplyAgentSessionRequ
 //
 // Description:
 //
-// Replies to a permission_request issued by the DataAgent daemon. Supports submitting answers to ask_user_question or canceling the current interaction. The PermissionRequestId must be obtained from params.data.requestId in the _qwen/notify event (params.kind=permission_request) of the original PromptAgentSession SSE. The reply only returns whether it is accepted. Subsequent execution events are still returned through the original PromptAgentSession SSE. Do not repeatedly submit the same round of prompt.
+// ## Prerequisites
+//
+// - Call CreateAgentSession to create a session, and then call PromptAgentSession to establish a Server-Sent Events (SSE) connection to activate the DataAgent daemon. The daemon shares the same lifecycle as the SSE connection and is immediately released when the connection is disconnected.
+//
+// - If no active SSE connection exists, this operation cannot complete the reply and returns the error code 5225072769238040781.
+//
+// - Complete workflow: CreateAgentSession → PromptAgentSession (SSE) → Wait for the `permission_request` event → ReplyAgentSession.
+//
+// ## Request description
+//
+// - This operation is used to reply to a `permission_request` issued by the DataAgent daemon. You can submit answers to `ask_user_question` or cancel the current interaction.
+//
+// - The `PermissionRequestId` must be obtained from the SSE event of the original PromptAgentSession (the `params.data.requestId` where `params.kind=permission_request` in the `_qwen/notify` event). Do not construct it manually.
+//
+// - The reply result only indicates whether the reply is accepted. Subsequent execution events are still returned through the SSE of the original PromptAgentSession. Do not submit duplicate replies for the same prompt round.
 //
 // @param request - ReplyAgentSessionRequest
 //
@@ -30813,11 +33545,11 @@ func (client *Client) ReplyAgentSession(request *ReplyAgentSessionRequest) (_res
 
 // Summary:
 //
-// Reruns multiple task instances in a batch.
+// Reruns multiple task instances.
 //
 // Description:
 //
-// Requires DataWorks Basic Edition or higher.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param tmpReq - RerunTaskInstancesRequest
 //
@@ -30875,11 +33607,11 @@ func (client *Client) RerunTaskInstancesWithOptions(tmpReq *RerunTaskInstancesRe
 
 // Summary:
 //
-// Reruns multiple task instances in a batch.
+// Reruns multiple task instances.
 //
 // Description:
 //
-// Requires DataWorks Basic Edition or higher.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - RerunTaskInstancesRequest
 //
@@ -30897,7 +33629,7 @@ func (client *Client) RerunTaskInstances(request *RerunTaskInstancesRequest) (_r
 
 // Summary:
 //
-// Reruns a workflow instance.
+// Reruns workflow instances.
 //
 // @param tmpReq - RerunWorkflowInstancesRequest
 //
@@ -30991,7 +33723,7 @@ func (client *Client) RerunWorkflowInstancesWithOptions(tmpReq *RerunWorkflowIns
 
 // Summary:
 //
-// Reruns a workflow instance.
+// Reruns workflow instances.
 //
 // @param request - RerunWorkflowInstancesRequest
 //
@@ -31009,11 +33741,11 @@ func (client *Client) RerunWorkflowInstances(request *RerunWorkflowInstancesRequ
 
 // Summary:
 //
-// Resumes multiple paused node instances.
+// Resumes multiple paused task instances.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param tmpReq - ResumeTaskInstancesRequest
 //
@@ -31067,11 +33799,11 @@ func (client *Client) ResumeTaskInstancesWithOptions(tmpReq *ResumeTaskInstances
 
 // Summary:
 //
-// Resumes multiple paused node instances.
+// Resumes multiple paused task instances.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - ResumeTaskInstancesRequest
 //
@@ -31089,11 +33821,11 @@ func (client *Client) ResumeTaskInstances(request *ResumeTaskInstancesRequest) (
 
 // Summary:
 //
-// Searches one or more authorized knowledge bases for knowledge points and returns summaries, relationship paths, and candidates for ambiguous references.
+// Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
 //
 // Description:
 //
-// Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous references.
+// Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
 //
 // @param tmpReq - RetrieveKnowledgePointsRequest
 //
@@ -31117,6 +33849,10 @@ func (client *Client) RetrieveKnowledgePointsWithOptions(tmpReq *RetrieveKnowled
 		request.KnowledgeBaseIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgeBaseIds, dara.String("KnowledgeBaseIds"), dara.String("json"))
 	}
 
+	if !dara.IsNil(tmpReq.KnowledgePointTypes) {
+		request.KnowledgePointTypesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.KnowledgePointTypes, dara.String("KnowledgePointTypes"), dara.String("json"))
+	}
+
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.FocusObjectsShrink) {
 		body["FocusObjects"] = request.FocusObjectsShrink
@@ -31124,6 +33860,10 @@ func (client *Client) RetrieveKnowledgePointsWithOptions(tmpReq *RetrieveKnowled
 
 	if !dara.IsNil(request.KnowledgeBaseIdsShrink) {
 		body["KnowledgeBaseIds"] = request.KnowledgeBaseIdsShrink
+	}
+
+	if !dara.IsNil(request.KnowledgePointTypesShrink) {
+		body["KnowledgePointTypes"] = request.KnowledgePointTypesShrink
 	}
 
 	if !dara.IsNil(request.MaxResults) {
@@ -31159,11 +33899,11 @@ func (client *Client) RetrieveKnowledgePointsWithOptions(tmpReq *RetrieveKnowled
 
 // Summary:
 //
-// Searches one or more authorized knowledge bases for knowledge points and returns summaries, relationship paths, and candidates for ambiguous references.
+// Searches one or more authorized knowledge bases and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
 //
 // Description:
 //
-// Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous references.
+// Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.
 //
 // @param request - RetrieveKnowledgePointsRequest
 //
@@ -31181,11 +33921,11 @@ func (client *Client) RetrieveKnowledgePoints(request *RetrieveKnowledgePointsRe
 
 // Summary:
 //
-// Retries a specified build instance using the original frozen input and configuration.
+// Retries a specified build instance by using the original frozen input and configuration.
 //
 // Description:
 //
-// Retries a knowledge base build task instance. The tenant and caller identity are determined by the POP authentication context.
+// Retries a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
 //
 // @param request - RetryKnowledgeBaseBuildTaskInstanceRequest
 //
@@ -31237,11 +33977,11 @@ func (client *Client) RetryKnowledgeBaseBuildTaskInstanceWithOptions(request *Re
 
 // Summary:
 //
-// Retries a specified build instance using the original frozen input and configuration.
+// Retries a specified build instance by using the original frozen input and configuration.
 //
 // Description:
 //
-// Retries a knowledge base build task instance. The tenant and caller identity are determined by the POP authentication context.
+// Retries a knowledge base build task instance. The tenant and caller identities are determined by the POP authentication context.
 //
 // @param request - RetryKnowledgeBaseBuildTaskInstanceRequest
 //
@@ -31259,11 +33999,11 @@ func (client *Client) RetryKnowledgeBaseBuildTaskInstance(request *RetryKnowledg
 
 // Summary:
 //
-// Revokes a specified user’s retrieval access to a knowledge base.
+// Revokes the knowledge base retrieval permissions of a specified user.
 //
 // Description:
 //
-// Revokes user retrieval permissions. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
+// Revokes the retrieval permissions of a user. Only the owner or administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
 //
 // @param request - RevokeKnowledgeBaseRetrievalRequest
 //
@@ -31315,11 +34055,11 @@ func (client *Client) RevokeKnowledgeBaseRetrievalWithOptions(request *RevokeKno
 
 // Summary:
 //
-// Revokes a specified user’s retrieval access to a knowledge base.
+// Revokes the knowledge base retrieval permissions of a specified user.
 //
 // Description:
 //
-// Revokes user retrieval permissions. Only the knowledge base owner or administrator can perform this operation. The caller and tenant are determined by the POP authentication context.
+// Revokes the retrieval permissions of a user. Only the owner or administrator of the knowledge base can perform this operation. The caller and tenant are determined by the POP authentication context.
 //
 // @param request - RevokeKnowledgeBaseRetrievalRequest
 //
@@ -31341,7 +34081,7 @@ func (client *Client) RevokeKnowledgeBaseRetrieval(request *RevokeKnowledgeBaseR
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required to use this operation.
+// This operation is available only in DataWorks Basic Edition or higher.
 //
 // @param tmpReq - RevokeMemberProjectRolesRequest
 //
@@ -31403,7 +34143,7 @@ func (client *Client) RevokeMemberProjectRolesWithOptions(tmpReq *RevokeMemberPr
 //
 // Description:
 //
-// DataWorks Basic Edition or a more advanced edition is required to use this operation.
+// This operation is available only in DataWorks Basic Edition or higher.
 //
 // @param request - RevokeMemberProjectRolesRequest
 //
@@ -31503,7 +34243,7 @@ func (client *Client) RollbackImage(request *RollbackImageRequest) (_result *Rol
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition or a later version.
+// You must purchase DataWorks Professional Edition or higher to use this operation.
 //
 // @param request - RollbackParameterRequest
 //
@@ -31555,7 +34295,7 @@ func (client *Client) RollbackParameterWithOptions(request *RollbackParameterReq
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition or a later version.
+// You must purchase DataWorks Professional Edition or higher to use this operation.
 //
 // @param request - RollbackParameterRequest
 //
@@ -31875,7 +34615,91 @@ func (client *Client) RunSemanticJob(request *RunSemanticJobRequest) (_result *R
 
 // Summary:
 //
-// Marks multiple node instances as successful.
+// Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
+//
+// Description:
+//
+// Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+//
+// @param tmpReq - SetAgentSessionConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SetAgentSessionConfigResponse
+func (client *Client) SetAgentSessionConfigWithOptions(tmpReq *SetAgentSessionConfigRequest, runtime *dara.RuntimeOptions) (_result *SetAgentSessionConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SetAgentSessionConfigShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Params) {
+		request.ParamsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Params, dara.String("Params"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Id) {
+		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.Jsonrpc) {
+		body["Jsonrpc"] = request.Jsonrpc
+	}
+
+	if !dara.IsNil(request.ParamsShrink) {
+		body["Params"] = request.ParamsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SetAgentSessionConfig"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SetAgentSessionConfigResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the model, execution mode, or reasoning effort of an idle agent session. The settings apply only to the current runtime.
+//
+// Description:
+//
+// Updates the runtime configurations of a ready and idle session. You must specify at least one of ModelId, Mode, or ReasoningEffort. An empty update returns INVALID_SESSION_INITIAL_CONFIG. Omitted fields or fields containing only whitespace do not trigger corresponding updates. This operation updates only runtime configurations and does not save session preferences. Existing configurations may be reapplied during subsequent prompts or session resumptions. Therefore, this operation does not return the save warnings of the legacy model setting operation. Multi-field updates do not guarantee a full rollback. If the update fails, returns SESSION_CONFIG_CHANGE_OUTCOME_UNKNOWN, or times out, call GetAgentSessionConfig to verify the actual values and resubmit the ineffective fields as needed.
+//
+// @param request - SetAgentSessionConfigRequest
+//
+// @return SetAgentSessionConfigResponse
+func (client *Client) SetAgentSessionConfig(request *SetAgentSessionConfigRequest) (_result *SetAgentSessionConfigResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &SetAgentSessionConfigResponse{}
+	_body, _err := client.SetAgentSessionConfigWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Marks multiple task instances as successful.
 //
 // Description:
 //
@@ -31933,7 +34757,7 @@ func (client *Client) SetSuccessTaskInstancesWithOptions(tmpReq *SetSuccessTaskI
 
 // Summary:
 //
-// Marks multiple node instances as successful.
+// Marks multiple task instances as successful.
 //
 // Description:
 //
@@ -32101,7 +34925,7 @@ func (client *Client) StartServerIdeInstance(request *StartServerIdeInstanceRequ
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param tmpReq - StartWorkflowInstancesRequest
 //
@@ -32159,7 +34983,7 @@ func (client *Client) StartWorkflowInstancesWithOptions(tmpReq *StartWorkflowIns
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - StartWorkflowInstancesRequest
 //
@@ -32349,7 +35173,7 @@ func (client *Client) StopDIJob(request *StopDIJobRequest) (_result *StopDIJobRe
 
 // Summary:
 //
-// Requests that a specified build task instance stop and returns its current status.
+// Requests that the specified build task instance stop and returns its current status.
 //
 // Description:
 //
@@ -32401,7 +35225,7 @@ func (client *Client) StopKnowledgeBaseBuildTaskInstanceWithOptions(request *Sto
 
 // Summary:
 //
-// Requests that a specified build task instance stop and returns its current status.
+// Requests that the specified build task instance stop and returns its current status.
 //
 // Description:
 //
@@ -32579,19 +35403,19 @@ func (client *Client) StopServerIdeInstance(request *StopServerIdeInstanceReques
 
 // Summary:
 //
-// Terminates multiple task instances.
+// Stops multiple task instances in a batch.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or higher to use this operation.
+// To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
 //
-// Instance termination mechanism and precautions:
+// ## How DataWorks stops instances
 //
-// 1. Instance termination is an asynchronous operation. Sending a termination request does not mean that the instance stops immediately. Continue to query the instance status after the request to confirm the termination result. If external compute resources are involved, you must also verify the actual status of the remote job.
+// 1. Stopping an instance is asynchronous. An instance may continue to run after you send a stop request. Keep checking the instance status until you can confirm the outcome. If the task uses external compute resources, also check the status of the remote job.
 //
-// 2. The DataWorks instance status may not be consistent with the remote job status. For tasks that rely on external compute resources (such as MaxCompute, EMR, and SSH), DataWorks sends a termination request to the remote end through a client. Due to network exceptions, client compatibility, and other factors, the DataWorks instance may be marked as failed while the remote job is still running. Therefore, you cannot determine that the remote job has terminated based only on the DataWorks instance status. Go to the corresponding computing platform to check the status and manually terminate the job if necessary to prevent the job from continuing to run or consuming additional resources.
+// 2. The status of a DataWorks instance can differ from that of the remote job. For tasks that use external compute resources, such as MaxCompute, EMR, and SSH tasks, DataWorks sends a stop request through a client. Network or client compatibility issues can cause DataWorks to mark the instance as failed while the remote job continues to run. Always check the job status on the corresponding compute platform. If necessary, stop the job manually to prevent it from continuing to consume resources.
 //
-// 3. Pay special attention to MaxCompute tasks that run in public scheduling resource groups. DataWorks public scheduling resource groups will be taken offline soon. Due to component version and compatibility limitations, the termination commands for some MaxCompute tasks may not take effect on the remote end. In this case, go to MaxCompute to query the actual status of the corresponding instance. If it is still running, execute the kill operation in MaxCompute and confirm again that it has terminated.
+// 3. Pay special attention to MaxCompute tasks that use shared resource groups for scheduling. DataWorks will retire these resource groups soon. Component version and compatibility limitations may prevent stop requests from taking effect in MaxCompute. Check the status of the corresponding MaxCompute instance. If it is still running, use the Kill operation in MaxCompute and verify that the instance has stopped.
 //
 // @param tmpReq - StopTaskInstancesRequest
 //
@@ -32645,19 +35469,19 @@ func (client *Client) StopTaskInstancesWithOptions(tmpReq *StopTaskInstancesRequ
 
 // Summary:
 //
-// Terminates multiple task instances.
+// Stops multiple task instances in a batch.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or higher to use this operation.
+// To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
 //
-// Instance termination mechanism and precautions:
+// ## How DataWorks stops instances
 //
-// 1. Instance termination is an asynchronous operation. Sending a termination request does not mean that the instance stops immediately. Continue to query the instance status after the request to confirm the termination result. If external compute resources are involved, you must also verify the actual status of the remote job.
+// 1. Stopping an instance is asynchronous. An instance may continue to run after you send a stop request. Keep checking the instance status until you can confirm the outcome. If the task uses external compute resources, also check the status of the remote job.
 //
-// 2. The DataWorks instance status may not be consistent with the remote job status. For tasks that rely on external compute resources (such as MaxCompute, EMR, and SSH), DataWorks sends a termination request to the remote end through a client. Due to network exceptions, client compatibility, and other factors, the DataWorks instance may be marked as failed while the remote job is still running. Therefore, you cannot determine that the remote job has terminated based only on the DataWorks instance status. Go to the corresponding computing platform to check the status and manually terminate the job if necessary to prevent the job from continuing to run or consuming additional resources.
+// 2. The status of a DataWorks instance can differ from that of the remote job. For tasks that use external compute resources, such as MaxCompute, EMR, and SSH tasks, DataWorks sends a stop request through a client. Network or client compatibility issues can cause DataWorks to mark the instance as failed while the remote job continues to run. Always check the job status on the corresponding compute platform. If necessary, stop the job manually to prevent it from continuing to consume resources.
 //
-// 3. Pay special attention to MaxCompute tasks that run in public scheduling resource groups. DataWorks public scheduling resource groups will be taken offline soon. Due to component version and compatibility limitations, the termination commands for some MaxCompute tasks may not take effect on the remote end. In this case, go to MaxCompute to query the actual status of the corresponding instance. If it is still running, execute the kill operation in MaxCompute and confirm again that it has terminated.
+// 3. Pay special attention to MaxCompute tasks that use shared resource groups for scheduling. DataWorks will retire these resource groups soon. Component version and compatibility limitations may prevent stop requests from taking effect in MaxCompute. Check the status of the corresponding MaxCompute instance. If it is still running, use the Kill operation in MaxCompute and verify that the instance has stopped.
 //
 // @param request - StopTaskInstancesRequest
 //
@@ -32675,11 +35499,11 @@ func (client *Client) StopTaskInstances(request *StopTaskInstancesRequest) (_res
 
 // Summary:
 //
-// Terminates multiple workflow instances.
+// Stops multiple workflow instances in a single request.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or higher to use this feature.
+// This operation is available in DataWorks Basic Edition and higher editions.
 //
 // @param tmpReq - StopWorkflowInstancesRequest
 //
@@ -32733,11 +35557,11 @@ func (client *Client) StopWorkflowInstancesWithOptions(tmpReq *StopWorkflowInsta
 
 // Summary:
 //
-// Terminates multiple workflow instances.
+// Stops multiple workflow instances in a single request.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or higher to use this feature.
+// This operation is available in DataWorks Basic Edition and higher editions.
 //
 // @param request - StopWorkflowInstancesRequest
 //
@@ -32755,7 +35579,7 @@ func (client *Client) StopWorkflowInstances(request *StopWorkflowInstancesReques
 
 // Summary:
 //
-// Submits a batch request to transfer table ownership.
+// Submits a batch task to transfer table ownership.
 //
 // @param tmpReq - SubmitBatchChangeTableOwnerRequest
 //
@@ -32813,7 +35637,7 @@ func (client *Client) SubmitBatchChangeTableOwnerWithOptions(tmpReq *SubmitBatch
 
 // Summary:
 //
-// Submits a batch request to transfer table ownership.
+// Submits a batch task to transfer table ownership.
 //
 // @param request - SubmitBatchChangeTableOwnerRequest
 //
@@ -32831,7 +35655,7 @@ func (client *Client) SubmitBatchChangeTableOwner(request *SubmitBatchChangeTabl
 
 // Summary:
 //
-// Commits a file to the development environment of the scheduling system to generate a task.
+// Submits a file to the development environment of the scheduling system to generate the corresponding node.
 //
 // @param request - SubmitFileRequest
 //
@@ -32891,7 +35715,7 @@ func (client *Client) SubmitFileWithOptions(request *SubmitFileRequest, runtime 
 
 // Summary:
 //
-// Commits a file to the development environment of the scheduling system to generate a task.
+// Submits a file to the development environment of the scheduling system to generate the corresponding node.
 //
 // @param request - SubmitFileRequest
 //
@@ -32913,7 +35737,7 @@ func (client *Client) SubmitFile(request *SubmitFileRequest) (_result *SubmitFil
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or higher to use this operation.
+// To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
 //
 // @param tmpReq - SuspendTaskInstancesRequest
 //
@@ -32971,7 +35795,7 @@ func (client *Client) SuspendTaskInstancesWithOptions(tmpReq *SuspendTaskInstanc
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or higher to use this operation.
+// To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
 //
 // @param request - SuspendTaskInstancesRequest
 //
@@ -32993,7 +35817,7 @@ func (client *Client) SuspendTaskInstances(request *SuspendTaskInstancesRequest)
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition or higher to use this operation.
+// DataWorks Enterprise Edition or later is required.
 //
 // @param tmpReq - TagDataAssetsRequest
 //
@@ -33071,7 +35895,7 @@ func (client *Client) TagDataAssetsWithOptions(tmpReq *TagDataAssetsRequest, run
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition or higher to use this operation.
+// DataWorks Enterprise Edition or later is required.
 //
 // @param request - TagDataAssetsRequest
 //
@@ -33089,15 +35913,13 @@ func (client *Client) TagDataAssets(request *TagDataAssetsRequest) (_result *Tag
 
 // Summary:
 //
-// Test the connectivity of a data source on a resource group.
+// Tests the connectivity of a data source on a resource group.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or higher to use this operation.
 //
-// 2. You must have at least one of the following roles in the DataWorks project space:&lt;br&gt;
-//
-//	Tenant Owner, Workspace Administrator, Deployer, Developer, Project Owner, or Operator.
+// 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, deployer, developer, project owner, or operator.
 //
 // @param request - TestDataSourceConnectivityRequest
 //
@@ -33149,15 +35971,13 @@ func (client *Client) TestDataSourceConnectivityWithOptions(request *TestDataSou
 
 // Summary:
 //
-// Test the connectivity of a data source on a resource group.
+// Tests the connectivity of a data source on a resource group.
 //
 // Description:
 //
-// 1. You must purchase DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or higher to use this operation.
 //
-// 2. You must have at least one of the following roles in the DataWorks project space:&lt;br&gt;
-//
-//	Tenant Owner, Workspace Administrator, Deployer, Developer, Project Owner, or Operator.
+// 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, workspace administrator, deployer, developer, project owner, or operator.
 //
 // @param request - TestDataSourceConnectivityRequest
 //
@@ -33351,19 +36171,19 @@ func (client *Client) UnTagDataAssets(request *UnTagDataAssetsRequest) (_result 
 
 // Summary:
 //
-// Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
 //
 // Description:
 //
-// This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
 //
 // Updates a custom agent that the current identity has administrative permissions for. The Name parameter is used to locate the target agent and is not used for renaming. Call GetAgent first to read the current AgentVersion, and explicitly pass ExpectedVersion during the update. If a conflict occurs, re-read the version and verify the differences instead of blindly overwriting.
 //
-// Omit reference lists that do not need to be modified. The current new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already includes Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name is not a valid tool configuration.
+// Omit reference lists that do not need to be modified. The new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already include Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name does not constitute a valid tool configuration.
 //
-// For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector for custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
+// For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector of custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
 //
-// If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before requesting publication. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
+// If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
 //
 // @param tmpReq - UpdateAgentRequest
 //
@@ -33385,6 +36205,10 @@ func (client *Client) UpdateAgentWithOptions(tmpReq *UpdateAgentRequest, runtime
 
 	if !dara.IsNil(tmpReq.ExpertSuites) {
 		request.ExpertSuitesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ExpertSuites, dara.String("ExpertSuites"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.InitialConfigOptions) {
+		request.InitialConfigOptionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.InitialConfigOptions, dara.String("InitialConfigOptions"), dara.String("json"))
 	}
 
 	if !dara.IsNil(tmpReq.Metadata) {
@@ -33426,6 +36250,10 @@ func (client *Client) UpdateAgentWithOptions(tmpReq *UpdateAgentRequest, runtime
 
 	if !dara.IsNil(request.ExpertSuitesShrink) {
 		body["ExpertSuites"] = request.ExpertSuitesShrink
+	}
+
+	if !dara.IsNil(request.InitialConfigOptionsShrink) {
+		body["InitialConfigOptions"] = request.InitialConfigOptionsShrink
 	}
 
 	if !dara.IsNil(request.MetadataShrink) {
@@ -33489,19 +36317,19 @@ func (client *Client) UpdateAgentWithOptions(tmpReq *UpdateAgentRequest, runtime
 
 // Summary:
 //
-// Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// Updates the definition of a specified agent and increments the definition version, with the option to publish immediately. This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
 //
 // Description:
 //
-// This operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, make sure that the canary release feature is enabled for the current account and the target region.
 //
 // Updates a custom agent that the current identity has administrative permissions for. The Name parameter is used to locate the target agent and is not used for renaming. Call GetAgent first to read the current AgentVersion, and explicitly pass ExpectedVersion during the update. If a conflict occurs, re-read the version and verify the differences instead of blindly overwriting.
 //
-// Omit reference lists that do not need to be modified. The current new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already includes Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name is not a valid tool configuration.
+// Omit reference lists that do not need to be modified. The new backend retains existing references for empty arrays of Tools, Skills, and CallableAgents, but clears references for an empty array of ExpertSuites. A unified empty array clearing rule cannot be used. Tools already include Kind and the corresponding tool configurations, using the same structure as CreateAgent. Specifying only Name does not constitute a valid tool configuration.
 //
-// For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector for custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
+// For official skills, specify only Source=OFFICIAL and SkillId. For official suites, specify only Source=OFFICIAL and SuiteId, without mixing in name, version, or artifact fields. The integer Version and VersionSelector of custom resources are mutually exclusive. The version selection capability depends on the deployment of the target server.
 //
-// If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before requesting publication. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
+// If PublishImmediately is omitted or set to false, only the definition is saved. If it is set to true, a new draft version is saved before a publish request is made. Saving and publishing are not atomic operations. If publishing fails, the draft version may have already been incremented. In this case, call GetAgent to read the current version before deciding whether to retry, to avoid generating duplicate versions.
 //
 // @param request - UpdateAgentRequest
 //
@@ -33519,11 +36347,11 @@ func (client *Client) UpdateAgent(request *UpdateAgentRequest) (_result *UpdateA
 
 // Summary:
 //
-// Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+// Modifies the title of an agent session accessible to the current identity without changing the task execution status.
 //
 // Description:
 //
-// Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+// Modifies the title of an agent session accessible to the current identity without changing the task execution status.
 //
 // @param tmpReq - UpdateAgentSessionTitleRequest
 //
@@ -33581,11 +36409,11 @@ func (client *Client) UpdateAgentSessionTitleWithOptions(tmpReq *UpdateAgentSess
 
 // Summary:
 //
-// Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+// Modifies the title of an agent session accessible to the current identity without changing the task execution status.
 //
 // Description:
 //
-// Modifies the title of an agent session accessible by the current identity without changing the task execution status.
+// Modifies the title of an agent session accessible to the current identity without changing the task execution status.
 //
 // @param request - UpdateAgentSessionTitleRequest
 //
@@ -33603,7 +36431,7 @@ func (client *Client) UpdateAgentSessionTitle(request *UpdateAgentSessionTitleRe
 
 // Summary:
 //
-// Updates the information about a custom alert monitoring rule.
+// Updates a custom monitoring alert rule.
 //
 // @param tmpReq - UpdateAlertRuleRequest
 //
@@ -33677,7 +36505,7 @@ func (client *Client) UpdateAlertRuleWithOptions(tmpReq *UpdateAlertRuleRequest,
 
 // Summary:
 //
-// Updates the information about a custom alert monitoring rule.
+// Updates a custom monitoring alert rule.
 //
 // @param request - UpdateAlertRuleRequest
 //
@@ -33695,7 +36523,7 @@ func (client *Client) UpdateAlertRule(request *UpdateAlertRuleRequest) (_result 
 
 // Summary:
 //
-// Updates a workflow.
+// Updates a business flow.
 //
 // @param request - UpdateBusinessRequest
 //
@@ -33759,7 +36587,7 @@ func (client *Client) UpdateBusinessWithOptions(request *UpdateBusinessRequest, 
 
 // Summary:
 //
-// Updates a workflow.
+// Updates a business flow.
 //
 // @param request - UpdateBusinessRequest
 //
@@ -33777,7 +36605,7 @@ func (client *Client) UpdateBusiness(request *UpdateBusinessRequest) (_result *U
 
 // Summary:
 //
-// Updates a scheduling calendar. This is a full update that requires you to submit the complete editable configuration.
+// Updates a scheduling calendar. This operation performs a full update and requires the complete editable configuration.
 //
 // Description:
 //
@@ -33881,7 +36709,7 @@ func (client *Client) UpdateCalendarWithOptions(tmpReq *UpdateCalendarRequest, r
 
 // Summary:
 //
-// Updates a scheduling calendar. This is a full update that requires you to submit the complete editable configuration.
+// Updates a scheduling calendar. This operation performs a full update and requires the complete editable configuration.
 //
 // Description:
 //
@@ -34147,7 +36975,7 @@ func (client *Client) UpdateComponent(request *UpdateComponentRequest) (_result 
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or later is required.
+// 1. DataWorks Basic Edition or a higher edition is required.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
 //
@@ -34213,7 +37041,7 @@ func (client *Client) UpdateComputeResourceWithOptions(request *UpdateComputeRes
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or later is required.
+// 1. DataWorks Basic Edition or a higher edition is required.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace: tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
 //
@@ -34233,15 +37061,15 @@ func (client *Client) UpdateComputeResource(request *UpdateComputeResourceReques
 
 // Summary:
 //
-// Updates the account mapping of a compute resource. Currently supports EMR and Serverless Spark resource types.
+// Updates the account mapping for compute resources. EMR and Serverless Spark resources are currently supported.
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or a higher edition is required.
+// 1. You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.
+// 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
 //
 // @param tmpReq - UpdateComputeResourceAuthUserMappingsRequest
 //
@@ -34307,15 +37135,15 @@ func (client *Client) UpdateComputeResourceAuthUserMappingsWithOptions(tmpReq *U
 
 // Summary:
 //
-// Updates the account mapping of a compute resource. Currently supports EMR and Serverless Spark resource types.
+// Updates the account mapping for compute resources. EMR and Serverless Spark resources are currently supported.
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or a higher edition is required.
+// 1. You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&amp;M engineer.
+// 3. Tenant owner, tenant administrator, workspace administrator, project owner, or O&M engineer.
 //
 // @param request - UpdateComputeResourceAuthUserMappingsRequest
 //
@@ -34775,7 +37603,7 @@ func (client *Client) UpdateDIJob(request *UpdateDIJobRequest) (_result *UpdateD
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+// You must purchase DataWorks Enterprise Edition or higher to use this feature.
 //
 // @param tmpReq - UpdateDataAssetTagRequest
 //
@@ -34845,7 +37673,7 @@ func (client *Client) UpdateDataAssetTagWithOptions(tmpReq *UpdateDataAssetTagRe
 //
 // Description:
 //
-// You must purchase DataWorks Enterprise Edition or a later edition to use this feature.
+// You must purchase DataWorks Enterprise Edition or higher to use this feature.
 //
 // @param request - UpdateDataAssetTagRequest
 //
@@ -34863,11 +37691,11 @@ func (client *Client) UpdateDataAssetTag(request *UpdateDataAssetTagRequest) (_r
 
 // Summary:
 //
-// Updates a specified data quality monitoring alert rule.
+// Updates the specified data quality monitoring alert rule.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param tmpReq - UpdateDataQualityAlertRuleRequest
 //
@@ -34937,11 +37765,11 @@ func (client *Client) UpdateDataQualityAlertRuleWithOptions(tmpReq *UpdateDataQu
 
 // Summary:
 //
-// Updates a specified data quality monitoring alert rule.
+// Updates the specified data quality monitoring alert rule.
 //
 // Description:
 //
-// DataWorks Basic Edition or later is required.
+// DataWorks Basic Edition or higher is required.
 //
 // @param request - UpdateDataQualityAlertRuleRequest
 //
@@ -35330,11 +38158,11 @@ func (client *Client) UpdateDataQualityRuleTemplate(request *UpdateDataQualityRu
 
 // Summary:
 //
-// Updates a data quality monitor.
+// Updates a data quality scan.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param tmpReq - UpdateDataQualityScanRequest
 //
@@ -35440,11 +38268,11 @@ func (client *Client) UpdateDataQualityScanWithOptions(tmpReq *UpdateDataQuality
 
 // Summary:
 //
-// Updates a data quality monitor.
+// Updates a data quality scan.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this feature.
 //
 // @param request - UpdateDataQualityScanRequest
 //
@@ -35462,11 +38290,11 @@ func (client *Client) UpdateDataQualityScan(request *UpdateDataQualityScanReques
 
 // Summary:
 //
-// # Updates a data quality rule template in a project
+// Updates the configuration of a data quality rule template in a specified workspace.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - UpdateDataQualityTemplateRequest
 //
@@ -35524,11 +38352,11 @@ func (client *Client) UpdateDataQualityTemplateWithOptions(request *UpdateDataQu
 
 // Summary:
 //
-// # Updates a data quality rule template in a project
+// Updates the configuration of a data quality rule template in a specified workspace.
 //
 // Description:
 //
-// DataWorks Basic Edition or a higher edition is required.
+// You must purchase DataWorks Basic Edition or higher to use this operation.
 //
 // @param request - UpdateDataQualityTemplateRequest
 //
@@ -35546,15 +38374,15 @@ func (client *Client) UpdateDataQualityTemplate(request *UpdateDataQualityTempla
 
 // Summary:
 //
-// Modifies a specified data source based on the data source ID.
+// Updates the data source with the specified ID.
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or later is required.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Tenant Administrator, Workspace Administrator, Project Owner, or O&M Engineer.
+// - tenant owner, tenant administrator, workspace administrator, project owner, or operator.
 //
 // @param request - UpdateDataSourceRequest
 //
@@ -35614,15 +38442,15 @@ func (client *Client) UpdateDataSourceWithOptions(request *UpdateDataSourceReque
 
 // Summary:
 //
-// Modifies a specified data source based on the data source ID.
+// Updates the data source with the specified ID.
 //
 // Description:
 //
-// 1. DataWorks Basic Edition or later is required.
+// 1. You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // 2. You must have at least one of the following roles in the DataWorks workspace:
 //
-// - Tenant Owner, Tenant Administrator, Workspace Administrator, Project Owner, or O&M Engineer.
+// - tenant owner, tenant administrator, workspace administrator, project owner, or operator.
 //
 // @param request - UpdateDataSourceRequest
 //
@@ -35970,7 +38798,7 @@ func (client *Client) UpdateFile(request *UpdateFileRequest) (_result *UpdateFil
 
 // Summary:
 //
-// Invoke UpdateFolder to update the folder information.
+// Updates the information about a folder.
 //
 // @param request - UpdateFolderRequest
 //
@@ -36026,7 +38854,7 @@ func (client *Client) UpdateFolderWithOptions(request *UpdateFolderRequest, runt
 
 // Summary:
 //
-// Invoke UpdateFolder to update the folder information.
+// Updates the information about a folder.
 //
 // @param request - UpdateFolderRequest
 //
@@ -36044,7 +38872,7 @@ func (client *Client) UpdateFolder(request *UpdateFolderRequest) (_result *Updat
 
 // Summary:
 //
-// Updates the basic information about a user-defined function (UDF) in Data Studio. This API operation performs an incremental update. The update information is described by using FlowSpec.
+// Updates the information of a user-defined function (UDF). Updates are applied incrementally and described in the FlowSpec format.
 //
 // @param request - UpdateFunctionRequest
 //
@@ -36096,7 +38924,7 @@ func (client *Client) UpdateFunctionWithOptions(request *UpdateFunctionRequest, 
 
 // Summary:
 //
-// Updates the basic information about a user-defined function (UDF) in Data Studio. This API operation performs an incremental update. The update information is described by using FlowSpec.
+// Updates the information of a user-defined function (UDF). Updates are applied incrementally and described in the FlowSpec format.
 //
 // @param request - UpdateFunctionRequest
 //
@@ -36114,7 +38942,81 @@ func (client *Client) UpdateFunction(request *UpdateFunctionRequest) (_result *U
 
 // Summary:
 //
-// Reports the check result of an extension point event message through a callback.
+// Updates the code repository configuration.
+//
+// @param request - UpdateGitRepositoryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateGitRepositoryResponse
+func (client *Client) UpdateGitRepositoryWithOptions(request *UpdateGitRepositoryRequest, runtime *dara.RuntimeOptions) (_result *UpdateGitRepositoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConnectionProperties) {
+		body["ConnectionProperties"] = request.ConnectionProperties
+	}
+
+	if !dara.IsNil(request.ConnectionPropertiesMode) {
+		body["ConnectionPropertiesMode"] = request.ConnectionPropertiesMode
+	}
+
+	if !dara.IsNil(request.Id) {
+		body["Id"] = request.Id
+	}
+
+	if !dara.IsNil(request.ProjectId) {
+		body["ProjectId"] = request.ProjectId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateGitRepository"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateGitRepositoryResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the code repository configuration.
+//
+// @param request - UpdateGitRepositoryRequest
+//
+// @return UpdateGitRepositoryResponse
+func (client *Client) UpdateGitRepository(request *UpdateGitRepositoryRequest) (_result *UpdateGitRepositoryResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateGitRepositoryResponse{}
+	_body, _err := client.UpdateGitRepositoryWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Reports the check result for an extension point message to DataWorks.
 //
 // @param request - UpdateIDEEventResultRequest
 //
@@ -36170,7 +39072,7 @@ func (client *Client) UpdateIDEEventResultWithOptions(request *UpdateIDEEventRes
 
 // Summary:
 //
-// Reports the check result of an extension point event message through a callback.
+// Reports the check result for an extension point message to DataWorks.
 //
 // @param request - UpdateIDEEventResultRequest
 //
@@ -36322,7 +39224,7 @@ func (client *Client) UpdateImage(request *UpdateImageRequest) (_result *UpdateI
 //
 // Description:
 //
-// Updates a knowledge base. The tenant and caller identities are determined by the POP authentication context.
+// Updates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
 //
 // @param request - UpdateKnowledgeBaseRequest
 //
@@ -36378,7 +39280,7 @@ func (client *Client) UpdateKnowledgeBaseWithOptions(request *UpdateKnowledgeBas
 //
 // Description:
 //
-// Updates a knowledge base. The tenant and caller identities are determined by the POP authentication context.
+// Updates a knowledge base. The tenant and caller identity are determined by the POP authentication context.
 //
 // @param request - UpdateKnowledgeBaseRequest
 //
@@ -36520,7 +39422,7 @@ func (client *Client) UpdateKnowledgeBaseBuildTask(request *UpdateKnowledgeBaseB
 //
 // Description:
 //
-// Updates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+// Updates a knowledge object. The tenant and caller identity are determined by the POP authentication context.
 //
 // @param tmpReq - UpdateKnowledgeObjectRequest
 //
@@ -36606,7 +39508,7 @@ func (client *Client) UpdateKnowledgeObjectWithOptions(tmpReq *UpdateKnowledgeOb
 //
 // Description:
 //
-// Updates a knowledge object. The tenant and caller identities are determined by the POP authentication context.
+// Updates a knowledge object. The tenant and caller identity are determined by the POP authentication context.
 //
 // @param request - UpdateKnowledgeObjectRequest
 //
@@ -36628,7 +39530,7 @@ func (client *Client) UpdateKnowledgeObject(request *UpdateKnowledgeObjectReques
 //
 // Description:
 //
-// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+// Manages knowledge sources in a knowledge base. The identity is determined by the POP context. Credentials are omitted from query responses.
 //
 // @param tmpReq - UpdateKnowledgeSourceRequest
 //
@@ -36714,7 +39616,7 @@ func (client *Client) UpdateKnowledgeSourceWithOptions(tmpReq *UpdateKnowledgeSo
 //
 // Description:
 //
-// Manages knowledge sources in a knowledge base. The identity is determined by the POP context, and credentials are not returned in the response.
+// Manages knowledge sources in a knowledge base. The identity is determined by the POP context. Credentials are omitted from query responses.
 //
 // @param request - UpdateKnowledgeSourceRequest
 //
@@ -37190,11 +40092,11 @@ func (client *Client) UpdateNode(request *UpdateNodeRequest) (_result *UpdateNod
 
 // Summary:
 //
-// Updates a parameter. This operation performs an incremental update and modifies only the specified fields.
+// Updates a parameter. This is an incremental update that modifies only the specified fields.
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition and later.
+// DataWorks Professional Edition or higher is required.
 //
 // @param tmpReq - UpdateParameterRequest
 //
@@ -37256,11 +40158,11 @@ func (client *Client) UpdateParameterWithOptions(tmpReq *UpdateParameterRequest,
 
 // Summary:
 //
-// Updates a parameter. This operation performs an incremental update and modifies only the specified fields.
+// Updates a parameter. This is an incremental update that modifies only the specified fields.
 //
 // Description:
 //
-// This operation is available only in DataWorks Professional Edition and later.
+// DataWorks Professional Edition or higher is required.
 //
 // @param request - UpdateParameterRequest
 //
@@ -37402,11 +40304,11 @@ func (client *Client) UpdateProcessDefinition(request *UpdateProcessDefinitionRe
 
 // Summary:
 //
-// This operation updates a DataWorks workspace.
+// Updates a DataWorks workspace.
 //
 // Description:
 //
-// This feature requires DataWorks Basic Edition or a later version.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param request - UpdateProjectRequest
 //
@@ -37474,11 +40376,11 @@ func (client *Client) UpdateProjectWithOptions(request *UpdateProjectRequest, ru
 
 // Summary:
 //
-// This operation updates a DataWorks workspace.
+// Updates a DataWorks workspace.
 //
 // Description:
 //
-// This feature requires DataWorks Basic Edition or a later version.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param request - UpdateProjectRequest
 //
@@ -37497,6 +40399,10 @@ func (client *Client) UpdateProject(request *UpdateProjectRequest) (_result *Upd
 // Summary:
 //
 // Updates the permissions of a custom role in a workspace.
+//
+// Description:
+//
+// The caller must have role management permissions for the target workspace. If you call this operation as a RAM user or RAM role, you must also be granted the `dataworks:UpdateProjectRole` permission.
 //
 // @param tmpReq - UpdateProjectRoleRequest
 //
@@ -37562,6 +40468,10 @@ func (client *Client) UpdateProjectRoleWithOptions(tmpReq *UpdateProjectRoleRequ
 //
 // Updates the permissions of a custom role in a workspace.
 //
+// Description:
+//
+// The caller must have role management permissions for the target workspace. If you call this operation as a RAM user or RAM role, you must also be granted the `dataworks:UpdateProjectRole` permission.
+//
 // @param request - UpdateProjectRoleRequest
 //
 // @return UpdateProjectRoleResponse
@@ -37573,6 +40483,197 @@ func (client *Client) UpdateProjectRole(request *UpdateProjectRoleRequest) (_res
 		return _result, _err
 	}
 	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a local document knowledge resource file.
+//
+// Description:
+//
+// Replaces the content of an existing resource file. The maximum file size is 10 MiB. A success response indicates that the upload task is accepted. You can call the GetReferenceFile operation to query the final status. If the task fails, the original content is retained. Upload tasks for the same file in the same object are mutually exclusive.
+//
+// @param request - UpdateReferenceFileRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateReferenceFileResponse
+func (client *Client) UpdateReferenceFileWithOptions(request *UpdateReferenceFileRequest, runtime *dara.RuntimeOptions) (_result *UpdateReferenceFileResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ProjectId) {
+		query["ProjectId"] = request.ProjectId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.FileName) {
+		body["FileName"] = request.FileName
+	}
+
+	if !dara.IsNil(request.ObjectId) {
+		body["ObjectId"] = request.ObjectId
+	}
+
+	if !dara.IsNil(request.ResourceFile) {
+		body["ResourceFile"] = request.ResourceFile
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateReferenceFile"),
+		Version:     dara.String("2024-05-18"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateReferenceFileResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates a local document knowledge resource file.
+//
+// Description:
+//
+// Replaces the content of an existing resource file. The maximum file size is 10 MiB. A success response indicates that the upload task is accepted. You can call the GetReferenceFile operation to query the final status. If the task fails, the original content is retained. Upload tasks for the same file in the same object are mutually exclusive.
+//
+// @param request - UpdateReferenceFileRequest
+//
+// @return UpdateReferenceFileResponse
+func (client *Client) UpdateReferenceFile(request *UpdateReferenceFileRequest) (_result *UpdateReferenceFileResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateReferenceFileResponse{}
+	_body, _err := client.UpdateReferenceFileWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) UpdateReferenceFileAdvance(request *UpdateReferenceFileAdvanceRequest, runtime *dara.RuntimeOptions) (_result *UpdateReferenceFileResponse, _err error) {
+	// Step 0: init client
+	if dara.IsNil(client.Credential) {
+		_err = &openapi.ClientError{
+			Code:    dara.String("InvalidCredentials"),
+			Message: dara.String("Please set up the credentials correctly. If you are setting them through environment variables, please ensure that ALIBABA_CLOUD_ACCESS_KEY_ID and ALIBABA_CLOUD_ACCESS_KEY_SECRET are set correctly. See https://help.aliyun.com/zh/sdk/developer-reference/configure-the-alibaba-cloud-accesskey-environment-variable-on-linux-macos-and-windows-systems for more details."),
+		}
+		return _result, _err
+	}
+
+	credentialModel, _err := client.Credential.GetCredential()
+	if _err != nil {
+		return _result, _err
+	}
+
+	accessKeyId := dara.StringValue(credentialModel.AccessKeyId)
+	accessKeySecret := dara.StringValue(credentialModel.AccessKeySecret)
+	securityToken := dara.StringValue(credentialModel.SecurityToken)
+	credentialType := dara.StringValue(credentialModel.Type)
+	openPlatformEndpoint := dara.StringValue(client.OpenPlatformEndpoint)
+	if dara.IsNil(dara.String(openPlatformEndpoint)) || openPlatformEndpoint == "" {
+		openPlatformEndpoint = "openplatform.aliyuncs.com"
+	}
+
+	if dara.IsNil(dara.String(credentialType)) {
+		credentialType = "access_key"
+	}
+
+	authConfig := &openapiutil.Config{
+		AccessKeyId:     dara.String(accessKeyId),
+		AccessKeySecret: dara.String(accessKeySecret),
+		SecurityToken:   dara.String(securityToken),
+		Type:            dara.String(credentialType),
+		Endpoint:        dara.String(openPlatformEndpoint),
+		Protocol:        client.Protocol,
+		RegionId:        client.RegionId,
+	}
+	authClient, _err := openapi.NewClient(authConfig)
+	if _err != nil {
+		return _result, _err
+	}
+
+	authRequest := map[string]*string{
+		"Product":  dara.String("dataworks-public"),
+		"RegionId": client.RegionId,
+	}
+	authReq := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(authRequest),
+	}
+	authParams := &openapiutil.Params{
+		Action:      dara.String("AuthorizeFileUpload"),
+		Version:     dara.String("2019-12-19"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	authResponse := map[string]interface{}{}
+	fileObj := &dara.FileField{}
+	ossHeader := map[string]interface{}{}
+	tmpBody := map[string]interface{}{}
+	useAccelerate := false
+	authResponseBody := make(map[string]*string)
+	updateReferenceFileReq := &UpdateReferenceFileRequest{}
+	openapiutil.Convert(request, updateReferenceFileReq)
+	if !dara.IsNil(request.ResourceFileObject) {
+		authResponse, _err = authClient.CallApi(authParams, authReq, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+
+		tmpBody = dara.ToMap(authResponse["body"])
+		useAccelerate = dara.ForceBoolean(tmpBody["UseAccelerate"])
+		authResponseBody = openapiutil.StringifyMapValue(tmpBody)
+		fileObj = &dara.FileField{
+			Filename:    authResponseBody["ObjectKey"],
+			Content:     request.ResourceFileObject,
+			ContentType: dara.String(""),
+		}
+		ossHeader = map[string]interface{}{
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
+			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
+			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
+			"Signature":             dara.StringValue(authResponseBody["Signature"]),
+			"key":                   dara.StringValue(authResponseBody["ObjectKey"]),
+			"file":                  fileObj,
+			"success_action_status": "201",
+		}
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		updateReferenceFileReq.ResourceFile = dara.String("http://" + dara.StringValue(authResponseBody["Bucket"]) + "." + dara.StringValue(authResponseBody["Endpoint"]) + "/" + dara.StringValue(authResponseBody["ObjectKey"]))
+	}
+
+	updateReferenceFileResp, _err := client.UpdateReferenceFileWithOptions(updateReferenceFileReq, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+
+	_result = updateReferenceFileResp
 	return _result, _err
 }
 
@@ -37733,7 +40834,7 @@ func (client *Client) UpdateResourceAdvance(request *UpdateResourceAdvanceReques
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -37741,7 +40842,7 @@ func (client *Client) UpdateResourceAdvance(request *UpdateResourceAdvanceReques
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -37915,21 +41016,21 @@ func (client *Client) UpdateRoute(request *UpdateRouteRequest) (_result *UpdateR
 
 // Summary:
 //
-// To modify the configuration of an existing security policy, you must be both a DataWorks tenant administrator and a security administrator.
+// Updates the configuration of an existing security policy. Requires DataWorks tenant administrator and security administrator permissions.
 //
 // Description:
 //
-// ## Usage
+// ## Before you begin
 //
-// - Use this API to update a specified security policy, including its name, description, associated workspace IDs, and policy content.
+// Activate DataWorks in the target region and use an identity with tenant-level security policy management permissions to call this operation. Obtain the policy ID of the current tenant from `PagingInfo.SecurityStrategies[].Id` in the response of [ListSecurityStrategies](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListSecurityStrategies), and then verify the scope and configuration of the existing policy by calling [GetSecurityStrategy](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetSecurityStrategy).
 //
-// - You cannot modify some properties of default system policies, such as the schema name and control module.
+// ## Update rules
 //
-// - When `ControlDwScope` is set to `Workspace`, use the `Workspaces` parameter to associate the policy with specific workspaces.
+// - For workspace-level policies, submit the updated complete list of workspace IDs in `Workspaces`. To retain the existing scope, pass back the original list. For tenant-level policies, `Workspaces` must not contain any workspaces.
 //
-// - When updating the policy content (`Content`), ensure that the provided controllers (`Controllers`) conform to the requirements of the selected schema.
+// - For system default policies, only `Content.Controllers` can be adjusted in the control configuration. When updating control items, `Controllers` must comply with the schema used by the policy.
 //
-// - The optional `ClientToken` parameter ensures request idempotence.
+// - You can use `ClientToken` to ensure request idempotence.
 //
 // @param tmpReq - UpdateSecurityStrategyRequest
 //
@@ -38003,21 +41104,21 @@ func (client *Client) UpdateSecurityStrategyWithOptions(tmpReq *UpdateSecuritySt
 
 // Summary:
 //
-// To modify the configuration of an existing security policy, you must be both a DataWorks tenant administrator and a security administrator.
+// Updates the configuration of an existing security policy. Requires DataWorks tenant administrator and security administrator permissions.
 //
 // Description:
 //
-// ## Usage
+// ## Before you begin
 //
-// - Use this API to update a specified security policy, including its name, description, associated workspace IDs, and policy content.
+// Activate DataWorks in the target region and use an identity with tenant-level security policy management permissions to call this operation. Obtain the policy ID of the current tenant from `PagingInfo.SecurityStrategies[].Id` in the response of [ListSecurityStrategies](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListSecurityStrategies), and then verify the scope and configuration of the existing policy by calling [GetSecurityStrategy](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetSecurityStrategy).
 //
-// - You cannot modify some properties of default system policies, such as the schema name and control module.
+// ## Update rules
 //
-// - When `ControlDwScope` is set to `Workspace`, use the `Workspaces` parameter to associate the policy with specific workspaces.
+// - For workspace-level policies, submit the updated complete list of workspace IDs in `Workspaces`. To retain the existing scope, pass back the original list. For tenant-level policies, `Workspaces` must not contain any workspaces.
 //
-// - When updating the policy content (`Content`), ensure that the provided controllers (`Controllers`) conform to the requirements of the selected schema.
+// - For system default policies, only `Content.Controllers` can be adjusted in the control configuration. When updating control items, `Controllers` must comply with the schema used by the policy.
 //
-// - The optional `ClientToken` parameter ensures request idempotence.
+// - You can use `ClientToken` to ensure request idempotence.
 //
 // @param request - UpdateSecurityStrategyRequest
 //
@@ -38039,7 +41140,7 @@ func (client *Client) UpdateSecurityStrategy(request *UpdateSecurityStrategyRequ
 //
 // Description:
 //
-// Updates the configuration of a specified personal development environment (ServerIDE) instance. You can modify the CU, image, instance name, VPC, dataset, and credential configurations. If the CU and image parameters are not specified, the existing instance configurations are retained.
+// Updates the configuration of the specified personal development environment (ServerIDE) instance. You can change the number of compute units (CUs), image, instance name, virtual private cloud (VPC), datasets, and credential configuration. If the CU and image parameters are omitted, the instance retains its current settings for both.
 //
 // @param tmpReq - UpdateServerIdeInstanceRequest
 //
@@ -38135,7 +41236,7 @@ func (client *Client) UpdateServerIdeInstanceWithOptions(tmpReq *UpdateServerIde
 //
 // Description:
 //
-// Updates the configuration of a specified personal development environment (ServerIDE) instance. You can modify the CU, image, instance name, VPC, dataset, and credential configurations. If the CU and image parameters are not specified, the existing instance configurations are retained.
+// Updates the configuration of the specified personal development environment (ServerIDE) instance. You can change the number of compute units (CUs), image, instance name, virtual private cloud (VPC), datasets, and credential configuration. If the CU and image parameters are omitted, the instance retains its current settings for both.
 //
 // @param request - UpdateServerIdeInstanceRequest
 //
@@ -38153,13 +41254,13 @@ func (client *Client) UpdateServerIdeInstance(request *UpdateServerIdeInstanceRe
 
 // Summary:
 //
-// Updates a specified Skill and generates a new version.
+// Updates a specified skill and generates a new version.
 //
 // Description:
 //
 // ## Request description
 //
-// This API allows you to update an existing Skill and create a new version based on the current highest version or a specified version. Fields not provided in the request retain their original values. You can update the Skill content by providing either `SkillMdOverride` or `BundleUrl`. You can also set additional information such as the visibility scope.
+// This API allows you to update an existing skill and create a new version based on the current highest version or a specified version. Fields that are not provided in the request remain unchanged. You can update the skill content by providing either `SkillMdOverride` or `BundleUrl`. Additionally, you can configure extra information such as the visibility scope.
 //
 // @param tmpReq - UpdateSkillRequest
 //
@@ -38204,6 +41305,10 @@ func (client *Client) UpdateSkillWithOptions(tmpReq *UpdateSkillRequest, runtime
 		body["Name"] = request.Name
 	}
 
+	if !dara.IsNil(request.PublishImmediately) {
+		body["PublishImmediately"] = request.PublishImmediately
+	}
+
 	if !dara.IsNil(request.SkillMdOverride) {
 		body["SkillMdOverride"] = request.SkillMdOverride
 	}
@@ -38241,13 +41346,13 @@ func (client *Client) UpdateSkillWithOptions(tmpReq *UpdateSkillRequest, runtime
 
 // Summary:
 //
-// Updates a specified Skill and generates a new version.
+// Updates a specified skill and generates a new version.
 //
 // Description:
 //
 // ## Request description
 //
-// This API allows you to update an existing Skill and create a new version based on the current highest version or a specified version. Fields not provided in the request retain their original values. You can update the Skill content by providing either `SkillMdOverride` or `BundleUrl`. You can also set additional information such as the visibility scope.
+// This API allows you to update an existing skill and create a new version based on the current highest version or a specified version. Fields that are not provided in the request remain unchanged. You can update the skill content by providing either `SkillMdOverride` or `BundleUrl`. Additionally, you can configure extra information such as the visibility scope.
 //
 // @param request - UpdateSkillRequest
 //
@@ -38265,11 +41370,13 @@ func (client *Client) UpdateSkill(request *UpdateSkillRequest) (_result *UpdateS
 
 // Summary:
 //
-// Updates the business metadata of a table in Data Map. Currently, only the table usage description and custom attributes can be updated.
+// Updates the business metadata of a table in DataWorks Data Map. Currently, only the readme and custom attributes of the table can be updated.
 //
 // Description:
 //
-// 1. You must have DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this operation.
+//
+// Before you call this operation, call [GetTable](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetTable) in the target region to verify the target table and the returned Table.Id, and then set Id to this value. The caller must have the permissions to edit the business metadata of the table. To update only custom attributes, pass CustomAttributes and omit Readme to retain the existing readme.
 //
 // @param tmpReq - UpdateTableBusinessMetadataRequest
 //
@@ -38327,11 +41434,13 @@ func (client *Client) UpdateTableBusinessMetadataWithOptions(tmpReq *UpdateTable
 
 // Summary:
 //
-// Updates the business metadata of a table in Data Map. Currently, only the table usage description and custom attributes can be updated.
+// Updates the business metadata of a table in DataWorks Data Map. Currently, only the readme and custom attributes of the table can be updated.
 //
 // Description:
 //
-// 1. You must have DataWorks Basic Edition or a higher edition to use this feature.
+// 1. You must purchase DataWorks Basic Edition or a more advanced edition to use this operation.
+//
+// Before you call this operation, call [GetTable](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetTable) in the target region to verify the target table and the returned Table.Id, and then set Id to this value. The caller must have the permissions to edit the business metadata of the table. To update only custom attributes, pass CustomAttributes and omit Readme to retain the existing readme.
 //
 // @param request - UpdateTableBusinessMetadataRequest
 //
@@ -38349,7 +41458,7 @@ func (client *Client) UpdateTableBusinessMetadata(request *UpdateTableBusinessMe
 
 // Summary:
 //
-// Updates a specified node. The modifications are synchronized to Data Studio, where a new saved version is created.
+// Updates a specified task. The modifications are synchronized to Data Studio, and a new saved version is created.
 //
 // @param tmpReq - UpdateTaskRequest
 //
@@ -38499,7 +41608,7 @@ func (client *Client) UpdateTaskWithOptions(tmpReq *UpdateTaskRequest, runtime *
 
 // Summary:
 //
-// Updates a specified node. The modifications are synchronized to Data Studio, where a new saved version is created.
+// Updates a specified task. The modifications are synchronized to Data Studio, and a new saved version is created.
 //
 // @param request - UpdateTaskRequest
 //
@@ -38517,19 +41626,19 @@ func (client *Client) UpdateTask(request *UpdateTaskRequest) (_result *UpdateTas
 
 // Summary:
 //
-// Asynchronously updates a specified node and syncs the updates to Data Studio to generate a new saved version.
+// Asynchronously updates a specified node and synchronizes the changes to DataStudio to create a new saved version.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API operation is asynchronous. You must call the `GetUpdateTaskResult` operation to poll the update result.
+// - This API operation is asynchronous. You must call the GetUpdateTaskResult operation to poll the update result.
 //
-// - This API operation is used to update the information of a specified node, including but not limited to the node name, description, and owner.
+// - This API operation updates the information of a specified node, including but not limited to the node name, description, and owner.
 //
-// - The modifications are synced to Data Studio, and a new saved version is generated in Data Studio.
+// - The modifications are synchronized to Data Studio, and a new saved version is created in Data Studio.
 //
-// - You can set detailed parameters such as the trigger mode, runtime environment configuration, and dependencies of the node.
+// - You can configure detailed parameters such as the trigger mode, runtime environment configurations, and dependencies of the node.
 //
 // @param tmpReq - UpdateTaskAsyncRequest
 //
@@ -38679,19 +41788,19 @@ func (client *Client) UpdateTaskAsyncWithOptions(tmpReq *UpdateTaskAsyncRequest,
 
 // Summary:
 //
-// Asynchronously updates a specified node and syncs the updates to Data Studio to generate a new saved version.
+// Asynchronously updates a specified node and synchronizes the changes to DataStudio to create a new saved version.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API operation is asynchronous. You must call the `GetUpdateTaskResult` operation to poll the update result.
+// - This API operation is asynchronous. You must call the GetUpdateTaskResult operation to poll the update result.
 //
-// - This API operation is used to update the information of a specified node, including but not limited to the node name, description, and owner.
+// - This API operation updates the information of a specified node, including but not limited to the node name, description, and owner.
 //
-// - The modifications are synced to Data Studio, and a new saved version is generated in Data Studio.
+// - The modifications are synchronized to Data Studio, and a new saved version is created in Data Studio.
 //
-// - You can set detailed parameters such as the trigger mode, runtime environment configuration, and dependencies of the node.
+// - You can configure detailed parameters such as the trigger mode, runtime environment configurations, and dependencies of the node.
 //
 // @param request - UpdateTaskAsyncRequest
 //
@@ -38709,11 +41818,11 @@ func (client *Client) UpdateTaskAsync(request *UpdateTaskAsyncRequest) (_result 
 
 // Summary:
 //
-// Updates the properties of multiple task instances in batches, including the priority, scheduling resource group, and data source.
+// Updates the attributes of multiple task instances, including the priority, scheduling resource group, and data source.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
 //
 // @param tmpReq - UpdateTaskInstancesRequest
 //
@@ -38767,11 +41876,11 @@ func (client *Client) UpdateTaskInstancesWithOptions(tmpReq *UpdateTaskInstances
 
 // Summary:
 //
-// Updates the properties of multiple task instances in batches, including the priority, scheduling resource group, and data source.
+// Updates the attributes of multiple task instances, including the priority, scheduling resource group, and data source.
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// To use this operation, you must purchase DataWorks Basic Edition or a higher edition.
 //
 // @param request - UpdateTaskInstancesRequest
 //
@@ -38895,11 +42004,11 @@ func (client *Client) UpdateUdfFile(request *UpdateUdfFileRequest) (_result *Upd
 
 // Summary:
 //
-// Performs a full update of the specified workflow. The owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused) can be synchronized to Data Studio.
+// Updates a specified workflow by using a full update. The following fields can be synchronously updated in DataStudio: owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused).
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param tmpReq - UpdateWorkflowRequest
 //
@@ -39013,11 +42122,11 @@ func (client *Client) UpdateWorkflowWithOptions(tmpReq *UpdateWorkflowRequest, r
 
 // Summary:
 //
-// Performs a full update of the specified workflow. The owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused) can be synchronized to Data Studio.
+// Updates a specified workflow by using a full update. The following fields can be synchronously updated in DataStudio: owner, data source, scheduling resource group, description, and trigger run mode (normal, dry run, or paused).
 //
 // Description:
 //
-// You must purchase DataWorks Basic Edition or later to use this operation.
+// You must purchase DataWorks Basic Edition or a higher edition to use this operation.
 //
 // @param request - UpdateWorkflowRequest
 //
@@ -39117,31 +42226,31 @@ func (client *Client) UpdateWorkflowDefinition(request *UpdateWorkflowDefinition
 
 // Summary:
 //
-// Issues a file upload URL for an agent session and confirms that the file has been written to the session instance for use in later messages. This operation is available during a canary release. Before calling it, make sure the canary release is enabled for your account and the target region.
+// Issues a file upload URL for an agent session and confirms writing the file to the session instance for reference in subsequent conversations. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
 //
 // Description:
 //
-// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
 //
-// Uploads a local file to an agent session that the current caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
+// Uploads a local file to an agent session that the caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
 //
 // Call sequence.
 //
-// 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte count Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare step returns UploadId and Signature, issuing only the upload URL without starting a cold session instance.
+// 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte size Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare mode returns UploadId and Signature. It only issues an upload URL and does not start a cold session instance.
 //
-// 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url with the original file bytes as the request body, using all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as provided. The ContentMd5 parameter is in hexadecimal format, while the Content-MD5 signature header is Base64-encoded. The two are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
+// 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url. Set the request body to the original bytes of the file and use all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as returned. The ContentMd5 parameter is in hexadecimal format, whereas the Content-MD5 signature header is Base64-encoded. The two formats are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
 //
-// 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session, and the runtime within the instance downloads the staged object, verifies the size and MD5, writes it to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
+// 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session. The runtime in the instance downloads the staged object, verifies the size and MD5 hash, writes the file to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
 //
-// 4. Call PromptAgentSession, add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it along with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
+// 4. Call PromptAgentSession. Add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it together with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
 //
-// For the sample file sample.csv, the original bytes are hello followed by a line feed, Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. Actual calls must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. The actual PUT request must use the complete signed URL returned by the current prepare call.
+// For the sample file sample.csv, the original bytes are hello followed by a line feed. Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. For actual calls, you must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. For the actual PUT request, you must use the complete signed URL returned by the current prepare call.
 //
 // Error handling.
 //
-// You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields simultaneously. Missing upload stages or size limit exceedances may result in an HTTP 400 response from the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as object not found or metadata mismatch return an HTTP 400 response with a general Code 400 in the public POP, and the Message retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads, and automatic write retries must not be performed. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
+// You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields at the same time. Missing upload stages or oversized files may result in an HTTP 400 error returned by the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as non-existent objects or metadata mismatches return an HTTP 400 error and a general Code 400 in the public POP. The Message field retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads. Do not automatically retry the write operation. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
 //
-// This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object has been deleted. This description does not guarantee an automatic cleanup cycle for the object.
+// This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object is deleted. This documentation does not guarantee an automatic cleanup cycle for objects.
 //
 // @param tmpReq - UploadAgentSessionFileRequest
 //
@@ -39199,31 +42308,31 @@ func (client *Client) UploadAgentSessionFileWithOptions(tmpReq *UploadAgentSessi
 
 // Summary:
 //
-// Issues a file upload URL for an agent session and confirms that the file has been written to the session instance for use in later messages. This operation is available during a canary release. Before calling it, make sure the canary release is enabled for your account and the target region.
+// Issues a file upload URL for an agent session and confirms writing the file to the session instance for reference in subsequent conversations. This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
 //
 // Description:
 //
-// This API operation is available only when the canary release feature is enabled. Before calling this operation, ensure that the canary release feature is enabled for the current account and the target region.
+// This API operation is available only when the canary release feature is enabled. Before calling this operation, verify that the canary release feature is enabled for your account and the target region.
 //
-// Uploads a local file to an agent session that the current caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
+// Uploads a local file to an agent session that the caller has access to, and references the file in the conversation. The size of a single file ranges from 1 byte to 10,485,760 bytes (10 MiB). The caller must have access permissions to the target session and the dataworks:UploadAgentSessionFile permission.
 //
 // Call sequence.
 //
-// 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte count Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare step returns UploadId and Signature, issuing only the upload URL without starting a cold session instance.
+// 1. Use the SessionId of an existing session, set UploadMode to prepare, and pass the original file name, the byte size Size, and the 32-character lowercase hexadecimal ContentMd5 of the original bytes. The prepare mode returns UploadId and Signature. It only issues an upload URL and does not start a cold session instance.
 //
-// 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url with the original file bytes as the request body, using all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as provided. The ContentMd5 parameter is in hexadecimal format, while the Content-MD5 signature header is Base64-encoded. The two are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
+// 2. Within the validity period of the signature, send an HTTP PUT request to Signature.Url. Set the request body to the original bytes of the file and use all the request headers returned in Signature.Headers. The URL and request headers must be used exactly as returned. The ContentMd5 parameter is in hexadecimal format, whereas the Content-MD5 signature header is Base64-encoded. The two formats are not interchangeable. The signature is valid for 5 minutes. For the exact expiration time, see ExpiresAt.
 //
-// 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session, and the runtime within the instance downloads the staged object, verifies the size and MD5, writes it to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
+// 3. After the PUT request succeeds, set UploadMode to complete, pass the UploadId returned by prepare, and keep SessionId, Name, Size, and ContentMd5 consistent. The server resumes the session. The runtime in the instance downloads the staged object, verifies the size and MD5 hash, writes the file to the working directory, and returns Id, Name, RelativePath, and Size. Repeated complete calls use the same UploadId. The same attachment receipt is returned only when the existing file content is identical.
 //
-// 4. Call PromptAgentSession, add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it along with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
+// 4. Call PromptAgentSession. Add a content block with Type set to resource_link, Name set to the original file name, and Uri set to dataagent-attachment: followed by RelativePath in Params.Prompt, and send it together with the text content block. The backend resolves the reference to the working directory of the session based on the current authenticated session.
 //
-// For the sample file sample.csv, the original bytes are hello followed by a line feed, Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. Actual calls must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. The actual PUT request must use the complete signed URL returned by the current prepare call.
+// For the sample file sample.csv, the original bytes are hello followed by a line feed. Size is 6, and ContentMd5 is b1946ac92492d2347c6235b4d2611184. The SessionId example session and the upload identifier examples are used only to illustrate the parameter structure. For actual calls, you must use a created session and the values returned by prepare. The Signature.Url example is used only to illustrate the format. For the actual PUT request, you must use the complete signed URL returned by the current prepare call.
 //
 // Error handling.
 //
-// You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields simultaneously. Missing upload stages or size limit exceedances may result in an HTTP 400 response from the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as object not found or metadata mismatch return an HTTP 400 response with a general Code 400 in the public POP, and the Message retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads, and automatic write retries must not be performed. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
+// You must check the outer POP/BFF failures, JsonRpcResponse.Error, and the expected result fields at the same time. Missing upload stages or oversized files may result in an HTTP 400 error returned by the gateway, such as MissingUploadMode or InvalidSize. Business rejections such as non-existent objects or metadata mismatches return an HTTP 400 error and a general Code 400 in the public POP. The Message field retains the actual business code, such as SESSION_ATTACHMENT_OBJECT_MISMATCH. Dependency failures, HTTP 5xx errors, timeouts, and unknown execution results must not be treated as parameter rejections or successful uploads. Do not automatically retry the write operation. When the result is unknown, retain the original upload metadata and UploadId, and verify the result first.
 //
-// This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object has been deleted. This description does not guarantee an automatic cleanup cycle for the object.
+// This API operation does not accept ContentBase64. Signature expiration only invalidates the upload authorization and does not indicate that the staged object is deleted. This documentation does not guarantee an automatic cleanup cycle for objects.
 //
 // @param request - UploadAgentSessionFileRequest
 //
@@ -39338,6 +42447,28 @@ func (client *Client) UploadSemanticFile(request *UploadSemanticFileRequest) (_r
 	runtime := &dara.RuntimeOptions{}
 	_result = &UploadSemanticFileResponse{}
 	_body, _err := client.UploadSemanticFileWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) _uploadOSSObject(bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := client._postOSSObject(bucketName, form, runtime)
 	if _err != nil {
 		return _result, _err
 	}

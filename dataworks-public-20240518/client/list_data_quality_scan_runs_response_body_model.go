@@ -76,7 +76,7 @@ type ListDataQualityScanRunsResponseBodyPageInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of data quality monitoring run records that meet the query conditions.
 	//
 	// example:
 	//
@@ -142,17 +142,13 @@ func (s *ListDataQualityScanRunsResponseBodyPageInfo) Validate() error {
 }
 
 type ListDataQualityScanRunsResponseBodyPageInfoDataQualityScanRuns struct {
-	// The start time of the data quality monitoring run.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The creation time of the run record. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The end time of the data quality monitoring run.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The last update time of the run record. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -257,7 +253,7 @@ type ListDataQualityScanRunsResponseBodyPageInfoDataQualityScanRunsParameters st
 	//
 	// dt
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The parameter value. You can use a scheduling time expression.
+	// The parameter value. A scheduling time expression can be used.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iStopKnowledgeBaseBuildTaskInstanceResponseBody interface {
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBody struct {
-	// The business error code, used to determine the error type when the request fails.
+	// The business error code. You can use this code to determine the error type when the request fails.
 	//
 	// example:
 	//
@@ -30,13 +30,13 @@ type StopKnowledgeBaseBuildTaskInstanceResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The business data returned when the request is successful.
 	Data *StopKnowledgeBaseBuildTaskInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The secure error message returned when the request fails.
+	// The secure error message when the request fails.
 	//
 	// example:
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot issues.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -109,39 +109,39 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBody) Validate() error {
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyData struct {
-	// The snapshot of the model, content language, and runtime resources for the current run. This snapshot does not change when the task is updated.
+	// The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.
 	ConfigSnapshot *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot `json:"ConfigSnapshot,omitempty" xml:"ConfigSnapshot,omitempty" type:"Struct"`
-	// The time when the instance was created.
+	// The time when the instance was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1790200400000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The current business stage. Returned when reliable records are available. For common build stages and semantic model import stages, refer to the domain model. This does not replace the overall status.
+	// The current business stage. This is returned when reliable records are available. For common build stages and semantic model import stages, refer to the domain model. This does not replace the overall status.
 	//
 	// example:
 	//
 	// INITIALIZE
 	CurrentStage *string `json:"CurrentStage,omitempty" xml:"CurrentStage,omitempty"`
-	// The error code and secure error message returned when the request fails.
+	// The error code and secure error message when the request fails.
 	Error *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The time when execution ended. This field is optional.
+	// The time when the execution ended. The value is a UNIX timestamp in milliseconds. This parameter is optional.
 	//
 	// example:
 	//
 	// 1790200060000
 	FinishedTime *int64 `json:"FinishedTime,omitempty" xml:"FinishedTime,omitempty"`
-	// The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.
+	// For model import only: the confirmed ModelId and VersionNo. For the structure, refer to the instance Get documentation.
 	GeneratedModels []*StopKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels `json:"GeneratedModels,omitempty" xml:"GeneratedModels,omitempty" type:"Repeated"`
-	// The non-sensitive input snapshot after selection and resolution for the current run. This snapshot does not change when the task is updated.
+	// The non-sensitive input snapshot after selection and parsing for the current execution. This snapshot does not change when the task is updated.
 	InputSnapshot *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot `json:"InputSnapshot,omitempty" xml:"InputSnapshot,omitempty" type:"Struct"`
-	// The ID of the associated knowledge base, used for scope validation and queries.
+	// The ID of the knowledge base to which the task belongs. This is used for scope validation and queries.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The time when execution started. This field is optional.
+	// The time when the execution started. The value is a UNIX timestamp in milliseconds. This parameter is optional.
 	//
 	// example:
 	//
@@ -153,19 +153,19 @@ type StopKnowledgeBaseBuildTaskInstanceResponseBodyData struct {
 	//
 	// RUNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The source task ID.
+	// The ID of the source task.
 	//
 	// example:
 	//
 	// 10001
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The execution ID.
+	// The ID of the current task instance.
 	//
 	// example:
 	//
 	// 20001
 	TaskInstanceId *string `json:"TaskInstanceId,omitempty" xml:"TaskInstanceId,omitempty"`
-	// The trigger type of the current run, which can be manual, periodic, or a supported event.
+	// The trigger type of the current execution, such as manual, periodic, or supported events.
 	//
 	// example:
 	//
@@ -327,25 +327,25 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyData) Validate() error {
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot struct {
-	// The content language used for the current run.
+	// The content language used for the current execution.
 	//
 	// example:
 	//
 	// zh-CN
 	ContentLocale *string `json:"ContentLocale,omitempty" xml:"ContentLocale,omitempty"`
-	// The specific model ID actually used and frozen for the current run. AUTO is not returned. This value can be empty for tasks that do not call models, such as pure synchronization tasks.
+	// The specific model ID actually used and frozen for the current execution. AUTO is not returned. This can be empty for tasks that do not call models, such as pure synchronization tasks.
 	//
 	// example:
 	//
 	// model-001
 	LlmModel *string `json:"LlmModel,omitempty" xml:"LlmModel,omitempty"`
-	// The DataWorks workspace ID used for the current run. This value is frozen from the task definition when the instance is created.
+	// The DataWorks workspace ID used for the current run. This ID is frozen from the task definition when the instance is created.
 	//
 	// example:
 	//
 	// 67890
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The resource group and Builder CUs actually used for the current run.
+	// The resource group and Builder CUs actually used for the current execution.
 	RuntimeResource *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
 }
 
@@ -403,7 +403,7 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot) Valid
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource struct {
-	// The Builder compute specifications. Valid values: 4 to 16. If omitted during creation, the effective value is 4. The effective value is returned when queried.
+	// The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
 	//
 	// example:
 	//
@@ -448,13 +448,13 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntime
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataError struct {
-	// The business error code, used to determine the error type when the request fails.
+	// The business error code. You can use this code to determine the error type when the request fails.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The secure error message returned when the request fails.
+	// The secure error message when the request fails.
 	//
 	// example:
 	//
@@ -493,13 +493,13 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataError) Validate() err
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels struct {
-	// The model ID generated by the semantic layer, which can be used as a KnowledgeObjectId to read the corresponding semantic model.
+	// The model ID generated by the semantic layer. You can use this ID as a KnowledgeObjectId to read the corresponding semantic model.
 	//
 	// example:
 	//
 	// 01MODELULID
 	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// The currently read version of the SEMANTIC_MODEL. Pass this value when updating content. The version can be edited in place.
+	// The current version of the SEMANTIC_MODEL being read. Pass this value when updating content. The version can be edited in place.
 	//
 	// example:
 	//
@@ -538,13 +538,13 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels) Vali
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot struct {
-	// The number of external document sources selected for the current run. Not returned when not applicable.
+	// The number of external document sources selected for the current execution. This is not returned when not applicable.
 	//
 	// example:
 	//
 	// 1
 	DocumentSourceCount *int64 `json:"DocumentSourceCount,omitempty" xml:"DocumentSourceCount,omitempty"`
-	// The actual Data Map entities resolved from the project, database, or schema scope for the current run. Not returned when not applicable.
+	// The actual Data Map entities resolved from the project, database, or schema scope for the current execution. This is not returned when not applicable.
 	ResolvedEntities []*StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEntities `json:"ResolvedEntities,omitempty" xml:"ResolvedEntities,omitempty" type:"Repeated"`
 	// The total number of resolved entities. An accurate count is returned even if the array is not returned due to its size.
 	//
@@ -619,13 +619,13 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot) Valida
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEntities struct {
-	// The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
+	// The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.
 	//
 	// example:
 	//
 	// maxcompute-table:::project_name:schema_name:table_name
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this by using the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
 	//
 	// example:
 	//
@@ -664,15 +664,15 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolved
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInput struct {
-	// The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values are non-empty and deduplicated.
+	// The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list is non-empty and deduplicated.
 	Entities []*StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities `json:"Entities,omitempty" xml:"Entities,omitempty" type:"Repeated"`
-	// Required, non-empty, and deduplicated when building from document objects in the current knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the current knowledge base. This cannot be mixed with SourceIds for external connector synchronization scopes.
+	// The knowledge object IDs required when building from document objects in the knowledge base. The list must be non-empty and deduplicated. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
 	KnowledgeObjectIds []*string `json:"KnowledgeObjectIds,omitempty" xml:"KnowledgeObjectIds,omitempty" type:"Repeated"`
-	// The DataWorks workspace IDs selected for workspace-scoped builds. The values are non-empty and deduplicated.
+	// The DataWorks workspace IDs selected for workspace-scoped builds. The list is non-empty and deduplicated.
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The IDs of the registered sources in the current knowledge base. The values are deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.
+	// The IDs of the registered sources in the knowledge base. The list is deduplicated. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table.
 	SourceIds []*string `json:"SourceIds,omitempty" xml:"SourceIds,omitempty" type:"Repeated"`
-	// The YAML upload session ID in the current knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
+	// The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
 	//
 	// example:
 	//
@@ -747,13 +747,13 @@ func (s *StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelected
 }
 
 type StopKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities struct {
-	// The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
+	// The metadata entity ID returned by Data Map. The client passes this ID as is and does not concatenate database, schema, or table identifiers.
 	//
 	// example:
 	//
 	// maxcompute-table:::project_name:schema_name:table_name
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this by using the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
 	//
 	// example:
 	//

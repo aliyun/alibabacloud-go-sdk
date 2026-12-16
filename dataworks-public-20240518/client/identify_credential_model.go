@@ -22,17 +22,17 @@ type iIdentifyCredential interface {
 type IdentifyCredential struct {
 	// The data source.
 	DataSource *IdentifyCredentialDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The workspace ID. This parameter is optional.
+	// The ID of the workspace. This parameter is optional.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The user ID. For a role, add the ROLE_ prefix.
+	// The DataWorks user ID (baseId) of the target user. This parameter is required when you create an identity credential. To configure a credential for a workspace member, call the [ListProjectMembers](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListProjectMembers) operation and obtain the ID of the target member from PagingInfo.ProjectMembers[].UserId. If UserType is set to Role, prefix the role ID with ROLE_.
 	//
 	// example:
 	//
-	// ROLE_300888674340307309
+	// 1234567890123456
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
 	// The user type. Valid values:
 	//
@@ -40,11 +40,11 @@ type IdentifyCredential struct {
 	//
 	// - SubAccount: RAM user.
 	//
-	// - Role: role.
+	// - Role: Role.
 	//
 	// example:
 	//
-	// primaryAccount
+	// SubAccount
 	UserType *string `json:"UserType,omitempty" xml:"UserType,omitempty"`
 }
 
@@ -102,19 +102,19 @@ func (s *IdentifyCredential) Validate() error {
 }
 
 type IdentifyCredentialDataSource struct {
-	// The data source instance ID.
+	// The ID of the data source instance.
 	//
 	// example:
 	//
 	// 710007423244
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The data source instance name.
+	// The name of the data source instance.
 	//
 	// example:
 	//
 	// rm-2zez82ho69yex7s7g
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The data source password.
+	// The password of the data source.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type IdentifyCredentialDataSource struct {
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The data source user type. Valid values:
 	//
-	// - Admin: administrator.
+	// - Admin
 	//
-	// - RegularUser: regular user.
+	// - RegularUser
 	//
 	// example:
 	//
-	// admin
+	// RegularUser
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
 	// The data source type. Valid values:
 	//
@@ -140,9 +140,9 @@ type IdentifyCredentialDataSource struct {
 	//
 	// example:
 	//
-	// hologres
+	// starrocks
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The data source username.
+	// The username of the data source.
 	//
 	// example:
 	//

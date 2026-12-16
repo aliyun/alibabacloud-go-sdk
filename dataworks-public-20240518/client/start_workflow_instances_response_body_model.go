@@ -16,13 +16,13 @@ type iStartWorkflowInstancesResponseBody interface {
 }
 
 type StartWorkflowInstancesResponseBody struct {
-	// The ID of the request. You can use this ID to locate logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The results of the batch operation. The data structure is a map where the key is the workflow instance ID and the value is the result information.
+	// The results of the batch start operation, where each key is a workflow instance ID. For each item, the `Success` field indicates whether the operation on the instance succeeded, and the `Message` field provides the result description.
 	//
 	// example:
 	//

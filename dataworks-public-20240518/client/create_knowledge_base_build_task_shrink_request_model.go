@@ -34,7 +34,7 @@ type iCreateKnowledgeBaseBuildTaskShrinkRequest interface {
 }
 
 type CreateKnowledgeBaseBuildTaskShrinkRequest struct {
-	// The idempotency token for the creation request.
+	// The client token that is used to ensure the idempotence of the creation request.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type CreateKnowledgeBaseBuildTaskShrinkRequest struct {
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies the input scope by selecting projects, entities, sources, or files based on the type.
+	// The input scope, which includes projects, entities, sources, or files selected based on the task type.
 	//
 	// This parameter is required.
 	InputShrink *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The ID of the knowledge base to which the task belongs.
+	// The ID of the knowledge base that the task belongs to.
 	//
 	// This parameter is required.
 	//
@@ -90,9 +90,9 @@ type CreateKnowledgeBaseBuildTaskShrinkRequest struct {
 	//
 	// This parameter is required.
 	RuntimeResourceShrink *string `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty"`
-	// The manual or periodic trigger configuration.
+	// The trigger configuration, which can be manual or periodic.
 	TriggerShrink *string `json:"Trigger,omitempty" xml:"Trigger,omitempty"`
-	// The available build types.
+	// The supported build types.
 	//
 	// This parameter is required.
 	//

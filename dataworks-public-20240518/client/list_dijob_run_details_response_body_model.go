@@ -18,7 +18,7 @@ type iListDIJobRunDetailsResponseBody interface {
 type ListDIJobRunDetailsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListDIJobRunDetailsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use the ID to query logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ func (s *ListDIJobRunDetailsResponseBody) Validate() error {
 }
 
 type ListDIJobRunDetailsResponseBodyPagingInfo struct {
-	// The running information about the synchronization task.
+	// The list of synchronization progress records returned by table, including the running information of schema synchronization, full batch synchronization, and real-time synchronization.
 	JobRunInfos []*ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos `json:"JobRunInfos,omitempty" xml:"JobRunInfos,omitempty" type:"Repeated"`
-	// The page number.
+	// The page number of the returned page.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListDIJobRunDetailsResponseBodyPagingInfo struct {
 	//
 	// 10
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries that meet the conditions.
+	// The total number of table synchronization progress records that meet the query conditions.
 	//
 	// example:
 	//
@@ -142,61 +142,61 @@ func (s *ListDIJobRunDetailsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos struct {
-	// The name of the database in the destination.
+	// The name of the destination database.
 	//
 	// example:
 	//
 	// dst_db
 	DestinationDatabaseName *string `json:"DestinationDatabaseName,omitempty" xml:"DestinationDatabaseName,omitempty"`
-	// The name of the destination.
+	// The name of the destination data source.
 	//
 	// example:
 	//
 	// dst_name
 	DestinationDatasourceName *string `json:"DestinationDatasourceName,omitempty" xml:"DestinationDatasourceName,omitempty"`
-	// The name of the schema of the destination.
+	// The name of the destination schema.
 	//
 	// example:
 	//
 	// dst_schema
 	DestinationSchemaName *string `json:"DestinationSchemaName,omitempty" xml:"DestinationSchemaName,omitempty"`
-	// The name of the table in the destination.
+	// The name of the destination table.
 	//
 	// example:
 	//
 	// dst_name
 	DestinationTableName *string `json:"DestinationTableName,omitempty" xml:"DestinationTableName,omitempty"`
-	// The error message that is returned if an error occurs during full batch synchronization. If no error occurs, no value is returned for this parameter.
+	// The error message of full batch migration. This parameter is empty if no error occurs.
 	//
 	// example:
 	//
 	// sync table t1 fail.
 	FullMigrationErrorMessage *string `json:"FullMigrationErrorMessage,omitempty" xml:"FullMigrationErrorMessage,omitempty"`
-	// The status of full batch synchronization.
+	// The status of full batch migration.
 	//
 	// example:
 	//
 	// Finished
 	FullMigrationStatus *string `json:"FullMigrationStatus,omitempty" xml:"FullMigrationStatus,omitempty"`
-	// The total number of errors that occur during full synchronization.
+	// The number of error records in the full batch synchronization of the table.
 	//
 	// example:
 	//
 	// 0
 	OfflineErrorRecords *int64 `json:"OfflineErrorRecords,omitempty" xml:"OfflineErrorRecords,omitempty"`
-	// The total number of bytes that are synchronized during full synchronization.
+	// The total amount of data in the full batch synchronization of the table. Unit: bytes.
 	//
 	// example:
 	//
 	// 100
 	OfflineTotalBytes *int64 `json:"OfflineTotalBytes,omitempty" xml:"OfflineTotalBytes,omitempty"`
-	// The total number of data records that are synchronized during full synchronization.
+	// The total number of records in the full batch synchronization of the table.
 	//
 	// example:
 	//
 	// 10
 	OfflineTotalRecords *int64 `json:"OfflineTotalRecords,omitempty" xml:"OfflineTotalRecords,omitempty"`
-	// The error message that is returned if an error occurs during real-time synchronization. If no error occurs, no value is returned for this parameter.
+	// The error message of real-time synchronization. This parameter is empty if no error occurs.
 	//
 	// example:
 	//
@@ -208,37 +208,37 @@ type ListDIJobRunDetailsResponseBodyPagingInfoJobRunInfos struct {
 	//
 	// Running
 	RealtimeMigrationStatus *string `json:"RealtimeMigrationStatus,omitempty" xml:"RealtimeMigrationStatus,omitempty"`
-	// The name of the database in the source.
+	// The name of the source database.
 	//
 	// example:
 	//
 	// db_name
 	SourceDatabaseName *string `json:"SourceDatabaseName,omitempty" xml:"SourceDatabaseName,omitempty"`
-	// The name of the source.
+	// The name of the source data source.
 	//
 	// example:
 	//
 	// ds_name
 	SourceDatasourceName *string `json:"SourceDatasourceName,omitempty" xml:"SourceDatasourceName,omitempty"`
-	// The name of the schema of the source.
+	// The name of the source schema.
 	//
 	// example:
 	//
 	// schema_name
 	SourceSchemaName *string `json:"SourceSchemaName,omitempty" xml:"SourceSchemaName,omitempty"`
-	// The name of the table in the source.
+	// The name of the source table.
 	//
 	// example:
 	//
 	// table_name
 	SourceTableName *string `json:"SourceTableName,omitempty" xml:"SourceTableName,omitempty"`
-	// The error message that is returned if an error occurs during schema synchronization. If no error occurs, no value is returned for this parameter.
+	// The error message of schema synchronization. This parameter is empty if no error occurs.
 	//
 	// example:
 	//
 	// create table t1 fail.
 	StructureMigrationErrorMessage *string `json:"StructureMigrationErrorMessage,omitempty" xml:"StructureMigrationErrorMessage,omitempty"`
-	// The synchronization status of the schema.
+	// The status of schema synchronization.
 	//
 	// example:
 	//

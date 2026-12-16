@@ -17,6 +17,8 @@ type iCreateAgentRequest interface {
 	GetDisplayName() *string
 	SetExpertSuites(v []*CreateAgentRequestExpertSuites) *CreateAgentRequest
 	GetExpertSuites() []*CreateAgentRequestExpertSuites
+	SetInitialConfigOptions(v *CreateAgentRequestInitialConfigOptions) *CreateAgentRequest
+	GetInitialConfigOptions() *CreateAgentRequestInitialConfigOptions
 	SetMetadata(v map[string]interface{}) *CreateAgentRequest
 	GetMetadata() map[string]interface{}
 	SetModel(v map[string]interface{}) *CreateAgentRequest
@@ -38,11 +40,7 @@ type iCreateAgentRequest interface {
 }
 
 type CreateAgentRequest struct {
-	// The list of sub-agents that can be called by this agent.
-	//
-	// example:
-	//
-	// -
+	// The list of sub-agents that this agent can call.
 	CallableAgents []*CreateAgentRequestCallableAgents `json:"CallableAgents,omitempty" xml:"CallableAgents,omitempty" type:"Repeated"`
 	// The description of the agent.
 	//
@@ -56,12 +54,14 @@ type CreateAgentRequest struct {
 	//
 	// My Assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The published expert suites bound to the agent. For personal or enterprise suites, use SuiteId, and optionally specify a fixed Version or VersionSelector. For official suites, you must explicitly specify Source=OFFICIAL and the SuiteId from the official catalog, and do not specify Version or VersionSelector. If not specified, an empty list is created, and all official suites are not loaded by default.
+	// The list of expert suite references.
 	//
 	// example:
 	//
 	// [{"Source":"OFFICIAL","SuiteId":"dataworks-data-analysis-extension"},{"SuiteId":"suite_example","Version":1}]
 	ExpertSuites []*CreateAgentRequestExpertSuites `json:"ExpertSuites,omitempty" xml:"ExpertSuites,omitempty" type:"Repeated"`
+	// Saves the default model, execution mode, and reasoning effort for the agent. Each field is independently optional. When passed together with the legacy Model, the fields filled in this object override the corresponding legacy values.
+	InitialConfigOptions *CreateAgentRequestInitialConfigOptions `json:"InitialConfigOptions,omitempty" xml:"InitialConfigOptions,omitempty" type:"Struct"`
 	// The extended metadata in key-value pairs.
 	//
 	// example:
@@ -86,17 +86,23 @@ type CreateAgentRequest struct {
 	//
 	// my-agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Specifies whether to publish the agent immediately after creation. A value of true publishes the created version. A value of false or omitting this parameter maintains the original behavior of creating a draft only. Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Before retrying, query the agent first to avoid duplicate creation.
+	// Specifies whether to publish immediately after creation. Valid values:
+	//
+	// - true: Saves the draft and then requests publication.
+	//
+	// - false or omitted: Only saves the draft.
+	//
+	// Saving and publishing are not atomic operations. If publishing fails, the draft may already exist. Call GetAgent to read it back before retrying.
 	//
 	// example:
 	//
 	// false
 	PublishImmediately *bool `json:"PublishImmediately,omitempty" xml:"PublishImmediately,omitempty"`
-	// The list of skills.
+	// The list of skill references. Official references only include Source=OFFICIAL and SkillId. Custom references use Name, and can explicitly specify an existing integer Version. Official references do not carry version selection fields.
 	//
 	// example:
 	//
-	// -
+	// [{"Source":"OFFICIAL","SkillId":"dataworks-semantic"}]
 	Skills []*CreateAgentRequestSkills `json:"Skills,omitempty" xml:"Skills,omitempty" type:"Repeated"`
 	// The system prompt.
 	//
@@ -104,13 +110,13 @@ type CreateAgentRequest struct {
 	//
 	// You are a data analytics assistant.
 	SystemPrompt *string `json:"SystemPrompt,omitempty" xml:"SystemPrompt,omitempty"`
-	// The list of tools.
+	// The list of tool references. Uses the same tool type configuration as UpdateAgent. Each item must specify Kind and the corresponding configuration, and cannot only specify Name. The MCP service and tool names in the examples should be replaced with real values available to the current identity.
 	//
 	// example:
 	//
-	// -
+	// [{"Kind":"MCP_TOOLSET","McpServerName":"mcp-a","McpItems":["only-this-tool"]}]
 	Tools []*CreateAgentRequestTools `json:"Tools,omitempty" xml:"Tools,omitempty" type:"Repeated"`
-	// The visibility level. Valid values:<br>
+	// The visibility level.<br>
 	//
 	// `TENANT`: Visible within the account.<br>
 	//
@@ -122,7 +128,7 @@ type CreateAgentRequest struct {
 	//
 	// TENANT
 	Visibility *string `json:"Visibility,omitempty" xml:"Visibility,omitempty"`
-	// The visibility scope. Specify the corresponding fields based on the Visibility value.
+	// The visibility scope. The corresponding fields are used based on Visibility.
 	VisibilityScope *CreateAgentRequestVisibilityScope `json:"VisibilityScope,omitempty" xml:"VisibilityScope,omitempty" type:"Struct"`
 }
 
@@ -148,6 +154,10 @@ func (s *CreateAgentRequest) GetDisplayName() *string {
 
 func (s *CreateAgentRequest) GetExpertSuites() []*CreateAgentRequestExpertSuites {
 	return s.ExpertSuites
+}
+
+func (s *CreateAgentRequest) GetInitialConfigOptions() *CreateAgentRequestInitialConfigOptions {
+	return s.InitialConfigOptions
 }
 
 func (s *CreateAgentRequest) GetMetadata() map[string]interface{} {
@@ -203,6 +213,11 @@ func (s *CreateAgentRequest) SetDisplayName(v string) *CreateAgentRequest {
 
 func (s *CreateAgentRequest) SetExpertSuites(v []*CreateAgentRequestExpertSuites) *CreateAgentRequest {
 	s.ExpertSuites = v
+	return s
+}
+
+func (s *CreateAgentRequest) SetInitialConfigOptions(v *CreateAgentRequestInitialConfigOptions) *CreateAgentRequest {
+	s.InitialConfigOptions = v
 	return s
 }
 
@@ -270,6 +285,11 @@ func (s *CreateAgentRequest) Validate() error {
 			}
 		}
 	}
+	if s.InitialConfigOptions != nil {
+		if err := s.InitialConfigOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Skills != nil {
 		for _, item := range s.Skills {
 			if item != nil {
@@ -327,25 +347,25 @@ func (s *CreateAgentRequestCallableAgents) Validate() error {
 }
 
 type CreateAgentRequestExpertSuites struct {
-	// OFFICIAL indicates an official catalog resource. DB indicates a personal or enterprise resource. If omitted, the original database resource query semantics are maintained. For official resources, the artifact version is fixed when the agent is published.
+	// The source of the expert suite.
 	//
 	// example:
 	//
 	// OFFICIAL
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// When passing expert suite references, each item must provide a SuiteId, which is validated by the server. When Source is OFFICIAL, this is the official catalog ID. Otherwise, this is the ID returned by expert suite management. The referenced resource must be visible to the caller.
+	// The ID of the expert suite.
 	//
 	// example:
 	//
 	// dataworks-data-analysis-extension
 	SuiteId *string `json:"SuiteId,omitempty" xml:"SuiteId,omitempty"`
-	// Used only for personal or enterprise suites. Specifies the fixed integer revision number of a published snapshot. This parameter is mutually exclusive with VersionSelector. Publishing a new version does not change the fixed reference. If both are omitted, the latest version is used for each new session. Do not specify this parameter when Source is OFFICIAL.
+	// The published version number of the custom expert suite.
 	//
 	// example:
 	//
 	// 1
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// Used only for personal or enterprise resources. This parameter is mutually exclusive with Version. Supports exact semantic versions, latest, and full npm/node-semver range syntax, such as 1.2.*, ^1.2.3, ~1.2.3, >=1.0.0 <2.0.0, and 1.x || 2.x. If both are omitted, the latest version is used, and the highest matching published version is selected for each new session. Existing fixed integer references remain unchanged. Do not specify this parameter when Source is OFFICIAL.
+	// The version selection expression.
 	//
 	// example:
 	//
@@ -401,6 +421,66 @@ func (s *CreateAgentRequestExpertSuites) Validate() error {
 	return dara.Validate(s)
 }
 
+type CreateAgentRequestInitialConfigOptions struct {
+	// The default execution mode. Valid values: plan, default, auto-edit, auto, and yolo.
+	//
+	// example:
+	//
+	// plan
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// Saves the identifier of the default model used by the agent. The actual model selection is subject to the available models in the directory at execution time.
+	//
+	// example:
+	//
+	// qwen4-max
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The default reasoning effort. Valid values: none, default, low, medium, high, xhigh, and max.
+	//
+	// example:
+	//
+	// high
+	ReasoningEffort *string `json:"ReasoningEffort,omitempty" xml:"ReasoningEffort,omitempty"`
+}
+
+func (s CreateAgentRequestInitialConfigOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateAgentRequestInitialConfigOptions) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAgentRequestInitialConfigOptions) GetMode() *string {
+	return s.Mode
+}
+
+func (s *CreateAgentRequestInitialConfigOptions) GetModel() *string {
+	return s.Model
+}
+
+func (s *CreateAgentRequestInitialConfigOptions) GetReasoningEffort() *string {
+	return s.ReasoningEffort
+}
+
+func (s *CreateAgentRequestInitialConfigOptions) SetMode(v string) *CreateAgentRequestInitialConfigOptions {
+	s.Mode = &v
+	return s
+}
+
+func (s *CreateAgentRequestInitialConfigOptions) SetModel(v string) *CreateAgentRequestInitialConfigOptions {
+	s.Model = &v
+	return s
+}
+
+func (s *CreateAgentRequestInitialConfigOptions) SetReasoningEffort(v string) *CreateAgentRequestInitialConfigOptions {
+	s.ReasoningEffort = &v
+	return s
+}
+
+func (s *CreateAgentRequestInitialConfigOptions) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateAgentRequestSkills struct {
 	// The name of the skill.
 	//
@@ -408,25 +488,25 @@ type CreateAgentRequestSkills struct {
 	//
 	// skill-1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// When Source is OFFICIAL, specify the official catalog ID. Do not specify Name, Version, or VersionSelector. Do not specify this field for personal or enterprise skills.
+	// The ID of the official skill.
 	//
 	// example:
 	//
 	// dataworks-semantic
 	SkillId *string `json:"SkillId,omitempty" xml:"SkillId,omitempty"`
-	// OFFICIAL indicates an official catalog resource. DB indicates a personal or enterprise resource. If omitted, the original query-by-name semantics are maintained.
+	// The source of the skill.
 	//
 	// example:
 	//
 	// OFFICIAL
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// Used only for personal or enterprise skills. Specifies the fixed integer revision number of a published snapshot. This parameter is mutually exclusive with VersionSelector. Publishing a new version does not change the fixed reference. If both are omitted, the latest version is used for each new session. Do not specify this parameter when Source is OFFICIAL.
+	// The published version number of the custom skill.
 	//
 	// example:
 	//
 	// 1
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// Used only for personal or enterprise resources. This parameter is mutually exclusive with Version. Supports exact semantic versions, latest, and full npm/node-semver range syntax, such as 1.2.*, ^1.2.3, ~1.2.3, >=1.0.0 <2.0.0, and 1.x || 2.x. If both are omitted, the latest version is used, and the highest matching published version is selected for each new session. Existing fixed integer references remain unchanged. Do not specify this parameter when Source is OFFICIAL.
+	// The version selection expression.
 	//
 	// example:
 	//
@@ -492,35 +572,35 @@ func (s *CreateAgentRequestSkills) Validate() error {
 }
 
 type CreateAgentRequestTools struct {
-	// Required when Kind is BUILTIN_TOOLSET. Specifies the name of the built-in toolset supported by the target server. Omit this parameter when Kind is MCP_TOOLSET.
+	// The name of the built-in toolset. Required when Kind is BUILTIN_TOOLSET. Use a name supported by the target server. Omit when Kind is MCP_TOOLSET.
 	//
 	// example:
 	//
 	// web_search
 	BuiltinName *string `json:"BuiltinName,omitempty" xml:"BuiltinName,omitempty"`
-	// Required for valid tool references. BUILTIN_TOOLSET indicates a built-in toolset, and BuiltinName must be specified. MCP_TOOLSET indicates an MCP toolset, and McpServerName must be specified. The target server validates the parameter based on the tool type.
+	// The tool type. A valid tool reference must specify BUILTIN_TOOLSET or MCP_TOOLSET. For the former, BuiltinName must also be specified. For the latter, McpServerName must also be specified. The target server validates the reference based on the tool type.
 	//
 	// example:
 	//
 	// MCP_TOOLSET
 	Kind *string `json:"Kind,omitempty" xml:"Kind,omitempty"`
-	// Optional when Kind is MCP_TOOLSET. If specified, only the listed tools are used. If omitted or left as an empty array, tools are not filtered by name. Each item must be the name of an actual tool in the target MCP service.
+	// The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.
 	//
 	// example:
 	//
 	// ["only-this-tool"]
 	McpItems []*string `json:"McpItems,omitempty" xml:"McpItems,omitempty" type:"Repeated"`
-	// Required when Kind is MCP_TOOLSET. Specifies the MCP service name that the current caller has permission to reference and that has an active published version.
+	// The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.
 	//
 	// example:
 	//
 	// mcp-a
 	McpServerName *string `json:"McpServerName,omitempty" xml:"McpServerName,omitempty"`
-	// The name of the MCP server.
+	// A reserved field for the legacy model. Specifying Name alone does not constitute a valid tool configuration and cannot replace Kind, BuiltinName, or McpServerName.
 	//
 	// example:
 	//
-	// server-1
+	// search_tables
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
@@ -582,9 +662,9 @@ func (s *CreateAgentRequestTools) Validate() error {
 }
 
 type CreateAgentRequestVisibilityScope struct {
-	// The list of visible project IDs. This parameter takes effect when Visibility is set to `PROJECT`.
+	// The list of visible project IDs. Takes effect when Visibility is `PROJECT`.
 	ProjectIds []*string `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The list of visible user IDs. This parameter takes effect when Visibility is set to `USER`.
+	// The list of visible user IDs. Takes effect when Visibility is `USER`.
 	UserIds []*string `json:"UserIds,omitempty" xml:"UserIds,omitempty" type:"Repeated"`
 }
 

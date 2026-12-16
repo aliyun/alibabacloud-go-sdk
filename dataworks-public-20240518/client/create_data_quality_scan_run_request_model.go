@@ -20,7 +20,7 @@ type iCreateDataQualityScanRunRequest interface {
 }
 
 type CreateDataQualityScanRunRequest struct {
-	// The ID of the data quality monitoring task.
+	// The ID of the data quality monitoring task to run. This parameter is required. Call the [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans) operation to query the quality monitoring tasks in the destination workspace, read the `Id` from the target record in `PageInfo.DataQualityScans[]`, and use the corresponding `ProjectId` to submit the run.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateDataQualityScanRunRequest struct {
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The schedule resource group used when the data quality monitoring task runs. This shares the same data structure as the scheduling API.
+	// The scheduling resource group used during the runtime of the data quality monitoring task. This parameter shares the same data structure as the scheduling API.
 	RuntimeResource *CreateDataQualityScanRunRequestRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
 }
 
@@ -101,7 +101,7 @@ func (s *CreateDataQualityScanRunRequest) Validate() error {
 }
 
 type CreateDataQualityScanRunRequestParameters struct {
-	// The parameter name. Currently supported parameter:
+	// The parameter name. Supported parameters:
 	//
 	// - triggerTime
 	//
@@ -111,13 +111,11 @@ type CreateDataQualityScanRunRequestParameters struct {
 	//
 	// triggerTime
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The parameter value:
-	//
-	// - If the parameter name is triggerTime, the value must be the timestamp of the scheduling time.
+	// The value of the run parameter. If `Name` is `triggerTime`, specify the millisecond-level UNIX timestamp corresponding to the scheduling time as a string.
 	//
 	// example:
 	//
-	// 1775812636
+	// 1775812636000
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -152,19 +150,19 @@ func (s *CreateDataQualityScanRunRequestParameters) Validate() error {
 }
 
 type CreateDataQualityScanRunRequestRuntimeResource struct {
-	// The CU configuration reserved for the resource group when running the data quality monitoring task.
+	// The reserved compute unit (CU) configuration when the resource group runs the data quality monitoring task.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *float32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// e9455a13-ff00-4965-833c-337546ba4854
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The image settings used when running the data quality monitoring task on the resource group.
+	// The image settings when the resource group is used to run the data quality monitoring task.
 	//
 	// example:
 	//

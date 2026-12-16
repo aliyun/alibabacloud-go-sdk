@@ -56,7 +56,7 @@ type UpdateComponentRequest struct {
 	//
 	//                 "script": {
 	//
-	//                     "content": "select \\"@@{para1}\\", \\"@@{para2}\\""
+	//                     "content": "select \"@@{para1}\", \"@@{para2}\""
 	//
 	//                 }
 	//

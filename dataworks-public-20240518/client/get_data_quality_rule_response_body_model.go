@@ -398,9 +398,9 @@ type GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThresholdsCritic
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
 	// - <
 	//
@@ -470,9 +470,9 @@ type GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThresholdsExpect
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
 	// - <
 	//
@@ -542,9 +542,9 @@ type GetDataQualityRuleResponseBodyDataQualityRuleCheckingConfigThresholdsWarned
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The comparison operator. Valid values:
 	//
-	// - \\>
+	// - \>
 	//
-	// - \\>=
+	// - \>=
 	//
 	// - <
 	//

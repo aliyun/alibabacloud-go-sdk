@@ -24,7 +24,7 @@ type iCreateUdfFileResponseBody interface {
 }
 
 type CreateUdfFileResponseBody struct {
-	// The file ID after successful creation.
+	// The ID of the created file.
 	//
 	// example:
 	//
@@ -48,17 +48,17 @@ type CreateUdfFileResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The unique ID for this request. Use this ID for troubleshooting if an error occurs.
+	// The unique ID of the request. You can use this ID to troubleshoot issues if an error occurs.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded.
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true
+	// - true: Successful.
 	//
-	// - false
+	// - false: Failed.
 	//
 	// example:
 	//

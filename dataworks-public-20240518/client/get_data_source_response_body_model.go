@@ -18,7 +18,7 @@ type iGetDataSourceResponseBody interface {
 type GetDataSourceResponseBody struct {
 	// The data source details.
 	DataSource *GetDataSourceResponseBodyDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The request ID. Used for locating logs and troubleshooting issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,47 +62,45 @@ func (s *GetDataSourceResponseBody) Validate() error {
 }
 
 type GetDataSourceResponseBodyDataSource struct {
-	// The connection configuration of the data source, including the endpoint, access identity, and environment context. The data source environment type (envType) is a member property of this object. Valid values:
+	// The specific connection configuration information of the data source, including the endpoint, access identity, and environment context. The environment type (envType) of the data source is a member property of this object. Valid values:
 	//
-	// - Dev: development environment.
+	// - Dev: development environment
 	//
-	// - Prod: production environment.
+	// - Prod: production environment
 	//
-	// Different types of data sources have different property specifications under different configuration modes (ConnectionPropertiesMode). For more information, see [Data source connection properties (ConnectionProperties)](https://help.aliyun.com/document_detail/2852465.html).
+	// Data sources of different types have different property specifications in different configuration patterns (ConnectionPropertiesMode). For more information, see [Connection properties of data sources](https://help.aliyun.com/document_detail/2852465.html)
 	//
 	// example:
 	//
 	// {
 	//
-	// 	"envType": "Prod",
+	//   "envType": "Dev",
 	//
-	// 	"regionId": "cn-beijing",
+	//   "regionId": "cn-beijing",
 	//
-	//     "instanceId": "hgprecn-cn-x0r3oun4k001",
+	//   "instanceId": "hgprecn-cn-x0r3oun4k001",
 	//
-	//     "database": "testdb",
+	//   "database": "testdb",
 	//
-	//     "securityProtocol": "authTypeNone",
+	//   "securityProtocol": "authTypeNone",
 	//
-	//     "authType": "Executor",
-	//
-	//     "authIdentity": "1107550004253538"
+	//   "authType": "Executor"
 	//
 	// }
 	ConnectionProperties interface{} `json:"ConnectionProperties,omitempty" xml:"ConnectionProperties,omitempty"`
 	// The category in which the data source is added. Different types have different subtypes with different parameter constraints. Examples:
 	//
-	// - InstanceMode: instance mode.
+	// - InstanceMode: instance mode
 	//
-	// - UrlMode: connection string mode.
+	// - UrlMode: connection string mode
 	//
-	// - CdhMode: CDH mode.
+	// - CdhMode: CDH mode
 	//
 	// example:
 	//
-	// UrlMode
+	// InstanceMode
 	ConnectionPropertiesMode *string `json:"ConnectionPropertiesMode,omitempty" xml:"ConnectionPropertiesMode,omitempty"`
-	// The time when the data source was created (timestamp).
+	// The time when the data source was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -126,7 +124,7 @@ type GetDataSourceResponseBodyDataSource struct {
 	//
 	// 16738
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The time when the data source was last modified (timestamp).
+	// The time when the data source was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -150,7 +148,7 @@ type GetDataSourceResponseBodyDataSource struct {
 	//
 	// 52660
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The business unique key of the data source. For example, the format for a Hologres data source is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
+	// The unique business key of the data source. For example, the format for Hologres is `${tenantOwnerId}:${regionId}:${type}:${instanceId}:${database}`.
 	//
 	// example:
 	//

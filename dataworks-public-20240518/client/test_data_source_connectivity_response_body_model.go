@@ -16,7 +16,7 @@ type iTestDataSourceConnectivityResponseBody interface {
 }
 
 type TestDataSourceConnectivityResponseBody struct {
-	// The details of the connectivity test.
+	// The connectivity details.
 	Connectivity *TestDataSourceConnectivityResponseBodyConnectivity `json:"Connectivity,omitempty" xml:"Connectivity,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,19 +62,27 @@ func (s *TestDataSourceConnectivityResponseBody) Validate() error {
 }
 
 type TestDataSourceConnectivityResponseBodyConnectivity struct {
-	// The error message returned if the connectivity test fails. No such a message is returned if the connectivity test is successful.
+	// The detailed description when the connectivity test fails. This message is not returned when the connectivity test succeeds.
 	//
 	// example:
 	//
-	// Failed to connect to the database.
+	// Failed to connect to the database
 	ConnectMessage *string `json:"ConnectMessage,omitempty" xml:"ConnectMessage,omitempty"`
-	// The result of the connectivity test. Valid values: Connectable: The network can be connected. ConfigError: The network can be connected, but the configurations are incorrect. Unreachable: The network cannot be connected. Unsupport: The scenario is not supported. For example, the desired resource group is being initialized.
+	// The connectivity status after the test. Valid values:
+	//
+	// - Connectable: The data source is reachable.
+	//
+	// - ConfigError: The network is reachable, but the configuration is incorrect.
+	//
+	// - Unreachable: The data source is unreachable.
+	//
+	// - Unsupport: Other unsupported scenarios, such as the resource group being initialized.
 	//
 	// example:
 	//
 	// Connectable
 	ConnectState *string `json:"ConnectState,omitempty" xml:"ConnectState,omitempty"`
-	// The detailed logs of each step in the connectivity test.
+	// The detailed logs for each stage of the connectivity test.
 	DetailLogs []*TestDataSourceConnectivityResponseBodyConnectivityDetailLogs `json:"DetailLogs,omitempty" xml:"DetailLogs,omitempty" type:"Repeated"`
 }
 
@@ -133,19 +141,19 @@ type TestDataSourceConnectivityResponseBodyConnectivityDetailLogs struct {
 	//
 	// validate_input_parameters
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The end time of a step.
+	// The end time of the step. The value is a 13-digit number, such as 1730217604002.
 	//
 	// example:
 	//
 	// 1730217604002
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The name of the step.
+	// The name of the test step.
 	//
 	// example:
 	//
 	// Validate input parameters
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The start time of a step.
+	// The start time of the step. The value is a 13-digit number, such as 1730217600001.
 	//
 	// example:
 	//

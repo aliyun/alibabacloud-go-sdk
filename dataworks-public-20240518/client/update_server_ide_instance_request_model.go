@@ -30,7 +30,7 @@ type iUpdateServerIdeInstanceRequest interface {
 }
 
 type UpdateServerIdeInstanceRequest struct {
-	// The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+	// The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
 	CredentialConfig *UpdateServerIdeInstanceRequestCredentialConfig `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty" type:"Struct"`
 	// The number of CUs used by the instance.
 	//
@@ -38,21 +38,21 @@ type UpdateServerIdeInstanceRequest struct {
 	//
 	// 10
 	Cu *int32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The list of datasets mounted to the instance.
+	// The datasets mounted to the instance.
 	Datasets []*UpdateServerIdeInstanceRequestDatasets `json:"Datasets,omitempty" xml:"Datasets,omitempty" type:"Repeated"`
-	// The image ID. You can call ListServerIdeImages to obtain the ID.
+	// The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.
 	//
 	// example:
 	//
 	// System_serveride_notebook_20240822
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image URL. This parameter is required when you use a non-DataWorks official image.
+	// The URL of the image. This parameter is required when you use a non-DataWorks official image.
 	//
 	// example:
 	//
 	// registry.cn-hangzhou.aliyuncs.com/example/serveride:latest
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+	// The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type UpdateServerIdeInstanceRequest struct {
 	//
 	// notebook_dev
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The DataWorks workspace ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
@@ -189,13 +189,13 @@ func (s *UpdateServerIdeInstanceRequest) Validate() error {
 }
 
 type UpdateServerIdeInstanceRequestCredentialConfig struct {
-	// The environment variable role key.
+	// The key of the environment variable role.
 	//
 	// example:
 	//
 	// 0
 	AliyunEnvRoleKey *string `json:"AliyunEnvRoleKey,omitempty" xml:"AliyunEnvRoleKey,omitempty"`
-	// The list of credential configurations.
+	// The credential configurations.
 	Configs []*UpdateServerIdeInstanceRequestCredentialConfigConfigs `json:"Configs,omitempty" xml:"Configs,omitempty" type:"Repeated"`
 	// Specifies whether to enable credential injection.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
@@ -256,13 +256,9 @@ type UpdateServerIdeInstanceRequestCredentialConfigConfigs struct {
 	//
 	// 0
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The list of roles in the credential configuration.
+	// The roles in the credential configuration.
 	Roles []*UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles `json:"Roles,omitempty" xml:"Roles,omitempty" type:"Repeated"`
-	// The credential configuration type. Valid values:
-	//
-	// - Role: single role assumption.
-	//
-	// - RoleChain: role chain assumption.
+	// The type of the credential configuration. Valid values: Role and RoleChain. A value of Role indicates single role assumption, and a value of RoleChain indicates role chain assumption.
 	//
 	// example:
 	//
@@ -319,13 +315,13 @@ func (s *UpdateServerIdeInstanceRequestCredentialConfigConfigs) Validate() error
 }
 
 type UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles struct {
-	// The Alibaba Cloud account ID of the principal that owns the role to be assumed.
+	// The Alibaba Cloud account ID of the principal to which the assumed role belongs.
 	//
 	// example:
 	//
 	// 123456789012****
 	AssumeRoleFor *string `json:"AssumeRoleFor,omitempty" xml:"AssumeRoleFor,omitempty"`
-	// The policy used to further restrict the role permissions.
+	// The policy used to further restrict the permissions of the role.
 	//
 	// example:
 	//
@@ -337,17 +333,13 @@ type UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles struct {
 	//
 	// acs:ram::123456789012****:role/DataWorksRole
 	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
-	// The role assumption type. Valid values:
-	//
-	// - service: assumed by a service.
-	//
-	// - user: assumed by a user.
+	// The role assumption type. Valid values: service and user. A value of service indicates that the role is assumed by a service, and a value of user indicates that the role is assumed by a user.
 	//
 	// example:
 	//
 	// service
 	RoleType *string `json:"RoleType,omitempty" xml:"RoleType,omitempty"`
-	// The information of the delegated user.
+	// The information about the proxied user.
 	UserInfo *UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo `json:"UserInfo,omitempty" xml:"UserInfo,omitempty" type:"Struct"`
 }
 
@@ -414,19 +406,13 @@ func (s *UpdateServerIdeInstanceRequestCredentialConfigConfigsRoles) Validate() 
 }
 
 type UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo struct {
-	// The account ID of the delegated user.
+	// The account ID of the proxied user.
 	//
 	// example:
 	//
 	// 20933221576142****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The user type. Valid values:
-	//
-	// - customer: Alibaba Cloud account.
-	//
-	// - sub: RAM user.
-	//
-	// - AssumedRoleUser: RAM role.
+	// The user type. Valid values: customer, sub, and AssumedRoleUser. A value of customer indicates an Alibaba Cloud account, a value of sub indicates a RAM user, and a value of AssumedRoleUser indicates a RAM role.
 	//
 	// example:
 	//
@@ -465,13 +451,13 @@ func (s *UpdateServerIdeInstanceRequestCredentialConfigConfigsRolesUserInfo) Val
 }
 
 type UpdateServerIdeInstanceRequestDatasets struct {
-	// The custom mount properties of the dataset. The content is passed as mount options.
+	// The custom mount attributes of the dataset. The content is passed as mount options.
 	//
 	// example:
 	//
 	// {"fs.oss.download.thread.concurrency":"10"}
 	ExtOptions *string `json:"ExtOptions,omitempty" xml:"ExtOptions,omitempty"`
-	// The dataset identifier.
+	// The identifier of the dataset.
 	//
 	// example:
 	//
@@ -485,13 +471,13 @@ type UpdateServerIdeInstanceRequestDatasets struct {
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
 	// Specifies whether to mount the dataset in read-only mode.
 	ReadOnly *bool `json:"ReadOnly,omitempty" xml:"ReadOnly,omitempty"`
-	// The storage service directory URI for direct mounting.
+	// The URI of the storage service directory used for direct mounting.
 	//
 	// example:
 	//
 	// oss://example-bucket/data/
 	Uri *string `json:"Uri,omitempty" xml:"Uri,omitempty"`
-	// The dataset version number.
+	// The version number of the dataset.
 	//
 	// example:
 	//
@@ -566,21 +552,21 @@ func (s *UpdateServerIdeInstanceRequestDatasets) Validate() error {
 }
 
 type UpdateServerIdeInstanceRequestUserVpc struct {
-	// The list of port forwarding configurations.
+	// The port forwarding configurations.
 	ForwardInfos []*UpdateServerIdeInstanceRequestUserVpcForwardInfos `json:"ForwardInfos,omitempty" xml:"ForwardInfos,omitempty" type:"Repeated"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
 	// sg-bp1****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-bp1****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The VPC ID.
+	// The ID of the VPC.
 	//
 	// example:
 	//
@@ -646,15 +632,15 @@ func (s *UpdateServerIdeInstanceRequestUserVpc) Validate() error {
 }
 
 type UpdateServerIdeInstanceRequestUserVpcForwardInfos struct {
-	// The list of access types.
+	// The access types.
 	AccessType []*string `json:"AccessType,omitempty" xml:"AccessType,omitempty" type:"Repeated"`
-	// The name of the target container.
+	// The name of the destination container.
 	//
 	// example:
 	//
 	// dsw-notebook
 	ContainerName *string `json:"ContainerName,omitempty" xml:"ContainerName,omitempty"`
-	// The instance ID of the public EIP.
+	// The ID of the elastic IP address (EIP).
 	//
 	// example:
 	//
@@ -672,7 +658,7 @@ type UpdateServerIdeInstanceRequestUserVpcForwardInfos struct {
 	//
 	// 1024
 	ExternalPort *string `json:"ExternalPort,omitempty" xml:"ExternalPort,omitempty"`
-	// The target port in the instance container.
+	// The destination port in the instance container.
 	//
 	// example:
 	//
@@ -684,7 +670,7 @@ type UpdateServerIdeInstanceRequestUserVpcForwardInfos struct {
 	//
 	// ssh
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The NAT gateway ID.
+	// The ID of the NAT gateway.
 	//
 	// example:
 	//

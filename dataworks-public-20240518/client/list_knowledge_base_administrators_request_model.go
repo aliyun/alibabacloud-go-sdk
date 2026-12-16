@@ -32,7 +32,7 @@ type ListKnowledgeBaseAdministratorsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The cursor returned from the previous page. Do not specify this parameter for the first request.
+	// The pagination token returned from the previous page. Do not specify this parameter for the first request.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iAbolishCrossProjectPipelineRunRequest interface {
 }
 
 type AbolishCrossProjectPipelineRunRequest struct {
-	// The ID of the cross-workspace deployment pipeline.
+	// The ID of the cross-workspace deployment pipeline run.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type AbolishCrossProjectPipelineRunRequest struct {
 	//
 	// 10
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The reason for stopping the pipeline.
+	// The reason for termination.
 	//
 	// example:
 	//
-	// The target deployment plan has changed. Stop the pipeline that has not run yet.
+	// The destination deployment plan changed. Terminate the run that has not started.
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
 }
 

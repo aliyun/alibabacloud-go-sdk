@@ -20,7 +20,7 @@ type iUpdateComputeResourceAuthUserMappingsRequest interface {
 }
 
 type UpdateComputeResourceAuthUserMappingsRequest struct {
-	// The compute resource ID.
+	// The ID of the compute resource.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type UpdateComputeResourceAuthUserMappingsRequest struct {
 	//
 	// 123455
 	ComputeResourceId *int64 `json:"ComputeResourceId,omitempty" xml:"ComputeResourceId,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace.
 	//
 	// This parameter is required.
 	//
@@ -100,19 +100,19 @@ func (s *UpdateComputeResourceAuthUserMappingsRequest) Validate() error {
 }
 
 type UpdateComputeResourceAuthUserMappingsRequestUpserts struct {
-	// The password of the target system for the mapping, such as an LDAP password.
+	// The password for the target system mapping, such as an LDAP password.
 	//
 	// example:
 	//
 	// 123xx
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The Alibaba Cloud UID.
+	// The Alibaba Cloud user ID.
 	//
 	// example:
 	//
 	// 12747300953xxx62
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The username of the target system for the mapping, such as an LDAP username.
+	// The username for the target system mapping, such as an LDAP username.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iGetTaskInstanceResponseBody interface {
 }
 
 type GetTaskInstanceResponseBody struct {
-	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	//
 	// 1000
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// The information about the data source associated with the instance.
+	// The data source associated with the instance.
 	DataSource *GetTaskInstanceResponseBodyTaskInstanceDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
 	// The description.
 	//
@@ -134,13 +134,13 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The period number. This indicates the sequence of the execution cycle for the task instance on the current day.
+	// The period sequence number, which indicates the cycle round of the task instance on the current day.
 	//
 	// example:
 	//
 	// 1
 	PeriodNumber *int32 `json:"PeriodNumber,omitempty" xml:"PeriodNumber,omitempty"`
-	// The execution priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
+	// The running priority of the task. Valid values: 1 to 8. A larger value indicates a higher priority. Default value: 1.
 	//
 	// example:
 	//
@@ -156,17 +156,17 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	//
 	// Prod
 	ProjectEnv *string `json:"ProjectEnv,omitempty" xml:"ProjectEnv,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The configuration that specifies whether the task can be rerun. Valid values:
+	// Specifies whether the task can be rerun. Valid values:
 	//
-	// - AllDenied: The task cannot be rerun regardless of whether it fails or succeeds.
+	// - AllDenied: The task cannot be rerun regardless of whether it succeeds or fails.
 	//
-	// - AllAllowed: The task can be rerun regardless of whether it fails or succeeds.
+	// - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
 	//
 	// - FailureAllowed: The task can be rerun only if it fails.
 	//
@@ -174,7 +174,7 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The current number of runs. Default value: 1.
+	// The run sequence number of the task instance, starting from `1`. The sequence number increments each time the task is rerun.
 	//
 	// example:
 	//
@@ -182,9 +182,9 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	RunNumber *int32 `json:"RunNumber,omitempty" xml:"RunNumber,omitempty"`
 	// The runtime information of the instance.
 	Runtime *GetTaskInstanceResponseBodyTaskInstanceRuntime `json:"Runtime,omitempty" xml:"Runtime,omitempty" type:"Struct"`
-	// The information about the resource group associated with the instance.
+	// The resource group associated with the instance.
 	RuntimeResource *GetTaskInstanceResponseBodyTaskInstanceRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The information about the execution script.
+	// The script execution information.
 	Script *GetTaskInstanceResponseBodyTaskInstanceScript `json:"Script,omitempty" xml:"Script,omitempty" type:"Struct"`
 	// The start time. The value is a 13-digit UNIX timestamp in milliseconds.
 	//
@@ -194,29 +194,29 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	StartedTime *int64 `json:"StartedTime,omitempty" xml:"StartedTime,omitempty"`
 	// The running status of the instance. Valid values:
 	//
-	// - NotRun: Not run.
+	// - NotRun: The instance is not run.
 	//
-	// - Running: Running.
+	// - Running: The instance is running.
 	//
-	// - WaitTime: Waiting for the trigger time.
+	// - WaitTime: The instance is waiting for the trigger time.
 	//
-	// - CheckingCondition: Checking branch conditions.
+	// - CheckingCondition: The branch condition is being checked.
 	//
-	// - WaitResource: Waiting for resources.
+	// - WaitResource: The instance is waiting for resources.
 	//
-	// - Failure: Execution failed.
+	// - Failure: The execution failed.
 	//
-	// - Success: Execution succeeded.
+	// - Success: The execution succeeded.
 	//
-	// - Checking: Submitted for data quality check.
+	// - Checking: The instance is submitted for data quality check.
 	//
-	// - WaitTrigger: Waiting for an external trigger. Triggered nodes change to this status after the waiting time.
+	// - WaitTrigger: The instance is waiting for an external trigger. A trigger node changes to this status after the waiting time.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of task tags.
+	// The list of node tags.
 	Tags []*GetTaskInstanceResponseBodyTaskInstanceTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The ID of the task.
 	//
@@ -236,35 +236,33 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	//
 	// ODPS_SQL
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The timeout period for task execution, in seconds.
-	//
-	// Note: The scheduling system rounds the configured value to the nearest hour.
+	// The timeout period for task execution, in seconds. Note: The scheduling system rounds the configured value to a whole number of hours.
 	//
 	// example:
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The run mode upon trigger. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
+	// The running mode when the task is triggered. This parameter takes effect only when TriggerType is set to Scheduler. Valid values:
 	//
-	// - Normal: The task is a normal scheduled task and is scheduled on a daily basis.
+	// - Normal: Normal scheduled task, which is scheduled on a daily basis.
 	//
-	// - Manual: The task is a manual task and is not scheduled on a daily basis.
+	// - Manual: Manual task, which is not scheduled on a daily basis.
 	//
-	// - Pause: The task is paused. It is scheduled on a daily basis, but is directly set to failed when the scheduling is triggered.
+	// - Pause: Paused task, which is scheduled on a daily basis but is directly set to failed when the scheduling starts.
 	//
-	// - Skip: The task performs a dry run. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.
+	// - Skip: Dry-run task, which is scheduled on a daily basis but is directly set to successful when the scheduling starts.
 	//
-	// - SkipUnchoose: The task is an unselected task in a temporary workflow. It exists only in temporary workflows and is directly set to successful when the scheduling is triggered.
+	// - SkipUnchoose: Unselected task in a temporary workflow. This type of task exists only in temporary workflows and is directly set to successful when the scheduling starts.
 	//
-	// - SkipCycle: The task is a weekly or monthly task that has not reached its execution cycle. It is scheduled on a daily basis, but is directly set to successful when the scheduling is triggered.
+	// - SkipCycle: Weekly or monthly task that has not reached its running cycle. It is scheduled on a daily basis but is directly set to successful when the scheduling starts.
 	//
-	// - ConditionUnchoose: The downstream node is not selected by an upstream branch (IF) node. The task is directly set to a dry run.
+	// - ConditionUnchoose: Downstream node that is not selected by an upstream branch (IF) node. The task directly becomes a dry-run task.
 	//
-	// - RealtimeDeprecated: The task is an expired periodic instance generated in real time. It is directly set to successful.
+	// - RealtimeDeprecated: Real-time generated periodic instance that has expired. Instances of this type are directly set to successful.
 	//
-	// - PauseCalendar: The instance is paused due to a referenced calendar.
+	// - PauseCalendar: Instance paused due to a referenced calendar.
 	//
-	// - SkipCalendar: The instance performs a dry run due to a referenced calendar.
+	// - SkipCalendar: Instance set to dry-run due to a referenced calendar.
 	//
 	// example:
 	//
@@ -278,9 +276,9 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	TriggerTime *int64 `json:"TriggerTime,omitempty" xml:"TriggerTime,omitempty"`
 	// The trigger type. You can obtain the trigger type from the Trigger.Type response parameter of the GetTask operation. Valid values:
 	//
-	// - Scheduler: The task is triggered by a scheduling cycle.
+	// - Scheduler: Triggered by a scheduling cycle.
 	//
-	// - Manual: The task is triggered manually.
+	// - Manual: Manually triggered.
 	//
 	// example:
 	//
@@ -292,49 +290,49 @@ type GetTaskInstanceResponseBodyTaskInstance struct {
 	//
 	// 1234
 	UnifiedWorkflowInstanceId *int64 `json:"UnifiedWorkflowInstanceId,omitempty" xml:"UnifiedWorkflowInstanceId,omitempty"`
-	// The time when the instance starts waiting for resources.
+	// The time when the instance entered the resource waiting state. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	WaitingResourceTime *int64 `json:"WaitingResourceTime,omitempty" xml:"WaitingResourceTime,omitempty"`
-	// The time when the instance starts waiting for the scheduled trigger. The value is a 13-digit UNIX timestamp in milliseconds.
+	// The time when the instance entered the trigger waiting state. The value is a 13-digit UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	WaitingTriggerTime *int64 `json:"WaitingTriggerTime,omitempty" xml:"WaitingTriggerTime,omitempty"`
-	// The ID of the workflow to which the task instance belongs.
+	// The ID of the workflow.
 	//
 	// example:
 	//
 	// 1234
 	WorkflowId *int64 `json:"WorkflowId,omitempty" xml:"WorkflowId,omitempty"`
-	// The ID of the workflow instance to which the task instance belongs.
+	// The ID of the workflow instance.
 	//
 	// example:
 	//
 	// 1234
 	WorkflowInstanceId *int64 `json:"WorkflowInstanceId,omitempty" xml:"WorkflowInstanceId,omitempty"`
-	// The type of the workflow instance to which the task instance belongs. Valid values:
+	// The type of the workflow instance. Valid values:
 	//
-	// - SmokeTest: The instance is a smoke test.
+	// - SmokeTest: Test.
 	//
-	// - SupplementData: The instance is for data backfill.
+	// - SupplementData: Data backfill.
 	//
-	// - Manual: The instance is a manual task.
+	// - Manual: Manual task.
 	//
-	// - ManualWorkflow: The instance is a manual workflow.
+	// - ManualWorkflow: Manual workflow.
 	//
-	// - Normal: The instance uses periodic scheduling.
+	// - Normal: Periodic scheduling.
 	//
-	// - ManualFlow: The instance is a manually executed business flow.
+	// - ManualFlow: Manually executed business flow.
 	//
 	// example:
 	//
 	// Normal
 	WorkflowInstanceType *string `json:"WorkflowInstanceType,omitempty" xml:"WorkflowInstanceType,omitempty"`
-	// The name of the workflow to which the task instance belongs.
+	// The name of the workflow.
 	//
 	// example:
 	//
@@ -827,13 +825,13 @@ type GetTaskInstanceResponseBodyTaskInstanceInputsVariables struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type of the variable. Valid values:
 	//
-	// - Constant: The variable is a constant.
+	// - Constant: Constant.
 	//
-	// - PassThrough: The variable is the output of a parameter node.
+	// - PassThrough: Output of a parameter node.
 	//
-	// - System: The variable is a system variable.
+	// - System: System variable.
 	//
-	// - NodeOutput: The variable is the script output.
+	// - NodeOutput: Script output.
 	//
 	// example:
 	//
@@ -980,13 +978,13 @@ type GetTaskInstanceResponseBodyTaskInstanceOutputsVariables struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type of the variable. Valid values:
 	//
-	// - Constant: The variable is a constant.
+	// - Constant: Constant.
 	//
-	// - PassThrough: The variable is the output of a parameter node.
+	// - PassThrough: Output of a parameter node.
 	//
-	// - System: The variable is a system variable.
+	// - System: System variable.
 	//
-	// - NodeOutput: The variable is the script output.
+	// - NodeOutput: Script output.
 	//
 	// example:
 	//
@@ -1040,7 +1038,7 @@ func (s *GetTaskInstanceResponseBodyTaskInstanceOutputsVariables) Validate() err
 }
 
 type GetTaskInstanceResponseBodyTaskInstanceRuntime struct {
-	// The machine on which the task is executed.
+	// The machine where the task is executed.
 	//
 	// example:
 	//

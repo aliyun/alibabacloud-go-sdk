@@ -22,7 +22,7 @@ type iUpdateFolderResponseBody interface {
 }
 
 type UpdateFolderResponseBody struct {
-	// The error code
+	// The error code.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type UpdateFolderResponseBody struct {
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//

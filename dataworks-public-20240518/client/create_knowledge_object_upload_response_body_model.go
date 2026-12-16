@@ -22,7 +22,7 @@ type iCreateKnowledgeObjectUploadResponseBody interface {
 }
 
 type CreateKnowledgeObjectUploadResponseBody struct {
-	// The business error code, which is used to determine the error type when the request fails.
+	// The business error code. You can use this code to determine the error type when the request fails.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type CreateKnowledgeObjectUploadResponseBody struct {
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot issues.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -109,7 +109,7 @@ func (s *CreateKnowledgeObjectUploadResponseBody) Validate() error {
 }
 
 type CreateKnowledgeObjectUploadResponseBodyData struct {
-	// The expiration time of the UploadUrl, represented as a UNIX timestamp in milliseconds. The maximum validity period is 30 minutes, subject to the upper limit of the OSS signature configuration and the remaining time of the session. This field prevails.
+	// The expiration time of the upload URL, represented as a UNIX timestamp in milliseconds. The maximum validity period is 30 minutes, subject to the upper limit of the OSS signature configuration and the remaining session time. Use the value of this field as the actual expiration time.
 	//
 	// example:
 	//

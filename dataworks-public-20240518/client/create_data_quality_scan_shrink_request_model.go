@@ -42,7 +42,7 @@ type CreateDataQualityScanShrinkRequest struct {
 	//
 	// a-customized-uuid
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The compute engine used when the data quality monitor runs. This parameter is optional. If it is not specified, the data source connection specified in the Spec is used.
+	// The compute engine used when the data quality monitor runs. This parameter is optional. If you do not specify this parameter, the data source connection specified in the spec is used.
 	ComputeResourceShrink *string `json:"ComputeResource,omitempty" xml:"ComputeResource,omitempty"`
 	// The description of the data quality monitor.
 	//
@@ -50,7 +50,7 @@ type CreateDataQualityScanShrinkRequest struct {
 	//
 	// Daily data quality scanning of ods tables.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The configuration for hooks that run after the data quality monitor finishes.
+	// The hook configurations after the data quality monitor finishes running.
 	HooksShrink *string `json:"Hooks,omitempty" xml:"Hooks,omitempty"`
 	// The name of the data quality monitor.
 	//
@@ -64,9 +64,9 @@ type CreateDataQualityScanShrinkRequest struct {
 	//
 	// 95279527****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The execution parameter definitions of the data quality monitor.
+	// The execution parameters for the data quality monitor.
 	ParametersShrink *string `json:"Parameters,omitempty" xml:"Parameters,omitempty"`
-	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Management page to obtain the workspace ID. This parameter specifies the DataWorks workspace for the API call.
+	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/overview) and go to the Workspace Configuration page to obtain the workspace ID. This parameter is used to specify the DataWorks workspace for the API operation.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type CreateDataQualityScanShrinkRequest struct {
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The resource group used when the data quality monitor runs.
 	RuntimeResourceShrink *string `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty"`
-	// The Spec code that defines the data quality monitor. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
+	// The spec code for the data quality monitor. For more information, see [Data quality spec configuration](https://help.aliyun.com/document_detail/2963394.html).
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type CreateDataQualityScanShrinkRequest struct {
 	//
 	// }
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
-	// The trigger settings of the data quality monitor.
+	// The trigger settings for the data quality monitor.
 	TriggerShrink *string `json:"Trigger,omitempty" xml:"Trigger,omitempty"`
 }
 

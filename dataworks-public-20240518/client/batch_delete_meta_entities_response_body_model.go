@@ -18,19 +18,19 @@ type iBatchDeleteMetaEntitiesResponseBody interface {
 }
 
 type BatchDeleteMetaEntitiesResponseBody struct {
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
 	// 1FC02D76-4A94-5D97-B52C-00A031B95359
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of entity deletion results, which returns the success status and failure reason for each entity.
+	// The list of entity deletion results. This parameter returns the success status and failure reason for each entity.
 	Results []*MetaEntityWriteResult `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-	// Indicates whether the request is successful. When some entities fail, this field still returns true. Check Results[].Success and Results[].ErrorMessage for individual results.
+	// Indicates whether the request was successful. If some entities fail to be deleted, this parameter still returns true. For the result of each entity, see the Success and ErrorMessage parameters in the Results array.
 	//
 	// example:
 	//
-	// []
+	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

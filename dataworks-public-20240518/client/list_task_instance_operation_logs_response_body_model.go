@@ -76,7 +76,7 @@ type ListTaskInstanceOperationLogsResponseBodyPagingInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of operation logs for the task instance on the specified date.
 	//
 	// example:
 	//
@@ -142,9 +142,7 @@ func (s *ListTaskInstanceOperationLogsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs struct {
-	// The time when the operation log was generated.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -168,7 +166,7 @@ type ListTaskInstanceOperationLogsResponseBodyPagingInfoOperationLogs struct {
 	//
 	// 1234
 	TaskInstanceId *int64 `json:"TaskInstanceId,omitempty" xml:"TaskInstanceId,omitempty"`
-	// The account ID of the user who performed the operation.
+	// The ID of the account that performed the operation.
 	//
 	// example:
 	//

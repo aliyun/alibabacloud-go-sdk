@@ -44,9 +44,9 @@ type UpdateKnowledgeBaseBuildTaskRequest struct {
 	//
 	// Sales metrics and policy documents
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The input configuration that completely replaces the original input.
+	// The new input configuration that completely replaces the original input.
 	Input *UpdateKnowledgeBaseBuildTaskRequestInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The associated knowledge base.
+	// The ID of the knowledge base that the task belongs to.
 	//
 	// This parameter is required.
 	//
@@ -60,11 +60,11 @@ type UpdateKnowledgeBaseBuildTaskRequest struct {
 	//
 	// AUTO
 	LlmModel *string `json:"LlmModel,omitempty" xml:"LlmModel,omitempty"`
-	// The new task name.
+	// The new name of the task.
 	//
 	// example:
 	//
-	// Sales Project Knowledge Building
+	// Sales Project Knowledge Build
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The workspace used for future runs.
 	//
@@ -82,7 +82,7 @@ type UpdateKnowledgeBaseBuildTaskRequest struct {
 	//
 	// 10001
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The trigger configuration that completely replaces the original trigger.
+	// The new trigger configuration that completely replaces the original trigger.
 	Trigger *UpdateKnowledgeBaseBuildTaskRequestTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
 }
 
@@ -206,13 +206,13 @@ func (s *UpdateKnowledgeBaseBuildTaskRequest) Validate() error {
 type UpdateKnowledgeBaseBuildTaskRequestInput struct {
 	// The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The list cannot be empty and must contain unique values.
 	Entities []*UpdateKnowledgeBaseBuildTaskRequestInputEntities `json:"Entities,omitempty" xml:"Entities,omitempty" type:"Repeated"`
-	// Required when building from document objects in this knowledge base. The list cannot be empty and must contain unique values. Each item is a KnowledgeObjectId with Type=DOCUMENT in this knowledge base. Do not mix this with SourceIds for external connector synchronization scopes.
+	// Required when building from document objects in the current knowledge base. The list cannot be empty and must contain unique values. Each item is the KnowledgeObjectId of a document with Type=DOCUMENT in the current knowledge base. Do not mix this with SourceIds used for external connector synchronization scopes.
 	KnowledgeObjectIds []*string `json:"KnowledgeObjectIds,omitempty" xml:"KnowledgeObjectIds,omitempty" type:"Repeated"`
 	// The DataWorks workspace IDs selected for workspace-scoped builds. The list cannot be empty and must contain unique values.
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The IDs of registered sources in this knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. See the following table.
+	// The IDs of registered sources in the current knowledge base. The list must contain unique values. Whether this parameter is required and the allowed source types depend on the task input scenario. For more information, see the following table.
 	SourceIds []*string `json:"SourceIds,omitempty" xml:"SourceIds,omitempty" type:"Repeated"`
-	// The YAML upload session ID in this knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
+	// The YAML upload session ID in the current knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
 	//
 	// example:
 	//
@@ -287,13 +287,13 @@ func (s *UpdateKnowledgeBaseBuildTaskRequestInput) Validate() error {
 }
 
 type UpdateKnowledgeBaseBuildTaskRequestInputEntities struct {
-	// The metadata entity ID returned by Data Map. The client must pass this value as is and must not concatenate database, schema, or table identifiers.
+	// The metadata entity ID returned by Data Map. The client must pass this value as is without concatenating database, schema, or table identifiers.
 	//
 	// example:
 	//
 	// maxcompute-table:::project_name:schema_name:table_name
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee that all engines support it.
+	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on Data Map identities. The presence of an enum value does not guarantee that all engines support it.
 	//
 	// example:
 	//
@@ -332,13 +332,13 @@ func (s *UpdateKnowledgeBaseBuildTaskRequestInputEntities) Validate() error {
 }
 
 type UpdateKnowledgeBaseBuildTaskRequestRuntimeResource struct {
-	// The compute specifications of the Builder. Valid values: 4 to 16. If this parameter is omitted during creation, the valid value is 4. The read operation returns the valid value.
+	// The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
 	//
 	// example:
 	//
 	// 4
 	Cu *int32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The DataWorks resource group ID used by the actual Builder node. The server validates that it is available in the workspace corresponding to the top-level ProjectId of the task.
+	// The DataWorks resource group ID used by the actual builder nodes. The server validates that this resource group is available in the workspace corresponding to the top-level ProjectId of the task.
 	//
 	// example:
 	//
@@ -377,15 +377,15 @@ func (s *UpdateKnowledgeBaseBuildTaskRequestRuntimeResource) Validate() error {
 }
 
 type UpdateKnowledgeBaseBuildTaskRequestTrigger struct {
-	// The DataWorks scheduling cron expression. This parameter is provided only when Mode is set to PERIODIC.
+	// The DataWorks scheduling cron expression. This parameter is only provided when Mode is set to PERIODIC.
 	//
 	// example:
 	//
 	// 0 0 2 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// Specifies whether periodic automatic triggering is enabled. This parameter is provided only when Mode is set to PERIODIC. This parameter does not indicate the instance status.
+	// Specifies whether to enable or disable periodic automatic triggering. This parameter is only provided when Mode is set to PERIODIC and does not indicate the instance status.
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The trigger mode. Valid values: MANUAL and PERIODIC. Manual tasks do not create instances automatically.
+	// The trigger mode. Valid values: MANUAL and PERIODIC. Automatic creation of instances is not supported for manual nodes.
 	//
 	// example:
 	//

@@ -24,33 +24,37 @@ type iUpdateAlertRuleRequest interface {
 }
 
 type UpdateAlertRuleRequest struct {
-	// Specifies whether to enable the rule.
+	// Specifies whether to enable the alert rule. This parameter is required. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
 	//
 	// example:
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The rule ID.
+	// The ID of the alert rule to update. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the [ListAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules) operation.
 	//
 	// example:
 	//
 	// 105412
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the rule.
+	// The name of the alert rule. This parameter is required.
 	//
 	// example:
 	//
 	// collection_name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The configuration for the alert notification.
+	// The alert notification configuration.
 	Notification *UpdateAlertRuleRequestNotification `json:"Notification,omitempty" xml:"Notification,omitempty" type:"Struct"`
-	// The ID of the Alibaba Cloud account used by the owner of the rule.
+	// The UID of the Alibaba Cloud account of the alert rule owner. This parameter is required.
 	//
 	// example:
 	//
 	// 193379****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The alert triggering condition.
+	// The condition that triggers the alert. This parameter is required.
 	TriggerCondition *UpdateAlertRuleRequestTriggerCondition `json:"TriggerCondition,omitempty" xml:"TriggerCondition,omitempty" type:"Struct"`
 }
 
@@ -131,15 +135,15 @@ func (s *UpdateAlertRuleRequest) Validate() error {
 }
 
 type UpdateAlertRuleRequestNotification struct {
-	// The alert notification channels.
+	// The list of alert channels.
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
-	// The interval at which an alert notification is sent. Unit: minutes. Valid values: [5,10000].
+	// The alert interval. Unit: minutes. Valid values: 5 to 10000.
 	//
 	// example:
 	//
 	// 30
 	IntervalInMinutes *int32 `json:"IntervalInMinutes,omitempty" xml:"IntervalInMinutes,omitempty"`
-	// The maximum number of times an alert notification can be sent within a calendar day. Valid values: [1, 10000].
+	// The maximum number of alerts per calendar day. Valid values: 1 to 10000.
 	//
 	// example:
 	//
@@ -147,17 +151,17 @@ type UpdateAlertRuleRequestNotification struct {
 	Maximum *int32 `json:"Maximum,omitempty" xml:"Maximum,omitempty"`
 	// The alert recipients.
 	Receivers []*UpdateAlertRuleRequestNotificationReceivers `json:"Receivers,omitempty" xml:"Receivers,omitempty" type:"Repeated"`
-	// The end time for silence. The time is in the HH:mm:ss format.
+	// The end time of the alert silence period. Use the 24-hour clock. Format: `HH:mm`.
 	//
 	// example:
 	//
-	// 00:00:00
+	// 23:00
 	SilenceEndTime *string `json:"SilenceEndTime,omitempty" xml:"SilenceEndTime,omitempty"`
-	// The start time for silence. The time is in the HH:mm:ss format.
+	// The start time of the alert silence period. Use the 24-hour clock. Format: `HH:mm`.
 	//
 	// example:
 	//
-	// 00:00:00
+	// 22:00
 	SilenceStartTime *string `json:"SilenceStartTime,omitempty" xml:"SilenceStartTime,omitempty"`
 }
 
@@ -237,26 +241,23 @@ func (s *UpdateAlertRuleRequestNotification) Validate() error {
 }
 
 type UpdateAlertRuleRequestNotificationReceivers struct {
-	// The additional configuration of the alert recipient. If the ReceiverType parameter is set to DingdingUrl, you can set this parameter to {"atAll":true} to remind all members in a DingTalk group.
+	// The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to `{"atAll":true}` to mention all members.
 	//
 	// example:
 	//
 	// {"atAll":true}
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
-	// The type of the alert recipient. Valid valves:
+	// The alert recipient type. Valid values:
 	//
+	// - AliUid: Alibaba Cloud UID.
 	//
+	// - ShiftSchedule: Shift schedule.
 	//
+	// - TaskOwner: Node owner. This value applies to custom alerting and event alerting.
 	//
-	// - AliUid: Alibaba Cloud account ID.
+	// - Owner: Owner. This value applies to baseline alerting.
 	//
-	// - ShiftSchedule: the personnel in a shift schedule.
-	//
-	// - TaskOwner: the task owner. The task owner can receive custom alerts and event alerts.
-	//
-	// - Owner: the baseline owner. The baseline owner can receive baseline alerts.
-	//
-	// - WebhookUrl: URL of a custom webhook.
+	// - WebhookUrl: Custom webhook URL.
 	//
 	// - DingdingUrl: DingTalk webhook URL.
 	//
@@ -268,7 +269,7 @@ type UpdateAlertRuleRequestNotificationReceivers struct {
 	//
 	// TaskOwner
 	ReceiverType *string `json:"ReceiverType,omitempty" xml:"ReceiverType,omitempty"`
-	// The alert recipients.
+	// The values of the alert recipients.
 	ReceiverValues []*string `json:"ReceiverValues,omitempty" xml:"ReceiverValues,omitempty" type:"Repeated"`
 }
 
@@ -312,44 +313,37 @@ func (s *UpdateAlertRuleRequestNotificationReceivers) Validate() error {
 }
 
 type UpdateAlertRuleRequestTriggerCondition struct {
-	// The extended information about the rule. This parameter is required for specific types of alerts.
+	// The extension information. This parameter is required for specific trigger conditions.
 	Extension *UpdateAlertRuleRequestTriggerConditionExtension `json:"Extension,omitempty" xml:"Extension,omitempty" type:"Struct"`
-	// The monitored objects.
+	// The monitored object.
 	Target *UpdateAlertRuleRequestTriggerConditionTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
-	// The alert type. Valid values:
+	// The type of the trigger condition. The value is case-sensitive. Valid values:
 	//
+	// - Finished: The instance is completed.
 	//
+	// - UnFinished: The instance is not completed.
 	//
+	// - Error: An error occurs on the instance.
 	//
-	// - Finished: An instance finishes running.
+	// - CycleUnfinished: The instance cycle is not completed.
 	//
-	// - UnFinished: An instance does not finish running before a specified point in time.
+	// - Timeout: The instance times out.
 	//
-	// - Error: An error occurs on an instance.
+	// - InstanceTransferComplete: The task is transferred to an instance.
 	//
-	// - CycleUnfinished: An instance does not finish running as expected within a specific cycle.
+	// - InstanceTransferFluctuate: The number of instances fluctuates.
 	//
-	// - Timeout: An instance times out.
+	// - ExhaustedError: An error still occurs after automatic reruns.
 	//
-	// - InstanceTransferComplete: An instance is generated by the auto triggered node.
+	// - InstanceKeyword: The error instance contains a keyword.
 	//
-	// - InstanceTransferFluctuate: The number of generated instances fluctuates.
+	// - InstanceErrorCount: The number of error instances.
 	//
-	// - ExhaustedError: An error persists after an instance is automatically rerun.
-	//
-	// - InstanceKeyword: An instance with errors contains specified keywords.
-	//
-	// - InstanceErrorCount: The number of instances on which an error occurs reaches a specified threshold.
-	//
-	// - InstanceErrorPercentage: The proportion of instances on which an error occurs in the workspace to the total number of instances reaches a specified threshold.
-	//
-	// - ResourceGroupPercentage: The usage rate of the resource group reaches a specified threshold.
-	//
-	// - ResourceGroupWaitCount: The number of instances that are waiting for resources in the resource group reaches a specified threshold.
+	// - InstanceErrorPercentage: The percentage of error instances.
 	//
 	// example:
 	//
-	// ERROR
+	// Error
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
@@ -403,19 +397,19 @@ func (s *UpdateAlertRuleRequestTriggerCondition) Validate() error {
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtension struct {
-	// The configuration for an alert of the CycleUnfinished type.
+	// The settings for alerts when a cycle has not finished.
 	CycleUnfinished *UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinished `json:"CycleUnfinished,omitempty" xml:"CycleUnfinished,omitempty" type:"Struct"`
-	// The configuration for an alert of the Error type.
+	// The alert configuration for error alerting.
 	Error *UpdateAlertRuleRequestTriggerConditionExtensionError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The configuration for an alert of the InstanceErrorCount type.
+	// The alert configuration for node instance error count alerting.
 	InstanceErrorCount *UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorCount `json:"InstanceErrorCount,omitempty" xml:"InstanceErrorCount,omitempty" type:"Struct"`
-	// The configuration for an alert of the InstanceErrorPercentage type.
+	// The alert configuration for node instance error percentage alerting.
 	InstanceErrorPercentage *UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercentage `json:"InstanceErrorPercentage,omitempty" xml:"InstanceErrorPercentage,omitempty" type:"Struct"`
-	// The configuration for an alert of the InstanceTransferFluctuate type.
+	// The alert configuration for transferred instance fluctuation alerting.
 	InstanceTransferFluctuate *UpdateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate `json:"InstanceTransferFluctuate,omitempty" xml:"InstanceTransferFluctuate,omitempty" type:"Struct"`
-	// The configuration for an alert of the Timeout type.
+	// The alert configuration for timeout alerting.
 	Timeout *UpdateAlertRuleRequestTriggerConditionExtensionTimeout `json:"Timeout,omitempty" xml:"Timeout,omitempty" type:"Struct"`
-	// The configuration for an alert of the UnFinished type.
+	// The settings for alerts when an instance has not finished.
 	UnFinished *UpdateAlertRuleRequestTriggerConditionExtensionUnFinished `json:"UnFinished,omitempty" xml:"UnFinished,omitempty" type:"Struct"`
 }
 
@@ -530,7 +524,7 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtension) Validate() error {
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinished struct {
-	// The configurations of the scheduling cycle and timeout period of the instance.
+	// The list of cycle and time configurations.
 	CycleAndTime []*UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinishedCycleAndTime `json:"CycleAndTime,omitempty" xml:"CycleAndTime,omitempty" type:"Repeated"`
 }
 
@@ -565,13 +559,13 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinished) Validat
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinishedCycleAndTime struct {
-	// The ID of the scheduling cycle of the instance. Valid values: [1,288].
+	// The cycle ID. Valid values: 1 to 288.
 	//
 	// example:
 	//
 	// 1
 	CycleId *int32 `json:"CycleId,omitempty" xml:"CycleId,omitempty"`
-	// The latest completion time of the instance within the scheduling cycle. The time is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].
+	// The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
 	//
 	// example:
 	//
@@ -610,13 +604,13 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtensionCycleUnfinishedCycleAndT
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtensionError struct {
-	// Specifies whether to trigger an alert if a batch task is automatically rerun upon a failure.
+	// Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
 	//
 	// example:
 	//
 	// false
 	AutoRerunAlertEnabled *bool `json:"AutoRerunAlertEnabled,omitempty" xml:"AutoRerunAlertEnabled,omitempty"`
-	// The IDs of the real-time computing tasks. This parameter is required when you monitor real-time computing tasks.
+	// The IDs of the real-time computing tasks to monitor.
 	StreamTaskIds []*int64 `json:"StreamTaskIds,omitempty" xml:"StreamTaskIds,omitempty" type:"Repeated"`
 }
 
@@ -651,7 +645,7 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtensionError) Validate() error 
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorCount struct {
-	// The maximum number of instances on which an error occurs. Valid values: [1,10000].
+	// The number of task instances with errors. Valid values: 1 to 10000.
 	//
 	// example:
 	//
@@ -681,7 +675,7 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorCount) Vali
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercentage struct {
-	// The maximum percentage of instances on which an error occurs in the workspace to the total number of instances. Valid values: [1-100].
+	// The percentage of instances with errors. Valid values: 1 to 100.
 	//
 	// example:
 	//
@@ -711,19 +705,19 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtensionInstanceErrorPercentage)
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtensionInstanceTransferFluctuate struct {
-	// The maximum percentage of fluctuation in the number of auto triggered node instances that are generated in your workspace. Valid values: [1-100].
+	// The percentage of fluctuation in the number of transferred instances. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 10
 	Percentage *int32 `json:"Percentage,omitempty" xml:"Percentage,omitempty"`
-	// The way in which the number of auto triggered node instances that are generated in your workspace fluctuates. Valid values:
+	// The type of fluctuation in the number of transferred instances. Valid values:
 	//
-	// - abs: the absolute value. The number of instances increases or decreases.
+	// - abs: Absolute value.
 	//
-	// - increase: The number of instances increases.
+	// - increase: Increase.
 	//
-	// - decrease: The number of instances decreases.
+	// - decrease: Decrease.
 	//
 	// example:
 	//
@@ -792,7 +786,7 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtensionTimeout) Validate() erro
 }
 
 type UpdateAlertRuleRequestTriggerConditionExtensionUnFinished struct {
-	// The latest completion time of the instance. The period is in the hh:mm format. Valid values of hh: [0,47]. Valid values of mm: [0,59].
+	// The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
 	//
 	// example:
 	//
@@ -822,22 +816,19 @@ func (s *UpdateAlertRuleRequestTriggerConditionExtensionUnFinished) Validate() e
 }
 
 type UpdateAlertRuleRequestTriggerConditionTarget struct {
-	// The nodes that are not to be monitored.
+	// The whitelist of monitored tasks.
 	AllowTasks []*int64 `json:"AllowTasks,omitempty" xml:"AllowTasks,omitempty" type:"Repeated"`
-	// The IDs of monitored objects.
+	// The list of monitored object IDs.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
-	// The type of the monitored objects. Valid values:
+	// The monitored object type. Valid values:
 	//
+	// - Task: Node.
 	//
+	// - Baseline: Baseline.
 	//
+	// - Project: Workspace.
 	//
-	// - Task: node
-	//
-	// - Baseline: baseline
-	//
-	// - Project: workspace
-	//
-	// - BizProcess: workflow
+	// - BizProcess: Business flow.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iDeleteDataQualityScanResponseBody interface {
 }
 
 type DeleteDataQualityScanResponseBody struct {
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
 	// 2197B9C4-39CE-55EA-8EEA-FDBAE52DXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful.
 	//
 	// example:
 	//

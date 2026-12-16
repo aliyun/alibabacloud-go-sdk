@@ -16,7 +16,7 @@ type iListDataQualityAlertRulesResponseBody interface {
 }
 
 type ListDataQualityAlertRulesResponseBody struct {
-	// Alert rule configurations.
+	// The paging query results of the alert rules.
 	PageInfo *ListDataQualityAlertRulesResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -64,19 +64,19 @@ func (s *ListDataQualityAlertRulesResponseBody) Validate() error {
 type ListDataQualityAlertRulesResponseBodyPageInfo struct {
 	// The list of alert rule configurations.
 	DataQualityAlertRules []*ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRules `json:"DataQualityAlertRules,omitempty" xml:"DataQualityAlertRules,omitempty" type:"Repeated"`
-	// The current page number.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries that meet the conditions.
+	// The total number of data quality alert rules that meet the query conditions.
 	//
 	// example:
 	//
@@ -142,27 +142,27 @@ func (s *ListDataQualityAlertRulesResponseBodyPageInfo) Validate() error {
 }
 
 type ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRules struct {
-	// The alert conditions.
+	// The alert condition of the data quality alert rule.
 	//
 	// example:
 	//
-	// results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+	// results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
-	// The ID of the data quality monitor alert rule.
+	// The ID of the data quality alert rule.
 	//
 	// example:
 	//
 	// 26433
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Alert notification configurations.
+	// The alert notification configuration.
 	Notification *ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotification `json:"Notification,omitempty" xml:"Notification,omitempty" type:"Struct"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 59094
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Monitored targets of the data quality alert rule.
+	// The monitored target of the data quality alert rule.
 	Target *ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
 }
 
@@ -234,7 +234,7 @@ func (s *ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRules) Val
 }
 
 type ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotification struct {
-	// In Channels, you can set both Email and Sms at the same time. In other cases, only one channel can be set.
+	// The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
 	// The alert recipients.
 	Receivers []*ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotificationReceivers `json:"Receivers,omitempty" xml:"Receivers,omitempty" type:"Repeated"`
@@ -280,13 +280,13 @@ func (s *ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotif
 }
 
 type ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotificationReceivers struct {
-	// Additional configurations required for the alert recipients. When ReceiverType is DingdingUrl, you can set `{"atAll":true}` to mention all members.
+	// The additional configuration required for the alert recipient. If ReceiverType is DingdingUrl, you can set this parameter to `{"atAll":true}` to mention all members.
 	//
 	// example:
 	//
 	// {"atAll":true}
 	Extension *string `json:"Extension,omitempty" xml:"Extension,omitempty"`
-	// The type of alert recipients.
+	// The type of the alert recipient. Valid values:
 	//
 	// - ShiftSchedule
 	//
@@ -308,7 +308,7 @@ type ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotificat
 	//
 	// AliUid
 	ReceiverType *string `json:"ReceiverType,omitempty" xml:"ReceiverType,omitempty"`
-	// The value of alert recipients.
+	// The value of the alert recipient.
 	ReceiverValues []*string `json:"ReceiverValues,omitempty" xml:"ReceiverValues,omitempty" type:"Repeated"`
 }
 
@@ -352,9 +352,9 @@ func (s *ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesNotif
 }
 
 type ListDataQualityAlertRulesResponseBodyPageInfoDataQualityAlertRulesTarget struct {
-	// The list of monitored target IDs
+	// The list of monitored target IDs.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
-	// The type of the monitored target. Only DataQualityScan is supported.
+	// The type of the monitored object. Only DataQualityScan is supported.
 	//
 	// example:
 	//

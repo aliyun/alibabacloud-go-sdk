@@ -18,9 +18,9 @@ type iGetWorkflowRequest interface {
 type GetWorkflowRequest struct {
 	// The project environment. Valid values:
 	//
-	// - Prod: production.
+	// - Prod: production
 	//
-	// - Dev: development.
+	// - Dev: development
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iExecuteAdhocWorkflowInstanceShrinkRequest interface {
 }
 
 type ExecuteAdhocWorkflowInstanceShrinkRequest struct {
-  // The business date. The value is a timestamp.
+  // The business date of the temporary workflow instance. The value is a UNIX timestamp in milliseconds.
   // 
   // example:
   // 
@@ -32,9 +32,9 @@ type ExecuteAdhocWorkflowInstanceShrinkRequest struct {
   BizDate *int64 `json:"BizDate,omitempty" xml:"BizDate,omitempty"`
   // The project environment. Valid values:
   // 
-  // - Prod: production.
+  // - Prod: Production.
   // 
-  // - Dev: development.
+  // - Dev: Development.
   // 
   // example:
   // 
@@ -56,7 +56,7 @@ type ExecuteAdhocWorkflowInstanceShrinkRequest struct {
   // 
   // 1000
   Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-  // The project ID.
+  // The ID of the DataWorks workspace.
   // 
   // This parameter is required.
   // 

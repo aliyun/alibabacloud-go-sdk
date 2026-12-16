@@ -22,7 +22,7 @@ type UpdateTaskInstancesShrinkRequest struct {
 	//
 	// this is a comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The list of task instances.
+	// The list of task instances to update. You can specify up to 50 items at a time. For each item, specify the instance ID and the attributes to update.
 	TaskInstancesShrink *string `json:"TaskInstances,omitempty" xml:"TaskInstances,omitempty"`
 }
 

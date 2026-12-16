@@ -48,7 +48,7 @@ type CreateAlertRuleShrinkRequest struct {
 	//
 	// 279114181****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The condition that triggers the alert.
+	// The conditions that trigger the alert.
 	//
 	// This parameter is required.
 	TriggerConditionShrink *string `json:"TriggerCondition,omitempty" xml:"TriggerCondition,omitempty"`

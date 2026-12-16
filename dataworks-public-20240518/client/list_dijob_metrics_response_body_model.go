@@ -18,7 +18,7 @@ type iListDIJobMetricsResponseBody interface {
 type ListDIJobMetricsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListDIJobMetricsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use the ID to query logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ListDIJobMetricsResponseBody) Validate() error {
 }
 
 type ListDIJobMetricsResponseBodyPagingInfo struct {
-	// The metrics returned.
+	// The list of task metrics.
 	JobMetrics []*ListDIJobMetricsResponseBodyPagingInfoJobMetrics `json:"JobMetrics,omitempty" xml:"JobMetrics,omitempty" type:"Repeated"`
 }
 
@@ -97,13 +97,13 @@ func (s *ListDIJobMetricsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListDIJobMetricsResponseBodyPagingInfoJobMetrics struct {
-	// The name of the metric.
+	// The name of the queried metric.
 	//
 	// example:
 	//
 	// JobDelay
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The metric series, consisting of sampling times and sampled values at different points in time.
+	// The metric array, which consists of a series of sampling times and values at different points in time.
 	SeriesList []*ListDIJobMetricsResponseBodyPagingInfoJobMetricsSeriesList `json:"SeriesList,omitempty" xml:"SeriesList,omitempty" type:"Repeated"`
 }
 
@@ -147,7 +147,9 @@ func (s *ListDIJobMetricsResponseBodyPagingInfoJobMetrics) Validate() error {
 }
 
 type ListDIJobMetricsResponseBodyPagingInfoJobMetricsSeriesList struct {
-	// The point in time at which data is sampled based on the metric.
+	// The sampling time.
+	//
+	// The value is a 10-digit number, such as `1716881141`.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type ListCrossProjectDeploymentEnvironmentsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The project workspace ID.
+	// The workspace ID.
 	//
 	// This parameter is required.
 	//

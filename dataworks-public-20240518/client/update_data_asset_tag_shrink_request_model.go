@@ -36,7 +36,7 @@ type UpdateDataAssetTagShrinkRequest struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The list of tag administrators.
 	ManagersShrink *string `json:"Managers,omitempty" xml:"Managers,omitempty"`
-	// The list of tag values.
+	// The list of tag values. Tag values cannot change after the tag is created. Omit this parameter from update requests.
 	ValuesShrink *string `json:"Values,omitempty" xml:"Values,omitempty"`
 }
 

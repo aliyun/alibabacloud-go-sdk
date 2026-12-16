@@ -16,7 +16,7 @@ type iListDataQualityTemplatesResponseBody interface {
 }
 
 type ListDataQualityTemplatesResponseBody struct {
-	// The paging query result of data quality rule templates.
+	// The paginated results for data quality rule templates.
 	PageInfo *ListDataQualityTemplatesResponseBodyPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *ListDataQualityTemplatesResponseBody) Validate() error {
 }
 
 type ListDataQualityTemplatesResponseBodyPageInfo struct {
-	// The list of rule templates.
+	// The rule templates.
 	DataQualityTemplates []*ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates `json:"DataQualityTemplates,omitempty" xml:"DataQualityTemplates,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -70,13 +70,13 @@ type ListDataQualityTemplatesResponseBodyPageInfo struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The maximum number of entries returned per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of data quality rule templates that meet the query conditions.
 	//
 	// example:
 	//
@@ -142,13 +142,13 @@ func (s *ListDataQualityTemplatesResponseBodyPageInfo) Validate() error {
 }
 
 type ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates struct {
-	// The time when the data quality rule template was created.
+	// The time when the rule template was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1729816478147
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The user who created the data quality rule template.
+	// The creator of the data quality rule template.
 	//
 	// example:
 	//
@@ -160,7 +160,7 @@ type ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates struct {
 	//
 	// 819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The time when the data quality rule template was last updated.
+	// The time when the rule template was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -184,23 +184,15 @@ type ListDataQualityTemplatesResponseBodyPageInfoDataQualityTemplates struct {
 	//
 	// 7635
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The specific configuration of the data quality rule template. For more information, see [Data quality Spec configuration](https://help.aliyun.com/document_detail/2963394.html).
+	// The specific configurations of the data quality rule template. For more information, see [Data quality spec configuration guide](https://help.aliyun.com/document_detail/2963394.html).
 	//
 	// example:
 	//
-	// {
+	// name: Order table row count check
 	//
-	//     "assertion": "anomaly detection fro id_not_null_cnt",
+	// catalog: Data quality/Completeness
 	//
-	//     "id_not_null_cnt": {
-	//
-	//         "query": "SELECT COUNT(*) AS cnt FROM ${tableName} WHERE dt = \\"$[yyyymmdd-1]\\";"
-	//
-	//     },
-	//
-	//     "identity": "819cf1f8-29be-4f94-a9d0-c5c06c0c3d2a"
-	//
-	// }
+	// assertion: "row_count > 0"
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
 }
 

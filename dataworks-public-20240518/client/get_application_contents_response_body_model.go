@@ -528,7 +528,7 @@ type GetApplicationContentsResponseBodyDataContentsResource struct {
 	//
 	// example:
 	//
-	// "{\\"schema\\":\\"default\\",\\"threeTierModel\\":false,\\"workspace\\":\\"449656\\",\\"project\\":\\"sync_destination\\",\\"table\\":\\"order_table\\",\\"tenant\\":\\"524997424564736\\"}"
+	// "{\"schema\":\"default\",\"threeTierModel\":false,\"workspace\":\"449656\",\"project\":\"sync_destination\",\"table\":\"order_table\",\"tenant\":\"524997424564736\"}"
 	MetaData *string `json:"MetaData,omitempty" xml:"MetaData,omitempty"`
 }
 

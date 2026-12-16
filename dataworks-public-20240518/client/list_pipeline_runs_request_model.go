@@ -11,6 +11,10 @@ type iListPipelineRunsRequest interface {
 	GoString() string
 	SetCreator(v string) *ListPipelineRunsRequest
 	GetCreator() *string
+	SetModifyTimeFrom(v int64) *ListPipelineRunsRequest
+	GetModifyTimeFrom() *int64
+	SetModifyTimeTo(v int64) *ListPipelineRunsRequest
+	GetModifyTimeTo() *int64
 	SetObjectId(v string) *ListPipelineRunsRequest
 	GetObjectId() *string
 	SetPageNumber(v int32) *ListPipelineRunsRequest
@@ -30,6 +34,18 @@ type ListPipelineRunsRequest struct {
 	//
 	// 110755000425****
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
+	// The lower bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the lower bound. If you do not specify this parameter, the lower bound is not limited. If you specify both this parameter and ModifyTimeTo, the value of this parameter must be less than or equal to the value of ModifyTimeTo. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.
+	//
+	// example:
+	//
+	// 1793548800000
+	ModifyTimeFrom *int64 `json:"ModifyTimeFrom,omitempty" xml:"ModifyTimeFrom,omitempty"`
+	// The upper bound of the last update time of the pipeline. The value is a UNIX timestamp in milliseconds and is inclusive. You can specify only the upper bound. If you do not specify this parameter, the upper bound is not limited. If you specify both this parameter and ModifyTimeFrom, the value of this parameter must be greater than or equal to the value of ModifyTimeFrom. This parameter is used to filter the last update time of the pipeline and does not indicate the exact time of the production offline event.
+	//
+	// example:
+	//
+	// 1793635200000
+	ModifyTimeTo *int64 `json:"ModifyTimeTo,omitempty" xml:"ModifyTimeTo,omitempty"`
 	// The ID of the deployment object.
 	//
 	// example:
@@ -48,9 +64,9 @@ type ListPipelineRunsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace management page to obtain the ID.
+	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the Workspace Management page to obtain the ID.
 	//
-	// This parameter specifies the DataWorks workspace for the current API invoke operation.
+	// This parameter specifies the DataWorks workspace in which you invoke the current API.
 	//
 	// This parameter is required.
 	//
@@ -62,17 +78,17 @@ type ListPipelineRunsRequest struct {
 	//
 	// Valid values:
 	//
-	// - Init: Initialized.
+	// - Init: The pipeline is initialized.
 	//
-	// - Running: Running.
+	// - Running: The pipeline is running.
 	//
-	// - Success: Succeeded.
+	// - Success: The pipeline succeeded.
 	//
-	// - Fail: Failed.
+	// - Fail: The pipeline failed.
 	//
-	// - Termination: Terminated.
+	// - Termination: The pipeline is terminated.
 	//
-	// - Cancel: Canceled.
+	// - Cancel: The pipeline is canceled.
 	//
 	// example:
 	//
@@ -90,6 +106,14 @@ func (s ListPipelineRunsRequest) GoString() string {
 
 func (s *ListPipelineRunsRequest) GetCreator() *string {
 	return s.Creator
+}
+
+func (s *ListPipelineRunsRequest) GetModifyTimeFrom() *int64 {
+	return s.ModifyTimeFrom
+}
+
+func (s *ListPipelineRunsRequest) GetModifyTimeTo() *int64 {
+	return s.ModifyTimeTo
 }
 
 func (s *ListPipelineRunsRequest) GetObjectId() *string {
@@ -114,6 +138,16 @@ func (s *ListPipelineRunsRequest) GetStatus() *string {
 
 func (s *ListPipelineRunsRequest) SetCreator(v string) *ListPipelineRunsRequest {
 	s.Creator = &v
+	return s
+}
+
+func (s *ListPipelineRunsRequest) SetModifyTimeFrom(v int64) *ListPipelineRunsRequest {
+	s.ModifyTimeFrom = &v
+	return s
+}
+
+func (s *ListPipelineRunsRequest) SetModifyTimeTo(v int64) *ListPipelineRunsRequest {
+	s.ModifyTimeTo = &v
 	return s
 }
 

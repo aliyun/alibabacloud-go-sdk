@@ -148,7 +148,7 @@ type ListCodeReviewsResponseBodyPagingInfoCodeReviews struct {
 	//
 	// WORKFLOW
 	Command *string `json:"Command,omitempty" xml:"Command,omitempty"`
-	// The creation time. The value is a UNIX timestamp in milliseconds.
+	// The creation time as a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -160,25 +160,25 @@ type ListCodeReviewsResponseBodyPagingInfoCodeReviews struct {
 	//
 	// 209000000000000002
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The review description provided upon creation.
+	// The review description provided at creation.
 	//
 	// example:
 	//
 	// Code review
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The account ID of the final approver. This field is empty if no approval decision has been made.
+	// The account ID of the final reviewer. This value is empty if the review has not been approved.
 	//
 	// example:
 	//
 	// 209000000000000001
 	FinalReviewer *string `json:"FinalReviewer,omitempty" xml:"FinalReviewer,omitempty"`
-	// The unique ID of the review.
+	// The unique identifier of the review.
 	//
 	// example:
 	//
 	// review-id
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The update time. The value is a UNIX timestamp in milliseconds.
+	// The modification time as a timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type ListCodeReviewsResponseBodyPagingInfoCodeReviews struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The approval time. This field is empty if no approval decision has been made.
+	// The review time. This value is empty if the review has not been approved. The value is a 13-digit UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

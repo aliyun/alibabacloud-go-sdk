@@ -111,7 +111,7 @@ type GetBatchChangeTableOwnerStatusResponseBodyData struct {
 	//
 	// 2
 	SuccessCount *int32 `json:"SuccessCount,omitempty" xml:"SuccessCount,omitempty"`
-	// The total number of tables in the batch.
+	// The total number of tables in the current batch.
 	//
 	// example:
 	//

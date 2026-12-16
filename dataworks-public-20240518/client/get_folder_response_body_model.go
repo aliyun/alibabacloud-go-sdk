@@ -24,7 +24,7 @@ type iGetFolderResponseBody interface {
 }
 
 type GetFolderResponseBody struct {
-	// Details about the folder.
+	// The details of the folder.
 	Data *GetFolderResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error code.
 	//
@@ -44,7 +44,7 @@ type GetFolderResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. Used for troubleshooting when errors occur.
+	// The request ID. You can use this ID to troubleshoot issues when an error occurs.
 	//
 	// example:
 	//
@@ -52,9 +52,9 @@ type GetFolderResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the call was successful.
 	//
-	// - **true**
+	// - **true**: The call was successful.
 	//
-	// - **false**
+	// - **false**: The call failed.
 	//
 	// example:
 	//

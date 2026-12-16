@@ -19,6 +19,8 @@ type iUpdateSkillShrinkRequest interface {
 	GetExtraShrink() *string
 	SetName(v string) *UpdateSkillShrinkRequest
 	GetName() *string
+	SetPublishImmediately(v bool) *UpdateSkillShrinkRequest
+	GetPublishImmediately() *bool
 	SetSkillMdOverride(v string) *UpdateSkillShrinkRequest
 	GetSkillMdOverride() *string
 	SetVersionNote(v string) *UpdateSkillShrinkRequest
@@ -28,13 +30,13 @@ type iUpdateSkillShrinkRequest interface {
 }
 
 type UpdateSkillShrinkRequest struct {
-	// The downloadable URL (HTTP/HTTPS) of the bundle.zip file. Mutually exclusive with SkillMdOverride. If provided, the bundle is replaced.
+	// The downloadable URL (HTTP or HTTPS) of bundle.zip. Mutually exclusive with SkillMdOverride. If specified, the bundle is replaced.
 	//
 	// example:
 	//
 	// https://example.com/skill.zip
 	BundleUrl *string `json:"BundleUrl,omitempty" xml:"BundleUrl,omitempty"`
-	// The Skill description.
+	// The description of the skill.
 	//
 	// example:
 	//
@@ -46,13 +48,13 @@ type UpdateSkillShrinkRequest struct {
 	//
 	// 1
 	ExpectedVersion *int32 `json:"ExpectedVersion,omitempty" xml:"ExpectedVersion,omitempty"`
-	// The extended metadata (key-value pairs).
+	// The extended metadata as key-value pairs.
 	//
 	// example:
 	//
-	// {\\"appId\\":\\"APP_Q2SDWKIGFWNZTR68K1GQ\\"}
+	// {"appId": "APP_Q2SDWKIGFWNZTR68K1GQ"}
 	ExtraShrink *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The name of the Skill to update.
+	// The name of the skill to update.
 	//
 	// This parameter is required.
 	//
@@ -60,11 +62,17 @@ type UpdateSkillShrinkRequest struct {
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The SKILL.md body content. Mutually exclusive with BundleUrl.
+	// Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If publishing fails, the saved draft is retained and the original error is returned. Call GetSkill to read back the data before you retry.
 	//
 	// example:
 	//
-	// Putting an elephant in a refrigerator takes three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
+	// false
+	PublishImmediately *bool `json:"PublishImmediately,omitempty" xml:"PublishImmediately,omitempty"`
+	// The body of SKILL.md. Mutually exclusive with BundleUrl.
+	//
+	// example:
+	//
+	// Putting an elephant into a refrigerator involves three steps: open the refrigerator door, put the elephant in, and close the refrigerator door
 	SkillMdOverride *string `json:"SkillMdOverride,omitempty" xml:"SkillMdOverride,omitempty"`
 	// The version note.
 	//
@@ -72,7 +80,7 @@ type UpdateSkillShrinkRequest struct {
 	//
 	// Revision note
 	VersionNote *string `json:"VersionNote,omitempty" xml:"VersionNote,omitempty"`
-	// The visibility scope. The corresponding field is used based on the visibility level.
+	// The visibility scope. The corresponding fields are used based on the visibility level.
 	VisibilityScopeShrink *string `json:"VisibilityScope,omitempty" xml:"VisibilityScope,omitempty"`
 }
 
@@ -102,6 +110,10 @@ func (s *UpdateSkillShrinkRequest) GetExtraShrink() *string {
 
 func (s *UpdateSkillShrinkRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *UpdateSkillShrinkRequest) GetPublishImmediately() *bool {
+	return s.PublishImmediately
 }
 
 func (s *UpdateSkillShrinkRequest) GetSkillMdOverride() *string {
@@ -138,6 +150,11 @@ func (s *UpdateSkillShrinkRequest) SetExtraShrink(v string) *UpdateSkillShrinkRe
 
 func (s *UpdateSkillShrinkRequest) SetName(v string) *UpdateSkillShrinkRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *UpdateSkillShrinkRequest) SetPublishImmediately(v bool) *UpdateSkillShrinkRequest {
+	s.PublishImmediately = &v
 	return s
 }
 

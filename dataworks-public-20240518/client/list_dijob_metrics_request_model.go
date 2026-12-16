@@ -20,13 +20,13 @@ type iListDIJobMetricsRequest interface {
 }
 
 type ListDIJobMetricsRequest struct {
-	// The instance ID.
+	// The ID of the synchronization task. You can obtain the ID from the DIJobs[].Id parameter returned by calling the ListDIJobs operation with the ProjectId parameter specified. This parameter is actually required. If you do not specify this parameter, the error code 406100 (Missing required parameter \"dIJobId\") is returned.
 	//
 	// example:
 	//
 	// 11265
 	DIJobId *int64 `json:"DIJobId,omitempty" xml:"DIJobId,omitempty"`
-	// The end of the time range to query.
+	// The end time of the metric query. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//
@@ -34,11 +34,11 @@ type ListDIJobMetricsRequest struct {
 	//
 	// 1712205941
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The metrics that you want to query.
+	// The list of metrics to query.
 	//
 	// This parameter is required.
 	MetricName []*string `json:"MetricName,omitempty" xml:"MetricName,omitempty" type:"Repeated"`
-	// The beginning of the time range to query.
+	// The start time of the metric query. The value is a UNIX timestamp in seconds.
 	//
 	// This parameter is required.
 	//

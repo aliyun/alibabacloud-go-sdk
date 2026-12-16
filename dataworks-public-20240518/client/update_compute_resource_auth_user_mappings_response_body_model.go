@@ -26,7 +26,7 @@ type UpdateComputeResourceAuthUserMappingsResponseBody struct {
 	//
 	// 10000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -79,17 +79,17 @@ func (s *UpdateComputeResourceAuthUserMappingsResponseBody) Validate() error {
 }
 
 type UpdateComputeResourceAuthUserMappingsResponseBodyData struct {
-	// The change record ID.
+	// The ID of the change record.
 	//
 	// example:
 	//
 	// 123xx
 	ChangeRecordId *int64 `json:"ChangeRecordId,omitempty" xml:"ChangeRecordId,omitempty"`
-	// Indicates whether the operation succeeded. Valid values:
+	// Indicates whether the operation is successful. Valid values:
 	//
-	// - success: The update succeeded.
+	// - success: The update is successful.
 	//
-	// - fail: The update failed.
+	// - fail: The update fails.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iDeleteKnowledgeBaseBuildTaskRequest interface {
 }
 
 type DeleteKnowledgeBaseBuildTaskRequest struct {
-	// The ID of the knowledge base.
+	// The ID of the knowledge base to which the task belongs.
 	//
 	// This parameter is required.
 	//

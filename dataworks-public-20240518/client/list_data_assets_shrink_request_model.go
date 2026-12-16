@@ -46,11 +46,11 @@ type ListDataAssetsShrinkRequest struct {
 	CategoryUuid *string `json:"CategoryUuid,omitempty" xml:"CategoryUuid,omitempty"`
 	// The list of unique IDs of the data assets.
 	DataAssetIdsShrink *string `json:"DataAssetIds,omitempty" xml:"DataAssetIds,omitempty"`
-	// The asset type of the data asset.
+	// The data asset type.
 	//
-	// - DataWorks table (ACS::DataWorks::Table)
+	// - DataWorks table (`ACS::DataWorks::Table`)
 	//
-	// - DataWorks scheduled task (ACS::DataWorks::Task)
+	// - DataWorks scheduled task (`ACS::DataWorks::Task`)
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type ListDataAssetsShrinkRequest struct {
 	DataAssetType *string `json:"DataAssetType,omitempty" xml:"DataAssetType,omitempty"`
 	// The workspace environment to which the data asset belongs. Valid values:
 	//
-	// - Dev: development environment
+	// - Dev: Development environment.
 	//
-	// - Prod: production environment
+	// - Prod: Production environment.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ListDataAssetsShrinkRequest struct {
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	// The list of tags associated with the data assets. This parameter is used to filter query results based on tags:
 	//
-	// - Multiple values are evaluated with an OR logical operator. For example, if you specify `["key1:v1", "key2:v1", "key3:v1"]`, the system queries data assets that contain at least one of the specified tags.
+	// - Multiple values are evaluated with an OR logical operator. For example, if you specify `["key1:v1", "key2:v1", "key3:v1"]`, the system queries data assets that contain any of the specified tags.
 	//
 	// - If this parameter is not specified or is left empty, no tag-based filtering is performed.
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`

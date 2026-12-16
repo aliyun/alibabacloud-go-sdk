@@ -17,6 +17,8 @@ type iCreateSkillShrinkRequest interface {
 	GetExtraShrink() *string
 	SetName(v string) *CreateSkillShrinkRequest
 	GetName() *string
+	SetPublishImmediately(v bool) *CreateSkillShrinkRequest
+	GetPublishImmediately() *bool
 	SetSkillMdOverride(v string) *CreateSkillShrinkRequest
 	GetSkillMdOverride() *string
 	SetVersionNote(v string) *CreateSkillShrinkRequest
@@ -28,13 +30,13 @@ type iCreateSkillShrinkRequest interface {
 }
 
 type CreateSkillShrinkRequest struct {
-	// The downloadable URL (HTTP or HTTPS) of the bundle.zip file. This parameter and SkillMdOverride are mutually exclusive.
+	// The **download URL of bundle.zip*	- (HTTP or HTTPS). This parameter and SkillMdOverride are mutually exclusive.
 	//
 	// example:
 	//
 	// https://example.com/skill.zip
 	BundleUrl *string `json:"BundleUrl,omitempty" xml:"BundleUrl,omitempty"`
-	// The description of the skill.
+	// The **skill description**.
 	//
 	// example:
 	//
@@ -46,7 +48,7 @@ type CreateSkillShrinkRequest struct {
 	//
 	// {"appId":"APP_CWJMV36CT9SAFW1QEHX7"}
 	ExtraShrink *string `json:"Extra,omitempty" xml:"Extra,omitempty"`
-	// The name of the skill. The name must be unique within the current account.
+	// The **skill name**, which must be unique within the current account.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +56,13 @@ type CreateSkillShrinkRequest struct {
 	//
 	// my-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The body of the SKILL.md file. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only the SKILL.md file.
+	// Specifies whether to publish the current skill version immediately after saving. If this parameter is omitted, set to null, or set to false, only a draft is saved. If this parameter is set to true, the existing publish validation is reused to publish the exact saved version. If the publication fails, the saved draft is retained and the original error is returned. Call GetSkill to read the data back before retrying.
+	//
+	// example:
+	//
+	// false
+	PublishImmediately *bool `json:"PublishImmediately,omitempty" xml:"PublishImmediately,omitempty"`
+	// The body of SKILL.md. This parameter and BundleUrl are mutually exclusive. If you do not provide a bundle, use this field to create a lightweight skill that contains only SKILL.md.
 	//
 	// example:
 	//
@@ -70,19 +78,19 @@ type CreateSkillShrinkRequest struct {
 	//
 	// Summarize the text provided by the user
 	SkillMdOverride *string `json:"SkillMdOverride,omitempty" xml:"SkillMdOverride,omitempty"`
-	// The release notes of the version.
+	// The **version note**.
 	//
 	// example:
 	//
 	// Initial version
 	VersionNote *string `json:"VersionNote,omitempty" xml:"VersionNote,omitempty"`
-	// The visibility level. Valid values: TENANT: visible within the account. PROJECT: visible to specified projects. USER: visible to specified users.
+	// The **visibility level**. TENANT: visible to the tenant. PROJECT: visible to specified projects. USER: visible to specified users.
 	//
 	// example:
 	//
 	// TENANT
 	Visibility *string `json:"Visibility,omitempty" xml:"Visibility,omitempty"`
-	// The visibility scope. Specify the corresponding field based on the value of Visibility.
+	// The visibility scope. The corresponding field is used based on the value of Visibility.
 	VisibilityScopeShrink *string `json:"VisibilityScope,omitempty" xml:"VisibilityScope,omitempty"`
 }
 
@@ -108,6 +116,10 @@ func (s *CreateSkillShrinkRequest) GetExtraShrink() *string {
 
 func (s *CreateSkillShrinkRequest) GetName() *string {
 	return s.Name
+}
+
+func (s *CreateSkillShrinkRequest) GetPublishImmediately() *bool {
+	return s.PublishImmediately
 }
 
 func (s *CreateSkillShrinkRequest) GetSkillMdOverride() *string {
@@ -143,6 +155,11 @@ func (s *CreateSkillShrinkRequest) SetExtraShrink(v string) *CreateSkillShrinkRe
 
 func (s *CreateSkillShrinkRequest) SetName(v string) *CreateSkillShrinkRequest {
 	s.Name = &v
+	return s
+}
+
+func (s *CreateSkillShrinkRequest) SetPublishImmediately(v bool) *CreateSkillShrinkRequest {
+	s.PublishImmediately = &v
 	return s
 }
 

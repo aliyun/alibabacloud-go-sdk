@@ -148,13 +148,13 @@ type ListProjectMembersResponseBodyPagingInfoProjectMembers struct {
 	//
 	// 62136
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of workspace roles assigned to the workspace member.
+	// The list of workspace roles granted to the workspace member.
 	Roles []*ListProjectMembersResponseBodyPagingInfoProjectMembersRoles `json:"Roles,omitempty" xml:"Roles,omitempty" type:"Repeated"`
 	// The status of the workspace member. Valid values:
 	//
-	// - Normal: Normal.
+	// - Normal: The member is normal.
 	//
-	// - Forbidden: Disabled.
+	// - Forbidden: The member is disabled.
 	//
 	// example:
 	//
@@ -255,9 +255,9 @@ type ListProjectMembersResponseBodyPagingInfoProjectMembersRoles struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type of the workspace role. Valid values:
 	//
-	// - UserCustom: Custom role.
+	// - UserCustom: custom role.
 	//
-	// - System: System role.
+	// - System: system role.
 	//
 	// example:
 	//

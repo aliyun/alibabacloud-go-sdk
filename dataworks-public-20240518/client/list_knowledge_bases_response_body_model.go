@@ -24,7 +24,7 @@ type iListKnowledgeBasesResponseBody interface {
 }
 
 type ListKnowledgeBasesResponseBody struct {
-	// The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+	// The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol applies.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListKnowledgeBasesResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+	// The readable description of the business error. This field can be omitted when the request is successful. Provide the RequestId when you troubleshoot failures.
 	//
 	// example:
 	//
@@ -126,9 +126,9 @@ func (s *ListKnowledgeBasesResponseBody) Validate() error {
 }
 
 type ListKnowledgeBasesResponseBodyData struct {
-	// The list of knowledge bases that the current caller has permission to view in the current region.
+	// The list of knowledge bases that the current caller has permission to view in the local region.
 	KnowledgeBases []*ListKnowledgeBasesResponseBodyDataKnowledgeBases `json:"KnowledgeBases,omitempty" xml:"KnowledgeBases,omitempty" type:"Repeated"`
-	// The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response as is. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
+	// The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. Keep the same MaxResults value during pagination.
 	//
 	// example:
 	//
@@ -176,13 +176,7 @@ func (s *ListKnowledgeBasesResponseBodyData) Validate() error {
 }
 
 type ListKnowledgeBasesResponseBodyDataKnowledgeBases struct {
-	// The read-only access role of the current caller for the knowledge base. Valid values:
-	//
-	// - OWNER: owner
-	//
-	// - ADMIN: administrator
-	//
-	// - VIEWER: viewer
+	// The read-only access role of the current caller for the knowledge base. Valid values: OWNER for the owner, ADMIN for the administrator, and VIEWER for the viewer.
 	//
 	// example:
 	//
@@ -224,17 +218,13 @@ type ListKnowledgeBasesResponseBodyDataKnowledgeBases struct {
 	//
 	// 1000000000000000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The public status of the knowledge base. This list returns only normally visible knowledge bases, and the value is ACTIVE.
+	// The public status of the knowledge base. This list returns only normally visible knowledge bases. The value is ACTIVE.
 	//
 	// example:
 	//
 	// ACTIVE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the knowledge base. Valid values:
-	//
-	// - PERSONAL: personal knowledge base
-	//
-	// - ENTERPRISE: enterprise knowledge base
+	// The type of the knowledge base. Valid values: PERSONAL for personal knowledge bases and ENTERPRISE for enterprise knowledge bases.
 	//
 	// example:
 	//

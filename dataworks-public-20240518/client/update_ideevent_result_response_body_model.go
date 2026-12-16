@@ -14,7 +14,7 @@ type iUpdateIDEEventResultResponseBody interface {
 }
 
 type UpdateIDEEventResultResponseBody struct {
-	// The unique ID of the request, which is used for subsequent error troubleshooting.
+	// The unique identifier of the request. This identifier is used for troubleshooting.
 	//
 	// example:
 	//

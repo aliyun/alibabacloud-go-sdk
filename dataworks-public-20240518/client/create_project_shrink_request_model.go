@@ -28,9 +28,7 @@ type iCreateProjectShrinkRequest interface {
 }
 
 type CreateProjectShrinkRequest struct {
-	// The ID of the Alibaba Cloud resource group to which the workspace belongs. You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) and go to the resource group list page to obtain the ID.
-	//
-	// This parameter is used to manage the DataWorks workspace that you create within the specified Alibaba Cloud resource group.
+	// The ID of the Alibaba Cloud resource group to which the workspace belongs. You can obtain the ID in the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups). If this parameter is not specified, the workspace is added to the default resource group of the account.
 	//
 	// example:
 	//
@@ -44,11 +42,7 @@ type CreateProjectShrinkRequest struct {
 	//
 	// Financial analysis group project data development
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable the development environment. Valid values:
-	//
-	// - true: The development environment is enabled for the workspace, which supports isolation between the development and production environments.
-	//
-	// - false: Only the production environment is used.
+	// Specifies whether to enable the development environment. A value of true indicates that a workspace in standard mode is created, which provides both development and production environments. A value of false indicates that a workspace in basic mode is created, which provides only the production environment. Default value: false.
 	//
 	// example:
 	//
@@ -72,15 +66,15 @@ type CreateProjectShrinkRequest struct {
 	//
 	// Sora financial analysis
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The workspace name.
+	// The name of the workspace.
 	//
 	// Constraints:
 	//
 	// - The workspace name must be unique within the region.
 	//
-	// - The name must start with a letter and can contain only letters, digits, and underscores (_).
+	// - It must start with a letter and can contain only letters, digits, and underscores (_).
 	//
-	// - The name must be 3 to 28 characters in length.
+	// - It must be 3 to 28 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -90,9 +84,9 @@ type CreateProjectShrinkRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// Specifies whether to enable PAI task scheduling. Valid values:
 	//
-	// - true: You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and run them on a periodic schedule based on the node configurations.
+	// - true: Enabled. You can create Machine Learning Platform for AI (PAI) nodes in the DataWorks workspace and schedule them to run periodically based on the node configurations.
 	//
-	// - false: PAI task scheduling is disabled.
+	// - false: Disabled.
 	//
 	// example:
 	//

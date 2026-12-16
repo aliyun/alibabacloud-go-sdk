@@ -14,7 +14,7 @@ type iRevokeMemberProjectRolesResponseBody interface {
 }
 
 type RevokeMemberProjectRolesResponseBody struct {
-	// The request ID. Used to locate logs and troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

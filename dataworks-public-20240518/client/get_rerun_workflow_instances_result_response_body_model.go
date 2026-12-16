@@ -16,13 +16,13 @@ type iGetRerunWorkflowInstancesResultResponseBody interface {
 }
 
 type GetRerunWorkflowInstancesResultResponseBody struct {
-	// The request ID, used for log tracing and troubleshooting.
+	// The request ID. You can use it to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17XXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result of the workflow instance rerun.
+	// The rerun result of the workflow instance.
 	Result *GetRerunWorkflowInstancesResultResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -62,13 +62,13 @@ func (s *GetRerunWorkflowInstancesResultResponseBody) Validate() error {
 }
 
 type GetRerunWorkflowInstancesResultResponseBodyResult struct {
-	// The failure message. Returned if the rerun fails.
+	// The failure message. This field is returned when the rerun operation fails.
 	//
 	// example:
 	//
 	// Invalid Param xxx
 	FailureMessage *string `json:"FailureMessage,omitempty" xml:"FailureMessage,omitempty"`
-	// The status. NotRun Success Failure
+	// The status of the asynchronous rerun operation. `NotRun` indicates that the operation has not been executed, `Success` indicates that the operation succeeded, and `Failure` indicates that the operation failed.
 	//
 	// example:
 	//

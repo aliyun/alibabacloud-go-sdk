@@ -26,7 +26,7 @@ type iCreateKnowledgeObjectRequest interface {
 }
 
 type CreateKnowledgeObjectRequest struct {
-	// The idempotency token for the creation request. Keep the original request unchanged when retrying.
+	// The client token for idempotent creation. Send the same request when retrying.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateKnowledgeObjectRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Only Content.Document is supported. It includes Text and ContentFormat (MARKDOWN or TEXT).
 	Content *CreateKnowledgeObjectRequestContent `json:"Content,omitempty" xml:"Content,omitempty" type:"Struct"`
-	// The document description.
+	// The description of the document.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type CreateKnowledgeObjectRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The document name. Existing objects are not overwritten based on the name.
+	// The name of the document. Existing objects are not overwritten based on the name.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type CreateKnowledgeObjectRequest struct {
 	//
 	// DOCUMENT
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.
+	// The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.
 	//
 	// example:
 	//
@@ -155,7 +155,7 @@ func (s *CreateKnowledgeObjectRequest) Validate() error {
 type CreateKnowledgeObjectRequestContent struct {
 	// This operation returns only the document content.
 	Document *CreateKnowledgeObjectRequestContentDocument `json:"Document,omitempty" xml:"Document,omitempty" type:"Struct"`
-	// This operation does not accept this branch. Use a build task to import YAML for new semantic models.
+	// This operation does not accept this branch. To import a new semantic model, use a build task to import the YAML file.
 	SemanticModel *CreateKnowledgeObjectRequestContentSemanticModel `json:"SemanticModel,omitempty" xml:"SemanticModel,omitempty" type:"Struct"`
 }
 
@@ -200,17 +200,17 @@ func (s *CreateKnowledgeObjectRequestContent) Validate() error {
 }
 
 type CreateKnowledgeObjectRequestContentDocument struct {
-	// The content format. This field is required when Text is provided. Initially, the supported values are MARKDOWN and TEXT.
+	// Required when Text is present. Valid values: MARKDOWN or TEXT.
 	//
 	// example:
 	//
 	// MARKDOWN
 	ContentFormat *string `json:"ContentFormat,omitempty" xml:"ContentFormat,omitempty"`
-	// The current document body that can be provided to the caller. This field is optional. It is omitted if parsing is incomplete, access is not authorized, or the full document cannot be provided securely. A single retrieved snippet does not stand in for the entire document.
+	// The current document text that may be disclosed. This field is optional. It is omitted if parsing is unfinished, the caller lacks access, or the full text cannot be provided safely. The service does not substitute a single retrieved snippet for the full text.
 	//
 	// example:
 	//
-	// Updated full text
+	// Updated full body
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 
@@ -249,7 +249,7 @@ type CreateKnowledgeObjectRequestContentSemanticModel struct {
 	Datasets []*CreateKnowledgeObjectRequestContentSemanticModelDatasets `json:"Datasets,omitempty" xml:"Datasets,omitempty" type:"Repeated"`
 	// The executable metrics in the model. If no metrics exist, this is an empty array. Metrics with only candidate formulas are not included.
 	Metrics []*CreateKnowledgeObjectRequestContentSemanticModelMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Repeated"`
-	// The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not guessed from graph paths.
+	// The defined relationships in the model expressed by field pairs. If no relationships exist, this is an empty array. Relationships are not inferred from graph paths.
 	Relationships []*CreateKnowledgeObjectRequestContentSemanticModelRelationships `json:"Relationships,omitempty" xml:"Relationships,omitempty" type:"Repeated"`
 }
 
@@ -320,13 +320,13 @@ func (s *CreateKnowledgeObjectRequestContentSemanticModel) Validate() error {
 }
 
 type CreateKnowledgeObjectRequestContentSemanticModelDatasets struct {
-	// The document description.
+	// The description of the document.
 	//
 	// example:
 	//
 	// Sales metrics and policy document
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating it.
+	// The metadata entity ID returned by Data Map. The client must pass this value as-is without concatenating it.
 	//
 	// example:
 	//
@@ -334,13 +334,13 @@ type CreateKnowledgeObjectRequestContentSemanticModelDatasets struct {
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
 	// The defined and publicly available fields of the dataset. If no field definitions are provided, this is an empty array.
 	Fields []*CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields `json:"Fields,omitempty" xml:"Fields,omitempty" type:"Repeated"`
-	// The document name. Existing objects are not overwritten based on the name.
+	// The name of the document. Existing objects are not overwritten based on the name.
 	//
 	// example:
 	//
 	// Business description
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of this dataset.
+	// The explicitly declared primary key field name. This parameter is optional. Each item must exist in the Fields of the current dataset.
 	PrimaryKey []*string `json:"PrimaryKey,omitempty" xml:"PrimaryKey,omitempty" type:"Repeated"`
 }
 
@@ -411,19 +411,19 @@ func (s *CreateKnowledgeObjectRequestContentSemanticModelDatasets) Validate() er
 }
 
 type CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields struct {
-	// The data type of the field. This must be provided for publicly available model fields and is not guessed by the server.
+	// The data type of the field. This must be provided for publicly available model fields and is not inferred by the server.
 	//
 	// example:
 	//
 	// BIGINT
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
-	// The document description.
+	// The description of the document.
 	//
 	// example:
 	//
 	// Sales metrics and policy document
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The document name. Existing objects are not overwritten based on the name.
+	// The name of the document. Existing objects are not overwritten based on the name.
 	//
 	// example:
 	//
@@ -471,21 +471,21 @@ func (s *CreateKnowledgeObjectRequestContentSemanticModelDatasetsFields) Validat
 }
 
 type CreateKnowledgeObjectRequestContentSemanticModelMetrics struct {
-	// The SemanticDataset.Name to which the metric belongs. It must be locatable in the Datasets of this model.
+	// The name of the SemanticDataset to which the metric belongs. It must be locatable in the Datasets of the current model.
 	//
 	// example:
 	//
 	// orders
 	DatasetName *string `json:"DatasetName,omitempty" xml:"DatasetName,omitempty"`
-	// The document description.
+	// The description of the document.
 	//
 	// example:
 	//
 	// Sales metrics and policy document
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The executable expression. It must include at least one dialect version and is not auto-completed by the model.
+	// The executable expression. It must include at least one dialect version and is not auto-generated by the model.
 	Expression *CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression `json:"Expression,omitempty" xml:"Expression,omitempty" type:"Struct"`
-	// The document name. Existing objects are not overwritten based on the name.
+	// The name of the document. Existing objects are not overwritten based on the name.
 	//
 	// example:
 	//
@@ -562,7 +562,7 @@ func (s *CreateKnowledgeObjectRequestContentSemanticModelMetrics) Validate() err
 }
 
 type CreateKnowledgeObjectRequestContentSemanticModelMetricsExpression struct {
-	// The expressions of the same metric in different SQL dialects. At least one item is required. The same dialect is not repeated.
+	// The expressions of the same metric in different SQL dialects. At least one item is required. Dialects must not be duplicated.
 	Dialects []*CreateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDialects `json:"Dialects,omitempty" xml:"Dialects,omitempty" type:"Repeated"`
 }
 
@@ -642,7 +642,7 @@ func (s *CreateKnowledgeObjectRequestContentSemanticModelMetricsExpressionDialec
 }
 
 type CreateKnowledgeObjectRequestContentSemanticModelRelationships struct {
-	// The SemanticDataset.Name of the starting point.
+	// The name of the starting SemanticDataset.
 	//
 	// example:
 	//
@@ -650,13 +650,13 @@ type CreateKnowledgeObjectRequestContentSemanticModelRelationships struct {
 	FromDataset *string `json:"FromDataset,omitempty" xml:"FromDataset,omitempty"`
 	// The equi-join pairs of fields at both ends of the relationship. For composite relationships, fields are paired item by item.
 	JoinKeys []*CreateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKeys `json:"JoinKeys,omitempty" xml:"JoinKeys,omitempty" type:"Repeated"`
-	// The document name. Existing objects are not overwritten based on the name.
+	// The name of the document. Existing objects are not overwritten based on the name.
 	//
 	// example:
 	//
 	// Business description
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The SemanticDataset.Name of the ending point.
+	// The name of the destination SemanticDataset.
 	//
 	// example:
 	//
@@ -728,7 +728,7 @@ type CreateKnowledgeObjectRequestContentSemanticModelRelationshipsJoinKeys struc
 	//
 	// customer_id
 	FromField *string `json:"FromField,omitempty" xml:"FromField,omitempty"`
-	// The name of the field in the ending dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
+	// The name of the field in the destination dataset that participates in the relationship. It must be defined in the Fields of the dataset corresponding to ToDataset.
 	//
 	// example:
 	//

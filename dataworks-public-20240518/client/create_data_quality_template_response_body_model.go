@@ -16,11 +16,11 @@ type iCreateDataQualityTemplateResponseBody interface {
 }
 
 type CreateDataQualityTemplateResponseBody struct {
-	// The unique identifier of the created rule template.
+	// The ID of the created rule template. If `identity` is specified in `Spec`, this identifier is returned. The format of a system-generated template ID is `USER_DEFINED:<number>`.
 	//
 	// example:
 	//
-	// USER-DEFINED:2001
+	// USER_DEFINED:2001
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The request ID.
 	//

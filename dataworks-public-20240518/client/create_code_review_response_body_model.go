@@ -16,7 +16,7 @@ type iCreateCodeReviewResponseBody interface {
 }
 
 type CreateCodeReviewResponseBody struct {
-	// The unique identifier of the created code review.
+	// The unique identifier of the created review.
 	//
 	// example:
 	//

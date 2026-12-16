@@ -26,7 +26,7 @@ type CreateDataQualityAlertRuleRequest struct {
 	//
 	// example:
 	//
-	// results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+	// results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
 	// The list of alert channels.
 	//
@@ -40,7 +40,7 @@ type CreateDataQualityAlertRuleRequest struct {
 	//
 	// 10001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The target of the data quality monitoring alert rule.
+	// The monitoring target for the data quality alert rule.
 	//
 	// This parameter is required.
 	Target *CreateDataQualityAlertRuleRequestTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
@@ -105,11 +105,11 @@ func (s *CreateDataQualityAlertRuleRequest) Validate() error {
 }
 
 type CreateDataQualityAlertRuleRequestNotification struct {
-	// The list of channels. You can specify both `Email` and `Sms` at the same time. For other types, you can specify only one channel.
+	// The notification channels. You can combine email and SMS. Otherwise, specify only one channel.
 	//
 	// This parameter is required.
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
-	// The alert recipients.
+	// The list of alert recipients. Specify exactly one recipient.
 	//
 	// This parameter is required.
 	Receivers []*CreateDataQualityAlertRuleRequestNotificationReceivers `json:"Receivers,omitempty" xml:"Receivers,omitempty" type:"Repeated"`
@@ -155,7 +155,7 @@ func (s *CreateDataQualityAlertRuleRequestNotification) Validate() error {
 }
 
 type CreateDataQualityAlertRuleRequestNotificationReceivers struct {
-	// The additional configuration required for the alert recipient. When ReceiverType is set to DingdingUrl, you can set `{"atAll":true}` to mention all members.
+	// The additional configuration for the alert recipient. When `ReceiverType` is `DingdingUrl`, you can set this parameter to `{"atAll":true}` to mention all members.
 	//
 	// example:
 	//
@@ -185,7 +185,7 @@ type CreateDataQualityAlertRuleRequestNotificationReceivers struct {
 	//
 	// TaskOwner
 	ReceiverType *string `json:"ReceiverType,omitempty" xml:"ReceiverType,omitempty"`
-	// The values of the alert recipients.
+	// The value of the alert recipient.
 	ReceiverValues []*string `json:"ReceiverValues,omitempty" xml:"ReceiverValues,omitempty" type:"Repeated"`
 }
 
@@ -229,7 +229,7 @@ func (s *CreateDataQualityAlertRuleRequestNotificationReceivers) Validate() erro
 }
 
 type CreateDataQualityAlertRuleRequestTarget struct {
-	// The list of monitored target IDs. Currently, only one ID is supported.
+	// The ID of the data quality scan to be monitored. Specify exactly one ID. You can use the `PageInfo.DataQualityScans[].Id` value returned by [ListDataQualityScans](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListDataQualityScans).
 	//
 	// This parameter is required.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`

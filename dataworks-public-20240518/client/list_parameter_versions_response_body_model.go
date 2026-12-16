@@ -16,7 +16,7 @@ type iListParameterVersionsResponseBody interface {
 }
 
 type ListParameterVersionsResponseBody struct {
-	// The pagination information.
+	// The response data.
 	PagingInfo *ListParameterVersionsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -68,15 +68,15 @@ type ListParameterVersionsResponseBodyPagingInfo struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of parameter versions.
+	// The list of parameter versions. Each item contains the parameter settings of the version. You can obtain the target version number required for a rollback from the `Version` field.
 	ParameterVersion []*ListParameterVersionsResponseBodyPagingInfoParameterVersion `json:"ParameterVersion,omitempty" xml:"ParameterVersion,omitempty" type:"Repeated"`
-	// The total count.
+	// The total number of versions for the parameter.
 	//
 	// example:
 	//
@@ -142,23 +142,23 @@ func (s *ListParameterVersionsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListParameterVersionsResponseBodyPagingInfoParameterVersion struct {
-	// The creation time.
+	// The time when the parameter was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1640000000000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The ID of the creator.
+	// The user who created the parameter.
 	//
 	// example:
 	//
 	// 123456789
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// The parameter description.
+	// The description.
 	//
 	// example:
 	//
-	// This is a test parameter.
+	// This is a test parameter
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The parameter ID.
 	//
@@ -166,13 +166,13 @@ type ListParameterVersionsResponseBodyPagingInfoParameterVersion struct {
 	//
 	// 12345
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The modification time.
+	// The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1640000000000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The ID of the modifier.
+	// The user who updated the parameter.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type ListParameterVersionsResponseBodyPagingInfoParameterVersion struct {
 	//
 	// workspace.para
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the owner.
+	// The owner.
 	//
 	// example:
 	//
@@ -196,21 +196,21 @@ type ListParameterVersionsResponseBodyPagingInfoParameterVersion struct {
 	//
 	// 1000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The environment-specific configurations of the parameter value.
+	// The parameter value configurations.
 	Properties []*ListParameterVersionsResponseBodyPagingInfoParameterVersionProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Repeated"`
-	// The scope of the parameter.
+	// The parameter scope.
 	//
 	// example:
 	//
 	// Project
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
-	// The type of the parameter. Valid values:
+	// The parameter type. Valid values:
 	//
-	// - `PlainConstant`: a plaintext constant.
+	// - PlainConstant: plaintext constant.
 	//
-	// - `SecretConstant`: a secret constant.
+	// - SecretConstant: ciphertext constant.
 	//
-	// - `Variable`: a variable.
+	// - Variable: variable.
 	//
 	// example:
 	//
@@ -363,11 +363,11 @@ func (s *ListParameterVersionsResponseBodyPagingInfoParameterVersion) Validate()
 }
 
 type ListParameterVersionsResponseBodyPagingInfoParameterVersionProperties struct {
-	// The environment type. Valid values:
+	// The project environment. Valid values:
 	//
-	// - `Prod`: production environment
+	// - Prod: production.
 	//
-	// - `Dev`: development environment
+	// - Dev: development.
 	//
 	// example:
 	//

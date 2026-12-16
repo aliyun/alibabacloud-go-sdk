@@ -24,9 +24,9 @@ type iApproveProcessInstanceRequest interface {
 type ApproveProcessInstanceRequest struct {
 	// The approval action. Valid values:
 	//
-	// - Agree: approves the request.
+	// - Agree: Approves the request.
 	//
-	// - Deny: rejects the request.
+	// - Deny: Rejects the request.
 	//
 	// This parameter is required.
 	//
@@ -42,19 +42,21 @@ type ApproveProcessInstanceRequest struct {
 	//
 	// Approve authorization
 	ApprovalComment *string `json:"ApprovalComment,omitempty" xml:"ApprovalComment,omitempty"`
-	// The idempotency token. We recommend that you use a UUID.
+	// The idempotency token. A UUID is recommended.
 	//
 	// example:
 	//
 	// 1AFAE64E-D1BE-432B-A9*****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The modified authorization expiration time. The value is a millisecond-level timestamp.
+	// The new expiration time of the authorization. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1782541464000
 	NewExpiration *int64 `json:"NewExpiration,omitempty" xml:"NewExpiration,omitempty"`
-	// The flow instance ID. Both new and legacy Security Center approval orders are supported.
+	// The process instance ID. Approval tickets from both the new and legacy Security Center are supported.
+	//
+	// Call the [ListPendingApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListPendingApprovals) operation with the same caller identity and filter the results by the `DefSchema` and `ResourceType` of the application ticket, such as `DefSchema=MaxCompute` and `ResourceType=["table"]`. Obtain the value from `Data.Data[].ProcessInstanceId` of the target record. When you call the [ListMyRelatedApprovals](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListMyRelatedApprovals) operation, you can also specify `Statuses=["WaitApproval"]` to filter pending approval records. The return path for the process instance ID is the same.
 	//
 	// This parameter is required.
 	//

@@ -30,7 +30,7 @@ type iUpdateServerIdeInstanceShrinkRequest interface {
 }
 
 type UpdateServerIdeInstanceShrinkRequest struct {
-	// The credential injection configuration for the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
+	// The credential injection configuration of the instance. After this feature is enabled, you can use the default RAM role chain or specify a custom RAM role.
 	CredentialConfigShrink *string `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
 	// The number of CUs used by the instance.
 	//
@@ -38,21 +38,21 @@ type UpdateServerIdeInstanceShrinkRequest struct {
 	//
 	// 10
 	Cu *int32 `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The list of datasets mounted to the instance.
+	// The datasets mounted to the instance.
 	DatasetsShrink *string `json:"Datasets,omitempty" xml:"Datasets,omitempty"`
-	// The image ID. You can call ListServerIdeImages to obtain the ID.
+	// The ID of the image. You can call the ListServerIdeImages operation to obtain the image ID.
 	//
 	// example:
 	//
 	// System_serveride_notebook_20240822
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image URL. This parameter is required when you use a non-DataWorks official image.
+	// The URL of the image. This parameter is required when you use a non-DataWorks official image.
 	//
 	// example:
 	//
 	// registry.cn-hangzhou.aliyuncs.com/example/serveride:latest
 	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
-	// The personal development environment instance ID. You can call ListServerIdeInstances to obtain the ID.
+	// The ID of the personal development environment instance. You can call the ListServerIdeInstances operation to obtain the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type UpdateServerIdeInstanceShrinkRequest struct {
 	//
 	// notebook_dev
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The DataWorks workspace ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//

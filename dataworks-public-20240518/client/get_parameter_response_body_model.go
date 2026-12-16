@@ -18,7 +18,7 @@ type iGetParameterResponseBody interface {
 type GetParameterResponseBody struct {
 	// The details of the parameter.
 	Parameter *GetParameterResponseBodyParameter `json:"Parameter,omitempty" xml:"Parameter,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ func (s *GetParameterResponseBody) Validate() error {
 }
 
 type GetParameterResponseBodyParameter struct {
-	// The time when the parameter was created.
+	// The time when the parameter was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1640000000000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The creator of the parameter.
+	// The user who created the parameter.
 	//
 	// example:
 	//
@@ -78,7 +78,7 @@ type GetParameterResponseBodyParameter struct {
 	//
 	// example:
 	//
-	// This is a test parameter.
+	// This is a test parameter
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the parameter.
 	//
@@ -86,13 +86,13 @@ type GetParameterResponseBodyParameter struct {
 	//
 	// 12345
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The time when the parameter was last modified.
+	// The time when the parameter settings of this version were updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1640000000000
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The modifier of the parameter.
+	// The user who last updated the parameter.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type GetParameterResponseBodyParameter struct {
 	//
 	// 1000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The value configurations of the parameter.
+	// The parameter value configuration.
 	Properties []*GetParameterResponseBodyParameterProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Repeated"`
 	// The scope of the parameter.
 	//
@@ -126,17 +126,17 @@ type GetParameterResponseBodyParameter struct {
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
 	// The type of the parameter. Valid values:
 	//
-	// - `PlainConstant`: a constant in plaintext.
+	// - PlainConstant: plaintext constant
 	//
-	// - `SecretConstant`: a constant in ciphertext.
+	// - SecretConstant: ciphertext constant
 	//
-	// - `Variable`: a variable.
+	// - Variable: variable
 	//
 	// example:
 	//
 	// PlainConstant
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The version of the parameter.
+	// The current version number of the parameter.
 	//
 	// example:
 	//
@@ -285,9 +285,9 @@ func (s *GetParameterResponseBodyParameter) Validate() error {
 type GetParameterResponseBodyParameterProperties struct {
 	// The project environment. Valid values:
 	//
-	// - `Prod`: production.
+	// - Prod: production
 	//
-	// - `Dev`: development.
+	// - Dev: development
 	//
 	// example:
 	//

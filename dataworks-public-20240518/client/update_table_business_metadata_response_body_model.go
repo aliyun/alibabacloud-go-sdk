@@ -22,7 +22,7 @@ type UpdateTableBusinessMetadataResponseBody struct {
 	//
 	// 7C352CB7-CD88-XXXXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

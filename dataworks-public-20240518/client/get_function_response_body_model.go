@@ -122,7 +122,7 @@ type GetFunctionResponseBodyFunction struct {
 	//
 	//                 "script": {
 	//
-	//                     "content": "{  \\"uuid\\": \\"580667964888595XXXX\\",  \\"name\\": \\"Function_Name\\",  \\"datasource\\": {    \\"type\\": \\"odps\\",    \\"name\\": \\"odps_first\\"  },  \\"runtimeResource\\": {    \\"resourceGroup\\": \\"S_res_group_XXXX_XXXX\\",    \\"resourceGroupId\\": 6591XXXX  }}",
+	//                     "content": "{  \"uuid\": \"580667964888595XXXX\",  \"name\": \"Function_Name\",  \"datasource\": {    \"type\": \"odps\",    \"name\": \"odps_first\"  },  \"runtimeResource\": {    \"resourceGroup\": \"S_res_group_XXXX_XXXX\",    \"resourceGroupId\": 6591XXXX  }}",
 	//
 	//                     "path": "XXX/OpenAPI/Function/Function_Name",
 	//

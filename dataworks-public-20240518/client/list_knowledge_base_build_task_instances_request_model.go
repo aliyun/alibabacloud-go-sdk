@@ -34,13 +34,13 @@ type ListKnowledgeBaseBuildTaskInstancesRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token.
+	// The pagination cursor.
 	//
 	// example:
 	//
 	// eyJvZmZzZXQiOjIwfQ
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The task ID used to filter results.
+	// The task ID used to filter the results.
 	//
 	// example:
 	//

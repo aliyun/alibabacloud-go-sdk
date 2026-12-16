@@ -74,7 +74,7 @@ type ListWorkflowInstancesResponseBodyPagingInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of workflow instances that meet the query conditions.
 	//
 	// example:
 	//
@@ -142,17 +142,13 @@ func (s *ListWorkflowInstancesResponseBodyPagingInfo) Validate() error {
 }
 
 type ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances struct {
-	// The business date.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The business date. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	BizDate *int64 `json:"BizDate,omitempty" xml:"BizDate,omitempty"`
-	// The creation time.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The creation time of the workflow instance. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -166,17 +162,15 @@ type ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances struct {
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
 	// The project environment. Valid values:
 	//
-	// - Prod (Production)
+	// - Prod: Production.
 	//
-	// - Dev (Development)
+	// - Dev: Development.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The completion time.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -188,15 +182,13 @@ type ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances struct {
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The update time.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The last modification time of the workflow instance. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the user who updated the workflow instance.
+	// The account ID of the user who last modified the workflow instance.
 	//
 	// example:
 	//
@@ -214,15 +206,13 @@ type ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances struct {
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The project ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The start time.
-	//
-	// The value is a 13-digit number, such as `1710239005403`.
+	// The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -258,7 +248,7 @@ type ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances struct {
 	//
 	// - Manual: Manual task.
 	//
-	// - SmokeTest: Smoke test.
+	// - SmokeTest: Test.
 	//
 	// - SupplementData: Data backfill.
 	//
@@ -270,13 +260,13 @@ type ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances struct {
 	//
 	// Normal
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
+	// The unified workflow instance ID. This field has the same value for all workflow instances within a specific business date under a single trigger.
 	//
 	// example:
 	//
 	// 1234
 	UnifiedWorkflowInstanceId *int64 `json:"UnifiedWorkflowInstanceId,omitempty" xml:"UnifiedWorkflowInstanceId,omitempty"`
-	// The ID of the workflow to which the instance belongs.
+	// The ID of the associated workflow.
 	//
 	// example:
 	//
@@ -294,7 +284,7 @@ type ListWorkflowInstancesResponseBodyPagingInfoWorkflowInstances struct {
 	//
 	// {"key1":"value1", "key2": "value2"}
 	WorkflowParameters *string `json:"WorkflowParameters,omitempty" xml:"WorkflowParameters,omitempty"`
-	// The ID of the task instance corresponding to the workflow instance.
+	// The task instance ID corresponding to the workflow instance.
 	//
 	// example:
 	//

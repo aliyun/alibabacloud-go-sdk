@@ -22,21 +22,21 @@ type iRetryKnowledgeBaseBuildTaskInstanceResponseBody interface {
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceResponseBody struct {
-	// The business error code. You can use this code to determine the error type when a request fails.
+	// The business error code, which is used to determine the error type when the request fails.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The business data returned upon a successful request.
+	// The business data returned when the request is successful.
 	Data *RetryKnowledgeBaseBuildTaskInstanceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The secure error message returned when the request fails.
+	// The secure error message when the request fails.
 	//
 	// example:
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	// The unique identifier of the request, which can be used to troubleshoot issues.
 	//
 	// example:
 	//
@@ -109,9 +109,9 @@ func (s *RetryKnowledgeBaseBuildTaskInstanceResponseBody) Validate() error {
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceResponseBodyData struct {
-	// The snapshot of the model, content language, and runtime resources for the current execution. This snapshot does not change when the task is updated.
+	// The snapshot of the model, content locale, and runtime resources for the current execution. This snapshot does not change when the task is updated.
 	ConfigSnapshot *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot `json:"ConfigSnapshot,omitempty" xml:"ConfigSnapshot,omitempty" type:"Struct"`
-	// The time when the instance was created.
+	// The time when the instance was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -123,15 +123,15 @@ type RetryKnowledgeBaseBuildTaskInstanceResponseBodyData struct {
 	//
 	// INITIALIZE
 	CurrentStage *string `json:"CurrentStage,omitempty" xml:"CurrentStage,omitempty"`
-	// The error code and secure error message returned when the request fails.
+	// The error code and secure error message when the request fails.
 	Error *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The time when the execution finished. This field is optional.
+	// The time when the execution finished. The value is a UNIX timestamp in milliseconds. This field is optional.
 	//
 	// example:
 	//
 	// 1790200060000
 	FinishedTime *int64 `json:"FinishedTime,omitempty" xml:"FinishedTime,omitempty"`
-	// The confirmed ModelId and VersionNo for model imports only. For their structure, see GetKnowledgeBaseBuildTaskInstance.
+	// Model import only: the confirmed ModelId and VersionNo. For the structure, refer to the instance Get documentation.
 	GeneratedModels []*RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataGeneratedModels `json:"GeneratedModels,omitempty" xml:"GeneratedModels,omitempty" type:"Repeated"`
 	// The non-sensitive input snapshot after selection and parsing for the current execution. This snapshot does not change when the task is updated.
 	InputSnapshot *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot `json:"InputSnapshot,omitempty" xml:"InputSnapshot,omitempty" type:"Struct"`
@@ -141,7 +141,7 @@ type RetryKnowledgeBaseBuildTaskInstanceResponseBodyData struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The time when the execution started. This field is optional.
+	// The time when the execution started. The value is a UNIX timestamp in milliseconds. This field is optional.
 	//
 	// example:
 	//
@@ -165,7 +165,7 @@ type RetryKnowledgeBaseBuildTaskInstanceResponseBodyData struct {
 	//
 	// 20001
 	TaskInstanceId *string `json:"TaskInstanceId,omitempty" xml:"TaskInstanceId,omitempty"`
-	// The trigger type of the current execution, which can be manual, periodic, or a supported event.
+	// The trigger type of the current execution, such as manual, periodic, or supported events.
 	//
 	// example:
 	//
@@ -327,7 +327,7 @@ func (s *RetryKnowledgeBaseBuildTaskInstanceResponseBodyData) Validate() error {
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot struct {
-	// The content language used for the current execution.
+	// The content locale used for the current execution.
 	//
 	// example:
 	//
@@ -339,7 +339,7 @@ type RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot struct {
 	//
 	// model-001
 	LlmModel *string `json:"LlmModel,omitempty" xml:"LlmModel,omitempty"`
-	// The DataWorks workspace ID used for the current execution. This ID is frozen from the task definition when the instance is created.
+	// The DataWorks workspace ID used for the current run. This ID is frozen from the task definition when the instance is created.
 	//
 	// example:
 	//
@@ -403,7 +403,7 @@ func (s *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshot) Vali
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntimeResource struct {
-	// The Builder compute capacity. Valid values: 4 to 16. If this parameter is omitted during creation, the default value is 4. The read operation returns the effective value.
+	// The number of compute units (CUs) for the builder. Valid values: 4 to 16. If omitted when creating the task, the default is 4. Read operations return the effective value.
 	//
 	// example:
 	//
@@ -448,13 +448,13 @@ func (s *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataConfigSnapshotRuntim
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataError struct {
-	// The business error code. You can use this code to determine the error type when a request fails.
+	// The business error code, which is used to determine the error type when the request fails.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The secure error message returned when the request fails.
+	// The secure error message when the request fails.
 	//
 	// example:
 	//
@@ -619,13 +619,13 @@ func (s *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshot) Valid
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolvedEntities struct {
-	// The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.
+	// The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
 	//
 	// example:
 	//
 	// maxcompute-table:::project_name:schema_name:table_name
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.
 	//
 	// example:
 	//
@@ -666,11 +666,11 @@ func (s *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotResolve
 type RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInput struct {
 	// The Data Map entities such as databases, schemas, and tables selected for data asset-scoped builds. The values are non-empty and deduplicated.
 	Entities []*RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities `json:"Entities,omitempty" xml:"Entities,omitempty" type:"Repeated"`
-	// Required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix this field with SourceIds for external connector synchronization scopes.
+	// The knowledge object IDs required, non-empty, and deduplicated when building from document objects in the knowledge base. Each item is a KnowledgeObjectId with Type=DOCUMENT in the knowledge base. Do not mix these IDs with SourceIds for external connector synchronization scopes.
 	KnowledgeObjectIds []*string `json:"KnowledgeObjectIds,omitempty" xml:"KnowledgeObjectIds,omitempty" type:"Repeated"`
 	// The DataWorks workspace IDs selected for workspace-scoped builds. The values are non-empty and deduplicated.
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
-	// The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types are determined by the task input scenario. Refer to the following table for details.
+	// The IDs of the registered sources in the knowledge base. The values are deduplicated. Whether this field is required and the allowed source types depend on the task input scenario. Refer to the following table.
 	SourceIds []*string `json:"SourceIds,omitempty" xml:"SourceIds,omitempty" type:"Repeated"`
 	// The YAML upload session ID in the knowledge base used for SEMANTIC_MODEL import tasks. This ID is bound when the task is created and cannot be mixed with other input scopes.
 	//
@@ -747,13 +747,13 @@ func (s *RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelecte
 }
 
 type RetryKnowledgeBaseBuildTaskInstanceResponseBodyDataInputSnapshotSelectedInputEntities struct {
-	// The metadata entity ID returned by Data Map. The client passes this ID as-is without concatenating database, schema, or table identifiers.
+	// The metadata entity ID returned by Data Map. The client passes this value as-is without concatenating database, schema, or table identifiers.
 	//
 	// example:
 	//
 	// maxcompute-table:::project_name:schema_name:table_name
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this field based on the Data Map identity. The presence of an enumeration value does not guarantee that all engines support it.
+	// The entity level, such as DATABASE, SCHEMA, or TABLE. The server validates this value based on the Data Map identity. The presence of an enum value does not guarantee support across all engines.
 	//
 	// example:
 	//

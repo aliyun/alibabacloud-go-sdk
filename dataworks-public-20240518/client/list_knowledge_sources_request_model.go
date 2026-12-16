@@ -40,7 +40,7 @@ type ListKnowledgeSourcesRequest struct {
 	//
 	// eyJvZmZzZXQiOjIwfQ
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// Filters the results by source type.
+	// The source type used to filter results.
 	//
 	// example:
 	//

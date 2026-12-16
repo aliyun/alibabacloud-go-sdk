@@ -28,13 +28,13 @@ type iCreateDIAlarmRuleRequest interface {
 }
 
 type CreateDIAlarmRuleRequest struct {
-	// The idempotency parameter.
+	// The idempotency token.
 	//
 	// example:
 	//
 	// ABFUOEUOTRTRJKE
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The task ID associated with the alert rule.
+	// The ID of the task with which the alert rule is associated.
 	//
 	// This parameter is required.
 	//
@@ -42,13 +42,13 @@ type CreateDIAlarmRuleRequest struct {
 	//
 	// 1
 	DIJobId *int64 `json:"DIJobId,omitempty" xml:"DIJobId,omitempty"`
-	// The description of the alert rule.
+	// The description.
 	//
 	// example:
 	//
 	// Alert description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable the alert rule. By default, the alert rule is disabled.
+	// Specifies whether the alert rule is enabled. By default, the alert rule is disabled.
 	//
 	// example:
 	//
@@ -56,15 +56,15 @@ type CreateDIAlarmRuleRequest struct {
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
 	// The alert metric type. Valid values:
 	//
-	// - Heartbeat: task status alert.
+	// - Heartbeat: task status alert
 	//
-	// - FailoverCount: failover count alert.
+	// - FailoverCount: failover count alert
 	//
-	// - Delay: task latency alert.
+	// - Delay: task latency alert
 	//
-	// - DdlReport: DDL notification.
+	// - DdlReport: DDL notification
 	//
-	// - ResourceUtilization: resource group utilization.
+	// - ResourceUtilization: resource group utilization
 	//
 	// This parameter is required.
 	//
@@ -197,7 +197,7 @@ type CreateDIAlarmRuleRequestNotificationSettings struct {
 	//
 	// 5
 	InhibitionInterval *int32 `json:"InhibitionInterval,omitempty" xml:"InhibitionInterval,omitempty"`
-	// The alert mute interval. Unit: minutes. Default value: 5.
+	// The alert mute interval, in minutes. Default value: 5.
 	//
 	// example:
 	//
@@ -205,7 +205,7 @@ type CreateDIAlarmRuleRequestNotificationSettings struct {
 	MuteInterval *int32 `json:"MuteInterval,omitempty" xml:"MuteInterval,omitempty"`
 	// The alert notification channels.
 	NotificationChannels []*CreateDIAlarmRuleRequestNotificationSettingsNotificationChannels `json:"NotificationChannels,omitempty" xml:"NotificationChannels,omitempty" type:"Repeated"`
-	// The alert notification receivers.
+	// The alert notification recipients.
 	NotificationReceivers []*CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers `json:"NotificationReceivers,omitempty" xml:"NotificationReceivers,omitempty" type:"Repeated"`
 }
 
@@ -278,13 +278,13 @@ func (s *CreateDIAlarmRuleRequestNotificationSettings) Validate() error {
 type CreateDIAlarmRuleRequestNotificationSettingsNotificationChannels struct {
 	// The notification channel. Valid values:
 	//
-	// - Mail: email.
+	// - Mail: email
 	//
-	// - Phone: phone call.
+	// - Phone: phone call
 	//
-	// - Sms: text message.
+	// - Sms: text message
 	//
-	// - Ding: DingTalk.
+	// - Ding: DingTalk
 	Channels []*string `json:"Channels,omitempty" xml:"Channels,omitempty" type:"Repeated"`
 	// The severity level. Valid values:
 	//
@@ -329,17 +329,17 @@ func (s *CreateDIAlarmRuleRequestNotificationSettingsNotificationChannels) Valid
 }
 
 type CreateDIAlarmRuleRequestNotificationSettingsNotificationReceivers struct {
-	// The receiver type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
+	// The recipient type. Valid values: AliyunUid, DingToken, FeishuToken, and WebHookUrl.
 	//
 	// example:
 	//
 	// DingToken
 	ReceiverType *string `json:"ReceiverType,omitempty" xml:"ReceiverType,omitempty"`
-	// The receiver values.
+	// The recipient value.
 	//
-	// - If the receiver type is AliyunUid, the value is the Alibaba Cloud account ID.
+	// - If the recipient type is AliyunUid, the value is the specific Alibaba Cloud user ID.
 	//
-	// - If the receiver type is DingToken, the value is the DingTalk token.
+	// - If the recipient type is DingToken, the value is the specific DingTalk token.
 	ReceiverValues []*string `json:"ReceiverValues,omitempty" xml:"ReceiverValues,omitempty" type:"Repeated"`
 }
 
@@ -378,9 +378,9 @@ type CreateDIAlarmRuleRequestTriggerConditions struct {
 	//
 	// **[Deprecated]*	- Use the DdlTypes parameter instead.
 	DdlReportTags []*string `json:"DdlReportTags,omitempty" xml:"DdlReportTags,omitempty" type:"Repeated"`
-	// The list of DDL types that take effect. This parameter takes effect only when the metric type is DDL notification.
+	// The list of DDL operations to take effect. This parameter takes effect only when DDL notifications are enabled.
 	DdlTypes []*string `json:"DdlTypes,omitempty" xml:"DdlTypes,omitempty" type:"Repeated"`
-	// The time window for alert calculation. Unit: minutes.
+	// The time interval for alert calculation, in minutes.
 	//
 	// example:
 	//
@@ -398,11 +398,11 @@ type CreateDIAlarmRuleRequestTriggerConditions struct {
 	Severity *string `json:"Severity,omitempty" xml:"Severity,omitempty"`
 	// The alert threshold.
 	//
-	// - Task status alert: no threshold is required.
+	// - Task status alert: No threshold is required.
 	//
-	// - Failover count alert: the threshold is the number of failovers.
+	// - Failover count alert: The threshold is the number of failovers.
 	//
-	// - Task latency alert: the threshold is the latency duration. Unit: seconds.
+	// - Task latency alert: The threshold is the latency duration, in seconds.
 	//
 	// example:
 	//

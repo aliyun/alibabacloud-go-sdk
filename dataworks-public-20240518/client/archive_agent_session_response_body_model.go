@@ -16,7 +16,7 @@ type iArchiveAgentSessionResponseBody interface {
 }
 
 type ArchiveAgentSessionResponseBody struct {
-	// The JSON-RPC response. Result is returned if the call is successful, and Error is returned if a protocol error occurs.
+	// The JSON-RPC response. Result is returned upon success, and Error is returned upon a protocol error.
 	JsonRpcResponse *ArchiveAgentSessionResponseBodyJsonRpcResponse `json:"JsonRpcResponse,omitempty" xml:"JsonRpcResponse,omitempty" type:"Struct"`
 	// The OpenAPI request ID, which can be used to troubleshoot call failures.
 	//
@@ -62,7 +62,7 @@ func (s *ArchiveAgentSessionResponseBody) Validate() error {
 }
 
 type ArchiveAgentSessionResponseBodyJsonRpcResponse struct {
-	// The JSON-RPC fault message. This field is not returned if the call is successful.
+	// The error message of the JSON-RPC fault. This field is not returned upon success.
 	Error *ArchiveAgentSessionResponseBodyJsonRpcResponseError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
 	// The JSON-RPC correlation identifier of the current request, which is passed by the caller and returned as-is.
 	//
@@ -76,7 +76,7 @@ type ArchiveAgentSessionResponseBodyJsonRpcResponse struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The session archive status.
+	// The archive status of the session.
 	Result *ArchiveAgentSessionResponseBodyJsonRpcResponseResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// The response time, which is a UNIX timestamp in milliseconds.
 	//
@@ -231,7 +231,7 @@ func (s *ArchiveAgentSessionResponseBodyJsonRpcResponseError) Validate() error {
 type ArchiveAgentSessionResponseBodyJsonRpcResponseResult struct {
 	// The archive status after the operation is completed. A value of true indicates that the session is archived, and a value of false indicates that the session is unarchived.
 	Archived *bool `json:"Archived,omitempty" xml:"Archived,omitempty"`
-	// The ID of the session for which the archive status is set.
+	// The ID of the session whose archive status is set.
 	//
 	// example:
 	//

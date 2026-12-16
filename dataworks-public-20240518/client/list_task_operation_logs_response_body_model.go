@@ -18,7 +18,7 @@ type iListTaskOperationLogsResponseBody interface {
 type ListTaskOperationLogsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListTaskOperationLogsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID, which is used to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ListTaskOperationLogsResponseBodyPagingInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of operation logs for the scheduled task on the specified date.
 	//
 	// example:
 	//
@@ -142,9 +142,7 @@ func (s *ListTaskOperationLogsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListTaskOperationLogsResponseBodyPagingInfoOperationLogs struct {
-	// The time when the operation logs are generated.
-	//
-	// The format is a 13-digit number, such as `1710239005403`.
+	// The time when the operation was performed. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -152,39 +150,39 @@ type ListTaskOperationLogsResponseBodyPagingInfoOperationLogs struct {
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The object type. Valid values:
 	//
-	// - Task: task.
+	// - Task: task
 	//
-	// - TaskInstance: task instance.
+	// - TaskInstance: task instance
 	//
 	// example:
 	//
 	// TaskInstance
 	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The operation content.
+	// The content of the operation.
 	//
 	// example:
 	//
 	// Freeze tasks
 	OperationContent *string `json:"OperationContent,omitempty" xml:"OperationContent,omitempty"`
-	// The operation sequence number.
+	// The serial number of the operation.
 	//
 	// example:
 	//
 	// 1111
 	OperationSeq *int64 `json:"OperationSeq,omitempty" xml:"OperationSeq,omitempty"`
-	// The ID of the operated task.
+	// The ID of the task on which the operation was performed.
 	//
 	// example:
 	//
 	// 1234
 	TaskId *int64 `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The ID of the operated task instance.
+	// The ID of the task instance on which the operation was performed.
 	//
 	// example:
 	//
 	// 1234
 	TaskInstanceId *int64 `json:"TaskInstanceId,omitempty" xml:"TaskInstanceId,omitempty"`
-	// The account ID of the operator.
+	// The ID of the account that performed the operation.
 	//
 	// example:
 	//

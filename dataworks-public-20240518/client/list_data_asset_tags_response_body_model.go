@@ -16,7 +16,7 @@ type iListDataAssetTagsResponseBody interface {
 }
 
 type ListDataAssetTagsResponseBody struct {
-	// The paginated query results of the tag list.
+	// The paginated list of tags.
 	PagingInfo *ListDataAssetTagsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -154,7 +154,7 @@ type ListDataAssetTagsResponseBodyPagingInfoDataAssetTags struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The time when the tag was created.
 	//
-	// The value is a 13-digit number, such as `1735890003000`.
+	// The format is a 13-digit number, such as `1735890003000`.
 	//
 	// example:
 	//
@@ -182,7 +182,7 @@ type ListDataAssetTagsResponseBodyPagingInfoDataAssetTags struct {
 	Managers []*string `json:"Managers,omitempty" xml:"Managers,omitempty" type:"Repeated"`
 	// The time when the tag was last modified.
 	//
-	// The value is a 13-digit number, such as `1735890003000`.
+	// The format is a 13-digit number, such as `1735890003000`.
 	//
 	// example:
 	//
@@ -194,7 +194,7 @@ type ListDataAssetTagsResponseBodyPagingInfoDataAssetTags struct {
 	//
 	// 1234
 	ModifyUser *string `json:"ModifyUser,omitempty" xml:"ModifyUser,omitempty"`
-	// The type of the tag value.
+	// The value type of the tag.
 	//
 	// example:
 	//

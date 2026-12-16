@@ -14,13 +14,13 @@ type iBatchCreateMetaEntitiesRequest interface {
 }
 
 type BatchCreateMetaEntitiesRequest struct {
-	// The list of entities. A maximum of five entities are supported. All entities in the same batch must have the same entityType.
+	// The list of entities. You can specify up to 5 entities. All entities in the same batch must have the same entityType.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// []
+	// [{"EntityType":"custom_entity-customer_api","Name":"api_001"}]
 	Entities []*BatchCreateMetaEntitiesRequestEntities `json:"Entities,omitempty" xml:"Entities,omitempty" type:"Repeated"`
 }
 
@@ -55,7 +55,7 @@ func (s *BatchCreateMetaEntitiesRequest) Validate() error {
 }
 
 type BatchCreateMetaEntitiesRequestEntities struct {
-	// The entity attributes. Complex values must be serialized as JSON strings.
+	// The attributes of the entity. Complex values must be serialized into JSON strings.
 	Attributes map[string]*string `json:"Attributes,omitempty" xml:"Attributes,omitempty"`
 	// The comment.
 	//
@@ -65,13 +65,13 @@ type BatchCreateMetaEntitiesRequestEntities struct {
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
 	// The custom attribute values. The key is the custom attribute identifier, and the value currently supports only a single value.
 	//
-	// <notice>The custom attributes used here must be created in advance by calling the CreateCustomAttribute operation. For example, after you call the API to create a custom attribute with the ID `custom-attribute:owner_name`, you can configure {\\"owner_name\\": [\\"Bob\\"]} here to complete the custom attribute configuration.</notice>
+	// <notice>The custom attributes used here must be created in advance by calling the CreateCustomAttribute operation. For example, after you create a custom attribute with the ID `custom-attribute:owner_name` by calling the operation, you can configure {\"owner_name\": [\"Bob\"]} here to set the custom attribute.</notice>
 	CustomAttributes map[string][]*string `json:"CustomAttributes,omitempty" xml:"CustomAttributes,omitempty"`
-	// The entity type. All entities in the same batch must have the same type. The following types are supported:
+	// The entity type. All entities in the same batch must have the same entity type. Valid values:
 	//
-	// - Custom entity types, such as custom_entity-biz_api.
+	// - Pure custom types, such as custom_entity-biz_api.
 	//
-	// - Extension table types. If the metadata entity type custom_dw-table is registered, you can create objects of the corresponding database type custom_dw-database and table type custom_dw-table.
+	// - Extended table types. If the metadata entity type custom_dw-table is registered, you can create objects of the corresponding database type custom_dw-database and table type custom_dw-table.
 	//
 	// This parameter is required.
 	//
@@ -79,7 +79,7 @@ type BatchCreateMetaEntitiesRequestEntities struct {
 	//
 	// custom_entity-customer_api
 	EntityType *string `json:"EntityType,omitempty" xml:"EntityType,omitempty"`
-	// The entity name. The name can contain uppercase letters, lowercase letters, digits, and underscores (_). It must start with a letter and can be up to 64 characters in length.
+	// The name of the entity. The name can contain letters, digits, and underscores (_), and must start with a letter. The name can be up to 64 characters in length.
 	//
 	// This parameter is required.
 	//

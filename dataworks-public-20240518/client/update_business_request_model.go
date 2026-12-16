@@ -24,9 +24,9 @@ type iUpdateBusinessRequest interface {
 }
 
 type UpdateBusinessRequest struct {
-	// The workflow ID.
+	// The ID of the business flow.
 	//
-	// You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the ID.
+	// You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the ID.
 	//
 	// This parameter is required.
 	//
@@ -34,35 +34,35 @@ type UpdateBusinessRequest struct {
 	//
 	// 300001
 	BusinessId *int64 `json:"BusinessId,omitempty" xml:"BusinessId,omitempty"`
-	// The name of the workflow.
+	// The name of the business flow.
 	//
-	// You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the name.
+	// You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the name.
 	//
 	// example:
 	//
 	// firstBusiness
 	BusinessName *string `json:"BusinessName,omitempty" xml:"BusinessName,omitempty"`
-	// The description of the workflow.
+	// The description of the business flow.
 	//
 	// example:
 	//
 	// modified from first business
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The owner of the workflow.
+	// The owner of the business flow.
 	//
-	// You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to query the owner.
+	// You can call the [ListBusiness](https://help.aliyun.com/document_detail/173945.html) operation to obtain the owner.
 	//
 	// example:
 	//
 	// 34842****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The DataWorks workspace ID. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the Workspace page to obtain the workspace ID. You must configure either this parameter or the `ProjectIdentifier` parameter to determine the DataWorks workspace to which the operation is applied.
+	// The ID of the DataWorks workspace. You can [log on to the DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the workspace configuration page to obtain the workspace ID. You must specify either this parameter or the `ProjectIdentifier` parameter to determine the DataWorks workspace for this API call.
 	//
 	// example:
 	//
 	// 10001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The name of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the Workspace page to obtain the name. You must configure either this parameter or the `ProjectId` parameter to determine the DataWorks workspace to which the operation is applied.
+	// The name of the DataWorks workspace. You can log on to the [DataWorks console](https://dataworks.console.aliyun.com/workspace/list) and go to the workspace configuration page to obtain the workspace name. You must specify either this parameter or the `ProjectId` parameter to determine the DataWorks workspace for this API call.
 	//
 	// example:
 	//

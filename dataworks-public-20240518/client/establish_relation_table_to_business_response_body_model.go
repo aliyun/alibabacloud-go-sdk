@@ -40,17 +40,17 @@ type EstablishRelationTableToBusinessResponseBody struct {
   // 
   // 200
   HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-  // The unique ID of this request. You can use this ID to troubleshoot issues if errors occur.
+  // The unique ID of the request. You can use this ID to troubleshoot issues when an error occurs.
   // 
   // example:
   // 
   // 0000-ABCD-EFG
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the request succeeded. Valid values:
+  // Indicates whether the request was successful. Valid values:
   // 
-  // - true
+  // - true: Successful.
   // 
-  // - false
+  // - false: Failed.
   // 
   // example:
   // 

@@ -28,13 +28,13 @@ type iCreateDIAlarmRuleShrinkRequest interface {
 }
 
 type CreateDIAlarmRuleShrinkRequest struct {
-	// The idempotency parameter.
+	// The idempotency token.
 	//
 	// example:
 	//
 	// ABFUOEUOTRTRJKE
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The task ID associated with the alert rule.
+	// The ID of the task with which the alert rule is associated.
 	//
 	// This parameter is required.
 	//
@@ -42,13 +42,13 @@ type CreateDIAlarmRuleShrinkRequest struct {
 	//
 	// 1
 	DIJobId *int64 `json:"DIJobId,omitempty" xml:"DIJobId,omitempty"`
-	// The description of the alert rule.
+	// The description.
 	//
 	// example:
 	//
 	// Alert description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to enable the alert rule. By default, the alert rule is disabled.
+	// Specifies whether the alert rule is enabled. By default, the alert rule is disabled.
 	//
 	// example:
 	//
@@ -56,15 +56,15 @@ type CreateDIAlarmRuleShrinkRequest struct {
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
 	// The alert metric type. Valid values:
 	//
-	// - Heartbeat: task status alert.
+	// - Heartbeat: task status alert
 	//
-	// - FailoverCount: failover count alert.
+	// - FailoverCount: failover count alert
 	//
-	// - Delay: task latency alert.
+	// - Delay: task latency alert
 	//
-	// - DdlReport: DDL notification.
+	// - DdlReport: DDL notification
 	//
-	// - ResourceUtilization: resource group utilization.
+	// - ResourceUtilization: resource group utilization
 	//
 	// This parameter is required.
 	//

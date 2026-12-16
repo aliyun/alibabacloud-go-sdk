@@ -16,9 +16,9 @@ type iGetAgentSessionArtifactMetaResponseBody interface {
 }
 
 type GetAgentSessionArtifactMetaResponseBody struct {
-	// The JSON-RPC response object.
+	// The JSON-RPC response result.
 	JsonRpcResponse *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse `json:"JsonRpcResponse,omitempty" xml:"JsonRpcResponse,omitempty" type:"Struct"`
-	// The ID of the request. You can use it to trace the request in logs.
+	// The `trace_id` of the request. You can use it to correlate with logs.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ func (s *GetAgentSessionArtifactMetaResponseBody) Validate() error {
 }
 
 type GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse struct {
-	// The ID from the original request.
+	// The ID provided by the requester. This value is returned as-is.
 	//
 	// example:
 	//
 	// 300010555
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC version. The value is `2.0`.
+	// The JSON-RPC version. Fixed at 2.0.
 	//
 	// example:
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// Contains the metadata and content of the artifact.
+	// The metadata of the model artifact.
 	Result *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -123,19 +123,19 @@ func (s *GetAgentSessionArtifactMetaResponseBodyJsonRpcResponse) Validate() erro
 }
 
 type GetAgentSessionArtifactMetaResponseBodyJsonRpcResponseResult struct {
-	// The content of the artifact.
+	// The artifact content.
 	//
 	// example:
 	//
 	// This is md content
 	ArtifactContent *string `json:"ArtifactContent,omitempty" xml:"ArtifactContent,omitempty"`
-	// The name of the artifact.
+	// The artifact name.
 	//
 	// example:
 	//
 	// mock_report.md
 	ArtifactName *string `json:"ArtifactName,omitempty" xml:"ArtifactName,omitempty"`
-	// The path of the artifact.
+	// The artifact path.
 	//
 	// example:
 	//

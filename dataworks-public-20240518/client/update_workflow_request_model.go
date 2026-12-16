@@ -38,7 +38,7 @@ type iUpdateWorkflowRequest interface {
 }
 
 type UpdateWorkflowRequest struct {
-	// The client unique code of the workflow, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+	// The client unique code of the workflow, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a workflow, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type UpdateWorkflowRequest struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The project environment.
+	// The project environment. Valid values:
 	//
-	// - Prod: Production.
+	// - Prod: production
 	//
-	// - Dev: Development.
+	// - Dev: development
 	//
 	// example:
 	//
@@ -72,9 +72,9 @@ type UpdateWorkflowRequest struct {
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The instance generation mode. Valid values:
 	//
-	// - T+1: Generates the instance on the next day.
+	// - T+1: Generated on the next day.
 	//
-	// - Immediately: Generates the instance immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow publish time. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
+	// - Immediately: Generated immediately. Note: Periodic instances are generated normally only if the scheduled time of the workflow is at least 10 minutes after the workflow is published. Real-time instance generation is not supported during the full instance generation period (22:00 to 24:00). You can submit and publish workflows during this period, but instances are not regenerated after submission.
 	//
 	// example:
 	//
@@ -281,15 +281,15 @@ func (s *UpdateWorkflowRequest) Validate() error {
 }
 
 type UpdateWorkflowRequestDependencies struct {
-	// The dependency type.
+	// The dependency type. Valid values:
 	//
-	// - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
+	// - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
 	//
-	// - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
+	// - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
 	//
-	// - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
+	// - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
 	//
-	// - Normal: Same-cycle dependency.
+	// - Normal: same-cycle dependency
 	//
 	// This parameter is required.
 	//
@@ -297,13 +297,13 @@ type UpdateWorkflowRequestDependencies struct {
 	//
 	// Normal
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+	// The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
 	//
 	// example:
 	//
 	// pre.odps_sql_demo_0
 	UpstreamOutput *string `json:"UpstreamOutput,omitempty" xml:"UpstreamOutput,omitempty"`
-	// The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+	// The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
 	//
 	// example:
 	//
@@ -469,7 +469,7 @@ type UpdateWorkflowRequestTasks struct {
 	//
 	// 1234
 	BaseLineId *int64 `json:"BaseLineId,omitempty" xml:"BaseLineId,omitempty"`
-	// The client unique code of the task, which is used to implement asynchronous and idempotent operations. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
+	// The client unique code of the task, which is used to implement asynchronous processing and idempotence. If you do not specify this parameter when creating a task, the system automatically generates one and uniquely binds it to the resource ID. If you specify this parameter when updating or deleting a resource, it must be the same as the client unique code used during creation.
 	//
 	// example:
 	//
@@ -485,11 +485,11 @@ type UpdateWorkflowRequestTasks struct {
 	//
 	// Test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The project environment.
+	// The project environment. Valid values:
 	//
-	// - Prod: Production.
+	// - Prod: production
 	//
-	// - Dev: Development.
+	// - Dev: development
 	//
 	// example:
 	//
@@ -533,7 +533,7 @@ type UpdateWorkflowRequestTasks struct {
 	//
 	// - FailureAllowed: The task can be rerun only if it fails.
 	//
-	// - AllAllowed: The task can be rerun whether it succeeds or fails.
+	// - AllAllowed: The task can be rerun regardless of whether it succeeds or fails.
 	//
 	// This parameter is required.
 	//
@@ -547,7 +547,7 @@ type UpdateWorkflowRequestTasks struct {
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The runtime environment configurations, such as the resource group information.
+	// The runtime environment configuration, such as the resource group information.
 	//
 	// This parameter is required.
 	RuntimeResource *UpdateWorkflowRequestTasksRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
@@ -561,7 +561,7 @@ type UpdateWorkflowRequestTasks struct {
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The trigger mode of the task.
+	// The trigger method of the task.
 	//
 	// This parameter is required.
 	Trigger *UpdateWorkflowRequestTasksTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
@@ -846,15 +846,15 @@ func (s *UpdateWorkflowRequestTasksDataSource) Validate() error {
 }
 
 type UpdateWorkflowRequestTasksDependencies struct {
-	// The dependency type.
+	// The dependency type. Valid values:
 	//
-	// - CrossCycleDependsOnChildren: Cross-cycle dependency on first-level child nodes.
+	// - CrossCycleDependsOnChildren: cross-cycle dependency on child nodes of the first level
 	//
-	// - CrossCycleDependsOnSelf: Cross-cycle dependency on the node itself.
+	// - CrossCycleDependsOnSelf: cross-cycle dependency on the node itself
 	//
-	// - CrossCycleDependsOnOtherNode: Cross-cycle dependency on other nodes.
+	// - CrossCycleDependsOnOtherNode: cross-cycle dependency on other nodes
 	//
-	// - Normal: Same-cycle dependency.
+	// - Normal: same-cycle dependency
 	//
 	// This parameter is required.
 	//
@@ -862,13 +862,13 @@ type UpdateWorkflowRequestTasksDependencies struct {
 	//
 	// Normal
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The output identifier of the upstream task. This field is returned for same-cycle dependencies with an input configured.
+	// The output identifier of the upstream node. This field is returned when the dependency type is `Normal` and the input content is specified.
 	//
 	// example:
 	//
 	// pre.odps_sql_demo_0
 	UpstreamOutput *string `json:"UpstreamOutput,omitempty" xml:"UpstreamOutput,omitempty"`
-	// The ID of the upstream task. This field is returned for a cross-cycle dependency on another node or a same-cycle dependency with no input configured.
+	// The ID of the upstream node. This field is returned when the dependency type is `CrossCycleDependsOnOtherNode` or `Normal` and the input content is not specified. This field is not returned in other cases.
 	//
 	// example:
 	//
@@ -957,15 +957,15 @@ type UpdateWorkflowRequestTasksInputsVariables struct {
 	//
 	// key1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type. Valid values:
+	// The variable type. Valid values:
 	//
-	// - Constant: Constant.
+	// - Constant: constant
 	//
-	// - PassThrough: Parameter node output.
+	// - PassThrough: parameter node output
 	//
-	// - System: Variable.
+	// - System: variable
 	//
-	// - NodeOutput: Script output.
+	// - NodeOutput: script output
 	//
 	// This parameter is required.
 	//
@@ -1112,15 +1112,15 @@ type UpdateWorkflowRequestTasksOutputsVariables struct {
 	//
 	// key1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type. Valid values:
+	// The variable type. Valid values:
 	//
-	// - Constant: Constant.
+	// - Constant: constant
 	//
-	// - PassThrough: Parameter node output.
+	// - PassThrough: parameter node output
 	//
-	// - System: Variable.
+	// - System: variable
 	//
-	// - NodeOutput: Script output.
+	// - NodeOutput: script output
 	//
 	// This parameter is required.
 	//
@@ -1176,7 +1176,7 @@ func (s *UpdateWorkflowRequestTasksOutputsVariables) Validate() error {
 }
 
 type UpdateWorkflowRequestTasksRuntimeResource struct {
-	// The number of compute units (CUs) consumed by the task execution configuration.
+	// The number of compute units (CUs) consumed during task execution.
 	//
 	// example:
 	//
@@ -1330,13 +1330,13 @@ func (s *UpdateWorkflowRequestTasksTags) Validate() error {
 }
 
 type UpdateWorkflowRequestTasksTrigger struct {
-	// The running mode when the task is triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
+	// The running mode upon triggering. This parameter takes effect only when type is set to Scheduler. Valid values:
 	//
-	// - Pause: Paused.
+	// - Pause: The task is paused.
 	//
-	// - Skip: Dry run.
+	// - Skip: The task performs a dry run.
 	//
-	// - Normal: Normal execution.
+	// - Normal: The task runs normally.
 	//
 	// This parameter is required.
 	//
@@ -1344,11 +1344,11 @@ type UpdateWorkflowRequestTasksTrigger struct {
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The trigger type.
+	// The trigger type. Valid values:
 	//
-	// - Scheduler: Triggered by a scheduling cycle.
+	// - Scheduler: triggered by a scheduling cycle
 	//
-	// - Manual: Triggered manually.
+	// - Manual: manually triggered
 	//
 	// example:
 	//
@@ -1393,23 +1393,23 @@ type UpdateWorkflowRequestTrigger struct {
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The time when the scheduled trigger stops taking effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+	// The end time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The time when the scheduled trigger takes effect. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+	// The start time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
 	//
 	// example:
 	//
 	// 1970-01-01 00:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The trigger type.
+	// The trigger type. Valid values:
 	//
-	// - Scheduler: Triggered by a scheduling cycle.
+	// - Scheduler: triggered by a scheduling cycle
 	//
-	// - Manual: Triggered manually.
+	// - Manual: manually triggered
 	//
 	// This parameter is required.
 	//

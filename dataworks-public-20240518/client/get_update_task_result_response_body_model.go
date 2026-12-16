@@ -16,13 +16,13 @@ type iGetUpdateTaskResultResponseBody interface {
 }
 
 type GetUpdateTaskResultResponseBody struct {
-	// Id of the request
+	// The request ID. You can use this ID to locate the logs for this query.
 	//
 	// example:
 	//
 	// 7C352CB7-CD88-50CF-9D0D-E81BDF020E7F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The node update result.
+	// The task update result.
 	Result *GetUpdateTaskResultResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *GetUpdateTaskResultResponseBody) Validate() error {
 }
 
 type GetUpdateTaskResultResponseBodyResult struct {
-	// The failure message. This field is returned if the update fails.
+	// The reason for the task update failure.
 	//
 	// example:
 	//
@@ -70,11 +70,11 @@ type GetUpdateTaskResultResponseBodyResult struct {
 	FailureMessage *string `json:"FailureMessage,omitempty" xml:"FailureMessage,omitempty"`
 	// The update status. Valid values:
 	//
-	// - Updating: The node is being updated.
+	// - Updating: The update is in progress.
 	//
-	// - Updated: The node is updated.
+	// - Updated: The update succeeded.
 	//
-	// - UpdateFailed: The node failed to be updated.
+	// - UpdateFailed: The update failed.
 	//
 	// example:
 	//

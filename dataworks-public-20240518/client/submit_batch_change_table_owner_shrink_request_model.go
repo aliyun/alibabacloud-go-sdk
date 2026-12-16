@@ -18,13 +18,13 @@ type iSubmitBatchChangeTableOwnerShrinkRequest interface {
 }
 
 type SubmitBatchChangeTableOwnerShrinkRequest struct {
-	// Specifies whether to allow transferring ownership to an owner in a different tenant. Default value: false.
+	// Specifies whether to allow transferring ownership to an owner across tenants. Default value: false.
 	//
 	// example:
 	//
 	// false
 	EnableCrossTenant *bool `json:"EnableCrossTenant,omitempty" xml:"EnableCrossTenant,omitempty"`
-	// The target owner after the transfer. Use the Alibaba Cloud UID.
+	// The target owner after the transfer, specified by an Alibaba Cloud UID.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type SubmitBatchChangeTableOwnerShrinkRequest struct {
 	//
 	// 2xxxxx8146415628
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The list of MaxCompute table metadata entity IDs to transfer. A maximum of 100 tables are allowed per request. Duplicate values are not allowed.
+	// The list of MaxCompute table metadata entity IDs to be transferred. A maximum of 100 tables can be specified per request, and duplicates are not allowed.
 	//
 	// This parameter is required.
 	TableMetaEntityIdsShrink *string `json:"TableMetaEntityIds,omitempty" xml:"TableMetaEntityIds,omitempty"`

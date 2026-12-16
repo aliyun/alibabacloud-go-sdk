@@ -16,7 +16,7 @@ type iSuccessInfoValue interface {
 }
 
 type SuccessInfoValue struct {
-	// Indicates whether the operation is successful.
+	// Indicates whether the operation was successful.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type CreateDataQualityAlertRuleShrinkRequest struct {
 	//
 	// example:
 	//
-	// results.any { r -> r.status == \\"fail\\" && r.rule.severity == \\"High\\" }
+	// results.any { r -> r.status == \"fail\" && r.rule.severity == \"High\" }
 	Condition *string `json:"Condition,omitempty" xml:"Condition,omitempty"`
 	// The list of alert channels.
 	//
@@ -40,7 +40,7 @@ type CreateDataQualityAlertRuleShrinkRequest struct {
 	//
 	// 10001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The target of the data quality monitoring alert rule.
+	// The monitoring target for the data quality alert rule.
 	//
 	// This parameter is required.
 	TargetShrink *string `json:"Target,omitempty" xml:"Target,omitempty"`

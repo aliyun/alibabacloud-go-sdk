@@ -26,7 +26,7 @@ type RevokeKnowledgeBaseRetrievalRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The DataWorks user ID of the target user. This is neither the RAM UID nor the caller identity.
+	// The DataWorks user ID of the target user. This is not the RAM UID or the identity of the caller.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type RevokeKnowledgeBaseRetrievalRequest struct {
 	//
 	// 1000000000000000
 	PrincipalId *string `json:"PrincipalId,omitempty" xml:"PrincipalId,omitempty"`
-	// The type of the principal that receives the share. This parameter is optional. If omitted, the default value is USER. Only USER is supported in the initial phase.
+	// The type of principal receiving the share. This field is optional and defaults to `USER`, the only supported value in the initial release.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iListKnowledgeBaseBuildTasksRequest interface {
 }
 
 type ListKnowledgeBaseBuildTasksRequest struct {
-	// The ID of the target knowledge base.
+	// The target knowledge base.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type ListKnowledgeBaseBuildTasksRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination cursor.
+	// The pagination token.
 	//
 	// example:
 	//

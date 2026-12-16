@@ -18,7 +18,7 @@ type iListDeploymentPackagesResponseBody interface {
 type ListDeploymentPackagesResponseBody struct {
 	// The list of deployment packages that meet the query conditions.
 	Data *ListDeploymentPackagesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ListDeploymentPackagesResponseBody) Validate() error {
 }
 
 type ListDeploymentPackagesResponseBodyData struct {
-	// The list of deployment packages.
+	// The list of returned deployment packages.
 	Deployments []*ListDeploymentPackagesResponseBodyDataDeployments `json:"Deployments,omitempty" xml:"Deployments,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -154,7 +154,7 @@ type ListDeploymentPackagesResponseBodyDataDeployments struct {
 	//
 	// 2003****
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The error message recorded when the deployment package fails to be executed.
+	// The error message that is recorded when the deployment package fails to be executed.
 	//
 	// example:
 	//
@@ -172,7 +172,7 @@ type ListDeploymentPackagesResponseBodyDataDeployments struct {
 	//
 	// 2003****
 	Executor *string `json:"Executor,omitempty" xml:"Executor,omitempty"`
-	// The ID of the deployment package. You can use this ID to call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation to obtain the details of the deployment package.
+	// The ID of the deployment package. You can call the [GetDeployment](https://help.aliyun.com/document_detail/173950.html) operation based on this ID to obtain the details of the deployment package.
 	//
 	// example:
 	//
@@ -188,9 +188,9 @@ type ListDeploymentPackagesResponseBodyDataDeployments struct {
 	//
 	// - 0: The deployment package is ready.
 	//
-	// - 1: The deployment package is published.
+	// - 1: The deployment package is deployed.
 	//
-	// - 2: The deployment package failed to be published.
+	// - 2: The deployment package failed to be deployed.
 	//
 	// - 6: The deployment package is rejected.
 	//

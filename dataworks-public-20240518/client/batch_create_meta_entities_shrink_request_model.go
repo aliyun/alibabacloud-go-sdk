@@ -14,13 +14,13 @@ type iBatchCreateMetaEntitiesShrinkRequest interface {
 }
 
 type BatchCreateMetaEntitiesShrinkRequest struct {
-	// The list of entities. A maximum of five entities are supported. All entities in the same batch must have the same entityType.
+	// The list of entities. You can specify up to 5 entities. All entities in the same batch must have the same entityType.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// []
+	// [{"EntityType":"custom_entity-customer_api","Name":"api_001"}]
 	EntitiesShrink *string `json:"Entities,omitempty" xml:"Entities,omitempty"`
 }
 

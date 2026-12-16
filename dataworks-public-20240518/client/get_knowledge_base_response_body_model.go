@@ -22,7 +22,7 @@ type iGetKnowledgeBaseResponseBody interface {
 }
 
 type GetKnowledgeBaseResponseBody struct {
-	// The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+	// The business error code. This field may be omitted when the request is successful. If the request fails, the common error response protocol is followed.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetKnowledgeBaseResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The public configuration information of the target knowledge base.
 	Data *GetKnowledgeBaseResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+	// The readable description of the business error. This field may be omitted when the request is successful. When troubleshooting a failure, provide the RequestId as well.
 	//
 	// example:
 	//
@@ -109,7 +109,7 @@ func (s *GetKnowledgeBaseResponseBody) Validate() error {
 }
 
 type GetKnowledgeBaseResponseBodyData struct {
-	// The read-only access role of the current caller for the knowledge base. Valid values: OWNER (owner), ADMIN (administrator), and VIEWER (viewer).
+	// The read-only access role of the current caller for the knowledge base. Valid values: OWNER for owner, ADMIN for administrator, and VIEWER for viewer.
 	//
 	// example:
 	//
@@ -121,7 +121,7 @@ type GetKnowledgeBaseResponseBodyData struct {
 	//
 	// 1794369600000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the knowledge base. This field can be empty if it is not set.
+	// The description of the knowledge base. This field can be empty if no description is set.
 	//
 	// example:
 	//
@@ -151,13 +151,13 @@ type GetKnowledgeBaseResponseBodyData struct {
 	//
 	// 1000000000000000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The public status of the knowledge base. This list returns only normal and visible knowledge bases. The value is ACTIVE.
+	// The public status of the knowledge base. Only normally visible knowledge bases are returned, and the value is ACTIVE.
 	//
 	// example:
 	//
 	// ACTIVE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the knowledge base. Valid values: PERSONAL (personal knowledge base) and ENTERPRISE (enterprise knowledge base).
+	// The type of the knowledge base. Valid values: PERSONAL for a personal knowledge base and ENTERPRISE for an enterprise knowledge base.
 	//
 	// example:
 	//

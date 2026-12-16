@@ -22,7 +22,7 @@ type ExecuteAdhocWorkflowInstanceResponseBody struct {
   // 
   // 22C97E95-F023-56B5-8852-B1A77A17XXXX
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // The workflow instance ID.
+  // The ID of the temporary workflow instance created by this execution. You can pass this ID to [GetWorkflowInstance](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetWorkflowInstance) to query the instance details.
   // 
   // example:
   // 

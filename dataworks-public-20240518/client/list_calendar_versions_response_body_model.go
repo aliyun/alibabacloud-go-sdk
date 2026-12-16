@@ -62,7 +62,7 @@ func (s *ListCalendarVersionsResponseBody) Validate() error {
 }
 
 type ListCalendarVersionsResponseBodyPagingInfo struct {
-	// The complete list of historical versions of the scheduling calendar, sorted in descending order by version number.
+	// The scheduling calendar configurations returned by page in descending order of version numbers. The version list includes the current version.
 	CalendarVersions []*ListCalendarVersionsResponseBodyPagingInfoCalendarVersions `json:"CalendarVersions,omitempty" xml:"CalendarVersions,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -76,7 +76,7 @@ type ListCalendarVersionsResponseBodyPagingInfo struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries.
+	// The total number of versions for the scheduling calendar.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ func (s *ListCalendarVersionsResponseBodyPagingInfo) Validate() error {
 }
 
 type ListCalendarVersionsResponseBodyPagingInfoCalendarVersions struct {
-	// Specifies whether the calendar applies to all workspaces.
+	// Specifies whether the scheduling calendar applies to all workspaces.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type ListCalendarVersionsResponseBodyPagingInfoCalendarVersions struct {
 	//
 	// Weekday scheduling calendar
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+	// The end date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
 	//
 	// example:
 	//
@@ -220,11 +220,11 @@ type ListCalendarVersionsResponseBodyPagingInfoCalendarVersions struct {
 	//
 	// 123456789
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The list of applicable workspace IDs. An empty array is returned if AllProjects is set to true.
+	// The IDs of the applicable workspaces. An empty array is returned if AllProjects is set to true.
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The date scheduling policy.
 	SchedulePolicy *ListCalendarVersionsResponseBodyPagingInfoCalendarVersionsSchedulePolicy `json:"SchedulePolicy,omitempty" xml:"SchedulePolicy,omitempty" type:"Struct"`
-	// The start date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+	// The start date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
 	//
 	// example:
 	//

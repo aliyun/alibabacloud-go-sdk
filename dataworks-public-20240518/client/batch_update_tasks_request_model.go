@@ -16,13 +16,13 @@ type iBatchUpdateTasksRequest interface {
 }
 
 type BatchUpdateTasksRequest struct {
-	// The remarks.
+	// The comment.
 	//
 	// example:
 	//
 	// this is a comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The list of tasks.
+	// The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
 	Tasks []*BatchUpdateTasksRequestTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
 }
 
@@ -68,23 +68,23 @@ func (s *BatchUpdateTasksRequest) Validate() error {
 type BatchUpdateTasksRequestTasks struct {
 	// The associated data source information.
 	DataSource *BatchUpdateTasksRequestTasksDataSource `json:"DataSource,omitempty" xml:"DataSource,omitempty" type:"Struct"`
-	// The description of the task.
+	// The description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The project environment. Valid values:
+	// The workspace environment. Valid values:
 	//
-	// - Prod: Production.
+	// - `Prod`: production
 	//
-	// - Dev: Development.
+	// - `Dev`: development
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The ID of the task.
+	// The ID of the node to update. You can obtain the ID from the `PagingInfo.Tasks[].Id` parameter returned by the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
 	//
 	// This parameter is required.
 	//
@@ -92,53 +92,53 @@ type BatchUpdateTasksRequestTasks struct {
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the task.
+	// The name.
 	//
 	// example:
 	//
 	// SQL node
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The account ID of the task owner.
+	// The account ID of the node owner.
 	//
 	// example:
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The retry time interval, in seconds.
+	// The retry interval, in seconds.
 	//
 	// example:
 	//
 	// 60
 	RerunInterval *int32 `json:"RerunInterval,omitempty" xml:"RerunInterval,omitempty"`
-	// Specifies whether the task can be rerun. Valid values:
+	// The configuration that specifies whether a node can be rerun. Valid values:
 	//
-	// - AllDenied: The task cannot be rerun after either success or failure.
+	// - AllDenied: The node cannot be rerun regardless of success or failure.
 	//
-	// - FailureAllowed: The task can be rerun only after failure.
+	// - FailureAllowed: The node can be rerun only if it fails.
 	//
-	// - AllAllowed: The task can be rerun after either success or failure.
+	// - AllAllowed: The node can be rerun regardless of success or failure.
 	//
 	// example:
 	//
 	// AllAllowed
 	RerunMode *string `json:"RerunMode,omitempty" xml:"RerunMode,omitempty"`
-	// The number of retries. This parameter takes effect only when the task is configured to allow reruns.
+	// The number of retries. This parameter takes effect only when the node is configured to be rerunnable.
 	//
 	// example:
 	//
 	// 3
 	RerunTimes *int32 `json:"RerunTimes,omitempty" xml:"RerunTimes,omitempty"`
-	// The runtime environment configurations, such as the resource group information.
+	// The runtime environment configuration, such as the resource group information.
 	RuntimeResource *BatchUpdateTasksRequestTasksRuntimeResource `json:"RuntimeResource,omitempty" xml:"RuntimeResource,omitempty" type:"Struct"`
-	// The list of task tags.
+	// The list of node tags.
 	Tags []*BatchUpdateTasksRequestTasksTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The timeout period for task execution, in seconds. The value must be greater than 3600.
+	// The timeout period for node execution, in seconds. The scheduling system uses this configuration in whole hours. The specified number of seconds is rounded down to the nearest hour.
 	//
 	// example:
 	//
 	// 3600
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The task trigger type.
+	// The trigger mode of the node.
 	Trigger *BatchUpdateTasksRequestTasksTrigger `json:"Trigger,omitempty" xml:"Trigger,omitempty" type:"Struct"`
 }
 
@@ -326,19 +326,19 @@ func (s *BatchUpdateTasksRequestTasksDataSource) Validate() error {
 }
 
 type BatchUpdateTasksRequestTasksRuntimeResource struct {
-	// The number of compute units (CUs) consumed by the task run configuration.
+	// The CU consumption configured for node execution.
 	//
 	// example:
 	//
 	// 0.25
 	Cu *string `json:"Cu,omitempty" xml:"Cu,omitempty"`
-	// The ID of the image configured for task execution.
+	// The ID of the image configured for node execution.
 	//
 	// example:
 	//
 	// i-xxxxxx
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The identifier of the scheduling resource group configured for task execution.
+	// The identifier of the scheduling resource group configured for node execution.
 	//
 	// example:
 	//
@@ -439,25 +439,25 @@ type BatchUpdateTasksRequestTasksTrigger struct {
 	//
 	// 00 00 00 	- 	- ?
 	Cron *string `json:"Cron,omitempty" xml:"Cron,omitempty"`
-	// The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+	// The expiration time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
 	//
 	// example:
 	//
 	// 9999-01-01 00:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The run mode when the task is triggered. This parameter takes effect only when Type is set to Scheduler. Valid values:
+	// The execution mode when triggered. This parameter takes effect only when type is set to Scheduler. Valid values:
 	//
-	// - Pause: Paused.
+	// - Pause: Pauses the task.
 	//
-	// - Skip: Dry run.
+	// - Skip: Performs a dry run.
 	//
-	// - Normal: Normal execution.
+	// - Normal: Runs the task normally.
 	//
 	// example:
 	//
 	// Normal
 	Recurrence *string `json:"Recurrence,omitempty" xml:"Recurrence,omitempty"`
-	// The start time for periodic triggers. This parameter takes effect only when Type is set to Scheduler. Format: `yyyy-mm-dd hh:mm:ss`.
+	// The effective time of the periodic trigger. This parameter takes effect only when Type is set to Scheduler. The format is `yyyy-mm-dd hh:mm:ss`.
 	//
 	// example:
 	//
@@ -465,9 +465,9 @@ type BatchUpdateTasksRequestTasksTrigger struct {
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// The trigger type. Valid values:
 	//
-	// - Scheduler: Triggered by a scheduling cycle.
+	// - `Scheduler`: triggered by a scheduling cycle
 	//
-	// - Manual: Manually triggered.
+	// - `Manual`: triggered manually
 	//
 	// example:
 	//

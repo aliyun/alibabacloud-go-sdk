@@ -62,7 +62,7 @@ func (s *GetCalendarResponseBody) Validate() error {
 }
 
 type GetCalendarResponseBodyCalendar struct {
-	// Specifies whether the calendar applies to all workspaces.
+	// Indicates whether the calendar applies to all workspaces.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type GetCalendarResponseBodyCalendar struct {
 	//
 	// Weekday scheduling calendar
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+	// The end date of the validity period of the calendar, in the `yyyy-MM-dd` format. This parameter is returned only for strongly constrained calendars.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type GetCalendarResponseBodyCalendar struct {
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The date scheduling policy.
 	SchedulePolicy *GetCalendarResponseBodyCalendarSchedulePolicy `json:"SchedulePolicy,omitempty" xml:"SchedulePolicy,omitempty" type:"Struct"`
-	// The start date of the calendar validity period, in the `yyyy-mm-dd` format. This parameter is returned only for strongly constrained calendars.
+	// The start date of the validity period of the calendar, in the `yyyy-MM-dd` format. This parameter is returned only for strongly constrained calendars.
 	//
 	// example:
 	//
@@ -323,7 +323,7 @@ func (s *GetCalendarResponseBodyCalendar) Validate() error {
 type GetCalendarResponseBodyCalendarSchedulePolicy struct {
 	// The list of normal scheduling dates.
 	NormalDates []*string `json:"NormalDates,omitempty" xml:"NormalDates,omitempty" type:"Repeated"`
-	// The list of non-scheduling dates. Tasks perform dry runs on these dates.
+	// The list of non-scheduling dates. Nodes perform dry runs on these dates.
 	SkipDates []*string `json:"SkipDates,omitempty" xml:"SkipDates,omitempty" type:"Repeated"`
 }
 

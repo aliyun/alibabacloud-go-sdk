@@ -18,13 +18,13 @@ type iUpdateAgentSessionTitleRequest interface {
 }
 
 type UpdateAgentSessionTitleRequest struct {
-	// The JSON-RPC correlation ID for the current request. It is specified by the caller and used to correlate the request and response.
+	// The JSON-RPC correlation ID for the current request. This ID is specified by the caller and used to associate the request with the response.
 	//
 	// example:
 	//
 	// updateagentsessiontitle-rpc-001
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The JSON-RPC protocol version. Set the value to 2.0.
+	// The JSON-RPC protocol version. Valid value: 2.0.
 	//
 	// example:
 	//
@@ -87,7 +87,7 @@ type UpdateAgentSessionTitleRequestParams struct {
 	//
 	// 123e4567-e89b-42d3-a456-426614174000
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The new title. The length must be 1 to 512 characters after leading and trailing whitespaces are removed.
+	// The new title. The length must be 1 to 512 characters after leading and trailing whitespace is removed.
 	//
 	// This parameter is required.
 	//

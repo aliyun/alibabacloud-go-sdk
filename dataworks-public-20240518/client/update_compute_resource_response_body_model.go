@@ -22,7 +22,7 @@ type UpdateComputeResourceResponseBody struct {
 	//
 	// 7C352CB7-CD88-50CF-9D0D-E81BDF02XXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Specifies whether the compute resource is updated:
+	// Indicates whether the compute resource was updated:
 	//
 	// - true: Yes.
 	//

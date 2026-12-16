@@ -22,7 +22,7 @@ type RollbackParameterResponseBody struct {
 	//
 	// 6A6CBE87-9F91-1323-B680-E7A7065XXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the rollback was successful. After a successful rollback, the restored configuration is saved as a new version.
 	//
 	// example:
 	//

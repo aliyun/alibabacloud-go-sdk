@@ -115,7 +115,7 @@ type AddKnowledgeBaseAdministratorResponseBodyData struct {
 	//
 	// 1790200400000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The display name of the user. This parameter is optional and is not used as an identity basis.
+	// The display name of the user. This field is optional and is not used to identify the user.
 	//
 	// example:
 	//

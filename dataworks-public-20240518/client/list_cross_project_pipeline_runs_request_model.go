@@ -34,13 +34,13 @@ type iListCrossProjectPipelineRunsRequest interface {
 }
 
 type ListCrossProjectPipelineRunsRequest struct {
-	// The start of the creation time range. This value is a UNIX timestamp in milliseconds.
+	// The start time of creation. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1788739200000
 	CreateTimeFrom *int64 `json:"CreateTimeFrom,omitempty" xml:"CreateTimeFrom,omitempty"`
-	// The end of the creation time range. This value is a UNIX timestamp in milliseconds.
+	// The end time of creation. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type ListCrossProjectPipelineRunsRequest struct {
 	//
 	// creator
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The cross-workspace publish environment ID.
+	// The cross-workspace publishing environment ID.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ type ListCrossProjectPipelineRunsRequest struct {
 	//
 	// executor
 	Executor *string `json:"Executor,omitempty" xml:"Executor,omitempty"`
-	// The publish object ID.
+	// The publishing object ID.
 	//
 	// example:
 	//
 	// 1
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The publish object type.
+	// The publishing object type.
 	//
 	// example:
 	//
@@ -82,13 +82,13 @@ type ListCrossProjectPipelineRunsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The workspace ID.
+	// The project workspace ID.
 	//
 	// This parameter is required.
 	//
@@ -96,19 +96,7 @@ type ListCrossProjectPipelineRunsRequest struct {
 	//
 	// 10
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The publish flow status. Valid values:
-	//
-	// - Building: Building.
-	//
-	// - Ready: Ready and waiting for execution.
-	//
-	// - Running: Running.
-	//
-	// - Termination: Terminated.
-	//
-	// - Success: Succeeded.
-	//
-	// - Fail: Failed.
+	// The publishing flow status.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iCreateKnowledgeObjectShrinkRequest interface {
 }
 
 type CreateKnowledgeObjectShrinkRequest struct {
-	// The idempotency token for the creation request. Keep the original request unchanged when retrying.
+	// The client token for idempotent creation. Send the same request when retrying.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateKnowledgeObjectShrinkRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Only Content.Document is supported. It includes Text and ContentFormat (MARKDOWN or TEXT).
 	ContentShrink *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The document description.
+	// The description of the document.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type CreateKnowledgeObjectShrinkRequest struct {
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The document name. Existing objects are not overwritten based on the name.
+	// The name of the document. Existing objects are not overwritten based on the name.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type CreateKnowledgeObjectShrinkRequest struct {
 	//
 	// DOCUMENT
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The ID of the completed PUT upload session for this knowledge base. This parameter is mutually exclusive with Content.
+	// The ID of the completed PUT upload session for the current knowledge base. This parameter is mutually exclusive with Content.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iListServerIdeInstancesResponseBody interface {
 }
 
 type ListServerIdeInstancesResponseBody struct {
-	// The maximum number of entries used for this response.
+	// The maximum number of entries returned in the current response.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type ListServerIdeInstancesResponseBody struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The pagination information.
 	PagingInfo *ListServerIdeInstancesResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ type ListServerIdeInstancesResponseBodyPagingInfo struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of entries that meet the query conditions.
+	// The total number of entries that meet the conditions.
 	//
 	// example:
 	//
@@ -234,7 +234,7 @@ type ListServerIdeInstancesResponseBodyPagingInfoInstances struct {
 	//
 	// 20933221576142****
 	OwnerId *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the DataWorks workspace.
+	// The DataWorks workspace ID.
 	//
 	// example:
 	//
@@ -468,7 +468,7 @@ func (s *ListServerIdeInstancesResponseBodyPagingInfoInstances) Validate() error
 }
 
 type ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfig struct {
-	// The environment variable key for the role.
+	// The key of the environment variable role.
 	//
 	// example:
 	//
@@ -476,7 +476,7 @@ type ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfig struc
 	AliyunEnvRoleKey *string `json:"AliyunEnvRoleKey,omitempty" xml:"AliyunEnvRoleKey,omitempty"`
 	// The list of credential configurations.
 	Configs []*ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigs `json:"Configs,omitempty" xml:"Configs,omitempty" type:"Repeated"`
-	// Specifies whether credential injection is enabled.
+	// Specifies whether to enable credential injection.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
 }
 
@@ -537,7 +537,7 @@ type ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfig
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The list of roles in the credential configuration.
 	Roles []*ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigsRoles `json:"Roles,omitempty" xml:"Roles,omitempty" type:"Repeated"`
-	// The type of the credential configuration. Valid values:
+	// The credential configuration type. Valid values:
 	//
 	// - Role: single role assumption
 	//
@@ -693,7 +693,7 @@ func (s *ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigCo
 }
 
 type ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigConfigsRolesUserInfo struct {
-	// The temporary access key ID used for credential injection.
+	// The temporary AccessKey ID used for credential injection.
 	//
 	// example:
 	//
@@ -774,13 +774,13 @@ func (s *ListServerIdeInstancesResponseBodyPagingInfoInstancesCredentialConfigCo
 }
 
 type ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets struct {
-	// The custom mount properties of the dataset. The content is passed as mount options.
+	// The custom mount attributes of the dataset. The content is passed as mount options.
 	//
 	// example:
 	//
 	// {"fs.oss.download.thread.concurrency":"10"}
 	ExtOptions *string `json:"ExtOptions,omitempty" xml:"ExtOptions,omitempty"`
-	// The identifier of the dataset.
+	// The dataset identifier.
 	//
 	// example:
 	//
@@ -792,7 +792,7 @@ type ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets struct {
 	//
 	// /mnt/data
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// Specifies whether the dataset is mounted in read-only mode.
+	// Specifies whether to mount the dataset in read-only mode.
 	ReadOnly *bool `json:"ReadOnly,omitempty" xml:"ReadOnly,omitempty"`
 	// The URI of the storage service directory used for direct mounting.
 	//
@@ -800,7 +800,7 @@ type ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets struct {
 	//
 	// oss://example-bucket/data/
 	Uri *string `json:"Uri,omitempty" xml:"Uri,omitempty"`
-	// The version number of the dataset.
+	// The dataset version number.
 	//
 	// example:
 	//
@@ -877,19 +877,19 @@ func (s *ListServerIdeInstancesResponseBodyPagingInfoInstancesDatasets) Validate
 type ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpc struct {
 	// The list of port forwarding configurations.
 	ForwardInfos []*ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForwardInfos `json:"ForwardInfos,omitempty" xml:"ForwardInfos,omitempty" type:"Repeated"`
-	// The ID of the security group.
+	// The security group ID.
 	//
 	// example:
 	//
 	// sg-bp1****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//
 	// vsw-bp1****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of the VPC.
+	// The VPC ID.
 	//
 	// example:
 	//
@@ -969,7 +969,7 @@ type ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForwardInfos st
 	//
 	// eip-bp1****
 	EipAllocationId *string `json:"EipAllocationId,omitempty" xml:"EipAllocationId,omitempty"`
-	// Specifies whether the port forwarding configuration is enabled.
+	// Specifies whether to enable the port forwarding configuration.
 	Enable *bool `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	// The mapped public port.
 	//
@@ -989,7 +989,7 @@ type ListServerIdeInstancesResponseBodyPagingInfoInstancesUserVpcForwardInfos st
 	//
 	// ssh
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the NAT gateway.
+	// The NAT gateway ID.
 	//
 	// example:
 	//

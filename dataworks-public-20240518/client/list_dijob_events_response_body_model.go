@@ -18,11 +18,11 @@ type iListDIJobEventsResponseBody interface {
 type ListDIJobEventsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListDIJobEventsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can locate logs and troubleshoot issues based on the ID.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
-	// 645F6D68-9C29-5961-80B1-BDD4B794C22D
+	// 645F6D68-9C29-5961-80B1-BDD4****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
@@ -62,9 +62,9 @@ func (s *ListDIJobEventsResponseBody) Validate() error {
 }
 
 type ListDIJobEventsResponseBodyPagingInfo struct {
-	// The events returned. The value of this parameter is an array.
+	// The array of events.
 	DIJobEvent []*ListDIJobEventsResponseBodyPagingInfoDIJobEvent `json:"DIJobEvent,omitempty" xml:"DIJobEvent,omitempty" type:"Repeated"`
-	// The page number.
+	// The page number of the returned data.
 	//
 	// example:
 	//
@@ -148,23 +148,23 @@ type ListDIJobEventsResponseBodyPagingInfoDIJobEvent struct {
 	//
 	// Ignore
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The alert notification method. Valid values: Phone, Mail, Sms, Ding, and Webhook.
+	// The notification method of the alert. Valid values: Phone, Mail, Sms, Ding, and Webhook.
 	//
 	// example:
 	//
 	// Phone
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The time when the event was created.
+	// The creation time. The value is a 10-digit UNIX timestamp, such as `1663573162`.
 	//
 	// example:
 	//
 	// 1663573162
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The alert details.
+	// The details of the alert.
 	//
 	// example:
 	//
-	// Data Integration synchronization task exception: Level: WARNING, DataWorks project name:*	- [Region: cn-shanghai], Task name:, Alert rule: business latency, aggregator:avg [] for 5 minutes, service maybe abnormal
+	// Data integration synchronization task exception: Level: WARNING, DataWorks workspace name:*	- [Region: cn-shanghai], Task name:**, Alert rule: Business latency, aggregator:avg [**] for 5 minutes, service maybe abnormal
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
 	// The DDL statement of the destination table.
 	//
@@ -178,7 +178,7 @@ type ListDIJobEventsResponseBodyPagingInfoDIJobEvent struct {
 	//
 	// table2
 	DstTable *string `json:"DstTable,omitempty" xml:"DstTable,omitempty"`
-	// The error logs for failovers.
+	// The error log of the failover.
 	//
 	// example:
 	//
@@ -188,13 +188,13 @@ type ListDIJobEventsResponseBodyPagingInfoDIJobEvent struct {
 	//
 	// 2024-05-29 15:11:33,248 [flink-akka.*.*-dispatcher-17] INFO
 	FailoverMessage *string `json:"FailoverMessage,omitempty" xml:"FailoverMessage,omitempty"`
-	// The event ID.
+	// The unique ID of the event.
 	//
 	// example:
 	//
 	// 1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The severity level of the alert. Valid values: Warning and Critical.
+	// The severity of the alert. Valid values: Warning and Critical.
 	//
 	// example:
 	//
@@ -212,26 +212,23 @@ type ListDIJobEventsResponseBodyPagingInfoDIJobEvent struct {
 	//
 	// table1
 	SrcTable *string `json:"SrcTable,omitempty" xml:"SrcTable,omitempty"`
-	// The sending status of an alert notification. Valid values: Success, Fail, and Silence.
+	// The sending status of the alert. Valid values: Success, Fail, and Silence.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the alert event.
+	// The alert event type. Valid values:
 	//
+	// - Heartbeat: Task heartbeat alert.
 	//
+	// - Delay: Task latency alert.
 	//
-	//
-	// - Heartbeat: task heartbeat alert.
-	//
-	// - Delay: task latency alert.
-	//
-	// - FailoverCount: failover count alert.
+	// - FailoverCount: Failover count alert.
 	//
 	// - DdlReport: DDL notification.
 	//
-	// - ResourceUtilization: resource group utilization.
+	// - ResourceUtilization: Resource group utilization.
 	//
 	// example:
 	//

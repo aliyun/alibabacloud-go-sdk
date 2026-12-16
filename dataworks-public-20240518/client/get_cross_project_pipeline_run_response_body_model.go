@@ -22,9 +22,9 @@ type GetCrossProjectPipelineRunResponseBody struct {
 	//
 	// example:
 	//
-	// {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Deploy objects already deployed in the source project to the target project","Creator":"creator","CreateTime":1788739200000}
+	// {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PipelineRunId":"fcfd4160-e2ff-4603-9719-09128fe733df","DeploymentEnvironmentId":101,"ObjectId":"1","ObjectType":"ODPS_SQL","ObjectName":"object-1","ObjectVersion":"7","ChangeType":"ADD","Status":"Ready","Description":"Deploy published objects from the source workspace to the destination workspace","Creator":"creator","CreateTime":1788739200000}
 	Data *GetCrossProjectPipelineRunResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID, which is used to locate and troubleshoot the current API call.
+	// The request ID, which is used to locate and troubleshoot the API call.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type GetCrossProjectPipelineRunResponseBodyData struct {
 	//
 	// operator
 	Abolisher *string `json:"Abolisher,omitempty" xml:"Abolisher,omitempty"`
-	// The change type.
+	// The type of the change.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ type GetCrossProjectPipelineRunResponseBodyData struct {
 	//
 	// creator
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The cross-workspace deployment environment ID.
+	// The ID of the cross-workspace deployment environment.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type GetCrossProjectPipelineRunResponseBodyData struct {
 	//
 	// example:
 	//
-	// Deploy objects already deployed in the source project to the target project
+	// Deploy published objects from the source workspace to the destination workspace
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The error code.
 	//
@@ -155,13 +155,13 @@ type GetCrossProjectPipelineRunResponseBodyData struct {
 	//
 	// 1788739320000
 	FinishTime *int64 `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The ID of the deployment object.
+	// The ID of the deployed object.
 	//
 	// example:
 	//
 	// 1
 	ObjectId *string `json:"ObjectId,omitempty" xml:"ObjectId,omitempty"`
-	// The name of the deployment object.
+	// The name of the deployed object.
 	//
 	// example:
 	//
@@ -173,7 +173,7 @@ type GetCrossProjectPipelineRunResponseBodyData struct {
 	//
 	// ODPS_SQL
 	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The version of the deployment object.
+	// The version of the deployed object.
 	//
 	// example:
 	//

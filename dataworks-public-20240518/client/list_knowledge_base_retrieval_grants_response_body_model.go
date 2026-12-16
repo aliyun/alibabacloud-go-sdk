@@ -30,7 +30,7 @@ type ListKnowledgeBaseRetrievalGrantsResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The business data returned when the request is successful.
 	Data *ListKnowledgeBaseRetrievalGrantsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message returned when the request fails.
+	// The security error message returned when the request fails.
 	//
 	// example:
 	//
@@ -109,15 +109,15 @@ func (s *ListKnowledgeBaseRetrievalGrantsResponseBody) Validate() error {
 }
 
 type ListKnowledgeBaseRetrievalGrantsResponseBodyData struct {
-	// The user grants on the current page.
+	// The retrieval grants for users on the current page.
 	KnowledgeBaseRetrievalGrants []*ListKnowledgeBaseRetrievalGrantsResponseBodyDataKnowledgeBaseRetrievalGrants `json:"KnowledgeBaseRetrievalGrants,omitempty" xml:"KnowledgeBaseRetrievalGrants,omitempty" type:"Repeated"`
-	// The maximum number of entries per page used in the current request. If you do not specify this parameter in the request, the value is 20. This value is not the actual number of entries returned on the current page.
+	// The maximum number of entries per page used in the current request. If the input parameter is not specified, the value is 20. This value is not the actual number of entries returned on the current page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The cursor for the next page. If no subsequent pages exist, null is returned.
+	// The pagination token for the next page. If no more pages are available, null is returned.
 	//
 	// example:
 	//
@@ -174,19 +174,19 @@ func (s *ListKnowledgeBaseRetrievalGrantsResponseBodyData) Validate() error {
 }
 
 type ListKnowledgeBaseRetrievalGrantsResponseBodyDataKnowledgeBaseRetrievalGrants struct {
-	// The knowledge base ID.
+	// The ID of the knowledge base.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The DataWorks user ID of the principal that receives the share. When a principal is added, the system verifies whether the user is a member of the same tenant.
+	// The DataWorks user ID of the share recipient. When a grant is added, DataWorks verifies that the recipient belongs to the same tenant.
 	//
 	// example:
 	//
 	// 1000000000000000
 	PrincipalId *string `json:"PrincipalId,omitempty" xml:"PrincipalId,omitempty"`
-	// The type of principal that receives the share. Default value: USER. Only USER is supported in the initial release.
+	// The object type to accept the share. Default value: USER. Only USER is allowed in the initial phase.
 	//
 	// example:
 	//

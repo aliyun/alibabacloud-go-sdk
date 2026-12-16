@@ -16,7 +16,7 @@ type iCreateDataQualityScanResponseBody interface {
 }
 
 type CreateDataQualityScanResponseBody struct {
-	// The ID of the created data source sharing rule, which is the unique identifier of the data source sharing rule.
+	// The ID of the created data quality monitor.
 	//
 	// example:
 	//

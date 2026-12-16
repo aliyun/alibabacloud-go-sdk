@@ -22,7 +22,7 @@ type iListSnapshotsRequest interface {
 }
 
 type ListSnapshotsRequest struct {
-	// The namespace (project space projectId or personal space baseId).
+	// The namespace (project workspace ID).
 	//
 	// This parameter is required.
 	//

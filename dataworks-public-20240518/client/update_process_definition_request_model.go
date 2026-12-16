@@ -344,11 +344,11 @@ func (s *UpdateProcessDefinitionRequestNotificationServices) Validate() error {
 }
 
 type UpdateProcessDefinitionRequestRuleConditions struct {
-	// The conditional expression, such as `((#type==\\"typeValue\\"))` or `((#odpsProject==\\"PX_BEIJING_TEST\\"))`.
+	// The conditional expression, such as `((#type==\"typeValue\"))` or `((#odpsProject==\"PX_BEIJING_TEST\"))`.
 	//
 	// example:
 	//
-	// ((#odpsProject==\\"PX_BEIJING_TEST\\"))
+	// ((#odpsProject==\"PX_BEIJING_TEST\"))
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The stage where the rule takes effect. Valid values:
 	//

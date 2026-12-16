@@ -16,13 +16,13 @@ type iUpdateDataQualityTemplateResponseBody interface {
 }
 
 type UpdateDataQualityTemplateResponseBody struct {
-	// The API request ID, which is generated as a UUID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 0bc14115***159376359
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the rule template is updated successfully.
+	// Indicates whether the rule template was updated successfully.
 	//
 	// example:
 	//

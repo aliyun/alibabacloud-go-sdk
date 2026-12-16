@@ -36,7 +36,7 @@ type UpdateKnowledgeObjectShrinkRequest struct {
 	//
 	// edit-document-text-001
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The typed content update. Object properties are submitted as needed. Arrays are replaced in their entirety when submitted. Unspecified properties are retained.
+	// The updated content in the structure for its type. Specify only the properties you want to update. Providing an array replaces it in full. Omitted properties retain their values.
 	ContentShrink *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The new description. An empty string clears the description. If this parameter is not specified, the original value is retained.
 	//
@@ -44,7 +44,7 @@ type UpdateKnowledgeObjectShrinkRequest struct {
 	//
 	// Actual paid amount
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the body text and optional when modifying metadata.
+	// The expected modification time. This parameter is supported only for DOCUMENT. It is required when modifying the document body and optional when modifying metadata.
 	//
 	// example:
 	//

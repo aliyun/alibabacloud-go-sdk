@@ -14,7 +14,31 @@ type iCreateIdentifyCredentialShrinkRequest interface {
 }
 
 type CreateIdentifyCredentialShrinkRequest struct {
-	// The user identity credential object.
+	// Required when creating an identity credential. You must specify `UserId` (the DataWorks user ID of the target user), `UserType`, and `DataSource`. In `DataSource`, `Type`, `Role`, `UserName`, `Password`, and `InstanceId` are required.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "UserId": "1234567890123456",
+	//
+	//   "UserType": "SubAccount",
+	//
+	//   "DataSource": {
+	//
+	//     "Type": "starrocks",
+	//
+	//     "Role": "RegularUser",
+	//
+	//     "UserName": "example_user",
+	//
+	//     "Password": "Example-Password-123!",
+	//
+	//     "InstanceId": "710000000001"
+	//
+	//   }
+	//
+	// }
 	IdentifyCredentialShrink *string `json:"IdentifyCredential,omitempty" xml:"IdentifyCredential,omitempty"`
 }
 

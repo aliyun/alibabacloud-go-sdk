@@ -22,13 +22,13 @@ type ExecPipelineRunStageResponseBody struct {
   // 
   // AFBB799F-8578-51C5-A766-E922EDB8XXXX
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // Indicates whether the call was successful. Valid values:
+  // Specifies whether the call was successful. Valid values:
   // 
   // - true: The call was successful.
   // 
   // - false: The call failed.
   // 
-  // 	Notice: This value only indicates whether the stage execution was successfully triggered, not the execution result of the deployment stage.
+  // 	Notice: This only indicates whether the stage execution is successfully triggered, not the execution result of the deployment stage.
   // 
   // example:
   // 

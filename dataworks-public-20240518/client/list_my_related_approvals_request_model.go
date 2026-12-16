@@ -32,17 +32,17 @@ type iListMyRelatedApprovalsRequest interface {
 }
 
 type ListMyRelatedApprovalsRequest struct {
-	// Filters by the requested permissions.
+	// Filters by requested permissions.
 	//
-	// Note: The types of permissions that can be requested vary based on the resource level and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
+	// Note: The types of permissions that can be requested for resources at different levels vary and are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).isValidLeaf, accessTypeRestrictions, and authMethodAccessTypes.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	AccessTypes []*string `json:"AccessTypes,omitempty" xml:"AccessTypes,omitempty" type:"Repeated"`
 	// Filters by resource type.
 	//
-	// Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+	// Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ListMyRelatedApprovalsRequest struct {
 	//
 	// MaxCompute
 	DefSchema *string `json:"DefSchema,omitempty" xml:"DefSchema,omitempty"`
-	// The end time of the application. The value is a UNIX timestamp in milliseconds.
+	// The end of the application submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -60,9 +60,9 @@ type ListMyRelatedApprovalsRequest struct {
 	//
 	// Note: The authorization principal types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).authPrincipal.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	Grantee *ListMyRelatedApprovalsRequestGrantee `json:"Grantee,omitempty" xml:"Grantee,omitempty" type:"Struct"`
-	// The pagination cursor.
+	// The pagination token.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type ListMyRelatedApprovalsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// Performs exact or generalized filtering based on resources. The resource description is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	Resource *ListMyRelatedApprovalsRequestResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Struct"`
 	// Filters by least privilege resource type.
 	//
 	// Note: The least privilege resource types are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources[*].isValidLeaf being true.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// This parameter is required.
 	//
@@ -90,7 +90,7 @@ type ListMyRelatedApprovalsRequest struct {
 	//
 	// ["table", "column"]
 	ResourceType []*string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty" type:"Repeated"`
-	// The start time of the application. The value is a UNIX timestamp in milliseconds.
+	// The start of the application submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -98,23 +98,23 @@ type ListMyRelatedApprovalsRequest struct {
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
 	// Filters by approval status. Valid values:
 	//
-	// - WaitApproval: Pending approval.
+	// - WaitApproval: pending approval
 	//
-	// - Confirmed: Pending authorization.
+	// - Confirmed: pending authorization
 	//
-	// - RejectApproval: Rejected.
+	// - RejectApproval: rejected
 	//
-	// - AuthorizeSucceed: Authorized.
+	// - AuthorizeSucceed: authorized
 	//
-	// - AuthorizeFailed: Authorization failed.
+	// - AuthorizeFailed: authorization failed
 	//
-	// - Deleted: Deleted.
+	// - Deleted: deleted
 	//
-	// - Canceled: Withdrawn.
+	// - Canceled: withdrawn
 	//
 	// example:
 	//
-	// WAIT_APPROVAL
+	// ["Deleted"]
 	Statuses []*string `json:"Statuses,omitempty" xml:"Statuses,omitempty" type:"Repeated"`
 }
 
@@ -231,11 +231,11 @@ func (s *ListMyRelatedApprovalsRequest) Validate() error {
 }
 
 type ListMyRelatedApprovalsRequestGrantee struct {
-	// The ID of the authorization principal. The meaning of the ID varies based on the principal type:
+	// The authorization principal ID. The semantics vary based on the principal type:
 	//
 	// - `RamUser`: DataWorks user ID.
 	//
-	// - `RamRole`: DataWorks user ID that starts with "ROLE_".
+	// - `RamRole`: DataWorks user ID starting with "ROLE_".
 	//
 	// - `DataworksTenantMember`: DataWorks user ID.
 	//
@@ -245,13 +245,13 @@ type ListMyRelatedApprovalsRequestGrantee struct {
 	//
 	// - `DataworksProjectMember`: DataWorks user ID.
 	//
-	// - `DlfRole`: DLF Next role name.
+	// - `DlfRole`: DlfNext role name.
 	//
 	// example:
 	//
 	// ROLE_3133343434
 	PrincipalId *string `json:"PrincipalId,omitempty" xml:"PrincipalId,omitempty"`
-	// The type of the authorization principal. Valid values:
+	// The authorization principal type. Valid values:
 	//
 	// - `RamRole`
 	//
@@ -306,9 +306,9 @@ func (s *ListMyRelatedApprovalsRequestGrantee) Validate() error {
 type ListMyRelatedApprovalsRequestResource struct {
 	// The resource type.
 	//
-	// Note: The resource types supported for application are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
+	// Note: The resource types supported by the system are constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).name.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// example:
 	//
@@ -316,7 +316,7 @@ type ListMyRelatedApprovalsRequestResource struct {
 	DefSchema *string `json:"DefSchema,omitempty" xml:"DefSchema,omitempty"`
 	// The resource parsing version is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).version.
 	//
-	// [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// example:
 	//
@@ -326,7 +326,7 @@ type ListMyRelatedApprovalsRequestResource struct {
 	//
 	// Note: The metadata is constrained by [ResourceSchema](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions).resources. A valid resource declaration must include the full-path metadata declaration from level 0 to the validLeaf level.
 	//
-	// Reference: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/zh/dataworks/developer-reference/resourceschema-template-instructions)
+	// Appendix: [ResourceSchema documentation for the international site](https://www.alibabacloud.com/help/en/dataworks/developer-reference/resourceschema-template-instructions)
 	//
 	// example:
 	//

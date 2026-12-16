@@ -16,13 +16,13 @@ type iImportCertificateResponseBody interface {
 }
 
 type ImportCertificateResponseBody struct {
-	// The unique ID of the certificate file.
+	// The ID of the certificate file, which is the unique identifier of the certificate file.
 	//
 	// example:
 	//
 	// 676303114031776
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the request. This ID is used to locate logs and troubleshoot issues.
+	// The ID of the request, which is used to locate logs and troubleshoot issues.
 	//
 	// example:
 	//

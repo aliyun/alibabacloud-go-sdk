@@ -16,9 +16,9 @@ type iGetDIJobResponseBody interface {
 }
 
 type GetDIJobResponseBody struct {
-	// The pagination information.
+	// The configuration details of the synchronization task.
 	PagingInfo *GetDIJobResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ type GetDIJobResponseBodyPagingInfo struct {
 	//
 	// Hologres
 	DestinationDataSourceType *string `json:"DestinationDataSourceType,omitempty" xml:"DestinationDataSourceType,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// 32601
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The task name.
+	// The name of the task.
 	//
 	// example:
 	//
@@ -98,19 +98,21 @@ type GetDIJobResponseBodyPagingInfo struct {
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
 	// The runtime settings.
 	JobSettings *GetDIJobResponseBodyPagingInfoJobSettings `json:"JobSettings,omitempty" xml:"JobSettings,omitempty" type:"Struct"`
-	// The task status. Valid values:
+	// The status of the task.
 	//
-	// - Finished: the task ran successfully and has finished.
+	// Synchronization status. Valid values:
 	//
-	// - Failed: the task failed to run.
+	// - Finished: The task is completed successfully.
 	//
-	// - Running: the task is running.
+	// - Failed: The task failed.
 	//
-	// - Initialized: the task is initialized but not started.
+	// - Running: The task is running.
 	//
-	// - Stopping: the task is being stopped.
+	// - Initialized: The task is initialized but not started.
 	//
-	// - Stop: the task is stopped.
+	// - Stopping: The task is being stopped.
+	//
+	// - Stop: The task is stopped.
 	//
 	// example:
 	//
@@ -118,11 +120,11 @@ type GetDIJobResponseBodyPagingInfo struct {
 	JobStatus *string `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
 	// The task type. Valid values:
 	//
-	// - DatabaseRealtimeMigration: performs stream synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.
+	// - DatabaseRealtimeMigration: real-time synchronization for the entire database. Synchronizes multiple tables from multiple source databases in streaming mode. Supports full data only, incremental data only, or both full and incremental data.
 	//
-	// - DatabaseOfflineMigration: performs batch synchronization for multiple tables across multiple source databases. Supports full data only, incremental data only, or both full and incremental data.
+	// - DatabaseOfflineMigration: batch synchronization for the entire database. Synchronizes multiple tables from multiple source databases in batch mode. Supports full data only, incremental data only, or both full and incremental data.
 	//
-	// - SingleTableRealtimeMigration: performs stream synchronization for a single source table.
+	// - SingleTableRealtimeMigration: real-time synchronization for a single table. Synchronizes a single source table in streaming mode.
 	//
 	// example:
 	//
@@ -130,21 +132,21 @@ type GetDIJobResponseBodyPagingInfo struct {
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
 	// The synchronization type. Valid values:
 	//
-	// - FullAndRealtimeIncremental: full and real-time incremental synchronization (real-time synchronization for the entire database).
+	// - FullAndRealtimeIncremental: full and real-time incremental data synchronization (real-time synchronization for the entire database).
 	//
-	// - RealtimeIncremental: real-time incremental synchronization (real-time synchronization for a single table).
+	// - RealtimeIncremental: real-time incremental data synchronization (real-time synchronization for a single table).
 	//
 	// - Full: full data synchronization (batch synchronization for the entire database).
 	//
-	// - OfflineIncremental: batch incremental synchronization (batch synchronization for the entire database).
+	// - OfflineIncremental: batch incremental data synchronization (batch synchronization for the entire database).
 	//
-	// - FullAndOfflineIncremental: full and batch incremental synchronization (batch synchronization for the entire database).
+	// - FullAndOfflineIncremental: full and batch incremental data synchronization (batch synchronization for the entire database).
 	//
 	// example:
 	//
 	// FullAndRealtimeIncremental
 	MigrationType *string `json:"MigrationType,omitempty" xml:"MigrationType,omitempty"`
-	// The task owner.
+	// The owner of the task.
 	//
 	// example:
 	//
@@ -152,7 +154,7 @@ type GetDIJobResponseBodyPagingInfo struct {
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
 	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace configuration page to obtain the workspace ID.
 	//
-	// This parameter specifies the DataWorks workspace used for this API call.
+	// This parameter specifies the DataWorks workspace for the current API operation.
 	//
 	// example:
 	//
@@ -168,7 +170,7 @@ type GetDIJobResponseBodyPagingInfo struct {
 	//
 	// Mysql
 	SourceDataSourceType *string `json:"SourceDataSourceType,omitempty" xml:"SourceDataSourceType,omitempty"`
-	// The list of synchronization object transformation mappings. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.
+	// The list of transformation mappings for synchronization objects. Each element in the list describes a set of source object selection rules and a list of transformation rules applied to the selected synchronization objects.
 	//
 	// > [
 	//
@@ -244,7 +246,7 @@ type GetDIJobResponseBodyPagingInfo struct {
 	//
 	//     "RuleTargetType":"Schema",
 	//
-	//     "RuleExpression":"{\\"expression\\":\\"${srcDatasoureName}_${srcDatabaseName}\\"}"
+	//     "RuleExpression":"{\"expression\":\"${srcDatasoureName}_${srcDatabaseName}\"}"
 	//
 	//   }
 	//
@@ -496,9 +498,9 @@ func (s *GetDIJobResponseBodyPagingInfoDestinationDataSourceSettings) Validate()
 type GetDIJobResponseBodyPagingInfoJobSettings struct {
 	// The channel-related task settings. You can configure specific channels. Currently, Holo2Holo (synchronization from Hologres to Hologres) and Holo2Kafka (synchronization from Hologres to Kafka) are supported.
 	//
-	// 1. Holo2Kafka
+	//  1. Holo2Kafka
 	//
-	// - Example: {"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}
+	//  - Example: {"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}
 	//
 	// - kafkaClientProperties: the Kafka producer parameters used when writing data to Kafka.
 	//
@@ -506,15 +508,15 @@ type GetDIJobResponseBodyPagingInfoJobSettings struct {
 	//
 	// - writeMode: the format in which data is written to Kafka. Valid values: json and canal.
 	//
-	// 2. Holo2Holo
+	//  2. Holo2Holo
 	//
-	// - Example: {"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}
+	//    - Example: {"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}
 	//
 	// - conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore).
 	//
-	// - writeMode: the method used to write data to Hologres. Valid values: replay and insert.
+	// - writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).
 	//
-	// - dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay, insert, and ignore.
+	// - dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).
 	//
 	// example:
 	//
@@ -620,13 +622,13 @@ func (s *GetDIJobResponseBodyPagingInfoJobSettings) Validate() error {
 }
 
 type GetDIJobResponseBodyPagingInfoJobSettingsColumnDataTypeSettings struct {
-	// The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.
+	// The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.
 	//
 	// example:
 	//
 	// text
 	DestinationDataType *string `json:"DestinationDataType,omitempty" xml:"DestinationDataType,omitempty"`
-	// The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. Data types vary based on the data source type.
+	// The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, or binary. Data types vary based on the data source type.
 	//
 	// example:
 	//
@@ -669,7 +671,7 @@ type GetDIJobResponseBodyPagingInfoJobSettingsCycleScheduleSettings struct {
 	//
 	// - Full: full data synchronization.
 	//
-	// - OfflineIncremental: batch incremental synchronization.
+	// - OfflineIncremental: batch incremental data synchronization.
 	//
 	// example:
 	//
@@ -720,7 +722,7 @@ type GetDIJobResponseBodyPagingInfoJobSettingsDdlHandlingSettings struct {
 	//
 	// - Critical: reports an error.
 	//
-	// - Normal: processes the DDL statement normally.
+	// - Normal: handles the DDL statement normally.
 	//
 	// example:
 	//
@@ -775,7 +777,7 @@ func (s *GetDIJobResponseBodyPagingInfoJobSettingsDdlHandlingSettings) Validate(
 }
 
 type GetDIJobResponseBodyPagingInfoJobSettingsRuntimeSettings struct {
-	// The setting name. Valid values:
+	// The name of the setting. Valid values:
 	//
 	// - src.offline.datasource.max.connection: the maximum number of connections to the source for batch tasks.
 	//
@@ -797,7 +799,7 @@ type GetDIJobResponseBodyPagingInfoJobSettingsRuntimeSettings struct {
 	//
 	// runtime.offline.concurrent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The setting value.
+	// The value of the setting.
 	//
 	// example:
 	//
@@ -840,7 +842,7 @@ type GetDIJobResponseBodyPagingInfoResourceSettings struct {
 	OfflineResourceSettings *GetDIJobResponseBodyPagingInfoResourceSettingsOfflineResourceSettings `json:"OfflineResourceSettings,omitempty" xml:"OfflineResourceSettings,omitempty" type:"Struct"`
 	// The real-time synchronization resources.
 	RealtimeResourceSettings *GetDIJobResponseBodyPagingInfoResourceSettingsRealtimeResourceSettings `json:"RealtimeResourceSettings,omitempty" xml:"RealtimeResourceSettings,omitempty" type:"Struct"`
-	// The scheduling resource.
+	// The scheduling resources.
 	ScheduleResourceSettings *GetDIJobResponseBodyPagingInfoResourceSettingsScheduleResourceSettings `json:"ScheduleResourceSettings,omitempty" xml:"ScheduleResourceSettings,omitempty" type:"Struct"`
 }
 
@@ -950,7 +952,7 @@ type GetDIJobResponseBodyPagingInfoResourceSettingsRealtimeResourceSettings stru
 	//
 	// 2.0
 	RequestedCu *float64 `json:"RequestedCu,omitempty" xml:"RequestedCu,omitempty"`
-	// The name of the data integration resource group used for real-time tasks.
+	// The name of the data integration resource group used by the real-time task.
 	//
 	// example:
 	//
@@ -1275,7 +1277,7 @@ type GetDIJobResponseBodyPagingInfoTableMappingsTransformationRules struct {
 	//
 	// AddColumn
 	RuleActionType *string `json:"RuleActionType,omitempty" xml:"RuleActionType,omitempty"`
-	// The rule name. The rule name must be unique when the action type and the target type of the action are the same.
+	// The name of the rule. The rule name must be unique when the action type and the target type of the action are the same.
 	//
 	// example:
 	//
@@ -1359,9 +1361,9 @@ type GetDIJobResponseBodyPagingInfoTransformationRules struct {
 	//
 	// 1. Rename rule (Rename)
 	//
-	// - Example: {"expression":"${srcDatasourceName}_${srcDatabaseName}_0922"}
+	//  - Example: {"expression":"${srcDatasourceName}_${srcDatabaseName}_0922" }
 	//
-	// - expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).
+	//   - expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).
 	//
 	// 2. Add column rule (AddColumn)
 	//
@@ -1369,11 +1371,11 @@ type GetDIJobResponseBodyPagingInfoTransformationRules struct {
 	//
 	// - If not specified, the default rule is to add no columns and perform no replication.
 	//
-	// - columnName: the name of the appended column.
+	// - columnName: the name of the added column.
 	//
-	// - columnValueType: the value type of the appended column. Valid values: Constant and Variable.
+	// - columnValueType: the value type of the added column. Valid values: Constant and Variable.
 	//
-	// - columnValue: the value of the appended column. When columnValueType is Constant, the value is a custom constant of the String type. When columnValueType is Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
+	// - columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
 	//
 	// 3. Specify the primary key column names for the destination table (DefinePrimaryKey)
 	//
@@ -1383,7 +1385,7 @@ type GetDIJobResponseBodyPagingInfoTransformationRules struct {
 	//
 	// - When the destination is an existing table: the data integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
 	//
-	// - When the destination is a table to be created automatically: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
+	// - When the destination uses automatic table creation: the data integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
 	//
 	// 4. DML handling rule (HandleDml)
 	//
@@ -1395,9 +1397,10 @@ type GetDIJobResponseBodyPagingInfoTransformationRules struct {
 	//
 	// - dmlType: the DML operations type. Valid values: Insert, Update, and Delete.
 	//
-	// - dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
+	// - dmlAction: the DML handling policy. Valid values: Normal (normal handling), Ignore (ignore), Filter (conditional normal handling, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
 	//
-	// - filterCondition: the DML filter condition, used when dmlAction is Filter.
+	// - filterCondition: the DML filter condition, used when dmlAction is set to Filter.
+	//
 	//
 	// 5. Incremental condition (DefineIncrementalCondition)
 	//
@@ -1413,7 +1416,7 @@ type GetDIJobResponseBodyPagingInfoTransformationRules struct {
 	//
 	// {"cronExpress":" 	- 	- 	- 	- 	- *", "cycleType":"1"}
 	//
-	// - Specifies the scheduling parameters for the scheduled task.
+	// - Specifies the scheduling parameters for the periodic task.
 	//
 	// 7. Specify the partition key (DefinePartitionKey)
 	//
@@ -1427,7 +1430,7 @@ type GetDIJobResponseBodyPagingInfoTransformationRules struct {
 	//
 	// {"expression":"${srcDatasoureName}_${srcDatabaseName}"}
 	RuleExpression *string `json:"RuleExpression,omitempty" xml:"RuleExpression,omitempty"`
-	// The rule name. The rule name must be unique under a specific combination of action type and target type.
+	// The name of the rule. The rule name must be unique under a specific combination of action type and target type.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iGetAgentSessionEventsRequest interface {
 }
 
 type GetAgentSessionEventsRequest struct {
-	// The epoch identifier of the event stream, obtained from data.eventEpoch in the stream_open control frame of the server. Pass the original value only when Last-Event-Id of the same native session and the same epoch is provided. Omit this parameter when subscribing for the first time or when the epoch is not obtained. Do not construct it yourself or reuse it across native sessions.
+	// The epoch identifier of the event stream, obtained from data.eventEpoch in the stream_open control frame of the server. Pass the original value only when a Last-Event-Id of the same native session and the same epoch is provided. Omit this parameter during the initial subscription or when the epoch is not obtained. Do not construct it manually or reuse it across native sessions.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iGetWorkflowInstanceResponseBody interface {
 }
 
 type GetWorkflowInstanceResponseBody struct {
-	// The request ID.
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17XXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The information about the workflow instance.
+	// The details of the workflow instance.
 	WorkflowInstance *GetWorkflowInstanceResponseBodyWorkflowInstance `json:"WorkflowInstance,omitempty" xml:"WorkflowInstance,omitempty" type:"Struct"`
 }
 
@@ -62,62 +62,59 @@ func (s *GetWorkflowInstanceResponseBody) Validate() error {
 }
 
 type GetWorkflowInstanceResponseBodyWorkflowInstance struct {
-	// The business date.
+	// The business date. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	BizDate *int64 `json:"BizDate,omitempty" xml:"BizDate,omitempty"`
-	// The creation time.
+	// The time when the workflow instance was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The account ID of the creator.
+	// The account ID of the user who created the workflow instance.
 	//
 	// example:
 	//
 	// 1000
 	CreateUser *string `json:"CreateUser,omitempty" xml:"CreateUser,omitempty"`
-	// The environment of the workspace. Valid values:
+	// The project environment. Valid values:
 	//
+	// - Prod: Production.
 	//
-	//
-	//
-	// - Prod: production environment
-	//
-	// - Dev: development environment
+	// - Dev: Development.
 	//
 	// example:
 	//
 	// Prod
 	EnvType *string `json:"EnvType,omitempty" xml:"EnvType,omitempty"`
-	// The time when the instance finished running.
+	// The time when the workflow instance finished running. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	FinishedTime *int64 `json:"FinishedTime,omitempty" xml:"FinishedTime,omitempty"`
-	// The ID of the workflow instance.
+	// The unique identifier of the workflow instance.
 	//
 	// example:
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The modification time.
+	// The time when the workflow instance was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The account ID of the modifier.
+	// The account ID of the user who last modified the workflow instance.
 	//
 	// example:
 	//
 	// 1000
 	ModifyUser *string `json:"ModifyUser,omitempty" xml:"ModifyUser,omitempty"`
-	// The name of the workflow instance.
+	// The name.
 	//
 	// example:
 	//
@@ -129,61 +126,61 @@ type GetWorkflowInstanceResponseBodyWorkflowInstance struct {
 	//
 	// 1000
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The workspace ID.
+	// The ID of the DataWorks workspace.
 	//
 	// example:
 	//
 	// 100
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The time when the instance started to run.
+	// The time when the workflow instance started running. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1710239005403
 	StartedTime *int64 `json:"StartedTime,omitempty" xml:"StartedTime,omitempty"`
-	// The status of the workflow instance. Valid values:
+	// The running status of the workflow instance. Valid values:
 	//
-	// - NotRun: The instance is not run.
+	// - NotRun: Not run.
 	//
-	// - Running: The instance is running.
+	// - Running: Running.
 	//
-	// - WaitTime: The instance is waiting for the scheduling time to arrive.
+	// - WaitTime: Waiting for the trigger time.
 	//
-	// - CheckingCondition: Branch conditions are being checked for the instance.
+	// - CheckingCondition: Checking branch conditions.
 	//
-	// - WaitResource: The instance is waiting for resources.
+	// - WaitResource: Waiting for resources.
 	//
-	// - Failure: The instance fails to be run.
+	// - Failure: Failed.
 	//
-	// - Success: The instance is successfully run.
+	// - Success: Successful.
 	//
-	// - Checking: Data quality is being checked for the instance.
+	// - Checking: Submitted for data quality check.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The task tag.
+	// The task tags.
 	Tags []*GetWorkflowInstanceResponseBodyWorkflowInstanceTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The type of the workflow instance. Valid values:
 	//
-	// - Normal: Scheduled execution
+	// - Normal: Periodic scheduling.
 	//
-	// - Manual: Manually triggered node
+	// - Manual: Manual task.
 	//
-	// - SmokeTest: Testing
+	// - SmokeTest: Smoke test.
 	//
-	// - SupplementData: Data backfill
+	// - SupplementData: Data backfill.
 	//
-	// - ManualWorkflow: Manually triggered workflow
+	// - ManualWorkflow: Manual workflow.
 	//
-	// - TriggerWorkflow: Triggered Workflow
+	// - TriggerWorkflow: Triggered workflow.
 	//
 	// example:
 	//
 	// Normal
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The unified workflow instance ID. This field has the same value for all workflow instances for the same business date within a single trigger.
+	// The unified workflow instance ID. The value of this field is the same for all workflow instances within a specific business date under a single trigger.
 	//
 	// example:
 	//
@@ -199,7 +196,7 @@ type GetWorkflowInstanceResponseBodyWorkflowInstance struct {
 	//
 	// example:
 	//
-	// Scheduled workflow:
+	// Periodic workflow:
 	//
 	// key1=value1 key2=value2
 	//
@@ -408,13 +405,13 @@ func (s *GetWorkflowInstanceResponseBodyWorkflowInstance) Validate() error {
 }
 
 type GetWorkflowInstanceResponseBodyWorkflowInstanceTags struct {
-	// The key of a tag.
+	// The tag key.
 	//
 	// example:
 	//
 	// key1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of a tag.
+	// The tag value.
 	//
 	// example:
 	//

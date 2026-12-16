@@ -22,7 +22,7 @@ type iGetKnowledgePointResponseBody interface {
 }
 
 type GetKnowledgePointResponseBody struct {
-	// The business error code. This field may be omitted if the request succeeds. If the request fails, the common error response protocol applies.
+	// The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetKnowledgePointResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The typed details of a single knowledge point. Only the item corresponding to the Type value is returned among Graph, Wiki, and KnowledgeContent.
 	Data *GetKnowledgePointResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// A human-readable description of the business error. This field may be omitted if the request succeeds. Provide the RequestId when troubleshooting failures.
+	// The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.
 	//
 	// example:
 	//
@@ -109,7 +109,7 @@ func (s *GetKnowledgePointResponseBody) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyData struct {
-	// The one-hop local graph with the requested Id as the entry point. This parameter is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.
+	// The one-hop local graph with the requested Id as the entry point. This field is returned only when Type is set to GRAPH. It includes the entry point, the relationships on the current page, and their visible endpoints.
 	Graph *GetKnowledgePointResponseBodyDataGraph `json:"Graph,omitempty" xml:"Graph,omitempty" type:"Struct"`
 	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
@@ -117,21 +117,21 @@ type GetKnowledgePointResponseBodyData struct {
 	//
 	// node-sales
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+	// The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The title, Markdown body, and optional sources of the knowledge content. This parameter is returned only when Type is set to KNOWLEDGE_CONTENT.
+	// The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.
 	KnowledgeContent *GetKnowledgePointResponseBodyDataKnowledgeContent `json:"KnowledgeContent,omitempty" xml:"KnowledgeContent,omitempty" type:"Struct"`
-	// The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue pagination. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+	// The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
 	//
 	// example:
 	//
 	// eyJvZmZzZXQiOjIwfQ
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The read category of the knowledge point. Valid values: GRAPH for local graphs, WIKI for topic pages, and KNOWLEDGE_CONTENT for knowledge content.
+	// The read category of the knowledge point. GRAPH indicates a local graph, WIKI indicates a topic page, and KNOWLEDGE_CONTENT indicates knowledge content.
 	//
 	// example:
 	//
@@ -139,7 +139,7 @@ type GetKnowledgePointResponseBodyData struct {
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The truncation, scope limitation, or degradation prompts for the current call. Use Code for programmatic judgment. Message is for reading purposes only.
 	Warnings []*GetKnowledgePointResponseBodyDataWarnings `json:"Warnings,omitempty" xml:"Warnings,omitempty" type:"Repeated"`
-	// The title, Markdown body, and optional sources of the topic page. This parameter is returned only when Type is set to WIKI.
+	// The title, Markdown body, and optional sources of the topic page. This field is returned only when Type is set to WIKI.
 	Wiki *GetKnowledgePointResponseBodyDataWiki `json:"Wiki,omitempty" xml:"Wiki,omitempty" type:"Struct"`
 }
 
@@ -254,13 +254,13 @@ func (s *GetKnowledgePointResponseBodyData) Validate() error {
 type GetKnowledgePointResponseBodyDataGraph struct {
 	// The visible one-hop adjacency relationships on the current page. At least one end of each edge is the RootNodeId, and both ends are in the Nodes of the current page.
 	Edges []*GetKnowledgePointResponseBodyDataGraphEdges `json:"Edges,omitempty" xml:"Edges,omitempty" type:"Repeated"`
-	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+	// The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// All visible endpoints involved by the entry node and the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.
+	// The entry node and all visible endpoints involved in the relationships on the current page, deduplicated by NodeId. Subsequent pages still include the entry node.
 	Nodes []*GetKnowledgePointResponseBodyDataGraphNodes `json:"Nodes,omitempty" xml:"Nodes,omitempty" type:"Repeated"`
 	// The ID of the entry node for the current local graph, which is the same as the requested Id.
 	//
@@ -268,7 +268,7 @@ type GetKnowledgePointResponseBodyDataGraph struct {
 	//
 	// node-sales
 	RootNodeId *string `json:"RootNodeId,omitempty" xml:"RootNodeId,omitempty"`
-	// The time when the current graph was last published. This parameter is returned when the time is reliable.
+	// The time when the current graph was last published, in UNIX milliseconds. Returned when a valid publish time is obtained.
 	//
 	// example:
 	//
@@ -352,11 +352,11 @@ func (s *GetKnowledgePointResponseBodyDataGraph) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataGraphEdges struct {
-	// The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.
+	// The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
 	//
 	// example:
 	//
-	// Sales revenue is calculated based on the actual paid amount of orders
+	// Sales are calculated based on the actual paid amount of orders
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The ID of the relationship in the current knowledge base graph.
 	//
@@ -364,27 +364,27 @@ type GetKnowledgePointResponseBodyDataGraphEdges struct {
 	//
 	// edge-sales-orders
 	EdgeId *string `json:"EdgeId,omitempty" xml:"EdgeId,omitempty"`
-	// The NodeId of the start node of the relationship. The start node must exist in the Graph.Nodes of the same page.
+	// The NodeId of the start node of the relationship. The start node should exist in Graph.Nodes on the same page.
 	//
 	// example:
 	//
 	// node-sales
 	FromNodeId *string `json:"FromNodeId,omitempty" xml:"FromNodeId,omitempty"`
-	// The typed field association information for verified relationships. This parameter is omitted when no reliable and complete field pairing is available.
+	// The typed field association information of the verified relationship. This field is omitted when no reliable and complete field pairing is available.
 	Join *GetKnowledgePointResponseBodyDataGraphEdgesJoin `json:"Join,omitempty" xml:"Join,omitempty" type:"Struct"`
-	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+	// The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula based solely on the type.
+	// The public relationship type from the start node to the end node. For example, CALCULATED_FROM indicates that the start node is calculated based on the end node. You cannot infer the complete formula solely based on the type.
 	//
 	// example:
 	//
 	// CALCULATED_FROM
 	RelationType *string `json:"RelationType,omitempty" xml:"RelationType,omitempty"`
-	// The NodeId of the end node of the relationship. The end node must exist in the Graph.Nodes of the same page.
+	// The NodeId of the end node of the relationship. The end node should exist in Graph.Nodes on the same page.
 	//
 	// example:
 	//
@@ -473,13 +473,13 @@ func (s *GetKnowledgePointResponseBodyDataGraphEdges) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataGraphEdgesJoin struct {
-	// The association cardinality from the start node to the end node. Valid values: ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, and MANY_TO_MANY. This parameter is returned when the cardinality is reliable.
+	// The association cardinality from the start node to the end node. Returns ONE_TO_ONE, ONE_TO_MANY, MANY_TO_ONE, or MANY_TO_MANY when reliable.
 	//
 	// example:
 	//
 	// MANY_TO_ONE
 	Cardinality *string `json:"Cardinality,omitempty" xml:"Cardinality,omitempty"`
-	// The equivalent association field pairing for the nodes at both ends. Composite keys are returned in full.
+	// The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.
 	JoinKeys []*GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys `json:"JoinKeys,omitempty" xml:"JoinKeys,omitempty" type:"Repeated"`
 }
 
@@ -568,27 +568,39 @@ func (s *GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys) Validate() err
 }
 
 type GetKnowledgePointResponseBodyDataGraphNodes struct {
-	// The list of reliable aliases for the node. This parameter is omitted when no aliases are available.
+	// The list of reliable aliases for the node. This field may be omitted when no aliases are available.
 	Aliases []*string `json:"Aliases,omitempty" xml:"Aliases,omitempty" type:"Repeated"`
-	// The reliable business definition of the graph node. This parameter is omitted when no public definition is available.
+	// The reliable business definition of the graph node. This field is omitted when no public definition is available.
 	//
 	// example:
 	//
-	// The sum of the actual paid amounts of paid orders
+	// Sum of the actual paid amounts of paid orders
 	Definition *string `json:"Definition,omitempty" xml:"Definition,omitempty"`
-	// The readable supplementary description of the current node or relationship. This parameter is omitted when no reliable content is available.
+	// The readable supplementary description of the current node or relationship. This field is omitted when no reliable content is available.
 	//
 	// example:
 	//
-	// Sales revenue is calculated based on the actual paid amount of orders
+	// Sales are calculated based on the actual paid amount of orders
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This parameter is omitted when no unique and reliable asset mapping is available.
+	// The asset ID in DataWorks Data Map that can be reliably located. This is not the NodeId of the graph node. This field is omitted when no unique and reliable asset mapping is available.
 	//
 	// example:
 	//
 	// maxcompute-table:::sales:public:orders
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
+	// The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.
+	//
+	// example:
+	//
+	// COUNT(DISTINCT refund_id)
+	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
+	// The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.
+	//
+	// example:
+	//
+	// sql
+	ExpressionDialect *string `json:"ExpressionDialect,omitempty" xml:"ExpressionDialect,omitempty"`
+	// The ID of the knowledge base to which the knowledge point belongs. Used together with Type and Id to locate the knowledge point.
 	//
 	// example:
 	//
@@ -598,15 +610,15 @@ type GetKnowledgePointResponseBodyDataGraphNodes struct {
 	//
 	// example:
 	//
-	// Sales revenue
+	// Sales
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the node in the current knowledge base graph. You can use this value as the Id parameter when Type is set to GRAPH to read the local graph of this node.
+	// The ID of the node in the current knowledge base graph. You can use this value as the Id when Type is set to GRAPH to read the local graph of this node.
 	//
 	// example:
 	//
 	// node-sales
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The business category of the graph node, such as TABLE for a data table. This is not the read category of the knowledge point.
+	// The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
 	//
 	// example:
 	//
@@ -636,6 +648,14 @@ func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetDescription() *string {
 
 func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetEntityId() *string {
 	return s.EntityId
+}
+
+func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetExpression() *string {
+	return s.Expression
+}
+
+func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetExpressionDialect() *string {
+	return s.ExpressionDialect
 }
 
 func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetKnowledgeBaseId() *string {
@@ -674,6 +694,16 @@ func (s *GetKnowledgePointResponseBodyDataGraphNodes) SetEntityId(v string) *Get
 	return s
 }
 
+func (s *GetKnowledgePointResponseBodyDataGraphNodes) SetExpression(v string) *GetKnowledgePointResponseBodyDataGraphNodes {
+	s.Expression = &v
+	return s
+}
+
+func (s *GetKnowledgePointResponseBodyDataGraphNodes) SetExpressionDialect(v string) *GetKnowledgePointResponseBodyDataGraphNodes {
+	s.ExpressionDialect = &v
+	return s
+}
+
 func (s *GetKnowledgePointResponseBodyDataGraphNodes) SetKnowledgeBaseId(v string) *GetKnowledgePointResponseBodyDataGraphNodes {
 	s.KnowledgeBaseId = &v
 	return s
@@ -699,19 +729,19 @@ func (s *GetKnowledgePointResponseBodyDataGraphNodes) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataKnowledgeContent struct {
-	// The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+	// The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
 	//
 	// example:
 	//
-	// Sales revenue is aggregated based on the actual paid amount of paid orders
+	// Sales are aggregated by the actual paid amount of paid orders
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
+	// The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
 	Sources []*GetKnowledgePointResponseBodyDataKnowledgeContentSources `json:"Sources,omitempty" xml:"Sources,omitempty" type:"Repeated"`
 	// The display title of the current knowledge point.
 	//
 	// example:
 	//
-	// Sales revenue
+	// Sales
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -764,7 +794,7 @@ func (s *GetKnowledgePointResponseBodyDataKnowledgeContent) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataKnowledgeContentSources struct {
-	// The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
+	// The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
 	//
 	// example:
 	//
@@ -869,19 +899,19 @@ func (s *GetKnowledgePointResponseBodyDataWarnings) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataWiki struct {
-	// The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+	// The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
 	//
 	// example:
 	//
-	// Sales revenue is aggregated based on the actual paid amount of paid orders
+	// Sales are aggregated by the actual paid amount of paid orders
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
-	// The download information of the uploaded original document explicitly associated with the current content. This parameter is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
+	// The download information of the uploaded original document explicitly associated with the current content. This field is omitted when no reliable source is available or when you do not have read permissions for the original file. The ability to retrieve a knowledge point does not imply the ability to download the complete original file.
 	Sources []*GetKnowledgePointResponseBodyDataWikiSources `json:"Sources,omitempty" xml:"Sources,omitempty" type:"Repeated"`
 	// The display title of the current knowledge point.
 	//
 	// example:
 	//
-	// Sales revenue
+	// Sales
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 
@@ -934,7 +964,7 @@ func (s *GetKnowledgePointResponseBodyDataWiki) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataWikiSources struct {
-	// The temporary HTTPS download URL of the original file, which is valid for 2 hours. This parameter is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
+	// The temporary HTTPS download URL of the original file, valid for 2 hours. This field is returned only when the source can be reliably located and the caller has read permissions for the original file. Do not forward this URL publicly or store it for a long time.
 	//
 	// example:
 	//

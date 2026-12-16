@@ -18,7 +18,7 @@ type iListWorkflowDefinitionsResponseBody interface {
 type ListWorkflowDefinitionsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListWorkflowDefinitionsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	// The request ID. You can use this ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *ListWorkflowDefinitionsResponseBody) Validate() error {
 }
 
 type ListWorkflowDefinitionsResponseBodyPagingInfo struct {
-	// The number of the page to return.
+	// The page number of the page to return.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type ListWorkflowDefinitionsResponseBodyPagingInfo struct {
 	//
 	// 227
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The list of queried workflows.
+	// The list of workflows returned.
 	WorkflowDefinitions []*ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions `json:"WorkflowDefinitions,omitempty" xml:"WorkflowDefinitions,omitempty" type:"Repeated"`
 }
 
@@ -148,7 +148,7 @@ type ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions struct {
 	//
 	// 1698057323000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the workflow.
+	// The description.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The unique identifier of the workflow.
 	//
-	// 	Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
+	// 	Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions struct {
 	//
 	// OpenAPI test workflow Demo
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The owner of the workflow.
+	// The owner.
 	//
 	// example:
 	//
@@ -303,7 +303,7 @@ func (s *ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitions) Valid
 type ListWorkflowDefinitionsResponseBodyPagingInfoWorkflowDefinitionsScript struct {
 	// The ID of the script.
 	//
-	// 	Notice: Before SDK version 8.0.0, this field is of the Long type. In SDK version 8.0.0 and later, this field is of the String type. **This change does not affect the normal use of the SDK. The parameter is still returned based on the type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the type change may cause project compilation failures. In this case, you must manually correct the data type.
+	// 	Notice: The data type of this field is Long in SDK versions earlier than 8.0.0, and String in SDK 8.0.0 and later. **This change does not affect the normal use of the SDK. The parameter is still returned based on the data type defined in the SDK**. However, if you upgrade the SDK across version 8.0.0, the data type change may cause project compilation failures. In this case, you must manually correct the data type.
 	//
 	// example:
 	//

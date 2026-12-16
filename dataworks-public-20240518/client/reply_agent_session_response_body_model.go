@@ -18,7 +18,7 @@ type iReplyAgentSessionResponseBody interface {
 type ReplyAgentSessionResponseBody struct {
 	// The JSON-RPC response. Returns Result on success and Error on protocol errors.
 	JsonRpcResponse *ReplyAgentSessionResponseBodyJsonRpcResponse `json:"JsonRpcResponse,omitempty" xml:"JsonRpcResponse,omitempty" type:"Struct"`
-	// The request ID for the current call, which can be used for troubleshooting.
+	// The request ID for this call, which can be used for troubleshooting.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ func (s *ReplyAgentSessionResponseBody) Validate() error {
 type ReplyAgentSessionResponseBodyJsonRpcResponse struct {
 	// The JSON-RPC fault message. For example, DAEMON_PERMISSION_UNAVAILABLE is returned when the daemon reply feature is not enabled.
 	Error *ReplyAgentSessionResponseBodyJsonRpcResponseError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The JSON-RPC correlation ID for the current reply request.
+	// The JSON-RPC correlation ID for this reply request.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type ReplyAgentSessionResponseBodyJsonRpcResponse struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The reply processing result. It only indicates whether the current reply is accepted, and does not indicate that the original task execution is completed.
+	// The reply processing result. It only indicates whether the current reply is accepted and does not indicate that the original task execution is completed.
 	Result *ReplyAgentSessionResponseBodyJsonRpcResponseResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 	// The response time. It is a UNIX timestamp in milliseconds.
 	//
@@ -229,7 +229,7 @@ func (s *ReplyAgentSessionResponseBodyJsonRpcResponseError) Validate() error {
 }
 
 type ReplyAgentSessionResponseBodyJsonRpcResponseResult struct {
-	// Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. The specific cause cannot be distinguished based on this value.
+	// Indicates whether the daemon accepts the current reply. A value of true indicates that the reply is accepted. A value of false indicates that the reply is not accepted, which may be because the request is unknown, already processed, expired, or the session does not exist. You cannot determine the specific cause based on this value.
 	//
 	// example:
 	//

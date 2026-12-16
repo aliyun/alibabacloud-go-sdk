@@ -16,17 +16,17 @@ type iUpdateFunctionResponseBody interface {
 }
 
 type UpdateFunctionResponseBody struct {
-	// The request ID. You can troubleshoot issues based on the ID.
+	// The request ID. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// 12123960-CB2C-5086-868E-C6C1D024****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// true
+	// true: The call was successful.
 	//
-	// false
+	// false: The call failed.
 	//
 	// example:
 	//

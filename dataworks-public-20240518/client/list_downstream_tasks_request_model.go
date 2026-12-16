@@ -20,7 +20,7 @@ type iListDownstreamTasksRequest interface {
 }
 
 type ListDownstreamTasksRequest struct {
-	// The task ID.
+	// The ID of the node whose downstream nodes you want to query. You can obtain the ID from the `PagingInfo.Tasks[].Id` field in the response of the [ListTasks](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListTasks) operation.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ListDownstreamTasksRequest struct {
 	//
 	// 1234
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The page number, starting from 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListDownstreamTasksRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The project environment.
+	// The workspace environment where the node resides. A value of `Prod` indicates the production environment, and a value of `Dev` indicates the development environment. Default value: `Prod`.
 	//
 	// example:
 	//

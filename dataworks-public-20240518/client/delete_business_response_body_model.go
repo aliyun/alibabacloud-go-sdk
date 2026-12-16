@@ -40,17 +40,17 @@ type DeleteBusinessResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request ID. Used to troubleshoot issues when an error occurs.
+	// The request ID. You can use the ID to troubleshoot issues when an error occurs.
 	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - true: success.
+	// - true: The call was successful.
 	//
-	// - false: failure.
+	// - false: The call failed.
 	//
 	// example:
 	//

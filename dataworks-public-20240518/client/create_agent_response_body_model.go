@@ -62,27 +62,29 @@ func (s *CreateAgentResponseBody) Validate() error {
 }
 
 type CreateAgentResponseBodyAgent struct {
-	// The saved suite references. Official resources return the source and directory ID. The published artifact version is represented by PackageVersion.
+	// The associated expert suites.
 	ExpertSuites []*CreateAgentResponseBodyAgentExpertSuites `json:"ExpertSuites,omitempty" xml:"ExpertSuites,omitempty" type:"Repeated"`
-	// The creation time, expressed as a timestamp in milliseconds.
+	// The time when the agent was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1780555634000
 	GmtCreateTime *int64 `json:"GmtCreateTime,omitempty" xml:"GmtCreateTime,omitempty"`
-	// The last modification time, expressed as a timestamp in milliseconds.
+	// The time when the agent was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1780555634000
 	GmtModifiedTime *int64 `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
-	// The name of the agent.
+	// The default configurations of the agent after this save operation. Sessions and single-turn prompts can overwrite the settings by field.
+	InitialConfigOptions *CreateAgentResponseBodyAgentInitialConfigOptions `json:"InitialConfigOptions,omitempty" xml:"InitialConfigOptions,omitempty" type:"Struct"`
+	// The agent name.
 	//
 	// example:
 	//
 	// my-agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The saved skill references. Official skills return a fixed PackageVersion after the agent is published.
+	// The associated skills.
 	Skills []*CreateAgentResponseBodyAgentSkills `json:"Skills,omitempty" xml:"Skills,omitempty" type:"Repeated"`
 }
 
@@ -104,6 +106,10 @@ func (s *CreateAgentResponseBodyAgent) GetGmtCreateTime() *int64 {
 
 func (s *CreateAgentResponseBodyAgent) GetGmtModifiedTime() *int64 {
 	return s.GmtModifiedTime
+}
+
+func (s *CreateAgentResponseBodyAgent) GetInitialConfigOptions() *CreateAgentResponseBodyAgentInitialConfigOptions {
+	return s.InitialConfigOptions
 }
 
 func (s *CreateAgentResponseBodyAgent) GetName() *string {
@@ -129,6 +135,11 @@ func (s *CreateAgentResponseBodyAgent) SetGmtModifiedTime(v int64) *CreateAgentR
 	return s
 }
 
+func (s *CreateAgentResponseBodyAgent) SetInitialConfigOptions(v *CreateAgentResponseBodyAgentInitialConfigOptions) *CreateAgentResponseBodyAgent {
+	s.InitialConfigOptions = v
+	return s
+}
+
 func (s *CreateAgentResponseBodyAgent) SetName(v string) *CreateAgentResponseBodyAgent {
 	s.Name = &v
 	return s
@@ -149,6 +160,11 @@ func (s *CreateAgentResponseBodyAgent) Validate() error {
 			}
 		}
 	}
+	if s.InitialConfigOptions != nil {
+		if err := s.InitialConfigOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Skills != nil {
 		for _, item := range s.Skills {
 			if item != nil {
@@ -162,7 +178,7 @@ func (s *CreateAgentResponseBodyAgent) Validate() error {
 }
 
 type CreateAgentResponseBodyAgentExpertSuites struct {
-	// This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official suite artifact version.
+	// The artifact version of the official suite.
 	//
 	// example:
 	//
@@ -186,7 +202,7 @@ type CreateAgentResponseBodyAgentExpertSuites struct {
 	//
 	// 1
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.
+	// The version selection expression.
 	//
 	// example:
 	//
@@ -251,6 +267,66 @@ func (s *CreateAgentResponseBodyAgentExpertSuites) Validate() error {
 	return dara.Validate(s)
 }
 
+type CreateAgentResponseBodyAgentInitialConfigOptions struct {
+	// The default execution mode.
+	//
+	// example:
+	//
+	// plan
+	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
+	// The default model identifier.
+	//
+	// example:
+	//
+	// qwen4-max
+	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The default reasoning effort.
+	//
+	// example:
+	//
+	// high
+	ReasoningEffort *string `json:"ReasoningEffort,omitempty" xml:"ReasoningEffort,omitempty"`
+}
+
+func (s CreateAgentResponseBodyAgentInitialConfigOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateAgentResponseBodyAgentInitialConfigOptions) GoString() string {
+	return s.String()
+}
+
+func (s *CreateAgentResponseBodyAgentInitialConfigOptions) GetMode() *string {
+	return s.Mode
+}
+
+func (s *CreateAgentResponseBodyAgentInitialConfigOptions) GetModel() *string {
+	return s.Model
+}
+
+func (s *CreateAgentResponseBodyAgentInitialConfigOptions) GetReasoningEffort() *string {
+	return s.ReasoningEffort
+}
+
+func (s *CreateAgentResponseBodyAgentInitialConfigOptions) SetMode(v string) *CreateAgentResponseBodyAgentInitialConfigOptions {
+	s.Mode = &v
+	return s
+}
+
+func (s *CreateAgentResponseBodyAgentInitialConfigOptions) SetModel(v string) *CreateAgentResponseBodyAgentInitialConfigOptions {
+	s.Model = &v
+	return s
+}
+
+func (s *CreateAgentResponseBodyAgentInitialConfigOptions) SetReasoningEffort(v string) *CreateAgentResponseBodyAgentInitialConfigOptions {
+	s.ReasoningEffort = &v
+	return s
+}
+
+func (s *CreateAgentResponseBodyAgentInitialConfigOptions) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateAgentResponseBodyAgentSkills struct {
 	// The name of the custom skill.
 	//
@@ -258,7 +334,7 @@ type CreateAgentResponseBodyAgentSkills struct {
 	//
 	// my-business-skill
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// This field is not returned during creation. Use GetAgent to explicitly query the published version to obtain the fixed official artifact version.
+	// The artifact version of the official skill.
 	//
 	// example:
 	//
@@ -276,13 +352,13 @@ type CreateAgentResponseBodyAgentSkills struct {
 	//
 	// OFFICIAL
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The release version number of the custom skill.
+	// The published version number of the custom skill.
 	//
 	// example:
 	//
 	// 1
 	Version *int32 `json:"Version,omitempty" xml:"Version,omitempty"`
-	// The saved version selection strategy is returned only for personal or enterprise resources and is mutually exclusive with the fixed integer Version. It does not represent the specific revision actually loaded in the session. This field is not returned for official resources.
+	// The version selection expression.
 	//
 	// example:
 	//

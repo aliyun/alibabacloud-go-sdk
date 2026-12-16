@@ -34,11 +34,11 @@ type TagDataAssetsShrinkRequest struct {
 	//
 	// This parameter is required.
 	DataAssetIdsShrink *string `json:"DataAssetIds,omitempty" xml:"DataAssetIds,omitempty"`
-	// The data asset type. Valid values:
+	// The data asset type.
 	//
-	// - Data table (ACS::DataWorks::Table)
+	// - DataWorks table (`ACS::DataWorks::Table`)
 	//
-	// - Scheduling task (ACS::DataWorks::Task)
+	// - DataWorks scheduled task (`ACS::DataWorks::Task`)
 	//
 	// This parameter is required.
 	//
@@ -48,9 +48,9 @@ type TagDataAssetsShrinkRequest struct {
 	DataAssetType *string `json:"DataAssetType,omitempty" xml:"DataAssetType,omitempty"`
 	// The workspace environment to which the data asset belongs. Valid values:
 	//
-	// - Dev: development environment
+	// - Dev (development environment)
 	//
-	// - Prod: production environment
+	// - Prod (production environment)
 	//
 	// example:
 	//

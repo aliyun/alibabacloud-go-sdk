@@ -18,19 +18,19 @@ type iListCrossProjectDeploymentEnvironmentsResponseBody interface {
 }
 
 type ListCrossProjectDeploymentEnvironmentsResponseBody struct {
-	// The business response.
+	// The response data.
 	//
 	// example:
 	//
 	// {"RequestId":"735894D1-D5E5-50B8-8A6D-041C90A98B23","PageNumber":1,"PageSize":10,"TotalCount":1,"DeploymentEnvironments":[{"DeploymentEnvironmentId":101,"Name":"environment-101","SourceProjectId":10,"TargetProjectId":20,"TargetProjectName":"target","Status":"Enabled"}]}
 	Data *ListCrossProjectDeploymentEnvironmentsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID, which is used to locate and troubleshoot this API call.
+	// The request ID used to locate and troubleshoot this API call.
 	//
 	// example:
 	//
 	// 735894D1-D5E5-50B8-8A6D-041C90A98B23
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *ListCrossProjectDeploymentEnvironmentsResponseBody) Validate() error {
 }
 
 type ListCrossProjectDeploymentEnvironmentsResponseBodyData struct {
-	// The list of enabled cross-workspace deployment environments in the source project.
+	// The list of enabled cross-workspace deployment environments in the source workspace.
 	//
 	// example:
 	//
@@ -95,7 +95,7 @@ type ListCrossProjectDeploymentEnvironmentsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of items per page.
 	//
 	// example:
 	//
@@ -182,37 +182,37 @@ func (s *ListCrossProjectDeploymentEnvironmentsResponseBodyData) Validate() erro
 }
 
 type ListCrossProjectDeploymentEnvironmentsResponseBodyDataDeploymentEnvironments struct {
-	// The cross-workspace deployment environment ID.
+	// The ID of the cross-workspace deployment environment.
 	//
 	// example:
 	//
 	// 101
 	DeploymentEnvironmentId *int64 `json:"DeploymentEnvironmentId,omitempty" xml:"DeploymentEnvironmentId,omitempty"`
-	// The environment name.
+	// The name of the environment.
 	//
 	// example:
 	//
 	// environment-101
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The source project workspace ID.
+	// The ID of the source workspace.
 	//
 	// example:
 	//
 	// 10
 	SourceProjectId *int64 `json:"SourceProjectId,omitempty" xml:"SourceProjectId,omitempty"`
-	// The environment status.
+	// The status of the environment.
 	//
 	// example:
 	//
 	// Enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The target project workspace ID.
+	// The ID of the target workspace.
 	//
 	// example:
 	//
 	// 20
 	TargetProjectId *int64 `json:"TargetProjectId,omitempty" xml:"TargetProjectId,omitempty"`
-	// The target project workspace name.
+	// The name of the target workspace.
 	//
 	// example:
 	//

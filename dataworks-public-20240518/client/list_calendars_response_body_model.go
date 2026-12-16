@@ -70,13 +70,13 @@ type ListCalendarsResponseBodyPagingInfo struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of items per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of items.
+	// The total number of scheduling calendars that meet the query conditions.
 	//
 	// example:
 	//
@@ -154,13 +154,15 @@ type ListCalendarsResponseBodyPagingInfoCalendars struct {
 	//
 	// Weekday scheduling calendar
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is returned only for strongly constrained calendars.
+	// The end date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
 	//
 	// example:
 	//
 	// 2026-10-09
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The expiration reminder. This parameter is returned only for strongly constrained calendars. Valid values:
+	// The expiration reminder. This parameter is returned only for strongly constrained calendars.
+	//
+	// Valid values:
 	//
 	// - OneMonthBefore: One month in advance.
 	//
@@ -172,7 +174,9 @@ type ListCalendarsResponseBodyPagingInfoCalendars struct {
 	//
 	// OneMonthBefore
 	ExpirationReminder *string `json:"ExpirationReminder,omitempty" xml:"ExpirationReminder,omitempty"`
-	// The default scheduling policy for dates that are not configured. This parameter is returned only for weakly constrained calendars. Valid values:
+	// The default scheduling policy for dates that are not specified. This parameter is returned only for weakly constrained calendars.
+	//
+	// Valid values:
 	//
 	// - Normal: Normal scheduling.
 	//
@@ -202,7 +206,9 @@ type ListCalendarsResponseBodyPagingInfoCalendars struct {
 	//
 	// work_calendar
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars. Valid values:
+	// The scheduling policy after the calendar expires. This parameter is returned only for strongly constrained calendars.
+	//
+	// Valid values:
 	//
 	// - Normal: Normal scheduling.
 	//
@@ -224,13 +230,15 @@ type ListCalendarsResponseBodyPagingInfoCalendars struct {
 	ProjectIds []*int64 `json:"ProjectIds,omitempty" xml:"ProjectIds,omitempty" type:"Repeated"`
 	// The date scheduling policy.
 	SchedulePolicy *ListCalendarsResponseBodyPagingInfoCalendarsSchedulePolicy `json:"SchedulePolicy,omitempty" xml:"SchedulePolicy,omitempty" type:"Struct"`
-	// The start date of the calendar validity period. Format: `yyyy-mm-dd`. This parameter is returned only for strongly constrained calendars.
+	// The start date of the calendar validity period. Format: `yyyy-MM-dd`. This parameter is returned only for strongly constrained calendars.
 	//
 	// example:
 	//
 	// 2026-10-08
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The calendar type. Valid values:
+	// The calendar type.
+	//
+	// Valid values:
 	//
 	// - StrongConstraint: Strongly constrained calendar.
 	//
@@ -403,7 +411,7 @@ func (s *ListCalendarsResponseBodyPagingInfoCalendars) Validate() error {
 type ListCalendarsResponseBodyPagingInfoCalendarsSchedulePolicy struct {
 	// The list of normal scheduling dates.
 	NormalDates []*string `json:"NormalDates,omitempty" xml:"NormalDates,omitempty" type:"Repeated"`
-	// The list of non-scheduling dates. Tasks perform dry runs on these dates.
+	// The list of non-scheduling dates. Nodes perform dry runs on these dates.
 	SkipDates []*string `json:"SkipDates,omitempty" xml:"SkipDates,omitempty" type:"Repeated"`
 }
 

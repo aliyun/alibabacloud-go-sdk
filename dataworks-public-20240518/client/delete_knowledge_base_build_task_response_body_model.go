@@ -22,7 +22,7 @@ type iDeleteKnowledgeBaseBuildTaskResponseBody interface {
 }
 
 type DeleteKnowledgeBaseBuildTaskResponseBody struct {
-	// The business error code, which is used to determine the error type when the request fails.
+	// The business error code. This code is used to determine the error type when the request fails.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type DeleteKnowledgeBaseBuildTaskResponseBody struct {
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot issues.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
@@ -109,13 +109,13 @@ func (s *DeleteKnowledgeBaseBuildTaskResponseBody) Validate() error {
 }
 
 type DeleteKnowledgeBaseBuildTaskResponseBodyData struct {
-	// The ID of the knowledge base.
+	// The ID of the knowledge base to which the task belongs.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
-	// The ID of the source task.
+	// The source task ID.
 	//
 	// example:
 	//

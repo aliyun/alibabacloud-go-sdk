@@ -30,7 +30,7 @@ type ArchiveAgentSessionRequest struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The session operation parameters. The parameters are serialized as a JSON object and submitted as a form field. The parameters must include SessionId.
+	// The session operation parameters. Serialize the parameters as a JSON object and submit them as a form field. The parameters must include SessionId.
 	//
 	// This parameter is required.
 	Params *ArchiveAgentSessionRequestParams `json:"Params,omitempty" xml:"Params,omitempty" type:"Struct"`

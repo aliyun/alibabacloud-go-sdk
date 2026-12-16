@@ -22,7 +22,7 @@ type iDeleteKnowledgeSourceResponseBody interface {
 }
 
 type DeleteKnowledgeSourceResponseBody struct {
-	// The business error code, which is used to determine the error type when the request fails.
+	// The business error code, which can be used to determine the error type when the request fails.
 	//
 	// example:
 	//
@@ -30,13 +30,13 @@ type DeleteKnowledgeSourceResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The business data returned when the request is successful.
 	Data *DeleteKnowledgeSourceResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message returned when the request fails.
+	// The security error message returned when the request fails.
 	//
 	// example:
 	//
 	// The request parameters are invalid
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used to troubleshoot issues.
+	// The unique ID of the request, which can be used to troubleshoot issues.
 	//
 	// example:
 	//
