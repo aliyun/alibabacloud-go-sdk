@@ -34,7 +34,7 @@ type iGetIpv4GatewayAttributeResponseBody interface {
 }
 
 type GetIpv4GatewayAttributeResponseBody struct {
-	// The creation time.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type GetIpv4GatewayAttributeResponseBody struct {
 	//
 	// true
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The description of the IPv4 gateway.
+	// The description of the IPv4 gateway instance.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type GetIpv4GatewayAttributeResponseBody struct {
 	//
 	// ipv4gw-5tsnc6s4ogsedtp3k****
 	Ipv4GatewayId *string `json:"Ipv4GatewayId,omitempty" xml:"Ipv4GatewayId,omitempty"`
-	// The name of the IPv4 gateway.
+	// The name of the IPv4 gateway instance.
 	//
 	// example:
 	//
 	// name
 	Ipv4GatewayName *string `json:"Ipv4GatewayName,omitempty" xml:"Ipv4GatewayName,omitempty"`
-	// The ID of the route table associated with the IPv4 gateway.
+	// The ID of the route table associated with the IPv4 gateway instance.
 	//
 	// example:
 	//
@@ -86,27 +86,27 @@ type GetIpv4GatewayAttributeResponseBody struct {
 	//
 	// rg-bp67acfmxazb4ph****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The status of the IPv4 gateway. Valid values:
+	// The status of the IPv4 gateway instance. Valid values:
 	//
-	// - **Creating**: The IPv4 gateway is being created.
+	// - **Creating**: The instance is being created.
 	//
-	// - **Created**: The IPv4 gateway is created and available.
+	// - **Created**: The instance is created and available.
 	//
-	// - **Modifying**: The IPv4 gateway is being modified.
+	// - **Modifying**: The instance is being modified.
 	//
-	// - **Deleting**: The IPv4 gateway is being deleted.
+	// - **Deleting**: The instance is being deleted.
 	//
-	// - **Deleted**: The IPv4 gateway is deleted.
+	// - **Deleted**: The instance is deleted.
 	//
-	// - **Activating**: The IPv4 gateway is being activated.
+	// - **Activating**: The instance is being activated.
 	//
 	// example:
 	//
 	// Created
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags.
+	// The list of tags.
 	Tags []*GetIpv4GatewayAttributeResponseBodyTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The ID of the VPC associated with the IPv4 gateway.
+	// The ID of the VPC associated with the IPv4 gateway instance.
 	//
 	// example:
 	//

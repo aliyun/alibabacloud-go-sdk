@@ -20,9 +20,9 @@ type iListTrafficMirrorSessionsResponseBody interface {
 }
 
 type ListTrafficMirrorSessionsResponseBody struct {
-	// The token for the next query. Valid values:
+	// The token used to retrieve the next page of results. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query is available.
+	// - If **NextToken*	- is empty, no subsequent page exists.
 	//
 	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
@@ -104,13 +104,13 @@ func (s *ListTrafficMirrorSessionsResponseBody) Validate() error {
 }
 
 type ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions struct {
-	// The creation time of the traffic mirror session. The time is specified in the ISO 8601 standard in UTC. The example is accurate to the minute in the YYYY-MM-DDThh:mmZ format.
+	// The time when the traffic mirror session was created. The time is displayed in ISO 8601 standard in the UTC+0 time zone. The time is accurate to minutes and in the YYYY-MM-DDThh:mmZ format.
 	//
 	// example:
 	//
 	// 2023-09-05T15:26Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// Specifies whether the traffic mirror session is enabled. Valid values:
+	// Indicates whether the traffic mirror session is enabled. Valid values:
 	//
 	// - **false*	- (default): The traffic mirror session is disabled.
 	//
@@ -120,7 +120,7 @@ type ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions struct {
 	//
 	// false
 	Enabled *bool `json:"Enabled,omitempty" xml:"Enabled,omitempty"`
-	// The length of the original mirrored packet, excluding the length of the VXLAN packet. Default value: **1500**. Valid values: **64*	- to **8500**. Unit: bytes.
+	// The length of the original mirrored packet, excluding the VXLAN packet length. Default value: **1500**. Valid values: **64*	- to **8500**. Unit: bytes.
 	//
 	// - The value of this parameter affects the length of the packet received by the traffic mirror destination. For more information, see the "Mirrored packet length and MTU limits" section in [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
 	//
@@ -154,9 +154,9 @@ type ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions struct {
 	TrafficMirrorFilterId *string `json:"TrafficMirrorFilterId,omitempty" xml:"TrafficMirrorFilterId,omitempty"`
 	// The business status of the traffic mirror session. Valid values:
 	//
-	// - **Normal**: The traffic mirror session is working as expected.
+	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: locked due to overdue payment.
+	// - **FinancialLocked**: financial lock due to overdue payment.
 	//
 	// example:
 	//
@@ -182,13 +182,13 @@ type ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions struct {
 	TrafficMirrorSessionName *string `json:"TrafficMirrorSessionName,omitempty" xml:"TrafficMirrorSessionName,omitempty"`
 	// The status of the traffic mirror session. Valid values:
 	//
-	// - **Creating**: The traffic mirror session is being created.
+	// - **Creating**: The session is being created.
 	//
-	// - **Created**: The traffic mirror session is created.
+	// - **Created**: The session has been created.
 	//
-	// - **Modifying**: The traffic mirror session is being modified.
+	// - **Modifying**: The session is being modified.
 	//
-	// - **Deleting**: The traffic mirror session is being deleted.
+	// - **Deleting**: The session is being deleted.
 	//
 	// example:
 	//
@@ -204,15 +204,15 @@ type ListTrafficMirrorSessionsResponseBodyTrafficMirrorSessions struct {
 	TrafficMirrorTargetId *string `json:"TrafficMirrorTargetId,omitempty" xml:"TrafficMirrorTargetId,omitempty"`
 	// The type of the traffic mirror destination. Valid values:
 	//
-	// - **NetworkInterface**: an elastic network interface (ENI).
+	// - **NetworkInterface**: elastic network interface controller (NIC).
 	//
-	// - **SLB**: an internal-facing SLB instance.
+	// - **SLB**: internal-facing SLB instance.
 	//
 	// example:
 	//
 	// NetworkInterface
 	TrafficMirrorTargetType *string `json:"TrafficMirrorTargetType,omitempty" xml:"TrafficMirrorTargetType,omitempty"`
-	// The VNI that is used to distinguish different mirrored traffic.
+	// The VNI used to distinguish different mirrored traffic.
 	//
 	// example:
 	//

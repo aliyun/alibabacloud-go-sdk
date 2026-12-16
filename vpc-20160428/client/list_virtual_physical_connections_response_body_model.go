@@ -28,11 +28,11 @@ type ListVirtualPhysicalConnectionsResponseBody struct {
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// Indicates whether a next query token exists. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no next query exists.
+	// - If **NextToken*	- is empty, no next query is to be sent.
 	//
-	// - If **NextToken*	- has a return value, the value is the token for the next query.
+	// - If **NextToken*	- has a return value, the value indicates the token for the next query.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListVirtualPhysicalConnectionsResponseBody struct {
 	//
 	// 2A55F69E-EE3D-5CBE-8805-734F7D5B46B9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -131,15 +131,15 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// example:
 	//
-	// Yuhang Economic Development Zone, XX Intersection, Yuhang XX Data Center, Room E***
+	// Intersection of XXX, Yuhang Economic Development Zone, Yuhang XX Data Center, Room E***
 	AdLocation *string `json:"AdLocation,omitempty" xml:"AdLocation,omitempty"`
-	// The Alibaba Cloud account ID of the shared Express Connect circuits owner.
+	// The Alibaba Cloud account ID of the owner of shared Express Connect circuits.
 	//
 	// example:
 	//
 	// 15346073170691****
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The bandwidth of the Express Connect circuit. Unit: Mbit/s.
+	// The bandwidth of the Express Connect circuit. Unit: Mbps.
 	//
 	// example:
 	//
@@ -149,9 +149,9 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// - **Normal**: Enabled.
 	//
-	// - **FinancialLocked**: Locked due to overdue payment.
+	// - **FinancialLocked**: Locked due to overdue payments.
 	//
-	// - **SecurityLocked**: Locked for security reasons.
+	// - **SecurityLocked**: Locked due to security reasons.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
 	// The billing method of the Express Connect circuit.
 	//
-	// Valid values: **Prepaid**, which indicates subscription.
+	// Valid value: **Prepaid**, which indicates subscription.
 	//
 	// example:
 	//
@@ -171,7 +171,7 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// longtel001
 	CircuitCode *string `json:"CircuitCode,omitempty" xml:"CircuitCode,omitempty"`
-	// The time when the Express Connect circuit was created. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the Express Connect circuit was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.
 	//
 	// example:
 	//
@@ -183,29 +183,29 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// desctest
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the Express Connect circuit was enabled. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the Express Connect circuit was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC based on the ISO 8601 standard.
 	//
 	// example:
 	//
 	// 2021-10-08T10:44:00Z
 	EnabledTime *string `json:"EnabledTime,omitempty" xml:"EnabledTime,omitempty"`
-	// The expiration time of the shared Express Connect circuits.
+	// The expiration time of shared Express Connect circuits.
 	//
-	// The time is displayed in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+	// The time is displayed in the YYYY-MM-DDThh:mm:ssZ format in UTC based on the ISO 8601 standard.
 	//
 	// example:
 	//
 	// 2021-11-08T16:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The expected bandwidth value of the shared Express Connect circuits. The expected bandwidth value takes effect only after payment is completed.
+	// The expected bandwidth of shared Express Connect circuits. The expected bandwidth takes effect only after the payment is completed.
 	//
-	// Unit: **M*	- indicates Mbit/s, and **G*	- indicates Gbit/s.
+	// Unit: **M*	- indicates Mbps, and **G*	- indicates Gbps.
 	//
 	// example:
 	//
 	// 50M
 	ExpectSpec *string `json:"ExpectSpec,omitempty" xml:"ExpectSpec,omitempty"`
-	// The carrier that provides the physical line for access. Valid values:
+	// The carrier that provides the physical connection. Valid values:
 	//
 	// - **CT**: China Telecom.
 	//
@@ -225,19 +225,19 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	LineOperator *string `json:"LineOperator,omitempty" xml:"LineOperator,omitempty"`
 	// The status of the Letter of Authorization (LOA). Valid values:
 	//
-	// - **Applying**: The LOA application is being processed.
+	// - **Applying**: Applying for the LOA.
 	//
-	// - **Accept**: The LOA application is approved.
+	// - **Accept**: LOA application approved.
 	//
-	// - **Available**: The LOA is available.
+	// - **Available**: LOA available.
 	//
-	// - **Rejected**: The LOA application is rejected.
+	// - **Rejected**: LOA application rejected.
 	//
-	// - **Completing**: The Express Connect circuit is under construction.
+	// - **Completing**: Under construction for the Express Connect circuit.
 	//
-	// - **Complete**: The Express Connect circuit construction is complete.
+	// - **Complete**: Construction for the Express Connect circuit completed.
 	//
-	// - **Deleted**: The LOA is deleted.
+	// - **Deleted**: LOA deleted.
 	//
 	// example:
 	//
@@ -249,17 +249,17 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// nametest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The payer of the shared Express Connect circuits. Valid values:
+	// The payer of the shared Express Connect circuit. Valid values:
 	//
-	// - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuits is the payer.
+	// - **PayByPhysicalConnectionOwner**: The owner of the Express Connect circuit associated with the shared Express Connect circuit is the payer.
 	//
-	// - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuits is the payer.
+	// - **PayByVirtualPhysicalConnectionOwner**: The owner of the shared Express Connect circuit is the payer.
 	//
 	// example:
 	//
 	// PayByPhysicalConnectionOwner
 	OrderMode *string `json:"OrderMode,omitempty" xml:"OrderMode,omitempty"`
-	// The Alibaba Cloud account ID that owns the Express Connect circuit.
+	// The Alibaba Cloud account ID of the Express Connect circuit.
 	//
 	// example:
 	//
@@ -271,13 +271,13 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// pc-bp1ciz7ekd2grn1as****
 	ParentPhysicalConnectionId *string `json:"ParentPhysicalConnectionId,omitempty" xml:"ParentPhysicalConnectionId,omitempty"`
-	// The geographic location of the on-premises data center.
+	// The geographical location of the on-premises data center.
 	//
 	// example:
 	//
-	// No. XX, XX Street, XX District, Hangzhou, Zhejiang Province
+	// No. XX, XX Street, XX District, Hangzhou, Zhejiang
 	PeerLocation *string `json:"PeerLocation,omitempty" xml:"PeerLocation,omitempty"`
-	// The instance ID of the shared Express Connect circuits.
+	// The instance ID of shared Express Connect circuits.
 	//
 	// example:
 	//
@@ -289,15 +289,15 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// 80
 	PortNumber *string `json:"PortNumber,omitempty" xml:"PortNumber,omitempty"`
-	// The port type of the access device for the Express Connect circuit. Valid values:
+	// The type of the access port for the Express Connect circuit. Valid values:
 	//
 	// - **100Base-T**: 100M Ethernet port.
 	//
-	// - **1000Base-T**: GE electrical port.
+	// - **1000Base-T**: 1 GE port.
 	//
 	// - **1000Base-LX**: GE single-mode optical port (10 km).
 	//
-	// - **10GBase-T**: 10 GE electrical port.
+	// - **10GBase-T**: 10 GE port.
 	//
 	// - **10GBase-LR**: 10 GE single-mode optical port (10 km).
 	//
@@ -325,15 +325,15 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// pc-119mfjzm****
 	RedundantPhysicalConnectionId *string `json:"RedundantPhysicalConnectionId,omitempty" xml:"RedundantPhysicalConnectionId,omitempty"`
-	// The ID of the resource group to which the shared Express Connect circuits belong.
+	// The ID of the resource group to which shared Express Connect circuits belong.
 	//
 	// example:
 	//
 	// rg-acfm3wmsyui****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The bandwidth value of the shared Express Connect circuits.
+	// The bandwidth of shared Express Connect circuits.
 	//
-	// Unit: **M*	- indicates Mbit/s, and **G*	- indicates Gbit/s.
+	// Unit: **M*	- indicates Mbps, and **G*	- indicates Gbps.
 	//
 	// example:
 	//
@@ -341,19 +341,19 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
 	// The status of the Express Connect circuit. Valid values:
 	//
-	// - **Initial**: The application is under review.
+	// - **Initial**: Applying.
 	//
-	// - **Approved**: The application is approved.
+	// - **Approved**: Approved.
 	//
-	// - **Allocating**: Resources are being allocated.
+	// - **Allocating**: Allocating resources.
 	//
-	// - **Allocated**: Under construction.
+	// - **Allocated**: Under construction for connection.
 	//
-	// - **Confirmed**: Waiting for user confirmation.
+	// - **Confirmed**: Pending user confirmation.
 	//
 	// - **Enabled**: Enabled.
 	//
-	// - **Rejected**: The application is rejected.
+	// - **Rejected**: Rejected.
 	//
 	// - **Canceled**: Canceled.
 	//
@@ -365,7 +365,7 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// Enabled
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tag list.
+	// The list of tags.
 	Tags []*ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnectionsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The type of the Express Connect circuit. Default value: **VPC**.
 	//
@@ -373,11 +373,11 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// VPC
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The business status of the shared Express Connect circuits. Valid values:
+	// The business status of shared Express Connect circuits. Valid values:
 	//
-	// - **Confirmed**: The shared Express Connect circuits have been accepted.
+	// - **Confirmed**: The shared Express Connect circuits have been confirmed and accepted.
 	//
-	// - **UnConfirmed**: The shared Express Connect circuits have not been accepted.
+	// - **UnConfirmed**: The shared Express Connect circuits have not been confirmed and accepted.
 	//
 	// - **Deleted**: The shared Express Connect circuits have been deleted.
 	//
@@ -385,7 +385,7 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections struct
 	//
 	// Confirmed
 	VirtualPhysicalConnectionStatus *string `json:"VirtualPhysicalConnectionStatus,omitempty" xml:"VirtualPhysicalConnectionStatus,omitempty"`
-	// The VLAN ID of the shared Express Connect circuits.
+	// The VLAN ID of shared Express Connect circuits.
 	//
 	// example:
 	//
@@ -696,7 +696,7 @@ func (s *ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnections) V
 type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnectionsTags struct {
 	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
@@ -704,7 +704,7 @@ type ListVirtualPhysicalConnectionsResponseBodyVirtualPhysicalConnectionsTags st
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

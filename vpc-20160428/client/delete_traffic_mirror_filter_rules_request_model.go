@@ -30,7 +30,9 @@ type iDeleteTrafficMirrorFilterRulesRequest interface {
 }
 
 type DeleteTrafficMirrorFilterRulesRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
+	// The client token that is used to ensure the idempotence of the request.
+	//
+	// You can generate the value from your client and make sure that the value is unique across different requests. The client token can contain only ASCII characters.
 	//
 	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request may be different.
 	//
@@ -38,11 +40,11 @@ type DeleteTrafficMirrorFilterRulesRequest struct {
 	//
 	// 0c593ea1-3bea-11e9-b96b-88e9fe63****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to only precheck the request. Valid values:
+	// Specifies whether to perform only a dry run on the request. Valid values:
 	//
-	// - **true**: prechecks the request without deleting the inbound or outbound rules. The system checks whether the required parameters are specified, the request format, and the limits. If the request fails the precheck, an error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+	// - **true**: performs a dry run and does not delete the inbound or outbound rules. The system checks whether the required parameters are specified, the request format is valid, and the limits are met. If the request fails the dry run, an error is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): sends the request. If the request passes the precheck, the inbound or outbound rules are deleted.
+	// - **false*	- (default): sends a normal request. After the request passes the dry run, the inbound or outbound rules are deleted.
 	//
 	// example:
 	//
@@ -50,7 +52,7 @@ type DeleteTrafficMirrorFilterRulesRequest struct {
 	DryRun       *bool   `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the traffic mirror. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
+	// The region ID of the traffic mirroring feature. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list. For more information about the regions that support traffic mirroring, see [Traffic mirroring overview](https://help.aliyun.com/document_detail/207513.html).
 	//
 	// This parameter is required.
 	//

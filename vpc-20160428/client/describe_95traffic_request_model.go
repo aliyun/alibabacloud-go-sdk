@@ -28,9 +28,9 @@ type iDescribe95TrafficRequest interface {
 }
 
 type Describe95TrafficRequest struct {
-	// The date to query, in UTC+8. Format: YYYY-MM-DD.
+	// The date to query. Specify the date in Beijing time (UTC+8) in the YYYY-MM-DD format.
 	//
-	// > Only data from the previous month or earlier can be queried.
+	// > You can only query data for the previous month and earlier.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type Describe95TrafficRequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID of the resource.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type Describe95TrafficRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The resource type. Only **cbwp*	- is supported, which indicates Internet Shared Bandwidth.
+	// The resource type. Only **cbwp*	- is supported, which indicates an Internet Shared Bandwidth instance.
 	//
 	// This parameter is required.
 	//

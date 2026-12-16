@@ -30,9 +30,9 @@ type iTagResourcesRequest interface {
 type TagResourcesRequest struct {
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the resources to which you want to create and attach tags.
+	// The region ID of the resource to which you want to create and attach tags.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type TagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource IDs. You can specify up to 50 resource IDs.
+	// The ID of the resource. You can enter up to 50 resource IDs.
 	//
 	// This parameter is required.
 	//
@@ -56,15 +56,15 @@ type TagResourcesRequest struct {
 	//
 	// - **VSWITCH**: vSwitch instance.
 	//
-	// - **ROUTETABLE**: route table instance.
+	// - **ROUTETABLE**: routing table instance.
 	//
-	// - **EIP**: EIP instance.
+	// - **EIP**: elastic IP address (EIP) instance.
 	//
 	// - **VPNGATEWAY**: VPN gateway instance.
 	//
 	// - **NATGATEWAY**: NAT gateway instance.
 	//
-	// - **COMMONBANDWIDTHPACKAGE**: shared bandwidth instance.
+	// - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instance.
 	//
 	// - **PREFIXLIST**: prefix list instance.
 	//
@@ -82,7 +82,7 @@ type TagResourcesRequest struct {
 	//
 	// - **FLOWLOG**: flow log instance.
 	//
-	// - **HAVIP**: high-availability virtual IP address instance.
+	// - **HAVIP**: high-availability (active) virtual IP address instance.
 	//
 	// - **DHCPOPTIONSSET**: DHCP options set instance.
 	//
@@ -203,7 +203,7 @@ func (s *TagResourcesRequest) Validate() error {
 }
 
 type TagResourcesRequestTag struct {
-	// The tag key. You must specify at least one tag key and can specify up to 20 tag keys.
+	// The key of the tag. You must enter at least one tag key and can enter up to 20 tag keys.
 	//
 	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
@@ -213,7 +213,7 @@ type TagResourcesRequestTag struct {
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. You must specify at least one tag value and can specify up to 20 tag values.
+	// The value of the tag. You must enter at least one tag value and can enter up to 20 tag values.
 	//
 	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//

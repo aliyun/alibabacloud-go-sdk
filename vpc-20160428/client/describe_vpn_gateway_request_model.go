@@ -26,11 +26,11 @@ type iDescribeVpnGatewayRequest interface {
 }
 
 type DescribeVpnGatewayRequest struct {
-	// Specifies whether to include pending order data. Valid values:
+	// Specifies whether to include data of orders that have not taken effect. Valid values:
 	//
-	// - **false*	- (default): Does not include pending order data.
+	// - **false*	- (default): does not include data of orders that have not taken effect.
 	//
-	// - **true**: Includes pending order data.
+	// - **true**: includes data of orders that have not taken effect.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DescribeVpnGatewayRequest struct {
 	OwnerId                *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID of the VPN gateway.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) API to obtain the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type DescribeVpnGatewayRequest struct {
 	RegionId             *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the VPN gateway instance.
+	// The instance ID of the VPN gateway.
 	//
 	// This parameter is required.
 	//

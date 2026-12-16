@@ -26,7 +26,7 @@ type iAddGlobalAccelerationInstanceIpRequest interface {
 }
 
 type AddGlobalAccelerationInstanceIpRequest struct {
-	// The instance ID of the Internet Shared Bandwidth instance.
+	// The instance ID.
 	//
 	// This parameter is required.
 	//
@@ -34,9 +34,9 @@ type AddGlobalAccelerationInstanceIpRequest struct {
 	//
 	// ga-Ldefrgbttnyyf****
 	GlobalAccelerationInstanceId *string `json:"GlobalAccelerationInstanceId,omitempty" xml:"GlobalAccelerationInstanceId,omitempty"`
-	// The ID of the EIP. You can call the [DescribeEipAddresses](https://help.aliyun.com/document_detail/36018.html) operation to query the EIP ID.
+	// The ID of the EIP. You can call the [DescribeEipAddresses](https://api.aliyun.com/document/Vpc/2016-04-28/DescribeEipAddresses) operation to query the ID of the EIP.
 	//
-	// > Make sure that the billing method of the EIP is pay-as-you-go and that the EIP and the shared bandwidth instance are in the same region.
+	// > Make sure that the billing method of the EIP is pay-as-you-go and the EIP is in the same region as the Internet Shared Bandwidth instance.
 	//
 	// This parameter is required.
 	//
@@ -46,9 +46,9 @@ type AddGlobalAccelerationInstanceIpRequest struct {
 	IpInstanceId *string `json:"IpInstanceId,omitempty" xml:"IpInstanceId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the Internet Shared Bandwidth instance.
+	// The region where the Internet Shared Bandwidth instance is deployed.
 	//
-	// You can call the **DescribeRegions*	- operation to query region IDs.
+	// You can call the **DescribeRegions*	- operation to query the region ID.
 	//
 	// This parameter is required.
 	//

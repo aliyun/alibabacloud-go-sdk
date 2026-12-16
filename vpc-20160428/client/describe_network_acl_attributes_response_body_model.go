@@ -18,7 +18,7 @@ type iDescribeNetworkAclAttributesResponseBody interface {
 type DescribeNetworkAclAttributesResponseBody struct {
 	// The details of the network ACL.
 	NetworkAclAttribute *DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute `json:"NetworkAclAttribute,omitempty" xml:"NetworkAclAttribute,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *DescribeNetworkAclAttributesResponseBody) Validate() error {
 }
 
 type DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute struct {
-	// The time when the network ACL was created.
+	// The time when the network ACL was created. The time follows the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute struct {
 	NetworkAclName *string `json:"NetworkAclName,omitempty" xml:"NetworkAclName,omitempty"`
 	// The Alibaba Cloud account ID to which the network ACL belongs.
 	//
-	// 	Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
+	// 	Notice: This value is of the Long type and may lose precision in some programming languages. Use it with caution.
 	//
 	// example:
 	//
@@ -105,16 +105,16 @@ type DescribeNetworkAclAttributesResponseBodyNetworkAclAttribute struct {
 	Resources *DescribeNetworkAclAttributesResponseBodyNetworkAclAttributeResources `json:"Resources,omitempty" xml:"Resources,omitempty" type:"Struct"`
 	// The status of the associated resource. Valid values:
 	//
-	// - **Available**: The resource is available.
+	// - **Available**: Available.
 	//
-	// - **Modifying**: The resource is being configured.
+	// - **Modifying**: Being configured.
 	//
 	// example:
 	//
 	// Available
 	Status *string                                                          `json:"Status,omitempty" xml:"Status,omitempty"`
 	Tags   *DescribeNetworkAclAttributesResponseBodyNetworkAclAttributeTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The ID of the virtual private cloud (VPC) associated with the network ACL.
+	// The ID of the VPC associated with the network ACL.
 	//
 	// example:
 	//

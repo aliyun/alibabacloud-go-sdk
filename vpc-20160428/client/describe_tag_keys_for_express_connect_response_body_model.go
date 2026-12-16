@@ -22,7 +22,7 @@ type DescribeTagKeysForExpressConnectResponseBody struct {
 	//
 	// - If **NextToken*	- is empty, no next query is required.
 	//
-	// - If **NextToken*	- returns a value, the value is the token for the next query.
+	// - If **NextToken*	- has a return value, the value indicates the token for the next query.
 	//
 	// example:
 	//

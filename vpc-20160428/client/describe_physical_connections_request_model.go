@@ -38,7 +38,7 @@ type iDescribePhysicalConnectionsRequest interface {
 type DescribePhysicalConnectionsRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters.
+	// You can generate the value from your client. Make sure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.
 	//
 	// example:
 	//
@@ -46,11 +46,11 @@ type DescribePhysicalConnectionsRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The list of filter conditions.
 	Filter []*DescribePhysicalConnectionsRequestFilter `json:"Filter,omitempty" xml:"Filter,omitempty" type:"Repeated"`
-	// Specifies whether to return order data that has not taken effect. Valid values:
+	// Specifies whether to return the data of orders that have not taken effect. Valid values:
 	//
-	// 	- **true**: Returns order data that has not taken effect.
+	// 	- **true**: Returns the data.
 	//
-	// 	- **false*	- (default): Does not return order data that has not taken effect.
+	// 	- **false*	- (default value): Does not return the data.
 	//
 	// example:
 	//
@@ -58,13 +58,13 @@ type DescribePhysicalConnectionsRequest struct {
 	IncludeReservationData *bool   `json:"IncludeReservationData,omitempty" xml:"IncludeReservationData,omitempty"`
 	OwnerAccount           *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId                *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number of the list. Default value: **1**.
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query. Default value: **10**. Valid values: **1*	- to **50**.
+	// The number of entries to return on each page. Default value: **10**. Valid values: **1*	- to **50**.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type DescribePhysicalConnectionsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The region ID of the Express Connect circuit.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain region IDs.
 	//
 	// This parameter is required.
 	//
@@ -231,76 +231,76 @@ func (s *DescribePhysicalConnectionsRequest) Validate() error {
 }
 
 type DescribePhysicalConnectionsRequestFilter struct {
-	// The filter condition. Valid values:
+	// The filter key. Valid values:
 	//
 	// - **PhysicalConnectionId**: the ID of the Express Connect circuit.
 	//
 	// - **AccessPointId**: the ID of the access point.
 	//
-	// - **Type**: the type of the Express Connect circuit. This filter condition supports only the filter value **VPC**.
+	// - **Type**: the type of the Express Connect circuit. This filter condition supports only the **VPC*	- value.
 	//
-	// - **LineOperator**: the carrier of the Express Connect circuit. This filter condition supports the following filter values:
+	// - **LineOperator**: the Internet service provider (ISP) of the Express Connect circuit. This filter condition supports the following values:
 	//
-	//     - **CT**: China Telecom.
+	//     - **CT**: China Telecom
 	//
-	//     - **CU**: China Unicom.
+	//     - **CU**: China Unicom
 	//
-	//     - **CM**: China shift.
+	//     - **CM**: China Mobile
 	//
-	//     - **CO**: Other carriers in the Chinese mainland.
+	//     - **CO**: other ISPs in China
 	//
-	//     - **Equinix**: Equinix.
+	//     - **Equinix**: Equinix
 	//
-	//     - **Other**: Other carriers outside the Chinese mainland.
+	//     - **Other**: other ISPs outside China
 	//
-	// - **Spec**: the specification of the Express Connect circuit. This filter condition supports the following filter values:
+	// - **Spec**: the specification of the Express Connect circuit. This filter condition supports the following values:
 	//
-	//     - **1G and below**.
+	//     - **1G and below**
 	//
-	//     - **10G**.
+	//     - **10G**
 	//
-	//     - **40G**.
+	//     - **40G**
 	//
-	//     - **100G**.
+	//     - **100G**
 	//
-	// >  The **40G*	- and **100G*	- specifications are not available by default. Only users who have submitted an application to their account manager and received approval can use these filter values.
+	// >  The **40G*	- and **100G*	- specifications are not available by default. Only users who have submitted an application to their account manager and obtained approval can use these filter values.
 	//
-	// - **Status**: the status of the Express Connect circuit. This filter condition supports the following filter values:
+	// - **Status**: the status of the Express Connect circuit. This filter condition supports the following values:
 	//
-	//     - **Initial**: pending application.
+	//     - **Initial**: applying
 	//
-	//     - **Approved**: approved.
+	//     - **Approved**: approved
 	//
-	//     - **Allocating**: allocating resources.
+	//     - **Allocating**: allocating resources
 	//
-	//     - **Allocated**: under construction.
+	//     - **Allocated**: constructing access
 	//
-	//     - **Confirmed**: pending user confirmation.
+	//     - **Confirmed**: pending user confirmation
 	//
-	//     - **Enabled**: enabled.
+	//     - **Enabled**: enabled
 	//
-	//     - **Rejected**: application rejected.
+	//     - **Rejected**: deny
 	//
-	//     - **Canceled**: canceled.
+	//     - **Canceled**: canceled
 	//
-	//     - **Allocation Failed**: resource allocation failed.
+	//     - **Allocation Failed**: resource allocation failed
 	//
-	//     - **Terminating**: stopping.
+	//     - **Terminating**: terminating
 	//
-	//     - **Terminated**: stopped.
+	//     - **Terminated**: terminated
 	//
-	// - **Name**: the name of the Express Connect circuit.
+	// - **Name**: the name of the Express Connect circuit
 	//
-	// - **ProductType**: the type of the Express Connect circuit. Valid values:
+	// - **ProductType**: the connection type. Valid values:
 	//
-	//     - **VirtualPhysicalConnection**: shared Express Connect circuit.
+	//     - **VirtualPhysicalConnection**: shared Express Connect circuit
 	//
-	//     - **PhysicalConnection**: dedicated Express Connect circuit.
-	//
-	//
+	//     - **PhysicalConnection**: dedicated Express Connect circuit
 	//
 	//
-	// You can specify up to 5 filter conditions at a time. The filter conditions have an **AND*	- relationship. Results are returned only when all filter conditions are met.
+	//
+	//
+	// You can specify up to 5 filter conditions at a time. The filter conditions are connected by the **AND*	- logical operator. Only the Express Connect circuits that meet all the filter conditions are returned.
 	//
 	// example:
 	//
@@ -345,17 +345,17 @@ func (s *DescribePhysicalConnectionsRequestFilter) Validate() error {
 }
 
 type DescribePhysicalConnectionsRequestTags struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, it cannot be an empty string.
 	//
-	// The tag key can be up to 64 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key can be up to 64 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, it can be an empty string.
 	//
-	// The tag value can be up to 128 characters in length and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

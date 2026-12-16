@@ -64,45 +64,45 @@ type UnTagResourcesRequest struct {
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - **VPC**: virtual private cloud (VPC) instance.
+	// - **VPC**: virtual private cloud (VPC) instances
 	//
-	// - **VSWITCH**: vSwitch instance.
+	// - **VSWITCH**: vSwitch instances
 	//
-	// - **ROUTETABLE**: route table instance.
+	// - **ROUTETABLE**: route table instances
 	//
-	// - **EIP**: elastic IP address (EIP) instance.
+	// - **EIP**: elastic IP address instances
 	//
-	// - **VPNGATEWAY**: VPN gateway instance.
+	// - **VPNGATEWAY**: VPN gateway instances
 	//
-	// - **NATGATEWAY**: NAT gateway instance.
+	// - **NATGATEWAY**: NAT gateway instances
 	//
-	// - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instance.
+	// - **COMMONBANDWIDTHPACKAGE**: Internet Shared Bandwidth instances
 	//
-	// - **PREFIXLIST**: prefix list instance.
+	// - **PREFIXLIST**: prefix list instances
 	//
-	// - **PUBLICIPADDRESSPOOL**: IPAM pool instance.
+	// - **PUBLICIPADDRESSPOOL**: IPAM pool instances
 	//
-	// - **IPV4GATEWAY**: IPv4 gateway instance.
+	// - **IPV4GATEWAY**: IPv4 gateway instances
 	//
-	// - **IPV6GATEWAY**: IPv6 gateway instance.
+	// - **IPV6GATEWAY**: IPv6 gateway instances
 	//
-	// - **NETWORKACL**: network ACL instance.
+	// - **NETWORKACL**: network ACL instances
 	//
-	// - **TRAFFICMIRRORFILTER**: traffic mirror filter instance.
+	// - **TRAFFICMIRRORFILTER**: traffic mirror filter instances
 	//
-	// - **TRAFFICMIRRORSESSION**: traffic mirror session instance.
+	// - **TRAFFICMIRRORSESSION**: traffic mirror session instances
 	//
-	// - **FLOWLOG**: flow log instance.
+	// - **FLOWLOG**: flow log instances
 	//
-	// - **HAVIP**: high-availability virtual IP address instance.
+	// - **HAVIP**: high-availability virtual IP address instances
 	//
-	// - **DHCPOPTIONSSET**: DHCP options set instance.
+	// - **DHCPOPTIONSSET**: DHCP options set instances
 	//
-	// - **GATEWAYENDPOINT**: gateway endpoint instance.
+	// - **GATEWAYENDPOINT**: gateway endpoint instances
 	//
-	// - **IPV6ADDRESS**: IPv6 address instance.
+	// - **IPV6ADDRESS**: IPv6 address instances
 	//
-	// > The resource type values are case-insensitive.
+	// > Resource type values are case-insensitive.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +110,7 @@ type UnTagResourcesRequest struct {
 	//
 	// VPC
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The tag keys to be removed. You can specify up to 20 tag keys.
+	// The tag keys to remove. You can specify up to 20 tag keys.
 	//
 	// A tag key can be up to 128 characters in length and can be an empty string. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//

@@ -14,7 +14,7 @@ type iDeleteForwardEntryResponseBody interface {
 }
 
 type DeleteForwardEntryResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

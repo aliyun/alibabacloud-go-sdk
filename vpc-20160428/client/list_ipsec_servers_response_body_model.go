@@ -30,11 +30,11 @@ type ListIpsecServersResponseBody struct {
 	//
 	// 1
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Valid values:
+	// The pagination token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no subsequent query exists.
+	// - If **NextToken*	- is empty, no subsequent query is required.
 	//
-	// - If **NextToken*	- is returned, the value indicates the token for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ListIpsecServersResponseBody struct {
 	//
 	// 54B48E3D-DF70-471B-AA93-08E683A1B457
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -121,7 +121,7 @@ func (s *ListIpsecServersResponseBody) Validate() error {
 }
 
 type ListIpsecServersResponseBodyIpsecServers struct {
-	// The client CIDR block, which is the CIDR block from which IP addresses are assigned to the virtual network interface controllers (NICs) of clients.
+	// The client CIDR block, which is the IP address range allocated to the virtual NIC of the client.
 	//
 	// example:
 	//
@@ -129,29 +129,29 @@ type ListIpsecServersResponseBodyIpsecServers struct {
 	ClientIpPool *string `json:"ClientIpPool,omitempty" xml:"ClientIpPool,omitempty"`
 	// The time when the IPsec server was created.
 	//
-	// T is the delimiter and Z indicates UTC (Coordinated Universal Time).
+	// T is the delimiter, and Z indicates Coordinated Universal Time (UTC).
 	//
 	// example:
 	//
 	// 2018-12-03T10:11:55Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+	// Specifies whether to delete the negotiated IPsec tunnel and initiate a new negotiation.
 	//
-	// - **true**: Negotiations are reinitiated after the configuration is complete.
+	// - **true**: Negotiation is initiated immediately after the configuration is completed.
 	//
-	// - **false**: Negotiations are reinitiated when traffic is detected.
+	// - **false**: Negotiation is initiated when inbound traffic is detected.
 	//
 	// example:
 	//
 	// false
 	EffectImmediately *bool `json:"EffectImmediately,omitempty" xml:"EffectImmediately,omitempty"`
-	// The instance ID of IDaaS.
+	// The IDaaS instance ID.
 	//
 	// example:
 	//
 	// idaas-cn-hangzhou-****
 	IDaaSInstanceId *string `json:"IDaaSInstanceId,omitempty" xml:"IDaaSInstanceId,omitempty"`
-	// The configurations of Phase 1 negotiations.
+	// The configuration for Phase 1 negotiation.
 	IkeConfig *ListIpsecServersResponseBodyIpsecServersIkeConfig `json:"IkeConfig,omitempty" xml:"IkeConfig,omitempty" type:"Struct"`
 	// The public IP address of the VPN gateway.
 	//
@@ -159,7 +159,7 @@ type ListIpsecServersResponseBodyIpsecServers struct {
 	//
 	// 47.22.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// The configurations of Phase 2 negotiations.
+	// The configuration for Phase 2 negotiation.
 	IpsecConfig *ListIpsecServersResponseBodyIpsecServersIpsecConfig `json:"IpsecConfig,omitempty" xml:"IpsecConfig,omitempty" type:"Struct"`
 	// The ID of the IPsec server.
 	//
@@ -173,7 +173,7 @@ type ListIpsecServersResponseBodyIpsecServers struct {
 	//
 	// test
 	IpsecServerName *string `json:"IpsecServerName,omitempty" xml:"IpsecServerName,omitempty"`
-	// The local CIDR block, which is the VPC-side CIDR block that needs to communicate with the client CIDR block.
+	// The local CIDR block, which refers to the CIDR block on the VPC side that communicates with the client CIDR block.
 	//
 	// example:
 	//
@@ -181,23 +181,23 @@ type ListIpsecServersResponseBodyIpsecServers struct {
 	LocalSubnet *string `json:"LocalSubnet,omitempty" xml:"LocalSubnet,omitempty"`
 	// The maximum number of SSL-VPN connections supported by the VPN gateway.
 	//
-	// > SSL-VPN and the IPsec server share the SSL-VPN connections. For example, if the maximum number of SSL-VPN connections is 5 and three SSL clients are already connected to SSL-VPN, only two more clients can connect to the IPsec server.
+	// > SSL-VPN and IPsec servers share the SSL-VPN connection quota. For example, if the SSL-VPN connection quota is 5 and 3 SSL clients are connected to the SSL-VPN, you can connect 2 more clients to the IPsec server.
 	//
 	// example:
 	//
 	// 5
 	MaxConnections *int32 `json:"MaxConnections,omitempty" xml:"MaxConnections,omitempty"`
-	// Indicates whether two-factor authentication is enabled.
+	// Specifies whether two-factor authentication is enabled.
 	//
-	// - **true**: Two-factor authentication is enabled.
+	// - **true**: Enabled.
 	//
-	// - **false**: Two-factor authentication is disabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// true
 	MultiFactorAuthEnabled *bool `json:"MultiFactorAuthEnabled,omitempty" xml:"MultiFactorAuthEnabled,omitempty"`
-	// The number of clients that are connected to the IPsec server.
+	// The number of clients connected to the IPsec server.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ type ListIpsecServersResponseBodyIpsecServers struct {
 	//
 	// pgw6dy7d****
 	Psk *string `json:"Psk,omitempty" xml:"Psk,omitempty"`
-	// Indicates whether pre-shared key authentication is enabled. The value is **true**, which indicates that pre-shared key authentication is enabled.
+	// Specifies whether pre-shared key authentication is enabled. A value of **true*	- indicates that pre-shared key authentication is enabled.
 	//
 	// example:
 	//
@@ -221,7 +221,7 @@ type ListIpsecServersResponseBodyIpsecServers struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID of the IPsec server.
+	// The ID of the resource group to which the IPsec server belongs.
 	//
 	// You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
 	//
@@ -440,9 +440,9 @@ type ListIpsecServersResponseBodyIpsecServersIkeConfig struct {
 	//
 	// 86400
 	IkeLifetime *int64 `json:"IkeLifetime,omitempty" xml:"IkeLifetime,omitempty"`
-	// The IKE version negotiation mode. Valid values:
+	// The IKE negotiation mode. Valid values:
 	//
-	// **main**: main mode. Negotiations are highly secure.
+	// - **main**: main mode. This mode provides high security during the negotiation process.
 	//
 	// example:
 	//
@@ -460,13 +460,13 @@ type ListIpsecServersResponseBodyIpsecServersIkeConfig struct {
 	//
 	// ikev2
 	IkeVersion *string `json:"IkeVersion,omitempty" xml:"IkeVersion,omitempty"`
-	// The identifier of the IPsec server. The value can be in the FQDN or IP address format. The default value is the public IP address of the selected VPN gateway.
+	// The IPsec server identifier. FQDN and IP address formats are supported. Default value: the public IP address of the selected VPN gateway.
 	//
 	// example:
 	//
 	// 116.64.XX.XX
 	LocalId *string `json:"LocalId,omitempty" xml:"LocalId,omitempty"`
-	// The identifier of the peer. The value can be in the FQDN or IP address format. The default value is empty.
+	// The peer identifier. FQDN and IP address formats are supported. Default value: empty.
 	//
 	// example:
 	//

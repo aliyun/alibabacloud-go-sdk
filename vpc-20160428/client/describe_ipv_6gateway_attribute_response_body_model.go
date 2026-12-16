@@ -46,15 +46,15 @@ type DescribeIpv6GatewayAttributeResponseBody struct {
 	//
 	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: financial lock.
+	// - **FinancialLocked**: Locked due to overdue payments.
 	//
-	// - **SecurityLocked**: security lock.
+	// - **SecurityLocked**: Locked due to security reasons.
 	//
 	// example:
 	//
 	// Normal
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
-	// The time when the IPv6 gateway was created.
+	// The time when the IPv6 gateway was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type DescribeIpv6GatewayAttributeResponseBody struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The expiration time of the IPv6 gateway.
+	// The expiration time of the IPv6 gateway. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
 	//
 	// example:
 	//
@@ -75,7 +75,7 @@ type DescribeIpv6GatewayAttributeResponseBody struct {
 	// The ID of the gateway route table associated with the IPv6 gateway.
 	//
 	//
-	// > This parameter is displayed only for IPv6 gateways that are associated with a gateway route table.
+	// > This parameter is returned only when the IPv6 gateway is associated with a gateway route table.
 	//
 	// example:
 	//
@@ -99,9 +99,9 @@ type DescribeIpv6GatewayAttributeResponseBody struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The Alibaba Cloud account ID of the IPv6 gateway owner.
+	// The Alibaba Cloud account ID to which the IPv6 gateway belongs.
 	//
-	// 	Notice: This value is of the Long type. Precision loss may occur in certain programming languages. Use this value with caution.
+	// 	Notice: This value is of the Long type. Precision loss may occur in some programming languages. Use it with caution.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ type DescribeIpv6GatewayAttributeResponseBody struct {
 	//
 	// 0ED8D006-F706-4D23-88ED-E11ED28DCAC
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -127,9 +127,9 @@ type DescribeIpv6GatewayAttributeResponseBody struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The status of the IPv6 gateway. Valid values:
 	//
-	// - **Pending**: being configured.
+	// - **Pending**: The IPv6 gateway is being configured.
 	//
-	// - **Available**: active.
+	// - **Available**: The IPv6 gateway is available.
 	//
 	// example:
 	//

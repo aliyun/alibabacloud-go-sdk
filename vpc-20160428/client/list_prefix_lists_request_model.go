@@ -40,11 +40,11 @@ type ListPrefixListsRequest struct {
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. Valid values:
+	// The token used to retrieve the next page of results. Valid values:
 	//
-	// - For the first query or if no subsequent query is required, leave this parameter empty.
+	// - If this is the first request or no subsequent requests are to be sent, leave this parameter empty.
 	//
-	// - If a subsequent query is required, set the value to the NextToken value returned from the previous API call.
+	// - If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -52,23 +52,23 @@ type ListPrefixListsRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The IDs of the prefix lists. Valid values of **N**: **1*	- to **100**, which means you can query up to 100 prefix lists at a time.
+	// The IDs of the prefix lists to query. Valid values of **N**: **1*	- to **100**. You can specify up to 100 prefix list IDs at a time.
 	//
 	// example:
 	//
 	// pl-m5estsqsdqwg88hjf****
 	PrefixListIds []*string `json:"PrefixListIds,omitempty" xml:"PrefixListIds,omitempty" type:"Repeated"`
-	// The name of the prefix list.
+	// The name of the prefix list to query.
 	//
-	// The name must be 1 to 128 characters in length, and cannot start with `http://` or `https://`.
+	// The name must be 1 to 128 characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// name
 	PrefixListName *string `json:"PrefixListName,omitempty" xml:"PrefixListName,omitempty"`
-	// The region ID of the prefix list.
+	// The ID of the region where you want to query prefix lists.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -84,7 +84,7 @@ type ListPrefixListsRequest struct {
 	ResourceGroupId      *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The list of tags.
+	// The tags.
 	Tags []*ListPrefixListsRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

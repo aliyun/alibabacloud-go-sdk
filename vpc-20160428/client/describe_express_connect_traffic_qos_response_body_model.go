@@ -24,29 +24,29 @@ type iDescribeExpressConnectTrafficQosResponseBody interface {
 }
 
 type DescribeExpressConnectTrafficQosResponseBody struct {
-	// The number of entries on the current page.
+	// The total number of entries returned.
 	//
 	// example:
 	//
 	// 1
 	Count *string `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The number of entries to return per page. Valid values: **1*	- to **100**. Default value: **20**.
+	// The number of entries per page. Valid values: **1 to 100**. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query. Valid values:
+	// A pagination token. It can be used in the next request to retrieve a new page of results.
 	//
-	// - Leave empty for the first query or when no next query is required.
+	// 	- If **NextToken*	- is empty, no next page exists.
 	//
-	// - If a next query is required, set the value to the **NextToken*	- value returned by the previous API call.
+	// 	- If a value is returned for **NextToken**, the value can be used in the next request to retrieve a new page of results.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The list of QoS policies.
+	// The information about QoS policies.
 	QosList []*DescribeExpressConnectTrafficQosResponseBodyQosList `json:"QosList,omitempty" xml:"QosList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -54,7 +54,7 @@ type DescribeExpressConnectTrafficQosResponseBody struct {
 	//
 	// 4CF20CC7-D1FC-425B-A15B-DF7C8E2131A7
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The number of returned entries.
 	//
 	// example:
 	//
@@ -138,9 +138,9 @@ func (s *DescribeExpressConnectTrafficQosResponseBody) Validate() error {
 }
 
 type DescribeExpressConnectTrafficQosResponseBodyQosList struct {
-	// The list of associated instances.
+	// The information about the instances to which the QoS policy is associated.
 	AssociatedInstanceList []*DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList `json:"AssociatedInstanceList,omitempty" xml:"AssociatedInstanceList,omitempty" type:"Repeated"`
-	// The overall configuration progress of the QoS policy. Valid values: **0*	- to **100**.
+	// The configuration progress of the QoS policy. Valid values: **0*	- to **100**.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type DescribeExpressConnectTrafficQosResponseBodyQosList struct {
 	Progressing *int32 `json:"Progressing,omitempty" xml:"Progressing,omitempty"`
 	// The description of the QoS policy.
 	//
-	// The description must be **0*	- to **256*	- characters in length, and cannot start with `http://` or `https://`.
+	// The description can be up to 256 characters in length. It cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -162,13 +162,13 @@ type DescribeExpressConnectTrafficQosResponseBodyQosList struct {
 	QosId *string `json:"QosId,omitempty" xml:"QosId,omitempty"`
 	// The name of the QoS policy.
 	//
-	// The name must be **0*	- to **128*	- characters in length, and cannot start with `http://` or `https://`.
+	// The name can be up to 128 characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// qos-test
 	QosName *string `json:"QosName,omitempty" xml:"QosName,omitempty"`
-	// The list of QoS queues.
+	// The information about the QoS queues.
 	QueueList []*DescribeExpressConnectTrafficQosResponseBodyQosListQueueList `json:"QueueList,omitempty" xml:"QueueList,omitempty" type:"Repeated"`
 	// The ID of the resource group.
 	//
@@ -176,19 +176,19 @@ type DescribeExpressConnectTrafficQosResponseBodyQosList struct {
 	//
 	// rg-acfmz7vtyl4f***
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The status of the QoS policy. Valid values:
+	// The state of the QoS policy. Valid values:
 	//
 	// - **Normal**: The QoS policy is available.
 	//
 	// - **Configuring**: The QoS policy is being configured.
 	//
-	// > When a QoS policy is in the Configuring state, most creation, update, and deletion operations for QoS policies, QoS queues, and QoS rules are restricted.
+	//  > If a QoS policy is in the Configuring state, you cannot perform most of the operations to create, update, or delete QoS policies, QoS queues, or QoS rules.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tags of the resource.
+	// The tag list.
 	Tags []*DescribeExpressConnectTrafficQosResponseBodyQosListTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
@@ -313,19 +313,19 @@ func (s *DescribeExpressConnectTrafficQosResponseBodyQosList) Validate() error {
 }
 
 type DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList struct {
-	// The ID of the associated instance.
+	// The ID of the instance to which the QoS policy is associated.
 	//
 	// example:
 	//
-	// pc-bp159zj8zujwy3p07****
+	// pc-bp159zj8zujwy3p07j83e
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The configuration progress of the associated instance. Valid values: **0*	- to **100**.
+	// The configuration progress of the instance to which the QoS policy is associated. Valid values: **0*	- to **100**.
 	//
 	// example:
 	//
 	// 100
 	InstanceProgressing *int32 `json:"InstanceProgressing,omitempty" xml:"InstanceProgressing,omitempty"`
-	// The status of the associated instance. Valid values:
+	// The state of the instance to which the QoS policy is associated. Valid values:
 	//
 	// - **Normal**: The instance is available.
 	//
@@ -337,7 +337,7 @@ type DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceList s
 	//
 	// Normal
 	InstanceStatus *string `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
-	// The type of the associated instance. Valid value: **PHYSICALCONNECTION*	- (Express Connect circuit).
+	// The type of the instance to which the QoS policy is associated. Only **PHYSICALCONNECTION*	- is returned.
 	//
 	// example:
 	//
@@ -394,11 +394,11 @@ func (s *DescribeExpressConnectTrafficQosResponseBodyQosListAssociatedInstanceLi
 }
 
 type DescribeExpressConnectTrafficQosResponseBodyQosListQueueList struct {
-	// The bandwidth percentage of the QoS queue.
+	// The percentage of bandwidth allocated to a QoS queue.
 	//
-	// 	- When the QoS queue type is **Medium**, this parameter is required. Valid values: **1*	- to **100**.
+	// - If QueueType is set to **Medium**, this parameter is required. Valid values: **1*	- to **100**.
 	//
-	// 	- When the QoS queue type is **Default**, the value of this parameter is "-".
+	// - If QueueType is set to **Default**, a value of - is returned.
 	//
 	// example:
 	//
@@ -408,11 +408,11 @@ type DescribeExpressConnectTrafficQosResponseBodyQosListQueueList struct {
 	//
 	// example:
 	//
-	// qos-pksbqfmotl5hzq****
+	// qos-pksbqfmotl5hzqmhf8
 	QosId *string `json:"QosId,omitempty" xml:"QosId,omitempty"`
 	// The description of the QoS queue.
 	//
-	// The description must be **0*	- to **256*	- characters in length, and cannot start with `http://` or `https://`.
+	// The description can be up to **256*	- characters in length. It cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -422,11 +422,11 @@ type DescribeExpressConnectTrafficQosResponseBodyQosListQueueList struct {
 	//
 	// example:
 	//
-	// qos-queue-9nyx2u7n71s2rc****
+	// qos-queue-9nyx2u7n71s2rcy4n5
 	QueueId *string `json:"QueueId,omitempty" xml:"QueueId,omitempty"`
 	// The name of the QoS queue.
 	//
-	// The name must be **0*	- to **128*	- characters in length, and cannot start with `http://` or `https://`.
+	// The name can be up to **128*	- characters in length and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
@@ -434,25 +434,26 @@ type DescribeExpressConnectTrafficQosResponseBodyQosListQueueList struct {
 	QueueName *string `json:"QueueName,omitempty" xml:"QueueName,omitempty"`
 	// The type of the QoS queue. Valid values:
 	//
-	// - **High**: High-priority queue.
+	// - **High**: high-priority queue.
 	//
-	// - **Medium**: Medium-priority queue.
+	// - **Medium**: standard queue.
 	//
-	// - **Default**: Default-priority queue.
+	// - **Default**: default queue.
 	//
-	// > You cannot create a default-priority queue.
+	//
+	// > You cannot create a default queue.
 	//
 	// example:
 	//
 	// High
 	QueueType *string `json:"QueueType,omitempty" xml:"QueueType,omitempty"`
-	// The status of the QoS queue. Valid values:
+	// The state of the QoS queue. Valid values:
 	//
-	// - **Normal**: The queue is available.
+	// - **Normal**: The QoS queue is available.
 	//
-	// - **Configuring**: The queue is being configured.
+	// - **Configuring**: The QoS queue is being configured.
 	//
-	// - **Deleting**: The queue is being deleted.
+	// - **Deleting**: The QoS queue is being deleted.
 	//
 	// example:
 	//
@@ -536,13 +537,13 @@ func (s *DescribeExpressConnectTrafficQosResponseBodyQosListQueueList) Validate(
 }
 
 type DescribeExpressConnectTrafficQosResponseBodyQosListTags struct {
-	// The tag key of the resource.
+	// The tag key.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource.
+	// The tag value.
 	//
 	// example:
 	//

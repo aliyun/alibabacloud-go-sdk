@@ -14,7 +14,7 @@ type iDeleteSnatEntryResponseBody interface {
 }
 
 type DeleteSnatEntryResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

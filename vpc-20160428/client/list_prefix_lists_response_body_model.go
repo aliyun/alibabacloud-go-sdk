@@ -28,17 +28,17 @@ type ListPrefixListsResponseBody struct {
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. Valid values:
+	// The token used to retrieve the next page of results. Valid values:
 	//
-	// - If **NextToken*	- is empty, no subsequent query is required.
+	// - If **NextToken*	- is empty, no subsequent pages are available.
 	//
-	// - If **NextToken*	- is returned, the value indicates the token for the next query.
+	// - If **NextToken*	- returns a value, the value is the token used to start the next query.
 	//
 	// example:
 	//
 	// FFmyTO70tTpLG6I3FmYAXGKPd****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The details of the prefix lists.
+	// The information about the prefix lists returned.
 	PrefixLists []*ListPrefixListsResponseBodyPrefixLists `json:"PrefixLists,omitempty" xml:"PrefixLists,omitempty" type:"Repeated"`
 	// The ID of the request.
 	//
@@ -121,9 +121,9 @@ func (s *ListPrefixListsResponseBody) Validate() error {
 }
 
 type ListPrefixListsResponseBodyPrefixLists struct {
-	// The Classless Inter-Domain Routing information of the prefix list.
+	// The Classless Inter-Domain Routing block information of the prefix list.
 	CidrBlocks []*string `json:"CidrBlocks,omitempty" xml:"CidrBlocks,omitempty" type:"Repeated"`
-	// The time when the prefix list was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The time when the prefix list was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
 	//
 	// example:
 	//
@@ -139,7 +139,7 @@ type ListPrefixListsResponseBodyPrefixLists struct {
 	//
 	// IPV4
 	IpVersion *string `json:"IpVersion,omitempty" xml:"IpVersion,omitempty"`
-	// The maximum number of entries of Classless Inter-Domain Routing in the prefix list.
+	// The maximum number of entries for Classless Inter-Domain Routing blocks in the prefix list.
 	//
 	// example:
 	//
@@ -189,7 +189,7 @@ type ListPrefixListsResponseBodyPrefixLists struct {
 	//
 	// Custom
 	PrefixListType *string `json:"PrefixListType,omitempty" xml:"PrefixListType,omitempty"`
-	// The region ID of the prefix list.
+	// The ID of the region where the prefix list resides.
 	//
 	// example:
 	//
@@ -203,9 +203,9 @@ type ListPrefixListsResponseBodyPrefixLists struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The sharing type of the prefix list. Valid values:
 	//
-	// - **Shared**: The prefix list is shared.
+	// - **Shared**: The prefix list is a shared prefix list.
 	//
-	// - Empty: The prefix list is not shared.
+	// - Empty: The prefix list is not a shared prefix list.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ type ListPrefixListsResponseBodyPrefixLists struct {
 	//
 	// Created
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The list of tags.
+	// The tags.
 	Tags []*ListPrefixListsResponseBodyPrefixListsTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

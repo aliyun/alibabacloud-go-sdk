@@ -44,9 +44,9 @@ type iDescribeVpnGatewaysRequest interface {
 type DescribeVpnGatewaysRequest struct {
 	// The billing status of the VPN gateway. Valid values:
 	//
-	// - **Normal**: normal.
+	// - **Normal**: Normal.
 	//
-	// - **FinancialLocked**: locked due to overdue payment.
+	// - **FinancialLocked**: financial lock due to overdue payment.
 	//
 	// example:
 	//
@@ -54,19 +54,19 @@ type DescribeVpnGatewaysRequest struct {
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
 	// The type of the VPN gateway. Valid values:
 	//
-	// - Traditional: traditional VPN gateway that covers IPsec and SSL features.
+	// - **Traditional**: traditional VPN gateway, which supports both IPsec-VPN and SSL-VPN.
 	//
-	// - Enhanced.SiteToSite: enhanced site-to-cloud VPN that covers only IPsec features.
+	// - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway, which supports only IPsec-VPN.
 	//
 	// example:
 	//
 	// Enhanced.SiteToSite
 	GatewayType *string `json:"GatewayType,omitempty" xml:"GatewayType,omitempty"`
-	// Specifies whether to include pending order data. Valid values:
+	// Specifies whether to include unactivated order data. Valid values:
 	//
-	// - **false*	- (default): does not include pending order data.
+	// - **false*	- (default): does not include unactivated order data.
 	//
-	// - **true**: includes pending order data.
+	// - **true**: includes unactivated order data.
 	//
 	// example:
 	//
@@ -74,13 +74,13 @@ type DescribeVpnGatewaysRequest struct {
 	IncludeReservationData *bool   `json:"IncludeReservationData,omitempty" xml:"IncludeReservationData,omitempty"`
 	OwnerAccount           *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId                *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number of the list. Default value: **1**.
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging queries. Valid values: **1*	- to **50**. Default value: **10**.
+	// The number of entries per page in a paging query. Valid values: **1*	- to **50**. Default value: **10**.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type DescribeVpnGatewaysRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The ID of the resource group to which the VPN gateway belongs.
 	//
-	// You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
+	// You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query the resource group ID.
 	//
 	// example:
 	//
@@ -108,15 +108,15 @@ type DescribeVpnGatewaysRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The status of the VPN gateway. Valid values:
 	//
-	// - **init**: initializing.
+	// - **init**: The VPN gateway is being initialized.
 	//
-	// - **provisioning**: preparing.
+	// - **provisioning**: The VPN gateway is being provisioned.
 	//
-	// - **active**: Normal.
+	// - **active**: The VPN gateway is active.
 	//
-	// - **updating**: updating.
+	// - **updating**: The VPN gateway is being updated.
 	//
-	// - **deleting**: deleting.
+	// - **deleting**: The VPN gateway is being deleted.
 	//
 	// example:
 	//

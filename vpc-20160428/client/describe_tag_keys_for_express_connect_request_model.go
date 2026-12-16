@@ -38,9 +38,9 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	//
 	// keyword
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The number of entries to return per page. Valid values: **1*	- to **50**. Default value: **10**.
+	// The number of entries to return per page in a paginated query. Valid values: **1*	- to **50**. Default value: **10**.
 	//
-	// > If the specified value is greater than 50, the server processes it as 50. If no value is specified or the specified value is less than or equal to 0, the server uses the default value 10.
+	// > If the specified value is greater than 50, the server processes it as 50. If the value is not specified or is less than or equal to 0, the server processes it as the default value 10.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	//
 	// - If this is the first query or no next query is required, you do not need to specify this parameter.
 	//
-	// - If a next query is required, set the value to the NextToken value returned from the previous API call.
+	// - If a next query is required, set the value to the NextToken value returned by the previous API call.
 	//
 	// example:
 	//
@@ -58,7 +58,9 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	NextToken    *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// The region ID of the resource.
+	//
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +74,7 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The resource type. Valid values:
 	//
-	// - **PHYSICALCONNECTION**: Express Connect circuit.
+	// - **PHYSICALCONNECTION**: Express Connect circuit instance.
 	//
 	// - **VIRTUALBORDERROUTER**: Virtual Border Router.
 	//
@@ -80,7 +82,7 @@ type DescribeTagKeysForExpressConnectRequest struct {
 	//
 	// - **TRAFFICQOS**: QoS policy.
 	//
-	// > This parameter is conditionally required. If you specify **ResourceId**, you must also specify this parameter. Otherwise, the service returns a MissingParameter (400) error. If you do not specify ResourceId, you can omit this parameter to query the tag keys of all resource types.
+	// > This parameter is conditionally required. If you specify **ResourceId**, you must also specify this parameter. Otherwise, the service returns a MissingParameter (400) error. If you do not specify ResourceId, you can omit this parameter, which indicates that tag keys for all resource types are queried.
 	//
 	// example:
 	//

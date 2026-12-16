@@ -70,21 +70,21 @@ type iDescribeVpnGatewayResponseBody interface {
 }
 
 type DescribeVpnGatewayResponseBody struct {
-	// Indicates whether the automatic route propagation feature is enabled for the VPN gateway. Valid values:
+	// Specifies whether the automatic propagation feature for routing is enabled for the VPN gateway. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// true
 	AutoPropagate *bool `json:"AutoPropagate,omitempty" xml:"AutoPropagate,omitempty"`
-	// The billing status of the VPN gateway. Valid values:
+	// The payment status of the VPN gateway. Valid values:
 	//
-	// - **Normal**: Normal.
+	// - **Normal**: normal.
 	//
-	// - **FinancialLocked**: Locked due to overdue payment.
+	// - **FinancialLocked**: locked due to overdue payment.
 	//
 	// example:
 	//
@@ -92,19 +92,19 @@ type DescribeVpnGatewayResponseBody struct {
 	BusinessStatus *string `json:"BusinessStatus,omitempty" xml:"BusinessStatus,omitempty"`
 	// The billing method. Valid values:
 	//
-	// <props="intl">**POSTPAY**: Pay-as-you-go.
+	// <props="intl">**POSTPAY**: pay-as-you-go billing method.
 	//
-	// <props="partner">**POSTPAY**: Pay-as-you-go.
+	// <props="partner">**POSTPAY**: pay-as-you-go billing method.
 	//
-	// <props="china">**Prepay**: Subscription.
+	// <props="china">**Prepay**: subscription.
 	//
 	// example:
 	//
-	// China site example value: Prepay, International site example value: POSTPAY
+	// Example value for the China site: Prepay. Example value for the international site: POSTPAY
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The timestamp when the VPN gateway was created. Unit: milliseconds.
+	// The timestamp of when the VPN gateway was created. Unit: milliseconds.
 	//
-	// The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the creation time of the VPN gateway.
+	// The timestamp follows the UNIX time format, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
 	//
 	// example:
 	//
@@ -116,66 +116,66 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	// vpngatewaydescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The second IP address assigned by the system to the VPN gateway instance for creating IPsec-VPN connections.
+	// The second IP address assigned by the system to the VPN gateway for creating IPsec-VPN connections.
 	//
-	// This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
+	// This parameter is returned only for VPN gateways that support dual-tunnel IPsec-VPN connections.
 	//
 	// example:
 	//
 	// 47.91.XX.XX
 	DisasterRecoveryInternetIp *string `json:"DisasterRecoveryInternetIp,omitempty" xml:"DisasterRecoveryInternetIp,omitempty"`
-	// The ID of the second vSwitch associated with the VPN gateway instance.
+	// The ID of the second vSwitch associated with the VPN gateway.
 	//
-	// This parameter is returned only for VPN gateway instances that support creating dual-tunnel mode IPsec-VPN connections.
+	// This parameter is returned only for VPN gateways that support dual-tunnel IPsec-VPN connections.
 	//
 	// example:
 	//
 	// vsw-p0w95ql6tmr2ludkt****
 	DisasterRecoveryVSwitchId *string `json:"DisasterRecoveryVSwitchId,omitempty" xml:"DisasterRecoveryVSwitchId,omitempty"`
-	// The BGP feature status of the VPN gateway. Valid values:
+	// The enabling status of the BGP feature for the VPN gateway. Valid values:
 	//
-	// - **true**: Enabled.
+	// - **true**: enabled.
 	//
-	// - **false**: Disabled.
+	// - **false**: disabled.
 	//
 	// example:
 	//
 	// true
 	EnableBgp *bool `json:"EnableBgp,omitempty" xml:"EnableBgp,omitempty"`
-	// The expiration timestamp of the VPN gateway. Unit: milliseconds.
+	// The timestamp of when the VPN gateway expires. Unit: milliseconds.
 	//
-	// The timestamp is in Unix format, representing the total number of milliseconds elapsed from January 1, 1970, 00:00:00 UTC to the expiration time of the VPN gateway.
+	// The timestamp follows the UNIX time format, which indicates the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
 	//
 	// example:
 	//
 	// 1544666102000
 	EndTime        *int64                                        `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	EniInstanceIds *DescribeVpnGatewayResponseBodyEniInstanceIds `json:"EniInstanceIds,omitempty" xml:"EniInstanceIds,omitempty" type:"Struct"`
-	// The VPN gateway type. Valid values:
+	// The type of the VPN gateway. Valid values:
 	//
-	// - **Traditional**: Traditional VPN gateway, covering both IPsec and SSL features.
+	// - **Traditional**: traditional VPN gateway, which supports both IPsec and SSL features.
 	//
-	// - **Enhanced.SiteToSite**: Enhanced site-to-cloud VPN, covering only IPsec features.
+	// - **Enhanced.SiteToSite**: enhanced site-to-cloud VPN gateway, which supports only the IPsec feature.
 	//
 	// example:
 	//
 	// Enhanced.SiteToSite
 	GatewayType *string `json:"GatewayType,omitempty" xml:"GatewayType,omitempty"`
-	// - In scenarios where the VPN gateway instance supports creating single-tunnel mode IPsec-VPN connections, this address is the IP address of the VPN gateway instance and can be used to create IPsec-VPN connections or SSL-VPN connections.
+	// - If the VPN gateway supports single-tunnel IPsec-VPN connections, this parameter indicates the IP address of the VPN gateway, which can be used to create IPsec-VPN or SSL-VPN connections.
 	//
-	// - In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, this address is the first IP address used to create IPsec-VPN connections and cannot be used to create SSL-VPN connections.
+	// - If the VPN gateway supports dual-tunnel IPsec-VPN connections, this parameter indicates the first IP address used to create IPsec-VPN connections. It cannot be used to create SSL-VPN connections.
 	//
-	//     In scenarios where the VPN gateway instance supports creating dual-tunnel mode IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway instance for creating dual-tunnel mode IPsec-VPN connections.
+	//     If the VPN gateway supports dual-tunnel IPsec-VPN connections, the system assigns two IPsec addresses to the VPN gateway for creating dual-tunnel IPsec-VPN connections.
 	//
 	// example:
 	//
 	// 47.22.XX.XX
 	InternetIp *string `json:"InternetIp,omitempty" xml:"InternetIp,omitempty"`
-	// Indicates whether the IPsec-VPN feature is enabled. Valid values:
+	// Specifies whether the IPsec-VPN feature is enabled. Valid values:
 	//
-	// - **enable**: Enabled.
+	// - **enable**: enabled.
 	//
-	// - **disable**: Disabled.
+	// - **disable**: disabled.
 	//
 	// example:
 	//
@@ -187,11 +187,11 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	// vpngatewayname
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The network type of the VPN gateway.
+	// The network type of the VPN gateway. Valid values:
 	//
-	// - **public**: Public VPN gateway.
+	// - **public**: Internet-public VPN gateway.
 	//
-	// - **private**: Private VPN gateway.
+	// - **private**: internal-public VPN gateway.
 	//
 	// example:
 	//
@@ -203,19 +203,19 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	// 27E4E088-8DE0-4672-BF5C-0A412389DB9E
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The pending order data.
+	// The data of orders that have not taken effect.
 	//
 	// >This parameter is returned only when **IncludeReservationData*	- is set to **true**.
 	ReservationData *DescribeVpnGatewayResponseBodyReservationData `json:"ReservationData,omitempty" xml:"ReservationData,omitempty" type:"Struct"`
 	// The ID of the resource group to which the VPN gateway belongs.
 	//
-	// You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) API to query resource group information.
+	// You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group information.
 	//
 	// example:
 	//
 	// rg-acfmzs372yg****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The bandwidth specification of the VPN gateway. Unit: Mbps.
+	// The bandwidth specification of the VPN gateway. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -227,19 +227,19 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	// 5
 	SslMaxConnections *int64 `json:"SslMaxConnections,omitempty" xml:"SslMaxConnections,omitempty"`
-	// The status of the SSL-VPN feature. Valid values:
+	// The enabling status of the SSL-VPN feature. Valid values:
 	//
-	// - **enable**: Enabled.
+	// - **enable**: enabled.
 	//
-	// - **disable**: Disabled.
+	// - **disable**: disabled.
 	//
 	// example:
 	//
 	// enable
 	SslVpn *string `json:"SslVpn,omitempty" xml:"SslVpn,omitempty"`
-	// The IP address for SSL-VPN connections.
+	// The IP address of the SSL-VPN connection.
 	//
-	// This parameter is returned only when SSL-VPN is enabled on a public-network VPN gateway instance that supports creating dual-tunnel mode IPsec-VPN connections.
+	// This parameter is returned only when the SSL-VPN feature is enabled for a VPN gateway instance of the public network type that supports creating dual-tunnel pattern IPsec-VPN connections.
 	//
 	// example:
 	//
@@ -247,55 +247,55 @@ type DescribeVpnGatewayResponseBody struct {
 	SslVpnInternetIp *string `json:"SslVpnInternetIp,omitempty" xml:"SslVpnInternetIp,omitempty"`
 	// The status of the VPN gateway. Valid values:
 	//
-	// - **init**: Initializing.
+	// - **init**: initializing.
 	//
-	// - **provisioning**: Preparing.
+	// - **provisioning**: preparing.
 	//
-	// - **active**: Normal.
+	// - **active**: running.
 	//
-	// - **updating**: Updating.
+	// - **updating**: updating.
 	//
-	// - **deleting**: Deleting.
+	// - **deleting**: deleting.
 	//
 	// example:
 	//
 	// init
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The system-generated tags of the VPN gateway.
+	// The system-generated labels of the VPN gateway.
 	//
-	// - **VpnEnableBgp**: Indicates whether the VPN gateway supports the BGP feature.
+	// - **VpnEnableBgp**: specifies whether the VPN gateway supports the BGP feature.
 	//
-	//     - **true**: Supported.
+	//     - **true**: supported.
 	//
-	//     - **false**: Not supported.
+	//     - **false**: not supported.
 	//
-	// - **VisuallySsl**: Indicates whether the VPN gateway supports viewing SSL client connection information.
+	// - **VisuallySsl**: specifies whether the VPN gateway supports viewing the connection information of SSL clients.
 	//
-	//     - **true**: Supported.
+	//     - **true**: supported.
 	//
-	//     - **false**: Not supported.
+	//     - **false**: not supported.
 	//
-	// - **PbrPriority**: Indicates whether the VPN gateway supports configuring policy priorities for policy-based routes.
+	// - **PbrPriority**: specifies whether the VPN gateway supports configuring policy priority for policy-based routing.
 	//
-	//     - **true**: Supported.
+	//     - **true**: supported.
 	//
-	//     - **false**: Not supported.
+	//     - **false**: not supported.
 	//
-	// - **VpnNewImage**: Indicates whether the VPN gateway is a new-generation VPN gateway.
+	// - **VpnNewImage**: specifies whether the VPN gateway is a new-type VPN gateway.
 	//
-	//     - **true**: Yes.
+	//     - **true**: yes.
 	//
-	//     - **false**: No.
+	//     - **false**: no.
 	//
-	// - **description**: The description of the VPN gateway, used for internal system purposes only.
+	// - **description**: the description of the VPN gateway, for internal system use only.
 	//
-	// - **VpnVersion**: The version number of the VPN gateway.
+	// - **VpnVersion**: the version number of the VPN gateway.
 	//
-	// - **IDaaSNewVersion**: Indicates whether the VPN gateway supports binding to EIAM 2.0 instances.
+	// - **IDaaSNewVersion**: specifies whether the VPN gateway supports attaching an EIAM 2.0 instance.
 	//
-	//     - **true**: Supported.
+	//     - **true**: supported.
 	//
-	//     - **false**: Not supported.
+	//     - **false**: not supported.
 	//
 	// example:
 	//
@@ -314,21 +314,21 @@ type DescribeVpnGatewayResponseBody struct {
 	//
 	// vpc-bp19m2yx1m5q0avyq****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the VPN gateway instance.
+	// The instance ID of the VPN gateway.
 	//
 	// example:
 	//
 	// vpn-bp1r3v1xqkl0w519g****
 	VpnGatewayId *string `json:"VpnGatewayId,omitempty" xml:"VpnGatewayId,omitempty"`
-	// <props="intl">The type of the VPN gateway. Value: **Normal**, indicating a standard type.
+	// <props="intl">The type of the VPN gateway. Valid value: **Normal**, which indicates a standard VPN gateway.
 	//
 	// <props="china">
 	//
 	// The type of the VPN gateway. Valid values:
 	//
-	// - **Normal**: Standard type.
+	// - **Normal**: standard VPN gateway.
 	//
-	// - **NationalStandard**: Chinese national cryptographic algorithm type.
+	// - **NationalStandard**: National Standard VPN gateway.
 	//
 	// example:
 	//
@@ -650,63 +650,65 @@ func (s *DescribeVpnGatewayResponseBodyEniInstanceIds) Validate() error {
 }
 
 type DescribeVpnGatewayResponseBodyReservationData struct {
-	// If the pending order type is **TEMP_UPGRADE*	- (temporary upgrade), this parameter indicates the restoration time for the temporary upgrade.
+	// If the order type is **TEMP_UPGRADE*	- (temporary upgrade), this parameter indicates the time when the temporary upgrade is rolled back.
 	//
-	// If the pending order type is **RENEWCHANGE*	- (renewal with specification change) or **RENEW*	- (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.
+	// If the order type is **RENEWCHANGE*	- (renewal with specification change) or **RENEW*	- (renewal), this parameter indicates the time when the renewal or renewal with specification change takes effect.
+	//
+	// The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2020-07-20T16:00:00Z
 	ReservationEndTime *string `json:"ReservationEndTime,omitempty" xml:"ReservationEndTime,omitempty"`
-	// The IPsec-VPN feature status of the pending order. Valid values:
+	// The enabling status of the IPsec-VPN feature for the order that has not taken effect. Valid values:
 	//
-	// - **enable**: Enabled.
+	// - **enable**: enabled.
 	//
-	// - **disable**: Disabled.
+	// - **disable**: disabled.
 	//
 	// example:
 	//
 	// enable
 	ReservationIpsec *string `json:"ReservationIpsec,omitempty" xml:"ReservationIpsec,omitempty"`
-	// The maximum number of concurrent SSL-VPN connections for the pending order.
+	// The maximum number of concurrent SSL-VPN connections for the order that has not taken effect.
 	//
 	// example:
 	//
 	// 5
 	ReservationMaxConnections *int32 `json:"ReservationMaxConnections,omitempty" xml:"ReservationMaxConnections,omitempty"`
-	// The type of the pending order. Valid values:
+	// The type of the order that has not taken effect. Valid values:
 	//
-	// - **RENEWCHANGE**: Renewal with specification change.
+	// - **RENEWCHANGE**: renewal with specification change.
 	//
-	// - **TEMP_UPGRADE**: Temporary upgrade.
+	// - **TEMP_UPGRADE**: temporary upgrade.
 	//
-	// - **RENEW**: Renewal.
+	// - **RENEW**: renewal.
 	//
 	// example:
 	//
 	// TEMP_UPGRADE
 	ReservationOrderType *string `json:"ReservationOrderType,omitempty" xml:"ReservationOrderType,omitempty"`
-	// The bandwidth specification of the pending order. Unit: Mbps.
+	// The bandwidth specification of the order that has not taken effect. Unit: Mbit/s.
 	//
 	// example:
 	//
 	// 5
 	ReservationSpec *string `json:"ReservationSpec,omitempty" xml:"ReservationSpec,omitempty"`
-	// The SSL-VPN feature status of the pending order. Valid values:
+	// The enabling status of the SSL-VPN feature for the order that has not taken effect. Valid values:
 	//
-	// - **enable**: Enabled.
+	// - **enable**: enabled.
 	//
-	// - **disable**: Disabled.
+	// - **disable**: disabled.
 	//
 	// example:
 	//
 	// enable
 	ReservationSsl *string `json:"ReservationSsl,omitempty" xml:"ReservationSsl,omitempty"`
-	// The status of the pending order. Valid values:
+	// The status of the order that has not taken effect. Valid values:
 	//
-	// - **1**: Indicates that the renewal or renewal with specification change order has not taken effect.
+	// - **1**: The renewal or renewal with specification change order has not taken effect.
 	//
-	// - **2**: Indicates that the temporary upgrade order has taken effect. After the restoration time is reached, the system will restore the VPN gateway specification to the specification before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl*	- represent the specifications before the temporary upgrade of the VPN gateway.
+	// - **2**: The temporary upgrade order has taken effect. After the restoration time is reached, the system restores the specifications of the VPN gateway to the specifications before the temporary upgrade. In this case, **ReservationIpsec**, **ReservationMaxConnections**, **ReservationSpec**, and **ReservationSsl*	- indicate the specifications of the VPN gateway before the temporary upgrade.
 	//
 	// example:
 	//

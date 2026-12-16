@@ -16,7 +16,7 @@ type iCreateIpv6EgressOnlyRuleResponseBody interface {
 }
 
 type CreateIpv6EgressOnlyRuleResponseBody struct {
-	// The ID of the egress-only rule.
+	// The ID of the IPv6 egress-only rule.
 	//
 	// example:
 	//

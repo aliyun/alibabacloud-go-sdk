@@ -20,13 +20,13 @@ type iListNatIpCidrsResponseBody interface {
 }
 
 type ListNatIpCidrsResponseBody struct {
-	// The list of NAT CIDR blocks.
+	// The NAT CIDR blocks.
 	NatIpCidrs []*ListNatIpCidrsResponseBodyNatIpCidrs `json:"NatIpCidrs,omitempty" xml:"NatIpCidrs,omitempty" type:"Repeated"`
-	// The token for the next query. Valid values:
+	// The token that is used to query the next page.
 	//
-	// - If **NextToken*	- is empty, no next query is available.
+	// - If **NextToken*	- is empty, no next query is to be sent.
 	//
-	// - If **NextToken*	- returns a value, the value indicates the token for the next query.
+	// - If **NextToken*	- is returned, the value indicates the token that is used to start the next query.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type ListNatIpCidrsResponseBodyNatIpCidrs struct {
 	//
 	// Name
 	NatIpCidrName *string `json:"NatIpCidrName,omitempty" xml:"NatIpCidrName,omitempty"`
-	// The status of the NAT CIDR block. Valid values: **Available**, which indicates that the NAT CIDR block is active.
+	// The status of the NAT CIDR block. Valid value: **Available**, which indicates that the NAT CIDR block is active.
 	//
 	// example:
 	//

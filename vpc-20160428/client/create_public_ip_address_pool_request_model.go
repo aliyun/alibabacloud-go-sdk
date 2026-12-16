@@ -42,11 +42,11 @@ type iCreatePublicIpAddressPoolRequest interface {
 }
 
 type CreatePublicIpAddressPoolRequest struct {
-	// The service type of the IP address pool. Valid values:
+	// The business type of the IP address pool. Valid values:
 	//
-	// - **CloudBox**: CloudBox. Only CloudBox users can select this type.
+	// - **CloudBox**: CloudBox. Only CloudBox users can select this value.
 	//
-	// - **Default*	- (default): default, which indicates no special type.
+	// - **Default*	- (default): default. This value indicates a non-special type.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CreatePublicIpAddressPoolRequest struct {
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
 	//
 	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
 	//
@@ -64,7 +64,7 @@ type CreatePublicIpAddressPoolRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The description of the IP address pool.
 	//
-	// The description must be 0 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The description must be 0 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type CreatePublicIpAddressPoolRequest struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Specifies whether to only precheck the request. Valid values:
 	//
-	// - **true**: prechecks the request without creating the IP address pool. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+	// - **true**: prechecks the request without creating the IP address pool. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
 	//
 	// - **false*	- (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
 	//
@@ -88,7 +88,7 @@ type CreatePublicIpAddressPoolRequest struct {
 	//
 	// For more information about BGP (multi-ISP) and BGP (multi-ISP) Pro lines, see [EIP line types](https://help.aliyun.com/document_detail/32321.html).
 	//
-	// - If you are added to the whitelist for single-ISP bandwidth, you can also select the following types:
+	// - If you are a whitelisted user for single-ISP bandwidth, you can also select the following values:
 	//
 	//     - **ChinaTelecom**: China Telecom
 	//
@@ -102,7 +102,7 @@ type CreatePublicIpAddressPoolRequest struct {
 	//
 	//     - **ChinaMobile_L2**: China Mobile L2
 	//
-	// - If you are a Finance Cloud user in the China (Hangzhou) region, this parameter is required. Set the value to **BGP_FinanceCloud**.
+	// - If you are an Alibaba Finance Cloud user in the China (Hangzhou) region, this parameter is required. Valid value: **BGP_FinanceCloud**.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type CreatePublicIpAddressPoolRequest struct {
 	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
 	// The name of the IP address pool.
 	//
-	// The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
+	// The name must be 0 to 128 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type CreatePublicIpAddressPoolRequest struct {
 	Name         *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the region where the IP address pool is created.
+	// The ID of the region where you want to create the IP address pool.
 	//
 	// This parameter is required.
 	//
@@ -136,15 +136,15 @@ type CreatePublicIpAddressPoolRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The security protection level.
 	//
-	// - If this parameter is left empty, Anti-DDoS Basic is used by default.
+	// - If you leave this parameter empty, Anti-DDoS Basic is used by default.
 	//
-	// - If this parameter is set to **AntiDDoS_Enhanced**, Anti-DDoS (Enhanced) is used.
+	// - If you set this parameter to **AntiDDoS_Enhanced**, Anti-DDoS (Enhanced) is used.
 	SecurityProtectionTypes []*string `json:"SecurityProtectionTypes,omitempty" xml:"SecurityProtectionTypes,omitempty" type:"Repeated"`
 	// The tags of the resource.
 	Tag []*CreatePublicIpAddressPoolRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The zone of the IP address pool.
 	//
-	// This parameter is required only when **BizType*	- is set to **CloudBox**, which indicates that the service type of the IP address pool is CloudBox.
+	// This parameter is required only when **BizType*	- is set to **CloudBox**, which means the business type of the IP address pool is CloudBox.
 	Zones []*string `json:"Zones,omitempty" xml:"Zones,omitempty" type:"Repeated"`
 }
 
@@ -305,17 +305,17 @@ func (s *CreatePublicIpAddressPoolRequest) Validate() error {
 }
 
 type CreatePublicIpAddressPoolRequestTag struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
 	//
-	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// A tag key can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
 	//
-	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// A tag value can be up to 128 characters in length and cannot start with aliyun or acs:, or contain http:// or https://.
 	//
 	// example:
 	//

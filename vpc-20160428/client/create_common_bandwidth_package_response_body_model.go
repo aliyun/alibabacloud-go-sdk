@@ -24,7 +24,7 @@ type CreateCommonBandwidthPackageResponseBody struct {
 	//
 	// cbwp-bp1vevu8h3ieh****
 	BandwidthPackageId *string `json:"BandwidthPackageId,omitempty" xml:"BandwidthPackageId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

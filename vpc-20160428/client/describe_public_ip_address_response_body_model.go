@@ -48,7 +48,7 @@ type DescribePublicIpAddressResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query.
+	// The number of entries per page for a paged query.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type DescribePublicIpAddressResponseBody struct {
 	//
 	// 110.11.1.0/24
 	PublicIpAddress []*string `json:"PublicIpAddress,omitempty" xml:"PublicIpAddress,omitempty" type:"Repeated"`
-	// The region ID of the public IP address.
+	// The ID of the region to which the public IP address belongs.
 	//
 	// example:
 	//

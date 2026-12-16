@@ -24,7 +24,7 @@ type iListVpnCertificateAssociationsRequest interface {
 }
 
 type ListVpnCertificateAssociationsRequest struct {
-	// The list of certificate IDs.
+	// The IDs of the certificates.
 	//
 	// You can query the associations between up to 20 SSL certificates and VPN gateway instances at a time.
 	//
@@ -42,17 +42,17 @@ type ListVpnCertificateAssociationsRequest struct {
 	//
 	// Signature
 	CertificateType *string `json:"CertificateType,omitempty" xml:"CertificateType,omitempty"`
-	// The number of entries per page. Valid values: **1*	- to **20**. Default value: **10**.
+	// The number of entries to return on each page. Valid values: **1*	- to **20**. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If this is the first query or no subsequent query exists, leave this parameter empty.
+	// - If this is your first query or no subsequent query is required, you do not need to specify this parameter.
 	//
-	// - If a subsequent query exists, set this parameter to the **NextToken*	- value returned by the previous API call.
+	// - If a subsequent query is required, set this parameter to the **NextToken*	- value returned by the previous API call.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListVpnCertificateAssociationsRequest struct {
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
 	// The region ID of the VPN gateway.
 	//
-	// You can call [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) to query the region ID.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -68,9 +68,9 @@ type ListVpnCertificateAssociationsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of VPN gateway instance IDs.
+	// The VPN gateway instance IDs.
 	//
-	// You can query the associations between up to 20 VPN gateway instances and SSL certificates at a time.
+	// You can query the attachments between up to 20 VPN gateway instances and SSL certificates at a time.
 	//
 	// example:
 	//

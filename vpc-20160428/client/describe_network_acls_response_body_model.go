@@ -29,7 +29,7 @@ type DescribeNetworkAclsResponseBody struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for a paging query.
+	// The number of entries per page in a paging query.
 	//
 	// example:
 	//

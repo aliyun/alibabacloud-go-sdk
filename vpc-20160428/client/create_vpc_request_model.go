@@ -58,7 +58,7 @@ type CreateVpcRequest struct {
 	//
 	// - We recommend that you use the private IPv4 addresses specified in RFC 1918 as the primary IPv4 CIDR block of the VPC. The subnet mask must be 16 to 28 bits in length. Examples: 10.0.0.0/16, 172.16.0.0/16, and 192.168.0.0/16.
 	//
-	// - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, and their subnets as the primary IPv4 CIDR block of a virtual private cloud (VPC).
+	// - You can also use a custom CIDR block other than 100.64.0.0/10, 224.0.0.0/4, 127.0.0.0/8, 169.254.0.0/16, or their subnets as the primary IPv4 CIDR block of the virtual private cloud (VPC).
 	//
 	// example:
 	//
@@ -66,9 +66,9 @@ type CreateVpcRequest struct {
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+	// You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
 	//
-	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is unique.
+	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request is different.
 	//
 	// example:
 	//
@@ -82,11 +82,11 @@ type CreateVpcRequest struct {
 	//
 	// This is my first Vpc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Specifies whether to perform a dry run. Valid values:
+	// Specifies whether to perform only a dry run. Valid values:
 	//
-	// - **true**: performs a dry run and does not create a VPC. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the DryRunOperation error code.
+	// - **true**: performs only a dry run and does not create the VPC. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): sends a normal request. If the request passes the dry run, the system returns an HTTP 2xx status code and directly creates a VPC.
+	// - **false*	- (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the system proceeds to create a VPC.
 	//
 	// example:
 	//
@@ -94,9 +94,9 @@ type CreateVpcRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to enable the DNS hostname feature. Valid values:
 	//
-	// - **false*	- (default): disables the DNS hostname feature.
+	// - **false*	- (default): disables the feature.
 	//
-	// - **true**: enables the DNS hostname feature.
+	// - **true**: enables the feature.
 	//
 	// example:
 	//
@@ -112,9 +112,9 @@ type CreateVpcRequest struct {
 	//
 	// false
 	EnableIpv6 *bool `json:"EnableIpv6,omitempty" xml:"EnableIpv6,omitempty"`
-	// The subnet mask of the IPv4 CIDR block to be allocated from the IPAM pool.
+	// The subnet mask length of the IPv4 CIDR block to be allocated from the IPAM pool.
 	//
-	// > When you create a VPC by specifying an IPAM pool, you must specify at least one of the CidrBlock and Ipv4CidrMask parameters.
+	// > When you specify an IPAM pool to create a VPC, you must specify at least one of the CidrBlock and Ipv4CidrMask parameters.
 	//
 	// example:
 	//
@@ -126,13 +126,13 @@ type CreateVpcRequest struct {
 	//
 	// ipam-pool-sycmt3p2a9v63i****
 	Ipv4IpamPoolId *string `json:"Ipv4IpamPoolId,omitempty" xml:"Ipv4IpamPoolId,omitempty"`
-	// The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you must first call the [AllocateVpcIpv6Cidr](https://help.aliyun.com/document_detail/448916.html) operation to reserve the specified IPv6 CIDR block and pass it in.
+	// The IPv6 CIDR block of the VPC. When you enable IPv6 for the VPC, the system will assign an IPv6 CIDR block. To specify an IPv6 CIDR block, you must first invoke the [AllocateVpcIpv6Cidr](https://help.aliyun.com/document_detail/448916.html) operation to reserve the specified IPv6 CIDR block and pass it in.
 	//
 	// example:
 	//
 	// 2408:XXXX:0:6a::/56
 	Ipv6CidrBlock *string `json:"Ipv6CidrBlock,omitempty" xml:"Ipv6CidrBlock,omitempty"`
-	// The subnet mask of the IPv6 CIDR block to be added to the VPC from the IPAM pool.
+	// The subnet mask length of the IPv6 CIDR block to be allocated from the IPAM pool for the VPC.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type CreateVpcRequest struct {
 	//
 	// ipam-pool-bp1aq51kkfh477z03****
 	Ipv6IpamPoolId *string `json:"Ipv6IpamPoolId,omitempty" xml:"Ipv6IpamPoolId,omitempty"`
-	// The ISP of the IPv6 CIDR block of the VPC. Valid values:
+	// The ISP type of the IPv6 CIDR block of the VPC. Valid values:
 	//
 	// - **BGP*	- (default): Alibaba Cloud BGP IPv6.
 	//
@@ -154,7 +154,7 @@ type CreateVpcRequest struct {
 	//
 	// - **ChinaTelecom**: China Telecom (single line).
 	//
-	// > If you are granted permissions to use single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+	// > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
 	//
 	// example:
 	//
@@ -186,7 +186,7 @@ type CreateVpcRequest struct {
 	Tag []*CreateVpcRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The user CIDR block. Separate multiple CIDR blocks with commas (,). You can specify up to three CIDR blocks.
 	//
-	// For more information about user CIDR blocks, see the "What is a user CIDR block?" section in [Virtual Private Cloud (VPC) FAQ](https://help.aliyun.com/document_detail/185311.html).
+	// For more information about user CIDR blocks, see `What is a user CIDR block?` in the virtual private cloud (VPC) FAQ.
 	//
 	// example:
 	//
@@ -413,7 +413,7 @@ func (s *CreateVpcRequest) Validate() error {
 }
 
 type CreateVpcRequestTag struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
 	//
 	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
 	//
@@ -421,7 +421,7 @@ type CreateVpcRequestTag struct {
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
 	//
 	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
 	//

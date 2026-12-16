@@ -62,7 +62,7 @@ func (s *Describe95TrafficResponseBody) Validate() error {
 }
 
 type Describe95TrafficResponseBodyTraffic95Summary struct {
-	// The peak bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.
+	// The peak bandwidth of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.
 	//
 	// example:
 	//
@@ -82,19 +82,19 @@ type Describe95TrafficResponseBodyTraffic95Summary struct {
 	//
 	// cbwp-wz9j19xrwf78fvz7*****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The billable methods of the Internet Shared Bandwidth instance on the queried date. Valid values:
+	// The billable methods of the Internet Shared Bandwidth instance on the queried day. Valid values:
 	//
-	// - **PayBy95**: enhanced 95th percentile billing.
+	// - **PayBy95**: enhanced 95th percentile billing method
 	//
-	// - **PayByBandwidth**: pay-by-bandwidth.
+	// - **PayByBandwidth**: pay-by-bandwidth
 	//
-	// - **PayByDominantTraffic**: pay-by-dominant-traffic.
+	// - **PayByDominantTraffic**: pay-by-dominant-traffic
 	//
 	// example:
 	//
 	// PayBy95
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
-	// The minimum guaranteed bandwidth of the Internet Shared Bandwidth instance on the queried date. Unit: Mbit/s.
+	// The minimum bandwidth commitment of the Internet Shared Bandwidth instance on the queried day. Unit: Mbit/s.
 	//
 	// example:
 	//

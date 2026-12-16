@@ -20,13 +20,13 @@ type iDeleteVpnAttachmentResponseBody interface {
 }
 
 type DeleteVpnAttachmentResponseBody struct {
-	// The status code returned by the current task. A value of **200*	- indicates that the task is successful.
+	// The status code returned for the current task. A value of **200*	- indicates that the task is successful.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The message returned by the current task.
+	// The message returned for the current task.
 	//
 	// example:
 	//
@@ -38,11 +38,11 @@ type DeleteVpnAttachmentResponseBody struct {
 	//
 	// 29440C49-398F-3D06-BA8B-E3CD13F3246D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the current task is successfully executed.
+	// Indicates whether the current task was successfully executed.
 	//
-	// - **true**: The task is successfully executed.
+	// - **true**: The task was successfully executed.
 	//
-	// - **false**: The task failed to be executed.
+	// - **false**: The task was not successfully executed.
 	//
 	// example:
 	//

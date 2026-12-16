@@ -24,9 +24,9 @@ type ListDhcpOptionsSetsResponseBody struct {
 	DhcpOptionsSets []*ListDhcpOptionsSetsResponseBodyDhcpOptionsSets `json:"DhcpOptionsSets,omitempty" xml:"DhcpOptionsSets,omitempty" type:"Repeated"`
 	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no subsequent query is required.
+	// - If **NextToken*	- is empty, no subsequent query is available.
 	//
-	// - If **NextToken*	- returns a value, the value is the token for the next query.
+	// - If **NextToken*	- returns a value, the value indicates the token used to start the next query.
 	//
 	// example:
 	//
@@ -154,7 +154,7 @@ type ListDhcpOptionsSetsResponseBodyDhcpOptionsSets struct {
 	//
 	// - **InUse**: In use.
 	//
-	// - **Pending**: Being configured.
+	// - **Pending**: Pending.
 	//
 	// - **Deleted**: Deleted.
 	//

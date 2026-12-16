@@ -38,11 +38,11 @@ type ListTagResourcesForExpressConnectRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If this is the first query or no subsequent query is required, you do not need to specify this parameter.
+	// - If this is the first query or no next query is available, you do not need to specify this parameter.
 	//
-	// - If a subsequent query is required, set the value to the **NextToken*	- value returned from the previous API call.
+	// - If a next query is available, set the value to the **NextToken*	- value returned from the previous API call.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListTagResourcesForExpressConnectRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The list of resource IDs.
+	// The list of resource IDs. You must specify at least one of ResourceId.N and Tag.N. If neither is specified, the API returns BothEmpty.TagsAndResources.
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -72,7 +72,7 @@ type ListTagResourcesForExpressConnectRequest struct {
 	//
 	// - **ROUTERINTERFACE**: VBR connection.
 	//
-	// - **TRAFFICQOS**: Quality of Service (QoS) policy.
+	// - **TRAFFICQOS**: QoS policy.
 	//
 	// This parameter is required.
 	//
@@ -80,7 +80,7 @@ type ListTagResourcesForExpressConnectRequest struct {
 	//
 	// PHYSICALCONNECTION
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of tags.
+	// The list of tags. You must specify at least one of ResourceId.N and Tag.N (Tag.N.Key and Tag.N.Value). If neither is specified, the API returns BothEmpty.TagsAndResources.
 	Tag []*ListTagResourcesForExpressConnectRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -196,17 +196,17 @@ func (s *ListTagResourcesForExpressConnectRequest) Validate() error {
 }
 
 type ListTagResourcesForExpressConnectRequestTag struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
 	//
-	// The tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. You can specify an empty string for this parameter.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
 	//
-	// The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

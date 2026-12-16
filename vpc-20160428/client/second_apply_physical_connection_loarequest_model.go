@@ -58,7 +58,7 @@ type SecondApplyPhysicalConnectionLOARequest struct {
 	//
 	// 123e4567-e89b-12d3-a456-426655440000
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The name of the customer company that accesses the Express Connect circuit.
+	// The name of the company that connects to the Express Connect circuit.
 	//
 	// This parameter is required.
 	//
@@ -102,13 +102,13 @@ type SecondApplyPhysicalConnectionLOARequest struct {
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The information about the construction engineers.
 	PMInfo []*SecondApplyPhysicalConnectionLOARequestPMInfo `json:"PMInfo,omitempty" xml:"PMInfo,omitempty" type:"Repeated"`
-	// The geographic location where the Express Connect circuit is deployed.
+	// The geographical location where the Express Connect circuit is deployed.
 	//
 	// example:
 	//
 	// Hangzhou
 	PeerLocation *string `json:"PeerLocation,omitempty" xml:"PeerLocation,omitempty"`
-	// The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the most recent region list.
+	// The region where the Express Connect circuit is deployed. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -276,9 +276,9 @@ func (s *SecondApplyPhysicalConnectionLOARequest) Validate() error {
 }
 
 type SecondApplyPhysicalConnectionLOARequestPMInfo struct {
-	// The ID number of the construction engineer. You can enter an ID card number or an international passport number.
+	// The ID number of the construction engineer. You can enter an ID card number or a passport number.
 	//
-	// You can configure the information of up to 16 construction engineers.
+	// You can configure information for up to 16 construction engineers.
 	//
 	// example:
 	//
@@ -288,7 +288,7 @@ type SecondApplyPhysicalConnectionLOARequestPMInfo struct {
 	//
 	// - **IDCard**: ID card.
 	//
-	// - **Passport**: international passport.
+	// - **Passport**: passport.
 	//
 	// example:
 	//

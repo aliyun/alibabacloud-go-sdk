@@ -56,21 +56,21 @@ type iDescribeIpv6AddressesRequest interface {
 type DescribeIpv6AddressesRequest struct {
 	// The type of the IPv6 address. Valid values:
 	//
-	// 	- IPv6Address (default): queries an IPv6 instance that has a single IPv6 address.
+	// 	- IPv6Address (default): queries IPv6 instances with a single IPv6 address.
 	//
-	// 	- IPv6Prefix: queries an IPv6 instance that has an IPv6 prefix.
+	// 	- IPv6Prefix: queries IPv6 instances with an IPv6 prefix.
 	//
 	// example:
 	//
 	// IPv6Address
 	AddressType *string `json:"AddressType,omitempty" xml:"AddressType,omitempty"`
-	// The instance ID associated with the IPv6 address to query.
+	// The instance ID associated with the IPv6 address to be queried.
 	//
 	// example:
 	//
 	// eni-2ze72wuqj4y3jl4f****
 	AssociatedInstanceId *string `json:"AssociatedInstanceId,omitempty" xml:"AssociatedInstanceId,omitempty"`
-	// The type of the instance associated with the IPv6 address to query. Valid values:
+	// The type of the instance associated with the IPv6 address to be queried. Valid values:
 	//
 	// - **EcsInstance**: an ECS instance in a VPC.
 	//
@@ -82,35 +82,35 @@ type DescribeIpv6AddressesRequest struct {
 	//
 	// NetworkInterface
 	AssociatedInstanceType *string `json:"AssociatedInstanceType,omitempty" xml:"AssociatedInstanceType,omitempty"`
-	// Specifies whether to include inactive order data. Valid values:
+	// Specifies whether to include reservation data that has not taken effect. Valid values:
 	//
-	// - **false*	- (default): does not include inactive order data.
+	// - **false*	- (default): does not include reservation data that has not taken effect.
 	//
-	// - **true**: includes inactive order data.
+	// - **true**: includes reservation data that has not taken effect.
 	//
 	// example:
 	//
 	// false
 	IncludeReservationData *bool `json:"IncludeReservationData,omitempty" xml:"IncludeReservationData,omitempty"`
-	// The IPv6 address to query.
+	// The IPv6 address to be queried.
 	//
 	// example:
 	//
 	// 2408:XXXX:153:3921:851c:c435:7b12:1c5f
 	Ipv6Address *string `json:"Ipv6Address,omitempty" xml:"Ipv6Address,omitempty"`
-	// The ID of the IPv6 address to query. You can enter up to 20 IPv6 address IDs in each call. Separate multiple IDs with commas (,).
+	// The ID of the IPv6 address to be queried. You can enter up to 20 IPv6 address IDs in each call. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//
 	// ipv6-2zen5j4axcp5l5qyy****
 	Ipv6AddressId *string `json:"Ipv6AddressId,omitempty" xml:"Ipv6AddressId,omitempty"`
-	// The Internet bandwidth instance ID corresponding to the IPv6 address to query after Internet bandwidth is enabled.
+	// The instance ID of the IPv6 Internet bandwidth associated with the IPv6 address to be queried after Internet bandwidth is enabled.
 	//
 	// example:
 	//
 	// ipv6bw-uf6hcyzu65v98v3du****
 	Ipv6InternetBandwidthId *string `json:"Ipv6InternetBandwidthId,omitempty" xml:"Ipv6InternetBandwidthId,omitempty"`
-	// The name of the IPv6 address to query.
+	// The name of the IPv6 address to be queried.
 	//
 	// The name must be 0 to 128 characters in length and cannot start with `http://` or `https://`.
 	//
@@ -118,7 +118,7 @@ type DescribeIpv6AddressesRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The network type of the IPv6 address to query. Valid values:
+	// The network type of the IPv6 address to be queried. Valid values:
 	//
 	// - **Private**: internal network.
 	//
@@ -142,7 +142,7 @@ type DescribeIpv6AddressesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the IPv6 addresses to query. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+	// The region ID of the IPv6 addresses to be queried. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -172,13 +172,13 @@ type DescribeIpv6AddressesRequest struct {
 	ServiceManaged *bool `json:"ServiceManaged,omitempty" xml:"ServiceManaged,omitempty"`
 	// The list of tags. Maximum number of elements: 20.
 	Tag []*DescribeIpv6AddressesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
-	// The ID of the vSwitch to which the IPv6 address to query belongs.
+	// The ID of the vSwitch to which the IPv6 address to be queried belongs.
 	//
 	// example:
 	//
 	// vsw-25navfgbue4g****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The ID of the VPC to which the IPv6 address to query belongs.
+	// The ID of the VPC to which the IPv6 address to be queried belongs.
 	//
 	// example:
 	//
@@ -397,7 +397,7 @@ func (s *DescribeIpv6AddressesRequest) Validate() error {
 }
 
 type DescribeIpv6AddressesRequestTag struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
 	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
@@ -405,7 +405,7 @@ type DescribeIpv6AddressesRequestTag struct {
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
 	// A tag value can be up to 128 characters in length. It must start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//

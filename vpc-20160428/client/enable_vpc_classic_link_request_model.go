@@ -26,9 +26,7 @@ type iEnableVpcClassicLinkRequest interface {
 }
 
 type EnableVpcClassicLinkRequest struct {
-  // The client token that is used to ensure the idempotence of the request.
-  // 
-  // You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+  // The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
   // 
   // > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request may be different.
   // 
@@ -38,10 +36,7 @@ type EnableVpcClassicLinkRequest struct {
   ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
   OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
   OwnerId *int64 `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-  // The region ID of the VPC for which you want to enable ClassicLink.
-  // 
-  // 
-  // You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+  // The region ID of the VPC for which to enable ClassicLink. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
   // 
   // This parameter is required.
   // 
@@ -51,7 +46,7 @@ type EnableVpcClassicLinkRequest struct {
   RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
   ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
   ResourceOwnerId *int64 `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-  // The ID of the VPC for which you want to enable ClassicLink.
+  // The ID of the VPC for which to enable ClassicLink.
   // 
   // This parameter is required.
   // 

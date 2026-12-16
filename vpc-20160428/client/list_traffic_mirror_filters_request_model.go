@@ -34,17 +34,17 @@ type iListTrafficMirrorFiltersRequest interface {
 }
 
 type ListTrafficMirrorFiltersRequest struct {
-	// The maximum number of entries to return for the current request. Valid values: **1*	- to **100**. Default value: **10**.
+	// The maximum number of entries to return for the current query. Valid values: **1*	- to **100**. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that indicates whether a next query is available. Valid values:
+	// The token used to query the next page of results. Valid values:
 	//
-	// - For the first query or when no subsequent query is required, leave this parameter empty.
+	// - If this is the first query or no subsequent query is required, you do not need to specify this parameter.
 	//
-	// - If a subsequent query is required, set the value to the NextToken value returned by the previous API call.
+	// - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListTrafficMirrorFiltersRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The list of tags.
 	Tags []*ListTrafficMirrorFiltersRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The instance IDs of the traffic mirror filters. The maximum value of **N*	- is **100**, which means that you can query up to 100 filters at a time.
+	// The instance IDs of the traffic mirror filters. The maximum value of **N*	- is **100**, which means you can query up to 100 traffic mirror filters at a time.
 	//
 	// example:
 	//
@@ -207,7 +207,7 @@ func (s *ListTrafficMirrorFiltersRequest) Validate() error {
 }
 
 type ListTrafficMirrorFiltersRequestTags struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot specify an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
 	//
 	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//
@@ -215,7 +215,7 @@ type ListTrafficMirrorFiltersRequestTags struct {
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can specify an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
 	//
 	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
 	//

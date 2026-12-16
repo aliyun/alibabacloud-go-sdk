@@ -42,15 +42,13 @@ type DescribeHaVipsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paging query. Maximum value: **50**. Default value: **10**.
+	// The number of entries per page. Maximum value: **50**. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the HaVip.
-	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to obtain the region ID.
+	// The region ID of the HAVIP. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
 	//
 	// This parameter is required.
 	//
@@ -58,7 +56,7 @@ type DescribeHaVipsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the HaVip belongs.
+	// The ID of the resource group to which the HAVIP belongs.
 	//
 	// example:
 	//
@@ -191,23 +189,21 @@ func (s *DescribeHaVipsRequest) Validate() error {
 }
 
 type DescribeHaVipsRequestFilter struct {
-	// The filter condition. You can specify up to 5 filter conditions. Valid values of **N**: **1*	- to **5**.
+	// The filter condition. You can specify up to five filter conditions. Valid values of **N**: **1*	- to **5**. Supported filter conditions:
 	//
-	// Supported filter conditions:
+	// - **VpcId**: the ID of the virtual private cloud (VPC).
 	//
-	// - **VpcId**: The ID of the virtual private cloud (VPC).
+	// - **VSwitchId**: the ID of the vSwitch.
 	//
-	// - **VSwitchId**: The vSwitch ID.
+	// - **Status**: the status of the HAVIP.
 	//
-	// - **Status**: The status of the HaVip.
+	// - **HaVipId**: the ID of the HAVIP.
 	//
-	// - **HaVipId**: The HaVip ID.
+	// - **HaVipAddress**: the IP address of the HAVIP.
 	//
-	// - **HaVipAddress**: The IP address of the HaVip.
+	// You can specify multiple values for each filter condition. The values are evaluated by using a logical OR operator. A HAVIP matches the filter condition if it matches one of the values.
 	//
-	// You can specify multiple values for each filter condition. The values are evaluated by using the OR operator. A resource is considered to match the filter condition of the parameter if it matches at least one of the values.
-	//
-	// Multiple filter conditions are evaluated by using the AND operator. A resource is returned only if it matches the filter conditions of all parameters.
+	// Different filter conditions are evaluated by using a logical AND operator. A HAVIP is returned only if it matches all the specified filter conditions.
 	//
 	// example:
 	//
@@ -252,17 +248,17 @@ func (s *DescribeHaVipsRequestFilter) Validate() error {
 }
 
 type DescribeHaVipsRequestTags struct {
-	// The tag key of the resource. You can specify up to 20 tag keys. If you specify this parameter, you cannot enter an empty string.
+	// The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
 	//
-	// A tag key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The tag key cannot contain `http://` or `https://`.
 	//
 	// example:
 	//
 	// FinanceDept
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value of the resource. You can specify up to 20 tag values. If you specify this parameter, you can enter an empty string.
+	// The tag value of the resource. You can specify up to 20 tag values. The tag value can be an empty string.
 	//
-	// A tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+	// The tag value can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. The tag value cannot contain `http://` or `https://`.
 	//
 	// example:
 	//

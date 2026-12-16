@@ -44,7 +44,7 @@ type iCreateSnatEntryRequest interface {
 type CreateSnatEntryRequest struct {
 	// The client token that is used to ensure the idempotence of the request.
 	//
-	// You can use the client to generate the value, but you must make sure that the value is unique among different requests. The ClientToken parameter can contain only ASCII characters.
+	// You can use the client to generate the value, but you must ensure that it is unique among different requests. The `ClientToken` parameter supports only ASCII characters.
 	//
 	// > If you do not specify this parameter, the system automatically uses the **RequestId*	- of the API request as the **ClientToken**. The **RequestId*	- of each API request may be different.
 	//
@@ -52,11 +52,11 @@ type CreateSnatEntryRequest struct {
 	//
 	// 02fb3da4-130e-11e9-8e44****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Specifies whether to only perform a dry run on the request. Valid values:
+	// Specifies whether to only perform a dry run for the request. Valid values:
 	//
-	// - **true**: The system performs a dry run on the request without creating the SNAT entry. The system checks whether your AccessKey pair is valid, whether the Resource Access Management (RAM) user has the required authorization, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - **true**: performs a dry run for the request without creating the SNAT entry. The system checks whether your AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
 	//
-	// - **false*	- (default): The system sends a normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the SNAT entry is created.
+	// - **false*	- (default): sends a Normal request. If the request passes the dry run, a 2xx HTTP status code is returned and the SNAT entry is created.
 	//
 	// example:
 	//
@@ -64,11 +64,11 @@ type CreateSnatEntryRequest struct {
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// Specifies whether to enable EIP affinity. Valid values:
 	//
-	// - **0*	- (default): EIP affinity is disabled.
+	// - **0*	- (default): disables EIP affinity.
 	//
-	// - **1**: EIP affinity is enabled.
+	// - **1**: enables EIP affinity.
 	//
-	// > After you enable EIP affinity, if the SNAT entry is associated with multiple EIPs or NAT IP addresses, the same client uses the same EIP or NAT IP address to access the same destination IP address. Otherwise, the client randomly selects an EIP or NAT IP address from the associated EIPs or NAT IP addresses.
+	// > After you enable EIP affinity, if the SNAT entry is associated with multiple EIPs or NAT IP addresses, the same client uses the same EIP or NAT IP address to access the same destination IP address. Otherwise, the client randomly selects an EIP or NAT IP address from the associated EIPs or NAT IP addresses for access.
 	//
 	// example:
 	//
@@ -76,17 +76,17 @@ type CreateSnatEntryRequest struct {
 	EipAffinity *int32 `json:"EipAffinity,omitempty" xml:"EipAffinity,omitempty"`
 	// The source matching type of the SNAT entry. Valid values:
 	//
-	// - CIDR: matches the source CIDR block. This is the default value.
+	// - CIDR: Matches the source CIDR block. This is the default value.
 	//
-	// - TUNNEL: matches the tunnel. When this value is specified, both SourceVSwitchId and SourceCIDR can be left empty.
+	// - TUNNEL: Matches the tunnel. When this value is specified, both SourceVSwitchId and SourceCIDR can be left empty.
 	//
 	// example:
 	//
 	// CIDR
 	MatchType *string `json:"MatchType,omitempty" xml:"MatchType,omitempty"`
-	// The ID of the elastic network interface (ENI).
+	// The ID of the elastic network interface controller (NIC).
 	//
-	// > The IPv4 addresses of the elastic network interface (ENI) are used as the SNAT IP addresses.
+	// > The IPv4 addresses of the elastic network interface controller (NIC) are used as the SNAT addresses.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ type CreateSnatEntryRequest struct {
 	OwnerId            *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region ID of the NAT gateway.
 	//
-	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query region IDs.
+	// You can call the [DescribeRegions](https://help.aliyun.com/document_detail/36063.html) operation to query the region ID.
 	//
 	// This parameter is required.
 	//
@@ -114,7 +114,7 @@ type CreateSnatEntryRequest struct {
 	//
 	// SnatEntry-1
 	SnatEntryName *string `json:"SnatEntryName,omitempty" xml:"SnatEntryName,omitempty"`
-	// When you create an SNAT entry for an Internet NAT gateway:
+	// When you add an SNAT entry to an Internet NAT gateway:
 	//
 	// 	- The SnatIp parameter is required.
 	//
@@ -124,13 +124,13 @@ type CreateSnatEntryRequest struct {
 	//
 	// 	- If SnatIp specifies multiple public IP addresses, the ECS instance randomly uses one of the public IP addresses in SnatIp to access the Internet.
 	//
-	// > If you specify multiple EIPs to configure an SNAT IPAM pool, service connections are allocated to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be unbalanced. We recommend that you add all EIPs to the same Internet Shared Bandwidth to prevent service interruptions caused by the bandwidth limit of a single EIP.
+	// > If you specify multiple EIPs to configure an SNAT IP address pool, service connections are distributed to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be uneven. We recommend that you add all EIPs to the same Internet Shared Bandwidth instance to prevent service interruptions caused by the bandwidth limit of a single EIP.
 	//
-	// When you create an SNAT entry for a VPC NAT gateway:
+	// When you add an SNAT entry to a VPC NAT gateway:
 	//
 	// 	- This parameter specifies the NAT IP addresses in the SNAT entry. Separate multiple NAT IP addresses with commas (,).
 	//
-	// 	- You must specify either the SnatIp parameter or the NetworkInterfaceId parameter.
+	// 	- You must specify either SnatIp or NetworkInterfaceId.
 	//
 	// example:
 	//
@@ -144,19 +144,19 @@ type CreateSnatEntryRequest struct {
 	//
 	// stb-bp190wu8io1vgev****
 	SnatTableId *string `json:"SnatTableId,omitempty" xml:"SnatTableId,omitempty"`
-	// The CIDR block of a VPC, vSwitch, or ECS instance. You can also specify any custom CIDR block.
+	// The CIDR block of the VPC, vSwitch, or ECS instance. You can also specify a custom CIDR block.
 	//
 	// SNAT entries support the following granularities:
 	//
-	// - VPC granularity: The CIDR block of the VPC where the NAT gateway is deployed. All ECS instances in the VPC can access the Internet or external networks through SNAT rules.
+	// - VPC granularity: the CIDR block of the VPC where the NAT gateway is deployed. All ECS instances in the VPC can access the Internet or external networks through the SNAT rule.
 	//
-	// - vSwitch granularity: The CIDR block of a specified vSwitch (such as 192.168.1.0/24). All ECS instances in the vSwitch can access the Internet or external networks through SNAT rules.
+	// - flow log for a vSwitch: the CIDR block of a specified vSwitch, such as 192.168.1.0/24. All ECS instances in the vSwitch can access the Internet or external networks through the SNAT rule.
 	//
-	// - ECS instance granularity: The IP address of a specified ECS instance (such as 192.168.1.1/32). The ECS instance can access the Internet or external networks through SNAT rules.
+	// - ECS instance granularity: the IP address of a specified ECS instance, such as 192.168.1.1/32. The ECS instance can access the Internet or external networks through the SNAT rule.
 	//
-	// - Custom CIDR block: Any specified CIDR block. All ECS instances within the CIDR block can access the Internet or external networks through the SNAT feature.
+	// - Custom CIDR block: all ECS instances within the specified CIDR block can access the Internet or external networks through the SNAT service.
 	//
-	// > You must specify either the **SourceCIDR*	- parameter or the **SourceVSwtichId*	- parameter, but not both.
+	// > You must specify either the **SourceCIDR*	- parameter or the **SourceVSwitchId*	- parameter, but you cannot specify both.
 	//
 	// example:
 	//
@@ -164,11 +164,11 @@ type CreateSnatEntryRequest struct {
 	SourceCIDR *string `json:"SourceCIDR,omitempty" xml:"SourceCIDR,omitempty"`
 	// The ID of the vSwitch.
 	//
-	// 	- When you create an SNAT entry for an Internet NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access the Internet through the SNAT rule. If you specify multiple EIPs to configure an SNAT IPAM pool, service connections are allocated to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be unbalanced. We recommend that you add all EIPs to the same Internet Shared Bandwidth to prevent service interruptions caused by the bandwidth limit of a single EIP.
+	// 	- When you add an SNAT entry to an Internet NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access the Internet through the SNAT rule. If you specify multiple EIPs to configure an SNAT IP address pool, service connections are distributed to the EIPs through a hash algorithm. Because service traffic of each connection varies, service traffic of the EIPs may be uneven. We recommend that you add all EIPs to the same Internet Shared Bandwidth instance to prevent service interruptions caused by the bandwidth limit of a single EIP.
 	//
-	// 	- When you create an SNAT entry for a VPC NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access external networks through the SNAT rule.
+	// 	- When you add an SNAT entry to a VPC NAT gateway, this parameter specifies that all ECS instances in the vSwitch can access external networks through the SNAT rule.
 	//
-	// > You must specify either the **SourceCIDR*	- parameter or the **SourceVSwitchId*	- parameter.
+	// > You must specify either **SourceCIDR*	- or **SourceVSwitchId**.
 	//
 	// example:
 	//

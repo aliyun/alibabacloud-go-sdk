@@ -22,13 +22,13 @@ type iDescribeVpnGatewaysResponseBody interface {
 }
 
 type DescribeVpnGatewaysResponseBody struct {
-	// The page number of the list.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging queries.
+	// The number of entries per page in a paging query.
 	//
 	// example:
 	//

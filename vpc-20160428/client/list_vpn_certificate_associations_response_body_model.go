@@ -22,17 +22,17 @@ type iListVpnCertificateAssociationsResponseBody interface {
 }
 
 type ListVpnCertificateAssociationsResponseBody struct {
-	// The number of entries per page.
+	// The number of entries returned on each page.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Valid values:
+	// The token for the next query. Valid values:
 	//
-	// - If **NextToken*	- is empty, no subsequent query exists.
+	// - If **NextToken*	- is empty, no subsequent query is required.
 	//
-	// - If **NextToken*	- is returned, the value indicates the token for the next query.
+	// - If **NextToken*	- returns a value, the value indicates the token used to start the next query.
 	//
 	// example:
 	//
@@ -123,19 +123,19 @@ func (s *ListVpnCertificateAssociationsResponseBody) Validate() error {
 type ListVpnCertificateAssociationsResponseBodyVpnCertificateRelations struct {
 	// The time when the association was created.
 	//
-	// The time is displayed in UTC in the YYYY-MM-DDThh:mm:ssZ format.
+	// The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2020-12-29T09:30:29Z
 	AssociationTime *string `json:"AssociationTime,omitempty" xml:"AssociationTime,omitempty"`
-	// The certificate ID.
+	// The ID of the certificate.
 	//
 	// example:
 	//
 	// 6bfe4218-ea1d****
 	CertificateId *string `json:"CertificateId,omitempty" xml:"CertificateId,omitempty"`
-	// The certificate type.
+	// The certificate type. Valid values:
 	//
 	// - **Encryption**: encryption certificate.
 	//
