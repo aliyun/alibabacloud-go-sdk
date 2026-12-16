@@ -96,7 +96,7 @@ func (s *ListPluginsResponseBody) Validate() error {
 }
 
 type ListPluginsResponseBodyData struct {
-	// The list of plug-ins.
+	// The plugin list.
 	Items []*ListPluginsResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -104,7 +104,7 @@ type ListPluginsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -176,13 +176,13 @@ func (s *ListPluginsResponseBodyData) Validate() error {
 }
 
 type ListPluginsResponseBodyDataItems struct {
-	// The plug-in mounting information.
+	// The plugin attachment information.
 	AttachmentInfo *ListPluginsResponseBodyDataItemsAttachmentInfo `json:"attachmentInfo,omitempty" xml:"attachmentInfo,omitempty" type:"Struct"`
 	// The gateway information.
 	GatewayInfo *ListPluginsResponseBodyDataItemsGatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty" type:"Struct"`
-	// The plug-in type information.
+	// The plugin type information.
 	PluginClassInfo *ListPluginsResponseBodyDataItemsPluginClassInfo `json:"pluginClassInfo,omitempty" xml:"pluginClassInfo,omitempty" type:"Struct"`
-	// The plug-in ID.
+	// The plugin ID.
 	//
 	// example:
 	//
@@ -254,13 +254,13 @@ func (s *ListPluginsResponseBodyDataItems) Validate() error {
 }
 
 type ListPluginsResponseBodyDataItemsAttachmentInfo struct {
-	// Indicates whether the plug-in is enabled.
+	// Indicates whether the plugin is enabled.
 	//
 	// example:
 	//
 	// false
 	Enable *string `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The plug-in mounting ID.
+	// The plugin attachment ID.
 	//
 	// example:
 	//
@@ -362,19 +362,19 @@ type ListPluginsResponseBodyDataItemsPluginClassInfo struct {
 	//
 	// AUTHZ
 	ExecuteStage *string `json:"executeStage,omitempty" xml:"executeStage,omitempty"`
-	// The plug-in name.
+	// The plugin name.
 	//
 	// example:
 	//
 	// key-rate-limit
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The plug-in type ID.
+	// The plugin type ID.
 	//
 	// example:
 	//
 	// pls-cqebrgh46ppatmpri
 	PluginClassId *string `json:"pluginClassId,omitempty" xml:"pluginClassId,omitempty"`
-	// The plug-in source.
+	// The plugin source.
 	//
 	// example:
 	//

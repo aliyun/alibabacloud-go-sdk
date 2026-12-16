@@ -23,6 +23,8 @@ type iUpdateConsumerRequest interface {
 	GetEnableAfterRenewal() *bool
 	SetExpireAt(v int64) *UpdateConsumerRequest
 	GetExpireAt() *int64
+	SetExtInfo(v string) *UpdateConsumerRequest
+	GetExtInfo() *string
 	SetJwtIdentityConfig(v *JwtIdentityConfig) *UpdateConsumerRequest
 	GetJwtIdentityConfig() *JwtIdentityConfig
 	SetRenew(v bool) *UpdateConsumerRequest
@@ -30,7 +32,7 @@ type iUpdateConsumerRequest interface {
 }
 
 type UpdateConsumerRequest struct {
-	// The list of AK/SK identity authentication configurations.
+	// The list of AccessKey pair identity authentication configurations.
 	AkSkIdentityConfigs []*AkSkIdentityConfig `json:"akSkIdentityConfigs,omitempty" xml:"akSkIdentityConfigs,omitempty" type:"Repeated"`
 	// The API key identity authentication configuration.
 	ApikeyIdentityConfig *ApiKeyIdentityConfig `json:"apikeyIdentityConfig,omitempty" xml:"apikeyIdentityConfig,omitempty"`
@@ -46,27 +48,33 @@ type UpdateConsumerRequest struct {
 	//
 	// Test consumer
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether to enable the consumer.
+	// Specifies whether the consumer is enabled.
 	//
 	// example:
 	//
 	// false
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled state and does not implicitly enable a manually disabled consumer.
+	// Specifies whether to enable the consumer after renewal. This parameter can be set to true only when renew=true. The default value is false, which retains the current enabled or disabled status and does not implicitly enable a manually disabled consumer.
 	//
 	// example:
 	//
 	// false
 	EnableAfterRenewal *bool `json:"enableAfterRenewal,omitempty" xml:"enableAfterRenewal,omitempty"`
-	// The expiration time of the consumer, in UTC UNIX seconds. It must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must be later than the original unexpired expiration time. If the configuration is saved but fails to be delivered, a retry with the original expiration time is allowed, but shortening the expiration time is still prohibited.
+	// The expiration time of the consumer, in UTC UNIX seconds. The value must be a positive integer and later than the current time. If this parameter is not specified, the original value is retained. This parameter cannot be set at the same time as clearExpireAt=true. If renew=true, the value must also be later than the original expiration time that has not expired. If the configuration is saved but fails to be delivered, retries with the original expiration time are allowed, but shortening the expiration time is still prohibited.
 	//
 	// example:
 	//
 	// 1893456000
 	ExpireAt *int64 `json:"expireAt,omitempty" xml:"expireAt,omitempty"`
+	// The extended information of the consumer. The value is saved as a raw string and can be up to 65,535 UTF-8 bytes in length. If this parameter is omitted or set to null, the original value is retained. An empty string clears the value.
+	//
+	// example:
+	//
+	// partner-a
+	ExtInfo *string `json:"extInfo,omitempty" xml:"extInfo,omitempty"`
 	// The JWT identity authentication configuration.
 	JwtIdentityConfig *JwtIdentityConfig `json:"jwtIdentityConfig,omitempty" xml:"jwtIdentityConfig,omitempty"`
-	// Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and you cannot specify identity configurations or description. The default value is false, which retains the original consumer update semantics.
+	// Specifies whether to only renew the consumer. If this parameter is set to true, only the validity period is updated and the consumer is explicitly enabled at the same time. The latest credentials, description, and authorizations on the server are retained. You must set expireAt or clearExpireAt=true, and cannot include identity configurations or description. The default value is false, which retains the original consumer update semantics.
 	//
 	// example:
 	//
@@ -110,6 +118,10 @@ func (s *UpdateConsumerRequest) GetExpireAt() *int64 {
 	return s.ExpireAt
 }
 
+func (s *UpdateConsumerRequest) GetExtInfo() *string {
+	return s.ExtInfo
+}
+
 func (s *UpdateConsumerRequest) GetJwtIdentityConfig() *JwtIdentityConfig {
 	return s.JwtIdentityConfig
 }
@@ -150,6 +162,11 @@ func (s *UpdateConsumerRequest) SetEnableAfterRenewal(v bool) *UpdateConsumerReq
 
 func (s *UpdateConsumerRequest) SetExpireAt(v int64) *UpdateConsumerRequest {
 	s.ExpireAt = &v
+	return s
+}
+
+func (s *UpdateConsumerRequest) SetExtInfo(v string) *UpdateConsumerRequest {
+	s.ExtInfo = &v
 	return s
 }
 

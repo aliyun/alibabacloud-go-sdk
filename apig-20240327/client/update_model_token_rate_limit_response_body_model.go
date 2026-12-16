@@ -26,13 +26,13 @@ type UpdateModelTokenRateLimitResponseBody struct {
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The saved limits, version, and rule IDs for the current model.
+	// The saved limits, version, and rule IDs of the current model.
 	//
 	// example:
 	//
 	// {"gatewayId":"gw-example01","modelId":"msc-example01","revision":1,"appliedRevision":1,"globalTpm":1800,"consumers":[{"consumerId":"cs-example01","tpm":300}],"globalRuleId":"model-tpm/gw-example01/msc-example01/global","consumerRuleIds":{"cs-example01":"model-tpm/gw-example01/msc-example01/consumer/cs-example01"}}
 	Data *UpdateModelTokenRateLimitResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The cause of the error. This parameter is omitted if the request is successful.
+	// The cause of the error. This parameter can be omitted if the request is successful.
 	//
 	// example:
 	//
@@ -100,19 +100,31 @@ func (s *UpdateModelTokenRateLimitResponseBody) Validate() error {
 }
 
 type UpdateModelTokenRateLimitResponseBodyData struct {
-	// The configuration version that was last successfully delivered to the control plane.
+	// The configuration version most recently delivered to the control plane.
 	//
 	// example:
 	//
 	// 1
 	AppliedRevision *int64 `json:"appliedRevision,omitempty" xml:"appliedRevision,omitempty"`
-	// The mapping of consumer IDs to model throttling rule IDs.
+	// The mapping of API consumer group IDs to model throttling rule IDs.
+	//
+	// example:
+	//
+	// {"csg-example01":"model-tpm/gw-example01/msc-example01/consumer-group/csg-example01"}
+	ConsumerGroupRuleIds map[string]*string `json:"consumerGroupRuleIds,omitempty" xml:"consumerGroupRuleIds,omitempty"`
+	// The list of per-member limits for API consumer groups. Members of the same group are counted independently.
+	//
+	// example:
+	//
+	// [{"consumerGroupId":"csg-example01","tpm":300}]
+	ConsumerGroups []*UpdateModelTokenRateLimitResponseBodyDataConsumerGroups `json:"consumerGroups,omitempty" xml:"consumerGroups,omitempty" type:"Repeated"`
+	// The mapping of API consumer IDs to model throttling rule IDs.
 	//
 	// example:
 	//
 	// {"cs-example01":"model-tpm/gw-example01/msc-example01/consumer/cs-example01"}
 	ConsumerRuleIds map[string]*string `json:"consumerRuleIds,omitempty" xml:"consumerRuleIds,omitempty"`
-	// The list of configured consumer limits for the model.
+	// The list of configured API consumer limits for this model.
 	//
 	// example:
 	//
@@ -124,25 +136,25 @@ type UpdateModelTokenRateLimitResponseBodyData struct {
 	//
 	// gw-example01
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The rule ID for the global model limit, which can be matched with the rule hits in the gateway throttling logs. This parameter is returned only when the global limit is configured.
+	// The rule ID of the global model limit, which can be matched with the rule hits in the gateway throttling logs. This parameter is returned only when the global limit is configured.
 	//
 	// example:
 	//
 	// model-tpm/gw-example01/msc-example01/global
 	GlobalRuleId *string `json:"globalRuleId,omitempty" xml:"globalRuleId,omitempty"`
-	// The global tokens per minute (TPM) limit shared by all consumers for the model within the instance.
+	// The global tokens per minute (TPM) limit shared by all API consumers for this model within the instance.
 	//
 	// example:
 	//
 	// 1800
 	GlobalTpm *int64 `json:"globalTpm,omitempty" xml:"globalTpm,omitempty"`
-	// The actual model card ID that starts with msc- or the logical model ID that starts with vm-.
+	// The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).
 	//
 	// example:
 	//
 	// msc-example01
 	ModelId *string `json:"modelId,omitempty" xml:"modelId,omitempty"`
-	// The saved version of the model throttling configuration. Pass this value as expectedRevision for subsequent modifications.
+	// The saved version of the model throttling configuration. Pass this value as expectedRevision in subsequent modifications.
 	//
 	// example:
 	//
@@ -160,6 +172,14 @@ func (s UpdateModelTokenRateLimitResponseBodyData) GoString() string {
 
 func (s *UpdateModelTokenRateLimitResponseBodyData) GetAppliedRevision() *int64 {
 	return s.AppliedRevision
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyData) GetConsumerGroupRuleIds() map[string]*string {
+	return s.ConsumerGroupRuleIds
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyData) GetConsumerGroups() []*UpdateModelTokenRateLimitResponseBodyDataConsumerGroups {
+	return s.ConsumerGroups
 }
 
 func (s *UpdateModelTokenRateLimitResponseBodyData) GetConsumerRuleIds() map[string]*string {
@@ -192,6 +212,16 @@ func (s *UpdateModelTokenRateLimitResponseBodyData) GetRevision() *int64 {
 
 func (s *UpdateModelTokenRateLimitResponseBodyData) SetAppliedRevision(v int64) *UpdateModelTokenRateLimitResponseBodyData {
 	s.AppliedRevision = &v
+	return s
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyData) SetConsumerGroupRuleIds(v map[string]*string) *UpdateModelTokenRateLimitResponseBodyData {
+	s.ConsumerGroupRuleIds = v
+	return s
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyData) SetConsumerGroups(v []*UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) *UpdateModelTokenRateLimitResponseBodyData {
+	s.ConsumerGroups = v
 	return s
 }
 
@@ -231,6 +261,15 @@ func (s *UpdateModelTokenRateLimitResponseBodyData) SetRevision(v int64) *Update
 }
 
 func (s *UpdateModelTokenRateLimitResponseBodyData) Validate() error {
+	if s.ConsumerGroups != nil {
+		for _, item := range s.ConsumerGroups {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.Consumers != nil {
 		for _, item := range s.Consumers {
 			if item != nil {
@@ -243,8 +282,53 @@ func (s *UpdateModelTokenRateLimitResponseBodyData) Validate() error {
 	return nil
 }
 
+type UpdateModelTokenRateLimitResponseBodyDataConsumerGroups struct {
+	// The ID of the API consumer group. This parameter is required when submitting rules for this group.
+	//
+	// example:
+	//
+	// csg-example01
+	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
+	// The tokens per minute (TPM) limit for each member of the group using this model. This parameter is required when submitting rules for this group.
+	//
+	// example:
+	//
+	// 300
+	Tpm *int64 `json:"tpm,omitempty" xml:"tpm,omitempty"`
+}
+
+func (s UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) GetConsumerGroupId() *string {
+	return s.ConsumerGroupId
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) GetTpm() *int64 {
+	return s.Tpm
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) SetConsumerGroupId(v string) *UpdateModelTokenRateLimitResponseBodyDataConsumerGroups {
+	s.ConsumerGroupId = &v
+	return s
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) SetTpm(v int64) *UpdateModelTokenRateLimitResponseBodyDataConsumerGroups {
+	s.Tpm = &v
+	return s
+}
+
+func (s *UpdateModelTokenRateLimitResponseBodyDataConsumerGroups) Validate() error {
+	return dara.Validate(s)
+}
+
 type UpdateModelTokenRateLimitResponseBodyDataConsumers struct {
-	// The ID of the consumer.
+	// The ID of the API consumer.
 	//
 	// This parameter is required.
 	//
@@ -252,7 +336,7 @@ type UpdateModelTokenRateLimitResponseBodyDataConsumers struct {
 	//
 	// cs-example01
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// The tokens per minute (TPM) limit for the consumer using this model.
+	// The tokens per minute (TPM) limit for the API consumer using this model.
 	//
 	// This parameter is required.
 	//

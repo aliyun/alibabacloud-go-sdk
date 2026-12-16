@@ -28,19 +28,19 @@ type iListBatchImportTasksRequest interface {
 }
 
 type ListBatchImportTasksRequest struct {
-	// The end time of the creation time range in RFC 3339 format.
+	// The end time for creation. The time is in RFC 3339 format.
 	//
 	// example:
 	//
 	// 2026-05-26T11:00:00Z
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The gateway instance ID. If specified, only tasks under this gateway are returned.
+	// The gateway instance ID. If you specify this parameter, only tasks under this gateway are returned.
 	//
 	// example:
 	//
 	// gw-xxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The maximum number of tasks to return in a single request.
+	// The maximum number of tasks to return in a single query.
 	//
 	// example:
 	//
@@ -58,19 +58,19 @@ type ListBatchImportTasksRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The start time of the creation time range in RFC 3339 format.
+	// The start time for creation. The time is in RFC 3339 format.
 	//
 	// example:
 	//
 	// 2026-05-26T10:00:00Z
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The list of task statuses. Separate multiple statuses with commas (,).
+	// The list of task statuses. Separate multiple statuses with commas.
 	//
 	// example:
 	//

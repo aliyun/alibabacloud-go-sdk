@@ -16,8 +16,18 @@ type iBatchDeleteHttpApiRoutesRequest interface {
 }
 
 type BatchDeleteHttpApiRoutesRequest struct {
-	DeleteAll *bool     `json:"deleteAll,omitempty" xml:"deleteAll,omitempty"`
-	RouteIds  []*string `json:"routeIds,omitempty" xml:"routeIds,omitempty" type:"Repeated"`
+	// Specifies whether to delete all routes under the HTTP API. Default value: false. If this parameter is set to false, routes are selected based on routeIds. If this parameter is set to true, all routes are processed even if routeIds is specified.
+	//
+	// example:
+	//
+	// false
+	DeleteAll *bool `json:"deleteAll,omitempty" xml:"deleteAll,omitempty"`
+	// The list of IDs of the routes to be deleted. You can query the IDs by calling ListHttpApiRoutes. If deleteAll is set to false or not specified, you must specify at least one route ID that belongs to the HTTP API. Duplicate IDs are processed only once.
+	//
+	// example:
+	//
+	// ["hr-cr82undlhtgr01****","hr-cr82undlhtgr02****"]
+	RouteIds []*string `json:"routeIds,omitempty" xml:"routeIds,omitempty" type:"Repeated"`
 }
 
 func (s BatchDeleteHttpApiRoutesRequest) String() string {

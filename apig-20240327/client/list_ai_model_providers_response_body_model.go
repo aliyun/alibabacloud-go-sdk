@@ -20,7 +20,7 @@ type iListAiModelProvidersResponseBody interface {
 }
 
 type ListAiModelProvidersResponseBody struct {
-	// The response status code. If the request is successful, Ok is returned.
+	// The response status code. Ok is returned if the request is successful.
 	//
 	// example:
 	//
@@ -28,7 +28,7 @@ type ListAiModelProvidersResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The response data.
 	Data *ListAiModelProvidersResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message. If the request is successful, success is returned.
+	// The response message. The value is success if the request is successful.
 	//
 	// example:
 	//
@@ -110,6 +110,8 @@ type ListAiModelProvidersResponseBodyData struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
+	// The list of scenario routing system models available for the current gateway. This field is returned only when includeTaskScenarioModels is set to true in the request.
+	TaskScenarioModels []*ListAiModelProvidersResponseBodyDataTaskScenarioModels `json:"taskScenarioModels,omitempty" xml:"taskScenarioModels,omitempty" type:"Repeated"`
 	// The total number of model providers that meet the query conditions.
 	//
 	// example:
@@ -138,6 +140,10 @@ func (s *ListAiModelProvidersResponseBodyData) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListAiModelProvidersResponseBodyData) GetTaskScenarioModels() []*ListAiModelProvidersResponseBodyDataTaskScenarioModels {
+	return s.TaskScenarioModels
+}
+
 func (s *ListAiModelProvidersResponseBodyData) GetTotalSize() *int32 {
 	return s.TotalSize
 }
@@ -157,6 +163,11 @@ func (s *ListAiModelProvidersResponseBodyData) SetPageSize(v int32) *ListAiModel
 	return s
 }
 
+func (s *ListAiModelProvidersResponseBodyData) SetTaskScenarioModels(v []*ListAiModelProvidersResponseBodyDataTaskScenarioModels) *ListAiModelProvidersResponseBodyData {
+	s.TaskScenarioModels = v
+	return s
+}
+
 func (s *ListAiModelProvidersResponseBodyData) SetTotalSize(v int32) *ListAiModelProvidersResponseBodyData {
 	s.TotalSize = &v
 	return s
@@ -172,19 +183,28 @@ func (s *ListAiModelProvidersResponseBodyData) Validate() error {
 			}
 		}
 	}
+	if s.TaskScenarioModels != nil {
+		for _, item := range s.TaskScenarioModels {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	return nil
 }
 
 type ListAiModelProvidersResponseBodyDataItems struct {
-	// The list of summaries of AI services that are bound to the model provider.
+	// The list of summaries of AI services currently bound to the model provider.
 	BoundServices []*ServiceInfo `json:"boundServices,omitempty" xml:"boundServices,omitempty" type:"Repeated"`
-	// The default AI service ID. This field is empty if it is not set.
+	// The ID of the default AI service. This field is empty if no default AI service is configured.
 	//
 	// example:
 	//
 	// svc-d00000000000000000000
 	DefaultServiceId *string `json:"defaultServiceId,omitempty" xml:"defaultServiceId,omitempty"`
-	// The display name of the model provider. The name is up to 128 characters in length.
+	// The display name of the model provider. The value can be up to 128 characters in length.
 	//
 	// example:
 	//
@@ -196,9 +216,9 @@ type ListAiModelProvidersResponseBodyDataItems struct {
 	//
 	// gw-8c13d2b4f8a1
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The list of model cards that are associated with the model provider.
+	// The list of model cards currently associated with the model provider.
 	ModelCards []*ListAiModelProvidersResponseBodyDataItemsModelCards `json:"modelCards,omitempty" xml:"modelCards,omitempty" type:"Repeated"`
-	// The number of model cards that are associated with the model provider.
+	// The number of model cards currently associated with the model provider.
 	//
 	// example:
 	//
@@ -210,7 +230,7 @@ type ListAiModelProvidersResponseBodyDataItems struct {
 	//
 	// mp-8c13d2b4f8a1
 	ModelProviderId *string `json:"modelProviderId,omitempty" xml:"modelProviderId,omitempty"`
-	// The stable identifier of the model provider. The identifier is up to 128 characters in length.
+	// The stable identifier of the model provider. The value can be up to 128 characters in length.
 	//
 	// example:
 	//
@@ -222,7 +242,7 @@ type ListAiModelProvidersResponseBodyDataItems struct {
 	//
 	// user
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The time when the model provider was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The last update time of the model provider. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -351,11 +371,11 @@ func (s *ListAiModelProvidersResponseBodyDataItems) Validate() error {
 }
 
 type ListAiModelProvidersResponseBodyDataItemsModelCards struct {
-	// The list of call paths supported by the model. Each item includes a path and a type.
+	// The list of call paths supported by the model. Each item includes both path and type.
 	AvailablePaths []*ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The credit billing information of the model. The unit is credits per million tokens.
+	// The credit billing information of the model. The billing unit is credits per million tokens.
 	Credit *ListAiModelProvidersResponseBodyDataItemsModelCardsCredit `json:"credit,omitempty" xml:"credit,omitempty" type:"Struct"`
-	// The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean value.
+	// The model capability switches. The key is the name of a model capability supported by the API gateway, and the value is a Boolean.
 	//
 	// example:
 	//
@@ -387,7 +407,7 @@ type ListAiModelProvidersResponseBodyDataItemsModelCards struct {
 	//
 	// qwen
 	ModelProvider *string `json:"modelProvider,omitempty" xml:"modelProvider,omitempty"`
-	// The source of the model card. For instance-level model cards, the value is user.
+	// The source of the model card. The value is user for instance-level model cards.
 	//
 	// example:
 	//
@@ -399,7 +419,7 @@ type ListAiModelProvidersResponseBodyDataItemsModelCards struct {
 	//
 	// http://https://dashscope-intl.aliyuncs.com
 	SourceURL *string `json:"sourceURL,omitempty" xml:"sourceURL,omitempty"`
-	// The time when the model card was last updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+	// The last update time of the model card. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -538,13 +558,13 @@ func (s *ListAiModelProvidersResponseBodyDataItemsModelCards) Validate() error {
 }
 
 type ListAiModelProvidersResponseBodyDataItemsModelCardsAvailablePaths struct {
-	// The model call path. The path is up to 2,048 characters in length.
+	// The model call path. The value can be up to 2,048 characters in length.
 	//
 	// example:
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The protocol type corresponding to the path. The type is up to 64 characters in length.
+	// The protocol type corresponding to the path. The value can be up to 64 characters in length.
 	//
 	// example:
 	//
@@ -601,7 +621,7 @@ type ListAiModelProvidersResponseBodyDataItemsModelCardsCredit struct {
 	//
 	// 3
 	OutputCost *float32 `json:"outputCost,omitempty" xml:"outputCost,omitempty"`
-	// The billing type. Currently, only fixed is supported.
+	// The billing type. Valid value: fixed.
 	//
 	// example:
 	//
@@ -736,5 +756,130 @@ func (s *ListAiModelProvidersResponseBodyDataItemsModelCardsMeta) SetSupportedOu
 }
 
 func (s *ListAiModelProvidersResponseBodyDataItemsModelCardsMeta) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListAiModelProvidersResponseBodyDataTaskScenarioModels struct {
+	// The list of model call paths and protocols supported by the system model.
+	AvailablePaths []*ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
+	// The actual model name of the current execution target for the system model. When configuring scenarios and fallback targets, use the alias in systemModelName.
+	//
+	// example:
+	//
+	// qwen3.8-flash
+	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
+	// The provider identifier of the current execution target for the system model.
+	//
+	// example:
+	//
+	// qwen
+	Provider *string `json:"provider,omitempty" xml:"provider,omitempty"`
+	// The alias of the system model. When creating scenarios and fallback targets, set modelName to this value and set provider to aigw-system-default.
+	//
+	// example:
+	//
+	// system/qwen-economy
+	SystemModelName *string `json:"systemModelName,omitempty" xml:"systemModelName,omitempty"`
+}
+
+func (s ListAiModelProvidersResponseBodyDataTaskScenarioModels) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListAiModelProvidersResponseBodyDataTaskScenarioModels) GoString() string {
+	return s.String()
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) GetAvailablePaths() []*ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths {
+	return s.AvailablePaths
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) GetModelName() *string {
+	return s.ModelName
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) GetProvider() *string {
+	return s.Provider
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) GetSystemModelName() *string {
+	return s.SystemModelName
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) SetAvailablePaths(v []*ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) *ListAiModelProvidersResponseBodyDataTaskScenarioModels {
+	s.AvailablePaths = v
+	return s
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) SetModelName(v string) *ListAiModelProvidersResponseBodyDataTaskScenarioModels {
+	s.ModelName = &v
+	return s
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) SetProvider(v string) *ListAiModelProvidersResponseBodyDataTaskScenarioModels {
+	s.Provider = &v
+	return s
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) SetSystemModelName(v string) *ListAiModelProvidersResponseBodyDataTaskScenarioModels {
+	s.SystemModelName = &v
+	return s
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModels) Validate() error {
+	if s.AvailablePaths != nil {
+		for _, item := range s.AvailablePaths {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths struct {
+	// The request path of the model invocation API.
+	//
+	// example:
+	//
+	// /v1/chat/completions
+	Path *string `json:"path,omitempty" xml:"path,omitempty"`
+	// The protocol type corresponding to the model call path.
+	//
+	// example:
+	//
+	// OpenAI/v1
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) GoString() string {
+	return s.String()
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) GetPath() *string {
+	return s.Path
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) GetType() *string {
+	return s.Type
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) SetPath(v string) *ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths {
+	s.Path = &v
+	return s
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) SetType(v string) *ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths {
+	s.Type = &v
+	return s
+}
+
+func (s *ListAiModelProvidersResponseBodyDataTaskScenarioModelsAvailablePaths) Validate() error {
 	return dara.Validate(s)
 }

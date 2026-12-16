@@ -96,13 +96,13 @@ func (s *GetConsumerResponseBody) Validate() error {
 }
 
 type GetConsumerResponseBodyData struct {
-	// The AccessKey pair identity authentication configuration.
+	// The AK/SK identity authentication configurations.
 	AkSkIdentityConfigs []*AkSkIdentityConfig `json:"akSkIdentityConfigs,omitempty" xml:"akSkIdentityConfigs,omitempty" type:"Repeated"`
 	// The API key identity authentication configuration.
 	ApiKeyIdentityConfig *ApiKeyIdentityConfig `json:"apiKeyIdentityConfig,omitempty" xml:"apiKeyIdentityConfig,omitempty"`
 	// The list of consumer groups to which the consumer belongs.
 	ConsumerGroups []*GetConsumerResponseBodyDataConsumerGroups `json:"consumerGroups,omitempty" xml:"consumerGroups,omitempty" type:"Repeated"`
-	// The ID of the consumer.
+	// The consumer ID.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type GetConsumerResponseBodyData struct {
 	//
 	// example:
 	//
-	// Consumer dedicated for testing
+	// Test consumer
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Specifies whether the consumer is enabled.
 	//
@@ -132,21 +132,35 @@ type GetConsumerResponseBodyData struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The expiration time of the consumer in UTC Unix seconds. A null value indicates permanent validity and does not affect the enable or disable semantics of the enable parameter.
+	// The consumer expiration time in UTC Unix seconds. A null value indicates that the consumer is permanently valid and does not change the start or stop semantics of the enable parameter.
 	//
 	// example:
 	//
 	// 1893456000
 	ExpireAt *int64 `json:"expireAt,omitempty" xml:"expireAt,omitempty"`
-	// The validity status calculated based on the current time. Valid values: Permanent: permanently valid. InEffect: more than seven days remaining. AboutToExpire: more than zero and up to seven days remaining. Expired: the expiration time has been reached.
+	// The validity status calculated based on the current time. Valid values:
+	//
+	// - Permanent: Permanently valid.
+	//
+	// - InEffect: More than seven days remaining.
+	//
+	// - AboutToExpire: More than zero but no more than seven days remaining.
+	//
+	// - Expired: The expiration time has been reached.
 	//
 	// example:
 	//
 	// InEffect
 	ExpireStatus *string `json:"expireStatus,omitempty" xml:"expireStatus,omitempty"`
+	// The saved consumer extension information.
+	//
+	// example:
+	//
+	// partner-a
+	ExtInfo *string `json:"extInfo,omitempty" xml:"extInfo,omitempty"`
 	// The JWT identity authentication configuration.
 	JwtIdentityConfig *JwtIdentityConfig `json:"jwtIdentityConfig,omitempty" xml:"jwtIdentityConfig,omitempty"`
-	// The name of the consumer.
+	// The consumer name.
 	//
 	// example:
 	//
@@ -206,6 +220,10 @@ func (s *GetConsumerResponseBodyData) GetExpireAt() *int64 {
 
 func (s *GetConsumerResponseBodyData) GetExpireStatus() *string {
 	return s.ExpireStatus
+}
+
+func (s *GetConsumerResponseBodyData) GetExtInfo() *string {
+	return s.ExtInfo
 }
 
 func (s *GetConsumerResponseBodyData) GetJwtIdentityConfig() *JwtIdentityConfig {
@@ -270,6 +288,11 @@ func (s *GetConsumerResponseBodyData) SetExpireStatus(v string) *GetConsumerResp
 	return s
 }
 
+func (s *GetConsumerResponseBodyData) SetExtInfo(v string) *GetConsumerResponseBodyData {
+	s.ExtInfo = &v
+	return s
+}
+
 func (s *GetConsumerResponseBodyData) SetJwtIdentityConfig(v *JwtIdentityConfig) *GetConsumerResponseBodyData {
 	s.JwtIdentityConfig = v
 	return s
@@ -318,25 +341,25 @@ func (s *GetConsumerResponseBodyData) Validate() error {
 }
 
 type GetConsumerResponseBodyDataConsumerGroups struct {
-	// The ID of the consumer group.
+	// The consumer group ID.
 	//
 	// example:
 	//
 	// csg-8c13d2b4f8a1
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The description of the consumer group.
+	// The consumer group description.
 	//
 	// example:
 	//
-	// Used to group production API call invokers
+	// Used to group consumers that invoke production APIs
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The time when the consumer joined the consumer group, as a Unix timestamp in milliseconds.
+	// The time when the consumer joined the consumer group, in Unix milliseconds.
 	//
 	// example:
 	//
 	// 1715769600000
 	JoinTimestamp *int64 `json:"joinTimestamp,omitempty" xml:"joinTimestamp,omitempty"`
-	// The name of the consumer group.
+	// The consumer group name.
 	//
 	// example:
 	//

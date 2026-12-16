@@ -44,7 +44,7 @@ type TransportCertificateInfo struct {
 	//
 	// example:
 	//
-	// cert-1（1716***@cn-hangzhou 形态）
+	// cert-1 (in the 1716***@cn-hangzhou format)
 	CertIdentifier *string `json:"certIdentifier,omitempty" xml:"certIdentifier,omitempty"`
 	// The certificate name.
 	//

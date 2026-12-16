@@ -30,7 +30,7 @@ type DeleteConsumerAuthorizationRuleResponseBody struct {
 	//
 	// ok
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Id of the request
+	// The ID of the request.
 	//
 	// example:
 	//

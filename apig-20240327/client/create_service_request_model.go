@@ -22,13 +22,13 @@ type iCreateServiceRequest interface {
 }
 
 type CreateServiceRequest struct {
-	// The ID of the gateway.
+	// The gateway ID.
 	//
 	// example:
 	//
 	// gw-cq7l5s5lhtg***
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -36,29 +36,29 @@ type CreateServiceRequest struct {
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The list of service configurations. At least one service configuration must be included.
 	ServiceConfigs []*CreateServiceRequestServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
-	// The source of the service. Valid values:
+	// The service source. Valid values:
 	//
-	// - MSE_NACOS: Services in MSE Nacos.
+	// - MSE_NACOS: Services in MSE Nacos
 	//
-	// - K8S: Services in Kubernetes clusters of Container Service.
+	// - K8S: Services in a Container Service for Kubernetes cluster
 	//
-	// - VIP: Fixed-address services.
+	// - VIP: Fixed address services
 	//
-	// - DNS: DNS domain name services.
+	// - DNS: DNS domain name services
 	//
-	// - FC3: Services in Function Compute.
+	// - FC3: Services in Function Compute
 	//
-	// - SAE_K8S_SERVICE: SAE Kubernetes services.
+	// - SAE_K8S_SERVICE: SAE Kubernetes services
 	//
-	// - AI: AI services.
+	// - AI: AI services
 	//
-	// - AGENT: Agent services.
+	// - AGENT: Agent services
 	//
 	// example:
 	//
 	// MSE_NACOS
 	SourceType *string `json:"sourceType,omitempty" xml:"sourceType,omitempty"`
-	// The client token.
+	// The client token. You can generate a globally unique value (a UUID is recommended) with a maximum length of 64 characters to ensure idempotency. If the first request succeeds, repeated requests with the same ClientToken and identical parameters within approximately 24 hours directly return the serviceIds created in the first request without creating services again. If a repeated request has the same ClientToken but different parameters, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is consistent with the existing version.
 	//
 	// example:
 	//
@@ -135,9 +135,9 @@ func (s *CreateServiceRequest) Validate() error {
 type CreateServiceRequestServiceConfigs struct {
 	// The list of domain names or fixed addresses.
 	Addresses []*string `json:"addresses,omitempty" xml:"addresses,omitempty" type:"Repeated"`
-	// The agent service configuration. This parameter is required when the source type is AGENT.
+	// The Agent service configuration. This parameter is required when sourceType is set to AGENT.
 	AgentServiceConfig *AgentServiceConfig `json:"agentServiceConfig,omitempty" xml:"agentServiceConfig,omitempty"`
-	// The AI service configuration. This parameter is required when the source type is AI.
+	// The AI service configuration. This parameter is required when sourceType is set to AI.
 	AiServiceConfig *AiServiceConfig `json:"aiServiceConfig,omitempty" xml:"aiServiceConfig,omitempty"`
 	// The list of DNS server addresses.
 	DnsServers []*string `json:"dnsServers,omitempty" xml:"dnsServers,omitempty" type:"Repeated"`
@@ -147,31 +147,31 @@ type CreateServiceRequestServiceConfigs struct {
 	//
 	// Standard
 	ExpressType *string `json:"expressType,omitempty" xml:"expressType,omitempty"`
-	// The name of the service group. This parameter is required when the source type is MSE_NACOS.
+	// The service group name. This parameter is required when sourceType is set to MSE_NACOS.
 	//
 	// example:
 	//
 	// DEFAULT_GROUP
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
-	// The ID of the model provider. This parameter is applicable only to AI services.
+	// The model provider ID. This parameter is applicable only to AI services.
 	//
 	// example:
 	//
 	// mp-xxx****
 	ModelProviderId *string `json:"modelProviderId,omitempty" xml:"modelProviderId,omitempty"`
-	// The name of the service. This parameter is required when the source type is FC3.
+	// The service name. This parameter is required for FC3.
 	//
 	// example:
 	//
 	// user-service
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The namespace of the service:
+	// The namespace of the service.
 	//
-	// - If the source type is K8S, this parameter specifies the namespace where the Kubernetes service resides.
+	// - If sourceType is set to K8S, this parameter specifies the namespace where the Kubernetes service resides.
 	//
-	// - If the source type is MSE_NACOS, this parameter specifies the namespace in Nacos.
+	// - If sourceType is set to MSE_NACOS, this parameter specifies the namespace in Nacos.
 	//
-	// This parameter is required when the source type is K8S or MSE_NACOS.
+	// This parameter is required when sourceType is set to K8S or MSE_NACOS.
 	//
 	// example:
 	//
@@ -183,12 +183,14 @@ type CreateServiceRequestServiceConfigs struct {
 	//
 	// LATEST
 	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
-	// The ID of the service source. This parameter is required in scenarios with multiple Nacos instances.
+	// The service source ID. This parameter is required in scenarios with multiple Nacos instances.
 	//
 	// example:
 	//
 	// nacos-instance-001
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
+	// Specifies whether to access backend services through a VPC. If not specified, the default value is determined by the service type.
+	UseSocks5Proxy *bool `json:"useSocks5Proxy,omitempty" xml:"useSocks5Proxy,omitempty"`
 	// The validation options, which include configuration options related to service validation.
 	ValidationOptions *CreateServiceRequestServiceConfigsValidationOptions `json:"validationOptions,omitempty" xml:"validationOptions,omitempty" type:"Struct"`
 }
@@ -243,6 +245,10 @@ func (s *CreateServiceRequestServiceConfigs) GetQualifier() *string {
 
 func (s *CreateServiceRequestServiceConfigs) GetSourceId() *string {
 	return s.SourceId
+}
+
+func (s *CreateServiceRequestServiceConfigs) GetUseSocks5Proxy() *bool {
+	return s.UseSocks5Proxy
 }
 
 func (s *CreateServiceRequestServiceConfigs) GetValidationOptions() *CreateServiceRequestServiceConfigsValidationOptions {
@@ -301,6 +307,11 @@ func (s *CreateServiceRequestServiceConfigs) SetQualifier(v string) *CreateServi
 
 func (s *CreateServiceRequestServiceConfigs) SetSourceId(v string) *CreateServiceRequestServiceConfigs {
 	s.SourceId = &v
+	return s
+}
+
+func (s *CreateServiceRequestServiceConfigs) SetUseSocks5Proxy(v bool) *CreateServiceRequestServiceConfigs {
+	s.UseSocks5Proxy = &v
 	return s
 }
 

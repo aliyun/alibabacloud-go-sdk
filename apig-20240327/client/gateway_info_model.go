@@ -125,7 +125,7 @@ type GatewayInfoVpcInfo struct {
 	//
 	// example:
 	//
-	// 商品中心预发环境专有网络
+	// VPC for the pre-release environment of the product center
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The VPC ID.
 	//

@@ -52,13 +52,13 @@ type iCreateHttpApiRequest interface {
 }
 
 type CreateHttpApiRequest struct {
-	// The list of protocols supported by the agent. This parameter is required when type is set to Agent. This parameter is not required for other types.
+	// The list of protocols supported by the agent. This parameter is required when type is set to Agent. For other types, this parameter is not required.
 	AgentProtocols []*string `json:"agentProtocols,omitempty" xml:"agentProtocols,omitempty" type:"Repeated"`
-	// The list of AI API protocols. This parameter is required and only one protocol can be passed when type is set to LLM. This parameter is required and multiple protocols can be passed when type is set to Ai. This parameter is not required for other types. Example: OpenAI/v1.
+	// The list of AI API protocols. This parameter is required and only one protocol can be specified when type is set to LLM. This parameter is required and multiple protocols can be specified when type is set to Ai. For other types, this parameter is not required. Example: OpenAI/v1.
 	AiProtocols []*string `json:"aiProtocols,omitempty" xml:"aiProtocols,omitempty" type:"Repeated"`
 	// The permission authentication configuration. This parameter is required when enableAuth is set to true.
 	AuthConfig *AuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty"`
-	// The base path of the API. It must start with a forward slash (/), be up to 256 bytes in length, and contain no spaces. This parameter is required when type is set to Rest. When type is set to LLM, Ai, or Agent, this parameter is optional and the default value is /.
+	// The base path of the API. It must start with a forward slash (/), be up to 256 bytes in length, and contain no spaces. This parameter is required when type is set to Rest. When type is set to LLM, Ai, or Agent, this parameter is optional and defaults to /.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type CreateHttpApiRequest struct {
 	//
 	// gw-abc123xyz789
 	BelongGatewayId *string `json:"belongGatewayId,omitempty" xml:"belongGatewayId,omitempty"`
-	// The list of deployment configurations for the HTTP API. This parameter is required and only one deployment configuration can be passed when type is set to LLM or Ai. Request-layer validation is not required for other types.
+	// The list of deployment configurations for the HTTP API. This parameter is required and only one deployment configuration can be specified when type is set to LLM or Ai. For other types, validation is not performed at the request layer.
 	DeployConfigs []*HttpApiDeployConfig `json:"deployConfigs,omitempty" xml:"deployConfigs,omitempty" type:"Repeated"`
 	// The description of the API.
 	//
@@ -86,7 +86,7 @@ type CreateHttpApiRequest struct {
 	//
 	// true
 	DryRun *bool `json:"dryRun,omitempty" xml:"dryRun,omitempty"`
-	// Specifies whether to enable permission authentication. This parameter is validated when type is set to LLM, Ai, or Agent. This parameter is not validated at the request layer when type is set to Rest.
+	// Specifies whether to enable permission authentication. This parameter is validated when type is set to LLM, Ai, or Agent. When type is set to Rest, this parameter is not validated at the request layer.
 	//
 	// example:
 	//
@@ -98,9 +98,9 @@ type CreateHttpApiRequest struct {
 	//
 	// 30
 	FirstByteTimeout *int32 `json:"firstByteTimeout,omitempty" xml:"firstByteTimeout,omitempty"`
-	// The configuration information of the HTTP Ingress API. This parameter is required and cannot be nil when type is set to HttpIngress. This parameter is not required for other types.
+	// The configuration information of the HTTP Ingress API. This parameter is required and cannot be nil when type is set to HttpIngress. For other types, this parameter is not required.
 	IngressConfig *CreateHttpApiRequestIngressConfig `json:"ingressConfig,omitempty" xml:"ingressConfig,omitempty" type:"Struct"`
-	// The AI model category. This parameter is optional when type is set to LLM or Ai, and is not required for other types. Valid values: Text (text generation), Image (image generation), Audio (audio processing), Video (video generation), MultiModal (multimodal), Embedding (vector embedding), Rerank (reranking), and Others (others).
+	// The AI model category. This parameter is optional when type is set to LLM or Ai. For other types, this parameter is not required. Valid values: Text (text generation), Image (image generation), Audio (audio processing), Video (video generation), MultiModal (multimodal), Embedding (embedding), Rerank (reranking), and Others (others).
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ type CreateHttpApiRequest struct {
 	//
 	// ExistFirst
 	Strategy *string `json:"strategy,omitempty" xml:"strategy,omitempty"`
-	// The type of the HTTP API. Valid values: Http (common HTTP API), Rest (RESTful API), WebSocket (WebSocket API), HttpIngress (HTTP API accessed through Ingress), LLM (large language model API), and Agent (agent proxy API).
+	// The type of the HTTP API. Valid values: Http (common HTTP API), Rest (RESTful API), WebSocket (WebSocket API), HttpIngress (HTTP API accessed through Ingress), LLM (large language model API), and Agent (agent API).
 	//
 	// This parameter is required.
 	//
@@ -144,7 +144,7 @@ type CreateHttpApiRequest struct {
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
 	// The API versioning configuration.
 	VersionConfig *HttpApiVersionConfig `json:"versionConfig,omitempty" xml:"versionConfig,omitempty"`
-	// The idempotency token. It is a globally unique value generated by the caller (UUID is recommended) and can be up to 64 characters in length. Within about 24 hours after the first request succeeds, a repeated request with the same ClientToken and identical request parameters directly returns the httpApiId created by the first request without creating the HTTP API again. If the same ClientToken is used but the request parameters are different, IdempotentParameterMismatch is returned. If the first request is still being processed, IdempotentProcessing is returned. If this parameter is not specified, idempotency control is not enabled, and the behavior is consistent with the existing version.
+	// The client token that is used to ensure idempotence. The token must be a globally unique value generated by the caller, such as a UUID, and can be up to 64 characters in length. Within 24 hours after the first request succeeds, a repeated request with the same client token and identical request parameters directly returns the httpApiId created by the first request without creating a new HTTP API. If the client token is the same but the request parameters are different, the IdempotentParameterMismatch error is returned. If the first request is still being processed, the IdempotentProcessing error is returned. If this parameter is not specified, idempotence control is disabled, and the behavior is consistent with the existing version.
 	//
 	// example:
 	//
@@ -375,13 +375,21 @@ type CreateHttpApiRequestIngressConfig struct {
 	//
 	// k7v5eobfzttudni2pw***
 	ClusterId *string `json:"clusterId,omitempty" xml:"clusterId,omitempty"`
+	// Deprecated
+	//
 	// The environment ID.
 	//
 	// example:
 	//
 	// env-cq146allhtgk***
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The Ingress class to listen to.
+	// The gateway instance ID. You must specify at least one of gatewayId and environmentId. If only this parameter is specified, the server parses the unique default environment of the gateway.
+	//
+	// example:
+	//
+	// gw-xx
+	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
+	// The Ingress class to listen on.
 	//
 	// example:
 	//
@@ -401,7 +409,7 @@ type CreateHttpApiRequestIngressConfig struct {
 	//
 	// src-crdddallhtgtr***
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The namespace to watch.
+	// The namespace to listen on.
 	//
 	// example:
 	//
@@ -423,6 +431,10 @@ func (s *CreateHttpApiRequestIngressConfig) GetClusterId() *string {
 
 func (s *CreateHttpApiRequestIngressConfig) GetEnvironmentId() *string {
 	return s.EnvironmentId
+}
+
+func (s *CreateHttpApiRequestIngressConfig) GetGatewayId() *string {
+	return s.GatewayId
 }
 
 func (s *CreateHttpApiRequestIngressConfig) GetIngressClass() *string {
@@ -448,6 +460,11 @@ func (s *CreateHttpApiRequestIngressConfig) SetClusterId(v string) *CreateHttpAp
 
 func (s *CreateHttpApiRequestIngressConfig) SetEnvironmentId(v string) *CreateHttpApiRequestIngressConfig {
 	s.EnvironmentId = &v
+	return s
+}
+
+func (s *CreateHttpApiRequestIngressConfig) SetGatewayId(v string) *CreateHttpApiRequestIngressConfig {
+	s.GatewayId = &v
 	return s
 }
 

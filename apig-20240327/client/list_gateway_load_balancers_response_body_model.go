@@ -98,6 +98,8 @@ func (s *ListGatewayLoadBalancersResponseBody) Validate() error {
 type ListGatewayLoadBalancersResponseBodyData struct {
 	// The instances.
 	Items []*ListGatewayLoadBalancersResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
+	// Indicates whether PrivateLink (PVL) connection information pass-through is supported for configured custom NLB ingresses.
+	PvlConnectionInfoSupported *bool `json:"pvlConnectionInfoSupported,omitempty" xml:"pvlConnectionInfoSupported,omitempty"`
 }
 
 func (s ListGatewayLoadBalancersResponseBodyData) String() string {
@@ -112,8 +114,17 @@ func (s *ListGatewayLoadBalancersResponseBodyData) GetItems() []*ListGatewayLoad
 	return s.Items
 }
 
+func (s *ListGatewayLoadBalancersResponseBodyData) GetPvlConnectionInfoSupported() *bool {
+	return s.PvlConnectionInfoSupported
+}
+
 func (s *ListGatewayLoadBalancersResponseBodyData) SetItems(v []*ListGatewayLoadBalancersResponseBodyDataItems) *ListGatewayLoadBalancersResponseBodyData {
 	s.Items = v
+	return s
+}
+
+func (s *ListGatewayLoadBalancersResponseBodyData) SetPvlConnectionInfoSupported(v bool) *ListGatewayLoadBalancersResponseBodyData {
+	s.PvlConnectionInfoSupported = &v
 	return s
 }
 
@@ -131,18 +142,20 @@ func (s *ListGatewayLoadBalancersResponseBodyData) Validate() error {
 }
 
 type ListGatewayLoadBalancersResponseBodyDataItems struct {
-	// Indicates whether the load balancer is the default ingress of the gateway.
+	// Indicates whether the load balancer is the default ingress for the gateway.
 	//
 	// example:
 	//
 	// true
 	DefaultGatewayIngress *bool `json:"defaultGatewayIngress,omitempty" xml:"defaultGatewayIngress,omitempty"`
-	// Indicates whether the load balancer can be edited. This parameter serves as an edit switch for load balancers during migration.
+	// Indicates whether the load balancer can be edited. This serves as the edit switch for load balancers during migration.
 	//
 	// example:
 	//
 	// false
 	EditEnable *bool `json:"editEnable,omitempty" xml:"editEnable,omitempty"`
+	// Indicates whether PrivateLink (PVL) connection information pass-through is enabled. This is returned only for configured custom NLB ingresses.
+	EnablePvlConnectionInfo *bool `json:"enablePvlConnectionInfo,omitempty" xml:"enablePvlConnectionInfo,omitempty"`
 	// The gateway ID.
 	//
 	// example:
@@ -191,13 +204,13 @@ type ListGatewayLoadBalancersResponseBodyDataItems struct {
 	//
 	// my-nlb
 	LoadBalancerName *string `json:"loadBalancerName,omitempty" xml:"loadBalancerName,omitempty"`
-	// The load balancer specification.
+	// The load balancer specifications.
 	//
 	// example:
 	//
 	// slb.s2.small
 	LoadBalancerSpec *string `json:"loadBalancerSpec,omitempty" xml:"loadBalancerSpec,omitempty"`
-	// The association status.
+	// The relationship status.
 	//
 	// example:
 	//
@@ -213,7 +226,7 @@ type ListGatewayLoadBalancersResponseBodyDataItems struct {
 	LoadBalancerZoneMappings []*ListGatewayLoadBalancersResponseBodyDataItemsLoadBalancerZoneMappings `json:"loadBalancerZoneMappings,omitempty" xml:"loadBalancerZoneMappings,omitempty" type:"Repeated"`
 	// The list of listener ports.
 	Ports []*ListGatewayLoadBalancersResponseBodyDataItemsPorts `json:"ports,omitempty" xml:"ports,omitempty" type:"Repeated"`
-	// The gateway service weight, which ranges from 0 to 100 and is used in migration and traffic switching scenarios.
+	// The gateway service weight. The value ranges from 0 to 100 and is used in migration and traffic switching scenarios.
 	//
 	// example:
 	//
@@ -243,6 +256,10 @@ func (s *ListGatewayLoadBalancersResponseBodyDataItems) GetDefaultGatewayIngress
 
 func (s *ListGatewayLoadBalancersResponseBodyDataItems) GetEditEnable() *bool {
 	return s.EditEnable
+}
+
+func (s *ListGatewayLoadBalancersResponseBodyDataItems) GetEnablePvlConnectionInfo() *bool {
+	return s.EnablePvlConnectionInfo
 }
 
 func (s *ListGatewayLoadBalancersResponseBodyDataItems) GetGatewayId() *string {
@@ -316,6 +333,11 @@ func (s *ListGatewayLoadBalancersResponseBodyDataItems) SetDefaultGatewayIngress
 
 func (s *ListGatewayLoadBalancersResponseBodyDataItems) SetEditEnable(v bool) *ListGatewayLoadBalancersResponseBodyDataItems {
 	s.EditEnable = &v
+	return s
+}
+
+func (s *ListGatewayLoadBalancersResponseBodyDataItems) SetEnablePvlConnectionInfo(v bool) *ListGatewayLoadBalancersResponseBodyDataItems {
+	s.EnablePvlConnectionInfo = &v
 	return s
 }
 
@@ -511,7 +533,7 @@ func (s *ListGatewayLoadBalancersResponseBodyDataItemsLoadBalancerZoneMappings) 
 }
 
 type ListGatewayLoadBalancersResponseBodyDataItemsLoadBalancerZoneMappingsLoadBalancerAddresses struct {
-	// The EIP allocation ID corresponding to the public IP address.
+	// The allocation ID of the elastic IP address (EIP), which corresponds to the public IP address.
 	//
 	// example:
 	//
@@ -700,7 +722,7 @@ func (s *ListGatewayLoadBalancersResponseBodyDataItemsPorts) Validate() error {
 type ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupList struct {
 	// The list of associated listeners.
 	Listeners []*ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupListListeners `json:"listeners,omitempty" xml:"listeners,omitempty" type:"Repeated"`
-	// The ID of the virtual server group. For CLB, this is the VServerGroupId. For NLB, this is the ServerGroupId.
+	// The ID of the virtual server group. For Classic Load Balancer (CLB), this is the VServerGroupId. For Network Load Balancer (NLB), this is the ServerGroupId.
 	//
 	// example:
 	//
@@ -769,7 +791,7 @@ type ListGatewayLoadBalancersResponseBodyDataItemsVirtualServerGroupListListener
 	//
 	// 443
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The listener protocol. No backend enum verification is performed. The actual value is retrieved from the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
+	// The listener protocol. No backend enum validation is performed. The actual value is returned by the SLB or NLB POP API. Common values include tcp, udp, http, https, and tls.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type CreateAndAttachPolicyResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Request ID
+	// The request ID.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *CreateAndAttachPolicyResponseBody) Validate() error {
 }
 
 type CreateAndAttachPolicyResponseBodyData struct {
-	// The mount relationship information.
+	// The attachment information.
 	Attachment *Attachment `json:"attachment,omitempty" xml:"attachment,omitempty"`
 	// The ID of the newly created policy.
 	//

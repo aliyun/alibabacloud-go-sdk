@@ -11,6 +11,8 @@ type iGetConsumerAccessOverviewRequest interface {
 	GoString() string
 	SetGatewayId(v string) *GetConsumerAccessOverviewRequest
 	GetGatewayId() *string
+	SetIncludeModelRpm(v bool) *GetConsumerAccessOverviewRequest
+	GetIncludeModelRpm() *bool
 	SetIncludeModelTpm(v bool) *GetConsumerAccessOverviewRequest
 	GetIncludeModelTpm() *bool
 }
@@ -24,7 +26,13 @@ type GetConsumerAccessOverviewRequest struct {
 	//
 	// gw-123456
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// Specifies whether to also query the model TPM limits. Default value: false. If set to true, modelTpmLimits is returned for dedicated instances.
+	// Specifies whether to also query the model RPM limits. Default value: false. When set to true, modelRpmLimits is returned for dedicated instances.
+	//
+	// example:
+	//
+	// true
+	IncludeModelRpm *bool `json:"includeModelRpm,omitempty" xml:"includeModelRpm,omitempty"`
+	// Specifies whether to also query the model TPM limits. Default value: false. When set to true, modelTpmLimits is returned for dedicated instances.
 	//
 	// example:
 	//
@@ -44,12 +52,21 @@ func (s *GetConsumerAccessOverviewRequest) GetGatewayId() *string {
 	return s.GatewayId
 }
 
+func (s *GetConsumerAccessOverviewRequest) GetIncludeModelRpm() *bool {
+	return s.IncludeModelRpm
+}
+
 func (s *GetConsumerAccessOverviewRequest) GetIncludeModelTpm() *bool {
 	return s.IncludeModelTpm
 }
 
 func (s *GetConsumerAccessOverviewRequest) SetGatewayId(v string) *GetConsumerAccessOverviewRequest {
 	s.GatewayId = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewRequest) SetIncludeModelRpm(v bool) *GetConsumerAccessOverviewRequest {
+	s.IncludeModelRpm = &v
 	return s
 }
 

@@ -26,7 +26,7 @@ type GetModelTokenRateLimitResponseBody struct {
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The saved quotas, versions, and rule IDs for the current model.
+	// The saved quotas, versions, and rule IDs of the current model.
 	//
 	// example:
 	//
@@ -100,43 +100,55 @@ func (s *GetModelTokenRateLimitResponseBody) Validate() error {
 }
 
 type GetModelTokenRateLimitResponseBodyData struct {
-	// The version of the configuration that was last successfully delivered to the control plane.
+	// The configuration version that was most recently delivered to the control plane.
 	//
 	// example:
 	//
 	// 1
 	AppliedRevision *int64 `json:"appliedRevision,omitempty" xml:"appliedRevision,omitempty"`
-	// The mapping from consumer IDs to model throttling rule IDs.
+	// The mapping between API consumer group IDs and model throttling rule IDs.
+	//
+	// example:
+	//
+	// {"csg-example01":"model-tpm/gw-example01/msc-example01/consumer-group/csg-example01"}
+	ConsumerGroupRuleIds map[string]*string `json:"consumerGroupRuleIds,omitempty" xml:"consumerGroupRuleIds,omitempty"`
+	// The list of per-member quotas for API consumer groups. Members of the same group are counted independently.
+	//
+	// example:
+	//
+	// [{"consumerGroupId":"csg-example01","tpm":300}]
+	ConsumerGroups []*GetModelTokenRateLimitResponseBodyDataConsumerGroups `json:"consumerGroups,omitempty" xml:"consumerGroups,omitempty" type:"Repeated"`
+	// The mapping between API consumer IDs and model throttling rule IDs.
 	//
 	// example:
 	//
 	// {"cs-example01":"model-tpm/gw-example01/msc-example01/consumer/cs-example01"}
 	ConsumerRuleIds map[string]*string `json:"consumerRuleIds,omitempty" xml:"consumerRuleIds,omitempty"`
-	// The list of configured consumer quotas for this model.
+	// The list of configured API consumer quotas for this model.
 	//
 	// example:
 	//
 	// [{"consumerId":"cs-example01","tpm":300}]
 	Consumers []*GetModelTokenRateLimitResponseBodyDataConsumers `json:"consumers,omitempty" xml:"consumers,omitempty" type:"Repeated"`
-	// The instance ID of the dedicated AI gateway.
+	// The ID of the dedicated AI gateway instance.
 	//
 	// example:
 	//
 	// gw-example01
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when a global quota is configured.
+	// The rule ID for the global model quota. This ID corresponds to the rule hits in the gateway throttling logs. This field is returned only when a global quota is configured.
 	//
 	// example:
 	//
 	// model-tpm/gw-example01/msc-example01/global
 	GlobalRuleId *string `json:"globalRuleId,omitempty" xml:"globalRuleId,omitempty"`
-	// The maximum number of tokens per minute (TPM) shared by all consumers for this model within the instance.
+	// The maximum number of tokens per minute (TPM) shared by all API consumers for this model within the instance.
 	//
 	// example:
 	//
 	// 1800
 	GlobalTpm *int64 `json:"globalTpm,omitempty" xml:"globalTpm,omitempty"`
-	// The physical model card ID that starts with msc- or the logical model ID that starts with vm-.
+	// The actual model card ID (starting with msc-) or the logical model ID (starting with vm-).
 	//
 	// example:
 	//
@@ -160,6 +172,14 @@ func (s GetModelTokenRateLimitResponseBodyData) GoString() string {
 
 func (s *GetModelTokenRateLimitResponseBodyData) GetAppliedRevision() *int64 {
 	return s.AppliedRevision
+}
+
+func (s *GetModelTokenRateLimitResponseBodyData) GetConsumerGroupRuleIds() map[string]*string {
+	return s.ConsumerGroupRuleIds
+}
+
+func (s *GetModelTokenRateLimitResponseBodyData) GetConsumerGroups() []*GetModelTokenRateLimitResponseBodyDataConsumerGroups {
+	return s.ConsumerGroups
 }
 
 func (s *GetModelTokenRateLimitResponseBodyData) GetConsumerRuleIds() map[string]*string {
@@ -192,6 +212,16 @@ func (s *GetModelTokenRateLimitResponseBodyData) GetRevision() *int64 {
 
 func (s *GetModelTokenRateLimitResponseBodyData) SetAppliedRevision(v int64) *GetModelTokenRateLimitResponseBodyData {
 	s.AppliedRevision = &v
+	return s
+}
+
+func (s *GetModelTokenRateLimitResponseBodyData) SetConsumerGroupRuleIds(v map[string]*string) *GetModelTokenRateLimitResponseBodyData {
+	s.ConsumerGroupRuleIds = v
+	return s
+}
+
+func (s *GetModelTokenRateLimitResponseBodyData) SetConsumerGroups(v []*GetModelTokenRateLimitResponseBodyDataConsumerGroups) *GetModelTokenRateLimitResponseBodyData {
+	s.ConsumerGroups = v
 	return s
 }
 
@@ -231,6 +261,15 @@ func (s *GetModelTokenRateLimitResponseBodyData) SetRevision(v int64) *GetModelT
 }
 
 func (s *GetModelTokenRateLimitResponseBodyData) Validate() error {
+	if s.ConsumerGroups != nil {
+		for _, item := range s.ConsumerGroups {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.Consumers != nil {
 		for _, item := range s.Consumers {
 			if item != nil {
@@ -243,14 +282,59 @@ func (s *GetModelTokenRateLimitResponseBodyData) Validate() error {
 	return nil
 }
 
+type GetModelTokenRateLimitResponseBodyDataConsumerGroups struct {
+	// The ID of the API consumer group.
+	//
+	// example:
+	//
+	// csg-example01
+	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
+	// The maximum number of tokens per minute (TPM) allowed for each member of this group when using this model.
+	//
+	// example:
+	//
+	// 300
+	Tpm *int64 `json:"tpm,omitempty" xml:"tpm,omitempty"`
+}
+
+func (s GetModelTokenRateLimitResponseBodyDataConsumerGroups) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetModelTokenRateLimitResponseBodyDataConsumerGroups) GoString() string {
+	return s.String()
+}
+
+func (s *GetModelTokenRateLimitResponseBodyDataConsumerGroups) GetConsumerGroupId() *string {
+	return s.ConsumerGroupId
+}
+
+func (s *GetModelTokenRateLimitResponseBodyDataConsumerGroups) GetTpm() *int64 {
+	return s.Tpm
+}
+
+func (s *GetModelTokenRateLimitResponseBodyDataConsumerGroups) SetConsumerGroupId(v string) *GetModelTokenRateLimitResponseBodyDataConsumerGroups {
+	s.ConsumerGroupId = &v
+	return s
+}
+
+func (s *GetModelTokenRateLimitResponseBodyDataConsumerGroups) SetTpm(v int64) *GetModelTokenRateLimitResponseBodyDataConsumerGroups {
+	s.Tpm = &v
+	return s
+}
+
+func (s *GetModelTokenRateLimitResponseBodyDataConsumerGroups) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetModelTokenRateLimitResponseBodyDataConsumers struct {
-	// The ID of the consumer.
+	// The ID of the API consumer.
 	//
 	// example:
 	//
 	// cs-example01
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// The maximum number of tokens per minute (TPM) allowed for this consumer to use this model.
+	// The maximum number of tokens per minute (TPM) allowed for this API consumer when using this model.
 	//
 	// example:
 	//

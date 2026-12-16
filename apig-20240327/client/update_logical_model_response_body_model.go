@@ -20,7 +20,7 @@ type iUpdateLogicalModelResponseBody interface {
 }
 
 type UpdateLogicalModelResponseBody struct {
-	// The response status code. Returns Ok on success and a specific business error code on failure.
+	// The response status code. A value of Ok indicates success, and a specific business error code indicates failure.
 	//
 	// example:
 	//
@@ -28,7 +28,7 @@ type UpdateLogicalModelResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The business result returned by the logical model operation.
 	Data *UpdateLogicalModelResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message that describes the request processing result.
+	// The response message that describes the result of the request.
 	//
 	// example:
 	//
@@ -98,29 +98,29 @@ func (s *UpdateLogicalModelResponseBody) Validate() error {
 type UpdateLogicalModelResponseBodyData struct {
 	// The intersection of supported paths for all primary targets.
 	AvailablePaths []*UpdateLogicalModelResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// Returned in the new version of Auto mode. Valid values: balanced, cheap, fast, and quality. This field may be omitted for legacy configurations, where the base name remains balanced. Omitted for Mapping and Weighted modes.
+	// The call strategy. For new Auto, it returns balanced, cheap, fast, or quality. For old configurations, it can be omitted and the base name remains balanced. It is omitted for Mapping or Weighted.
 	//
 	// example:
 	//
 	// balanced
 	CallStrategy *string `json:"callStrategy,omitempty" xml:"callStrategy,omitempty"`
-	// The deployment of the independent configuration corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.
+	// The independent configuration delivery corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.
 	Deployment *UpdateLogicalModelResponseBodyDataDeployment `json:"deployment,omitempty" xml:"deployment,omitempty" type:"Struct"`
-	// The ordered fallback targets. A maximum of 5 targets are supported. The targets are deduplicated by the actual card ID. This can be an empty array.
+	// The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.
 	FallbackTargets []*UpdateLogicalModelResponseBodyDataFallbackTargets `json:"fallbackTargets,omitempty" xml:"fallbackTargets,omitempty" type:"Repeated"`
-	// The intersection of boolean features for the primary target.
+	// The intersection of the Boolean features of the primary targets.
 	//
 	// example:
 	//
 	// {"nativeStreaming":true}
 	Features map[string]interface{} `json:"features,omitempty" xml:"features,omitempty"`
-	// The ID of the associated instance.
+	// The associated instance.
 	//
 	// example:
 	//
 	// gw-d00000000000000000000
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The logical model ID of the independent virtual machine.
+	// The logical model ID of the independent VM.
 	//
 	// example:
 	//
@@ -128,21 +128,21 @@ type UpdateLogicalModelResponseBodyData struct {
 	LogicalModelId *string `json:"logicalModelId,omitempty" xml:"logicalModelId,omitempty"`
 	// The capabilities of the primary target.
 	Meta *UpdateLogicalModelResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
-	// The client logical invocation name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.
+	// The client logical call name. It must be encoded in UTF-8 and can be up to 256 bytes in length. It cannot contain spaces or slashes, and cannot start with auto.
 	//
 	// example:
 	//
 	// beta-chat
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Returned only in Auto mode. Set to true if the AI Credits Router commodity is not activated, and false if it is activated. Omitted if the read fails or the status is unknown. Omitted for Mapping and Weighted modes.
+	// This field is returned only for Auto. A value of true indicates that the AI Credits Router product is not activated, and false indicates that it is activated. This field is omitted if the read operation fails or the status is unknown. It is also omitted for Mapping or Weighted.
 	RequiresActivation *bool `json:"requiresActivation,omitempty" xml:"requiresActivation,omitempty"`
-	// The response model. If set to Actual, the public name of the actual model is returned. If set to Logical, the entry name is returned, including Server-Sent Events (SSE).
+	// The response model. Valid values: Actual and Logical. Actual returns the public name of the actual model. Logical returns the entry name, including Server-Sent Events (SSE).
 	//
 	// example:
 	//
 	// Actual
 	ResponseModel *string `json:"responseModel,omitempty" xml:"responseModel,omitempty"`
-	// The revision number. The initial value is 1 upon creation, and it increments upon each successful update.
+	// The revision number. It is set to 1 upon creation and increments upon each successful update.
 	//
 	// example:
 	//
@@ -154,11 +154,11 @@ type UpdateLogicalModelResponseBodyData struct {
 	//
 	// Weighted
 	RoutingPolicy *string `json:"routingPolicy,omitempty" xml:"routingPolicy,omitempty"`
-	// Returned only in Auto mode. Includes 1 to 3 source cards for simple, standard, or complex types. The three slots are globally deduplicated by modelCardId. Omitted for Mapping and Weighted modes.
+	// The slots returned only for Auto. For simple, standard, or complex, 1 to 3 source cards are included, and the three slots are globally deduplicated by modelCardId. This field is omitted for Mapping or Weighted.
 	Slots *UpdateLogicalModelResponseBodyDataSlots `json:"slots,omitempty" xml:"slots,omitempty" type:"Struct"`
 	// The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
 	Targets []*UpdateLogicalModelResponseBodyDataTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
-	// The time when the business was updated. This time is not updated during dry runs. The time is formatted in the ISO 8601 (RFC 3339) standard in UTC, such as 2026-11-12T00:00:00Z.
+	// The business modification time, which is not advanced during dry runs. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.
 	//
 	// example:
 	//
@@ -410,19 +410,19 @@ func (s *UpdateLogicalModelResponseBodyDataAvailablePaths) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataDeployment struct {
-	// The operation ID for the current shared configuration deployment.
+	// The shared configuration delivery ID for this operation.
 	//
 	// example:
 	//
 	// op-d00000000000000000000
 	OperationId *string `json:"operationId,omitempty" xml:"operationId,omitempty"`
-	// The revision of the object configuration.
+	// The object configuration version.
 	//
 	// example:
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API release status.
+	// The deployment status, which can be Pending, Running, Succeeded, PartiallyFailed, or Failed. This is not the API release status.
 	//
 	// example:
 	//
@@ -470,7 +470,7 @@ func (s *UpdateLogicalModelResponseBodyDataDeployment) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataFallbackTargets struct {
-	// The ID of the actual source card in the same instance.
+	// The actual source card ID within the same instance.
 	//
 	// This parameter is required.
 	//
@@ -502,27 +502,27 @@ func (s *UpdateLogicalModelResponseBodyDataFallbackTargets) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataMeta struct {
-	// The minimum value among all primary targets when known. Otherwise, this field is omitted.
+	// The minimum value when all primary targets are known. Otherwise, this field is omitted.
 	//
 	// example:
 	//
 	// 32768
 	MaxInputTokens *int64 `json:"maxInputTokens,omitempty" xml:"maxInputTokens,omitempty"`
-	// The minimum value among all primary targets when known. Otherwise, this field is omitted.
+	// The minimum value when all primary targets are known. Otherwise, this field is omitted.
 	//
 	// example:
 	//
 	// 8192
 	MaxOutputTokens *int64 `json:"maxOutputTokens,omitempty" xml:"maxOutputTokens,omitempty"`
-	// The minimum value among all primary targets when known. Otherwise, this field is omitted.
+	// The minimum value when all primary targets are known. Otherwise, this field is omitted.
 	//
 	// example:
 	//
 	// 40960
 	MaxTokens *int64 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
-	// The intersection of supported input modalities for the primary target.
+	// The intersection of the capabilities of the primary targets.
 	SupportedInputModalities []*string `json:"supportedInputModalities,omitempty" xml:"supportedInputModalities,omitempty" type:"Repeated"`
-	// The intersection of supported input modalities for the primary target.
+	// The intersection of the capabilities of the primary targets.
 	SupportedOutputModalities []*string `json:"supportedOutputModalities,omitempty" xml:"supportedOutputModalities,omitempty" type:"Repeated"`
 }
 
@@ -584,15 +584,15 @@ func (s *UpdateLogicalModelResponseBodyDataMeta) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataSlots struct {
-	// The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The complex slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Complex []*UpdateLogicalModelResponseBodyDataSlotsComplex `json:"complex,omitempty" xml:"complex,omitempty" type:"Repeated"`
-	// The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The simple slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Simple []*UpdateLogicalModelResponseBodyDataSlotsSimple `json:"simple,omitempty" xml:"simple,omitempty" type:"Repeated"`
-	// The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+	// The standard slot, which requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Standard []*UpdateLogicalModelResponseBodyDataSlotsStandard `json:"standard,omitempty" xml:"standard,omitempty" type:"Repeated"`
@@ -665,7 +665,7 @@ func (s *UpdateLogicalModelResponseBodyDataSlots) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataSlotsComplex struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+	// The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -697,7 +697,7 @@ func (s *UpdateLogicalModelResponseBodyDataSlotsComplex) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataSlotsSimple struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+	// The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -729,7 +729,7 @@ func (s *UpdateLogicalModelResponseBodyDataSlotsSimple) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataSlotsStandard struct {
-	// The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+	// The actual source card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -761,7 +761,7 @@ func (s *UpdateLogicalModelResponseBodyDataSlotsStandard) Validate() error {
 }
 
 type UpdateLogicalModelResponseBodyDataTargets struct {
-	// The ID of the actual source model card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+	// The actual source model card ID within the same instance, which uses the msc- prefix. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -769,7 +769,7 @@ type UpdateLogicalModelResponseBodyDataTargets struct {
 	//
 	// msc-d00000000000000000000
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The weight. Valid values: integers from 0 to 10000. The original value is preserved. For Mapping, 0 is allowed.
+	// The weight. It must be an integer from 0 to 10000 and is saved as the original value. For Mapping, 0 is allowed.
 	//
 	// This parameter is required.
 	//

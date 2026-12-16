@@ -34,7 +34,7 @@ type CreateHttpApiRouteResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *CreateHttpApiRouteResponseBody) Validate() error {
 }
 
 type CreateHttpApiRouteResponseBodyData struct {
-	// The ID of the route.
+	// The route ID.
 	//
 	// example:
 	//

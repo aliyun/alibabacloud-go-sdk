@@ -19,6 +19,8 @@ type iCreateConsumerRequest interface {
 	GetEnable() *bool
 	SetExpireAt(v int64) *CreateConsumerRequest
 	GetExpireAt() *int64
+	SetExtInfo(v string) *CreateConsumerRequest
+	GetExtInfo() *string
 	SetGatewayType(v string) *CreateConsumerRequest
 	GetGatewayType() *string
 	SetJwtIdentityConfig(v *JwtIdentityConfig) *CreateConsumerRequest
@@ -34,7 +36,7 @@ type iCreateConsumerRequest interface {
 type CreateConsumerRequest struct {
 	// The list of AK/SK identity configurations.
 	AkSkIdentityConfigs []*AkSkIdentityConfig `json:"akSkIdentityConfigs,omitempty" xml:"akSkIdentityConfigs,omitempty" type:"Repeated"`
-	// The identity configuration for API key authentication.
+	// The API key authentication identity configuration.
 	ApikeyIdentityConfig *ApiKeyIdentityConfig `json:"apikeyIdentityConfig,omitempty" xml:"apikeyIdentityConfig,omitempty"`
 	// The description of the consumer.
 	//
@@ -48,17 +50,23 @@ type CreateConsumerRequest struct {
 	//
 	// false
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The expiration time of the consumer. The value must be a positive integer that represents a UNIX timestamp in seconds and is later than the current time. If this parameter is left empty, the consumer never expires. The API key, JWT, and HMAC of the same consumer share this expiration time. Milliseconds are not automatically converted to seconds.
+	// The expiration time of the consumer, in UTC UNIX seconds. The value must be a positive integer and later than the current time. If this parameter is not specified, the consumer is permanently valid. The API key, JWT, and HMAC of the same consumer share this expiration time. Milliseconds are not automatically converted.
 	//
 	// example:
 	//
 	// 1893456000
 	ExpireAt *int64 `json:"expireAt,omitempty" xml:"expireAt,omitempty"`
+	// The extended information of the consumer. The value is saved as a raw string and can be up to 65,535 UTF-8 bytes in length. If this parameter is omitted, no extended information is configured.
+	//
+	// example:
+	//
+	// partner-a
+	ExtInfo *string `json:"extInfo,omitempty" xml:"extInfo,omitempty"`
 	// The gateway type. Valid values:
 	//
-	// - API: the consumer of a cloud-native API gateway.
+	// - API: consumer of a cloud-native API gateway
 	//
-	// - AI: the consumer of an AI gateway.
+	// - AI: consumer of an AI gateway
 	//
 	// example:
 	//
@@ -72,13 +80,13 @@ type CreateConsumerRequest struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The idempotence identity. You can invoke the API with a globally unique value (a UUID is recommended) that does not exceed 64 characters in length. If you invoke a duplicate request with the same ClientToken and identical request parameters within 24 hours after the first request succeeds, the system directly returns the consumer ID created by the first request without creating a new consumer. If you invoke a request with the same ClientToken but different request parameters, the system returns IdempotentParameterMismatch. If the first request is still being processed, the system returns IdempotentProcessing. If this parameter is left empty, idempotence control is disabled, and the behavior is the same as that of the existing version.
+	// The idempotency token. The caller generates a globally unique value, such as a UUID, with a maximum length of 64 characters. Within approximately 24 hours after the first request succeeds, a repeated request with the same ClientToken and identical request parameters directly returns the consumer ID created in the first request without creating a new consumer. If the request parameters are different, an IdempotentParameterMismatch error is returned. If the first request is still being processed, an IdempotentProcessing error is returned. If this parameter is not specified, idempotency control is disabled, and the behavior is the same as that of the existing version.
 	//
 	// example:
 	//
 	// 5f7a2c1e-9b3d-4e8f-a1c6-0d2b8e4f7a13
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// Specifies whether to perform only a dry run. If you set this parameter to true, the system performs the same parameter, permission, IAM, resource policy, resource existence, and business rule checks as a real creation request, but does not create the consumer, write data to the database, create or delete a SecretRef, or generate audit logs. If this parameter is left empty or set to false, the behavior is the same as that of the previous version.
+	// Specifies whether to perform a dry run. If you set this parameter to true, the system performs the same parameter, permission, IAM, resource policy, resource existence, and business rule checks as a real creation request. However, the system does not create the consumer, write data to the database, create or delete a SecretRef, or cause side effects such as generating audit logs. If this parameter is not specified or is set to false, the behavior is the same as that of the existing version.
 	DryRun *bool `json:"dryRun,omitempty" xml:"dryRun,omitempty"`
 }
 
@@ -108,6 +116,10 @@ func (s *CreateConsumerRequest) GetEnable() *bool {
 
 func (s *CreateConsumerRequest) GetExpireAt() *int64 {
 	return s.ExpireAt
+}
+
+func (s *CreateConsumerRequest) GetExtInfo() *string {
+	return s.ExtInfo
 }
 
 func (s *CreateConsumerRequest) GetGatewayType() *string {
@@ -152,6 +164,11 @@ func (s *CreateConsumerRequest) SetEnable(v bool) *CreateConsumerRequest {
 
 func (s *CreateConsumerRequest) SetExpireAt(v int64) *CreateConsumerRequest {
 	s.ExpireAt = &v
+	return s
+}
+
+func (s *CreateConsumerRequest) SetExtInfo(v string) *CreateConsumerRequest {
+	s.ExtInfo = &v
 	return s
 }
 

@@ -58,13 +58,13 @@ type ListHttpApisRequest struct {
 	//
 	// API
 	GatewayType *string `json:"gatewayType,omitempty" xml:"gatewayType,omitempty"`
-	// The search keyword. Supports fuzzy match for API names and exact match for API IDs.
+	// The search keyword. Fuzzy search by API name or exact search by API ID is supported.
 	//
 	// example:
 	//
 	// test-
 	Keyword *string `json:"keyword,omitempty" xml:"keyword,omitempty"`
-	// The API name for exact search.
+	// The name for exact search.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type ListHttpApisRequest struct {
 	//
 	// rg-ahr5uil8raz0rq3b
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The type of the HTTP API. Multiple types can be specified and separated by commas (,). Valid values:
+	// The types of the HTTP APIs. Multiple types can be specified and separated by commas (,). Valid values:
 	//
 	// - Http
 	//
@@ -102,55 +102,59 @@ type ListHttpApisRequest struct {
 	//
 	// Http,Rest
 	Types *string `json:"types,omitempty" xml:"types,omitempty"`
-	// Specifies whether to return the information of APIs published to the specified environment.
+	// Specifies whether to return the API information published to the specified environment.
 	//
 	// example:
 	//
 	// true
 	WithAPIsPublishedToEnvironment *bool `json:"withAPIsPublishedToEnvironment,omitempty" xml:"withAPIsPublishedToEnvironment,omitempty"`
-	// The environment ID. The response includes consumer authentication policy information for each API in the specified environment.
+	// Deprecated
+	//
+	// The consumer authentication policy information for the specified environment ID included in each API entry in the response.
 	//
 	// example:
 	//
 	// env-xxx
 	WithAuthPolicyInEnvironmentId *string `json:"withAuthPolicyInEnvironmentId,omitempty" xml:"withAuthPolicyInEnvironmentId,omitempty"`
-	// Specifies whether to include the authentication policy list.
+	// Specifies whether the permission authentication policy is enabled.
 	//
 	// example:
 	//
 	// true
 	WithAuthPolicyList *bool `json:"withAuthPolicyList,omitempty" xml:"withAuthPolicyList,omitempty"`
-	// The consumer ID. The response includes the list of authorization rules for the specified consumer in the API information.
+	// The list of authorization rules for the specified consumer ID included in each API entry in the response.
 	//
 	// example:
 	//
 	// cs-xxx
 	WithConsumerInfoById *string `json:"withConsumerInfoById,omitempty" xml:"withConsumerInfoById,omitempty"`
-	// Specifies whether to include the environment context.
+	// The environment context.
 	//
 	// example:
 	//
 	// true
 	WithEnvironmentInfo *bool `json:"withEnvironmentInfo,omitempty" xml:"withEnvironmentInfo,omitempty"`
+	// Deprecated
+	//
 	// The environment ID.
 	//
 	// example:
 	//
 	// env-ctovu5mm1hksb4q8ln40
 	WithEnvironmentInfoById *string `json:"withEnvironmentInfoById,omitempty" xml:"withEnvironmentInfoById,omitempty"`
-	// Specifies whether to include Ingress information.
+	// Specifies whether to include the Ingress information.
 	//
 	// example:
 	//
 	// false
 	WithIngressInfo *bool `json:"withIngressInfo,omitempty" xml:"withIngressInfo,omitempty"`
-	// The plugin ID. The response includes plugin release information based on the specified plugin ID.
+	// The ID of the plugin. The plugin release information is retrieved based on this plugin ID.
 	//
 	// example:
 	//
 	// pl-ct9qn3um1hktue8dqol0
 	WithPluginAttachmentByPluginId *string `json:"withPluginAttachmentByPluginId,omitempty" xml:"withPluginAttachmentByPluginId,omitempty"`
-	// Specifies whether to include policy information.
+	// Specifies whether to include the policy information.
 	//
 	// example:
 	//

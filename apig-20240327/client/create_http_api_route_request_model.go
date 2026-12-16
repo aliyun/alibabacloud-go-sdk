@@ -52,7 +52,7 @@ type CreateHttpApiRouteRequest struct {
 	DomainIds []*string `json:"domainIds,omitempty" xml:"domainIds,omitempty" type:"Repeated"`
 	// Deprecated
 	//
-	// The ID of the environment.
+	// The environment ID.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type CreateHttpApiRouteRequest struct {
 	//
 	// gw-xxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The match rules of the route.
+	// The match rule of the route.
 	Match *HttpRouteMatch `json:"match,omitempty" xml:"match,omitempty"`
 	// The MCP route configuration.
 	McpRouteConfig *CreateHttpApiRouteRequestMcpRouteConfig `json:"mcpRouteConfig,omitempty" xml:"mcpRouteConfig,omitempty" type:"Struct"`
@@ -74,7 +74,7 @@ type CreateHttpApiRouteRequest struct {
 	//
 	// login
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The policy types.
+	// The policy type.
 	PolicyConfigs []*HttpApiPolicyConfigs `json:"policyConfigs,omitempty" xml:"policyConfigs,omitempty" type:"Repeated"`
 }
 
@@ -230,13 +230,13 @@ func (s *CreateHttpApiRouteRequest) Validate() error {
 type CreateHttpApiRouteRequestBackendConfig struct {
 	// The backend service scenario. Valid values:
 	//
-	// - SingleService: single service.
+	// - SingleService: Single service.
 	//
-	// - MultiServiceByRatio: canary release for multiple services by ratio.
+	// - MultiServiceByRatio: Canary release of multiple services by ratio.
 	//
-	// - Mock: mock service.
+	// - Mock: Mock service.
 	//
-	// - Redirect: redirect service.
+	// - Redirect: Redirect service.
 	//
 	// example:
 	//
@@ -286,7 +286,7 @@ func (s *CreateHttpApiRouteRequestBackendConfig) Validate() error {
 }
 
 type CreateHttpApiRouteRequestBackendConfigServices struct {
-	// The group of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.
+	// The service group. This parameter is used in HTTP-to-Dubbo conversion scenarios.
 	//
 	// example:
 	//
@@ -304,13 +304,13 @@ type CreateHttpApiRouteRequestBackendConfigServices struct {
 	//
 	// qwen-plus
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The namespace of the service. This parameter is used in HTTP-to-Dubbo conversion scenarios.
+	// The service namespace. This parameter is used in HTTP-to-Dubbo conversion scenarios.
 	//
 	// example:
 	//
 	// public
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The service port. Do not pass this parameter for dynamic ports.
+	// The service port. Do not specify this parameter for dynamic ports.
 	//
 	// example:
 	//
@@ -326,7 +326,7 @@ type CreateHttpApiRouteRequestBackendConfigServices struct {
 	//
 	// HTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The ID of the service.
+	// The service ID.
 	//
 	// example:
 	//

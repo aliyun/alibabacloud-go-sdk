@@ -20,17 +20,17 @@ import (
 //
 // >  Recommended call logic:
 //
-// > - 1. First, perform a dry run to check for rule conflicts.
+// > - 1. Perform a dry run to check for rule conflicts.
 //
 // > - - Set dryRun=true.
 //
 // > - - The response returns a conflict preview containing a conflictHash.
 //
-// > - 2. After confirmation, formally submit the request.
+// > - 2. Formally submit the request after confirmation.
 //
-// > - - No conflicts: Set dryRun=false and overwrite=false.
+// > - - If no conflicts exist: Set dryRun=false and overwrite=false.
 //
-// > - - Conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
+// > - - If conflicts exist and you confirm to overwrite: Set dryRun=false, overwrite=true, and conflictHash=<the value returned in the previous step>.
 //
 // @param request - AddGatewayQuotaRuleRequest
 //
@@ -333,7 +333,11 @@ func (client *Client) BatchDeleteConsumerAuthorizationRuleWithContext(ctx contex
 
 // Summary:
 //
-// 批量删除HttpApi的路由
+// Synchronously deletes multiple routes under a specified HTTP API and returns the deletion result for each route along with the count of successful and failed deletions.
+//
+// Description:
+//
+// Built-in routes cannot be deleted. Non-built-in routes can be deleted only when they are unpublished (`NotDeployed`), failed to publish (`DeployFailed`), or failed to go offline (`UndeployFailed`). Published routes must be taken offline first. If a route is being published or taken offline, you must wait until the operation completes. If clearing the route configuration fails, the route is retained. The failure of a single deletion does not affect other routes in the same batch, and deleted routes are not rolled back.
 //
 // @param request - BatchDeleteHttpApiRoutesRequest
 //
@@ -384,11 +388,11 @@ func (client *Client) BatchDeleteHttpApiRoutesWithContext(ctx context.Context, h
 
 // Summary:
 //
-// Publishes specified routes or all visible routes under the same HTTP API in a batch.
+// Publishes the specified routes or all visible routes under the same HTTP API in a batch.
 //
 // Description:
 //
-// Batch requests are processed individually after passing route ownership validation. If some routes fail to be published, other successfully published routes remain valid.
+// Batch requests are processed individually after passing route ownership validation. If the publishing of some routes fails, other successfully published routes remain valid.
 //
 // @param request - BatchDeployHttpApiRoutesRequest
 //
@@ -636,7 +640,11 @@ func (client *Client) BatchRemoveConsumerGroupConsumersWithContext(ctx context.C
 
 // Summary:
 //
-// 批量下线HttpApi的路由
+// Undeploys routes in batches under a specified HTTP API while retaining route definitions. By default, the request is processed asynchronously, but you can also synchronously wait for the undeployment result of each route.
+//
+// Description:
+//
+// Routes that are already in the unpublished state (`NotDeployed`) are skipped. The undeployment can partially succeed, and the failure of a single route does not affect other routes in the same batch. Asynchronous calls return the acceptance results. For routes that return `Pending`, you can call `GetHttpApiRoute` to check the subsequent deployment status. To obtain the final results in the current response, set `async=false`.
 //
 // @param request - BatchUndeployHttpApiRoutesRequest
 //
@@ -736,6 +744,57 @@ func (client *Client) BatchUpdateHttpApiOperationWithContext(ctx context.Context
 		BodyType:    dara.String("json"),
 	}
 	_result = &BatchUpdateHttpApiOperationResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the specifications of a gateway.
+//
+// Description:
+//
+// Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+//
+// @param request - ChangeGatewaySpecRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ChangeGatewaySpecResponse
+func (client *Client) ChangeGatewaySpecWithContext(ctx context.Context, gatewayId *string, request *ChangeGatewaySpecRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ChangeGatewaySpecResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Spec) {
+		body["spec"] = request.Spec
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ChangeGatewaySpec"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/gateways/" + dara.PercentEncode(dara.StringValue(gatewayId)) + "/spec-orders"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ChangeGatewaySpecResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1308,6 +1367,10 @@ func (client *Client) CreateConsumerWithContext(ctx context.Context, request *Cr
 		body["expireAt"] = request.ExpireAt
 	}
 
+	if !dara.IsNil(request.ExtInfo) {
+		body["extInfo"] = request.ExtInfo
+	}
+
 	if !dara.IsNil(request.GatewayType) {
 		body["gatewayType"] = request.GatewayType
 	}
@@ -1416,17 +1479,17 @@ func (client *Client) CreateConsumerAuthorizationRuleWithContext(ctx context.Con
 //
 // Description:
 //
-// Prerequisites: Before you create a consumer authorization rule, prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+// Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
 //
 // Gateway instance (CreateGateway → gatewayId, gw- prefix)
 //
-// Environment (A default environment is created with the gateway. You can also call CreateEnvironment → environmentId, env- prefix, and associate it with the gatewayId from Step 1.)
+// Environment (A default environment is automatically created after the gateway is created. You can also call CreateEnvironment → environmentId, env- prefix. The environment must be associated with the gatewayId from Step 1.)
 //
 // HTTP API (CreateHttpApi → httpApiId, api- prefix)
 //
-// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, belonging to the API in Step 3; then call DeployHttpApi to publish it to the environment in Step 2. Unpublished routes cannot be authorized.)
+// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
 //
-// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Choose one of consumerId and consumerGroupId.)
+// Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
 //
 // @param request - CreateConsumerAuthorizationRulesRequest
 //
@@ -2510,7 +2573,7 @@ func (client *Client) CreateMigrationTaskWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates an API for model creation.
+// Creates a model creation API.
 //
 // @param request - CreateModelApiRequest
 //
@@ -2607,7 +2670,7 @@ func (client *Client) CreateModelApiWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Creates a model group.
+// Creates a model group for model creation.
 //
 // @param request - CreateModelGroupRequest
 //
@@ -3369,7 +3432,7 @@ func (client *Client) CreateSecretWithContext(ctx context.Context, request *Crea
 
 // Summary:
 //
-// Creates a service.
+// Creates one or more services.
 //
 // Description:
 //
@@ -3769,6 +3832,10 @@ func (client *Client) DeleteConsumerWithContext(ctx context.Context, consumerId 
 //
 // Deletes a consumer authorization rule.
 //
+// Description:
+//
+// *[Deprecated]*	- This operation is deprecated. The route for this operation is not deployed at the APIG gateway layer. Calls to this operation return a gateway-level 404 error with an empty response body. To delete a consumer authorization rule, use RemoveConsumerAuthorizationRule instead. This alternative operation is reachable and returns a structured JSON response.
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -4151,7 +4218,7 @@ func (client *Client) DeleteHttpApiRouteWithContext(ctx context.Context, httpApi
 
 // Summary:
 //
-// Deletes the specified logical model.
+// Deletes a specified logical model.
 //
 // @param request - DeleteLogicalModelRequest
 //
@@ -4818,11 +4885,11 @@ func (client *Client) DeleteSourceWithContext(ctx context.Context, sourceId *str
 
 // Summary:
 //
-// Publishes an HTTP API, including routes in REST APIs and HTTP APIs.
+// Publishes an HTTP API, including routes for REST APIs and HTTP APIs.
 //
 // Description:
 //
-// Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway by using belongGatewayId. (3) A route is created and associated with an environment by using environmentId. (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is insufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
+// Before deployment, the following prerequisites must be met in order: (1) A gateway is created. (2) An HTTP API is created and associated with the gateway (belongGatewayId). (3) A route is created and associated with an environment (environmentId). (4) The route is associated with the default subdomain of the environment. Associating only a custom dedicated domain name is not sufficient to trigger deployment. You must first call UpdateHttpApiRoute to add the default subdomain of the environment to the route.
 //
 // @param request - DeployHttpApiRequest
 //
@@ -5008,7 +5075,11 @@ func (client *Client) DetachAndDeletePolicyWithContext(ctx context.Context, poli
 
 // Summary:
 //
-// 检测HttpApi间的路由冲突
+// Checks whether existing routes on the target gateway conflict with the matching rules before you publish a route entry. You can check an HTTP or WebSocket route, or a REST API.
+//
+// Description:
+//
+// The detection is performed by domain name. If a conflict occurs, you can identify the conflicting parties by using the resource IDs, route information, and matching rules in the result. This call only performs a dry run. During actual publishing, the system performs another check based on the gateway configuration at that time.
 //
 // @param request - DetectHttpApiConflictsRequest
 //
@@ -5104,6 +5175,61 @@ func (client *Client) ExportHttpApiWithContext(ctx context.Context, httpApiId *s
 		BodyType:    dara.String("json"),
 	}
 	_result = &ExportHttpApiResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Previews the impact of removing a mounted ACK source on gateway services and routes, and removes the source upon user confirmation.
+//
+// Description:
+//
+// First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+//
+// @param request - ForceDeleteSourceRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ForceDeleteSourceResponse
+func (client *Client) ForceDeleteSourceWithContext(ctx context.Context, sourceId *string, request *ForceDeleteSourceRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ForceDeleteSourceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConfirmationToken) {
+		body["confirmationToken"] = request.ConfirmationToken
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		body["dryRun"] = request.DryRun
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ForceDeleteSource"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/sources/" + dara.PercentEncode(dara.StringValue(sourceId)) + "/force-delete"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ForceDeleteSourceResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -5553,6 +5679,10 @@ func (client *Client) GetConsumerAccessOverviewWithContext(ctx context.Context, 
 		query["gatewayId"] = request.GatewayId
 	}
 
+	if !dara.IsNil(request.IncludeModelRpm) {
+		query["includeModelRpm"] = request.IncludeModelRpm
+	}
+
 	if !dara.IsNil(request.IncludeModelTpm) {
 		query["includeModelTpm"] = request.IncludeModelTpm
 	}
@@ -5981,11 +6111,11 @@ func (client *Client) GetGatewayWithContext(ctx context.Context, gatewayId *stri
 
 // Summary:
 //
-// Retrieves the dynamic forwarding ExtProc service bound to a gateway.
+// Retrieves the dynamic forwarding ExtProc service bound to the gateway.
 //
 // Description:
 //
-// Queries the dynamic forwarding ExtProc gRPC service and port currently bound to a specified gateway. If no service is bound, bound=false is returned.
+// Queries the dynamic forwarding ExtProc gRPC service and port currently bound to the specified gateway. Returns bound=false if no service is bound.
 //
 // @param request - GetGatewayDfpExtProcServiceRequest
 //
@@ -6309,11 +6439,11 @@ func (client *Client) GetGatewayResourceQuotaUsageWithContext(ctx context.Contex
 
 // Summary:
 //
-// Retrieves the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+// Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
 //
 // Description:
 //
-// Retrieves the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. It only supports the total number of instances and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+// Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
 //
 // @param request - GetGatewayWebsocketUsageRequest
 //
@@ -6395,7 +6525,7 @@ func (client *Client) GetHiMarketConsumerWithContext(ctx context.Context, consum
 
 // Summary:
 //
-// Queries the credential information of a HiMarket consumer by consumer ID. The response returns two types of containers: API key credential configuration and HMAC credential configuration. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
+// Queries the credential information of a HiMarket consumer by consumer ID. The response includes API key and HMAC credential configurations. The credential members are defined by the common data structures HiMarketApiKeyConfig and HiMarketHmacConfig.
 //
 // @param request - GetHiMarketConsumerCredentialRequest
 //
@@ -6483,7 +6613,7 @@ func (client *Client) GetHttpApiWithContext(ctx context.Context, httpApiId *stri
 
 // Summary:
 //
-// Retrieves the API operation information.
+// Retrieves API operation information.
 //
 // @param headers - map
 //
@@ -6750,11 +6880,11 @@ func (client *Client) GetMigrationTaskWithContext(ctx context.Context, taskId *s
 
 // Summary:
 //
-// Queries the details of a model API.
+// # Query Model API Details
 //
 // Description:
 //
-// During deletion, check deleteStatus for Deleting or DeleteFailed, and review deployErrorMessage. The NotFound.ModelApi error is returned only after the target model API is completely deleted. Missing dependencies, permission issues, or storage errors do not indicate that the deletion is complete.
+// During deletion, use deleteStatus to read the Deleting or DeleteFailed status and deployErrorMessage. Only the complete deletion of the target model API returns NotFound.ModelApi; missing dependencies, permission issues, or storage errors do not indicate deletion completion.
 //
 // @param request - GetModelApiRequest
 //
@@ -6826,6 +6956,47 @@ func (client *Client) GetModelGroupWithContext(ctx context.Context, modelGroupId
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetModelGroupResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the request rate limiting rules for a specified model in a dedicated AI gateway, and returns the global limit, the requests per minute (RPM) limits for each consumer and consumer group, and the current revision.
+//
+// @param request - GetModelRequestRateLimitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetModelRequestRateLimitResponse
+func (client *Client) GetModelRequestRateLimitWithContext(ctx context.Context, gatewayId *string, modelId *string, request *GetModelRequestRateLimitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetModelRequestRateLimitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetModelRequestRateLimit"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/gateways/" + dara.PercentEncode(dara.StringValue(gatewayId)) + "/model-rpm/" + dara.PercentEncode(dara.StringValue(modelId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetModelRequestRateLimitResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -7058,7 +7229,7 @@ func (client *Client) GetPolicyAttachmentWithContext(ctx context.Context, policy
 
 // Summary:
 //
-// Queries the details of a single HiMarket developer portal by portal ID and returns the portal name, description, region ID, portal configurations, and portal domain name configurations.
+// Queries the details of a single HiMarket developer portal by portal ID, and returns the portal name, description, region ID, portal configuration, and portal domain name configuration.
 //
 // @param request - GetPortalRequest
 //
@@ -7222,7 +7393,7 @@ func (client *Client) GetProductRefWithContext(ctx context.Context, productId *s
 
 // Summary:
 //
-// Retrieves the resource overview information.
+// Retrieves resource overview information.
 //
 // @param request - GetResourceOverviewRequest
 //
@@ -7890,7 +8061,7 @@ func (client *Client) ListAiModelCardsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the list of AI model providers.
+// Queries AI model providers.
 //
 // @param request - ListAiModelProvidersRequest
 //
@@ -7909,6 +8080,10 @@ func (client *Client) ListAiModelProvidersWithContext(ctx context.Context, reque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.GatewayId) {
 		query["gatewayId"] = request.GatewayId
+	}
+
+	if !dara.IsNil(request.IncludeTaskScenarioModels) {
+		query["includeTaskScenarioModels"] = request.IncludeTaskScenarioModels
 	}
 
 	if !dara.IsNil(request.PageNumber) {
@@ -8201,7 +8376,7 @@ func (client *Client) ListBatchExportTasksWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries the list of batch import tasks.
+// Queries a list of batch import tasks.
 //
 // @param request - ListBatchImportTasksRequest
 //
@@ -9311,7 +9486,7 @@ func (client *Client) ListGatewayFeaturesWithContext(ctx context.Context, gatewa
 
 // Summary:
 //
-// Queries the list of gateway load balancers.
+// Retrieves the list of gateway load balancers.
 //
 // @param request - ListGatewayLoadBalancersRequest
 //
@@ -9453,11 +9628,11 @@ func (client *Client) ListGatewayQuotaRulesWithContext(ctx context.Context, gate
 
 // Summary:
 //
-// Queries the historical WebSocket events delivered by a dedicated Professional AI gateway to the Simple Log Service (SLS) of the current user. This operation supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
+// Queries historical WebSocket events delivered by a dedicated Professional AI gateway to the current user\\"s Simple Log Service (SLS). Supports a time range of up to 31 days, conditional filtering, and cursor-based pagination. The results do not represent the online connection status.
 //
 // Description:
 //
-// Retrieves the historical events delivered by the dedicated Professional AI gateway of the current user to Simple Log Service (SLS). Standard user log delivery and the corresponding indexes must be enabled. The query time range is a left-closed and right-open interval. The time span cannot exceed 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
+// Retrieves historical events delivered by the current user\\"s dedicated Professional AI gateway to the user\\"s Simple Log Service (SLS). Standard user log delivery and corresponding indexes must be enabled. The query time range is a left-closed and right-open interval that spans no more than 31 days and cannot include future time. Uses maxResults and nextToken for cursor-based pagination. The results do not represent an online connection directory, and missing logs do not indicate that no calls occurred.
 //
 // @param request - ListGatewayWebsocketEventsRequest
 //
@@ -9850,7 +10025,7 @@ func (client *Client) ListHiMarketConsumersWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves the list of API operations.
+// Retrieves a list of APIs.
 //
 // @param request - ListHttpApiOperationsRequest
 //
@@ -10048,7 +10223,7 @@ func (client *Client) ListHttpApiRoutesWithContext(ctx context.Context, httpApiI
 
 // Summary:
 //
-// Retrieves a list of HTTP APIs.
+// Retrieves the list of HTTP APIs.
 //
 // @param request - ListHttpApisRequest
 //
@@ -10487,7 +10662,7 @@ func (client *Client) ListMigrationTasksWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries model APIs.
+// Queries the list of model APIs.
 //
 // @param request - ListModelApisRequest
 //
@@ -10705,7 +10880,7 @@ func (client *Client) ListMseNacosSourcesWithContext(ctx context.Context, gatewa
 
 // Summary:
 //
-// Retrieves the plugin mount list.
+// Retrieves the list of plugin mounts.
 //
 // @param request - ListPluginAttachmentsRequest
 //
@@ -10963,7 +11138,7 @@ func (client *Client) ListPluginWorkspaceWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Retrieves a list of plug-ins.
+// Retrieves a list of plugins.
 //
 // @param request - ListPluginsRequest
 //
@@ -11247,7 +11422,7 @@ func (client *Client) ListPortalPublicationsWithContext(ctx context.Context, por
 
 // Summary:
 //
-// Performs a paging query on the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal settings, and portal domain name configurations.
+// Performs a paging query to retrieve the list of HiMarket developer portals under the current tenant. Each list item returns the portal ID, portal name, portal description, region ID, portal configuration, and portal domain name configuration.
 //
 // @param request - ListPortalsRequest
 //
@@ -11538,7 +11713,7 @@ func (client *Client) ListProductSubscriptionsWithContext(ctx context.Context, p
 
 // Summary:
 //
-// Queries the API products under the current tenant by using paging. You can specify the product name, type, status, category, and the portal where the product is published. The response includes the product ID, name, description, status, type, documentation, icon, product category, whether automatic approval of subscriptions is enabled, and the MCP, agent, model, and product capability configurations.
+// Performs a paging query for the list of API products under the current tenant. Request parameters can specify the product name, product type, product status, product categories, and the portal where the product is published. Each list item returns the product ID, name, description, status, type, documentation, icon, product category, automatic subscription approval status, and MCP, agent, model, and capability configurations.
 //
 // @param request - ListProductsRequest
 //
@@ -12305,7 +12480,7 @@ func (client *Client) LogoutDeveloperWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// Simulates the impact of logical model modifications.
+// Previews the impact of modifying a logical model.
 //
 // @param request - PreviewLogicalModelUpdateRequest
 //
@@ -12462,6 +12637,10 @@ func (client *Client) QueryConsumerAuthorizationRulesWithContext(ctx context.Con
 
 	if !dara.IsNil(request.EnvironmentId) {
 		query["environmentId"] = request.EnvironmentId
+	}
+
+	if !dara.IsNil(request.GatewayId) {
+		query["gatewayId"] = request.GatewayId
 	}
 
 	if !dara.IsNil(request.GroupByApi) {
@@ -12826,7 +13005,7 @@ func (client *Client) RevealServiceCredentialWithContext(ctx context.Context, se
 
 // Summary:
 //
-// Revokes the model card entitlements for a consumer.
+// Revokes model card permissions for a consumer.
 //
 // @param request - RevokeConsumerModelCardGrantsRequest
 //
@@ -13796,6 +13975,10 @@ func (client *Client) UpdateConsumerWithContext(ctx context.Context, consumerId 
 
 	if !dara.IsNil(request.ExpireAt) {
 		body["expireAt"] = request.ExpireAt
+	}
+
+	if !dara.IsNil(request.ExtInfo) {
+		body["extInfo"] = request.ExtInfo
 	}
 
 	if !dara.IsNil(request.JwtIdentityConfig) {
@@ -15164,6 +15347,65 @@ func (client *Client) UpdateModelGroupWithContext(ctx context.Context, modelGrou
 
 // Summary:
 //
+// Saves the request rate limiting rules for a specified model in a dedicated AI gateway. Performs optimistic concurrency control based on the provided revision. Set the revision to 0 for the initial configuration. Omitting the global model limit disables the global quota.
+//
+// @param request - UpdateModelRequestRateLimitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateModelRequestRateLimitResponse
+func (client *Client) UpdateModelRequestRateLimitWithContext(ctx context.Context, gatewayId *string, modelId *string, request *UpdateModelRequestRateLimitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateModelRequestRateLimitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConsumerGroups) {
+		body["consumerGroups"] = request.ConsumerGroups
+	}
+
+	if !dara.IsNil(request.Consumers) {
+		body["consumers"] = request.Consumers
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		body["expectedRevision"] = request.ExpectedRevision
+	}
+
+	if !dara.IsNil(request.GlobalRpm) {
+		body["globalRpm"] = request.GlobalRpm
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateModelRequestRateLimit"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/gateways/" + dara.PercentEncode(dara.StringValue(gatewayId)) + "/model-rpm/" + dara.PercentEncode(dara.StringValue(modelId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateModelRequestRateLimitResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the token throttling rules for a model.
 //
 // @param request - UpdateModelTokenRateLimitRequest
@@ -15181,6 +15423,10 @@ func (client *Client) UpdateModelTokenRateLimitWithContext(ctx context.Context, 
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConsumerGroups) {
+		body["consumerGroups"] = request.ConsumerGroups
+	}
+
 	if !dara.IsNil(request.Consumers) {
 		body["consumers"] = request.Consumers
 	}
@@ -15746,6 +15992,10 @@ func (client *Client) UpdateServiceWithContext(ctx context.Context, serviceId *s
 
 	if !dara.IsNil(request.Protocol) {
 		body["protocol"] = request.Protocol
+	}
+
+	if !dara.IsNil(request.UseSocks5Proxy) {
+		body["useSocks5Proxy"] = request.UseSocks5Proxy
 	}
 
 	req := &openapiutil.OpenApiRequest{

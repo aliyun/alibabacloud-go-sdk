@@ -20,7 +20,7 @@ type iAiToolSelectionConfig interface {
 }
 
 type AiToolSelectionConfig struct {
-	// The enable condition configuration that controls when the overall feature is triggered.
+	// The enable conditions configuration that controls when the overall feature is triggered.
 	EnableConditions *AiToolSelectionConfigEnableConditions `json:"enableConditions,omitempty" xml:"enableConditions,omitempty" type:"Struct"`
 	// The plug-in running status.
 	//
@@ -29,7 +29,7 @@ type AiToolSelectionConfig struct {
 	PluginStatus *AiPluginStatus `json:"pluginStatus,omitempty" xml:"pluginStatus,omitempty"`
 	// The query rewrite configuration that rewrites user queries before tool reranking to improve matching precision.
 	QueryRewriting *AiToolSelectionConfigQueryRewriting `json:"queryRewriting,omitempty" xml:"queryRewriting,omitempty" type:"Struct"`
-	// The tool reranking configuration that uses a model to sort and filter candidate tools.
+	// The tool reranking configuration that uses a model to rank and filter candidate tools.
 	ToolReranking *AiToolSelectionConfigToolReranking `json:"toolReranking,omitempty" xml:"toolReranking,omitempty" type:"Struct"`
 }
 
@@ -146,7 +146,7 @@ type AiToolSelectionConfigQueryRewriting struct {
 	//
 	// skip
 	FallbackStrategy *string `json:"fallbackStrategy,omitempty" xml:"fallbackStrategy,omitempty"`
-	// The maximum number of output tokens for the rewriting result.
+	// The maximum number of output tokens for rewriting.
 	//
 	// example:
 	//
@@ -262,7 +262,7 @@ type AiToolSelectionConfigQueryRewritingContextSelection struct {
 	//
 	// allMessages
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The number of retained messages or characters.
+	// The number of messages or characters to retain.
 	//
 	// example:
 	//
@@ -406,7 +406,7 @@ func (s *AiToolSelectionConfigQueryRewritingPromptConfig) Validate() error {
 }
 
 type AiToolSelectionConfigQueryRewritingTriggerConditions struct {
-	// The conversation turn threshold. Rewriting is triggered when the number of conversation turns exceeds this value.
+	// The number of conversation turns after which query rewriting is triggered.
 	//
 	// example:
 	//

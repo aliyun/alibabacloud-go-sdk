@@ -50,9 +50,9 @@ type HttpApiPublishRevisionInfo struct {
 	//
 	// Service
 	BackendType *string `json:"backendType,omitempty" xml:"backendType,omitempty"`
-	// The cloud product configuration.
+	// The cloud service configuration.
 	CloudProductConfig *HttpApiPublishRevisionInfoCloudProductConfig `json:"cloudProductConfig,omitempty" xml:"cloudProductConfig,omitempty" type:"Struct"`
-	// The publish timestamp.
+	// The release timestamp.
 	//
 	// example:
 	//
@@ -60,13 +60,13 @@ type HttpApiPublishRevisionInfo struct {
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The list of custom domain names.
 	CustomDomains []*HttpApiDomainInfo `json:"customDomains,omitempty" xml:"customDomains,omitempty" type:"Repeated"`
-	// The DNS domain name configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+	// The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
 	DnsConfigs []*HttpApiPublishRevisionInfoDnsConfigs `json:"dnsConfigs,omitempty" xml:"dnsConfigs,omitempty" type:"Repeated"`
 	// The environment context.
 	//
 	// example:
 	//
-	// env-xxx
+	// {"environmentId":"env-xxx","name":"test","alias":"Test","gatewayInfo":{"gatewayId":"gw-xxx","name":"Instance 1"}}
 	EnvironmentInfo *HttpApiPublishRevisionInfoEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
 	// Indicates whether this is the current version.
 	//
@@ -74,7 +74,7 @@ type HttpApiPublishRevisionInfo struct {
 	//
 	// true
 	IsCurrentVersion *bool `json:"isCurrentVersion,omitempty" xml:"isCurrentVersion,omitempty"`
-	// The API operation list.
+	// The API operations.
 	Operations []*HttpApiOperationInfo `json:"operations,omitempty" xml:"operations,omitempty" type:"Repeated"`
 	// The version number of the API release.
 	//
@@ -82,15 +82,15 @@ type HttpApiPublishRevisionInfo struct {
 	//
 	// apr-xxx
 	RevisionId *string `json:"revisionId,omitempty" xml:"revisionId,omitempty"`
-	// The existing service configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio, by content, and by tag scenarios.
+	// The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.
 	ServiceConfigs []*HttpApiPublishRevisionInfoServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
 	// The list of default domain names for the environment.
 	//
 	// example:
 	//
-	// env-xxx.com
+	// [{"domainId":"d-xxx","name":"www.example.com","protocol":"HTTP"}]
 	SubDomains []*HttpApiDomainInfo `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
-	// The fixed address configuration. Only one entry can be configured in the single service scenario, and multiple entries can be configured in the by ratio and by content scenarios.
+	// The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.
 	VipConfigs []*HttpApiPublishRevisionInfoVipConfigs `json:"vipConfigs,omitempty" xml:"vipConfigs,omitempty" type:"Repeated"`
 }
 
@@ -288,17 +288,17 @@ func (s *HttpApiPublishRevisionInfo) Validate() error {
 }
 
 type HttpApiPublishRevisionInfoCloudProductConfig struct {
-	// The cloud product type.
+	// The cloud service type.
 	//
 	// example:
 	//
 	// FC
 	CloudProductType *string `json:"cloudProductType,omitempty" xml:"cloudProductType,omitempty"`
-	// The container service configuration.
+	// The container service configurations.
 	ContainerServiceConfigs []*HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs `json:"containerServiceConfigs,omitempty" xml:"containerServiceConfigs,omitempty" type:"Repeated"`
-	// The FC configuration.
+	// The Function Compute configurations.
 	FunctionConfigs []*HttpApiPublishRevisionInfoCloudProductConfigFunctionConfigs `json:"functionConfigs,omitempty" xml:"functionConfigs,omitempty" type:"Repeated"`
-	// The MSE Nacos configuration.
+	// The MSE Nacos configurations.
 	MseNacosConfigs []*HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs `json:"mseNacosConfigs,omitempty" xml:"mseNacosConfigs,omitempty" type:"Repeated"`
 }
 
@@ -404,7 +404,7 @@ type HttpApiPublishRevisionInfoCloudProductConfigContainerServiceConfigs struct 
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The terms of service.
+	// The protocol.
 	//
 	// example:
 	//
@@ -698,9 +698,9 @@ func (s *HttpApiPublishRevisionInfoCloudProductConfigMseNacosConfigs) Validate()
 type HttpApiPublishRevisionInfoDnsConfigs struct {
 	// The list of DNS domain names.
 	DnsList []*string `json:"dnsList,omitempty" xml:"dnsList,omitempty" type:"Repeated"`
-	// The match condition. This parameter takes effect only in the by content scenario.
+	// The match condition. This parameter takes effect only in the content-based scenario.
 	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+	// The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
 	//
 	// example:
 	//
@@ -982,9 +982,9 @@ func (s *HttpApiPublishRevisionInfoServiceConfigs) Validate() error {
 type HttpApiPublishRevisionInfoVipConfigs struct {
 	// The list of fixed addresses.
 	Endpoints []*string `json:"endpoints,omitempty" xml:"endpoints,omitempty" type:"Repeated"`
-	// The match condition. This parameter takes effect only in the by content scenario.
+	// The match condition. This parameter takes effect only in the content-based scenario.
 	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	// The weight. Valid values: 1 to 100. This parameter takes effect only in the by ratio scenario.
+	// The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.
 	//
 	// example:
 	//

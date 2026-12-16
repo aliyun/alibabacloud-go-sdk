@@ -9,6 +9,8 @@ type iHttpApiPolicyConfigs interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAiBasicGuardrailConfig(v *AiBasicGuardrailConfig) *HttpApiPolicyConfigs
+	GetAiBasicGuardrailConfig() *AiBasicGuardrailConfig
 	SetAiCacheConfig(v *AiCacheConfig) *HttpApiPolicyConfigs
 	GetAiCacheConfig() *AiCacheConfig
 	SetAiFallbackConfig(v *AiFallbackConfig) *HttpApiPolicyConfigs
@@ -34,6 +36,15 @@ type iHttpApiPolicyConfigs interface {
 }
 
 type HttpApiPolicyConfigs struct {
+	// The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.
+	//
+	// if can be null:
+	// true
+	//
+	// example:
+	//
+	// {"responseEnabled":true}
+	AiBasicGuardrailConfig *AiBasicGuardrailConfig `json:"aiBasicGuardrailConfig,omitempty" xml:"aiBasicGuardrailConfig,omitempty"`
 	// The AI cache configuration.
 	//
 	// if can be null:
@@ -71,13 +82,13 @@ type HttpApiPolicyConfigs struct {
 	// if can be null:
 	// true
 	AiToolSelectionConfig *AiToolSelectionConfig `json:"aiToolSelectionConfig,omitempty" xml:"aiToolSelectionConfig,omitempty"`
-	// Specifies whether it is enabled.
+	// Specifies whether the policy is enabled.
 	//
 	// example:
 	//
 	// false
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for the ModelAPI AiTokenRateLimit. This reference must be removed before persistence in the write path and must not be used as a bind or unbind instruction.
+	// The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.
 	//
 	// if can be null:
 	// true
@@ -101,6 +112,10 @@ func (s HttpApiPolicyConfigs) String() string {
 
 func (s HttpApiPolicyConfigs) GoString() string {
 	return s.String()
+}
+
+func (s *HttpApiPolicyConfigs) GetAiBasicGuardrailConfig() *AiBasicGuardrailConfig {
+	return s.AiBasicGuardrailConfig
 }
 
 func (s *HttpApiPolicyConfigs) GetAiCacheConfig() *AiCacheConfig {
@@ -145,6 +160,11 @@ func (s *HttpApiPolicyConfigs) GetSemanticRouterConfig() *HttpApiPolicyConfigsSe
 
 func (s *HttpApiPolicyConfigs) GetType() *string {
 	return s.Type
+}
+
+func (s *HttpApiPolicyConfigs) SetAiBasicGuardrailConfig(v *AiBasicGuardrailConfig) *HttpApiPolicyConfigs {
+	s.AiBasicGuardrailConfig = v
+	return s
 }
 
 func (s *HttpApiPolicyConfigs) SetAiCacheConfig(v *AiCacheConfig) *HttpApiPolicyConfigs {
@@ -203,6 +223,11 @@ func (s *HttpApiPolicyConfigs) SetType(v string) *HttpApiPolicyConfigs {
 }
 
 func (s *HttpApiPolicyConfigs) Validate() error {
+	if s.AiBasicGuardrailConfig != nil {
+		if err := s.AiBasicGuardrailConfig.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.AiCacheConfig != nil {
 		if err := s.AiCacheConfig.Validate(); err != nil {
 			return err

@@ -20,10 +20,30 @@ type iDetectHttpApiConflictsResponseBody interface {
 }
 
 type DetectHttpApiConflictsResponseBody struct {
-	Code      *string                                 `json:"code,omitempty" xml:"code,omitempty"`
-	Data      *DetectHttpApiConflictsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	Message   *string                                 `json:"message,omitempty" xml:"message,omitempty"`
-	RequestId *string                                 `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The request status code. Ok indicates a successful call. To check whether conflicts are detected, view data.items.
+	//
+	// example:
+	//
+	// Ok
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// The conflict detection result. You can use items to find existing resources that conflict with the detection target by domain name.
+	//
+	// example:
+	//
+	// {"items":[{"domainInfo":{"domainId":"d-cr62ts5lhtglnum***","name":"api.example.com"},"conflicts":[{"resourceType":"HttpApiRoute","resourceId":"api-crdclqllhtggm***","resourceName":"order-service","routeInfo":{"routeId":"hr-cr82undlhtgrp6a***","name":"list-orders"},"details":[{"level":"Critical","conflictingMatch":{"match":{"path":{"type":"Exact","value":"/orders"},"methods":["GET"],"ignoreUriCase":false}},"detectedMatch":{"match":{"path":{"type":"Exact","value":"/orders"},"methods":["GET"],"ignoreUriCase":false}}}]}]}]}
+	Data *DetectHttpApiConflictsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// The request-level error message, which can be used to locate the cause when a call fails.
+	//
+	// example:
+	//
+	// parameter routeId or restApiConfig should not be empty.
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The unique identifier of the request, which can be used to troubleshoot call issues.
+	//
+	// example:
+	//
+	// 393E2630-DBE7-5221-AB35-9E740675491A
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
 
 func (s DetectHttpApiConflictsResponseBody) String() string {
@@ -80,6 +100,11 @@ func (s *DetectHttpApiConflictsResponseBody) Validate() error {
 }
 
 type DetectHttpApiConflictsResponseBodyData struct {
+	// The list of conflicts grouped by domain name. Each group lists the resources and rules that conflict under the domain name.
+	//
+	// example:
+	//
+	// [{"domainInfo":{"domainId":"d-cr62ts5lhtglnum***","name":"api.example.com"},"conflicts":[{"resourceType":"HttpApiRoute","resourceId":"api-crdclqllhtggm***","resourceName":"order-service","routeInfo":{"routeId":"hr-cr82undlhtgrp6a***","name":"list-orders"},"details":[{"level":"Critical","conflictingMatch":{"match":{"path":{"type":"Exact","value":"/orders"},"methods":["GET"],"ignoreUriCase":false}},"detectedMatch":{"match":{"path":{"type":"Exact","value":"/orders"},"methods":["GET"],"ignoreUriCase":false}}}]}]}]
 	Items []*ApiRouteConflictInfo `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 }
 

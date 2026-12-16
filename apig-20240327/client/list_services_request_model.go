@@ -32,7 +32,7 @@ type ListServicesRequest struct {
 	//
 	// gw-cpv4sqdl*****
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The name of the service for an exact match.
+	// The name of the service for exact match.
 	//
 	// example:
 	//
@@ -58,15 +58,15 @@ type ListServicesRequest struct {
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The source type of the service. Valid values:
 	//
-	// - MSE_NACOS: services from Microservices Engine (MSE) Nacos.
+	// - MSE_NACOS: Services from MSE Nacos.
 	//
-	// - K8S: services from Kubernetes clusters in Container Service for Kubernetes.
+	// - K8S: Services from Kubernetes clusters in Container Service.
 	//
-	// - FC3: services from Function Compute.
+	// - FC3: Services from Function Compute.
 	//
-	// - VIP: services from fixed addresses.
+	// - VIP: Services from fixed IP addresses.
 	//
-	// - DNS: services from domain names.
+	// - DNS: Services from domain names.
 	//
 	// example:
 	//

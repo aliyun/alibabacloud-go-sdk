@@ -106,17 +106,17 @@ type GetMcpServerResponseBodyData struct {
 	AssembledSources []*GetMcpServerResponseBodyDataAssembledSources `json:"assembledSources,omitempty" xml:"assembledSources,omitempty" type:"Repeated"`
 	// The backend service of the route.
 	Backend *Backend `json:"backend,omitempty" xml:"backend,omitempty"`
-	// The creation source type.
+	// The creation source type. Valid values:
 	//
-	// ApiGatewayHttpToMCP: HTTP-to-MCP conversion hosted by the gateway.
+	// - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
 	//
-	// ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway.
+	// - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
 	//
-	// ApiGatewayAssembly: MCP assembly by the gateway.
+	// - ApiGatewayAssembly: Gateway MCP assembly.
 	//
-	// NacosHttpToMCP: HTTP-to-MCP conversion synced from Nacos and hosted by the gateway.
+	// - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
 	//
-	// NacosMcpHosting: Direct MCP proxy synced from Nacos and hosted by the gateway.
+	// - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// example:
 	//
-	// Dedicated MCP server for testing
+	// MCP server dedicated for testing
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The list of domain name IDs.
 	DomainIds []*string `json:"domainIds,omitempty" xml:"domainIds,omitempty" type:"Repeated"`
@@ -150,13 +150,13 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// /sse
 	ExposedUriPath *string `json:"exposedUriPath,omitempty" xml:"exposedUriPath,omitempty"`
-	// The gateway instance ID.
+	// The instance ID of the gateway.
 	//
 	// example:
 	//
 	// gw-cq2vundlhtg***
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The canary route configuration.
+	// The canary release route configurations.
 	GrayMcpServerConfigs []*GetMcpServerResponseBodyDataGrayMcpServerConfigs `json:"grayMcpServerConfigs,omitempty" xml:"grayMcpServerConfigs,omitempty" type:"Repeated"`
 	// The MCP service instructions.
 	//
@@ -164,7 +164,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// Used to query order status. An order number is required for the query
 	Instructions *string `json:"instructions,omitempty" xml:"instructions,omitempty"`
-	// The match rule of the route.
+	// The match rules for the route.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// Base64-encoded MCP server configuration
 	McpServerConfig *string `json:"mcpServerConfig,omitempty" xml:"mcpServerConfig,omitempty"`
-	// The mount ID of the MCP server plugin configuration.
+	// The attachment ID of the MCP server plug-in configuration.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// false
 	McpStatisticsEnable *bool `json:"mcpStatisticsEnable,omitempty" xml:"mcpStatisticsEnable,omitempty"`
-	// The information about the MCP server synced and hosted by Nacos.
+	// The information about the Nacos-synchronized managed MCP.
 	NacosMcpSyncInfo *GetMcpServerResponseBodyDataNacosMcpSyncInfo `json:"nacosMcpSyncInfo,omitempty" xml:"nacosMcpSyncInfo,omitempty" type:"Struct"`
 	// The name of the MCP server.
 	//
@@ -208,7 +208,7 @@ type GetMcpServerResponseBodyData struct {
 	//
 	// test-mcp
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The protocol.
+	// The service protocol.
 	//
 	// example:
 	//
@@ -615,15 +615,15 @@ func (s *GetMcpServerResponseBodyDataDomainInfos) Validate() error {
 }
 
 type GetMcpServerResponseBodyDataGrayMcpServerConfigs struct {
-	// The backend configuration of the canary route.
+	// The backend configuration of the canary release route.
 	BackendConfig *GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfig `json:"backendConfig,omitempty" xml:"backendConfig,omitempty" type:"Struct"`
-	// The match rule of the canary route.
+	// The match rules of the canary release route.
 	//
 	// example:
 	//
 	// {\"change_order_revision\":\"3.686.0_fc-sz-futian.1662568293908382_faas-eerouter\"}
 	Match *HttpRouteMatch `json:"match,omitempty" xml:"match,omitempty"`
-	// The ID of the canary route.
+	// The ID of the canary release route.
 	//
 	// example:
 	//
@@ -737,7 +737,7 @@ type GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfigServices struc
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The protocol.
+	// The service protocol.
 	//
 	// example:
 	//
@@ -827,7 +827,7 @@ type GetMcpServerResponseBodyDataNacosMcpSyncInfo struct {
 	//
 	// mse-xxxxx
 	ImportInstanceId *string `json:"importInstanceId,omitempty" xml:"importInstanceId,omitempty"`
-	// The ID of the synced MCP server.
+	// The ID of the synchronized MCP server.
 	//
 	// example:
 	//

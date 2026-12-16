@@ -106,7 +106,7 @@ type ListGatewayWebsocketEventsResponseBodyData struct {
 	//
 	// observed
 	Basis *string `json:"basis,omitempty" xml:"basis,omitempty"`
-	// Indicates whether more pages are available.
+	// Indicates whether there are more pages.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type ListGatewayWebsocketEventsResponseBodyData struct {
 	//
 	// 50
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next pagination token.
+	// The token used to retrieve the next page.
 	//
 	// example:
 	//

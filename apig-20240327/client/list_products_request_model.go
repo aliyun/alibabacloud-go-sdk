@@ -30,19 +30,19 @@ type iListProductsRequest interface {
 }
 
 type ListProductsRequest struct {
-	// The product category IDs. This corresponds to the Categories property of the Product resource, where the members are category IDs.
+	// The product category IDs. This corresponds to the Categories property of the API product resource, where the members are category IDs.
 	//
 	// example:
 	//
 	// category-xxxxxxxx
 	CategoryIds *string `json:"categoryIds,omitempty" xml:"categoryIds,omitempty"`
-	// The maximum number of entries returned per request.
+	// The maximum number of entries to return per request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The name of the API product. This corresponds to the Name property of the Product resource and matches the name field in the response list.
+	// The name of the API product. This corresponds to the Name property of the API product resource and is the same as the name field in the response list items.
 	//
 	// example:
 	//
@@ -66,19 +66,19 @@ type ListProductsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The ID of the HiMarket developer portal where the API product is published. This corresponds to the PortalId property of the Product resource. This property is used only for list queries in the product resource definition.
+	// The ID of the HiMarket developer portal where the API product is published. This corresponds to the PortalId property of the API product resource. This property is used only for list queries in the product resource definition.
 	//
 	// example:
 	//
 	// portal-xxxxxxxx
 	PortalId *string `json:"portalId,omitempty" xml:"portalId,omitempty"`
-	// The status of the API product. This corresponds to the Status property of the Product resource and matches the status field in the response list. Valid values: Pending, Ready, Published.
+	// The status of the API product. This corresponds to the Status property of the API product resource and is the same as the status field in the response list items. Valid values: Pending, Ready, and Published.
 	//
 	// example:
 	//
 	// Published
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The type of the API product. This corresponds to the Type property of the Product resource and matches the type field in the response list. The valid values are not declared in the API definition. Refer to the types displayed in the console.
+	// The type of the API product. This corresponds to the Type property of the API product resource and is the same as the type field in the response list items. The valid values are not declared in the API definition. Refer to the types displayed in the console.
 	//
 	// example:
 	//

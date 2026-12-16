@@ -16,8 +16,18 @@ type iDetectHttpApiConflictsRequest interface {
 }
 
 type DetectHttpApiConflictsRequest struct {
+	// The conflict detection configuration before a REST API is published. When checking the current version, you can use gatewayId to specify the target gateway.
+	//
+	// example:
+	//
+	// {"gatewayId":"gw-cr68g1dlhtgm31f***"}
 	RestApiConfig *DetectHttpApiConflictsRequestRestApiConfig `json:"restApiConfig,omitempty" xml:"restApiConfig,omitempty" type:"Struct"`
-	RouteId       *string                                     `json:"routeId,omitempty" xml:"routeId,omitempty"`
+	// The ID of the route to be checked. Specify this parameter when checking an HTTP or WebSocket route. The route must belong to the API specified by the httpApiId path parameter.
+	//
+	// example:
+	//
+	// hr-cr82undlhtgrlejg***
+	RouteId *string `json:"routeId,omitempty" xml:"routeId,omitempty"`
 }
 
 func (s DetectHttpApiConflictsRequest) String() string {
@@ -56,11 +66,36 @@ func (s *DetectHttpApiConflictsRequest) Validate() error {
 }
 
 type DetectHttpApiConflictsRequestRestApiConfig struct {
-	BackendScene    *string                                                     `json:"backendScene,omitempty" xml:"backendScene,omitempty"`
-	CustomDomainIds []*string                                                   `json:"customDomainIds,omitempty" xml:"customDomainIds,omitempty" type:"Repeated"`
-	EnvironmentId   *string                                                     `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	GatewayId       *string                                                     `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	ServiceConfigs  []*DetectHttpApiConflictsRequestRestApiConfigServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
+	// The backend service scenario. For example, SingleService indicates a single service. Route conflict dry runs are performed based on route matching rules. You do not need to pass the backend service scenario.
+	//
+	// example:
+	//
+	// SingleService
+	BackendScene *string `json:"backendScene,omitempty" xml:"backendScene,omitempty"`
+	// The list of custom domain name IDs. When using gatewayId for a dry run, you can omit this field. The server reads the domain name configuration saved for the API in the target environment.
+	//
+	// example:
+	//
+	// ["d-cr62ts5lhtglnum***"]
+	CustomDomainIds []*string `json:"customDomainIds,omitempty" xml:"customDomainIds,omitempty" type:"Repeated"`
+	// The environment ID. When checking the current version, use gatewayId to locate the default environment of the gateway. Specifying only this environmentId cannot locate the detection target.
+	//
+	// example:
+	//
+	// env-cquqsollhtg***
+	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
+	// The ID of the target gateway instance. If only the gateway ID is provided, the server uses the only valid default environment of the gateway. If the default environment cannot be found or multiple default environments exist, the request fails.
+	//
+	// example:
+	//
+	// gw-cr68g1dlhtgm31f***
+	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
+	// The list of backend service configurations. You do not need to specify this list for a conflict dry run, and the backend services of the API are not modified through this list.
+	//
+	// example:
+	//
+	// [{"serviceId":"svc-cr6pk4tlhtgm58e***","protocol":"HTTP","port":8080,"match":{"default":true}}]
+	ServiceConfigs []*DetectHttpApiConflictsRequestRestApiConfigServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
 }
 
 func (s DetectHttpApiConflictsRequestRestApiConfig) String() string {
@@ -130,12 +165,38 @@ func (s *DetectHttpApiConflictsRequestRestApiConfig) Validate() error {
 }
 
 type DetectHttpApiConflictsRequestRestApiConfigServiceConfigs struct {
-	Match     *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
-	Port      *int32                         `json:"port,omitempty" xml:"port,omitempty"`
-	Protocol  *string                        `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	ServiceId *string                        `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	Version   *string                        `json:"version,omitempty" xml:"version,omitempty"`
-	Weight    *int32                         `json:"weight,omitempty" xml:"weight,omitempty"`
+	// The matching condition used to select the backend when traffic is distributed based on request content. For example, `{"default":true}` indicates that this backend is used when no other conditions are met.
+	Match *HttpApiBackendMatchConditions `json:"match,omitempty" xml:"match,omitempty"`
+	// The port number of the backend service. Omit this parameter when the service uses a dynamic port.
+	//
+	// example:
+	//
+	// 8080
+	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
+	// The protocol used to access the backend service. Valid values: HTTP and HTTPS.
+	//
+	// example:
+	//
+	// HTTP
+	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
+	// The ID of the backend service.
+	//
+	// example:
+	//
+	// svc-cr6pk4tlhtgm58e***
+	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
+	// The version identifier of the backend service.
+	//
+	// example:
+	//
+	// v1
+	Version *string `json:"version,omitempty" xml:"version,omitempty"`
+	// The weight of the service when traffic is distributed by ratio. Valid values: 1 to 100.
+	//
+	// example:
+	//
+	// 49
+	Weight *int32 `json:"weight,omitempty" xml:"weight,omitempty"`
 }
 
 func (s DetectHttpApiConflictsRequestRestApiConfigServiceConfigs) String() string {

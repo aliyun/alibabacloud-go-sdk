@@ -11,6 +11,8 @@ type iListAiModelProvidersRequest interface {
 	GoString() string
 	SetGatewayId(v string) *ListAiModelProvidersRequest
 	GetGatewayId() *string
+	SetIncludeTaskScenarioModels(v bool) *ListAiModelProvidersRequest
+	GetIncludeTaskScenarioModels() *bool
 	SetPageNumber(v int32) *ListAiModelProvidersRequest
 	GetPageNumber() *int32
 	SetPageSize(v int32) *ListAiModelProvidersRequest
@@ -20,7 +22,7 @@ type iListAiModelProvidersRequest interface {
 }
 
 type ListAiModelProvidersRequest struct {
-	// The ID of the AI target instance. The specified instance must exist, belong to the current account, and be an AI target instance.
+	// The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.
 	//
 	// This parameter is required.
 	//
@@ -28,6 +30,8 @@ type ListAiModelProvidersRequest struct {
 	//
 	// gw-8c13d2b4f8a1
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
+	// Specifies whether to return the system model aliases available to the current customer and their supported protocol paths.
+	IncludeTaskScenarioModels *bool `json:"includeTaskScenarioModels,omitempty" xml:"includeTaskScenarioModels,omitempty"`
 	// The page number. Default value: 1. The value must be greater than or equal to 1.
 	//
 	// example:
@@ -60,6 +64,10 @@ func (s *ListAiModelProvidersRequest) GetGatewayId() *string {
 	return s.GatewayId
 }
 
+func (s *ListAiModelProvidersRequest) GetIncludeTaskScenarioModels() *bool {
+	return s.IncludeTaskScenarioModels
+}
+
 func (s *ListAiModelProvidersRequest) GetPageNumber() *int32 {
 	return s.PageNumber
 }
@@ -74,6 +82,11 @@ func (s *ListAiModelProvidersRequest) GetProvider() *string {
 
 func (s *ListAiModelProvidersRequest) SetGatewayId(v string) *ListAiModelProvidersRequest {
 	s.GatewayId = &v
+	return s
+}
+
+func (s *ListAiModelProvidersRequest) SetIncludeTaskScenarioModels(v bool) *ListAiModelProvidersRequest {
+	s.IncludeTaskScenarioModels = &v
 	return s
 }
 

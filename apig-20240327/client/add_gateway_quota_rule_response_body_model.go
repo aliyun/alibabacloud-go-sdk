@@ -30,7 +30,7 @@ type AddGatewayQuotaRuleResponseBody struct {
 	//
 	// example:
 	//
-	// {\"key\": \"value\"}
+	// {"ruleId":"qr-xxxxx","dryRun":false,"accepted":true}
 	Data *AddGatewayQuotaRuleResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The message content.
 	//
@@ -100,7 +100,7 @@ func (s *AddGatewayQuotaRuleResponseBody) Validate() error {
 }
 
 type AddGatewayQuotaRuleResponseBodyData struct {
-	// Indicates whether the semantics of the write request are accepted by the system. When dryRun is set to true, a value of true indicates only that the dry run is accepted, not that the data is saved. If a formal write request returns false, it indicates that the data is not saved due to conflicts. In this case, check conflictPreview. A value of false typically occurs in retryable scenarios such as unconfirmed conflict overwrites.
+	// Indicates whether the semantics of this write request can be accepted by the system. A value of false typically occurs in retryable scenarios, such as when a conflict is not confirmed for overwriting. When dryRun=true, a value of true only indicates that the dry run is accepted, not that the data is saved. When a formal write returns false, it indicates that the data is not saved due to a conflict, and you should check the conflictPreview.
 	//
 	// example:
 	//
@@ -243,13 +243,13 @@ func (s *AddGatewayQuotaRuleResponseBodyDataConflictPreview) Validate() error {
 type AddGatewayQuotaRuleResponseBodyDataConflictPreviewItems struct {
 	// Deprecated
 	//
-	// The period type of the existing conflicting rule on the consumption subject. This is a legacy field. Use periodType in the actual response instead. This field is not guaranteed to be returned. A value of day, week, or month indicates that the period of the existing conflicting rule is day, week, or month.
+	// The period type of the existing conflicting rule on the consumption subject. This is a legacy field. Use periodType in the actual response instead. This field is not guaranteed to be returned. A value of day, week, or month indicates that the period of the existing conflicting rule on the consumption subject is day, week, or month, respectively.
 	//
 	// example:
 	//
 	// week
 	ConflictPeriodType *string `json:"conflictPeriodType,omitempty" xml:"conflictPeriodType,omitempty"`
-	// The type of the existing conflicting rule on the consumption subject. A value of calendar indicates that the existing conflicting rule uses a natural period. A value of epoch indicates that the existing conflicting rule uses a custom period.
+	// The type of the existing conflicting rule on the consumption subject. A value of calendar indicates that the existing conflicting rule on the consumption subject is a natural period. A value of epoch indicates that the existing conflicting rule is a custom period.
 	//
 	// example:
 	//
@@ -267,7 +267,7 @@ type AddGatewayQuotaRuleResponseBodyDataConflictPreviewItems struct {
 	//
 	// consumer-a
 	ConsumerName *string `json:"consumerName,omitempty" xml:"consumerName,omitempty"`
-	// The period type of the existing conflicting rule. Valid values: day, week, and month.
+	// The period type of the existing conflicting rule. Valid values: day, week, and month, which represent day, week, and month respectively.
 	//
 	// example:
 	//
@@ -285,7 +285,7 @@ type AddGatewayQuotaRuleResponseBodyDataConflictPreviewItems struct {
 	//
 	// consumer-a
 	SubjectName *string `json:"subjectName,omitempty" xml:"subjectName,omitempty"`
-	// The type of the conflicting subject. Valid values: consumer, consumer_group.
+	// The type of the conflicting subject. Valid values: consumer and consumer_group.
 	//
 	// example:
 	//

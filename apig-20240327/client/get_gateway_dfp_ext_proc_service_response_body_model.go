@@ -32,13 +32,13 @@ type GetGatewayDfpExtProcServiceResponseBody struct {
 	//
 	// {"bound":true,"serviceId":"svc-cr8k0udlhtgt80sh7png","servicePort":9002}
 	Data *GetGatewayDfpExtProcServiceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The request result message. If the request fails, this parameter contains the error message.
+	// The request result description, which contains the fault message if the request fails.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID, which is used for troubleshooting.
+	// The request ID used for troubleshooting.
 	//
 	// example:
 	//

@@ -96,31 +96,33 @@ func (s *UpdateGatewayLoadBalancerResponseBody) Validate() error {
 }
 
 type UpdateGatewayLoadBalancerResponseBodyData struct {
-	// Specifies whether the load balancer being migrated can be edited.
+	// Indicates whether the load balancer can be edited. This parameter serves as the edit switch for a load balancer that is being migrated.
 	//
 	// example:
 	//
 	// true
 	EditEnable *bool `json:"editEnable,omitempty" xml:"editEnable,omitempty"`
-	// The load balancer address.
+	// The PVL connection information pass-through settings configured in this request.
+	EnablePvlConnectionInfo *bool `json:"enablePvlConnectionInfo,omitempty" xml:"enablePvlConnectionInfo,omitempty"`
+	// The address of the load balancer.
 	//
 	// example:
 	//
 	// 47.x.x.x
 	LoadBalancerAddress *string `json:"loadBalancerAddress,omitempty" xml:"loadBalancerAddress,omitempty"`
-	// The load balancer instance ID.
+	// The ID of the load balancer instance.
 	//
 	// example:
 	//
 	// lb-bp1xxxx
 	LoadBalancerId *string `json:"loadBalancerId,omitempty" xml:"loadBalancerId,omitempty"`
-	// The load balancer name.
+	// The name of the load balancer.
 	//
 	// example:
 	//
 	// my-clb
 	LoadBalancerName *string `json:"loadBalancerName,omitempty" xml:"loadBalancerName,omitempty"`
-	// The load balancer type.
+	// The type of the load balancer.
 	//
 	// example:
 	//
@@ -134,7 +136,7 @@ type UpdateGatewayLoadBalancerResponseBodyData struct {
 	NetworkType *string `json:"networkType,omitempty" xml:"networkType,omitempty"`
 	// The port information.
 	Ports []*int32 `json:"ports,omitempty" xml:"ports,omitempty" type:"Repeated"`
-	// The gateway service weight in traffic switching scenarios during migration. Valid values: 0 to 100.
+	// The gateway service weight. Valid values: 0 to 100. This parameter is used in migration and traffic switching scenarios.
 	//
 	// example:
 	//
@@ -160,6 +162,10 @@ func (s UpdateGatewayLoadBalancerResponseBodyData) GoString() string {
 
 func (s *UpdateGatewayLoadBalancerResponseBodyData) GetEditEnable() *bool {
 	return s.EditEnable
+}
+
+func (s *UpdateGatewayLoadBalancerResponseBodyData) GetEnablePvlConnectionInfo() *bool {
+	return s.EnablePvlConnectionInfo
 }
 
 func (s *UpdateGatewayLoadBalancerResponseBodyData) GetLoadBalancerAddress() *string {
@@ -200,6 +206,11 @@ func (s *UpdateGatewayLoadBalancerResponseBodyData) GetVirtualServiceList() []*U
 
 func (s *UpdateGatewayLoadBalancerResponseBodyData) SetEditEnable(v bool) *UpdateGatewayLoadBalancerResponseBodyData {
 	s.EditEnable = &v
+	return s
+}
+
+func (s *UpdateGatewayLoadBalancerResponseBodyData) SetEnablePvlConnectionInfo(v bool) *UpdateGatewayLoadBalancerResponseBodyData {
+	s.EnablePvlConnectionInfo = &v
 	return s
 }
 
@@ -268,7 +279,7 @@ type UpdateGatewayLoadBalancerResponseBodyDataVirtualServiceList struct {
 	//
 	// 80
 	Port *string `json:"port,omitempty" xml:"port,omitempty"`
-	// The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For CLB, the value is deserialized from the persisted vServerGroupMetaInfo.
+	// The protocol. When an NLB is bound, HTTP and HTTPS are fixed and returned as placeholders. For a CLB, the value is deserialized from the stored vServerGroupMetaInfo.
 	//
 	// example:
 	//
@@ -280,7 +291,7 @@ type UpdateGatewayLoadBalancerResponseBodyDataVirtualServiceList struct {
 	//
 	// rsp-xxxx
 	VirtualServiceGroupId *string `json:"virtualServiceGroupId,omitempty" xml:"virtualServiceGroupId,omitempty"`
-	// The group name. When an NLB is bound, an empty string is returned as a placeholder.
+	// The name of the group. When an NLB is bound, an empty string is returned as a placeholder.
 	//
 	// example:
 	//

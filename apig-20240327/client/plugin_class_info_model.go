@@ -46,7 +46,7 @@ type iPluginClassInfo interface {
 }
 
 type PluginClassInfo struct {
-	// The alias of the plugin class.
+	// The plugin class alias.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type PluginClassInfo struct {
 	//
 	// {"checkRequest":true}
 	ConfigExample *string `json:"configExample,omitempty" xml:"configExample,omitempty"`
-	// The description of the plugin class.
+	// The plugin class description.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type PluginClassInfo struct {
 	//
 	// Wasm
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The name of the plugin class.
+	// The plugin class name.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type PluginClassInfo struct {
 	//
 	// Rust
 	WasmLanguage *string `json:"wasmLanguage,omitempty" xml:"wasmLanguage,omitempty"`
-	// The download URL of the Wasm file.
+	// The Wasm file download URL.
 	//
 	// example:
 	//

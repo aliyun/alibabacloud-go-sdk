@@ -96,7 +96,7 @@ func (s *CreatePolicyResponseBody) Validate() error {
 }
 
 type CreatePolicyResponseBodyData struct {
-	// The ID of the policy.
+	// The policy ID.
 	//
 	// example:
 	//

@@ -18,9 +18,24 @@ type iBatchUndeployHttpApiRoutesRequest interface {
 }
 
 type BatchUndeployHttpApiRoutesRequest struct {
-	Async       *bool     `json:"async,omitempty" xml:"async,omitempty"`
-	RouteIds    []*string `json:"routeIds,omitempty" xml:"routeIds,omitempty" type:"Repeated"`
-	UndeployAll *bool     `json:"undeployAll,omitempty" xml:"undeployAll,omitempty"`
+	// Specifies whether to undeploy the routes asynchronously. Default value: true. If this parameter is set to true, the acceptance result of the current request is returned. If this parameter is set to false, the system waits until the batch processing is complete.
+	//
+	// example:
+	//
+	// true
+	Async *bool `json:"async,omitempty" xml:"async,omitempty"`
+	// The list of route IDs to be undeployed. You can query the IDs by calling ListHttpApiRoutes. If undeployAll is false or not specified, you must specify at least one route ID that belongs to the HTTP API. Duplicate IDs are processed only once.
+	//
+	// example:
+	//
+	// ["hr-cr82undlhtgr01****","hr-cr82undlhtgr02****"]
+	RouteIds []*string `json:"routeIds,omitempty" xml:"routeIds,omitempty" type:"Repeated"`
+	// Specifies whether to undeploy all routes under the HTTP API. Default value: false. If this parameter is set to false, routes are selected based on routeIds. If this parameter is set to true, all routes are processed even if routeIds is specified.
+	//
+	// example:
+	//
+	// false
+	UndeployAll *bool `json:"undeployAll,omitempty" xml:"undeployAll,omitempty"`
 }
 
 func (s BatchUndeployHttpApiRoutesRequest) String() string {

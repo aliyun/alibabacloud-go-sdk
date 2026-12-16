@@ -114,7 +114,7 @@ type GetPortalResponseBodyData struct {
 	//
 	// developer-portal
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of portal domain name configurations. The list element is named domainConfig.
+	// The portal domain name configuration list. The list element is named domainConfig.
 	PortalDomainConfig []*HiMarketPortalDomainConfig `json:"portalDomainConfig,omitempty" xml:"portalDomainConfig,omitempty" type:"Repeated"`
 	// The portal ID, which is the primary ID of the portal resource and points to the same portal as the portalId request parameter.
 	//
@@ -122,7 +122,7 @@ type GetPortalResponseBodyData struct {
 	//
 	// portal-xxxxxxxx
 	PortalId *string `json:"portalId,omitempty" xml:"portalId,omitempty"`
-	// The portal configuration information, which includes whether account and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
+	// The portal configuration, which specifies whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
 	PortalSettingConfig *HiMarketPortalSettingConfig `json:"portalSettingConfig,omitempty" xml:"portalSettingConfig,omitempty"`
 	// The region ID, which is the RegionId property of the portal resource.
 	//

@@ -55,6 +55,8 @@ type iService interface {
 	GetRuntimeDetailErrorCode() *string
 	SetRuntimeDetailStatus(v string) *Service
 	GetRuntimeDetailStatus() *string
+	SetServiceFQDN(v string) *Service
+	GetServiceFQDN() *string
 	SetServiceId(v string) *Service
 	GetServiceId() *string
 	SetServiceMetaData(v *ServiceServiceMetaData) *Service
@@ -65,12 +67,14 @@ type iService interface {
 	GetUnhealthyEndpoints() []*string
 	SetUpdateTimestamp(v int64) *Service
 	GetUpdateTimestamp() *int64
+	SetUseSocks5Proxy(v bool) *Service
+	GetUseSocks5Proxy() *bool
 	SetVersions(v []*ServiceVersions) *Service
 	GetVersions() []*ServiceVersions
 }
 
 type Service struct {
-	// The address information, such as IP addresses or domain names.
+	// The address information, such as an IP address or domain name list.
 	Addresses []*string `json:"addresses,omitempty" xml:"addresses,omitempty" type:"Repeated"`
 	// The agent service configuration.
 	AgentServiceConfig *AgentServiceConfig `json:"agentServiceConfig,omitempty" xml:"agentServiceConfig,omitempty"`
@@ -84,7 +88,7 @@ type Service struct {
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// The list of DNS servers.
 	DnsServers []*string `json:"dnsServers,omitempty" xml:"dnsServers,omitempty" type:"Repeated"`
-	// The execution method of CloudFlow.
+	// The CloudFlow execution method.
 	//
 	// example:
 	//
@@ -96,7 +100,7 @@ type Service struct {
 	//
 	// gw-xxxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The name of the service group.
+	// The service group name.
 	//
 	// example:
 	//
@@ -104,7 +108,7 @@ type Service struct {
 	GroupName *string `json:"groupName,omitempty" xml:"groupName,omitempty"`
 	// The health check configuration.
 	HealthCheck *ServiceHealthCheck `json:"healthCheck,omitempty" xml:"healthCheck,omitempty"`
-	// The monitoring check status.
+	// The health check status. Valid values: Healthy and Unhealthy.
 	//
 	// example:
 	//
@@ -118,13 +122,13 @@ type Service struct {
 	HealthyPanicThreshold *float32 `json:"healthyPanicThreshold,omitempty" xml:"healthyPanicThreshold,omitempty"`
 	// The label information of the service.
 	LabelDetails []*LabelDetail `json:"labelDetails,omitempty" xml:"labelDetails,omitempty" type:"Repeated"`
-	// The resource ID of the model provider.
+	// The model provider resource ID.
 	//
 	// example:
 	//
 	// mp-xxxx
 	ModelProviderId *string `json:"modelProviderId,omitempty" xml:"modelProviderId,omitempty"`
-	// The name of the service.
+	// The service name.
 	//
 	// example:
 	//
@@ -136,25 +140,25 @@ type Service struct {
 	//
 	// PUBLIC
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The outlier detection configuration.
+	// The outlier instance ejection configuration.
 	OutlierDetection *ServiceOutlierDetection `json:"outlierDetection,omitempty" xml:"outlierDetection,omitempty" type:"Struct"`
 	// The ejected endpoints.
 	OutlierEndpoints []*string `json:"outlierEndpoints,omitempty" xml:"outlierEndpoints,omitempty" type:"Repeated"`
 	// The list of port information.
 	Ports []*ServicePorts `json:"ports,omitempty" xml:"ports,omitempty" type:"Repeated"`
-	// The service protocol.
+	// The Terms of Service.
 	//
 	// example:
 	//
 	// HTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The qualifier of the function.
+	// The function qualifier.
 	//
 	// example:
 	//
 	// LATEST
 	Qualifier *string `json:"qualifier,omitempty" xml:"qualifier,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -172,15 +176,21 @@ type Service struct {
 	//
 	// Available
 	RuntimeDetailStatus *string `json:"runtimeDetailStatus,omitempty" xml:"runtimeDetailStatus,omitempty"`
-	// The unique ID of the service.
+	// The fully qualified domain name (FQDN) of the service.
+	//
+	// example:
+	//
+	// order-service.default.svc.cluster.local
+	ServiceFQDN *string `json:"serviceFQDN,omitempty" xml:"serviceFQDN,omitempty"`
+	// The unique service ID.
 	//
 	// example:
 	//
 	// svc-cr6pk4tlhtgm***
 	ServiceId *string `json:"serviceId,omitempty" xml:"serviceId,omitempty"`
-	// The ExtProc reference status in the service list. This field is not returned if the relationship read fails.
+	// The ExtProc reference status in the service list. This parameter is not returned if the relationship read fails.
 	ServiceMetaData *ServiceServiceMetaData `json:"serviceMetaData,omitempty" xml:"serviceMetaData,omitempty" type:"Struct"`
-	// The source type of the service.
+	// The service source type.
 	//
 	// example:
 	//
@@ -194,6 +204,8 @@ type Service struct {
 	//
 	// 1725868548440
 	UpdateTimestamp *int64 `json:"updateTimestamp,omitempty" xml:"updateTimestamp,omitempty"`
+	// Specifies whether to access backend services through a VPC. If this parameter is not returned, the historical egress rules are used.
+	UseSocks5Proxy *bool `json:"useSocks5Proxy,omitempty" xml:"useSocks5Proxy,omitempty"`
 	// The list of service versions.
 	Versions []*ServiceVersions `json:"versions,omitempty" xml:"versions,omitempty" type:"Repeated"`
 }
@@ -298,6 +310,10 @@ func (s *Service) GetRuntimeDetailStatus() *string {
 	return s.RuntimeDetailStatus
 }
 
+func (s *Service) GetServiceFQDN() *string {
+	return s.ServiceFQDN
+}
+
 func (s *Service) GetServiceId() *string {
 	return s.ServiceId
 }
@@ -316,6 +332,10 @@ func (s *Service) GetUnhealthyEndpoints() []*string {
 
 func (s *Service) GetUpdateTimestamp() *int64 {
 	return s.UpdateTimestamp
+}
+
+func (s *Service) GetUseSocks5Proxy() *bool {
+	return s.UseSocks5Proxy
 }
 
 func (s *Service) GetVersions() []*ServiceVersions {
@@ -437,6 +457,11 @@ func (s *Service) SetRuntimeDetailStatus(v string) *Service {
 	return s
 }
 
+func (s *Service) SetServiceFQDN(v string) *Service {
+	s.ServiceFQDN = &v
+	return s
+}
+
 func (s *Service) SetServiceId(v string) *Service {
 	s.ServiceId = &v
 	return s
@@ -459,6 +484,11 @@ func (s *Service) SetUnhealthyEndpoints(v []*string) *Service {
 
 func (s *Service) SetUpdateTimestamp(v int64) *Service {
 	s.UpdateTimestamp = &v
+	return s
+}
+
+func (s *Service) SetUseSocks5Proxy(v bool) *Service {
+	s.UseSocks5Proxy = &v
 	return s
 }
 
@@ -536,7 +566,7 @@ type ServiceOutlierDetection struct {
 	//
 	// false
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The minimum number of hosts. Valid values: 0 or greater.
+	// The minimum number of hosts. The value must be greater than or equal to 0.
 	//
 	// example:
 	//
@@ -614,7 +644,7 @@ func (s *ServiceOutlierDetection) Validate() error {
 }
 
 type ServicePorts struct {
-	// The name of the port.
+	// The port name.
 	//
 	// example:
 	//
@@ -626,7 +656,7 @@ type ServicePorts struct {
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The protocol.
+	// The protocol. Valid values: TCP and UDP.
 	//
 	// example:
 	//
@@ -674,9 +704,9 @@ func (s *ServicePorts) Validate() error {
 }
 
 type ServiceServiceMetaData struct {
-	// Specifies whether the current service is referenced by an explicit DFP ExtProc binding of the gateway.
+	// Specifies whether the current service is referenced by the explicit DFP ExtProc binding of the gateway.
 	DfpReferenced *bool `json:"dfpReferenced,omitempty" xml:"dfpReferenced,omitempty"`
-	// Specifies whether the current service is referenced by an ExtProc configuration of the same user and gateway.
+	// Specifies whether the current service is referenced by the ExtProc configuration of the same user and gateway.
 	ExtProc *bool `json:"extProc,omitempty" xml:"extProc,omitempty"`
 }
 

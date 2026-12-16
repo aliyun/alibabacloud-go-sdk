@@ -194,11 +194,13 @@ type ListSourcesResponseBodyDataItems struct {
 	//
 	// 1719386834548
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// The container service source information.
+	// Specifies whether a force delete preview is supported for the ACK source.
+	ForceDeleteSupported *bool `json:"forceDeleteSupported,omitempty" xml:"forceDeleteSupported,omitempty"`
+	// The Container Service source information.
 	K8sSourceInfo *ListSourcesResponseBodyDataItemsK8sSourceInfo `json:"k8sSourceInfo,omitempty" xml:"k8sSourceInfo,omitempty" type:"Struct"`
 	// The MSE Nacos source information.
 	NacosSourceInfo *ListSourcesResponseBodyDataItemsNacosSourceInfo `json:"nacosSourceInfo,omitempty" xml:"nacosSourceInfo,omitempty" type:"Struct"`
-	// The source name. If the source type is container service, the name is the name of the container service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
+	// The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
 	//
 	// example:
 	//
@@ -244,6 +246,10 @@ func (s *ListSourcesResponseBodyDataItems) GetCreateTimestamp() *int64 {
 	return s.CreateTimestamp
 }
 
+func (s *ListSourcesResponseBodyDataItems) GetForceDeleteSupported() *bool {
+	return s.ForceDeleteSupported
+}
+
 func (s *ListSourcesResponseBodyDataItems) GetK8sSourceInfo() *ListSourcesResponseBodyDataItemsK8sSourceInfo {
 	return s.K8sSourceInfo
 }
@@ -280,6 +286,11 @@ func (s *ListSourcesResponseBodyDataItems) SetAssociationStatus(v string) *ListS
 
 func (s *ListSourcesResponseBodyDataItems) SetCreateTimestamp(v int64) *ListSourcesResponseBodyDataItems {
 	s.CreateTimestamp = &v
+	return s
+}
+
+func (s *ListSourcesResponseBodyDataItems) SetForceDeleteSupported(v bool) *ListSourcesResponseBodyDataItems {
+	s.ForceDeleteSupported = &v
 	return s
 }
 
@@ -328,7 +339,7 @@ func (s *ListSourcesResponseBodyDataItems) Validate() error {
 }
 
 type ListSourcesResponseBodyDataItemsK8sSourceInfo struct {
-	// The ID of the container service cluster.
+	// The ID of the Container Service cluster.
 	//
 	// example:
 	//

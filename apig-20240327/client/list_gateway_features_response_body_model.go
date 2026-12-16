@@ -131,7 +131,7 @@ func (s *ListGatewayFeaturesResponseBodyData) Validate() error {
 }
 
 type ListGatewayFeaturesResponseBodyDataItems struct {
-	// The runtime constraints calculated based on the current gateway form. Only returned for specific features.
+	// The runtime constraints calculated based on the current gateway form. This field is returned only for specific features.
 	Constraints *ListGatewayFeaturesResponseBodyDataItemsConstraints `json:"constraints,omitempty" xml:"constraints,omitempty" type:"Struct"`
 	// The parameter definition.
 	Definition *ListGatewayFeaturesResponseBodyDataItemsDefinition `json:"definition,omitempty" xml:"definition,omitempty" type:"Struct"`
@@ -141,6 +141,12 @@ type ListGatewayFeaturesResponseBodyDataItems struct {
 	//
 	// "true"
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
+	// The current value state. This field is returned only for the client address preservation parameter of managed Internet-facing NLB instances. Determined indicates that the value is true or false. Undetermined indicates that the value is undetermined and omitted, and the existing configuration is retained. This field is omitted for other parameters.
+	//
+	// example:
+	//
+	// Determined
+	ValueState *string `json:"valueState,omitempty" xml:"valueState,omitempty"`
 }
 
 func (s ListGatewayFeaturesResponseBodyDataItems) String() string {
@@ -163,6 +169,10 @@ func (s *ListGatewayFeaturesResponseBodyDataItems) GetValue() *string {
 	return s.Value
 }
 
+func (s *ListGatewayFeaturesResponseBodyDataItems) GetValueState() *string {
+	return s.ValueState
+}
+
 func (s *ListGatewayFeaturesResponseBodyDataItems) SetConstraints(v *ListGatewayFeaturesResponseBodyDataItemsConstraints) *ListGatewayFeaturesResponseBodyDataItems {
 	s.Constraints = v
 	return s
@@ -175,6 +185,11 @@ func (s *ListGatewayFeaturesResponseBodyDataItems) SetDefinition(v *ListGatewayF
 
 func (s *ListGatewayFeaturesResponseBodyDataItems) SetValue(v string) *ListGatewayFeaturesResponseBodyDataItems {
 	s.Value = &v
+	return s
+}
+
+func (s *ListGatewayFeaturesResponseBodyDataItems) SetValueState(v string) *ListGatewayFeaturesResponseBodyDataItems {
+	s.ValueState = &v
 	return s
 }
 
@@ -193,7 +208,7 @@ func (s *ListGatewayFeaturesResponseBodyDataItems) Validate() error {
 }
 
 type ListGatewayFeaturesResponseBodyDataItemsConstraints struct {
-	// The maximum body collection size per request, in bytes. This value is returned based on the managed form of the gateway deployment cluster. Only the log-request-response feature returns this field.
+	// The maximum collection size limit for a single body in bytes. This field is returned based on the managed mode of the gateway deployment cluster and is returned only for log-request-response.
 	//
 	// example:
 	//
@@ -233,7 +248,7 @@ type ListGatewayFeaturesResponseBodyDataItemsDefinition struct {
 	//
 	// example:
 	//
-	// Applies to the request and response phases. Enabling gzip compresses request responses, which reduces gateway traffic but increases gateway CPU consumption
+	// Applies to the request and response phases. Enabling gzip compresses requests and responses, which reduces gateway traffic but increases gateway CPU consumption
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The display name of the parameter.
 	//
@@ -243,9 +258,9 @@ type ListGatewayFeaturesResponseBodyDataItemsDefinition struct {
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
 	// The parameter group. Valid values:
 	//
-	// - Telemetry: An observability parameter.
+	// - Telemetry: Observability parameters.
 	//
-	// - Engine: An engine parameter.
+	// - Engine: Engine parameters.
 	//
 	// example:
 	//
@@ -253,37 +268,37 @@ type ListGatewayFeaturesResponseBodyDataItemsDefinition struct {
 	Group *string `json:"group,omitempty" xml:"group,omitempty"`
 	// The input type of the parameter. Valid values:
 	//
-	// - Trigger: Toggle.
+	// - Trigger: Switch.
 	//
-	// - Input: Text input.
+	// - Input: Input field.
 	//
-	// - SingleSelect: Single-select.
+	// - SingleSelect: Single selection.
 	//
-	// - MultiSelect: Multi-select.
+	// - MultiSelect: Multiple selection.
 	//
 	// example:
 	//
 	// Trigger
 	InputType *string `json:"inputType,omitempty" xml:"inputType,omitempty"`
-	// The maximum length supported by the parameter value. This is valid only when the value type is string.
+	// The maximum length supported for the parameter value. This parameter is valid only when the value type is string.
 	//
 	// example:
 	//
 	// 64
 	MaxLength *int32 `json:"maxLength,omitempty" xml:"maxLength,omitempty"`
-	// The maximum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+	// The maximum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
 	//
 	// example:
 	//
 	// 65535
 	MaxValue *string `json:"maxValue,omitempty" xml:"maxValue,omitempty"`
-	// The minimum length supported by the parameter value. This is valid only when the value type is string.
+	// The minimum length supported for the parameter value. This parameter is valid only when the value type is string.
 	//
 	// example:
 	//
 	// 8
 	MinLength *int32 `json:"minLength,omitempty" xml:"minLength,omitempty"`
-	// The minimum value supported by the parameter. This is valid only when the value type is int32, int64, or float.
+	// The minimum value supported for the parameter. This parameter is valid only when the value type is int32, int64, or float.
 	//
 	// example:
 	//
@@ -301,15 +316,15 @@ type ListGatewayFeaturesResponseBodyDataItemsDefinition struct {
 	//
 	// false
 	ReadOnly *bool `json:"readOnly,omitempty" xml:"readOnly,omitempty"`
-	// The regular expression that the parameter value must match. This is valid only when the parameter value type is string.
+	// The regular expression that the parameter value must match. This parameter is valid only when the value type is string.
 	//
 	// example:
 	//
 	// [a-z].*
 	Regex *string `json:"regex,omitempty" xml:"regex,omitempty"`
-	// The list of options supported by the parameter value.
+	// The list of supported options for the parameter value.
 	ValueOptions []*ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions `json:"valueOptions,omitempty" xml:"valueOptions,omitempty" type:"Repeated"`
-	// The type supported by the parameter value. Valid values:
+	// The supported types of the parameter value. Valid values:
 	//
 	// - bool: Boolean.
 	//
@@ -323,7 +338,7 @@ type ListGatewayFeaturesResponseBodyDataItemsDefinition struct {
 	//
 	// - array: JSON array format.
 	//
-	// - float: Floating-point.
+	// - float: Floating-point number.
 	//
 	// example:
 	//
@@ -494,7 +509,7 @@ func (s *ListGatewayFeaturesResponseBodyDataItemsDefinition) Validate() error {
 }
 
 type ListGatewayFeaturesResponseBodyDataItemsDefinitionValueOptions struct {
-	// The pass parameter key.
+	// The key used to pass the parameter.
 	//
 	// example:
 	//

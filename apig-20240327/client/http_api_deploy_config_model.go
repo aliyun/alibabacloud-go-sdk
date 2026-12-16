@@ -9,6 +9,8 @@ type iHttpApiDeployConfig interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAiAutoRouterSubtype(v string) *HttpApiDeployConfig
+	GetAiAutoRouterSubtype() *string
 	SetAutoDeploy(v bool) *HttpApiDeployConfig
 	GetAutoDeploy() *bool
 	SetBackendScene(v string) *HttpApiDeployConfig
@@ -49,16 +51,24 @@ type iHttpApiDeployConfig interface {
 	GetSubDomains() []*HttpApiDeployConfigSubDomains
 	SetSystemModelTiers(v []*string) *HttpApiDeployConfig
 	GetSystemModelTiers() []*string
+	SetTaskScenarioRouting(v *TaskScenarioRouting) *HttpApiDeployConfig
+	GetTaskScenarioRouting() *TaskScenarioRouting
 }
 
 type HttpApiDeployConfig struct {
-	// Specifies whether to enable automatic deployment.
+	// The intelligent routing subtype. TaskDifficulty routes by task difficulty, and TaskScenario routes by task scenario. If this field is omitted during creation, task difficulty is used. If omitted during an update to an existing API, the saved value is retained.
+	//
+	// example:
+	//
+	// TaskScenario
+	AiAutoRouterSubtype *string `json:"aiAutoRouterSubtype,omitempty" xml:"aiAutoRouterSubtype,omitempty"`
+	// Specifies whether to automatically deploy.
 	//
 	// example:
 	//
 	// true
 	AutoDeploy *bool `json:"autoDeploy,omitempty" xml:"autoDeploy,omitempty"`
-	// The publishing scenario.
+	// The publish scenario.
 	//
 	// example:
 	//
@@ -66,22 +76,24 @@ type HttpApiDeployConfig struct {
 	BackendScene *string `json:"backendScene,omitempty" xml:"backendScene,omitempty"`
 	// The list of built-in route names.
 	BuiltinRouteNames []*string `json:"builtinRouteNames,omitempty" xml:"builtinRouteNames,omitempty" type:"Repeated"`
-	// The list of custom domain name IDs.
+	// The list of custom domain IDs.
 	CustomDomainIds []*string `json:"customDomainIds,omitempty" xml:"customDomainIds,omitempty" type:"Repeated"`
-	// The list of custom domain name details.
+	// The list of custom domain information.
 	CustomDomainInfos []*HttpApiDeployConfigCustomDomainInfos `json:"customDomainInfos,omitempty" xml:"customDomainInfos,omitempty" type:"Repeated"`
 	// The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.
 	DfpConfig *HttpApiDeployConfigDfpConfig `json:"dfpConfig,omitempty" xml:"dfpConfig,omitempty" type:"Struct"`
-	// Specifies whether to enable gateway system models. This takes effect only when the publishing scenario is AiAutoRouter. The default value is false. This field is used for compatibility with legacy clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
+	// Specifies whether to enable gateway system models. This takes effect only when the publish scenario is AiAutoRouter. Default value: false. This field is used for backward compatibility with older clients. If systemModelTiers is not submitted, true indicates that all three tiers of system models are enabled, and false indicates that none are enabled.
 	//
 	// example:
 	//
 	// true
 	EnableSystemModels *bool `json:"enableSystemModels,omitempty" xml:"enableSystemModels,omitempty"`
-	// The list of environment domain name IDs. If not specified, all environment domain names are bound. An empty array indicates that no environment domain names are bound.
+	// The list of environment domain IDs. If not provided, all environment domains are bound. An empty array indicates that no environment domains are bound.
 	EnvDomainIds []*string `json:"envDomainIds,omitempty" xml:"envDomainIds,omitempty" type:"Repeated"`
 	// The list of environment domain names.
 	EnvDomainInfos []*HttpApiDeployConfigEnvDomainInfos `json:"envDomainInfos,omitempty" xml:"envDomainInfos,omitempty" type:"Repeated"`
+	// Deprecated
+	//
 	// The environment ID.
 	//
 	// example:
@@ -112,7 +124,7 @@ type HttpApiDeployConfig struct {
 	Mock *HttpApiMockContract `json:"mock,omitempty" xml:"mock,omitempty"`
 	// The list of policy configurations.
 	PolicyConfigs []*HttpApiPolicyConfigs `json:"policyConfigs,omitempty" xml:"policyConfigs,omitempty" type:"Repeated"`
-	// The current online routing mode for REST APIs. ordinary indicates per-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.
+	// The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.
 	//
 	// example:
 	//
@@ -127,12 +139,14 @@ type HttpApiDeployConfig struct {
 	ServiceConfigs []*HttpApiDeployConfigServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
 	// The list of subdomains.
 	SubDomains []*HttpApiDeployConfigSubDomains `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
-	// The set of explicitly enabled gateway system model capability tiers. This takes effect only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicit empty array indicates that no system models are enabled.
+	// The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
 	//
 	// example:
 	//
 	// ["economy","standard","premium"]
 	SystemModelTiers []*string `json:"systemModelTiers,omitempty" xml:"systemModelTiers,omitempty" type:"Repeated"`
+	// The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.
+	TaskScenarioRouting *TaskScenarioRouting `json:"taskScenarioRouting,omitempty" xml:"taskScenarioRouting,omitempty"`
 }
 
 func (s HttpApiDeployConfig) String() string {
@@ -141,6 +155,10 @@ func (s HttpApiDeployConfig) String() string {
 
 func (s HttpApiDeployConfig) GoString() string {
 	return s.String()
+}
+
+func (s *HttpApiDeployConfig) GetAiAutoRouterSubtype() *string {
+	return s.AiAutoRouterSubtype
 }
 
 func (s *HttpApiDeployConfig) GetAutoDeploy() *bool {
@@ -221,6 +239,15 @@ func (s *HttpApiDeployConfig) GetSubDomains() []*HttpApiDeployConfigSubDomains {
 
 func (s *HttpApiDeployConfig) GetSystemModelTiers() []*string {
 	return s.SystemModelTiers
+}
+
+func (s *HttpApiDeployConfig) GetTaskScenarioRouting() *TaskScenarioRouting {
+	return s.TaskScenarioRouting
+}
+
+func (s *HttpApiDeployConfig) SetAiAutoRouterSubtype(v string) *HttpApiDeployConfig {
+	s.AiAutoRouterSubtype = &v
+	return s
 }
 
 func (s *HttpApiDeployConfig) SetAutoDeploy(v bool) *HttpApiDeployConfig {
@@ -323,6 +350,11 @@ func (s *HttpApiDeployConfig) SetSystemModelTiers(v []*string) *HttpApiDeployCon
 	return s
 }
 
+func (s *HttpApiDeployConfig) SetTaskScenarioRouting(v *TaskScenarioRouting) *HttpApiDeployConfig {
+	s.TaskScenarioRouting = v
+	return s
+}
+
 func (s *HttpApiDeployConfig) Validate() error {
 	if s.CustomDomainInfos != nil {
 		for _, item := range s.CustomDomainInfos {
@@ -389,11 +421,16 @@ func (s *HttpApiDeployConfig) Validate() error {
 			}
 		}
 	}
+	if s.TaskScenarioRouting != nil {
+		if err := s.TaskScenarioRouting.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type HttpApiDeployConfigCustomDomainInfos struct {
-	// The domain name ID.
+	// The domain ID.
 	//
 	// example:
 	//
@@ -483,7 +520,7 @@ func (s *HttpApiDeployConfigDfpConfig) Validate() error {
 }
 
 type HttpApiDeployConfigEnvDomainInfos struct {
-	// The domain name ID.
+	// The domain ID.
 	//
 	// example:
 	//
@@ -543,7 +580,7 @@ func (s *HttpApiDeployConfigEnvDomainInfos) Validate() error {
 }
 
 type HttpApiDeployConfigServiceConfigs struct {
-	// The capability tier for intelligent routing candidates. Fill in only when the publishing scenario is AiAutoRouter. Valid values: economy, standard, and premium.
+	// The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
 	//
 	// example:
 	//
@@ -833,7 +870,7 @@ func (s *HttpApiDeployConfigServiceConfigsObservabilityRouteConfig) Validate() e
 }
 
 type HttpApiDeployConfigSubDomains struct {
-	// The domain name ID.
+	// The domain ID.
 	//
 	// example:
 	//

@@ -114,6 +114,8 @@ type GetSourceResponseBodyData struct {
 	//
 	// 1719386834548
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
+	// Specifies whether a force delete preview is supported for the ACK source.
+	ForceDeleteSupported *bool `json:"forceDeleteSupported,omitempty" xml:"forceDeleteSupported,omitempty"`
 	// The gateway ID.
 	//
 	// example:
@@ -176,6 +178,10 @@ func (s *GetSourceResponseBodyData) GetCreateTimestamp() *int64 {
 	return s.CreateTimestamp
 }
 
+func (s *GetSourceResponseBodyData) GetForceDeleteSupported() *bool {
+	return s.ForceDeleteSupported
+}
+
 func (s *GetSourceResponseBodyData) GetGatewayId() *string {
 	return s.GatewayId
 }
@@ -220,6 +226,11 @@ func (s *GetSourceResponseBodyData) SetAssociationStatus(v string) *GetSourceRes
 
 func (s *GetSourceResponseBodyData) SetCreateTimestamp(v int64) *GetSourceResponseBodyData {
 	s.CreateTimestamp = &v
+	return s
+}
+
+func (s *GetSourceResponseBodyData) SetForceDeleteSupported(v bool) *GetSourceResponseBodyData {
+	s.ForceDeleteSupported = &v
 	return s
 }
 
@@ -278,7 +289,7 @@ func (s *GetSourceResponseBodyData) Validate() error {
 }
 
 type GetSourceResponseBodyDataK8SSourceInfo struct {
-	// The Container Service cluster ID.
+	// The container service cluster ID.
 	//
 	// example:
 	//

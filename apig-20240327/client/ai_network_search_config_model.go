@@ -53,7 +53,7 @@ type AiNetworkSearchConfig struct {
 	// if can be null:
 	// true
 	PluginStatus *AiPluginStatus `json:"pluginStatus,omitempty" xml:"pluginStatus,omitempty"`
-	// The format template for reference content. Must contain at least one %s placeholder.
+	// The format template for reference content. The template must contain at least one %s placeholder.
 	//
 	// example:
 	//
@@ -191,13 +191,13 @@ func (s *AiNetworkSearchConfig) Validate() error {
 }
 
 type AiNetworkSearchConfigSearchRewrite struct {
-	// Specifies whether to enable search term rewriting.
+	// Specifies whether to enable search query rewriting.
 	//
 	// example:
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The maximum number of search terms after rewriting.
+	// The maximum number of search queries after rewriting.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ type AiNetworkSearchConfigSearchRewrite struct {
 	//
 	// qwen-max
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The rewriting service ID.
+	// The ID of the rewriting service.
 	//
 	// example:
 	//

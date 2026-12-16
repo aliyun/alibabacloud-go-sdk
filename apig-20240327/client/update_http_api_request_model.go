@@ -46,7 +46,7 @@ type UpdateHttpApiRequest struct {
 	AgentProtocols []*string `json:"agentProtocols,omitempty" xml:"agentProtocols,omitempty" type:"Repeated"`
 	// The list of AI protocols.
 	AiProtocols []*string `json:"aiProtocols,omitempty" xml:"aiProtocols,omitempty" type:"Repeated"`
-	// The authentication configuration.
+	// The permission authentication configuration.
 	AuthConfig *AuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty"`
 	// The base path of the API, which must start with a forward slash (/).
 	//
@@ -60,15 +60,15 @@ type UpdateHttpApiRequest struct {
 	//
 	// example:
 	//
-	// Updated API description
+	// Update API description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether to enable authentication.
+	// Specifies whether to enable permission authentication.
 	//
 	// example:
 	//
 	// true
 	EnableAuth *bool `json:"enableAuth,omitempty" xml:"enableAuth,omitempty"`
-	// The first byte timeout period, in seconds.
+	// The time-to-first-byte timeout, in seconds.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type UpdateHttpApiRequest struct {
 	FirstByteTimeout *int32 `json:"firstByteTimeout,omitempty" xml:"firstByteTimeout,omitempty"`
 	// The configuration information of the HTTP Ingress API.
 	IngressConfig *UpdateHttpApiRequestIngressConfig `json:"ingressConfig,omitempty" xml:"ingressConfig,omitempty" type:"Struct"`
-	// Specifies whether to modify only the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
+	// Specifies whether to only modify the configuration. A value of true indicates that only the configuration is modified without triggering a redeployment.
 	//
 	// example:
 	//
@@ -90,15 +90,15 @@ type UpdateHttpApiRequest struct {
 	//
 	// true
 	RemoveBasePathOnForward *bool `json:"removeBasePathOnForward,omitempty" xml:"removeBasePathOnForward,omitempty"`
-	// The versioning configuration of the API.
+	// The API versioning configuration.
 	VersionConfig *HttpApiVersionConfig `json:"versionConfig,omitempty" xml:"versionConfig,omitempty"`
-	// The idempotency token. If the same HTTP API is repeatedly called with the same client token and request parameters, the first successful result is returned.
+	// The idempotent request token. If you call the same HTTP API with the same clientToken and request parameters, the system returns the result of the first successful call.
 	//
 	// example:
 	//
 	// update-http-api-client-token-001
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// Specifies whether to perform a dry run. A value of true indicates that all synchronization checks identical to a real update are executed without updating any configurations or causing side effects. If omitted or set to false, the behavior remains consistent with the current version.
+	// Specifies whether to perform a dry run. If you set this parameter to true, the system performs all synchronous checks consistent with a real update but does not update any configurations or produce side effects. If this parameter is left empty or set to false, the behavior is consistent with the existing version.
 	DryRun *bool `json:"dryRun,omitempty" xml:"dryRun,omitempty"`
 }
 
@@ -274,19 +274,27 @@ func (s *UpdateHttpApiRequest) Validate() error {
 }
 
 type UpdateHttpApiRequestIngressConfig struct {
+	// Deprecated
+	//
 	// The environment ID.
 	//
 	// example:
 	//
 	// env-cr6ql0tlhtgmc****
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The Ingress class to listen to.
+	// The gateway instance ID. You must provide at least one of this parameter and environmentId. If you provide only this parameter, the server parses the unique default environment of the gateway.
+	//
+	// example:
+	//
+	// gw-xx
+	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
+	// The Ingress class to listen on.
 	//
 	// example:
 	//
 	// mse
 	IngressClass *string `json:"ingressClass,omitempty" xml:"ingressClass,omitempty"`
-	// Specifies whether to update the address in the Ingress status.
+	// Specifies whether to update the IP address in the Ingress status.
 	//
 	// example:
 	//
@@ -318,6 +326,10 @@ func (s *UpdateHttpApiRequestIngressConfig) GetEnvironmentId() *string {
 	return s.EnvironmentId
 }
 
+func (s *UpdateHttpApiRequestIngressConfig) GetGatewayId() *string {
+	return s.GatewayId
+}
+
 func (s *UpdateHttpApiRequestIngressConfig) GetIngressClass() *string {
 	return s.IngressClass
 }
@@ -336,6 +348,11 @@ func (s *UpdateHttpApiRequestIngressConfig) GetWatchNamespace() *string {
 
 func (s *UpdateHttpApiRequestIngressConfig) SetEnvironmentId(v string) *UpdateHttpApiRequestIngressConfig {
 	s.EnvironmentId = &v
+	return s
+}
+
+func (s *UpdateHttpApiRequestIngressConfig) SetGatewayId(v string) *UpdateHttpApiRequestIngressConfig {
+	s.GatewayId = &v
 	return s
 }
 

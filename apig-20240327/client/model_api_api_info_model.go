@@ -53,6 +53,8 @@ type iModelApiApiInfo interface {
 	GetProtocols() []*string
 	SetPublishedEndpoints(v []*ModelApiApiInfoPublishedEndpoints) *ModelApiApiInfo
 	GetPublishedEndpoints() []*ModelApiApiInfoPublishedEndpoints
+	SetPublishedExecution(v *ModelApiApiInfoPublishedExecution) *ModelApiApiInfo
+	GetPublishedExecution() *ModelApiApiInfoPublishedExecution
 	SetResourceGroupId(v string) *ModelApiApiInfo
 	GetResourceGroupId() *string
 	SetStatus(v string) *ModelApiApiInfo
@@ -72,25 +74,25 @@ type ModelApiApiInfo struct {
 	//
 	// /v1
 	BasePath *string `json:"basePath,omitempty" xml:"basePath,omitempty"`
-	// The read-only correlation identifier for creation requests. It is returned only when the association with the same instance is unique within approximately 24 hours after the first persistence following normal authentication. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
+	// The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
 	//
 	// example:
 	//
 	// b1907ca4-952c-4c5f-8d1f-0aa6ae339c96
 	CreationClientToken *string `json:"creationClientToken,omitempty" xml:"creationClientToken,omitempty"`
-	// The deletion status of the new version model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical undeployment. The absence of this field does not indicate that the deletion is complete.
+	// The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
 	//
 	// example:
 	//
 	// Deleting
 	DeleteStatus *string `json:"deleteStatus,omitempty" xml:"deleteStatus,omitempty"`
-	// The publish status of the API operation.
+	// The publication status of the API operation.
 	//
 	// example:
 	//
 	// {"example-scope":{"deployedCnt":1,"cnt":1}}
 	DeployCntMap map[string]*ModelApiApiInfoDeployCntMapValue `json:"deployCntMap,omitempty" xml:"deployCntMap,omitempty"`
-	// The reason for the deployment or deletion failure. This field is read-only.
+	// The reason for the publishing or deletion failure. This field is read-only.
 	//
 	// example:
 	//
@@ -104,7 +106,7 @@ type ModelApiApiInfo struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The selected domain IDs.
 	DomainIds []*string `json:"domainIds,omitempty" xml:"domainIds,omitempty" type:"Repeated"`
-	// The read-only domain name details and the default domain name flag.
+	// The read-only details and default domain flag of the domain.
 	DomainInfos []*ModelApiDomainInfo `json:"domainInfos,omitempty" xml:"domainInfos,omitempty" type:"Repeated"`
 	// Specifies whether to enable authentication.
 	//
@@ -134,9 +136,9 @@ type ModelApiApiInfo struct {
 	HttpApiId *string `json:"httpApiId,omitempty" xml:"httpApiId,omitempty"`
 	// The HTTP ingress API information.
 	IngressInfo *ModelApiApiInfoIngressInfo `json:"ingressInfo,omitempty" xml:"ingressInfo,omitempty" type:"Struct"`
-	// The model API public selection information.
+	// The public selection information of the model API.
 	ModelApiInfo *ModelApiApiInfoModelApiInfo `json:"modelApiInfo,omitempty" xml:"modelApiInfo,omitempty" type:"Struct"`
-	// The read-only runtime diagnostic information for model cards, derived from the original markers of the deployment configuration. It is used only for the readability and diagnostics of abnormal drafts.
+	// The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
 	ModelCardRuntimeDiagnostics []*ModelApiApiInfoModelCardRuntimeDiagnostics `json:"modelCardRuntimeDiagnostics,omitempty" xml:"modelCardRuntimeDiagnostics,omitempty" type:"Repeated"`
 	// The model category of the model API.
 	//
@@ -150,19 +152,21 @@ type ModelApiApiInfo struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The inline configurations for AI request logs and AI security protection.
+	// The inline configuration for AI request logs and AI security protection.
 	PolicyConfigs []*ModelApiPolicyConfig `json:"policyConfigs,omitempty" xml:"policyConfigs,omitempty" type:"Repeated"`
 	// The list of API protocols.
 	Protocols []*string `json:"protocols,omitempty" xml:"protocols,omitempty" type:"Repeated"`
-	// The collection of successfully published per-path executable models. This field is read-only. It is empty when a snapshot is missing, which does not represent consumer permission.
+	// The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.
 	PublishedEndpoints []*ModelApiApiInfoPublishedEndpoints `json:"publishedEndpoints,omitempty" xml:"publishedEndpoints,omitempty" type:"Repeated"`
+	// The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.
+	PublishedExecution *ModelApiApiInfoPublishedExecution `json:"publishedExecution,omitempty" xml:"publishedExecution,omitempty" type:"Struct"`
 	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-xxx
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The publishing status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when a deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
+	// The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
 	//
 	// example:
 	//
@@ -272,6 +276,10 @@ func (s *ModelApiApiInfo) GetProtocols() []*string {
 
 func (s *ModelApiApiInfo) GetPublishedEndpoints() []*ModelApiApiInfoPublishedEndpoints {
 	return s.PublishedEndpoints
+}
+
+func (s *ModelApiApiInfo) GetPublishedExecution() *ModelApiApiInfoPublishedExecution {
+	return s.PublishedExecution
 }
 
 func (s *ModelApiApiInfo) GetResourceGroupId() *string {
@@ -400,6 +408,11 @@ func (s *ModelApiApiInfo) SetPublishedEndpoints(v []*ModelApiApiInfoPublishedEnd
 	return s
 }
 
+func (s *ModelApiApiInfo) SetPublishedExecution(v *ModelApiApiInfoPublishedExecution) *ModelApiApiInfo {
+	s.PublishedExecution = v
+	return s
+}
+
 func (s *ModelApiApiInfo) SetResourceGroupId(v string) *ModelApiApiInfo {
 	s.ResourceGroupId = &v
 	return s
@@ -472,6 +485,11 @@ func (s *ModelApiApiInfo) Validate() error {
 			}
 		}
 	}
+	if s.PublishedExecution != nil {
+		if err := s.PublishedExecution.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.VersionInfo != nil {
 		if err := s.VersionInfo.Validate(); err != nil {
 			return err
@@ -483,7 +501,7 @@ func (s *ModelApiApiInfo) Validate() error {
 type ModelApiApiInfoIngressInfo struct {
 	// The environment context.
 	EnvironmentInfo *ModelApiApiInfoIngressInfoEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
-	// The ingress class.
+	// The listened ingress class.
 	//
 	// example:
 	//
@@ -648,13 +666,13 @@ func (s *ModelApiApiInfoIngressInfoK8sClusterInfo) Validate() error {
 }
 
 type ModelApiApiInfoModelApiInfo struct {
-	// The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publishing or activation.
+	// The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
 	//
 	// example:
 	//
 	// false
 	DirectSupplyFallbackEnabled *bool `json:"directSupplyFallbackEnabled,omitempty" xml:"directSupplyFallbackEnabled,omitempty"`
-	// The model exposure mode. Only SELECTED is supported in Phase 1.
+	// The model exposure mode. Only SELECTED is supported in the first phase.
 	//
 	// example:
 	//
@@ -662,9 +680,9 @@ type ModelApiApiInfoModelApiInfo struct {
 	ExposureMode *string `json:"exposureMode,omitempty" xml:"exposureMode,omitempty"`
 	// The model selection configuration.
 	ModelSelection *ModelSelection `json:"modelSelection,omitempty" xml:"modelSelection,omitempty"`
-	// The read-only collection of publicly exposed models for the current configuration. It retains the modelSelection edit source, but the successful online collection is still subject to publishedEndpoints.
+	// The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.
 	ResolvedModelSelection *ModelApiApiInfoModelApiInfoResolvedModelSelection `json:"resolvedModelSelection,omitempty" xml:"resolvedModelSelection,omitempty" type:"Struct"`
-	// The routing mode. Only Direct is supported in Phase 1.
+	// The routing mode. Only Direct is supported in the first phase.
 	//
 	// example:
 	//
@@ -740,13 +758,13 @@ func (s *ModelApiApiInfoModelApiInfo) Validate() error {
 }
 
 type ModelApiApiInfoModelApiInfoResolvedModelSelection struct {
-	// Indicates whether the expanded collection of the current configuration is fully read. A fully empty group returns true and an empty array. Missing, invalid groups, or read failures return false. This does not reflect the online publishing or consumer permission status.
+	// Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.
 	//
 	// example:
 	//
 	// true
 	Complete *bool `json:"complete,omitempty" xml:"complete,omitempty"`
-	// The identities of the models selected for public exposure in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. If complete is false, this is an empty array and must not be interpreted as zero models.
+	// The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.
 	ModelCardIds []*string `json:"modelCardIds,omitempty" xml:"modelCardIds,omitempty" type:"Repeated"`
 }
 
@@ -793,13 +811,13 @@ type ModelApiApiInfoModelCardRuntimeDiagnostics struct {
 	//
 	// gw-d00000000000000000000
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// Indicates whether the marker of the deployment configuration is invalid.
+	// Specifies whether the marker of the deployment configuration is an invalid configuration.
 	//
 	// example:
 	//
 	// true
 	InvalidConfiguration *bool `json:"invalidConfiguration,omitempty" xml:"invalidConfiguration,omitempty"`
-	// The list of reasons for invalidity.
+	// The list of invalidity reasons.
 	Reasons []*string `json:"reasons,omitempty" xml:"reasons,omitempty" type:"Repeated"`
 }
 
@@ -858,7 +876,7 @@ type ModelApiApiInfoPublishedEndpoints struct {
 	//
 	// model-responses
 	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
-	// The collection of executable ModelCard IDs successfully published for this path.
+	// The collection of successfully published executable ModelCard IDs for the path.
 	ModelCardIds []*string `json:"modelCardIds,omitempty" xml:"modelCardIds,omitempty" type:"Repeated"`
 }
 
@@ -889,5 +907,420 @@ func (s *ModelApiApiInfoPublishedEndpoints) SetModelCardIds(v []*string) *ModelA
 }
 
 func (s *ModelApiApiInfoPublishedEndpoints) Validate() error {
+	return dara.Validate(s)
+}
+
+type ModelApiApiInfoPublishedExecution struct {
+	// The published endpoints.
+	Endpoints []*ModelApiApiInfoPublishedExecutionEndpoints `json:"endpoints,omitempty" xml:"endpoints,omitempty" type:"Repeated"`
+	// The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.
+	//
+	// example:
+	//
+	// Available
+	State *string `json:"state,omitempty" xml:"state,omitempty"`
+}
+
+func (s ModelApiApiInfoPublishedExecution) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModelApiApiInfoPublishedExecution) GoString() string {
+	return s.String()
+}
+
+func (s *ModelApiApiInfoPublishedExecution) GetEndpoints() []*ModelApiApiInfoPublishedExecutionEndpoints {
+	return s.Endpoints
+}
+
+func (s *ModelApiApiInfoPublishedExecution) GetState() *string {
+	return s.State
+}
+
+func (s *ModelApiApiInfoPublishedExecution) SetEndpoints(v []*ModelApiApiInfoPublishedExecutionEndpoints) *ModelApiApiInfoPublishedExecution {
+	s.Endpoints = v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecution) SetState(v string) *ModelApiApiInfoPublishedExecution {
+	s.State = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecution) Validate() error {
+	if s.Endpoints != nil {
+		for _, item := range s.Endpoints {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ModelApiApiInfoPublishedExecutionEndpoints struct {
+	// The endpoint type. Valid values: standard and passthrough.
+	//
+	// example:
+	//
+	// standard
+	DeliveryMode *string `json:"deliveryMode,omitempty" xml:"deliveryMode,omitempty"`
+	// The built-in endpoint name.
+	//
+	// example:
+	//
+	// create-chat-completion
+	Endpoint *string `json:"endpoint,omitempty" xml:"endpoint,omitempty"`
+	// The entry models and exclusions under the endpoint.
+	Entries []*ModelApiApiInfoPublishedExecutionEndpointsEntries `json:"entries,omitempty" xml:"entries,omitempty" type:"Repeated"`
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpoints) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpoints) GoString() string {
+	return s.String()
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpoints) GetDeliveryMode() *string {
+	return s.DeliveryMode
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpoints) GetEndpoint() *string {
+	return s.Endpoint
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpoints) GetEntries() []*ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	return s.Entries
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpoints) SetDeliveryMode(v string) *ModelApiApiInfoPublishedExecutionEndpoints {
+	s.DeliveryMode = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpoints) SetEndpoint(v string) *ModelApiApiInfoPublishedExecutionEndpoints {
+	s.Endpoint = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpoints) SetEntries(v []*ModelApiApiInfoPublishedExecutionEndpointsEntries) *ModelApiApiInfoPublishedExecutionEndpoints {
+	s.Entries = v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpoints) Validate() error {
+	if s.Entries != nil {
+		for _, item := range s.Entries {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ModelApiApiInfoPublishedExecutionEndpointsEntries struct {
+	// The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.
+	//
+	// example:
+	//
+	// Appended
+	DirectSupply *string `json:"directSupply,omitempty" xml:"directSupply,omitempty"`
+	// The public platform tier selected during the last successful publication.
+	//
+	// example:
+	//
+	// aigw/pro
+	DirectSupplyModel *string `json:"directSupplyModel,omitempty" xml:"directSupplyModel,omitempty"`
+	// The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.
+	Fallbacks []*ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks `json:"fallbacks,omitempty" xml:"fallbacks,omitempty" type:"Repeated"`
+	// The selected entry model ID. You cannot infer consumer permissions based on this ID.
+	//
+	// example:
+	//
+	// msc-d00000000000000000000
+	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
+	// The display name of the entry model.
+	//
+	// example:
+	//
+	// my-model
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.
+	//
+	// example:
+	//
+	// Direct
+	Policy *string `json:"policy,omitempty" xml:"policy,omitempty"`
+	// The primary targets or policy candidates, which do not represent the actual hit result of a specific request.
+	PrimaryTargets []*ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets `json:"primaryTargets,omitempty" xml:"primaryTargets,omitempty" type:"Repeated"`
+	// The reasons for being inactive or unconfigured.
+	Reasons []*ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons `json:"reasons,omitempty" xml:"reasons,omitempty" type:"Repeated"`
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntries) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntries) GoString() string {
+	return s.String()
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetDirectSupply() *string {
+	return s.DirectSupply
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetDirectSupplyModel() *string {
+	return s.DirectSupplyModel
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetFallbacks() []*ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks {
+	return s.Fallbacks
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetModelCardId() *string {
+	return s.ModelCardId
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetName() *string {
+	return s.Name
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetPolicy() *string {
+	return s.Policy
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetPrimaryTargets() []*ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets {
+	return s.PrimaryTargets
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) GetReasons() []*ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons {
+	return s.Reasons
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetDirectSupply(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.DirectSupply = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetDirectSupplyModel(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.DirectSupplyModel = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetFallbacks(v []*ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.Fallbacks = v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetModelCardId(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.ModelCardId = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetName(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.Name = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetPolicy(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.Policy = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetPrimaryTargets(v []*ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.PrimaryTargets = v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) SetReasons(v []*ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) *ModelApiApiInfoPublishedExecutionEndpointsEntries {
+	s.Reasons = v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntries) Validate() error {
+	if s.Fallbacks != nil {
+		for _, item := range s.Fallbacks {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.PrimaryTargets != nil {
+		for _, item := range s.PrimaryTargets {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.Reasons != nil {
+		for _, item := range s.Reasons {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks struct {
+	// The display name of the target.
+	//
+	// example:
+	//
+	// qwen-plus
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The source. Valid values: Explicit, Logical, and Platform.
+	//
+	// example:
+	//
+	// Explicit
+	Source *string `json:"source,omitempty" xml:"source,omitempty"`
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GoString() string {
+	return s.String()
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GetName() *string {
+	return s.Name
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) GetSource() *string {
+	return s.Source
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) SetName(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks {
+	s.Name = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) SetSource(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks {
+	s.Source = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks) Validate() error {
+	return dara.Validate(s)
+}
+
+type ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets struct {
+	// The display name of the target.
+	//
+	// example:
+	//
+	// qwen-plus
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The Auto slot.
+	//
+	// example:
+	//
+	// standard
+	Slot *string `json:"slot,omitempty" xml:"slot,omitempty"`
+	// The weight of the positive-weight target.
+	//
+	// example:
+	//
+	// 80
+	Weight *int32 `json:"weight,omitempty" xml:"weight,omitempty"`
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GoString() string {
+	return s.String()
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetName() *string {
+	return s.Name
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetSlot() *string {
+	return s.Slot
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) GetWeight() *int32 {
+	return s.Weight
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) SetName(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets {
+	s.Name = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) SetSlot(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets {
+	s.Slot = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) SetWeight(v int32) *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets {
+	s.Weight = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets) Validate() error {
+	return dara.Validate(s)
+}
+
+type ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons struct {
+	// The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.
+	//
+	// example:
+	//
+	// BackupFiltered
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// The display name of the filtered fallback.
+	//
+	// example:
+	//
+	// qwen-plus
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) GoString() string {
+	return s.String()
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) GetCode() *string {
+	return s.Code
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) GetName() *string {
+	return s.Name
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) SetCode(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons {
+	s.Code = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) SetName(v string) *ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons {
+	s.Name = &v
+	return s
+}
+
+func (s *ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons) Validate() error {
 	return dara.Validate(s)
 }

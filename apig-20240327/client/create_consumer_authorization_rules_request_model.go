@@ -61,7 +61,7 @@ type CreateConsumerAuthorizationRulesRequestAuthorizationRules struct {
 	//
 	// cs-******
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// The expiration mode. Only LongTerm is supported.
+	// The expiration mode. Currently, only LongTerm is supported.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ type CreateConsumerAuthorizationRulesRequestAuthorizationRules struct {
 	//
 	// ConsumerGroup
 	PrincipalType *string `json:"principalType,omitempty" xml:"principalType,omitempty"`
-	// The resource identifier, which is provided to non-standard code sources as a unique identifier for namespace reuse.
+	// The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.
 	ResourceIdentifier *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier `json:"resourceIdentifier,omitempty" xml:"resourceIdentifier,omitempty" type:"Struct"`
 	// The type of the resource.
 	//
@@ -170,12 +170,20 @@ func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRules) Validate() e
 }
 
 type CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier struct {
+	// Deprecated
+	//
 	// The ID of the environment.
 	//
 	// example:
 	//
 	// env-******
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
+	// The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+	//
+	// example:
+	//
+	// gw-xxxxxxxx
+	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
 	// The ID of the parent resource.
 	//
 	// example:
@@ -204,6 +212,10 @@ func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdenti
 	return s.EnvironmentId
 }
 
+func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier) GetGatewayId() *string {
+	return s.GatewayId
+}
+
 func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier) GetParentResourceId() *string {
 	return s.ParentResourceId
 }
@@ -218,6 +230,11 @@ func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdenti
 
 func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier) SetEnvironmentId(v string) *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier {
 	s.EnvironmentId = &v
+	return s
+}
+
+func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier) SetGatewayId(v string) *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier {
+	s.GatewayId = &v
 	return s
 }
 

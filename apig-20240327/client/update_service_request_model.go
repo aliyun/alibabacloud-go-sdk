@@ -37,6 +37,8 @@ type iUpdateServiceRequest interface {
 	GetPorts() []*UpdateServiceRequestPorts
 	SetProtocol(v string) *UpdateServiceRequest
 	GetProtocol() *string
+	SetUseSocks5Proxy(v bool) *UpdateServiceRequest
+	GetUseSocks5Proxy() *bool
 }
 
 type UpdateServiceRequest struct {
@@ -46,7 +48,7 @@ type UpdateServiceRequest struct {
 	AgentServiceConfig *AgentServiceConfig `json:"agentServiceConfig,omitempty" xml:"agentServiceConfig,omitempty"`
 	// The AI service configuration.
 	AiServiceConfig *AiServiceConfig `json:"aiServiceConfig,omitempty" xml:"aiServiceConfig,omitempty"`
-	// Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision, maintain the order of the remaining keys, and retain at least one key.
+	// Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.
 	//
 	// example:
 	//
@@ -66,7 +68,7 @@ type UpdateServiceRequest struct {
 	ApiKeysToAdd []*string `json:"apiKeysToAdd,omitempty" xml:"apiKeysToAdd,omitempty" type:"Repeated"`
 	// The DNS server addresses.
 	DnsServers []*string `json:"dnsServers,omitempty" xml:"dnsServers,omitempty" type:"Repeated"`
-	// The expected configuration revision for conditional updates of the AI service. If this parameter is not specified, the call is compatible with legacy versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
+	// The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
 	//
 	// example:
 	//
@@ -96,6 +98,8 @@ type UpdateServiceRequest struct {
 	//
 	// HTTP
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
+	// Specifies whether to access backend services through a VPC. If omitted, the original setting is retained.
+	UseSocks5Proxy *bool `json:"useSocks5Proxy,omitempty" xml:"useSocks5Proxy,omitempty"`
 }
 
 func (s UpdateServiceRequest) String() string {
@@ -160,6 +164,10 @@ func (s *UpdateServiceRequest) GetPorts() []*UpdateServiceRequestPorts {
 
 func (s *UpdateServiceRequest) GetProtocol() *string {
 	return s.Protocol
+}
+
+func (s *UpdateServiceRequest) GetUseSocks5Proxy() *bool {
+	return s.UseSocks5Proxy
 }
 
 func (s *UpdateServiceRequest) SetAddresses(v []*string) *UpdateServiceRequest {
@@ -232,6 +240,11 @@ func (s *UpdateServiceRequest) SetProtocol(v string) *UpdateServiceRequest {
 	return s
 }
 
+func (s *UpdateServiceRequest) SetUseSocks5Proxy(v bool) *UpdateServiceRequest {
+	s.UseSocks5Proxy = &v
+	return s
+}
+
 func (s *UpdateServiceRequest) Validate() error {
 	if s.AgentServiceConfig != nil {
 		if err := s.AgentServiceConfig.Validate(); err != nil {
@@ -272,7 +285,7 @@ type UpdateServiceRequestHealthCheckConfig struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.
+	// The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.
 	ExpectedStatuses []*string `json:"expectedStatuses,omitempty" xml:"expectedStatuses,omitempty" type:"Repeated"`
 	// The healthy threshold for health checks.
 	//
@@ -298,7 +311,7 @@ type UpdateServiceRequestHealthCheckConfig struct {
 	//
 	// 2
 	Interval *int32 `json:"interval,omitempty" xml:"interval,omitempty"`
-	// The protocol used for health checks.
+	// The protocol for health checks.
 	//
 	// example:
 	//
@@ -412,7 +425,7 @@ func (s *UpdateServiceRequestHealthCheckConfig) Validate() error {
 }
 
 type UpdateServiceRequestOutlierDetectionConfig struct {
-	// The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where the initial value of k is 1. The isolation time increases with each ejection by incrementing k by 1, and gradually decreases when consecutive health checks succeed by decrementing k by 1.
+	// The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).
 	//
 	// example:
 	//
@@ -434,7 +447,7 @@ type UpdateServiceRequestOutlierDetectionConfig struct {
 	//
 	// 1
 	FailurePercentageMinimumHosts *int32 `json:"failurePercentageMinimumHosts,omitempty" xml:"failurePercentageMinimumHosts,omitempty"`
-	// The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
+	// The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
 	//
 	// example:
 	//

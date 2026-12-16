@@ -21,6 +21,8 @@ type iQueryConsumerAuthorizationRulesRequest interface {
 	GetConsumerNameLike() *string
 	SetEnvironmentId(v string) *QueryConsumerAuthorizationRulesRequest
 	GetEnvironmentId() *string
+	SetGatewayId(v string) *QueryConsumerAuthorizationRulesRequest
+	GetGatewayId() *string
 	SetGroupByApi(v bool) *QueryConsumerAuthorizationRulesRequest
 	GetGroupByApi() *bool
 	SetPageNumber(v int32) *QueryConsumerAuthorizationRulesRequest
@@ -46,7 +48,7 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// api-xx
 	ApiNameLike *string `json:"apiNameLike,omitempty" xml:"apiNameLike,omitempty"`
-	// The consumer group ID. If specified, the authorization rules of this consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
+	// The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
 	//
 	// example:
 	//
@@ -70,13 +72,21 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// consumer-xxx
 	ConsumerNameLike *string `json:"consumerNameLike,omitempty" xml:"consumerNameLike,omitempty"`
+	// Deprecated
+	//
 	// The environment ID.
 	//
 	// example:
 	//
 	// env-cpqnr6tlhtgubc***
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// Specifies whether to group by API.
+	// The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+	//
+	// example:
+	//
+	// gw-xxxxxxxx
+	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
+	// Specifies whether to group the results by API.
 	//
 	// example:
 	//
@@ -158,6 +168,10 @@ func (s *QueryConsumerAuthorizationRulesRequest) GetEnvironmentId() *string {
 	return s.EnvironmentId
 }
 
+func (s *QueryConsumerAuthorizationRulesRequest) GetGatewayId() *string {
+	return s.GatewayId
+}
+
 func (s *QueryConsumerAuthorizationRulesRequest) GetGroupByApi() *bool {
 	return s.GroupByApi
 }
@@ -217,6 +231,11 @@ func (s *QueryConsumerAuthorizationRulesRequest) SetConsumerNameLike(v string) *
 
 func (s *QueryConsumerAuthorizationRulesRequest) SetEnvironmentId(v string) *QueryConsumerAuthorizationRulesRequest {
 	s.EnvironmentId = &v
+	return s
+}
+
+func (s *QueryConsumerAuthorizationRulesRequest) SetGatewayId(v string) *QueryConsumerAuthorizationRulesRequest {
+	s.GatewayId = &v
 	return s
 }
 

@@ -44,7 +44,7 @@ type ListPortalsResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The pagination token for the next page.
+	// The cursor token for the next page.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *ListPortalsResponseBody) Validate() error {
 }
 
 type ListPortalsResponseBodyData struct {
-	// The portal list. The list element is named portalConfig, and each element contains the information of a HiMarket developer portal.
+	// The portal list. The list element is named portalConfig, and each element represents a HiMarket developer portal.
 	Content []*ListPortalsResponseBodyDataContent `json:"content,omitempty" xml:"content,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -138,7 +138,7 @@ type ListPortalsResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -228,7 +228,7 @@ type ListPortalsResponseBodyDataContent struct {
 	//
 	// developer-portal
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The portal domain name configuration list. The list element is named domainConfig.
+	// The list of portal domain name configurations. The list element is named domainConfig.
 	PortalDomainConfig []*HiMarketPortalDomainConfig `json:"portalDomainConfig,omitempty" xml:"portalDomainConfig,omitempty" type:"Repeated"`
 	// The portal ID, which is the primary ID of the portal resource. It can be used in GetPortal, UpdatePortal, and DeletePortal to locate the portal at /himarket/v1/portals/{portalId}.
 	//
@@ -236,7 +236,7 @@ type ListPortalsResponseBodyDataContent struct {
 	//
 	// portal-xxxxxxxx
 	PortalId *string `json:"portalId,omitempty" xml:"portalId,omitempty"`
-	// The portal settings, including whether to enable username and password authentication, whether to automatically approve developer registrations, and whether to automatically approve subscription requests.
+	// The portal configuration, which includes whether username and password authentication is enabled, whether developer registrations are automatically approved, and whether subscription requests are automatically approved.
 	PortalSettingConfig *HiMarketPortalSettingConfig `json:"portalSettingConfig,omitempty" xml:"portalSettingConfig,omitempty"`
 	// The region ID, which corresponds to the RegionId property of the portal resource.
 	//

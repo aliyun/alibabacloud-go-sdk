@@ -26,17 +26,17 @@ type iPreviewLogicalModelUpdateRequest interface {
 }
 
 type PreviewLogicalModelUpdateRequest struct {
-	// The call strategy, which is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.
+	// The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.
 	//
 	// example:
 	//
 	// balanced
 	CallStrategy *string `json:"callStrategy,omitempty" xml:"callStrategy,omitempty"`
-	// An ordered list of up to 5 fallback targets. The targets are deduplicated by the actual card ID. This can be an empty array.
+	// The ordered fallback targets. A maximum of five targets are allowed. They are deduplicated by the actual card ID and can be an empty array.
 	//
 	// This parameter is required.
 	FallbackTargets []*PreviewLogicalModelUpdateRequestFallbackTargets `json:"fallbackTargets,omitempty" xml:"fallbackTargets,omitempty" type:"Repeated"`
-	// The client logical call name. The value can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.
+	// The client logical call name. It must be encoded in UTF-8 and up to 256 bytes in length. It cannot contain spaces or slashes, or start with auto.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type PreviewLogicalModelUpdateRequest struct {
 	//
 	// beta-chat
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The response model type. If set to Actual, the public name of the actual model is returned. If set to Logical, the entry name is returned, including SSE.
+	// The response model. If this parameter is set to Actual, the public name of the actual model is returned. If this parameter is set to Logical, the entry name is returned, including Server-Sent Events (SSE).
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type PreviewLogicalModelUpdateRequest struct {
 	//
 	// Actual
 	ResponseModel *string `json:"responseModel,omitempty" xml:"responseModel,omitempty"`
-	// The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, targets must be an empty array and slots is required.
+	// The routing policy. Valid values: Mapping, Weighted, and Auto. If this parameter is set to Auto, targets must be an empty array and slots is required.
 	//
 	// This parameter is required.
 	//
@@ -60,9 +60,9 @@ type PreviewLogicalModelUpdateRequest struct {
 	//
 	// Weighted
 	RoutingPolicy *string `json:"routingPolicy,omitempty" xml:"routingPolicy,omitempty"`
-	// The slots configuration, which is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping or Weighted.
+	// The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.
 	Slots *PreviewLogicalModelUpdateRequestSlots `json:"slots,omitempty" xml:"slots,omitempty" type:"Struct"`
-	// The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, this must be an empty array.
+	// The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, this parameter must be an empty array.
 	//
 	// This parameter is required.
 	Targets []*PreviewLogicalModelUpdateRequestTargets `json:"targets,omitempty" xml:"targets,omitempty" type:"Repeated"`
@@ -199,15 +199,15 @@ func (s *PreviewLogicalModelUpdateRequestFallbackTargets) Validate() error {
 }
 
 type PreviewLogicalModelUpdateRequestSlots struct {
-	// The complex slot, which requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId.
+	// The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Complex []*PreviewLogicalModelUpdateRequestSlotsComplex `json:"complex,omitempty" xml:"complex,omitempty" type:"Repeated"`
-	// The simple slot, which requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId.
+	// The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Simple []*PreviewLogicalModelUpdateRequestSlotsSimple `json:"simple,omitempty" xml:"simple,omitempty" type:"Repeated"`
-	// The standard slot, which requires 1 to 3 source cards. Cards across the three slots are globally deduplicated by modelCardId.
+	// The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
 	//
 	// This parameter is required.
 	Standard []*PreviewLogicalModelUpdateRequestSlotsStandard `json:"standard,omitempty" xml:"standard,omitempty" type:"Repeated"`
@@ -280,7 +280,7 @@ func (s *PreviewLogicalModelUpdateRequestSlots) Validate() error {
 }
 
 type PreviewLogicalModelUpdateRequestSlotsComplex struct {
-	// The actual source card ID within the same instance, which starts with msc-. VM or service overrides are not supported.
+	// The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -312,7 +312,7 @@ func (s *PreviewLogicalModelUpdateRequestSlotsComplex) Validate() error {
 }
 
 type PreviewLogicalModelUpdateRequestSlotsSimple struct {
-	// The actual source card ID within the same instance, which starts with msc-. VM or service overrides are not supported.
+	// The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -344,7 +344,7 @@ func (s *PreviewLogicalModelUpdateRequestSlotsSimple) Validate() error {
 }
 
 type PreviewLogicalModelUpdateRequestSlotsStandard struct {
-	// The actual source card ID within the same instance, which starts with msc-. VM or service overrides are not supported.
+	// The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -376,7 +376,7 @@ func (s *PreviewLogicalModelUpdateRequestSlotsStandard) Validate() error {
 }
 
 type PreviewLogicalModelUpdateRequestTargets struct {
-	// The actual source model card ID within the same instance, which starts with msc-. VM or service overrides are not supported.
+	// The actual source model card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
 	//
 	// This parameter is required.
 	//
@@ -384,7 +384,7 @@ type PreviewLogicalModelUpdateRequestTargets struct {
 	//
 	// msc-d00000000000000000000
 	ModelCardId *string `json:"modelCardId,omitempty" xml:"modelCardId,omitempty"`
-	// The weight value. Valid values: integers from 0 to 10000. The original value is preserved. For Mapping, 0 is allowed.
+	// The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
 	//
 	// This parameter is required.
 	//

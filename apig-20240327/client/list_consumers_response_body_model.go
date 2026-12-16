@@ -96,7 +96,7 @@ func (s *ListConsumersResponseBody) Validate() error {
 }
 
 type ListConsumersResponseBodyData struct {
-	// The expiration reminder count for all consumers under the same account and gateway type. This count is not affected by name filters, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
+	// The count of expiration reminders for all consumers under the same account and gateway type. This count is not affected by name, status filters, or pagination. This field is returned only when includeExpirationSummary is set to true.
 	ExpirationSummary *ListConsumersResponseBodyDataExpirationSummary `json:"expirationSummary,omitempty" xml:"expirationSummary,omitempty" type:"Struct"`
 	// The list of consumer information.
 	Items []*ListConsumersResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
@@ -192,7 +192,7 @@ func (s *ListConsumersResponseBodyData) Validate() error {
 }
 
 type ListConsumersResponseBodyDataExpirationSummary struct {
-	// The number of unexpired consumers with a remaining validity period of no more than seven days, including those that are manually disabled.
+	// The number of unexpired consumers with a remaining validity period of seven days or less, including those that are manually disabled.
 	//
 	// example:
 	//
@@ -273,12 +273,18 @@ type ListConsumersResponseBodyDataItems struct {
 	//
 	// 1893456000
 	ExpireAt *int64 `json:"expireAt,omitempty" xml:"expireAt,omitempty"`
-	// The validity status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining time of exactly seven days is classified as AboutToExpire, and an exact expiration time is classified as Expired.
+	// The expiration status. Valid values: Permanent, InEffect, AboutToExpire, and Expired. The status is accurate to the second. A remaining validity period of exactly seven days is classified as AboutToExpire, and an expired status is classified as Expired.
 	//
 	// example:
 	//
 	// InEffect
 	ExpireStatus *string `json:"expireStatus,omitempty" xml:"expireStatus,omitempty"`
+	// The saved extended information of the consumer.
+	//
+	// example:
+	//
+	// partner-a
+	ExtInfo *string `json:"extInfo,omitempty" xml:"extInfo,omitempty"`
 	// The consumer name.
 	//
 	// example:
@@ -329,6 +335,10 @@ func (s *ListConsumersResponseBodyDataItems) GetExpireStatus() *string {
 	return s.ExpireStatus
 }
 
+func (s *ListConsumersResponseBodyDataItems) GetExtInfo() *string {
+	return s.ExtInfo
+}
+
 func (s *ListConsumersResponseBodyDataItems) GetName() *string {
 	return s.Name
 }
@@ -369,6 +379,11 @@ func (s *ListConsumersResponseBodyDataItems) SetExpireAt(v int64) *ListConsumers
 
 func (s *ListConsumersResponseBodyDataItems) SetExpireStatus(v string) *ListConsumersResponseBodyDataItems {
 	s.ExpireStatus = &v
+	return s
+}
+
+func (s *ListConsumersResponseBodyDataItems) SetExtInfo(v string) *ListConsumersResponseBodyDataItems {
+	s.ExtInfo = &v
 	return s
 }
 

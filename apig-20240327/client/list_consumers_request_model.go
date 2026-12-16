@@ -26,25 +26,25 @@ type iListConsumersRequest interface {
 }
 
 type ListConsumersRequest struct {
-	// The validity status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included and intersected with the name and display status filters.
+	// The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.
 	//
 	// example:
 	//
 	// Expired,AboutToExpire
 	ExpireStatus *string `json:"expireStatus,omitempty" xml:"expireStatus,omitempty"`
-	// The gateway type used for filtering. Currently, **AI*	- and **API*	- gateway types are supported.
+	// The gateway type filter. Currently, **AI*	- and **API*	- gateway types are supported.
 	//
 	// example:
 	//
 	// AI
 	GatewayType *string `json:"gatewayType,omitempty" xml:"gatewayType,omitempty"`
-	// Specifies whether to return the full expiration reminder count. Default value: false. The statistical scope is limited only by the current account and gatewayType.
+	// Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.
 	//
 	// example:
 	//
 	// true
 	IncludeExpirationSummary *bool `json:"includeExpirationSummary,omitempty" xml:"includeExpirationSummary,omitempty"`
-	// The keyword used for fuzzy search by API name.
+	// The keyword used to perform a fuzzy search by API name.
 	//
 	// example:
 	//
@@ -62,7 +62,15 @@ type ListConsumersRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The display status filter. Valid values: Enabled (enabled and not expired), Disabled (disabled regardless of expiration), and Expired (enabled and expired). If this parameter is not specified, all statuses are included and intersected with other filter conditions.
+	// The display status filter. Valid values:
+	//
+	// - Enabled: Enabled and not expired.
+	//
+	// - Disabled: Disabled, regardless of whether it has expired.
+	//
+	// - Expired: Enabled and expired.
+	//
+	// If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.
 	//
 	// example:
 	//

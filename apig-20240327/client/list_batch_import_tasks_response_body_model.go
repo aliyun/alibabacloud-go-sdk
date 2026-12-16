@@ -32,7 +32,7 @@ type ListBatchImportTasksResponseBody struct {
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
 	// The response data.
 	Data *ListBatchImportTasksResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The maximum number of records returned in the current response.
+	// The maximum number of records returned in this request.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type ListBatchImportTasksResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The starting token for the next query. This parameter is empty when no more results are available.
+	// The starting token for the next query. This parameter is empty if no more results are available.
 	//
 	// example:
 	//
 	// token-xxx
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type ListBatchImportTasksResponseBodyData struct {
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ func (s *ListBatchImportTasksResponseBodyData) Validate() error {
 }
 
 type ListBatchImportTasksResponseBodyDataItems struct {
-	// The time when the task was created.
+	// The time when the task was created. The time is in UTC and follows the RFC 3339 standard.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type ListBatchImportTasksResponseBodyDataItems struct {
 	//
 	// some apis failed
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The ID of the gateway instance associated with the task.
+	// The gateway instance ID associated with the task.
 	//
 	// example:
 	//

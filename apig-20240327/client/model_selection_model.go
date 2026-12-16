@@ -28,11 +28,11 @@ type ModelSelection struct {
 	//
 	// false
 	ConvenienceAliasEnabled *bool `json:"convenienceAliasEnabled,omitempty" xml:"convenienceAliasEnabled,omitempty"`
-	// The collection of explicitly selected built-in endpoint (route) names. This parameter is required and cannot be empty.
+	// The explicitly selected collection of built-in endpoint (route) names. This field is required and cannot be empty.
 	Endpoints []*string `json:"endpoints,omitempty" xml:"endpoints,omitempty" type:"Repeated"`
 	// The ordered fallback chains configured by endpoint and initial model.
 	FallbackChains []*ModelSelectionFallbackChains `json:"fallbackChains,omitempty" xml:"fallbackChains,omitempty" type:"Repeated"`
-	// The selected model group IDs within the instance. Group identity is retained, the union of current members and single-selected models is calculated, and empty groups can be saved as drafts.
+	// The selected model group IDs within the instance. Group identity is retained, the union of current members and single-select models is applied, and drafts can be saved for empty groups.
 	ModelGroupIds []*string `json:"modelGroupIds,omitempty" xml:"modelGroupIds,omitempty" type:"Repeated"`
 	// The selected model collection.
 	Models []*ModelSelectionModels `json:"models,omitempty" xml:"models,omitempty" type:"Repeated"`
@@ -114,7 +114,7 @@ func (s *ModelSelection) Validate() error {
 }
 
 type ModelSelectionFallbackChains struct {
-	// The endpoint name to which the chain belongs. It must be one of the currently selected endpoints.
+	// The endpoint name to which the chain belongs. It must be one of the endpoints selected in this request.
 	//
 	// example:
 	//

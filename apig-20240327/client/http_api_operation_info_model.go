@@ -35,10 +35,12 @@ type iHttpApiOperationInfo interface {
 	GetResponse() *HttpApiResponseContract
 	SetStatus(v string) *HttpApiOperationInfo
 	GetStatus() *string
+	SetSystemParameters(v *HttpApiSystemParameters) *HttpApiOperationInfo
+	GetSystemParameters() *HttpApiSystemParameters
 }
 
 type HttpApiOperationInfo struct {
-	// The authentication configuration.
+	// The permission authentication configuration.
 	AuthConfig *AuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty"`
 	// The creation timestamp.
 	//
@@ -46,7 +48,7 @@ type HttpApiOperationInfo struct {
 	//
 	// 1719386834548
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// The backend service deployment information for the operation.
+	// The API operation backend service deployment information.
 	DeployConfigs []*HttpApiDeployConfig `json:"deployConfigs,omitempty" xml:"deployConfigs,omitempty" type:"Repeated"`
 	// The description.
 	//
@@ -60,42 +62,44 @@ type HttpApiOperationInfo struct {
 	//
 	// true
 	EnableAuth *bool `json:"enableAuth,omitempty" xml:"enableAuth,omitempty"`
-	// The operation method.
+	// The API operation method.
 	//
 	// example:
 	//
 	// GET
 	Method *string `json:"method,omitempty" xml:"method,omitempty"`
-	// The operation mock parameter settings.
+	// The API operation mock parameter settings.
 	Mock *HttpApiMockContract `json:"mock,omitempty" xml:"mock,omitempty"`
-	// The operation name.
+	// The API operation name.
 	//
 	// example:
 	//
 	// GetUserInfo
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The operation ID.
+	// The API operation ID.
 	//
 	// example:
 	//
 	// op-xxx
 	OperationId *string `json:"operationId,omitempty" xml:"operationId,omitempty"`
-	// The operation path.
+	// The API operation path.
 	//
 	// example:
 	//
 	// /user/123
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The operation request parameter definition.
+	// The API operation request parameter definition.
 	Request *HttpApiRequestContract `json:"request,omitempty" xml:"request,omitempty"`
-	// The operation response parameter definition.
+	// The API operation response parameter definition.
 	Response *HttpApiResponseContract `json:"response,omitempty" xml:"response,omitempty"`
-	// The publish status of the operation on the gateway.
+	// The publish status of the API operation on the gateway.
 	//
 	// example:
 	//
 	// Deployed
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// Maps the system parameters of the current API operation to backend request headers or query parameters. Each source can be configured only once across the two locations.
+	SystemParameters *HttpApiSystemParameters `json:"systemParameters,omitempty" xml:"systemParameters,omitempty"`
 }
 
 func (s HttpApiOperationInfo) String() string {
@@ -156,6 +160,10 @@ func (s *HttpApiOperationInfo) GetResponse() *HttpApiResponseContract {
 
 func (s *HttpApiOperationInfo) GetStatus() *string {
 	return s.Status
+}
+
+func (s *HttpApiOperationInfo) GetSystemParameters() *HttpApiSystemParameters {
+	return s.SystemParameters
 }
 
 func (s *HttpApiOperationInfo) SetAuthConfig(v *AuthConfig) *HttpApiOperationInfo {
@@ -223,6 +231,11 @@ func (s *HttpApiOperationInfo) SetStatus(v string) *HttpApiOperationInfo {
 	return s
 }
 
+func (s *HttpApiOperationInfo) SetSystemParameters(v *HttpApiSystemParameters) *HttpApiOperationInfo {
+	s.SystemParameters = v
+	return s
+}
+
 func (s *HttpApiOperationInfo) Validate() error {
 	if s.AuthConfig != nil {
 		if err := s.AuthConfig.Validate(); err != nil {
@@ -250,6 +263,11 @@ func (s *HttpApiOperationInfo) Validate() error {
 	}
 	if s.Response != nil {
 		if err := s.Response.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SystemParameters != nil {
+		if err := s.SystemParameters.Validate(); err != nil {
 			return err
 		}
 	}

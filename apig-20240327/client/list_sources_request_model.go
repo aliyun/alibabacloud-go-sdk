@@ -40,7 +40,7 @@ type ListSourcesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The ID of the resource group used to filter resources. This parameter is also used for Resource Access Management (RAM) authentication.
+	// The ID of the resource group used for filtering and RAM authentication.
 	//
 	// example:
 	//

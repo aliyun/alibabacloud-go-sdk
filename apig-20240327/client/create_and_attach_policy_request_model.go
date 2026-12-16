@@ -28,11 +28,11 @@ type iCreateAndAttachPolicyRequest interface {
 }
 
 type CreateAndAttachPolicyRequest struct {
-	// The list of target resource IDs to mount.
+	// The IDs of the target resources to which the policy is attached.
 	//
 	// This parameter is required.
 	AttachResourceIds []*string `json:"attachResourceIds,omitempty" xml:"attachResourceIds,omitempty" type:"Repeated"`
-	// The type of the target resource to mount.
+	// The type of the target resource to which the policy is attached.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type CreateAndAttachPolicyRequest struct {
 	//
 	// GatewayRoute
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
-	// The policy type.
+	// The type of the policy.
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type CreateAndAttachPolicyRequest struct {
 	//
 	// {"serviceConfigs":[...]}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
-	// The policy description.
+	// The description of the policy.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type CreateAndAttachPolicyRequest struct {
 	//
 	// gw-xxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The policy name. This parameter is required when className is set to IpAccessControl, JWTAuth, OIDCAuth, or ExternalZAuth, and must be unique within the same gateway instance (gatewayId) under the current account. If the name duplicates an existing policy, a PolicyExisted error is returned. When you retry after receiving this error, you must specify a new name. Resubmitting the same name will always fail. For other className values (such as RateLimit, Timeout, Retry, ServiceTls, and AiProxy), this parameter is optional and used only for display purposes.
+	// Policy Name of the policy. This parameter is required when className is set to IpAccessControl, JWTAuth, OIDCAuth, or ExternalZAuth, and must be unique within the same gateway instance (gatewayId) under the current account. If Policy Name duplicates an existing policy, a PolicyExisted error is returned. When you retry after receiving this error, you must specify a new name. Resubmitting the same name will always fail. For other className values, such as RateLimit, Timeout, Retry, ServiceTls, and AiProxy, this parameter is optional and used only for display purposes. You can omit it.
 	//
 	// example:
 	//

@@ -20,10 +20,30 @@ type iBatchDeleteHttpApiRoutesResponseBody interface {
 }
 
 type BatchDeleteHttpApiRoutesResponseBody struct {
-	Code      *string                                   `json:"code,omitempty" xml:"code,omitempty"`
-	Data      *BatchDeleteHttpApiRoutesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	Message   *string                                   `json:"message,omitempty" xml:"message,omitempty"`
-	RequestId *string                                   `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// The request status code. A value of Ok indicates that the request is successful. For the processing result of each route, see data.results.
+	//
+	// example:
+	//
+	// Ok
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// The deletion results and quantity statistics for the current batch of routes.
+	//
+	// example:
+	//
+	// {"results":{"hr-cr82undlhtgr01****":{"routeId":"hr-cr82undlhtgr01****","status":"Succeeded"},"hr-cr82undlhtgr02****":{"routeId":"hr-cr82undlhtgr02****","status":"Failed","errorMessage":"ErrorType: Conflict, ErrorCode: DeleteRouteRequireUndeployed, Message: the route orders is in status Deployed, please undeploy it before deleting., Params: [orders Deployed]"}},"successCount":1,"failedCount":1}
+	Data *BatchDeleteHttpApiRoutesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// The error message returned when the request fails. For the cause of failure of a single route, see the errorMessage field in the corresponding result.
+	//
+	// example:
+	//
+	// the route one or more requested routes is not found.
+	Message *string `json:"message,omitempty" xml:"message,omitempty"`
+	// The unique identifier of the request, which can be used to troubleshoot call issues.
+	//
+	// example:
+	//
+	// 3A164B87-7D8E-4C42-A818-110000000001
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
 }
 
 func (s BatchDeleteHttpApiRoutesResponseBody) String() string {
@@ -80,9 +100,24 @@ func (s *BatchDeleteHttpApiRoutesResponseBody) Validate() error {
 }
 
 type BatchDeleteHttpApiRoutesResponseBodyData struct {
-	FailedCount  *int32                       `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
-	Results      map[string]*DataResultsValue `json:"results,omitempty" xml:"results,omitempty"`
-	SuccessCount *int32                       `json:"successCount,omitempty" xml:"successCount,omitempty"`
+	// The number of routes that fail to be deleted. This value is returned after the synchronous deletion is complete.
+	//
+	// example:
+	//
+	// 1
+	FailedCount *int32 `json:"failedCount,omitempty" xml:"failedCount,omitempty"`
+	// The deletion results returned by route ID. Each key corresponds to a target route.
+	//
+	// example:
+	//
+	// {"hr-cr82undlhtgr01****":{"routeId":"hr-cr82undlhtgr01****","status":"Succeeded"},"hr-cr82undlhtgr02****":{"routeId":"hr-cr82undlhtgr02****","status":"Failed","errorMessage":"ErrorType: Conflict, ErrorCode: DeleteRouteRequireUndeployed, Message: the route orders is in status Deployed, please undeploy it before deleting., Params: [orders Deployed]"}}
+	Results map[string]*DataResultsValue `json:"results,omitempty" xml:"results,omitempty"`
+	// The number of routes that are successfully deleted. This value is returned after the synchronous deletion is complete.
+	//
+	// example:
+	//
+	// 1
+	SuccessCount *int32 `json:"successCount,omitempty" xml:"successCount,omitempty"`
 }
 
 func (s BatchDeleteHttpApiRoutesResponseBodyData) String() string {

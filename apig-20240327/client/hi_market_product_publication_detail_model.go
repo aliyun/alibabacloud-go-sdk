@@ -24,7 +24,7 @@ type iHiMarketProductPublicationDetail interface {
 }
 
 type HiMarketProductPublicationDetail struct {
-	// Portal ID
+	// The portal ID.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type HiMarketProductPublicationDetail struct {
 	//
 	// ApiGateway
 	ProductType *string `json:"productType,omitempty" xml:"productType,omitempty"`
-	// The product publication ID.
+	// The product publish ID.
 	//
 	// example:
 	//

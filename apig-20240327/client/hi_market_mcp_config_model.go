@@ -20,9 +20,9 @@ type iHiMarketMcpConfig interface {
 }
 
 type HiMarketMcpConfig struct {
-	// The MCP server configuration.
+	// The MCP Server configuration.
 	McpServerConfig *HiMarketMcpConfigMcpServerConfig `json:"mcpServerConfig,omitempty" xml:"mcpServerConfig,omitempty" type:"Struct"`
-	// The MCP server name.
+	// The MCP Server name.
 	//
 	// example:
 	//

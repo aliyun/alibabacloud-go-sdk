@@ -20,11 +20,11 @@ type iRevokeConsumerModelCardGrantsRequest interface {
 }
 
 type RevokeConsumerModelCardGrantsRequest struct {
-	// The IDs of the model cards for which entitlements are revoked in this API. Revoking non-existent entitlements is a valid no-op.
+	// The set of model card IDs to be revoked within this API. Revoking non-existent permissions is a valid no-op.
 	ModelCardIds []*string `json:"modelCardIds,omitempty" xml:"modelCardIds,omitempty" type:"Repeated"`
-	// The IDs of the actual model groups for which entitlements are revoked in this API. If you revoke only group entitlements, modelCardIds can be empty, and the group or principal is not required to exist. At least one of the two target types must be specified. This operation does not delete consumers, keys, or quotas.
+	// The actual model group IDs to be revoked within this API. When revoking only group permissions, modelCardIds can be empty, and the group or principal is not required to still exist. At least one of the two target types must be non-empty. This operation does not delete consumers, keys, or quotas.
 	ModelGroupIds []*string `json:"modelGroupIds,omitempty" xml:"modelGroupIds,omitempty" type:"Repeated"`
-	// The immutable ID of the principal for which entitlements are revoked. This is not the name.
+	// The immutable ID of the principal to be revoked, not the name.
 	//
 	// This parameter is required.
 	//
@@ -32,11 +32,7 @@ type RevokeConsumerModelCardGrantsRequest struct {
 	//
 	// cs-d00000000000000000000
 	PrincipalId *string `json:"principalId,omitempty" xml:"principalId,omitempty"`
-	// The type of the principal for which entitlements are revoked. Valid values:
-	//
-	// - Consumer
-	//
-	// - ConsumerGroup
+	// The type of the principal to be revoked. Valid values: Consumer and ConsumerGroup.
 	//
 	// This parameter is required.
 	//

@@ -96,9 +96,9 @@ func (s *GetHiMarketConsumerCredentialResponseBody) Validate() error {
 }
 
 type GetHiMarketConsumerCredentialResponseBodyData struct {
-	// The API key consumer credential configuration. This corresponds to the common data structure HiMarketApiKeyConfig. The members include key, source, and the credential list credentials, where each list item contains an apiKey.
+	// The API key consumer credential configuration, which corresponds to the common data structure HiMarketApiKeyConfig. The members include key, source, and the credentials list, where each item contains an apiKey.
 	ApiKeyConfig *HiMarketApiKeyConfig `json:"apiKeyConfig,omitempty" xml:"apiKeyConfig,omitempty"`
-	// The HMAC consumer credential configuration. This corresponds to the common data structure HiMarketHmacConfig. The members include the credential list credentials, where each list item contains an ak and an sk.
+	// The HMAC consumer credential configuration, which corresponds to the common data structure HiMarketHmacConfig. The members include the credentials list, where each item contains an ak and an sk.
 	HmacConfig *HiMarketHmacConfig `json:"hmacConfig,omitempty" xml:"hmacConfig,omitempty"`
 }
 

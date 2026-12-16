@@ -20,10 +20,30 @@ type iDataResultsValue interface {
 }
 
 type DataResultsValue struct {
-	RouteId      *string `json:"routeId,omitempty" xml:"routeId,omitempty"`
-	Status       *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The route ID corresponding to this result, which is consistent with the key in results.
+	//
+	// example:
+	//
+	// hr-cr82undlhtgr01****
+	RouteId *string `json:"routeId,omitempty" xml:"routeId,omitempty"`
+	// The final deletion result of the route. A value of Succeeded indicates that the route is successfully deleted. A value of Failed indicates that the route fails to be deleted.
+	//
+	// example:
+	//
+	// Succeeded
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The cause of the deletion failure for the route. This field is returned only when status is Failed.
+	//
+	// example:
+	//
+	// ErrorType: Conflict, ErrorCode: DeleteRouteRequireUndeployed, Message: the route orders is in status Deployed, please undeploy it before deleting., Params: [orders Deployed]
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	SkipReason   *string `json:"skipReason,omitempty" xml:"skipReason,omitempty"`
+	// The reason why the route is skipped. This parameter is returned only when status is Skipped.
+	//
+	// example:
+	//
+	// route is NotDeployed based on the deploy status read in this batch, no undeploy action is required
+	SkipReason *string `json:"skipReason,omitempty" xml:"skipReason,omitempty"`
 }
 
 func (s DataResultsValue) String() string {

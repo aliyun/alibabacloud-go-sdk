@@ -22,9 +22,9 @@ type DeployHttpApiRequest struct {
 	//
 	// The HTTP API deployment configuration.
 	HttpApiConfig *DeployHttpApiRequestHttpApiConfig `json:"httpApiConfig,omitempty" xml:"httpApiConfig,omitempty" type:"Struct"`
-	// The REST API deployment configuration. This parameter is required when you publish an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.
+	// The REST API deployment configuration. This parameter is required when publishing an HTTP API as a REST API. You must provide at least one of revisionId, environment, and gatewayId to locate the deployment target.
 	RestApiConfig *DeployHttpApiRequestRestApiConfig `json:"restApiConfig,omitempty" xml:"restApiConfig,omitempty" type:"Struct"`
-	// The route ID. This parameter is required when you publish a route of an HTTP API. Before you deploy by using routeId, make sure that the target route is associated with a publishable domain name. If no domain name is configured when the route is created, you can call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.
+	// The route ID. This parameter is required when publishing a route for an HTTP API. Before deploying with a routeId, ensure that the target route is associated with a publishable domain name. If it was not configured when the route was created, call UpdateHttpApiRoute to add domainIds. A publishable domain name refers to the default subdomain of the environment and does not include custom dedicated domain names. If the route is associated only with dedicated domain names, you must first call UpdateHttpApiRoute to add the domainIds corresponding to the default subdomain of the environment before deployment.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type DeployHttpApiRequestRestApiConfig struct {
 	//
 	// User service API publication
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored during historical version publishing, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.
+	// Specifies whether to enable REST API route compression. If this parameter is omitted or set to false, routes are published one by one by operation. If this parameter is set to true, routes are published as a single prefix route for the API. This field is ignored when publishing a historical version, and the route mode saved in the historical version is used. If this parameter is set to true, do not specify operationDeployments because prefix route publishing supports only full publishing.
 	//
 	// example:
 	//
@@ -143,13 +143,13 @@ type DeployHttpApiRequestRestApiConfig struct {
 	//
 	// gw-cvn2u46m1hkun04oll8g
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The operation-level publish control list. This list is valid only when enableRouteCompression is omitted or set to false. If enableRouteCompression is set to true, do not specify this field.
+	// The operation-level deployment control list. This list is valid only when enableRouteCompression is omitted or set to false. Do not specify this field when enableRouteCompression is set to true.
 	OperationDeployments []*DeployHttpApiRequestRestApiConfigOperationDeployments `json:"operationDeployments,omitempty" xml:"operationDeployments,omitempty" type:"Repeated"`
 	// Deprecated
 	//
 	// The operation IDs.
 	OperationIds []*string `json:"operationIds,omitempty" xml:"operationIds,omitempty" type:"Repeated"`
-	// The historical version number. If this field is specified, the publish information is subject to the historical version information.
+	// The historical version number. If you specify this field, the publish information is subject to the historical version information.
 	//
 	// example:
 	//
@@ -249,7 +249,7 @@ func (s *DeployHttpApiRequestRestApiConfig) Validate() error {
 type DeployHttpApiRequestRestApiConfigEnvironment struct {
 	// Deprecated
 	//
-	// The API publish scenario. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.
+	// The API publish scenario. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.
 	//
 	// example:
 	//
@@ -267,7 +267,7 @@ type DeployHttpApiRequestRestApiConfigEnvironment struct {
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
 	// Deprecated
 	//
-	// The existing service configurations. Only one entry can be configured in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based or content-based. Backend configurations cannot be specified during publishing. You must preconfigure them by using UpdateHttpApi or UpdateHttpApiOperation before publishing.
+	// The existing service configurations. Only one entry is allowed in the single service scenario, while multiple entries are allowed in scenarios such as ratio-based and content-based. You cannot specify backend configurations during publishing. You must preconfigure them by calling UpdateHttpApi or UpdateHttpApiOperation before publishing.
 	//
 	// if can be null:
 	// true
@@ -344,7 +344,7 @@ type DeployHttpApiRequestRestApiConfigEnvironmentServiceConfigs struct {
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The service protocol:
+	// The protocol:
 	//
 	// - HTTP.
 	//

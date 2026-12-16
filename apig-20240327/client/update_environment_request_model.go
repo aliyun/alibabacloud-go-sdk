@@ -24,7 +24,7 @@ type UpdateEnvironmentRequest struct {
 	//
 	// Test environment
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
-	// The description of the environment. You can specify information such as the purpose of the environment and the owner.
+	// The description of the environment. You can specify information such as the purpose and owner of the environment.
 	//
 	// example:
 	//
