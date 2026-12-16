@@ -22,7 +22,7 @@ type iCreateOssUploadRequest interface {
 }
 
 type CreateOssUploadRequest struct {
-	// The **business configuration JSON**, which includes ProductionId and FolderId.
+	// **The business configuration JSON**, which includes ProductionId and FolderId.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateOssUploadRequest struct {
 	//
 	// STS
 	CredentialType *string `json:"CredentialType,omitempty" xml:"CredentialType,omitempty"`
-	// The file name extension, such as mp4, wav, or png. Do not include the dot. If this parameter is missing, `MissingParameter` is returned.
+	// The file name extension, such as mp4, wav, or png. Do not include a period. If this parameter is missing, the MissingParameter error is returned.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type CreateOssUploadRequest struct {
 	//
 	// mp4
 	FileExt *string `json:"FileExt,omitempty" xml:"FileExt,omitempty"`
-	// The file type. Valid values: `Media` (default), `StoryboardInput`, `ImageFusion`, `AIAppParams`, `Workflow`, and `CommonFile`. If an invalid value is specified, `InvalidParameter` is returned. This value is used as a path segment in the `ObjectKey` and is converted to lowercase.
+	// The file type. Valid values: Media (default), StoryboardInput, ImageFusion, AIAppParams, Workflow, and CommonFile. If an invalid value is specified, the InvalidParameter error is returned. This value is used as a path segment in the ObjectKey and is converted to lowercase.
 	//
 	// example:
 	//

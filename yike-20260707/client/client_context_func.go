@@ -333,17 +333,17 @@ func (client *Client) CreateInfiniteCanvasWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Generates OSS upload credentials for client-side direct upload without registering media assets or creating media asset records.
+// Generates Object Storage Service (OSS) upload credentials for client-side direct upload without registering media assets or creating media asset records.
 //
 // Description:
 //
 // ## Request description
 //
-// - This API operation generates a temporary OSS upload credential so that the client can directly upload files to a specified OSS bucket.
+// - This operation generates temporary OSS upload credentials to allow clients to upload files directly to a specified OSS bucket.
 //
-// - The `FileExt` parameter is required and specifies the file name extension of the file to be uploaded, such as mp4 or wav. Do not include the dot.
+// - The FileExt parameter is required. It specifies the extension of the file to upload, such as mp4 or wav. Do not include a period.
 //
-// - The `FileType` parameter is optional. The default value is `Media`. This parameter affects the path segment in the returned `ObjectKey`.
+// - The FileType parameter is optional. The default value is Media. It affects the path segment in the returned ObjectKey.
 //
 // @param request - CreateOssUploadRequest
 //
@@ -455,7 +455,7 @@ func (client *Client) CreateProjectWithContext(ctx context.Context, request *Cre
 
 // Summary:
 //
-// Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and queries.
+// Creates a storyboard and saves it to the database. A storyboard serves as a container for the entire video production workflow, storing basic information such as the type, name, resolution, aspect ratio, style, and description, along with material lists, shot lists, and status nodes for script generation and final video synthesis. Upon successful creation, a storyboard ID is returned as the unique credential for all subsequent operations, including script generation, shot generation, synthesis, and querying.
 //
 // @param request - CreateStoryboardRequest
 //
@@ -959,7 +959,7 @@ func (client *Client) GenerateYikeLoginTokenWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves an AI workflow task.
+// Retrieves an intelligent workflow task.
 //
 // @param request - GetAIAppJobRequest
 //
@@ -1443,7 +1443,7 @@ func (client *Client) GetVideoCharacterReplaceJobWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries video creative generation jobs.
+// Queries a video creative generation job.
 //
 // @param request - GetVideoCreativeGenerationJobRequest
 //
@@ -1525,6 +1525,50 @@ func (client *Client) GetVideoDetextJobWithContext(ctx context.Context, request 
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetVideoDetextJobResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a video enhancement task.
+//
+// @param request - GetVideoEnhanceJobRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetVideoEnhanceJobResponse
+func (client *Client) GetVideoEnhanceJobWithContext(ctx context.Context, request *GetVideoEnhanceJobRequest, runtime *dara.RuntimeOptions) (_result *GetVideoEnhanceJobResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetVideoEnhanceJob"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetVideoEnhanceJobResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1766,7 +1810,7 @@ func (client *Client) GetYikeJobCreditWithContext(ctx context.Context, request *
 //
 // ## Request description
 //
-// This API operation queries media content understanding jobs.
+// This API queries media content understanding jobs.
 //
 // @param request - ImportMediaRequest
 //
@@ -1992,7 +2036,7 @@ func (client *Client) ListInfiniteCanvasesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries a paginated list of media folders in a specified project.
+// Queries the media folders in a specified project. Pagination is supported.
 //
 // Description:
 //
@@ -2836,6 +2880,82 @@ func (client *Client) SubmitVideoDetextJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Submits a video enhancement task.
+//
+// @param request - SubmitVideoEnhanceJobRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitVideoEnhanceJobResponse
+func (client *Client) SubmitVideoEnhanceJobWithContext(ctx context.Context, request *SubmitVideoEnhanceJobRequest, runtime *dara.RuntimeOptions) (_result *SubmitVideoEnhanceJobResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Height) {
+		query["Height"] = request.Height
+	}
+
+	if !dara.IsNil(request.Input) {
+		query["Input"] = request.Input
+	}
+
+	if !dara.IsNil(request.JobParams) {
+		query["JobParams"] = request.JobParams
+	}
+
+	if !dara.IsNil(request.Model) {
+		query["Model"] = request.Model
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.Output) {
+		query["Output"] = request.Output
+	}
+
+	if !dara.IsNil(request.TargetShortEdge) {
+		query["TargetShortEdge"] = request.TargetShortEdge
+	}
+
+	if !dara.IsNil(request.UserData) {
+		query["UserData"] = request.UserData
+	}
+
+	if !dara.IsNil(request.Width) {
+		query["Width"] = request.Width
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitVideoEnhanceJob"),
+		Version:     dara.String("2026-07-07"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitVideoEnhanceJobResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Submits a video generation task.
 //
 // @param request - SubmitVideoGenerationJobRequest
@@ -2873,6 +2993,10 @@ func (client *Client) SubmitVideoGenerationJobWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.JobType) {
 		query["JobType"] = request.JobType
+	}
+
+	if !dara.IsNil(request.MediaProcessing) {
+		query["MediaProcessing"] = request.MediaProcessing
 	}
 
 	if !dara.IsNil(request.Model) {

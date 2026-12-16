@@ -16,7 +16,7 @@ type iCreateStoryboardResponseBody interface {
 }
 
 type CreateStoryboardResponseBody struct {
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//

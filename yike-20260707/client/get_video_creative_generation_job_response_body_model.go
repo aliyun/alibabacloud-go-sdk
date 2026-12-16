@@ -28,19 +28,19 @@ type iGetVideoCreativeGenerationJobResponseBody interface {
 }
 
 type GetVideoCreativeGenerationJobResponseBody struct {
-	// The time when the job was created. The time is displayed in UTC in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format.
+	// The job creation time in UTC (yyyy-MM-dd\"T\"HH:mm:ss\"Z\").
 	//
 	// example:
 	//
 	// 2026-02-06T18:53:34.001+08:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The error code. This field is returned only when the job status is Failed.
+	// The error code, which is returned when the job status is Failed.
 	//
 	// example:
 	//
 	// WorkflowTaskFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The time when the job was completed. The time is displayed in UTC.
+	// The job completion time in UTC.
 	//
 	// example:
 	//
@@ -52,9 +52,17 @@ type GetVideoCreativeGenerationJobResponseBody struct {
 	//
 	// ****3e761e9d11edba640c42a1b7****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The task result. This field is valid only when the node status is Succeeded. Each element represents a single-language video output.
+	// The task result, which is valid only when the node is in the Succeeded state. Each element represents a single-language produced video.
 	JobResult []*GetVideoCreativeGenerationJobResponseBodyJobResult `json:"JobResult,omitempty" xml:"JobResult,omitempty" type:"Repeated"`
-	// The job status. Valid values: Running, Succeeded, and Failed.
+	// The job status. Valid values:
+	//
+	// - Created: The job is created.
+	//
+	// - Executing: The job is running.
+	//
+	// - Finished: The job succeeded.
+	//
+	// - Failed: The job failed.
 	//
 	// example:
 	//
@@ -66,7 +74,7 @@ type GetVideoCreativeGenerationJobResponseBody struct {
 	//
 	// ****63E8B7C7-4812-46AD-0FA56029AC86****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The user-defined parameter. This value is returned as is.
+	// The user-defined parameters, which are returned as-is.
 	//
 	// example:
 	//
@@ -168,7 +176,7 @@ func (s *GetVideoCreativeGenerationJobResponseBody) Validate() error {
 }
 
 type GetVideoCreativeGenerationJobResponseBodyJobResult struct {
-	// The ID of the online editing project.
+	// The online editing project ID.
 	//
 	// example:
 	//
@@ -186,7 +194,7 @@ type GetVideoCreativeGenerationJobResponseBodyJobResult struct {
 	//
 	// CN
 	OutputLanguage *string `json:"OutputLanguage,omitempty" xml:"OutputLanguage,omitempty"`
-	// The download URL of the produced video. The URL is signed and time-sensitive.
+	// The download URL of the produced video. The URL is signed and time-limited.
 	//
 	// example:
 	//

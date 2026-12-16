@@ -20,23 +20,26 @@ type iBatchGetMediasRequest interface {
 }
 
 type BatchGetMediasRequest struct {
-	// Specifies the validity period, in seconds, for accessing file URLs that require authentication.
+	// The validity period of the authenticated file access URL, in seconds.
 	//
 	// example:
 	//
 	// 3600
 	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
+	// The business configuration as a JSON string.
+	//
 	// example:
 	//
 	// {"test":"codex"}
 	BizConfig *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
-	// The IDs of the media assets to be queried, separated by commas.
+	// The IDs of all media assets to query, separated by commas.
 	//
 	// example:
 	//
 	// ******b48fb04483915d4f2cd8******,******c48fb37407365d4f2cd8******
-	MediaIds          *string `json:"MediaIds,omitempty" xml:"MediaIds,omitempty"`
-	ReturnDynamicMeta *bool   `json:"ReturnDynamicMeta,omitempty" xml:"ReturnDynamicMeta,omitempty"`
+	MediaIds *string `json:"MediaIds,omitempty" xml:"MediaIds,omitempty"`
+	// Specifies whether to return dynamic metadata.
+	ReturnDynamicMeta *bool `json:"ReturnDynamicMeta,omitempty" xml:"ReturnDynamicMeta,omitempty"`
 }
 
 func (s BatchGetMediasRequest) String() string {

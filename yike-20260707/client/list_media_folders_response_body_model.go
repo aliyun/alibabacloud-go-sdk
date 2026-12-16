@@ -70,7 +70,7 @@ type ListMediaFoldersResponseBodyFolderList struct {
 	//
 	// example:
 	//
-	// -
+	// 2026-01-01T12:00:00
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The folder ID. The ID of the default folder is fixed to `fd_{ProductionId}_default`.
 	//
@@ -94,7 +94,7 @@ type ListMediaFoldersResponseBodyFolderList struct {
 	//
 	// example:
 	//
-	// -
+	// 2026-01-01T12:00:00
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
 	// The ID of the project to which the folder belongs.
 	//

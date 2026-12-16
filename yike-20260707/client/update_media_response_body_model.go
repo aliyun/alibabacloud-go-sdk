@@ -16,13 +16,13 @@ type iUpdateMediaResponseBody interface {
 }
 
 type UpdateMediaResponseBody struct {
-	// The ID of the ICE media asset.
+	// The ICE media asset ID.
 	//
 	// example:
 	//
 	// ****20b48fb04483915d4f2cd8ac****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iGetAIAppJobResponseBody interface {
 type GetAIAppJobResponseBody struct {
 	// The task information.
 	AIAppJob *GetAIAppJobResponseBodyAIAppJob `json:"AIAppJob,omitempty" xml:"AIAppJob,omitempty" type:"Struct"`
-	// The output artifacts.
+	// The output assets.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type GetAIAppJobResponseBodyAIAppJob struct {
 	//
 	// {\"total_token\":\"123\"}
 	Usage *string `json:"Usage,omitempty" xml:"Usage,omitempty"`
-	// The custom data.
+	// The custom information.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type GetAIAppJobResponseBodyAIAppJob struct {
 	//
 	// example:
 	//
-	// xxxxxx
+	// 6414082205852633601002
 	Version *string `json:"Version,omitempty" xml:"Version,omitempty"`
 }
 
@@ -274,19 +274,19 @@ func (s *GetAIAppJobResponseBodyAIAppJob) Validate() error {
 }
 
 type GetAIAppJobResponseBodyArtifacts struct {
-	// The artifact ID, which is the media asset ID obtained after registration.
+	// The asset ID, which is the media asset ID obtained after registration.
 	//
 	// example:
 	//
 	// xxxx77i16crgqtn96ip914bmixxxx
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The name of the artifact.
+	// The asset name.
 	//
 	// example:
 	//
 	// test_00x
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The status of the artifact.
+	// The asset status.
 	//
 	// example:
 	//
@@ -298,7 +298,7 @@ type GetAIAppJobResponseBodyArtifacts struct {
 	//
 	// image
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The URL of the artifact.
+	// The asset URL.
 	//
 	// example:
 	//

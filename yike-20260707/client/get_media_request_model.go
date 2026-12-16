@@ -20,12 +20,14 @@ type iGetMediaRequest interface {
 }
 
 type GetMediaRequest struct {
-	// Specifies the validity period, in seconds, of the file URL that requires authentication for access.
+	// Specifies the validity period, in seconds, for accessing file URLs that require authentication.
 	//
 	// example:
 	//
 	// 3600
 	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
+	// The business configuration. The value is a JSON string.
+	//
 	// example:
 	//
 	// {"UrlType":"raw"}
@@ -36,7 +38,7 @@ type GetMediaRequest struct {
 	//
 	// https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// The ID of the media asset. If this parameter is specified, the query is performed based on this ID and the system verifies whether it is a valid media asset ID.
+	// The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.
 	//
 	// example:
 	//

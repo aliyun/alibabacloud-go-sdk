@@ -20,11 +20,23 @@ type iGetStoryboardTaskStatusResponseBody interface {
 }
 
 type GetStoryboardTaskStatusResponseBody struct {
-	// The output artifacts.
+	// The output assets.
 	//
 	// example:
 	//
-	// [{\"Status\": \"failed\", \"Type\": \"video\", \"Name\": \"shot_001\"}]
+	// [
+	//
+	//   {
+	//
+	//     "Status": "failed",
+	//
+	//     "Type\"": "video",
+	//
+	//     "Name": "shot_001"
+	//
+	//   }
+	//
+	// ]
 	Artifacts []*GetStoryboardTaskStatusResponseBodyArtifacts `json:"Artifacts,omitempty" xml:"Artifacts,omitempty" type:"Repeated"`
 	// The job ID.
 	//
@@ -38,11 +50,15 @@ type GetStoryboardTaskStatusResponseBody struct {
 	//
 	// 01A11E66-8738-5FA9-825A-31033C5B394C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of tasks.
+	// The task list.
 	//
 	// example:
 	//
-	// {\"SimpleTask\": []}
+	// [{
+	//
+	//   "SimpleTask": []
+	//
+	// }]
 	Tasks []*GetStoryboardTaskStatusResponseBodyTasks `json:"Tasks,omitempty" xml:"Tasks,omitempty" type:"Repeated"`
 }
 
@@ -113,19 +129,19 @@ func (s *GetStoryboardTaskStatusResponseBody) Validate() error {
 }
 
 type GetStoryboardTaskStatusResponseBodyArtifacts struct {
-	// The artifact ID, which is the media asset ID obtained after registration.
+	// The asset ID, which is the media asset ID obtained after registration.
 	//
 	// example:
 	//
 	// xxxx77i16crgqtn96ip914bmixxxx
 	AssetId *string `json:"AssetId,omitempty" xml:"AssetId,omitempty"`
-	// The artifact name.
+	// The asset name.
 	//
 	// example:
 	//
 	// test_pre
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The artifact status.
+	// The asset status.
 	//
 	// example:
 	//
@@ -224,7 +240,7 @@ type GetStoryboardTaskStatusResponseBodyTasks struct {
 	//
 	// http://*****
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
-	// The pre-check status. A value of Success indicates that the check passed. A value of Failed indicates that the check failed.
+	// The pre-check status. Valid values: Success: The check passed. Failed: The check failed.
 	//
 	// example:
 	//

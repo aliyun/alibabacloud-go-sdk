@@ -36,6 +36,8 @@ type iUpdateMediaRequest interface {
 type UpdateMediaRequest struct {
 	// Specifies whether to update the Tags field in append mode.
 	AppendTags *bool `json:"AppendTags,omitempty" xml:"AppendTags,omitempty"`
+	// The business configuration, as a JSON string.
+	//
 	// example:
 	//
 	// {"UrlType":"raw"}
@@ -46,7 +48,7 @@ type UpdateMediaRequest struct {
 	//
 	// 1
 	CategoryId *int64 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
-	// The URL of the cover image. This parameter is valid only for video media assets.
+	// The cover image. Valid only for video media assets.
 	//
 	// example:
 	//
@@ -70,7 +72,7 @@ type UpdateMediaRequest struct {
 	//
 	// https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// The ID of the media asset.
+	// The media asset ID.
 	//
 	// example:
 	//
@@ -80,7 +82,7 @@ type UpdateMediaRequest struct {
 	//
 	// example:
 	//
-	// CapCut Animation
+	// CapCut animation
 	MediaTags *string `json:"MediaTags,omitempty" xml:"MediaTags,omitempty"`
 	// The title.
 	//
@@ -88,7 +90,7 @@ type UpdateMediaRequest struct {
 	//
 	// title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The user data. Maximum size: 1,024 bytes.
+	// The user data. Maximum size: 1024 bytes.
 	//
 	// example:
 	//

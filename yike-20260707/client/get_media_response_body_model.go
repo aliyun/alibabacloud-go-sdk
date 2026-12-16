@@ -163,7 +163,7 @@ type GetMediaResponseBodyMediaInfoFileInfoList struct {
 	AudioStreamInfoList []*GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList `json:"AudioStreamInfoList,omitempty" xml:"AudioStreamInfoList,omitempty" type:"Repeated"`
 	// The basic information of the file, including the duration and size.
 	FileBasicInfo *GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
-	// The subtitle stream information. A media asset may contain multiple subtitle streams.
+	// The subtitle stream information. A media asset may have multiple subtitle streams.
 	SubtitleStreamInfoList []*GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList `json:"SubtitleStreamInfoList,omitempty" xml:"SubtitleStreamInfoList,omitempty" type:"Repeated"`
 	// The video stream information. A media asset may contain multiple video streams.
 	VideoStreamInfoList []*GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList `json:"VideoStreamInfoList,omitempty" xml:"VideoStreamInfoList,omitempty" type:"Repeated"`
@@ -268,7 +268,7 @@ type GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList struct {
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The long name of the codec format.
+	// The long name of the codec.
 	//
 	// example:
 	//
@@ -595,7 +595,7 @@ type GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo struct {
 	//
 	// 540
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The time when the file was last modified.
+	// The time when the file was modified.
 	//
 	// example:
 	//
@@ -745,7 +745,7 @@ func (s *GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo) Validate() erro
 }
 
 type GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList struct {
-	// The long name of the codec format.
+	// The long name of the codec.
 	//
 	// example:
 	//
@@ -922,7 +922,7 @@ type GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList struct {
 	//
 	// 20
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The long name of the codec format.
+	// The long name of the codec.
 	//
 	// example:
 	//
@@ -982,7 +982,7 @@ type GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList struct {
 	//
 	// 540
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The index of the video stream.
+	// The video stream index.
 	//
 	// example:
 	//
@@ -1303,7 +1303,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// Sample category
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
-	// The cover URL, which includes an authenticated access address.
+	// The cover URL. This is a URL with an authenticated access address.
 	//
 	// example:
 	//
@@ -1327,7 +1327,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// 1586676
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The publicly accessible HTTP URL. This corresponds to the request parameter value of the media asset registration API.
+	// The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.
 	//
 	// example:
 	//
@@ -1351,7 +1351,7 @@ type GetMediaResponseBodyMediaInfoMediaBasicInfo struct {
 	//
 	// image
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was last modified.
+	// The time when the media asset was modified.
 	//
 	// example:
 	//
@@ -1628,7 +1628,7 @@ type GetMediaResponseBodyMediaInfoMediaDynamicInfoDynamicMetaData struct {
 	//
 	// 4614131
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The type. This field is currently unused.
+	// The type. This parameter is currently unavailable.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iSubmitVideoCreativeGenerationJobResponseBody interface {
 }
 
 type SubmitVideoCreativeGenerationJobResponseBody struct {
-	// The error code. This parameter is returned when the job is in the Failed state.
+	// The error code. Returned when the job is in the Failed state.
 	//
 	// example:
 	//

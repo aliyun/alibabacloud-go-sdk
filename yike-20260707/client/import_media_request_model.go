@@ -44,9 +44,11 @@ type iImportMediaRequest interface {
 }
 
 type ImportMediaRequest struct {
+	// The archive location of the media asset, in JSON format. You can specify ProductionId (project ID) and FolderId (folder ID). If you do not specify this parameter, the media asset is archived in the default project and default folder.
+	//
 	// example:
 	//
-	// {"UrlType":"raw"}
+	// {"ProductionId":"pd_158518******8001"}
 	BizConfig *string `json:"BizConfig,omitempty" xml:"BizConfig,omitempty"`
 	// The category ID.
 	//
@@ -78,7 +80,7 @@ type ImportMediaRequest struct {
 	//
 	// urn:cruise:mock-saml-idp
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The media asset source. Set this parameter to url.
+	// The source of the media asset. Set this parameter to url.
 	//
 	// example:
 	//
@@ -126,12 +128,17 @@ type ImportMediaRequest struct {
 	//
 	// title
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The user data. Maximum size: 1024 bytes.
+	// The user data. The maximum size is 1,024 bytes.
 	//
 	// example:
 	//
 	// {}
-	UserData        *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
+	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
+	// The properties of the media asset, in JSON format. Required properties that are not specified are populated with default values.
+	//
+	// example:
+	//
+	// {"MainUserId":"158518******8001","MediaAssetType":"HistoricalUpload"}
 	YikeAssetConfig *string `json:"YikeAssetConfig,omitempty" xml:"YikeAssetConfig,omitempty"`
 }
 

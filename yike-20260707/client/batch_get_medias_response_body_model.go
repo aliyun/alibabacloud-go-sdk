@@ -22,7 +22,7 @@ type BatchGetMediasResponseBody struct {
 	IgnoredList []*string `json:"IgnoredList,omitempty" xml:"IgnoredList,omitempty" type:"Repeated"`
 	// The collection of media assets that meet the requirements.
 	MediaInfos []*BatchGetMediasResponseBodyMediaInfos `json:"MediaInfos,omitempty" xml:"MediaInfos,omitempty" type:"Repeated"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -79,9 +79,9 @@ func (s *BatchGetMediasResponseBody) Validate() error {
 }
 
 type BatchGetMediasResponseBodyMediaInfos struct {
-	// FileInfos
+	// The list of file information.
 	FileInfoList []*BatchGetMediasResponseBodyMediaInfosFileInfoList `json:"FileInfoList,omitempty" xml:"FileInfoList,omitempty" type:"Repeated"`
-	// BasicInfo
+	// The basic information about the media asset.
 	MediaBasicInfo *BatchGetMediasResponseBodyMediaInfosMediaBasicInfo `json:"MediaBasicInfo,omitempty" xml:"MediaBasicInfo,omitempty" type:"Struct"`
 	// The dynamic data of the entity.
 	MediaDynamicInfo *BatchGetMediasResponseBodyMediaInfosMediaDynamicInfo `json:"MediaDynamicInfo,omitempty" xml:"MediaDynamicInfo,omitempty" type:"Struct"`
@@ -178,7 +178,7 @@ func (s *BatchGetMediasResponseBodyMediaInfos) Validate() error {
 type BatchGetMediasResponseBodyMediaInfosFileInfoList struct {
 	// The audio stream information. A media asset may contain multiple audio streams.
 	AudioStreamInfoList []*BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList `json:"AudioStreamInfoList,omitempty" xml:"AudioStreamInfoList,omitempty" type:"Repeated"`
-	// The basic file information, including the duration and size.
+	// The basic information about the file, including the duration and size.
 	FileBasicInfo *BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo `json:"FileBasicInfo,omitempty" xml:"FileBasicInfo,omitempty" type:"Struct"`
 	// The subtitle stream information. A media asset may contain multiple subtitle streams.
 	SubtitleStreamInfoList []*BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList `json:"SubtitleStreamInfoList,omitempty" xml:"SubtitleStreamInfoList,omitempty" type:"Repeated"`
@@ -267,7 +267,7 @@ func (s *BatchGetMediasResponseBodyMediaInfosFileInfoList) Validate() error {
 }
 
 type BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList struct {
-	// The bitrate of the file.
+	// The bitrate.
 	//
 	// example:
 	//
@@ -277,19 +277,19 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList struct 
 	//
 	// example:
 	//
-	// -
+	// stereo
 	ChannelLayout *string `json:"ChannelLayout,omitempty" xml:"ChannelLayout,omitempty"`
-	// The number of audio channels.
+	// The number of channels.
 	//
 	// example:
 	//
-	// https://oapi.dingtalk.com/robot/send?access_token=fe58c6512a1c59524c199577c833abee23f9a16bc549815ca157c46d28fe6ffa
+	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
 	// The long name of the codec.
 	//
 	// example:
 	//
-	// xx
+	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
 	// The short name of the codec.
 	//
@@ -301,21 +301,21 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList struct 
 	//
 	// example:
 	//
-	// xx
+	// 0x6134706d
 	CodecTag *string `json:"CodecTag,omitempty" xml:"CodecTag,omitempty"`
 	// The tag string of the codec.
 	//
 	// example:
 	//
-	// xx
+	// mp4a
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
 	// The time base of the codec.
 	//
 	// example:
 	//
-	// xx
+	// 1/48000
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration of the file.
+	// The duration.
 	//
 	// example:
 	//
@@ -349,15 +349,15 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList struct 
 	//
 	// example:
 	//
-	// {\"ApiKey\":\"c0358c6e51c1013b446fdeb21a3a5d1c\",\"AppId\":\"5b347bfb\",\"ApiSecret\":\"a9872e2342952e248727798f642936b6\"}
+	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The sample format of the audio stream.
+	// The sample format.
 	//
 	// example:
 	//
-	// xx
+	// fltp
 	SampleFmt *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
-	// The sample rate of the audio stream.
+	// The sample rate.
 	//
 	// example:
 	//
@@ -373,7 +373,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList struct 
 	//
 	// example:
 	//
-	// -
+	// 1/48000
 	Timebase *string `json:"Timebase,omitempty" xml:"Timebase,omitempty"`
 }
 
@@ -552,13 +552,13 @@ func (s *BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList) Va
 }
 
 type BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo struct {
-	// The bitrate of the file.
+	// The bitrate.
 	//
 	// example:
 	//
 	// 30
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The duration of the file.
+	// The duration.
 	//
 	// example:
 	//
@@ -570,7 +570,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo struct {
 	//
 	// example.mp4
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The size of the file in bytes.
+	// The size of the file, in bytes.
 	//
 	// example:
 	//
@@ -594,13 +594,13 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo struct {
 	//
 	// http://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4?Expires=<ExpireTime>&OSSAccessKeyId=<OSSAccessKeyId>&Signature=<Signature>&security-token=<SecurityToken>
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// The container format of the file.
+	// The container format.
 	//
 	// example:
 	//
 	// jpg
 	FormatName *string `json:"FormatName,omitempty" xml:"FormatName,omitempty"`
-	// The height of the video.
+	// The height.
 	//
 	// example:
 	//
@@ -612,7 +612,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo struct {
 	//
 	// cn-shanghai
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The width of the video.
+	// The width.
 	//
 	// example:
 	//
@@ -736,7 +736,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList stru
 	//
 	// example:
 	//
-	// xx
+	// MOV text
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
 	// The short name of the codec.
 	//
@@ -748,21 +748,21 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList stru
 	//
 	// example:
 	//
-	// xx
+	// 0x67337874
 	CodecTag *string `json:"CodecTag,omitempty" xml:"CodecTag,omitempty"`
 	// The tag string of the codec.
 	//
 	// example:
 	//
-	// xx
+	// tx3g
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
 	// The time base of the codec.
 	//
 	// example:
 	//
-	// xx
+	// 0/1
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
-	// The duration of the file.
+	// The duration.
 	//
 	// example:
 	//
@@ -790,7 +790,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoList stru
 	//
 	// example:
 	//
-	// xx
+	// 1/1000000
 	Timebase *string `json:"Timebase,omitempty" xml:"Timebase,omitempty"`
 }
 
@@ -901,9 +901,9 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList struct 
 	//
 	// example:
 	//
-	// xx
+	// 10.0
 	AvgFPS *string `json:"AvgFPS,omitempty" xml:"AvgFPS,omitempty"`
-	// The bitrate of the file.
+	// The bitrate.
 	//
 	// example:
 	//
@@ -913,7 +913,7 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList struct 
 	//
 	// example:
 	//
-	// xx
+	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
 	// The short name of the codec.
 	//
@@ -925,27 +925,27 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList struct 
 	//
 	// example:
 	//
-	// xx
+	// 0x31637661
 	CodecTag *string `json:"CodecTag,omitempty" xml:"CodecTag,omitempty"`
 	// The tag string of the codec.
 	//
 	// example:
 	//
-	// xx
+	// avc1
 	CodecTagString *string `json:"CodecTagString,omitempty" xml:"CodecTagString,omitempty"`
 	// The time base of the codec.
 	//
 	// example:
 	//
-	// xx
+	// 1/20
 	CodecTimeBase *string `json:"CodecTimeBase,omitempty" xml:"CodecTimeBase,omitempty"`
 	// The display aspect ratio.
 	//
 	// example:
 	//
-	// xx
+	// 1:1
 	Dar *string `json:"Dar,omitempty" xml:"Dar,omitempty"`
-	// The duration of the file.
+	// The duration.
 	//
 	// example:
 	//
@@ -955,21 +955,21 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList struct 
 	//
 	// example:
 	//
-	// xx
+	// 10.0
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
 	// Indicates whether the video stream contains B-frames.
 	//
 	// example:
 	//
-	// xx
+	// 2
 	HasBFrames *string `json:"HasBFrames,omitempty" xml:"HasBFrames,omitempty"`
-	// The height of the video.
+	// The height.
 	//
 	// example:
 	//
 	// 0
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The video stream index.
+	// The index of the video stream.
 	//
 	// example:
 	//
@@ -991,37 +991,37 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList struct 
 	//
 	// example:
 	//
-	// xx
+	// 5184
 	NbFrames *string `json:"Nb_frames,omitempty" xml:"Nb_frames,omitempty"`
 	// The total number of frames.
 	//
 	// example:
 	//
-	// xx
+	// 10
 	NumFrames *string `json:"NumFrames,omitempty" xml:"NumFrames,omitempty"`
 	// The pixel format.
 	//
 	// example:
 	//
-	// xx
+	// yuv420p
 	PixFmt *string `json:"PixFmt,omitempty" xml:"PixFmt,omitempty"`
 	// The profile of the codec.
 	//
 	// example:
 	//
-	// {\"ApiKey\":\"c0358c6e51c1013b446fdeb21a3a5d1c\",\"AppId\":\"5b347bfb\",\"ApiSecret\":\"a9872e2342952e248727798f642936b6\"}
+	// High
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
 	// The rotation.
 	//
 	// example:
 	//
-	// xx
+	// 270
 	Rotate *string `json:"Rotate,omitempty" xml:"Rotate,omitempty"`
 	// The sample aspect ratio.
 	//
 	// example:
 	//
-	// xx
+	// 1:1
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
 	// The start time.
 	//
@@ -1033,9 +1033,9 @@ type BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList struct 
 	//
 	// example:
 	//
-	// xx
+	// 1/10240
 	Timebase *string `json:"Timebase,omitempty" xml:"Timebase,omitempty"`
-	// The width of the video.
+	// The width.
 	//
 	// example:
 	//
@@ -1272,10 +1272,17 @@ func (s *BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList) Va
 }
 
 type BatchGetMediasResponseBodyMediaInfosMediaBasicInfo struct {
+	// The ID of the category.
+	//
 	// example:
 	//
 	// 814
-	CategoryId   *int64  `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
+	CategoryId *int64 `json:"CategoryId,omitempty" xml:"CategoryId,omitempty"`
+	// The name of the category.
+	//
+	// example:
+	//
+	// scenery
 	CategoryName *string `json:"CategoryName,omitempty" xml:"CategoryName,omitempty"`
 	// The URL of the cover image.
 	//
@@ -1289,7 +1296,7 @@ type BatchGetMediasResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// 2020-12-26T04:11:08Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the media asset.
+	// The description.
 	//
 	// example:
 	//
@@ -1301,13 +1308,13 @@ type BatchGetMediasResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
 	InputURL *string `json:"InputURL,omitempty" xml:"InputURL,omitempty"`
-	// MediaId
+	// The ID of the media asset.
 	//
 	// example:
 	//
 	// *****64623a94eca8516569c8f*****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The tags of the media asset.
+	// The tags.
 	//
 	// example:
 	//
@@ -1319,25 +1326,25 @@ type BatchGetMediasResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// video
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// The time when the media asset was last modified.
+	// The time when the media asset was modified.
 	//
 	// example:
 	//
 	// 2021-01-08T16:52:04Z
 	ModifiedTime *string `json:"ModifiedTime,omitempty" xml:"ModifiedTime,omitempty"`
-	// The snapshots of the media asset.
+	// The snapshots.
 	//
 	// example:
 	//
 	// []
 	Snapshots *string `json:"Snapshots,omitempty" xml:"Snapshots,omitempty"`
-	// The source of the media asset.
+	// The source.
 	//
 	// example:
 	//
 	// oss
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The sprite images of the media asset.
+	// The sprite images.
 	//
 	// example:
 	//
@@ -1349,7 +1356,7 @@ type BatchGetMediasResponseBodyMediaInfosMediaBasicInfo struct {
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The title of the media asset.
+	// The title.
 	//
 	// example:
 	//
