@@ -24,26 +24,38 @@ type iOAuth2TokenEndpointResponseBody interface {
 }
 
 type OAuth2TokenEndpointResponseBody struct {
+	// The token issued by Tmall Genie to your application.
+	//
 	// example:
 	//
 	// UJMiksSwuMJvwXrJLULMykSw6qZ6VqaxOkN4qd5cW1Q4HhsLxvUR5xVOIv1WB3br5LoP20lPa8xiYLSMbt8JqHACXdSdw7fNkhRTIHnadxWW5jfDg7BELUB0FcFfPiv0
 	AccessToken *string `json:"AccessToken,omitempty" xml:"AccessToken,omitempty"`
+	// The remaining lifecycle of the access token, in seconds.
+	//
 	// example:
 	//
 	// 604799
 	ExpiresIn *int64 `json:"ExpiresIn,omitempty" xml:"ExpiresIn,omitempty"`
+	// A token that can be used to obtain a new access token.
+	//
 	// example:
 	//
 	// zsEcmaUeb8-NZW4IIUDD7qdgBNflrj6fH8BXJYbW9iXihZTgvbcr1_utC9p5HJLn_lXVwhfivBTgUQZBCGvGl5lxqaxFhmFtt-OrBduFQKL9x8p2lpEMKlxuKHZZZJ3A
 	RefreshToken *string `json:"RefreshToken,omitempty" xml:"RefreshToken,omitempty"`
+	// Request ID.
+	//
 	// example:
 	//
 	// 4070039E-5822-1F32-9295-1D2883E48BA5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The permission scope granted by the access_token, represented as a space-separated list of case-sensitive strings.
+	//
 	// example:
 	//
 	// aligenie:user:basic:read aligenie:iot:scene:read
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
+	// The type of the returned token. Currently, the value of this field is always set to Bearer.
+	//
 	// example:
 	//
 	// Bearer

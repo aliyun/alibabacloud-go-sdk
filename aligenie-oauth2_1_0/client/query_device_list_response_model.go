@@ -59,5 +59,10 @@ func (s *QueryDeviceListResponse) SetBody(v *QueryDeviceListResponseBody) *Query
 }
 
 func (s *QueryDeviceListResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

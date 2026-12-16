@@ -22,23 +22,32 @@ type iGetUserBasicInfoResponseBody interface {
 }
 
 type GetUserBasicInfoResponseBody struct {
+	// Profile picture URL
+	//
 	// example:
 	//
 	// https://xxxxxx
 	AvatarUrl *string `json:"AvatarUrl,omitempty" xml:"AvatarUrl,omitempty"`
+	// User nickname
+	//
 	// example:
 	//
 	// xxxxxx
 	Nickname *string `json:"Nickname,omitempty" xml:"Nickname,omitempty"`
+	// User open ID
+	//
 	// example:
 	//
 	// 3hPPBd9YuhfJQCzZ/07AAWdoO3K8zCb/KAqW96zPHXPiFkzjB/JfcWuuFHQQDaGZ4wVbNMV6wYuj075p/rhVLg==
 	OpenId *string `json:"OpenId,omitempty" xml:"OpenId,omitempty"`
+	// Request ID
+	//
 	// example:
 	//
 	// 4070039E-5822-1F32-9295-1D2883E48BA5
-	RequestId *string                                 `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	UnionIds  []*GetUserBasicInfoResponseBodyUnionIds `json:"UnionIds,omitempty" xml:"UnionIds,omitempty" type:"Repeated"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// List of user union IDs
+	UnionIds []*GetUserBasicInfoResponseBodyUnionIds `json:"UnionIds,omitempty" xml:"UnionIds,omitempty" type:"Repeated"`
 }
 
 func (s GetUserBasicInfoResponseBody) String() string {
@@ -95,12 +104,23 @@ func (s *GetUserBasicInfoResponseBody) SetUnionIds(v []*GetUserBasicInfoResponse
 }
 
 func (s *GetUserBasicInfoResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.UnionIds != nil {
+		for _, item := range s.UnionIds {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type GetUserBasicInfoResponseBodyUnionIds struct {
+	// Organization ID
 	OrganizationId *string `json:"OrganizationId,omitempty" xml:"OrganizationId,omitempty"`
-	UnionId        *string `json:"UnionId,omitempty" xml:"UnionId,omitempty"`
+	// union ID
+	UnionId *string `json:"UnionId,omitempty" xml:"UnionId,omitempty"`
 }
 
 func (s GetUserBasicInfoResponseBodyUnionIds) String() string {

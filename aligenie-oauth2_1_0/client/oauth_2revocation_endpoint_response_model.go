@@ -59,5 +59,10 @@ func (s *OAuth2RevocationEndpointResponse) SetBody(v *OAuth2RevocationEndpointRe
 }
 
 func (s *OAuth2RevocationEndpointResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

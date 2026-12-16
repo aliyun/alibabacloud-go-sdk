@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -10,6 +11,7 @@ import (
 type Client struct {
 	openapi.Client
 	DisableSDKError *bool
+	EnableValidate  *bool
 }
 
 func NewClient(config *openapiutil.Config) (*Client, error) {
@@ -23,7 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("")
+	client.ProductId = dara.String("AliGenie")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("regional")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -57,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// 创建播放列表
+// # Create a playlist
 //
 // @param tmpReq - CreatePlayingListRequest
 //
@@ -67,9 +76,11 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 //
 // @return CreatePlayingListResponse
 func (client *Client) CreatePlayingListWithOptions(tmpReq *CreatePlayingListRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreatePlayingListResponse, _err error) {
-	_err = tmpReq.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	request := &CreatePlayingListShrinkRequest{}
 	openapiutil.Convert(tmpReq, request)
@@ -118,7 +129,7 @@ func (client *Client) CreatePlayingListWithOptions(tmpReq *CreatePlayingListRequ
 
 // Summary:
 //
-// 创建播放列表
+// # Create a playlist
 //
 // @param request - CreatePlayingListRequest
 //
@@ -137,7 +148,7 @@ func (client *Client) CreatePlayingList(request *CreatePlayingListRequest) (_res
 
 // Summary:
 //
-// 执行场景
+// # Execute scenario
 //
 // @param request - ExecuteSceneRequest
 //
@@ -147,9 +158,11 @@ func (client *Client) CreatePlayingList(request *CreatePlayingListRequest) (_res
 //
 // @return ExecuteSceneResponse
 func (client *Client) ExecuteSceneWithOptions(request *ExecuteSceneRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ExecuteSceneResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.SceneId) {
@@ -182,7 +195,7 @@ func (client *Client) ExecuteSceneWithOptions(request *ExecuteSceneRequest, head
 
 // Summary:
 //
-// 执行场景
+// # Execute scenario
 //
 // @param request - ExecuteSceneRequest
 //
@@ -201,7 +214,7 @@ func (client *Client) ExecuteScene(request *ExecuteSceneRequest) (_result *Execu
 
 // Summary:
 //
-// 执行场景（全屋）
+// Execute a scenario configured by the User in the Whole House App that includes third-party devices.
 //
 // @param request - ExecuteSmartHomeSceneRequest
 //
@@ -211,9 +224,11 @@ func (client *Client) ExecuteScene(request *ExecuteSceneRequest) (_result *Execu
 //
 // @return ExecuteSmartHomeSceneResponse
 func (client *Client) ExecuteSmartHomeSceneWithOptions(request *ExecuteSmartHomeSceneRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ExecuteSmartHomeSceneResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.FamilyId) {
@@ -250,7 +265,7 @@ func (client *Client) ExecuteSmartHomeSceneWithOptions(request *ExecuteSmartHome
 
 // Summary:
 //
-// 执行场景（全屋）
+// Execute a scenario configured by the User in the Whole House App that includes third-party devices.
 //
 // @param request - ExecuteSmartHomeSceneRequest
 //
@@ -269,14 +284,22 @@ func (client *Client) ExecuteSmartHomeScene(request *ExecuteSmartHomeSceneReques
 
 // Summary:
 //
-// 获取场景列表
+// # Retrieve the scenario list
+//
+// @param request - GetSceneListRequest
 //
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSceneListResponse
-func (client *Client) GetSceneListWithOptions(headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSceneListResponse, _err error) {
+func (client *Client) GetSceneListWithOptions(request *GetSceneListRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSceneListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 	}
@@ -302,14 +325,16 @@ func (client *Client) GetSceneListWithOptions(headers map[string]*string, runtim
 
 // Summary:
 //
-// 获取场景列表
+// # Retrieve the scenario list
+//
+// @param request - GetSceneListRequest
 //
 // @return GetSceneListResponse
-func (client *Client) GetSceneList() (_result *GetSceneListResponse, _err error) {
+func (client *Client) GetSceneList(request *GetSceneListRequest) (_result *GetSceneListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &GetSceneListResponse{}
-	_body, _err := client.GetSceneListWithOptions(headers, runtime)
+	_body, _err := client.GetSceneListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -319,14 +344,22 @@ func (client *Client) GetSceneList() (_result *GetSceneListResponse, _err error)
 
 // Summary:
 //
-// 获取场景列表（全屋）
+// Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
+//
+// @param request - GetSmartHomeSceneListRequest
 //
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetSmartHomeSceneListResponse
-func (client *Client) GetSmartHomeSceneListWithOptions(headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSmartHomeSceneListResponse, _err error) {
+func (client *Client) GetSmartHomeSceneListWithOptions(request *GetSmartHomeSceneListRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSmartHomeSceneListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 	}
@@ -352,14 +385,16 @@ func (client *Client) GetSmartHomeSceneListWithOptions(headers map[string]*strin
 
 // Summary:
 //
-// 获取场景列表（全屋）
+// Obtain the User-configured scenario control List in the Whole House App that includes third-party devices.
+//
+// @param request - GetSmartHomeSceneListRequest
 //
 // @return GetSmartHomeSceneListResponse
-func (client *Client) GetSmartHomeSceneList() (_result *GetSmartHomeSceneListResponse, _err error) {
+func (client *Client) GetSmartHomeSceneList(request *GetSmartHomeSceneListRequest) (_result *GetSmartHomeSceneListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &GetSmartHomeSceneListResponse{}
-	_body, _err := client.GetSmartHomeSceneListWithOptions(headers, runtime)
+	_body, _err := client.GetSmartHomeSceneListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -369,14 +404,22 @@ func (client *Client) GetSmartHomeSceneList() (_result *GetSmartHomeSceneListRes
 
 // Summary:
 //
-// 获取
+// # Obtain basic user information
+//
+// @param request - GetUserBasicInfoRequest
 //
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetUserBasicInfoResponse
-func (client *Client) GetUserBasicInfoWithOptions(headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetUserBasicInfoResponse, _err error) {
+func (client *Client) GetUserBasicInfoWithOptions(request *GetUserBasicInfoRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetUserBasicInfoResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 	}
@@ -402,14 +445,16 @@ func (client *Client) GetUserBasicInfoWithOptions(headers map[string]*string, ru
 
 // Summary:
 //
-// 获取
+// # Obtain basic user information
+//
+// @param request - GetUserBasicInfoRequest
 //
 // @return GetUserBasicInfoResponse
-func (client *Client) GetUserBasicInfo() (_result *GetUserBasicInfoResponse, _err error) {
+func (client *Client) GetUserBasicInfo(request *GetUserBasicInfoRequest) (_result *GetUserBasicInfoResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &GetUserBasicInfoResponse{}
-	_body, _err := client.GetUserBasicInfoWithOptions(headers, runtime)
+	_body, _err := client.GetUserBasicInfoWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -419,14 +464,22 @@ func (client *Client) GetUserBasicInfo() (_result *GetUserBasicInfoResponse, _er
 
 // Summary:
 //
-// 获取天猫精灵用户绑定的手机号
+// # Retrieve the phone number attached to a Tmall Genie user
+//
+// @param request - GetUserPhoneRequest
 //
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return GetUserPhoneResponse
-func (client *Client) GetUserPhoneWithOptions(headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetUserPhoneResponse, _err error) {
+func (client *Client) GetUserPhoneWithOptions(request *GetUserPhoneRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetUserPhoneResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 	}
@@ -452,14 +505,16 @@ func (client *Client) GetUserPhoneWithOptions(headers map[string]*string, runtim
 
 // Summary:
 //
-// 获取天猫精灵用户绑定的手机号
+// # Retrieve the phone number attached to a Tmall Genie user
+//
+// @param request - GetUserPhoneRequest
 //
 // @return GetUserPhoneResponse
-func (client *Client) GetUserPhone() (_result *GetUserPhoneResponse, _err error) {
+func (client *Client) GetUserPhone(request *GetUserPhoneRequest) (_result *GetUserPhoneResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &GetUserPhoneResponse{}
-	_body, _err := client.GetUserPhoneWithOptions(headers, runtime)
+	_body, _err := client.GetUserPhoneWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -469,7 +524,7 @@ func (client *Client) GetUserPhone() (_result *GetUserPhoneResponse, _err error)
 
 // Summary:
 //
-// # OAuth2令牌撤销端点
+// # OAuth 2.0 token revocation endpoint
 //
 // @param request - OAuth2RevocationEndpointRequest
 //
@@ -479,9 +534,11 @@ func (client *Client) GetUserPhone() (_result *GetUserPhoneResponse, _err error)
 //
 // @return OAuth2RevocationEndpointResponse
 func (client *Client) OAuth2RevocationEndpointWithOptions(request *OAuth2RevocationEndpointRequest, headers *OAuth2RevocationEndpointHeaders, runtime *dara.RuntimeOptions) (_result *OAuth2RevocationEndpointResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Token) {
@@ -531,7 +588,7 @@ func (client *Client) OAuth2RevocationEndpointWithOptions(request *OAuth2Revocat
 
 // Summary:
 //
-// # OAuth2令牌撤销端点
+// # OAuth 2.0 token revocation endpoint
 //
 // @param request - OAuth2RevocationEndpointRequest
 //
@@ -550,7 +607,11 @@ func (client *Client) OAuth2RevocationEndpoint(request *OAuth2RevocationEndpoint
 
 // Summary:
 //
-// # OAuth2令牌端点
+// The OAuth2 token endpoint currently supports the following two operations:
+//
+// 1. Obtain an access_token by using an authorization code.
+//
+// 2. Refresh an access_token by using a refresh token.
 //
 // @param request - OAuth2TokenEndpointRequest
 //
@@ -560,9 +621,11 @@ func (client *Client) OAuth2RevocationEndpoint(request *OAuth2RevocationEndpoint
 //
 // @return OAuth2TokenEndpointResponse
 func (client *Client) OAuth2TokenEndpointWithOptions(request *OAuth2TokenEndpointRequest, headers *OAuth2TokenEndpointHeaders, runtime *dara.RuntimeOptions) (_result *OAuth2TokenEndpointResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Code) {
@@ -620,7 +683,11 @@ func (client *Client) OAuth2TokenEndpointWithOptions(request *OAuth2TokenEndpoin
 
 // Summary:
 //
-// # OAuth2令牌端点
+// The OAuth2 token endpoint currently supports the following two operations:
+//
+// 1. Obtain an access_token by using an authorization code.
+//
+// 2. Refresh an access_token by using a refresh token.
 //
 // @param request - OAuth2TokenEndpointRequest
 //
@@ -639,7 +706,7 @@ func (client *Client) OAuth2TokenEndpoint(request *OAuth2TokenEndpointRequest) (
 
 // Summary:
 //
-// 推送设备通知
+// # Push device notifications
 //
 // @param tmpReq - PushDeviceNotificationRequest
 //
@@ -649,9 +716,11 @@ func (client *Client) OAuth2TokenEndpoint(request *OAuth2TokenEndpointRequest) (
 //
 // @return PushDeviceNotificationResponse
 func (client *Client) PushDeviceNotificationWithOptions(tmpReq *PushDeviceNotificationRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *PushDeviceNotificationResponse, _err error) {
-	_err = tmpReq.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	request := &PushDeviceNotificationShrinkRequest{}
 	openapiutil.Convert(tmpReq, request)
@@ -698,7 +767,7 @@ func (client *Client) PushDeviceNotificationWithOptions(tmpReq *PushDeviceNotifi
 
 // Summary:
 //
-// 推送设备通知
+// # Push device notifications
 //
 // @param request - PushDeviceNotificationRequest
 //
@@ -717,14 +786,22 @@ func (client *Client) PushDeviceNotification(request *PushDeviceNotificationRequ
 
 // Summary:
 //
-// 查询设备列表
+// Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
+//
+// @param request - QueryDeviceListRequest
 //
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryDeviceListResponse
-func (client *Client) QueryDeviceListWithOptions(headers map[string]*string, runtime *dara.RuntimeOptions) (_result *QueryDeviceListResponse, _err error) {
+func (client *Client) QueryDeviceListWithOptions(request *QueryDeviceListRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *QueryDeviceListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
 	req := &openapiutil.OpenApiRequest{
 		Headers: headers,
 	}
@@ -750,14 +827,16 @@ func (client *Client) QueryDeviceListWithOptions(headers map[string]*string, run
 
 // Summary:
 //
-// 查询设备列表
+// Provides third-party clients with a query for the list of devices that the user has authorized (the third party must have previously requested authorization for the PK list).
+//
+// @param request - QueryDeviceListRequest
 //
 // @return QueryDeviceListResponse
-func (client *Client) QueryDeviceList() (_result *QueryDeviceListResponse, _err error) {
+func (client *Client) QueryDeviceList(request *QueryDeviceListRequest) (_result *QueryDeviceListResponse, _err error) {
 	runtime := &dara.RuntimeOptions{}
 	headers := make(map[string]*string)
 	_result = &QueryDeviceListResponse{}
-	_body, _err := client.QueryDeviceListWithOptions(headers, runtime)
+	_body, _err := client.QueryDeviceListWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

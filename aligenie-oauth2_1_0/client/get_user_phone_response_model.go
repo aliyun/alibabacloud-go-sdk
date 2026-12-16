@@ -59,5 +59,10 @@ func (s *GetUserPhoneResponse) SetBody(v *GetUserPhoneResponseBody) *GetUserPhon
 }
 
 func (s *GetUserPhoneResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

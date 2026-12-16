@@ -16,7 +16,10 @@ type iGetSmartHomeSceneListResponseBody interface {
 }
 
 type GetSmartHomeSceneListResponseBody struct {
+	// Family-dimension scenario List
 	FamilySceneList []*GetSmartHomeSceneListResponseBodyFamilySceneList `json:"FamilySceneList,omitempty" xml:"FamilySceneList,omitempty" type:"Repeated"`
+	// Request ID
+	//
 	// example:
 	//
 	// 435CF567-12DC-5761-AFA8-650774502E2D
@@ -50,16 +53,33 @@ func (s *GetSmartHomeSceneListResponseBody) SetRequestId(v string) *GetSmartHome
 }
 
 func (s *GetSmartHomeSceneListResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.FamilySceneList != nil {
+		for _, item := range s.FamilySceneList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type GetSmartHomeSceneListResponseBodyFamilySceneList struct {
+	// Family ID
+	//
 	// example:
 	//
 	// 2iS1AH5eo8qrw1PYBL/Ulq==
-	FamilyId   *string                                                      `json:"familyId,omitempty" xml:"familyId,omitempty"`
-	FamilyName *string                                                      `json:"familyName,omitempty" xml:"familyName,omitempty"`
-	SceneList  []*GetSmartHomeSceneListResponseBodyFamilySceneListSceneList `json:"sceneList,omitempty" xml:"sceneList,omitempty" type:"Repeated"`
+	FamilyId *string `json:"familyId,omitempty" xml:"familyId,omitempty"`
+	// Family Name
+	//
+	// example:
+	//
+	// 我的家
+	FamilyName *string `json:"familyName,omitempty" xml:"familyName,omitempty"`
+	// Scenario List
+	SceneList []*GetSmartHomeSceneListResponseBodyFamilySceneListSceneList `json:"sceneList,omitempty" xml:"sceneList,omitempty" type:"Repeated"`
 }
 
 func (s GetSmartHomeSceneListResponseBodyFamilySceneList) String() string {
@@ -98,14 +118,30 @@ func (s *GetSmartHomeSceneListResponseBodyFamilySceneList) SetSceneList(v []*Get
 }
 
 func (s *GetSmartHomeSceneListResponseBodyFamilySceneList) Validate() error {
-	return dara.Validate(s)
+	if s.SceneList != nil {
+		for _, item := range s.SceneList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type GetSmartHomeSceneListResponseBodyFamilySceneListSceneList struct {
+	// Scenario ID
+	//
 	// example:
 	//
 	// 6813AH5586qrw1P5ln/123==
-	SceneId   *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
+	SceneId *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
+	// Scenario Name
+	//
+	// example:
+	//
+	// 温馨模式
 	SceneName *string `json:"SceneName,omitempty" xml:"SceneName,omitempty"`
 }
 

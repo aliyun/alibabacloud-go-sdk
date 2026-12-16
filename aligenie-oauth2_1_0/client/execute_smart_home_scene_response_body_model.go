@@ -14,6 +14,8 @@ type iExecuteSmartHomeSceneResponseBody interface {
 }
 
 type ExecuteSmartHomeSceneResponseBody struct {
+  // Request ID
+  // 
   // example:
   // 
   // 435CF567-12DC-5761-AFA8-650774502E2D

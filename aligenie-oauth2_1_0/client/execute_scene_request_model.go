@@ -14,6 +14,8 @@ type iExecuteSceneRequest interface {
 }
 
 type ExecuteSceneRequest struct {
+  // Scenario ID
+  // 
   // example:
   // 
   // a84a55aa410e460a9ac753570c76fecc

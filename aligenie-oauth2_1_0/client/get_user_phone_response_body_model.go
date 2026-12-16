@@ -16,6 +16,8 @@ type iGetUserPhoneResponseBody interface {
 }
 
 type GetUserPhoneResponseBody struct {
+	// Phone number attached to the Tmall Genie user
+	//
 	// example:
 	//
 	// 18612345678

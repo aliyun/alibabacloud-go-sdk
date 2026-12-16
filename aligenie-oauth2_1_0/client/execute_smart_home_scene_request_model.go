@@ -16,12 +16,16 @@ type iExecuteSmartHomeSceneRequest interface {
 }
 
 type ExecuteSmartHomeSceneRequest struct {
+  // Family ID
+  // 
   // This parameter is required.
   // 
   // example:
   // 
   // 2iS1AH5eo8qrw1PYBL/Ulq==
   FamilyId *string `json:"FamilyId,omitempty" xml:"FamilyId,omitempty"`
+  // Scenario ID
+  // 
   // This parameter is required.
   // 
   // example:

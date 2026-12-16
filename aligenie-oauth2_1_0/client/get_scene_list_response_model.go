@@ -59,5 +59,10 @@ func (s *GetSceneListResponse) SetBody(v *GetSceneListResponseBody) *GetSceneLis
 }
 
 func (s *GetSceneListResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

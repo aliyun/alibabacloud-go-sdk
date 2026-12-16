@@ -14,6 +14,8 @@ type iExecuteSceneResponseBody interface {
 }
 
 type ExecuteSceneResponseBody struct {
+  // Request ID
+  // 
   // example:
   // 
   // 191C79AD-F9F9-531E-B8C1-73DF6433B920

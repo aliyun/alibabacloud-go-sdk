@@ -16,8 +16,10 @@ type iPushDeviceNotificationRequest interface {
 }
 
 type PushDeviceNotificationRequest struct {
+	// Identity information.
 	TenantInfo *PushDeviceNotificationRequestTenantInfo `json:"TenantInfo,omitempty" xml:"TenantInfo,omitempty" type:"Struct"`
-	Body       *PushDeviceNotificationRequestBody       `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
+	// Input parameter object for message push.
+	Body *PushDeviceNotificationRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
 }
 
 func (s PushDeviceNotificationRequest) String() string {
@@ -47,10 +49,22 @@ func (s *PushDeviceNotificationRequest) SetBody(v *PushDeviceNotificationRequest
 }
 
 func (s *PushDeviceNotificationRequest) Validate() error {
-	return dara.Validate(s)
+	if s.TenantInfo != nil {
+		if err := s.TenantInfo.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type PushDeviceNotificationRequestTenantInfo struct {
+	// Cat Spirit application ID obtained after creating an application in [Developer Platform - Skill Applications].
+	//
 	// example:
 	//
 	// 12797******304102
@@ -79,33 +93,46 @@ func (s *PushDeviceNotificationRequestTenantInfo) Validate() error {
 }
 
 type PushDeviceNotificationRequestBody struct {
+	// Entity key
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1923792******8R7392
 	EncodeKey *string `json:"EncodeKey,omitempty" xml:"EncodeKey,omitempty"`
+	// Entity type
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// PROJECT_ID
 	EncodeType *string `json:"EncodeType,omitempty" xml:"EncodeType,omitempty"`
+	// Debug flag
+	//
 	// example:
 	//
 	// false
 	IsDebug *bool `json:"IsDebug,omitempty" xml:"IsDebug,omitempty"`
+	// Message template ID obtained when applying for a message template on the Tmall Genie application platform.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2iU81*****G9elJ
 	MessageTemplateId *string `json:"MessageTemplateId,omitempty" xml:"MessageTemplateId,omitempty"`
+	// Organization identifier. This parameter is required only when the push type is XX_UNION_XX. If you obtain MAOJING device or user identifiers through multiple channels and need interoperability among them, you must request an organization from the platform. After approval, the platform will assign an organization identifier.
+	//
 	// example:
 	//
 	// 29837******2938
-	OrganizationId *string            `json:"OrganizationId,omitempty" xml:"OrganizationId,omitempty"`
-	PlaceHolder    map[string]*string `json:"PlaceHolder,omitempty" xml:"PlaceHolder,omitempty"`
+	OrganizationId *string `json:"OrganizationId,omitempty" xml:"OrganizationId,omitempty"`
+	// Placeholder information. For example, if the template is [Hello, {nick}!], this can be: {"nick":"Sweetie"}.
+	PlaceHolder map[string]*string `json:"PlaceHolder,omitempty" xml:"PlaceHolder,omitempty"`
+	// Target information for message push.
+	//
 	// This parameter is required.
 	SendTarget *PushDeviceNotificationRequestBodySendTarget `json:"SendTarget,omitempty" xml:"SendTarget,omitempty" type:"Struct"`
 }
@@ -182,14 +209,27 @@ func (s *PushDeviceNotificationRequestBody) SetSendTarget(v *PushDeviceNotificat
 }
 
 func (s *PushDeviceNotificationRequestBody) Validate() error {
-	return dara.Validate(s)
+	if s.SendTarget != nil {
+		if err := s.SendTarget.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type PushDeviceNotificationRequestBodySendTarget struct {
+	// The identity value corresponding to the push target type.
+	//
 	// example:
 	//
 	// 2VpiDQ6aMjxz******Eo7r6e08oIVZ3fKrm5TyEfY=
 	TargetIdentity *string `json:"TargetIdentity,omitempty" xml:"TargetIdentity,omitempty"`
+	// The target type for push, used to obtain the corresponding device type.
+	//
+	// DEVICE_UNION_ID: Device unionId
+	//
+	// DEVICE_OPEN_ID: Device openId
+	//
 	// example:
 	//
 	// DEVICE_OPEN_ID

@@ -16,10 +16,13 @@ type iGetSceneListResponseBody interface {
 }
 
 type GetSceneListResponseBody struct {
+	// request ID
+	//
 	// example:
 	//
 	// 435CF567-58DC-5761-AFA8-650772602E2D
-	RequestId *string                              `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// scenario List
 	SceneList []*GetSceneListResponseBodySceneList `json:"SceneList,omitempty" xml:"SceneList,omitempty" type:"Repeated"`
 }
 
@@ -50,14 +53,30 @@ func (s *GetSceneListResponseBody) SetSceneList(v []*GetSceneListResponseBodySce
 }
 
 func (s *GetSceneListResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.SceneList != nil {
+		for _, item := range s.SceneList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type GetSceneListResponseBodySceneList struct {
+	// Scene ID
+	//
 	// example:
 	//
 	// 840960b85c3c48e0bd7260c1718295fd
-	SceneId   *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
+	SceneId *string `json:"SceneId,omitempty" xml:"SceneId,omitempty"`
+	// Scene Name
+	//
+	// example:
+	//
+	// 回家场景
 	SceneName *string `json:"SceneName,omitempty" xml:"SceneName,omitempty"`
 }
 

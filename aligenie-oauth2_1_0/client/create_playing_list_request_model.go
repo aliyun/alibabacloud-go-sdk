@@ -16,8 +16,12 @@ type iCreatePlayingListRequest interface {
 }
 
 type CreatePlayingListRequest struct {
+	// Device identification information
+	//
 	// This parameter is required.
 	DeviceInfo *CreatePlayingListRequestDeviceInfo `json:"DeviceInfo,omitempty" xml:"DeviceInfo,omitempty" type:"Struct"`
+	// Business parameters
+	//
 	// This parameter is required.
 	OpenCreatePlayingListRequest *CreatePlayingListRequestOpenCreatePlayingListRequest `json:"OpenCreatePlayingListRequest,omitempty" xml:"OpenCreatePlayingListRequest,omitempty" type:"Struct"`
 }
@@ -49,34 +53,54 @@ func (s *CreatePlayingListRequest) SetOpenCreatePlayingListRequest(v *CreatePlay
 }
 
 func (s *CreatePlayingListRequest) Validate() error {
-	return dara.Validate(s)
+	if s.DeviceInfo != nil {
+		if err := s.DeviceInfo.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.OpenCreatePlayingListRequest != nil {
+		if err := s.OpenCreatePlayingListRequest.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type CreatePlayingListRequestDeviceInfo struct {
+	// The value corresponding to the encoding type. Enter the Project ID of the product\"s project here. You can view it in the Tmall Genie AI Platform console.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123
 	EncodeKey *string `json:"EncodeKey,omitempty" xml:"EncodeKey,omitempty"`
+	// Encoding type. Enter UC_CLIENT_ID here.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// UC_CLIENT_ID
 	EncodeType *string `json:"EncodeType,omitempty" xml:"EncodeType,omitempty"`
+	// Device ID. Enter the value of deviceOpenId or deviceUnionId.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// Type of device ID: OPEN_ID: The default device ID identity. UNION_ID: Device ID identity at the organization dimension. You must request an organization in advance on the Open Platform.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// OPEN_ID
 	IdType *string `json:"IdType,omitempty" xml:"IdType,omitempty"`
+	// Organization ID. This parameter is required if IdType is UNION_ID.
+	//
 	// example:
 	//
 	// 1
@@ -141,30 +165,54 @@ func (s *CreatePlayingListRequestDeviceInfo) Validate() error {
 }
 
 type CreatePlayingListRequestOpenCreatePlayingListRequest struct {
+	// List of playback content.
+	//
+	// If the content type is "content", multiple items are supported. If the content type is "album", only the first item takes effect.
+	//
 	// This parameter is required.
 	ContentList []*CreatePlayingListRequestOpenCreatePlayingListRequestContentList `json:"ContentList,omitempty" xml:"ContentList,omitempty" type:"Repeated"`
+	// Content type for playback.
+	//
+	// Values: "content" for content, "album" for album, "collect" for playlist.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// content
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
+	// Extension information
+	//
 	// example:
 	//
 	// {}
 	ExtendInfo map[string]interface{} `json:"ExtendInfo,omitempty" xml:"ExtendInfo,omitempty"`
+	// Playback index
+	//
+	// Can be empty. Default value is 0, indicating playback starts from the beginning.
+	//
 	// example:
 	//
 	// 1
 	Index *int32 `json:"Index,omitempty" xml:"Index,omitempty"`
+	// Indicates whether album playback should continue from the last position. For example, if the last session stopped at episode 5, playback resumes from episode 5. Default value is true.
+	//
 	// example:
 	//
 	// true
 	NeedAlbumContinued *bool `json:"NeedAlbumContinued,omitempty" xml:"NeedAlbumContinued,omitempty"`
+	// Source of playback, the UUID for configuring playback control capabilities.
+	//
+	// Can be empty. Default value is "default".
+	//
 	// example:
 	//
 	// default
 	PlayFrom *string `json:"PlayFrom,omitempty" xml:"PlayFrom,omitempty"`
+	// Playback pattern
+	//
+	// List loop: Repeat; Shuffle: Shuffle; Single track loop: RepeatOne; Sequential playback: Normal.
+	//
 	// example:
 	//
 	// Normal
@@ -243,16 +291,31 @@ func (s *CreatePlayingListRequestOpenCreatePlayingListRequest) SetPlayMode(v str
 }
 
 func (s *CreatePlayingListRequestOpenCreatePlayingListRequest) Validate() error {
-	return dara.Validate(s)
+	if s.ContentList != nil {
+		for _, item := range s.ContentList {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type CreatePlayingListRequestOpenCreatePlayingListRequestContentList struct {
+	// Third-party ID.
+	//
+	// If the item is content, this is the content ID. If the item is an album, this is the album ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 12345
 	RawId *string `json:"RawId,omitempty" xml:"RawId,omitempty"`
+	// Source
+	//
 	// This parameter is required.
 	//
 	// example:

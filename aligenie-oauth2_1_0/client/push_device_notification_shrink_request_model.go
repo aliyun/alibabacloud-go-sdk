@@ -16,8 +16,10 @@ type iPushDeviceNotificationShrinkRequest interface {
 }
 
 type PushDeviceNotificationShrinkRequest struct {
+	// Identity information.
 	TenantInfoShrink *string `json:"TenantInfo,omitempty" xml:"TenantInfo,omitempty"`
-	BodyShrink       *string `json:"body,omitempty" xml:"body,omitempty"`
+	// Input parameter object for message push.
+	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`
 }
 
 func (s PushDeviceNotificationShrinkRequest) String() string {

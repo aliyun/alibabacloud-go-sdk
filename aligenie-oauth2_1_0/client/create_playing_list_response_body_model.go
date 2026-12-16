@@ -14,6 +14,8 @@ type iCreatePlayingListResponseBody interface {
 }
 
 type CreatePlayingListResponseBody struct {
+	// Request ID
+	//
 	// example:
 	//
 	// 10002398812
