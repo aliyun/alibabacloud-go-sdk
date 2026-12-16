@@ -28,29 +28,29 @@ type iQueryShowResponseBody interface {
 }
 
 type QueryShowResponseBody struct {
-	// The diagnostic details returned when the request is denied by permission verification.
+	// The diagnostic details returned when the request is denied by the permission check.
 	AccessDeniedDetail *QueryShowResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The results of the current page. Each object in the array represents a row, and the field names use the column names returned by the kernel. The columns vary with the query type and kernel version. SQL NULL is represented as the string `"null"`. An empty array is returned when the result is empty.
+	// The results on the current page. Each object in the array represents a row, and the field names are the column names returned by the kernel. The columns vary based on the query type and Milvus version. SQL NULL values are represented as the character string `"null"`. If no results are found, an empty array is returned.
 	Data []map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The description of the call result. It can be an empty string when the call is successful.
+	// The message returned for the call. This parameter can be an empty string if the call is successful.
 	//
 	// example:
 	//
 	// Unable to connect to the instance
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The page number returned in this call.
+	// The page number returned in the current response.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The maximum number of rows per page for this request.
+	// The maximum number of rows per page for the current request.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID, used to troubleshoot this call.
+	// The request ID, which is used to troubleshoot the call.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type QueryShowResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of rows for this query.
+	// The total number of rows returned for the current query.
 	//
 	// example:
 	//
@@ -160,31 +160,31 @@ func (s *QueryShowResponseBody) Validate() error {
 }
 
 type QueryShowResponseBodyAccessDeniedDetail struct {
-	// The operation checked in this authentication.
+	// The operation checked during authentication.
 	//
 	// example:
 	//
 	// polardbx:QueryShow
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The identity type that initiated the call.
+	// The type of the identity that initiated the call.
 	//
 	// example:
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encoded information used for RAM permission diagnostics.
+	// The encoded message used for RAM permission diagnostics.
 	//
 	// example:
 	//
 	// AQIBIAAAAMDAbkn...jHF4TLvjT8hp17I0RFKObkV4=
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The permission denial type.
+	// The type of the permission denial.
 	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// The policy type that caused the denial.
+	// The type of the policy that caused the denial.
 	//
 	// example:
 	//

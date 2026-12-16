@@ -33,6 +33,8 @@ type iUpdateBackupPolicyRequest interface {
 	GetDBInstanceName() *string
 	SetDestCrossRegion(v string) *UpdateBackupPolicyRequest
 	GetDestCrossRegion() *string
+	SetEnableImmutableBackup(v bool) *UpdateBackupPolicyRequest
+	GetEnableImmutableBackup() *bool
 	SetForceCleanOnHighSpaceUsage(v int32) *UpdateBackupPolicyRequest
 	GetForceCleanOnHighSpaceUsage() *int32
 	SetIsCrossRegionDataBackupEnabled(v bool) *UpdateBackupPolicyRequest
@@ -54,7 +56,7 @@ type iUpdateBackupPolicyRequest interface {
 }
 
 type UpdateBackupPolicyRequest struct {
-	// The backup cycle. Specify at least two days. The value is a 7-digit string, where each digit from left to right represents whether backups are enabled for Monday through Sunday. A value of 0 indicates that backups are disabled, and a value of 1 indicates that backups are enabled:
+	// The backup cycle. You must specify at least two days. The value is a 7-digit number. Each digit from left to right indicates whether backup is enabled from Monday to Sunday. A value of 0 indicates that backup is disabled, and a value of 1 indicates that backup is enabled:
 	//
 	// - First digit: Monday
 	//
@@ -74,19 +76,19 @@ type UpdateBackupPolicyRequest struct {
 	//
 	// 1001000
 	BackupPeriod *string `json:"BackupPeriod,omitempty" xml:"BackupPeriod,omitempty"`
-	// The time when the daily backup starts, in UTC.
+	// The daily backup start time in UTC.
 	//
 	// example:
 	//
 	// 03:00Z
 	BackupPlanBegin *string `json:"BackupPlanBegin,omitempty" xml:"BackupPlanBegin,omitempty"`
-	// The retention period of the backup set, in days.
+	// The retention period of backup sets, in days.
 	//
 	// example:
 	//
 	// 30
 	BackupSetRetention *int32 `json:"BackupSetRetention,omitempty" xml:"BackupSetRetention,omitempty"`
-	// The backup type. Currently, only 0 is supported, which indicates a quick backup.
+	// The backup type. Only 0 is supported, which indicates quick backup.
 	//
 	// example:
 	//
@@ -102,7 +104,7 @@ type UpdateBackupPolicyRequest struct {
 	//
 	// P
 	BackupWay *string `json:"BackupWay,omitempty" xml:"BackupWay,omitempty"`
-	// The interval at which cold data is backed up, in days. Valid values: 1 to 59.
+	// The interval for cold data backups, in days. Valid values: 1 to 59.
 	//
 	// example:
 	//
@@ -120,7 +122,7 @@ type UpdateBackupPolicyRequest struct {
 	//
 	// 30
 	CrossRegionDataBackupRetention *int32 `json:"CrossRegionDataBackupRetention,omitempty" xml:"CrossRegionDataBackupRetention,omitempty"`
-	// The number of days selected for cross-region backups.
+	// The number of days selected for cross-region backup.
 	//
 	// example:
 	//
@@ -140,13 +142,15 @@ type UpdateBackupPolicyRequest struct {
 	//
 	// pxc-hzjasdyuoo
 	DBInstanceName *string `json:"DBInstanceName,omitempty" xml:"DBInstanceName,omitempty"`
-	// The destination region for cross-region backups.
+	// The destination region for cross-region backup.
 	//
 	// example:
 	//
 	// cn-shanghai
 	DestCrossRegion *string `json:"DestCrossRegion,omitempty" xml:"DestCrossRegion,omitempty"`
-	// Specifies whether to forcibly clear binary logs when the total storage usage of the instance exceeds 80% or the remaining storage is less than 50 GB. The system clears the earliest binary logs until the total storage usage drops below 80% and the remaining storage is greater than 50 GB. Valid values:
+	// Specifies whether to enable immutable backup. Set the value to true to enable this feature. After it is enabled, it cannot be disabled. If it is already enabled, you cannot set the value to false. If you do not specify this parameter, the current state is maintained. After this feature is enabled, you cannot cancel the original backup days or shorten the backup retention period.
+	EnableImmutableBackup *bool `json:"EnableImmutableBackup,omitempty" xml:"EnableImmutableBackup,omitempty"`
+	// Specifies whether to forcibly clear binary logs when the total space usage of the instance exceeds 80% or the remaining space is less than 50 GB. The system clears the earliest binary logs until the total space usage drops below 80% and the remaining space is greater than 50 GB. Valid values:
 	//
 	// - **1**: yes
 	//
@@ -156,25 +160,25 @@ type UpdateBackupPolicyRequest struct {
 	//
 	// 1
 	ForceCleanOnHighSpaceUsage *int32 `json:"ForceCleanOnHighSpaceUsage,omitempty" xml:"ForceCleanOnHighSpaceUsage,omitempty"`
-	// Specifies whether to enable cross-region data backups. Default value: false.
+	// Specifies whether to enable cross-region data backup. Default value: false.
 	//
 	// example:
 	//
 	// false
 	IsCrossRegionDataBackupEnabled *bool `json:"IsCrossRegionDataBackupEnabled,omitempty" xml:"IsCrossRegionDataBackupEnabled,omitempty"`
-	// Specifies whether to enable cross-region log backups. Default value: false.
+	// Specifies whether to enable cross-region log backup. Default value: false.
 	//
 	// example:
 	//
 	// false
 	IsCrossRegionLogBackupEnabled *bool `json:"IsCrossRegionLogBackupEnabled,omitempty" xml:"IsCrossRegionLogBackupEnabled,omitempty"`
-	// Specifies whether to enable backups. The fixed value is 1, which indicates that backups are enabled.
+	// Specifies whether to enable backup. The value is fixed to 1, which indicates that backup is enabled.
 	//
 	// example:
 	//
 	// 1
 	IsEnabled *int32 `json:"IsEnabled,omitempty" xml:"IsEnabled,omitempty"`
-	// The local retention period of log backups, in hours. Valid values: 0 to 168. A value of 0 indicates that log backups are not retained. Default value: 7.
+	// The local retention period of log backups, in hours. Valid values: 0 to 168 (7 × 24). A value of 0 indicates that log backups are not retained. Default value: 7.
 	//
 	// example:
 	//
@@ -186,7 +190,7 @@ type UpdateBackupPolicyRequest struct {
 	//
 	// 60
 	LocalLogRetentionNumber *int32 `json:"LocalLogRetentionNumber,omitempty" xml:"LocalLogRetentionNumber,omitempty"`
-	// The maximum space usage for binary logs. The parameter value ranges from 0 to 50. This is a loop space. Default value: 30.
+	// The maximum space usage of local binary logs. The parameter size is 0 to 50. This is a loop space. Default value: 30.
 	//
 	// example:
 	//
@@ -262,6 +266,10 @@ func (s *UpdateBackupPolicyRequest) GetDBInstanceName() *string {
 
 func (s *UpdateBackupPolicyRequest) GetDestCrossRegion() *string {
 	return s.DestCrossRegion
+}
+
+func (s *UpdateBackupPolicyRequest) GetEnableImmutableBackup() *bool {
+	return s.EnableImmutableBackup
 }
 
 func (s *UpdateBackupPolicyRequest) GetForceCleanOnHighSpaceUsage() *int32 {
@@ -357,6 +365,11 @@ func (s *UpdateBackupPolicyRequest) SetDBInstanceName(v string) *UpdateBackupPol
 
 func (s *UpdateBackupPolicyRequest) SetDestCrossRegion(v string) *UpdateBackupPolicyRequest {
 	s.DestCrossRegion = &v
+	return s
+}
+
+func (s *UpdateBackupPolicyRequest) SetEnableImmutableBackup(v bool) *UpdateBackupPolicyRequest {
+	s.EnableImmutableBackup = &v
 	return s
 }
 
