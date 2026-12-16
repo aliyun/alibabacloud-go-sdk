@@ -10483,7 +10483,7 @@ func (client *Client) RollbackAppPluginVersionWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Atomically saves site products, category associations, and SKUs.
+// Atomically saves a site product, its category associations, and SKUs.
 //
 // @param tmpReq - SaveAppProductAtomicRequest
 //

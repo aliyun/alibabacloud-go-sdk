@@ -28,7 +28,7 @@ type AggregateAppDatabaseRecordsResponseBody struct {
 	//
 	// SITE_ACCESS_DENIED
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The statistics result of the site content records.
+	// The aggregation results of the site content records.
 	Data *AggregateAppDatabaseRecordsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message returned when the request fails.
 	//

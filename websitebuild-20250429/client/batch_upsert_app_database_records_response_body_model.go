@@ -28,7 +28,7 @@ type BatchUpsertAppDatabaseRecordsResponseBody struct {
 	//
 	// SITE_ACCESS_DENIED
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The result of batch creating or updating site content records.
+	// The results of batch creating or updating site content records.
 	Data *BatchUpsertAppDatabaseRecordsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message returned when the request fails.
 	//
@@ -36,7 +36,7 @@ type BatchUpsertAppDatabaseRecordsResponseBody struct {
 	//
 	// No permissions to access the target site
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	// The unique identifier of the request, which can be used for troubleshooting.
 	//
 	// example:
 	//
@@ -119,9 +119,9 @@ type BatchUpsertAppDatabaseRecordsResponseBodyData struct {
 	//
 	// 0
 	FailedCount *int32 `json:"FailedCount,omitempty" xml:"FailedCount,omitempty"`
-	// The processing result of each record. You can locate the input record by its original index and determine whether the operation was successful based on the status.
+	// The processing results of individual records. Locate the input record by the original sequence number and determine whether it was successful based on the status.
 	Results []map[string]interface{} `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-	// The number of records skipped based on the processing policy.
+	// The number of records skipped according to the processing strategy.
 	//
 	// example:
 	//

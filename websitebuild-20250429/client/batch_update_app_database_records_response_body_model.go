@@ -28,21 +28,21 @@ type BatchUpdateAppDatabaseRecordsResponseBody struct {
 	//
 	// SITE_ACCESS_DENIED
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The results of the batch update of site content records.
+	// The result of batch updating site content records.
 	Data *BatchUpdateAppDatabaseRecordsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message returned when the request fails.
 	//
 	// example:
 	//
-	// You are not authorized to access the target site
+	// No permissions to access the target site
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	// The unique identifier of the request. You can use this ID for troubleshooting.
 	//
 	// example:
 	//
 	// 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+	// Indicates whether the request is successful. For batch operations, also check the processing result of each record.
 	//
 	// example:
 	//
@@ -113,15 +113,15 @@ func (s *BatchUpdateAppDatabaseRecordsResponseBody) Validate() error {
 }
 
 type BatchUpdateAppDatabaseRecordsResponseBodyData struct {
-	// The number of records that were successfully updated.
+	// The number of records that are successfully updated.
 	//
 	// example:
 	//
 	// 1
 	AffectedCount *int32 `json:"AffectedCount,omitempty" xml:"AffectedCount,omitempty"`
-	// The records that failed to be updated, including the original index, record ID, and cause of failure.
+	// The list of records that fail to be updated, including the original index, record identifier, and cause of failure.
 	FailedItems []map[string]interface{} `json:"FailedItems,omitempty" xml:"FailedItems,omitempty" type:"Repeated"`
-	// The UUIDs of the records that were successfully updated.
+	// The UUIDs of the records that are successfully updated.
 	UpdatedIds []*string `json:"UpdatedIds,omitempty" xml:"UpdatedIds,omitempty" type:"Repeated"`
 }
 

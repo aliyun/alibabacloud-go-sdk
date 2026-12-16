@@ -14302,7 +14302,7 @@ func (client *Client) RollbackAppPluginVersion(request *RollbackAppPluginVersion
 
 // Summary:
 //
-// Atomically saves site products, category associations, and SKUs.
+// Atomically saves a site product, its category associations, and SKUs.
 //
 // @param tmpReq - SaveAppProductAtomicRequest
 //
@@ -14392,7 +14392,7 @@ func (client *Client) SaveAppProductAtomicWithOptions(tmpReq *SaveAppProductAtom
 
 // Summary:
 //
-// Atomically saves site products, category associations, and SKUs.
+// Atomically saves a site product, its category associations, and SKUs.
 //
 // @param request - SaveAppProductAtomicRequest
 //
