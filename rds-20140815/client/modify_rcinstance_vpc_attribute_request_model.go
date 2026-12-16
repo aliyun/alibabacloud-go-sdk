@@ -22,7 +22,7 @@ type ModifyRCInstanceVpcAttributeRequest struct {
 	//
 	// example:
 	//
-	// rc-u65p1qjg249t3a30738
+	// vn-u65p1qjg249t3a3****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// This parameter is required.
 	//

@@ -58,13 +58,13 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// true
 	Billable *bool `json:"Billable,omitempty" xml:"Billable,omitempty"`
-	// The billable storage bytes in the most recent sample. If AssumedStorageGB is not passed, this value is divided by 2^30 to serve as the estimated capacity. This is not a bill amount.
+	// The billable storage bytes in the latest sample. If AssumedStorageGB is not specified, this value is divided by 2^30 to serve as the estimated capacity. This is not a bill amount.
 	//
 	// example:
 	//
 	// 1073741824
 	BillableStorageBytes *int64 `json:"BillableStorageBytes,omitempty" xml:"BillableStorageBytes,omitempty"`
-	// The currency of the list price. Valid values: CNY for the China site and USD for the International site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
+	// The currency of the list price. CNY for the China site and USD for the International site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
 	//
 	// example:
 	//
@@ -86,21 +86,21 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// - ASSUMED: Uses AssumedStorageGB from the request.
 	//
-	// - LATEST_SAMPLE: Uses the most recent billable usage sample.
+	// - LATEST_SAMPLE: Uses the latest billable usage sample.
 	//
-	// - NONE: No estimated capacity is available, and the cost is not returned.
+	// - NONE: No estimated capacity is available, and no cost is returned.
 	//
 	// example:
 	//
 	// ASSUMED
 	EstimateSource *string `json:"EstimateSource,omitempty" xml:"EstimateSource,omitempty"`
-	// The linear estimated cost assuming constant capacity, as a decimal string. It is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.
+	// The linear estimated cost assuming constant capacity as a decimal string. It is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.
 	//
 	// example:
 	//
 	// 0.27
 	EstimatedCost *string `json:"EstimatedCost,omitempty" xml:"EstimatedCost,omitempty"`
-	// The capacity used for this estimation, as a decimal string in GB. If EstimateSource is ASSUMED, this is the requested value. If EstimateSource is LATEST_SAMPLE, this is BillableStorageBytes/2^30. This field is omitted if no capacity is available.
+	// The capacity used for this estimation as a decimal string, in GB. If EstimateSource is ASSUMED, this is the requested value. If EstimateSource is LATEST_SAMPLE, this is BillableStorageBytes divided by 2^30. This field is omitted if no capacity is available.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// AVAILABLE
 	PriceStatus *string `json:"PriceStatus,omitempty" xml:"PriceStatus,omitempty"`
-	// The unit of the list price. Valid values: CNY/(GB*hour) or USD/(GB*hour). 1 GB = 2^30 bytes.
+	// The unit of the list price. Valid values: CNY/(GB*hour) or USD/(GB*hour). 1 GB equals 2^30 bytes.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The request ID. It is used to troubleshoot call issues.
+	// The request ID.
 	//
 	// example:
 	//
@@ -166,13 +166,13 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// 1796915903
 	SealedAtUtc *int64 `json:"SealedAtUtc,omitempty" xml:"SealedAtUtc,omitempty"`
-	// The physical storage bytes of all DATA files in the most recent sample. This field is not returned if no sample is available. This is not a cost.
+	// The physical storage bytes of all DATA files in the latest sample. This field is not returned if no sample is available. This is not a cost.
 	//
 	// example:
 	//
 	// 1073741824
 	StorageBytes *int64 `json:"StorageBytes,omitempty" xml:"StorageBytes,omitempty"`
-	// The list price of SQL analysis storage, as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
+	// The list price of SQL analysis storage as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
 	//
 	// example:
 	//
@@ -182,11 +182,11 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// - PENDING: No sample has been collected.
 	//
-	// - CURRENT: The most recent sample.
+	// - CURRENT: The latest sample.
 	//
-	// - STALE: The most recent sample has expired.
+	// - STALE: The latest sample has expired.
 	//
-	// PENDING does not mean zero usage.
+	// PENDING does not indicate zero usage.
 	//
 	// example:
 	//
