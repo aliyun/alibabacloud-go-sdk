@@ -16,7 +16,7 @@ type iDescribeDBInstancesResponseBody interface {
 }
 
 type DescribeDBInstancesResponseBody struct {
-	// The returned result.
+	// The returned results.
 	Data *DescribeDBInstancesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -164,7 +164,7 @@ type DescribeDBInstancesResponseBodyDataDBInstances struct {
 	//
 	// PostPaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The creation time.
+	// The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -176,13 +176,13 @@ type DescribeDBInstancesResponseBodyDataDBInstances struct {
 	//
 	// cc-xxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// Indicates whether deletion protection is enabled.
+	// Indicates whether release protection is enabled.
 	//
 	// example:
 	//
 	// False
 	DeletionProtection *string `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The parameter description.
+	// The description.
 	//
 	// example:
 	//
@@ -194,13 +194,13 @@ type DescribeDBInstancesResponseBodyDataDBInstances struct {
 	//
 	// clickhouse
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The DPI engine version.
+	// The database engine version.
 	//
 	// example:
 	//
 	// 22.8
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
-	// The expiration time.
+	// The expiration time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -218,13 +218,13 @@ type DescribeDBInstancesResponseBodyDataDBInstances struct {
 	//
 	// null
 	LockReason *string `json:"LockReason,omitempty" xml:"LockReason,omitempty"`
-	// The end time of the maintenance window.
+	// The end time of the maintenance window. The time is in the HH:mm:ssZ format, where Z indicates UTC.
 	//
 	// example:
 	//
 	// 04:00:00Z
 	MaintainEndTime *string `json:"MaintainEndTime,omitempty" xml:"MaintainEndTime,omitempty"`
-	// The start time of the maintenance window.
+	// The start time of the maintenance window. The time is in the HH:mmZ format, where Z indicates UTC.
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ type DescribeDBInstancesResponseBodyDataDBInstances struct {
 	//
 	// vsw-8vb5mw****
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// VPC ID。
+	// The VPC ID.
 	//
 	// example:
 	//

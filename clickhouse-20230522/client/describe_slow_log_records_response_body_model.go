@@ -152,7 +152,7 @@ type DescribeSlowLogRecordsResponseBodyDataResultSet struct {
 	//
 	// example:
 	//
-	// \\"ae915a3ad30e77e67a7215d05b658cc6\\"
+	// \"ae915a3ad30e77e67a7215d05b658cc6\"
 	InitialQueryId *string `json:"InitialQueryId,omitempty" xml:"InitialQueryId,omitempty"`
 	// The query user.
 	//

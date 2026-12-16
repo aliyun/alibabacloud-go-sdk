@@ -740,6 +740,80 @@ func (client *Client) CreateEndpoint(request *CreateEndpointRequest) (_result *C
 
 // Summary:
 //
+// Creates a Langfuse instance.
+//
+// @param request - CreateLangfuseInstanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateLangfuseInstanceResponse
+func (client *Client) CreateLangfuseInstanceWithOptions(request *CreateLangfuseInstanceRequest, runtime *dara.RuntimeOptions) (_result *CreateLangfuseInstanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClickHouseInstanceId) {
+		query["ClickHouseInstanceId"] = request.ClickHouseInstanceId
+	}
+
+	if !dara.IsNil(request.ClickHouseInstanceType) {
+		query["ClickHouseInstanceType"] = request.ClickHouseInstanceType
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateLangfuseInstance"),
+		Version:     dara.String("2023-05-22"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateLangfuseInstanceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a Langfuse instance.
+//
+// @param request - CreateLangfuseInstanceRequest
+//
+// @return CreateLangfuseInstanceResponse
+func (client *Client) CreateLangfuseInstance(request *CreateLangfuseInstanceRequest) (_result *CreateLangfuseInstanceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateLangfuseInstanceResponse{}
+	_body, _err := client.CreateLangfuseInstanceWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a Langfuse organization.
 //
 // @param request - CreateLangfuseOrgRequest
@@ -2466,7 +2540,7 @@ func (client *Client) DescribeDBInstanceDataSources(request *DescribeDBInstanceD
 
 // Summary:
 //
-// Queries a list of clusters.
+// Queries the list of clusters.
 //
 // @param request - DescribeDBInstancesRequest
 //
@@ -2542,7 +2616,7 @@ func (client *Client) DescribeDBInstancesWithOptions(request *DescribeDBInstance
 
 // Summary:
 //
-// Queries a list of clusters.
+// Queries the list of clusters.
 //
 // @param request - DescribeDBInstancesRequest
 //
@@ -2687,6 +2761,72 @@ func (client *Client) DescribeLangfuseEndpoints(request *DescribeLangfuseEndpoin
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeLangfuseEndpointsResponse{}
 	_body, _err := client.DescribeLangfuseEndpointsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a Langfuse instance.
+//
+// @param request - DescribeLangfuseInstanceAttributeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeLangfuseInstanceAttributeResponse
+func (client *Client) DescribeLangfuseInstanceAttributeWithOptions(request *DescribeLangfuseInstanceAttributeRequest, runtime *dara.RuntimeOptions) (_result *DescribeLangfuseInstanceAttributeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeLangfuseInstanceAttribute"),
+		Version:     dara.String("2023-05-22"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeLangfuseInstanceAttributeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the details of a Langfuse instance.
+//
+// @param request - DescribeLangfuseInstanceAttributeRequest
+//
+// @return DescribeLangfuseInstanceAttributeResponse
+func (client *Client) DescribeLangfuseInstanceAttribute(request *DescribeLangfuseInstanceAttributeRequest) (_result *DescribeLangfuseInstanceAttributeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeLangfuseInstanceAttributeResponse{}
+	_body, _err := client.DescribeLangfuseInstanceAttributeWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -2991,6 +3131,72 @@ func (client *Client) DescribeLangfuseProjects(request *DescribeLangfuseProjects
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeLangfuseProjectsResponse{}
 	_body, _err := client.DescribeLangfuseProjectsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the SSO logon configuration of a Langfuse instance.
+//
+// @param request - DescribeLangfuseSSOSettingsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeLangfuseSSOSettingsResponse
+func (client *Client) DescribeLangfuseSSOSettingsWithOptions(request *DescribeLangfuseSSOSettingsRequest, runtime *dara.RuntimeOptions) (_result *DescribeLangfuseSSOSettingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeLangfuseSSOSettings"),
+		Version:     dara.String("2023-05-22"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeLangfuseSSOSettingsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the SSO logon configuration of a Langfuse instance.
+//
+// @param request - DescribeLangfuseSSOSettingsRequest
+//
+// @return DescribeLangfuseSSOSettingsResponse
+func (client *Client) DescribeLangfuseSSOSettings(request *DescribeLangfuseSSOSettingsRequest) (_result *DescribeLangfuseSSOSettingsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeLangfuseSSOSettingsResponse{}
+	_body, _err := client.DescribeLangfuseSSOSettingsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -4616,6 +4822,84 @@ func (client *Client) ModifyDBInstanceConnectionString(request *ModifyDBInstance
 	runtime := &dara.RuntimeOptions{}
 	_result = &ModifyDBInstanceConnectionStringResponse{}
 	_body, _err := client.ModifyDBInstanceConnectionStringWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the logon configuration of a Langfuse instance.
+//
+// @param request - ModifyLangfuseLoginSettingsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyLangfuseLoginSettingsResponse
+func (client *Client) ModifyLangfuseLoginSettingsWithOptions(request *ModifyLangfuseLoginSettingsRequest, runtime *dara.RuntimeOptions) (_result *ModifyLangfuseLoginSettingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DBInstanceId) {
+		query["DBInstanceId"] = request.DBInstanceId
+	}
+
+	if !dara.IsNil(request.DisableSignup) {
+		query["DisableSignup"] = request.DisableSignup
+	}
+
+	if !dara.IsNil(request.DisableUsernamePassword) {
+		query["DisableUsernamePassword"] = request.DisableUsernamePassword
+	}
+
+	if !dara.IsNil(request.LoginEndpointType) {
+		query["LoginEndpointType"] = request.LoginEndpointType
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyLangfuseLoginSettings"),
+		Version:     dara.String("2023-05-22"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyLangfuseLoginSettingsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the logon configuration of a Langfuse instance.
+//
+// @param request - ModifyLangfuseLoginSettingsRequest
+//
+// @return ModifyLangfuseLoginSettingsResponse
+func (client *Client) ModifyLangfuseLoginSettings(request *ModifyLangfuseLoginSettingsRequest) (_result *ModifyLangfuseLoginSettingsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyLangfuseLoginSettingsResponse{}
+	_body, _err := client.ModifyLangfuseLoginSettingsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}

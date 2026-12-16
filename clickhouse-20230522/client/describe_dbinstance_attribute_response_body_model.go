@@ -16,7 +16,7 @@ type iDescribeDBInstanceAttributeResponseBody interface {
 }
 
 type DescribeDBInstanceAttributeResponseBody struct {
-	// The response result.
+	// The response data.
 	Data *DescribeDBInstanceAttributeResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -82,9 +82,7 @@ type DescribeDBInstanceAttributeResponseBodyData struct {
 	//
 	// enterprise
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The billing method.
-	//
-	// Enterprise Edition clusters only support the pay-as-you-go billing method.
+	// The billing method. Enterprise Edition clusters only support the pay-as-you-go billing method.
 	//
 	// example:
 	//
@@ -112,15 +110,15 @@ type DescribeDBInstanceAttributeResponseBodyData struct {
 	//
 	// example:
 	//
-	// 0/1
+	// true
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The zone deployment status of the cluster. Valid values:
+	// The zone deployment mode of the cluster. Valid values:
 	//
 	// - single_az: Servers are deployed in the primary zone specified by ZoneId.
 	//
 	// - multi_az: Servers are deployed in multiple zones specified by MultiZones.
 	//
-	// Keeper nodes are always deployed in multiple zones specified by MultiZones.
+	// Keepers are always deployed in multiple zones specified by MultiZones.
 	//
 	// example:
 	//
@@ -158,13 +156,13 @@ type DescribeDBInstanceAttributeResponseBodyData struct {
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
 	// The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
-	// > Pay-as-you-go clusters do not have an expiration time. An empty value is returned.
+	// > This parameter is empty for pay-as-you-go clusters because they do not expire.
 	//
 	// example:
 	//
 	// 2024-04-17T08:14:48Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The Langfuse instance IDs.
+	// The list of Langfuse instance IDs.
 	LangfuseInstanceIds []*string `json:"LangfuseInstanceIds,omitempty" xml:"LangfuseInstanceIds,omitempty" type:"Repeated"`
 	// The latest minor engine version.
 	//
@@ -184,13 +182,13 @@ type DescribeDBInstanceAttributeResponseBodyData struct {
 	//
 	// nolock
 	LockReason *string `json:"LockReason,omitempty" xml:"LockReason,omitempty"`
-	// The end time of the maintenance window.
+	// The end time of the maintenance window. Format: HH:mmZ. Z represents UTC.
 	//
 	// example:
 	//
 	// 12:00Z
 	MaintainEndTime *string `json:"MaintainEndTime,omitempty" xml:"MaintainEndTime,omitempty"`
-	// The start time of the maintenance window.
+	// The start time of the maintenance window. Format: HH:mmZ. Z represents UTC.
 	//
 	// example:
 	//
@@ -236,13 +234,13 @@ type DescribeDBInstanceAttributeResponseBodyData struct {
 	//
 	// rg-acfmzygvt54****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The maximum value for serverless elastic scaling.
+	// The maximum elastic scaling value for the serverless cluster.
 	//
 	// example:
 	//
 	// 32
 	ScaleMax *int32 `json:"ScaleMax,omitempty" xml:"ScaleMax,omitempty"`
-	// The minimum value for serverless elastic scaling.
+	// The minimum elastic scaling value for the serverless cluster.
 	//
 	// example:
 	//
@@ -254,7 +252,7 @@ type DescribeDBInstanceAttributeResponseBodyData struct {
 	//
 	// ACTIVATION
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The purchased storage quota, in GB.
+	// The storage quota in GB.
 	//
 	// example:
 	//
@@ -286,6 +284,8 @@ type DescribeDBInstanceAttributeResponseBodyData struct {
 	//
 	// vpc-wz9duj8xd6r1gzhsg*****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
+	// The public network Source Network Address Translation (SNAT) status of the WebUI service.
+	//
 	// example:
 	//
 	// active

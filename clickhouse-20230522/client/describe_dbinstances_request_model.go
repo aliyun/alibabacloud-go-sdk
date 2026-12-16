@@ -85,10 +85,6 @@ type DescribeDBInstancesRequest struct {
 	// rg-4690g37929****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The tag information.
-	//
-	// example:
-	//
-	// DescribeDBInstances
 	Tags []*DescribeDBInstancesRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The list of VPC IDs.
 	//

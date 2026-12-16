@@ -152,7 +152,7 @@ type DescribeProcessListResponseBodyDataResultSet struct {
 	//
 	// example:
 	//
-	// \\"79f7e40b-87e2-4ef4-b6df-21889a3a030e\\"
+	// \"79f7e40b-87e2-4ef4-b6df-21889a3a030e\"
 	InitialQueryId *string `json:"InitialQueryId,omitempty" xml:"InitialQueryId,omitempty"`
 	// The query user.
 	//
