@@ -27,6 +27,10 @@ type iCreateBatchConsumerResponseBody interface {
 
 type CreateBatchConsumerResponseBody struct {
 	// The list of consumer objects.
+	//
+	// example:
+	//
+	// [{"consumerId":"c-2ze3x6i1d7g5rto28","name":"campaign-user-1","consumerGroupId":"cg-example","apiKey":"sk-****","gwClusterId":"pg-example","apiKeyStatus":"Active","status":"Active","gmtCreated":"2026-12-15 10:00:00","gmtModified":"2026-12-15 10:00:00","description":"campaign-user-1","apiKeyMd5":"d41d8cd98f00b204e9800998ecf8427e","budgetPolicyId":"bp-2ze3x6i1d7g5rto28","budgetLimit":100,"budgetUsed":0,"expireTime":"2027-01-31T23:59:59+08:00","active":true,"expired":false}]
 	Items []*CreateBatchConsumerResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The page number. Default value: 1.
 	//
@@ -54,7 +58,7 @@ type CreateBatchConsumerResponseBody struct {
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -165,7 +169,7 @@ type CreateBatchConsumerResponseBodyItems struct {
 	//
 	// true
 	Active *bool `json:"Active,omitempty" xml:"Active,omitempty"`
-	// The complete API key. This value is returned only in the current response.
+	// The complete API key. This value is returned only in this response.
 	//
 	// example:
 	//
@@ -189,13 +193,13 @@ type CreateBatchConsumerResponseBodyItems struct {
 	//
 	// Active
 	ApiStatus *string `json:"ApiStatus,omitempty" xml:"ApiStatus,omitempty"`
-	// The budget limit, which is equal to the points of a single package.
+	// The budget quota, which is equal to the points per package.
 	//
 	// example:
 	//
 	// 3000
 	BudgetLimit *int64 `json:"BudgetLimit,omitempty" xml:"BudgetLimit,omitempty"`
-	// The ID of the budget policy. Each key has an independent policy.
+	// The ID of the budget policy. Each key has an independent budget policy.
 	//
 	// example:
 	//
@@ -213,7 +217,7 @@ type CreateBatchConsumerResponseBodyItems struct {
 	//
 	// cg-xxxxxx
 	ConsumerGroupId *string `json:"ConsumerGroupId,omitempty" xml:"ConsumerGroupId,omitempty"`
-	// The ID of the consumer.
+	// The user ID.
 	//
 	// example:
 	//
@@ -233,7 +237,7 @@ type CreateBatchConsumerResponseBodyItems struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The expiration time.
 	//
-	// The time is displayed in the ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.
+	// The time is in ISO 8601 format and uses the UTC time zone. Format: YYYY-MM-DDTHH:mm:ssZ.
 	//
 	// example:
 	//

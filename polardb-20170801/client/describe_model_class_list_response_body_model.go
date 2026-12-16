@@ -95,7 +95,7 @@ type DescribeModelClassListResponseBodyItems struct {
 	//
 	// 8
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// The default model capacity for the specification.
+	// The default model capacity of the specification.
 	//
 	// example:
 	//
@@ -109,7 +109,7 @@ type DescribeModelClassListResponseBodyItems struct {
 	DefaultEngine *string `json:"DefaultEngine,omitempty" xml:"DefaultEngine,omitempty"`
 	// The startup configurations indexed by inference engine name.
 	EngineConfigs map[string]*ItemsEngineConfigsValue `json:"EngineConfigs,omitempty" xml:"EngineConfigs,omitempty"`
-	// The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. If price inquiry is unavailable, an empty string is returned.
+	// The hourly price converted by dividing the discounted monthly subscription price by 720, in CNY. This parameter is an empty string if the price inquiry is unavailable.
 	//
 	// example:
 	//
@@ -121,13 +121,13 @@ type DescribeModelClassListResponseBodyItems struct {
 	//
 	// 32
 	MemoryClass *int32 `json:"MemoryClass,omitempty" xml:"MemoryClass,omitempty"`
-	// The discounted monthly subscription price of the specification for the customer, in CNY. If price inquiry is unavailable, an empty string is returned.
+	// The discounted monthly subscription price of the specification for the customer, in CNY. This parameter is an empty string if the price inquiry is unavailable.
 	//
 	// example:
 	//
 	// 20700.00
 	MonthlyDiscountPrice *string `json:"MonthlyDiscountPrice,omitempty" xml:"MonthlyDiscountPrice,omitempty"`
-	// The original monthly subscription price of the specification, in CNY. If price inquiry is unavailable, an empty string is returned.
+	// The original monthly subscription price of the specification, in CNY. This parameter is an empty string if the price inquiry is unavailable.
 	//
 	// example:
 	//

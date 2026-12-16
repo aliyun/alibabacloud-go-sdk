@@ -30,7 +30,7 @@ type ItemsEngineConfigsValue struct {
 	//
 	// vllm serve /model/Qwen3-32B --tensor-parallel-size 4 --port 5000
 	DirectCommand *string `json:"DirectCommand,omitempty" xml:"DirectCommand,omitempty"`
-	// The default model parameters for the inference engine. The case of business keys and the value types of nested JSON are preserved.
+	// The default model parameters of the inference engine. The case of business keys and the value types of nested JSON are preserved.
 	//
 	// example:
 	//
