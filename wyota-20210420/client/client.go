@@ -2484,6 +2484,76 @@ func (client *Client) ListVersionDistribution(request *ListVersionDistributionRe
 
 // Summary:
 //
+// Modifies the P2P single-desktop egress mode.
+//
+// @param request - ModifyP2pDesktopEgressModeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyP2pDesktopEgressModeResponse
+func (client *Client) ModifyP2pDesktopEgressModeWithOptions(request *ModifyP2pDesktopEgressModeRequest, runtime *dara.RuntimeOptions) (_result *ModifyP2pDesktopEgressModeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DesktopId) {
+		body["DesktopId"] = request.DesktopId
+	}
+
+	if !dara.IsNil(request.EgressMode) {
+		body["EgressMode"] = request.EgressMode
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyP2pDesktopEgressMode"),
+		Version:     dara.String("2021-04-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyP2pDesktopEgressModeResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the P2P single-desktop egress mode.
+//
+// @param request - ModifyP2pDesktopEgressModeRequest
+//
+// @return ModifyP2pDesktopEgressModeResponse
+func (client *Client) ModifyP2pDesktopEgressMode(request *ModifyP2pDesktopEgressModeRequest) (_result *ModifyP2pDesktopEgressModeResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyP2pDesktopEgressModeResponse{}
+	_body, _err := client.ModifyP2pDesktopEgressModeWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the name of a virtual private line in a specified workspace.
 //
 // @param request - ModifySdnNameRequest

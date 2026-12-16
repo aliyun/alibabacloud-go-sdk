@@ -1,3 +1,7 @@
+2026-12-16 Version: v3.5.0
+- Support API ModifyP2pDesktopEgressMode.
+
+
 2026-12-14 Version: v3.4.0
 - Support API ListUserInvitationCodes.
 
