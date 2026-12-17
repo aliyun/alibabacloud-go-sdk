@@ -26,7 +26,7 @@ type iCustomerNoteListResponseBody interface {
 }
 
 type CustomerNoteListResponseBody struct {
-	// The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+	// The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ func (s *CustomerNoteListResponseBody) Validate() error {
 }
 
 type CustomerNoteListResponseBodyData struct {
-	// The details of the access denial returned by the POP API when the RAM user lacks the required permissions.
+	// The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
 	//
 	// example:
 	//
@@ -179,7 +179,7 @@ type CustomerNoteListResponseBodyData struct {
 	//
 	// success
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
-	// **[Deprecated]*	- The pagination information compatible with the legacy fenxiao-service API.
+	// **[Deprecated]*	- The pagination information compatible with the legacy API.
 	PageInfo *CustomerNoteListResponseBodyDataPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
 	// The current page number.
 	//
@@ -351,7 +351,7 @@ type CustomerNoteListResponseBodyDataData struct {
 	//
 	// Zhang San
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
-	// The creation time. Format: yyyy-MM-dd HH:mm:ss.
+	// The time when the note was created. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -369,7 +369,7 @@ type CustomerNoteListResponseBodyDataData struct {
 	//
 	// 2932252
 	NoteId *int64 `json:"NoteId,omitempty" xml:"NoteId,omitempty"`
-	// The note type. Valid value: CUSTOMER.
+	// The note type.
 	//
 	// example:
 	//

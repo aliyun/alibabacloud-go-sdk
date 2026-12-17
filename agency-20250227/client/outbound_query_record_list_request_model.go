@@ -40,62 +40,104 @@ type iOutboundQueryRecordListRequest interface {
 }
 
 type OutboundQueryRecordListRequest struct {
+	// The call status filter. Valid values:
+	//
+	// - 1: Waiting for answer.
+	//
+	// - 2: Connecting.
+	//
+	// - 3: Call completed.
+	//
+	// - 4: No answer.
+	//
+	// - 5: Rejected.
+	//
+	// - 6: Call failed.
+	//
+	// - 7: Canceled by agent.
+	//
 	// example:
 	//
 	// 3
 	CallStatus *int32 `json:"CallStatus,omitempty" xml:"CallStatus,omitempty"`
+	// The end time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.
+	//
 	// example:
 	//
 	// 2026-11-18 23:59:59
 	CallTimeEnd *string `json:"CallTimeEnd,omitempty" xml:"CallTimeEnd,omitempty"`
+	// The start time of the outbound call, which is the record creation time. Format: yyyy-MM-dd HH:mm:ss.
+	//
 	// example:
 	//
 	// 2026-11-18 00:00:00
 	CallTimeStart *string `json:"CallTimeStart,omitempty" xml:"CallTimeStart,omitempty"`
+	// The caller name for exact search.
+	//
 	// example:
 	//
-	// 李四
+	// Li Si
 	CallerName *string `json:"CallerName,omitempty" xml:"CallerName,omitempty"`
+	// The customer name for fuzzy search.
+	//
 	// example:
 	//
-	// 示例科技有限公司
+	// Example Technology Co., Ltd
 	CustomerName *string `json:"CustomerName,omitempty" xml:"CustomerName,omitempty"`
+	// The language code for display.
+	//
 	// example:
 	//
 	// zh
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
+	// The lead name for fuzzy search.
+	//
 	// example:
 	//
-	// 云服务器采购意向
+	// Cloud server purchase intention
 	LeadName *string `json:"LeadName,omitempty" xml:"LeadName,omitempty"`
+	// The page number. Pages start from 1.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
+	// The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The last four digits of the phone number.
+	//
 	// example:
 	//
 	// 8000
 	PhoneLast4 *string `json:"PhoneLast4,omitempty" xml:"PhoneLast4,omitempty"`
+	// The field used for sorting. Valid value: callStartTime.
+	//
 	// example:
 	//
 	// callStartTime
 	SortField *string `json:"SortField,omitempty" xml:"SortField,omitempty"`
+	// The sort order. Valid values: asc, desc.
+	//
 	// example:
 	//
 	// desc
 	SortOrder *string `json:"SortOrder,omitempty" xml:"SortOrder,omitempty"`
+	// The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.
+	//
 	// example:
 	//
 	// 1234567890123456
 	ViewPartnerUid *int64 `json:"ViewPartnerUid,omitempty" xml:"ViewPartnerUid,omitempty"`
+	// The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.
+	//
 	// example:
 	//
 	// 1234567890123456

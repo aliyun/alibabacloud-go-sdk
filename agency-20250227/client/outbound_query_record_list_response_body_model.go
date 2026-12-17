@@ -26,27 +26,40 @@ type iOutboundQueryRecordListResponseBody interface {
 }
 
 type OutboundQueryRecordListResponseBody struct {
+	// The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The return code. A value of 200 indicates success.
+	//
 	// example:
 	//
 	// 200
-	Code *string                                  `json:"Code,omitempty" xml:"Code,omitempty"`
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The paginated result of outbound call records.
 	Data *OutboundQueryRecordListResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The HTTP status code used in the response of the POP API.
+	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The message. This is a compatibility field.
+	//
 	// example:
 	//
 	// SUCCESS
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The message.
+	//
 	// example:
 	//
 	// SUCCESS
 	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// A1B2C3D4-0006
@@ -134,40 +147,60 @@ func (s *OutboundQueryRecordListResponseBody) Validate() error {
 }
 
 type OutboundQueryRecordListResponseBodyData struct {
+	// The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
+	// The return code. A value of 200 indicates success.
+	//
 	// example:
 	//
 	// 200
-	Code *string                                        `json:"Code,omitempty" xml:"Code,omitempty"`
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The list of outbound call records.
 	Data []*OutboundQueryRecordListResponseBodyDataData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The HTTP status code used in the response of the POP API.
+	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The message. This is a compatibility field.
+	//
 	// example:
 	//
 	// SUCCESS
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The message.
+	//
 	// example:
 	//
 	// SUCCESS
-	Msg      *string                                          `json:"Msg,omitempty" xml:"Msg,omitempty"`
+	Msg *string `json:"Msg,omitempty" xml:"Msg,omitempty"`
+	// The pagination information compatible with the legacy fenxiao-service API.
 	PageInfo *OutboundQueryRecordListResponseBodyDataPageInfo `json:"PageInfo,omitempty" xml:"PageInfo,omitempty" type:"Struct"`
+	// The current page number.
+	//
 	// example:
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The request ID.
+	//
 	// example:
 	//
 	// A1B2C3D4-0006
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of records.
+	//
 	// example:
 	//
 	// 1
@@ -300,79 +333,131 @@ func (s *OutboundQueryRecordListResponseBodyData) Validate() error {
 }
 
 type OutboundQueryRecordListResponseBodyDataData struct {
+	// The content of the ASR transcript.
+	//
 	// example:
 	//
-	// 客户表示近期有采购意向……
+	// The customer expressed a purchase intention recently..
 	AsrText *string `json:"AsrText,omitempty" xml:"AsrText,omitempty"`
+	// The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
+	//
 	// example:
 	//
-	// ["伙伴：您好，请问是示例科技有限公司吗？","客户：是的，请讲。"]
+	// ["Partner: Hello, is this Example Technology Co., Ltd.?", "Customer: Yes, please go ahead."]
 	AsrTextShow *string `json:"AsrTextShow,omitempty" xml:"AsrTextShow,omitempty"`
+	// The duration of the call, in seconds.
+	//
 	// example:
 	//
 	// 340
 	CallDuration *int64 `json:"CallDuration,omitempty" xml:"CallDuration,omitempty"`
+	// The end time of the call. Format: yyyy-MM-dd HH:mm:ss.
+	//
 	// example:
 	//
 	// 2026-11-18 10:26:10
 	CallEndTime *string `json:"CallEndTime,omitempty" xml:"CallEndTime,omitempty"`
+	// The start time of the call. Format: yyyy-MM-dd HH:mm:ss.
+	//
 	// example:
 	//
 	// 2026-11-18 10:20:30
 	CallStartTime *string `json:"CallStartTime,omitempty" xml:"CallStartTime,omitempty"`
+	// The call status. Valid values:
+	//
+	// - 1: Waiting for answer.
+	//
+	// - 2: Connecting.
+	//
+	// - 3: Call completed.
+	//
+	// - 4: No answer.
+	//
+	// - 5: Rejected.
+	//
+	// - 6: Call failed.
+	//
+	// - 7: Canceled by agent.
+	//
 	// example:
 	//
 	// 3
 	CallStatus *int32 `json:"CallStatus,omitempty" xml:"CallStatus,omitempty"`
+	// The Chinese name of the call status.
+	//
 	// example:
 	//
 	// 通话完成
 	CallStatusName *string `json:"CallStatusName,omitempty" xml:"CallStatusName,omitempty"`
+	// The name of the caller.
+	//
 	// example:
 	//
-	// 李四
+	// Li Si
 	CallerName *string `json:"CallerName,omitempty" xml:"CallerName,omitempty"`
+	// The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
+	//
 	// example:
 	//
-	// 张*
+	// Z*
 	ContactName *string `json:"ContactName,omitempty" xml:"ContactName,omitempty"`
+	// The contact phone number. The phone number is masked by retaining only the last four digits.
+	//
 	// example:
 	//
 	// ****8000
 	ContactPhone *string `json:"ContactPhone,omitempty" xml:"ContactPhone,omitempty"`
+	// The unique identifier of the CTI call.
+	//
 	// example:
 	//
 	// cti-20261118-0001
 	CtiId *string `json:"CtiId,omitempty" xml:"CtiId,omitempty"`
+	// The name of the customer account. The name is masked by retaining only the last four characters.
+	//
 	// example:
 	//
-	// ****有限公司
+	// ***	- Co., Ltd
 	CustomerAccountName *string `json:"CustomerAccountName,omitempty" xml:"CustomerAccountName,omitempty"`
+	// The name of the customer.
+	//
 	// example:
 	//
-	// 示例科技有限公司
+	// Example Technology Co., Ltd
 	CustomerName *string `json:"CustomerName,omitempty" xml:"CustomerName,omitempty"`
+	// The UID of the customer. The UID is masked by retaining only the last four digits.
+	//
 	// example:
 	//
 	// ****7890
 	CustomerUid *string `json:"CustomerUid,omitempty" xml:"CustomerUid,omitempty"`
+	// The time when the record was created. Format: yyyy-MM-dd HH:mm:ss.
+	//
 	// example:
 	//
 	// 2026-11-18 10:20:30
-	GmtCreate    *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	HasAsrText   *bool   `json:"HasAsrText,omitempty" xml:"HasAsrText,omitempty"`
-	HasRecording *bool   `json:"HasRecording,omitempty" xml:"HasRecording,omitempty"`
+	GmtCreate *string `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// Indicates whether an ASR transcript is available.
+	HasAsrText *bool `json:"HasAsrText,omitempty" xml:"HasAsrText,omitempty"`
+	// Indicates whether a recording is available.
+	HasRecording *bool `json:"HasRecording,omitempty" xml:"HasRecording,omitempty"`
+	// The name of the lead.
+	//
 	// example:
 	//
-	// 云服务器采购意向，数据库升级需求
+	// Cloud server purchase intention, database upgrade requirement
 	LeadName *string `json:"LeadName,omitempty" xml:"LeadName,omitempty"`
+	// The signed URL for recording playback. The URL is valid for 2 hours.
+	//
 	// example:
 	//
 	// https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx
 	RecordingUrl *string `json:"RecordingUrl,omitempty" xml:"RecordingUrl,omitempty"`
+	// The summary of the call.
+	//
 	// example:
 	//
-	// 客户有云服务器采购意向，约定下周进一步沟通。
+	// The customer has an intention to purchase cloud servers and agreed to further communicate next week
 	Summary *string `json:"Summary,omitempty" xml:"Summary,omitempty"`
 }
 
@@ -569,14 +654,20 @@ func (s *OutboundQueryRecordListResponseBodyDataData) Validate() error {
 }
 
 type OutboundQueryRecordListResponseBodyDataPageInfo struct {
+	// The current page number.
+	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 50
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 1
