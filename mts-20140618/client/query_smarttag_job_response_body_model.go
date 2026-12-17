@@ -22,16 +22,35 @@ type iQuerySmarttagJobResponseBody interface {
 }
 
 type QuerySmarttagJobResponseBody struct {
+	// The status of the job. Valid values:
+	//
+	// - **Success**: The job succeeded.
+	//
+	// - **Fail**: The job failed.
+	//
+	// - **Processing**: The job is being processed.
+	//
+	// - **Submitted**: The job is submitted and pending processing.
+	//
 	// example:
 	//
 	// Success
 	JobStatus *string `json:"JobStatus,omitempty" xml:"JobStatus,omitempty"`
-	Message   *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The message about job processing.
+	//
+	// example:
+	//
+	// Job Success!
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 7B117AF5-2A16-412C-B127-FA6175ED1AD0
 	RequestId *string                              `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	Results   *QuerySmarttagJobResponseBodyResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Struct"`
+	// The information passed through when a callback is triggered by Message Service (MNS). For the message format, see the **Callback message format definition*	- section below.
+	//
 	// example:
 	//
 	// example UserData ****

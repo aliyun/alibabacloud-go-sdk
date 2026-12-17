@@ -32,23 +32,23 @@ type iListJobRequest interface {
 }
 
 type ListJobRequest struct {
-	// The end of the time range to query. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
+	// The end time of the time range during which the transcoding jobs were created. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2014-01-11T12:00:00Z
 	EndOfJobCreatedTimeRange *string `json:"EndOfJobCreatedTimeRange,omitempty" xml:"EndOfJobCreatedTimeRange,omitempty"`
-	// The number of entries per page.
+	// The maximum number of media workflow execution instances to return on a single page.
 	//
-	// 	- Default value: **10**.
+	// - Default value: **10**.
 	//
-	// 	- Valid values: **1 to 100**.
+	// - Valid values: **1*	- to **100**.
 	//
 	// example:
 	//
 	// 10
 	MaximumPageSize *int64 `json:"MaximumPageSize,omitempty" xml:"MaximumPageSize,omitempty"`
-	// The token that is used to retrieve the next page of the query results. You do not need to specify this parameter for the first request. You must specify the token that is obtained from the previous query as the value of NextPageToken.
+	// The token for the next page. You do not need to specify this parameter in the first request. The service returns this token, and you can use it in the subsequent request.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type ListJobRequest struct {
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the MPS queue to which the job is submitted. To obtain the ID of an MPS queue, you can log on to the [MPS console](https://mps.console.aliyun.com/overview) and choose **Global Settings*	- > **MPS Queue and Callback*	- in the left-side navigation pane.
+	// The ID of the MPS queue. You can query the ID by choosing **Global Settings*	- > **MPS Queues and Callbacks*	- in the [MPS console](https://mps.console.aliyun.com/overview).
 	//
 	// example:
 	//
@@ -64,25 +64,25 @@ type ListJobRequest struct {
 	PipelineId           *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range to query. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
+	// The start time of the time range during which the transcoding jobs were created. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2014-01-10T12:00:00Z
 	StartOfJobCreatedTimeRange *string `json:"StartOfJobCreatedTimeRange,omitempty" xml:"StartOfJobCreatedTimeRange,omitempty"`
-	// The state of the transcoding job. Default value: **All**. Valid values:
+	// The status of the transcoding job. Default value: **All**. Valid values:
 	//
-	// 	- **All**
+	// - **All**: All statuses.
 	//
-	// 	- **Submitted**
+	// - **Submitted**: The job is submitted.
 	//
-	// 	- **Transcoding**
+	// - **Transcoding**: The job is being transcoded.
 	//
-	// 	- **TranscodeSuccess**
+	// - **TranscodeSuccess**: Transcoding succeeded.
 	//
-	// 	- **TranscodeFail**
+	// - **TranscodeFail**: Transcoding failed.
 	//
-	// 	- **TranscodeCancelled**
+	// - **TranscodeCancelled**: Transcoding canceled.
 	//
 	// example:
 	//

@@ -17,7 +17,7 @@ type iSubmitJobsResponseBody interface {
 
 type SubmitJobsResponseBody struct {
 	JobResultList *SubmitJobsResponseBodyJobResultList `json:"JobResultList,omitempty" xml:"JobResultList,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

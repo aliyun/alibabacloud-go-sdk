@@ -14,7 +14,7 @@ type iDeleteCustomGroupResponseBody interface {
 }
 
 type DeleteCustomGroupResponseBody struct {
-	// The ID of the request. This parameter is unique.
+	// The ID of the request.
 	//
 	// example:
 	//

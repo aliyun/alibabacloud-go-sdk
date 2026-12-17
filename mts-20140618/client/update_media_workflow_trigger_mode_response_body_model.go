@@ -16,9 +16,9 @@ type iUpdateMediaWorkflowTriggerModeResponseBody interface {
 }
 
 type UpdateMediaWorkflowTriggerModeResponseBody struct {
-	// The information about the media workflow.
+	// The detailed information about the media workflow.
 	MediaWorkflow *UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow `json:"MediaWorkflow,omitempty" xml:"MediaWorkflow,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ func (s *UpdateMediaWorkflowTriggerModeResponseBody) Validate() error {
 }
 
 type UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow struct {
-	// The time when the media workflow was created.
+	// The creation time. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
@@ -82,9 +82,9 @@ type UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The status of the media workflow. Valid values:
 	//
-	// 	- **Inactive**: The media workflow is disabled.
+	// - **Inactive**: Disabled.
 	//
-	// 	- **Active**: The media workflow is enabled.
+	// - **Active**: Enabled.
 	//
 	// example:
 	//
@@ -94,13 +94,13 @@ type UpdateMediaWorkflowTriggerModeResponseBodyMediaWorkflow struct {
 	//
 	// example:
 	//
-	// {mediaworkflow","State":"Active","Topology":"{\\"Activities\\":{\\"Act-Start\\":{\\"Parameters\\":{\\"PipelineId\\":\\"130266f58161436a80bf07cb12c8****\\",\\"InputFile\\":\\"{\\\\\\"Bucket\\\\\\": \\\\\\"example-bucket-****\\\\\\",\\\\\\"Location\\\\\\": \\\\\\"cn-shanghai\\\\\\"}\\"},\\"Type\\":\\"Start\\"},\\"Act-Report\\":{\\"Parameters\\":{},\\"Type\\":\\"Report\\"},\\"Act-Transcode-M3U8\\":{\\"Parameters\\":{\\"Outputs\\":\\"[{\\\\\\"Object\\\\\\":\\\\\\"transcode/{ObjectPrefix}{FileName}\\\\\\",\\\\\\"TemplateId\\\\\\": \\\\\\"957d1719ee85ed6527b90cf62726****\\\\\\"}]\\",\\"OutputBucket\\":\\"example-bucket-****\\",\\"OutputLocation\\":\\"cn-shanghai\\"},\\"Type\\":\\"Transcode\\"}},\\"Dependencies\\":{\\"Act-Start\\":[\\"Act-Transcode-M3U8\\"],\\"Act-Report\\":[],\\"Act-Transcode-M3U8\\":[\\"Act-Report\\"]}}","MediaWorkflowId":"93ab850b4f6f44eab54b6e91d24d****"}]},"RequestId":"16CD0CDD-457E-420D-9755-8385075A1234"}
+	// {mediaworkflow","State":"Active","Topology":"{\"Activities\":{\"Act-Start\":{\"Parameters\":{\"PipelineId\":\"130266f58161436a80bf07cb12c8****\",\"InputFile\":\"{\\\"Bucket\\\": \\\"example-bucket-****\\\",\\\"Location\\\": \\\"cn-shanghai\\\"}\"},\"Type\":\"Start\"},\"Act-Report\":{\"Parameters\":{},\"Type\":\"Report\"},\"Act-Transcode-M3U8\":{\"Parameters\":{\"Outputs\":\"[{\\\"Object\\\":\\\"transcode/{ObjectPrefix}{FileName}\\\",\\\"TemplateId\\\": \\\"957d1719ee85ed6527b90cf62726****\\\"}]\",\"OutputBucket\":\"example-bucket-****\",\"OutputLocation\":\"cn-shanghai\"},\"Type\":\"Transcode\"}},\"Dependencies\":{\"Act-Start\":[\"Act-Transcode-M3U8\"],\"Act-Report\":[],\"Act-Transcode-M3U8\":[\"Act-Report\"]}}","MediaWorkflowId":"93ab850b4f6f44eab54b6e91d24d****"}]},"RequestId":"16CD0CDD-457E-420D-9755-8385075A1234"}
 	Topology *string `json:"Topology,omitempty" xml:"Topology,omitempty"`
-	// The trigger mode of the media workflow. Valid values:
+	// The trigger mode. Valid values:
 	//
-	// 	- **OssAutoTrigger**: The media workflow is automatically triggered.
+	// - **OssAutoTrigger**: Automatically triggered.
 	//
-	// 	- **NotInAuto**: The media workflow is not automatically triggered.
+	// - **NotInAuto**: Not automatically triggered.
 	//
 	// example:
 	//

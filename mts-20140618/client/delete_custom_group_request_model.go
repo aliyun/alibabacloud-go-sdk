@@ -24,11 +24,11 @@ type iDeleteCustomGroupRequest interface {
 }
 
 type DeleteCustomGroupRequest struct {
-	// The custom type of the image library. Valid values:
+	// The type of the custom library. Valid values:
 	//
-	// 	- landmark: custom landmarks.
+	// - landmark: custom landmark
 	//
-	// 	- object: custom objects.
+	// - object: custom object
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type DeleteCustomGroupRequest struct {
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
-	// The ID of the custom image library.
+	// The ID of the custom library.
 	//
 	// This parameter is required.
 	//

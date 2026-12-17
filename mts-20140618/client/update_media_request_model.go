@@ -32,37 +32,37 @@ type iUpdateMediaRequest interface {
 }
 
 type UpdateMediaRequest struct {
-	// The ID of the category to which the media file belongs. The value must be an integer.
+	// The category ID. The value must be an integer.
 	//
-	// 	- If you do not specify this parameter, the value is NULL.
+	// - If you do not specify this parameter, the field is cleared.
 	//
-	// 	- The value cannot be negative.
+	// - The value cannot be a negative number.
 	//
 	// example:
 	//
 	// 1
 	CateId *int64 `json:"CateId,omitempty" xml:"CateId,omitempty"`
-	// The URL of the thumbnail. This parameter is used to specify the storage location of the thumbnail. To obtain the URL, you can log on to the **MPS console*	- and choose **Workflows*	- > **Media Buckets*	- in the left-side navigation pane. Alternatively, you can log on to the **OSS console*	- and click **Buckets*	- in the left-side navigation pane.
+	// The URL of the cover image. This is the storage address of the cover image that you want to set. You can obtain the address from the **MPS console*	- > **workflow management*	- > **media bucket*	- or the **OSS console*	- > **my access paths**.
 	//
-	// 	- The value can be up to 3,200 bytes in length.
+	// - The value can be up to 3,200 bytes in size.
 	//
-	// 	- The URL complies with RFC 2396 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+	// - The URL must comply with RFC 2396 (UTF-8 encoded and URL-encoded). For more information, see [URL encoding description](https://help.aliyun.com/document_detail/423796.html).
 	//
 	// example:
 	//
 	// http://example-bucket-****.oss-cn-hangzhou.aliyuncs.com/test****.jpg
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The description of the media file. Multiple character types, such as letters and digits, are supported.
+	// The description of the media file. Chinese characters, English letters, and digits are supported.
 	//
-	// 	- If you do not specify this parameter, the value is NULL.
+	// - If you do not specify this parameter, the field is cleared.
 	//
-	// 	- The value is encoded in UTF-8 and can be up to 1,024 bytes in length.
+	// - The value must be UTF-8 encoded and can be up to 1,024 bytes in size.
 	//
 	// example:
 	//
 	// example description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the media file whose basic information you want to update. To obtain the ID of the media file, you can log on to the **ApsaraVideo Media Processing (MPS) console*	- and choose **Media Management*	- > **Media List*	- in the left-side navigation pane.
+	// The ID of the media file whose basic information you want to update. You can obtain the ID from the **MPS console*	- > **media management*	- > **media list**.
 	//
 	// This parameter is required.
 	//
@@ -74,23 +74,23 @@ type UpdateMediaRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The tags that you want to add to the media file.
+	// The list of tags.
 	//
-	// 	- You can specify up to 16 tags for a media file. Separate multiple tags with commas (,).
+	// - Separate multiple tags with commas (,). You can specify up to 16 tags.
 	//
-	// 	- Each tag can be up to 32 bytes in length.
+	// - Each tag can be up to 32 bytes in size.
 	//
-	// 	- The value is encoded in UTF-8.
+	// - The value must be UTF-8 encoded.
 	//
 	// example:
 	//
 	// tag1,tag2
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The title of the media file. Multiple character types, such as letters and digits, are supported.
+	// The title of the media file. Chinese characters, English letters, and digits are supported.
 	//
-	// 	- If you do not specify this parameter, the value is NULL.
+	// - If you do not specify this parameter, the field is cleared.
 	//
-	// 	- The value is encoded in UTF-8 and can be up to 128 bytes in length.
+	// - The value must be UTF-8 encoded and can be up to 128 bytes in size.
 	//
 	// example:
 	//

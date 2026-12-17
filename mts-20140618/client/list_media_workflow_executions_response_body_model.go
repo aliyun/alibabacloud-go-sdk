@@ -19,13 +19,13 @@ type iListMediaWorkflowExecutionsResponseBody interface {
 
 type ListMediaWorkflowExecutionsResponseBody struct {
 	MediaWorkflowExecutionList *ListMediaWorkflowExecutionsResponseBodyMediaWorkflowExecutionList `json:"MediaWorkflowExecutionList,omitempty" xml:"MediaWorkflowExecutionList,omitempty" type:"Struct"`
-	// The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+	// The token used to return the next page.
 	//
 	// example:
 	//
 	// 39f8e0bc005e4f309379701645f4****
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

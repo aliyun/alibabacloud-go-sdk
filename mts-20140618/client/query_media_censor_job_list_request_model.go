@@ -34,33 +34,33 @@ type iQueryMediaCensorJobListRequest interface {
 }
 
 type QueryMediaCensorJobListRequest struct {
-	// The end of the time range within which the jobs to be queried were created.
+	// The latest time when the job was created.
 	//
-	// 	- Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
+	// - Specify the time in the ISO 8601 standard. The time must be in UTC.
 	//
-	// 	- The time must be in UTC.
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-02-14T02:16:07Z
 	EndOfJobCreatedTimeRange *string `json:"EndOfJobCreatedTimeRange,omitempty" xml:"EndOfJobCreatedTimeRange,omitempty"`
-	// The ID of the content moderation job. You can call the [SubmitMediaCensorJob](https://help.aliyun.com/document_detail/91779.html) operation to query the ID of the content moderation job. Separate multiple IDs with commas (,).
+	// The IDs of the content moderation jobs. You can obtain the IDs from the response parameters of the [Submit content moderation jobs](https://help.aliyun.com/document_detail/91779.html) operation. Separate multiple IDs with commas (,).
 	//
 	// example:
 	//
 	// fa9c34be3bcf42919ac4d1775239****,78dc866518b843259669df58ed30****
 	JobIds *string `json:"JobIds,omitempty" xml:"JobIds,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of entries to return per page.
 	//
-	// 	- Default value: **30**.
+	// - Default value: **30**.
 	//
-	// 	- Valid values: **1 to 300**.
+	// - Valid values: **1 to 300**.
 	//
 	// example:
 	//
 	// 20
 	MaximumPageSize *int64 `json:"MaximumPageSize,omitempty" xml:"MaximumPageSize,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request. The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+	// The token used to retrieve the next page. Leave this parameter empty for the first request. The token is returned after the first query.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type QueryMediaCensorJobListRequest struct {
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the ApsaraVideo Media Processing (MPS) queue that is used to run the job. To obtain the ID of the MPS queue, perform the following steps: Log on to the [**MPS console**](https://mps.console.aliyun.com/overview). In the left-side navigation pane, choose **Global Settings*	- > **Pipelines**.
+	// The ID of the MPS queue. You can obtain the ID by choosing **Global Settings*	- > **MPS Queues and Callbacks*	- in the [**ApsaraVideo Media Processing console**](https://mps.console.aliyun.com/overview).
 	//
 	// example:
 	//
@@ -76,27 +76,27 @@ type QueryMediaCensorJobListRequest struct {
 	PipelineId           *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range within which the jobs to be queried were created.
+	// The earliest time when the job was created.
 	//
-	// 	- Specify the time in the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format.
+	// - Specify the time in the ISO 8601 standard. The time must be in UTC.
 	//
-	// 	- The time must be in UTC.
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 2021-12-22T03:48:05Z
 	StartOfJobCreatedTimeRange *string `json:"StartOfJobCreatedTimeRange,omitempty" xml:"StartOfJobCreatedTimeRange,omitempty"`
-	// The status of the jobs to be queried. Valid values:
+	// The status of the jobs to query. Valid values:
 	//
-	// 	- **All**: all jobs.
+	// - **All**: All statuses.
 	//
-	// 	- **Queuing**: the jobs that are being queued.
+	// - **Queuing**: Queuing.
 	//
-	// 	- **Analysing**: the jobs that are in progress.
+	// - **Analysing**: Analyzing.
 	//
-	// 	- **Fail**: failed jobs.
+	// - **Fail**: Failed.
 	//
-	// 	- **Success**: successful jobs.
+	// - **Success**: Succeeded.
 	//
 	// example:
 	//

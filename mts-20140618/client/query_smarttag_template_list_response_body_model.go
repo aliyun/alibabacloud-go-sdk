@@ -16,7 +16,7 @@ type iQuerySmarttagTemplateListResponseBody interface {
 }
 
 type QuerySmarttagTemplateListResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

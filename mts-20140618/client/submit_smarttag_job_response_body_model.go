@@ -16,10 +16,14 @@ type iSubmitSmarttagJobResponseBody interface {
 }
 
 type SubmitSmarttagJobResponseBody struct {
+	// The ID of the smart tagging job. Save this ID for use in subsequent API calls.
+	//
 	// example:
 	//
 	// 39f8e0bc005e4f309379701645f4****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 7B117AF5-2A16-412C-B127-FA6175ED1AD0

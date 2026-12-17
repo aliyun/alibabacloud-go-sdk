@@ -16,10 +16,14 @@ type iCreateCustomGroupResponseBody interface {
 }
 
 type CreateCustomGroupResponseBody struct {
+	// The ID of the custom library. Save this ID for use in subsequent API calls.
+	//
 	// example:
 	//
 	// 129****
 	CustomGroupId *string `json:"CustomGroupId,omitempty" xml:"CustomGroupId,omitempty"`
+	// The unique request ID.
+	//
 	// example:
 	//
 	// 580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5

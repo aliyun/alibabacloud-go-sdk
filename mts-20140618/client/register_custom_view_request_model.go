@@ -30,28 +30,41 @@ type iRegisterCustomViewRequest interface {
 }
 
 type RegisterCustomViewRequest struct {
+	// The custom type. Valid values:
+	//
+	// - landmark: custom landmark.
+	//
+	// - object: custom object.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
+	// The ID of the custom entity.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 2
 	CustomEntityId *string `json:"CustomEntityId,omitempty" xml:"CustomEntityId,omitempty"`
+	// The ID of the custom library.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	CustomGroupId *string `json:"CustomGroupId,omitempty" xml:"CustomGroupId,omitempty"`
+	// The URL of the image.
+	ImageUrl *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
+	// The custom label text prompt.
+	//
 	// example:
 	//
-	// http://``127.66.**.**``/image.jpeg
-	ImageUrl             *string `json:"ImageUrl,omitempty" xml:"ImageUrl,omitempty"`
+	// Little sister to the mobile phone live
 	LabelPrompt          *string `json:"LabelPrompt,omitempty" xml:"LabelPrompt,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

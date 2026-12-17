@@ -22,22 +22,32 @@ type iQueryTraceM3u8JobRequest interface {
 }
 
 type QueryTraceM3u8JobRequest struct {
+	// The end of the creation time range. The value is a UNIX timestamp.
+	//
 	// example:
 	//
 	// 1527441303
 	CreateTimeEnd *int64 `json:"CreateTimeEnd,omitempty" xml:"CreateTimeEnd,omitempty"`
+	// The start of the creation time range. The value is a UNIX timestamp.
+	//
 	// example:
 	//
 	// 1527441300
 	CreateTimeStart *int64 `json:"CreateTimeStart,omitempty" xml:"CreateTimeStart,omitempty"`
+	// The job ID. You can obtain the job ID from the response parameters of the API operation used to submit a video tracing watermark M3U8 job.
+	//
 	// example:
 	//
 	// 88c6ca184c0e47098a5b665e2a12****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The page number.
+	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 10

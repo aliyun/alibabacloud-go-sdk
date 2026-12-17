@@ -20,17 +20,22 @@ type iSubmitTraceExtractJobResponseBody interface {
 }
 
 type SubmitTraceExtractJobResponseBody struct {
+	// The data returned in the response.
 	Data *SubmitTraceExtractJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The response message.
+	//
 	// example:
 	//
 	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Id of the request
+	// The ID of the request.
 	//
 	// example:
 	//
 	// A1326BD4-30B1-4CB6-Q123-3330B877B0D4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The status code.
+	//
 	// example:
 	//
 	// 200
@@ -91,6 +96,8 @@ func (s *SubmitTraceExtractJobResponseBody) Validate() error {
 }
 
 type SubmitTraceExtractJobResponseBodyData struct {
+	// The job ID.
+	//
 	// example:
 	//
 	// bfb786c639894f4d80648792021e****

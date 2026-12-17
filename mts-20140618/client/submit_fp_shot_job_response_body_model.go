@@ -16,13 +16,13 @@ type iSubmitFpShotJobResponseBody interface {
 }
 
 type SubmitFpShotJobResponseBody struct {
-	// The ID of the media fingerprint analysis job. We recommend that you keep this ID for subsequent operation calls.
+	// The ID of the video fingerprinting job. Save this ID for subsequent calls to other related operations.
 	//
 	// example:
 	//
 	// 2a0697e35a7342859f733a9190c4****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

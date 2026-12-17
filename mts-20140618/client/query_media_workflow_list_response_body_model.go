@@ -20,7 +20,7 @@ type iQueryMediaWorkflowListResponseBody interface {
 type QueryMediaWorkflowListResponseBody struct {
 	MediaWorkflowList        *QueryMediaWorkflowListResponseBodyMediaWorkflowList        `json:"MediaWorkflowList,omitempty" xml:"MediaWorkflowList,omitempty" type:"Struct"`
 	NonExistMediaWorkflowIds *QueryMediaWorkflowListResponseBodyNonExistMediaWorkflowIds `json:"NonExistMediaWorkflowIds,omitempty" xml:"NonExistMediaWorkflowIds,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

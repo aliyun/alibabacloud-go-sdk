@@ -62,13 +62,13 @@ func (s *UpdateMediaWorkflowResponseBody) Validate() error {
 }
 
 type UpdateMediaWorkflowResponseBodyMediaWorkflow struct {
-	// The time when the media workflow was created.
+	// The time when the media workflow was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2016-04-01T05:29:38Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The ID of the media workflow that is updated.
+	// The ID of the updated media workflow.
 	//
 	// example:
 	//
@@ -82,9 +82,9 @@ type UpdateMediaWorkflowResponseBodyMediaWorkflow struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The state of the media workflow. Valid values:
 	//
-	// 	- **Inactive**: The media workflow is disabled.
+	// - **Inactive**: The workflow is disabled.
 	//
-	// 	- **Active**: The media workflow is enabled.
+	// - **Active**: The workflow is enabled.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type UpdateMediaWorkflowResponseBodyMediaWorkflow struct {
 	//
 	//                         "PipelineId": "130266f58161436a80bf07cb12c8****",
 	//
-	//                         "InputFile": "{\\"Bucket\\": \\"example-bucket-****\\",\\"Location\\": \\"cn-shanghai\\"}"
+	//                         "InputFile": "{\"Bucket\": \"example-bucket-****\",\"Location\": \"cn-shanghai\"}"
 	//
 	//                   },
 	//
@@ -124,7 +124,7 @@ type UpdateMediaWorkflowResponseBodyMediaWorkflow struct {
 	//
 	//                   "Parameters": {
 	//
-	//                         "Outputs": "[{\\"Object\\":\\"transcode/{ObjectPrefix}{FileName}\\",\\"TemplateId\\": \\"957d1719ee85ed6527b90cf62726****\\"}]",
+	//                         "Outputs": "[{\"Object\":\"transcode/{ObjectPrefix}{FileName}\",\"TemplateId\": \"957d1719ee85ed6527b90cf62726****\"}]",
 	//
 	//                         "OutputBucket": "example-bucket-****",
 	//
@@ -158,11 +158,11 @@ type UpdateMediaWorkflowResponseBodyMediaWorkflow struct {
 	//
 	// }
 	Topology *string `json:"Topology,omitempty" xml:"Topology,omitempty"`
-	// The trigger mode of the media workflow. Valid values:
+	// The trigger mode. Valid values:
 	//
-	// 	- **OssAutoTrigger**: The media workflow is automatically triggered.
+	// - **OssAutoTrigger**: Automatically triggers the workflow.
 	//
-	// 	- **NotInAuto**: The media workflow is not automatically triggered.
+	// - **NotInAuto**: Does not automatically trigger the workflow.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iAddPipelineResponseBody interface {
 type AddPipelineResponseBody struct {
 	// The MPS queue.
 	Pipeline *AddPipelineResponseBodyPipeline `json:"Pipeline,omitempty" xml:"Pipeline,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -72,11 +72,11 @@ type AddPipelineResponseBodyPipeline struct {
 	//
 	// example:
 	//
-	// Media Fingerprint
+	// Video DNA
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The MNS configuration.
+	// The MNS notification configuration.
 	NotifyConfig *AddPipelineResponseBodyPipelineNotifyConfig `json:"NotifyConfig,omitempty" xml:"NotifyConfig,omitempty" type:"Struct"`
-	// The quota that is allocated to the MPS queue.
+	// The quota allocation of the MPS queue.
 	//
 	// example:
 	//
@@ -100,11 +100,11 @@ type AddPipelineResponseBodyPipeline struct {
 	//
 	// 1
 	SpeedLevel *int64 `json:"SpeedLevel,omitempty" xml:"SpeedLevel,omitempty"`
-	// The state of the MPS queue.
+	// The status of the MPS queue. Valid values:
 	//
-	// 	- Active: The MPS queue is active. The jobs in the MPS queue are scheduled and transcoded by MPS.
+	// - Active: Jobs in the MPS queue are scheduled and executed by ApsaraVideo Media Processing.
 	//
-	// 	- Paused: The MPS queue is paused. Jobs in the MPS queue are no longer scheduled for transcoding by MPS. All of the jobs in the MPS queue remain in the Submitted state. Jobs that are being transcoded are not affected.
+	// - Paused: The MPS queue is paused. Jobs are no longer scheduled and executed by ApsaraVideo Media Processing. All jobs in the MPS queue remain in the submitted state. Jobs that are already being transcoded continue to be transcoded and are not affected.
 	//
 	// example:
 	//
@@ -202,13 +202,13 @@ func (s *AddPipelineResponseBodyPipeline) Validate() error {
 }
 
 type AddPipelineResponseBodyPipelineNotifyConfig struct {
-	// The tag string.
+	// The MSMQ label.
 	//
 	// example:
 	//
 	// mts-test
 	MqTag *string `json:"MqTag,omitempty" xml:"MqTag,omitempty"`
-	// The queue of messages that are received.
+	// The MSMQ topic.
 	//
 	// example:
 	//

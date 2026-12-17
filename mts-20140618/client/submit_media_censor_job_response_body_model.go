@@ -16,13 +16,13 @@ type iSubmitMediaCensorJobResponseBody interface {
 }
 
 type SubmitMediaCensorJobResponseBody struct {
-	// The ID of the content moderation job. We recommend that you keep this ID for subsequent operation calls.
+	// The content moderation job ID. Save this ID for use when calling other operations.
 	//
 	// example:
 	//
 	// 88c6ca184c0e47098a5b665e2****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

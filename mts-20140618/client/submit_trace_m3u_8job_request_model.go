@@ -22,23 +22,45 @@ type iSubmitTraceM3u8JobRequest interface {
 }
 
 type SubmitTraceM3u8JobRequest struct {
+	// The URI of the key server.
+	//
 	// example:
 	//
 	// https://cipher.abc.com
 	KeyUri *string `json:"KeyUri,omitempty" xml:"KeyUri,omitempty"`
+	// The media ID of the processed AB stream. You can obtain it from the response parameters of the operation for submitting a video tracing watermark AB stream.
+	//
 	// example:
 	//
 	// 437bd2b516ffda105d07b12a9a82****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
+	// The OSS output URL for the M3U8 file.
+	//
+	//
+	// > The region of the OSS bucket must be the same as the region of the current MPS service.
+	//
 	// example:
 	//
 	// {"Bucket":"exampleBucket","Location":"oss-cn-shanghai","Object":"out.m3u8"}
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
+	// The watermark job parameters, in JSON string format. The following parameters are supported:
+	//
+	// - m3u8Type: the algorithm type. Default value: v1.
+	//
+	//   - v1: generates an M3U8 file with absolute paths, which can be played directly. The signature authentication is valid for 24 hours. After it expires, you must resubmit the job to obtain the M3U8 file.
+	//
+	//   - v2: generates an M3U8 file with relative paths, which must be placed in the same path as the TS files.
+	//
 	// example:
 	//
 	// {"m3u8Type":"v1"}
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
-	Trace  *string `json:"Trace,omitempty" xml:"Trace,omitempty"`
+	// The tracing watermark information.
+	//
+	// example:
+	//
+	// Today Monday
+	Trace *string `json:"Trace,omitempty" xml:"Trace,omitempty"`
 }
 
 func (s SubmitTraceM3u8JobRequest) String() string {

@@ -34,33 +34,33 @@ type iQueryFpShotJobListRequest interface {
 }
 
 type QueryFpShotJobListRequest struct {
-	// The end of the time range within which the jobs to be queried were created.
+	// The latest job creation time.
 	//
-	// 	- Specify the time in the ISO 8601 standard in the
+	// - The time must be in UTC and conform to the ISO 8601 standard.
 	//
-	// 	- YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 2022-02-14T02:16:07Z
 	EndOfJobCreatedTimeRange *string `json:"EndOfJobCreatedTimeRange,omitempty" xml:"EndOfJobCreatedTimeRange,omitempty"`
-	// The ID of the media fingerprint analysis job that you want to query. To view the job ID, log on to the [ApsaraVideo Media Processing (MPS) console](https://mps.console.aliyun.com/overview), click **Tasks*	- in the left-side navigation pane, and then click the **Video DNA*	- tab on the Tasks page. You can query up to 10 media fingerprint analysis jobs at a time. Separate multiple job IDs with commas (,).
+	// The list of DNA job IDs to query. We recommend that you query up to 10 job IDs at a time. Separate multiple job IDs with commas (,).
 	//
 	// example:
 	//
 	// 88c6ca184c0e47098a5b665e2a12****
 	JobIds *string `json:"JobIds,omitempty" xml:"JobIds,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of entries to return per page.
 	//
-	// 	- Default value: **10**.
+	// - Default value: 10.
 	//
-	// 	- Valid values: **1 to 100**.
+	// - Valid values: 1 to 30.
 	//
 	// example:
 	//
 	// 10
 	MaximumPageSize *int64 `json:"MaximumPageSize,omitempty" xml:"MaximumPageSize,omitempty"`
-	// The token that is used to retrieve the next page of the query results. You do not need to specify this parameter in the first request. The response to the first request contains this parameter, which you add to the next request.
+	// The token for the next page. You do not need to specify this parameter in the first request. The service returns this token, and you can use it in the second request.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type QueryFpShotJobListRequest struct {
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The ID of the MPS queue. To view the ID of the MPS queue, log on to the [MPS console](https://mps.console.aliyun.com/overview) and choose **Global Settings*	- > **Pipelines*	- in the left-side navigation pane.
+	// The ID of the MPS queue. You can obtain the ID by choosing **Global Settings*	- > **MPS Queues and Callbacks*	- in the [**ApsaraVideo Media Processing console**](https://mps.console.aliyun.com/overview).
 	//
 	// example:
 	//
@@ -76,27 +76,27 @@ type QueryFpShotJobListRequest struct {
 	PipelineId           *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range within which the jobs to be queried were created.
+	// The earliest job creation time.
 	//
-	// 	- Specify the time in the ISO 8601 standard in the
+	// - The time must be in UTC and conform to the ISO 8601 standard.
 	//
-	// 	- YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 2021-12-22T03:48:05Z
 	StartOfJobCreatedTimeRange *string `json:"StartOfJobCreatedTimeRange,omitempty" xml:"StartOfJobCreatedTimeRange,omitempty"`
-	// The status of the jobs to be queried. Valid values:
+	// The status of the jobs to query. Valid values:
 	//
-	// 	- **All**: all jobs.
+	// - All: all jobs
 	//
-	// 	- **Queuing**: the jobs that are being queued.
+	// - Queuing: queuing
 	//
-	// 	- **Analysing**: the jobs that are in progress.
+	// - Analysing: analyzing
 	//
-	// 	- **Fail**: failed jobs.
+	// - Fail: failed
 	//
-	// 	- **Success**: successful jobs.
+	// - Success: successful
 	//
 	// example:
 	//

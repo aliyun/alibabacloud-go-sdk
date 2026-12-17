@@ -20,7 +20,10 @@ type iQueryTraceM3u8JobResponseBody interface {
 }
 
 type QueryTraceM3u8JobResponseBody struct {
+	// The returned data.
 	Data []*QueryTraceM3u8JobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The returned message.
+	//
 	// example:
 	//
 	// ok
@@ -31,6 +34,8 @@ type QueryTraceM3u8JobResponseBody struct {
 	//
 	// 5CA6E020-4102-4FFF-AA56-5ED7ECD8****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The status code.
+	//
 	// example:
 	//
 	// 200
@@ -95,38 +100,56 @@ func (s *QueryTraceM3u8JobResponseBody) Validate() error {
 }
 
 type QueryTraceM3u8JobResponseBodyData struct {
+	// The creation time.
+	//
 	// example:
 	//
 	// 1627357322
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// The update time.
+	//
 	// example:
 	//
 	// 1627357327
 	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	// The job ID.
+	//
 	// example:
 	//
 	// 88c6ca184c0e47098a5b665e2a12****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The media ID.
+	//
 	// example:
 	//
 	// 437bd2b516ffda105d07b12a9a82****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
+	// The watermarked video output.
+	//
 	// example:
 	//
 	// {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"out.mp4"}
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
+	// The status.
+	//
 	// example:
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The watermark information.
+	//
 	// example:
 	//
-	// 平头哥半导体(上海)
+	// T-Head Semiconductor(Shanghai)
 	Trace *string `json:"Trace,omitempty" xml:"Trace,omitempty"`
+	// The user data.
+	//
 	// example:
 	//
 	// 123
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
+	// The user ID.
+	//
 	// example:
 	//
 	// 13466****

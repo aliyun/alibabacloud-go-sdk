@@ -16,7 +16,7 @@ type iAddMediaWorkflowResponseBody interface {
 }
 
 type AddMediaWorkflowResponseBody struct {
-	// The information about the media workflow.
+	// The detailed information of the media workflow.
 	MediaWorkflow *AddMediaWorkflowResponseBodyMediaWorkflow `json:"MediaWorkflow,omitempty" xml:"MediaWorkflow,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,13 +62,13 @@ func (s *AddMediaWorkflowResponseBody) Validate() error {
 }
 
 type AddMediaWorkflowResponseBodyMediaWorkflow struct {
-	// The time when the media workflow was created.
+	// The creation time. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 016-04-01T05:29:37Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The ID of the media workflow. We recommend that you keep this ID for later operations on this workflow.
+	// The ID of the media workflow. We recommend that you save this ID for subsequent operations on the workflow.
 	//
 	// example:
 	//
@@ -80,23 +80,19 @@ type AddMediaWorkflowResponseBodyMediaWorkflow struct {
 	//
 	// mediaworkflow-example
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The state of the media workflow. By default, the created workflow is in the **Active*	- state.
+	// The state of the media workflow. A newly created workflow is in the **Active*	- state by default.
 	//
 	// example:
 	//
 	// Active
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The topology of the media workflow. The value is a JSON object that contains the activities and activity dependencies.
-	//
-	// example:
-	//
-	// {mediaworkflow","State":"Active","Topology":"{\\"Activities\\":{\\"Act-Start\\":{\\"Parameters\\":{\\"PipelineId\\":\\"130266f58161436a80bf07cb12c8****\\",\\"InputFile\\":\\"{\\\\\\"Bucket\\\\\\": \\\\\\"example-bucket-****\\\\\\",\\\\\\"Location\\\\\\": \\\\\\"cn-shanghai\\\\\\"}\\"},\\"Type\\":\\"Start\\"},\\"Act-Report\\":{\\"Parameters\\":{},\\"Type\\":\\"Report\\"},\\"Act-Transcode-M3U8\\":{\\"Parameters\\":{\\"Outputs\\":\\"[{\\\\\\"Object\\\\\\":\\\\\\"transcode/{ObjectPrefix}{FileName}\\\\\\",\\\\\\"TemplateId\\\\\\": \\\\\\"957d1719ee85ed6527b90cf62726****\\\\\\"}]\\",\\"OutputBucket\\":\\"example-bucket-****\\",\\"OutputLocation\\":\\"cn-shanghai\\"},\\"Type\\":\\"Transcode\\"}},\\"Dependencies\\":{\\"Act-Start\\":[\\"Act-Transcode-M3U8\\"],\\"Act-Report\\":[],\\"Act-Transcode-M3U8\\":[\\"Act-Report\\"]}}","MediaWorkflowId":"93ab850b4f6f44eab54b6e91d24d****"}]},"RequestId":"16CD0CDD-457E-420D-9755-8385075A1234"}
+	// The topology of the media workflow. The value is a JSON object that includes the activity list and activity dependencies.
 	Topology *string `json:"Topology,omitempty" xml:"Topology,omitempty"`
-	// The triggering mode of the media workflow. Valid values:
+	// The trigger mode. Valid values:
 	//
-	// 	- **OssAutoTrigger**: The media workflow is automatically triggered.
+	// - **OssAutoTrigger**: automatically triggered.
 	//
-	// 	- **NotInAuto**: The media workflow is not automatically triggered.
+	// - **NotInAuto**: not automatically triggered.
 	//
 	// example:
 	//

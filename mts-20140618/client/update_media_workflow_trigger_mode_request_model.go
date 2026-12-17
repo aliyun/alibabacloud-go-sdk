@@ -24,7 +24,7 @@ type iUpdateMediaWorkflowTriggerModeRequest interface {
 }
 
 type UpdateMediaWorkflowTriggerModeRequest struct {
-	// The ID of the media workflow that you want to update. To obtain the ID of the media workflow, you can log on to the **ApsaraVideo Media Processing (MPS) console*	- and choose **Workflows*	- > **Workflow Settings*	- in the left-side navigation pane.
+	// The ID of the media workflow to be updated. You can obtain the ID by choosing **MPS Console*	- > **Workflow Management*	- > **Workflow Settings**.
 	//
 	// This parameter is required.
 	//
@@ -36,11 +36,11 @@ type UpdateMediaWorkflowTriggerModeRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The trigger mode of the media workflow. Valid values:
+	// The trigger mode. Valid values:
 	//
-	// 	- **OssAutoTrigger**: automatically triggers the media workflow.
+	// - **OssAutoTrigger**: Automatically triggered.
 	//
-	// 	- **NotInAuto**: does not automatically trigger the media workflow.
+	// - **NotInAuto**: Not automatically triggered.
 	//
 	// This parameter is required.
 	//

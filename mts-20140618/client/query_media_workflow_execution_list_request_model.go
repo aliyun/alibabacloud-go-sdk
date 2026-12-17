@@ -26,7 +26,7 @@ type QueryMediaWorkflowExecutionListRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The IDs of the media workflow execution instances. To obtain the instance ID, log on to the **ApsaraVideo Media Processing (MPS) console*	- and choose **Workflows*	- > **Execution Instances*	- in the left-side navigation pane. Separate multiple IDs with commas (,). You can query a maximum of 10 media workflow execution instances at a time.
+	// The list of media workflow execution instance IDs. You can obtain the IDs by choosing **MPS console*	- > **Workflow management*	- > **Execution instances**. Separate multiple IDs with commas (,). You can query up to 10 IDs at a time.
 	//
 	// This parameter is required.
 	//

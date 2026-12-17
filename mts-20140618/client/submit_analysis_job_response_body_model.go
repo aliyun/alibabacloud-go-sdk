@@ -16,9 +16,9 @@ type iSubmitAnalysisJobResponseBody interface {
 }
 
 type SubmitAnalysisJobResponseBody struct {
-	// The information about the preset template analysis job that was submitted.
+	// The template analysis job for system preset templates.
 	AnalysisJob *SubmitAnalysisJobResponseBodyAnalysisJob `json:"AnalysisJob,omitempty" xml:"AnalysisJob,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,35 +62,35 @@ func (s *SubmitAnalysisJobResponseBody) Validate() error {
 }
 
 type SubmitAnalysisJobResponseBodyAnalysisJob struct {
-	// The job configurations.
+	// The job configuration.
 	AnalysisConfig *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig `json:"AnalysisConfig,omitempty" xml:"AnalysisConfig,omitempty" type:"Struct"`
-	// The error code returned if the job failed. This parameter is not returned if the job was successful.
+	// The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
 	//
 	// example:
 	//
 	// InvalidParameter.ResourceNotFound
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the job was created.
+	// The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2014-01-10T12:00:00Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The ID of the template analysis job.
+	// The template analysis job ID.
 	//
 	// example:
 	//
 	// 57f6aa3f84824309bcba67231b40****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The information about the job input.
+	// The job input.
 	InputFile *SubmitAnalysisJobResponseBodyAnalysisJobInputFile `json:"InputFile,omitempty" xml:"InputFile,omitempty" type:"Struct"`
-	// The message sent by MNS to notify users of the job result.
+	// The result of the MNS notification sent to the user when the job is completed.
 	MNSMessageResult *SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult `json:"MNSMessageResult,omitempty" xml:"MNSMessageResult,omitempty" type:"Struct"`
-	// The error message returned if the job failed.
+	// The error message returned when the analysis fails.
 	//
 	// example:
 	//
-	// The resource operated \\"PipelineId\\" cannot be found
+	// The resource operated \"PipelineId\" cannot be found
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The transcoding progress.
 	//
@@ -98,38 +98,38 @@ type SubmitAnalysisJobResponseBodyAnalysisJob struct {
 	//
 	// 100
 	Percent *int64 `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The ID of the MPS queue to which the analysis job was submitted.
+	// The MPS queue ID.
 	//
 	// example:
 	//
 	// bb558c1cc25b45309aab5be44d19****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The priority of the job in the MPS queue to which the job was submitted.
+	// The priority of the job in the corresponding MPS queue.
 	//
-	// 	- Valid values: **1 to 10**. A value of 10 indicates the highest priority.
+	// - Valid values: **[1,10\]**. A value of 10 indicates the highest priority.
 	//
-	// 	- Default value: **10**.
+	// - Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	Priority *string `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The status of the job. Valid values:
+	// The job status. Valid values:
 	//
-	// 	- **Submitted**: The job is submitted.
+	// - **Submitted**: The job is submitted.
 	//
-	// 	- **Analyzing**: The job is being run.
+	// - **Analyzing**: The job is being analyzed.
 	//
-	// 	- **Success**: The job is successful.
+	// - **Success**: The analysis succeeded.
 	//
-	// 	- **Fail**: The job fails.
+	// - **Fail**: The analysis failed.
 	//
 	// example:
 	//
 	// Success
 	State        *string                                               `json:"State,omitempty" xml:"State,omitempty"`
 	TemplateList *SubmitAnalysisJobResponseBodyAnalysisJobTemplateList `json:"TemplateList,omitempty" xml:"TemplateList,omitempty" type:"Struct"`
-	// The custom data.
+	// The user-defined data.
 	//
 	// example:
 	//
@@ -287,9 +287,9 @@ func (s *SubmitAnalysisJobResponseBodyAnalysisJob) Validate() error {
 }
 
 type SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig struct {
-	// The control on the attributes of the job output.
+	// The property control.
 	PropertiesControl *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl `json:"PropertiesControl,omitempty" xml:"PropertiesControl,omitempty" type:"Struct"`
-	// The quality control on the job output.
+	// The output quality control.
 	QualityControl *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl `json:"QualityControl,omitempty" xml:"QualityControl,omitempty" type:"Struct"`
 }
 
@@ -334,15 +334,15 @@ func (s *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfig) Validate() erro
 }
 
 type SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl struct {
-	// The cropping configurations of video images.
+	// The video cropping configuration.
 	Crop *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop `json:"Crop,omitempty" xml:"Crop,omitempty" type:"Struct"`
-	// Indicates whether deinterlacing was forced to run. Valid values:
+	// The forced scan mode determination. Valid values:
 	//
-	// 	- **Auto**: Deinterlacing was automatically run.
+	// - **Auto**: Automatic.
 	//
-	// 	- **Force**: Deinterlacing was forced to run.
+	// - **Force**: Forced deinterlacing.
 	//
-	// 	- **None**: Deinterlacing was forced not to run.
+	// - **None**: No forced deinterlacing.
 	//
 	// example:
 	//
@@ -386,45 +386,45 @@ func (s *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl
 }
 
 type SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControlCrop struct {
-	// The height of the video after the margins were cropped out.
+	// The height after cropping.
 	//
-	// > This parameter is invalid if the **Mode*	- parameter is set to Auto or None.
+	// > If **Mode*	- is set to Auto or None, this value does not take effect.
 	//
 	// example:
 	//
 	// 8
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The left margin that was cropped out.
+	// The left margin for cropping.
 	//
-	// > This parameter is invalid if the **Mode*	- parameter is set to Auto or None.
+	// > If **Mode*	- is set to Auto or None, this value does not take effect.
 	//
 	// example:
 	//
 	// 8
 	Left *string `json:"Left,omitempty" xml:"Left,omitempty"`
-	// The cropping mode. Valid values:
+	// The cropping method. Valid values:
 	//
-	// 	- **Auto**: Cropping was automatically run. This is the default value.
+	// - **Auto**: Automatic. This is the default value.
 	//
-	// 	- **Force**: Cropping was forced to run.
+	// - **Force**: Forced.
 	//
-	// 	- **None**: Cropping was forced not to run.
+	// - **None**: No forced cropping.
 	//
 	// example:
 	//
 	// Auto
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The top margin that was cropped out.
+	// The top margin for cropping.
 	//
-	// > This parameter is invalid if the **Mode*	- parameter is set to Auto or None.
+	// > If **Mode*	- is set to Auto or None, this value does not take effect.
 	//
 	// example:
 	//
 	// 8
 	Top *string `json:"Top,omitempty" xml:"Top,omitempty"`
-	// The width of the video after the margins were cropped out.
+	// The width after cropping.
 	//
-	// > This parameter is invalid if the **Mode*	- parameter is set to Auto or None.
+	// > If **Mode*	- is set to Auto or None, this value does not take effect.
 	//
 	// example:
 	//
@@ -490,19 +490,19 @@ func (s *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigPropertiesControl
 }
 
 type SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl struct {
-	// The playback mode. Valid values:
+	// The playback method. Valid values:
 	//
-	// 	- **network**: online playback
+	// - **network**: Online.
 	//
-	// 	- **local**: playback on local devices
+	// - **local**: Local.
 	//
-	// 	- Default value: **network**.
+	// Default value: **network**.
 	//
 	// example:
 	//
 	// network
 	MethodStreaming *string `json:"MethodStreaming,omitempty" xml:"MethodStreaming,omitempty"`
-	// The quality level of the output file.
+	// The output quality level.
 	//
 	// example:
 	//
@@ -541,19 +541,19 @@ func (s *SubmitAnalysisJobResponseBodyAnalysisJobAnalysisConfigQualityControl) V
 }
 
 type SubmitAnalysisJobResponseBodyAnalysisJobInputFile struct {
-	// The name of the OSS bucket.
+	// The OSS bucket.
 	//
 	// example:
 	//
 	// example-bucket
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The ID of the OSS region.
+	// The OSS region.
 	//
 	// example:
 	//
 	// oss-cn-hangzhou
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The name of the OSS object that is used as the input file.
+	// The OSS object.
 	//
 	// example:
 	//
@@ -601,19 +601,19 @@ func (s *SubmitAnalysisJobResponseBodyAnalysisJobInputFile) Validate() error {
 }
 
 type SubmitAnalysisJobResponseBodyAnalysisJobMNSMessageResult struct {
-	// The error code returned if the job failed. This parameter is not returned if the job was successful.
+	// The error code returned when the analysis fails. This parameter is not returned when the analysis is successful.
 	//
 	// example:
 	//
 	// InvalidParameter.ResourceNotFound
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned if the job failed. This parameter is not returned if the job was successful.
+	// The error message returned when the analysis fails. This parameter is not returned when the analysis is successful.
 	//
 	// example:
 	//
-	// The resource operated \\"PipelineId\\" cannot be found
+	// The resource operated \"PipelineId\" cannot be found
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the message returned if the job was successful. This parameter is not returned if the job failed.
+	// The message ID returned when the analysis is successful. This parameter is not returned when the analysis fails.
 	//
 	// example:
 	//

@@ -21,7 +21,7 @@ type iQueryMediaCensorJobListResponseBody interface {
 
 type QueryMediaCensorJobListResponseBody struct {
 	MediaCensorJobList *QueryMediaCensorJobListResponseBodyMediaCensorJobList `json:"MediaCensorJobList,omitempty" xml:"MediaCensorJobList,omitempty" type:"Struct"`
-	// The token that is used to retrieve the next page of the query results. The value is a UUID that contains 32 characters. If the returned query results cannot be displayed within one page, this parameter is returned. The value of this parameter is updated for each query.
+	// The token for the next page, which is a 32-character UUID. This parameter is returned when the query results exceed one page. The value is updated with each query.
 	//
 	// example:
 	//

@@ -19,7 +19,7 @@ type iListJobResponseBody interface {
 
 type ListJobResponseBody struct {
 	JobList *ListJobResponseBodyJobList `json:"JobList,omitempty" xml:"JobList,omitempty" type:"Struct"`
-	// The pagination token. It can be used in the next request to retrieve a new page of results.
+	// The token for the next page. Record this token and pass it in the next request.
 	//
 	// example:
 	//

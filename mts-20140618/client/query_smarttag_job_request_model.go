@@ -24,6 +24,8 @@ type iQuerySmarttagJobRequest interface {
 }
 
 type QuerySmarttagJobRequest struct {
+	// The ID of the smart tag job to query. You can obtain the ID from the response parameters of the [Submit a smart tag job](https://help.aliyun.com/document_detail/163486.html) operation.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -32,6 +34,12 @@ type QuerySmarttagJobRequest struct {
 	JobId        *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The additional request parameters, represented as a JSON string. Example: `{"labelResultType":"auto"}`. The labelResultType parameter is of the String type. Valid values:
+	//
+	// - **auto**: machine tagging results.
+	//
+	// - **hmi**: human-machine collaboration results.
+	//
 	// example:
 	//
 	// {"labelResultType":"auto"}

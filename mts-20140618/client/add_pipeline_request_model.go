@@ -30,7 +30,7 @@ type iAddPipelineRequest interface {
 }
 
 type AddPipelineRequest struct {
-	// The name of the MPS queue. The name can be up to 128 bytes in size.
+	// The name of the MPS queue. The maximum length is 128 bytes.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type AddPipelineRequest struct {
 	//
 	// test-pipeline
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The Message Service (MNS) configuration.
+	// The MNS notification configuration.
 	//
 	// example:
 	//
@@ -56,15 +56,15 @@ type AddPipelineRequest struct {
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
 	// The type of the MPS queue. Valid values:
 	//
-	// 	- **Boost**: MPS queue with transcoding speed boosted.
+	// - **Boost**: Boost transcoding.
 	//
-	// 	- **Standard**: standard MPS queue.
+	// - **Standard**: Standard MPS queue.
 	//
-	// 	- **NarrowBandHDV2**: MPS queue that supports Narrowband HD 2.0.
+	// - **NarrowBandHDV2**: Narrowband HD 2.0.
 	//
-	// 	- **AIVideoCover**: MPS queue for intelligent snapshot capture.
+	// - **AIVideoCover**: Intelligent snapshot.
 	//
-	// 	- **AIVideoTag**: MPS queue for video tagging. The supported regions are China (Shanghai), China (Beijing), and China (Hangzhou).
+	// - **AIVideoTag**: Video tagging (supported in the China (Shanghai), China (Beijing), and China (Hangzhou) regions).
 	//
 	// Default value: **Standard**.
 	//
@@ -72,7 +72,7 @@ type AddPipelineRequest struct {
 	//
 	// Standard
 	Speed *string `json:"Speed,omitempty" xml:"Speed,omitempty"`
-	// The level of the MPS queue. Valid values: **1 to 3**.
+	// The level of the MPS queue. Valid values: **[1,3\]**.
 	//
 	// example:
 	//

@@ -20,7 +20,10 @@ type iQueryTraceExtractJobResponseBody interface {
 }
 
 type QueryTraceExtractJobResponseBody struct {
+	// The returned data.
 	Data *QueryTraceExtractJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The returned message.
+	//
 	// example:
 	//
 	// ok
@@ -31,6 +34,8 @@ type QueryTraceExtractJobResponseBody struct {
 	//
 	// 7D9F3008-9316-5817-BFA3-6180D752039D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The status code.
+	//
 	// example:
 	//
 	// 200
@@ -91,6 +96,8 @@ func (s *QueryTraceExtractJobResponseBody) Validate() error {
 }
 
 type QueryTraceExtractJobResponseBodyData struct {
+	// The tracing watermark information.
+	//
 	// example:
 	//
 	// example water mark

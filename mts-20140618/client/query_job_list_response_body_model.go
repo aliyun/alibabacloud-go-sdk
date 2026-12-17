@@ -20,7 +20,7 @@ type iQueryJobListResponseBody interface {
 type QueryJobListResponseBody struct {
 	JobList        *QueryJobListResponseBodyJobList        `json:"JobList,omitempty" xml:"JobList,omitempty" type:"Struct"`
 	NonExistJobIds *QueryJobListResponseBodyNonExistJobIds `json:"NonExistJobIds,omitempty" xml:"NonExistJobIds,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -20,15 +20,7 @@ type iQueryAnalysisJobListResponseBody interface {
 type QueryAnalysisJobListResponseBody struct {
 	AnalysisJobList        *QueryAnalysisJobListResponseBodyAnalysisJobList        `json:"AnalysisJobList,omitempty" xml:"AnalysisJobList,omitempty" type:"Struct"`
 	NonExistAnalysisJobIds *QueryAnalysisJobListResponseBodyNonExistAnalysisJobIds `json:"NonExistAnalysisJobIds,omitempty" xml:"NonExistAnalysisJobIds,omitempty" type:"Struct"`
-	// The status of the job. Valid values:
-	//
-	// 	- **Submitted**: The job has been submitted.
-	//
-	// 	- **Analyzing**: The job is being run.
-	//
-	// 	- **Success**: The job is successful.
-	//
-	// 	- **Fail**: The job fails.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iQueryMediaInfoJobListResponseBody interface {
 type QueryMediaInfoJobListResponseBody struct {
 	MediaInfoJobList        *QueryMediaInfoJobListResponseBodyMediaInfoJobList        `json:"MediaInfoJobList,omitempty" xml:"MediaInfoJobList,omitempty" type:"Struct"`
 	NonExistMediaInfoJobIds *QueryMediaInfoJobListResponseBodyNonExistMediaInfoJobIds `json:"NonExistMediaInfoJobIds,omitempty" xml:"NonExistMediaInfoJobIds,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -679,10 +679,14 @@ type QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStre
 	Index              *string `json:"Index,omitempty" xml:"Index,omitempty"`
 	Lang               *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	NumFrames          *string `json:"NumFrames,omitempty" xml:"NumFrames,omitempty"`
-	SampleFmt          *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
-	Samplerate         *string `json:"Samplerate,omitempty" xml:"Samplerate,omitempty"`
-	StartTime          *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	Timebase           *string `json:"Timebase,omitempty" xml:"Timebase,omitempty"`
+	// example:
+	//
+	// aac_he
+	Profile    *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
+	SampleFmt  *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
+	Samplerate *string `json:"Samplerate,omitempty" xml:"Samplerate,omitempty"`
+	StartTime  *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	Timebase   *string `json:"Timebase,omitempty" xml:"Timebase,omitempty"`
 }
 
 func (s QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) String() string {
@@ -743,6 +747,10 @@ func (s *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobProperties
 
 func (s *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) GetNumFrames() *string {
 	return s.NumFrames
+}
+
+func (s *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) GetProfile() *string {
+	return s.Profile
 }
 
 func (s *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) GetSampleFmt() *string {
@@ -823,6 +831,11 @@ func (s *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobProperties
 
 func (s *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) SetNumFrames(v string) *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream {
 	s.NumFrames = &v
+	return s
+}
+
+func (s *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) SetProfile(v string) *QueryMediaInfoJobListResponseBodyMediaInfoJobListMediaInfoJobPropertiesStreamsAudioStreamListAudioStream {
+	s.Profile = &v
 	return s
 }
 

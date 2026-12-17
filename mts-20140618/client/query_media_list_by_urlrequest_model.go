@@ -30,11 +30,11 @@ type iQueryMediaListByURLRequest interface {
 }
 
 type QueryMediaListByURLRequest struct {
-	// The OSS URLs of the media files. To obtain the OSS URL of a media file, you can perform the following operations in the ApsaraVideo Media Processing (MPS) console: In the left-side navigation pane, choose **Media Management*	- > **Media List**. Find the media file whose OSS URL you want to view and click **Manage*	- in the **Actions*	- column. The OSS URL of the media file is displayed on the **Obtain Encoding URL*	- tab. Separate multiple URLs with commas (,). You can query up to 10 media files at a time.
+	// The URLs of the media files to be queried. You can log on to the MPS console, choose **Media management*	- > **Media list*	- to find the media file to be queried, click **Manage*	- in the **Actions*	- column, and obtain the media file URL on the **Obtain transcoding URL*	- tab. Separate multiple URLs with commas (,). You can query up to 10 URLs at a time.
 	//
-	// 	- The URL complies with RFC 3986 and is encoded in UTF-8, with reserved characters being percent-encoded. The value can be up to 3,200 bytes in size. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+	// - The URL must comply with RFC 3986. It must be UTF-8 encoded, and reserved characters must be URL-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html). The URL cannot exceed 3,200 bytes in length.
 	//
-	// 	- Only OSS HTTP URLs are supported. Alibaba Cloud CDN URLs and HTTPS URLs are not supported.
+	// - Only OSS HTTP URLs are supported. CDN URLs and HTTPS URLs are not supported.
 	//
 	// This parameter is required.
 	//
@@ -42,43 +42,59 @@ type QueryMediaListByURLRequest struct {
 	//
 	// http://example-bucket-****.oss-cn-shanghai.aliyuncs.com/example.mp4
 	FileURLs *string `json:"FileURLs,omitempty" xml:"FileURLs,omitempty"`
-	// Specifies whether to include media information in the returned result.
+	// Specifies whether the response includes media information.
 	//
-	// 	- Valid values: true and false.
+	// Valid values:
 	//
-	// 	- Default value: **false**.
+	// - true: Included.
 	//
-	// > To obtain detailed information about the media files, set this parameter to true.
+	// - false: Not included.
+	//
+	// Default value: **false**.
+	//
+	//     > To obtain detailed media information, set this parameter to true.
 	//
 	// example:
 	//
 	// true
 	IncludeMediaInfo *bool `json:"IncludeMediaInfo,omitempty" xml:"IncludeMediaInfo,omitempty"`
-	// Specifies whether to include playback information in the returned result.
+	// Specifies whether the response includes playback information.
 	//
-	// 	- Valid values: true and false.
+	// Valid values:
 	//
-	// 	- Default value: **false**.
+	// - true: Included.
+	//
+	// - false: Not included.
+	//
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// true
 	IncludePlayList *bool `json:"IncludePlayList,omitempty" xml:"IncludePlayList,omitempty"`
-	// Specifies whether to include snapshot information in the returned result.
+	// Specifies whether the response includes snapshot information.
 	//
-	// 	- Valid values: true and false.
+	// Valid values:
 	//
-	// 	- Default value: **false**.
+	// - true: Included.
+	//
+	// - false: Not included.
+	//
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// true
 	IncludeSnapshotList *bool `json:"IncludeSnapshotList,omitempty" xml:"IncludeSnapshotList,omitempty"`
-	// Specifies whether to include summaries in the returned result.
+	// Specifies whether the response includes the summary list.
 	//
-	// 	- Valid values: true and false.
+	// Valid values:
 	//
-	// 	- Default value: **false**.
+	// - true: Yes.
+	//
+	// - false: No.
+	//
+	// Default value: **false**.
 	//
 	// example:
 	//

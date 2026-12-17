@@ -16,13 +16,13 @@ type iUpdateTemplateResponseBody interface {
 }
 
 type UpdateTemplateResponseBody struct {
-	// The type of the transcoding template.
+	// The request ID.
 	//
 	// example:
 	//
 	// 5E4FB22E-B9EA-4E24-8FFC-B407EA71QW21
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The type of the transcoding template.
+	// The transcoding template type.
 	Template *UpdateTemplateResponseBodyTemplate `json:"Template,omitempty" xml:"Template,omitempty" type:"Struct"`
 }
 
@@ -62,43 +62,37 @@ func (s *UpdateTemplateResponseBody) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplate struct {
-	// The audio codec settings.
+	// The audio codec configuration.
 	Audio *UpdateTemplateResponseBodyTemplateAudio `json:"Audio,omitempty" xml:"Audio,omitempty" type:"Struct"`
-	// The container format.
+	// The container.
 	Container *UpdateTemplateResponseBodyTemplateContainer `json:"Container,omitempty" xml:"Container,omitempty" type:"Struct"`
-	// The container configurations.
+	// The transcoding template ID.
 	//
 	// example:
 	//
 	// 16f01ad6175e4230ac42bb5182cd****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The transmuxing configurations for WebP.
+	// The transcoding muxing configuration.
 	MuxConfig *UpdateTemplateResponseBodyTemplateMuxConfig `json:"MuxConfig,omitempty" xml:"MuxConfig,omitempty" type:"Struct"`
-	// The audio codec configurations.
+	// The template name.
 	//
 	// example:
 	//
 	// MPS-example
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The transmuxing configurations.
+	// The status of the template.
+	//
+	// - **Normal**: Normal.
+	//
+	// - **Deleted**: Deleted.
 	//
 	// example:
 	//
 	// Normal
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// Indicates whether the audio bitrate is checked. If the bitrate of the output audio is greater than the bitrate of the input audio, the bitrate of the input audio is retained after transcoding. In this case, the specified audio bitrate does not take effect. This parameter has a lower priority than the IsCheckAudioBitrateFail parameter. Valid values:
-	//
-	// 	- **true**: The audio bitrate is checked.
-	//
-	// 	- **false**: The audio bitrate is not checked.
-	//
-	// 	- Default value:
-	//
-	//     	- If the parameter is left empty and the codec of the output audio is different from that of the input audio, the default value is false.
-	//
-	//     	- If the parameter is left empty and the codec of the output audio is the same as that of the input audio, the default value is true.
+	// The general transcoding configuration.
 	TransConfig *UpdateTemplateResponseBodyTemplateTransConfig `json:"TransConfig,omitempty" xml:"TransConfig,omitempty" type:"Struct"`
-	// The video codec configurations.
+	// The video codec configuration.
 	Video *UpdateTemplateResponseBodyTemplateVideo `json:"Video,omitempty" xml:"Video,omitempty" type:"Struct"`
 }
 
@@ -212,73 +206,83 @@ func (s *UpdateTemplateResponseBodyTemplate) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateAudio struct {
-	// The ID of the transcoding template.
+	// The audio bitrate of the output file.
+	//
+	// - Valid values: **[8,1000\]**.
+	//
+	// - Unit: Kbps.
+	//
+	// - Default value: **128**.
 	//
 	// example:
 	//
 	// 500
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The audio bitrate of the output file.
-	//
-	// 	- Valid values: 8 to 1000.****
-	//
-	// 	- Unit: Kbit/s.
-	//
-	// 	- Default value: **128**.
+	// The number of audio channels. Default value: **2**.
 	//
 	// example:
 	//
 	// 2
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The sampling rate.
+	// The audio codec format. Default value: **aac**. Valid values:
 	//
-	// 	- Unit: Hz.
+	// - **aac**
 	//
-	// 	- Default value: **44100**.
+	// - **mp3**
+	//
+	// - **vorbis**
+	//
+	// - **flac**
 	//
 	// example:
 	//
 	// aac
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// Indicates whether the audio stream is deleted.
+	// The audio encoding preset. Valid values when **Codec*	- is set to **aac**:
 	//
-	// 	- **true**: The audio stream is deleted.
+	// - **aac_low**
 	//
-	// 	- **false**: The audio stream is retained.
+	// - **aac_he**
 	//
-	// 	- Default value: **false**.
+	// - **aac_he_v2**
+	//
+	// - **aac_ld**
+	//
+	// - **aac_eld**
 	//
 	// example:
 	//
 	// aac_low
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The number of sound channels. Default value: **2**.
+	// The intensity of the independent denoising algorithm.
 	//
 	// example:
 	//
 	// 1
 	Qscale *string `json:"Qscale,omitempty" xml:"Qscale,omitempty"`
-	// The audio codec format. Default value: **aac**. Valid values:
+	// Specifies whether to delete the audio stream.
 	//
-	// 	- **aac**
+	// - **true**: Deletes the audio stream.
 	//
-	// 	- **mp3**
+	// - **false**: Retains the audio stream.
 	//
-	// 	- **vorbis**
-	//
-	// 	- **flac**
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	Remove *string `json:"Remove,omitempty" xml:"Remove,omitempty"`
-	// The level of the independent denoising algorithm.
+	// The sampling rate.
+	//
+	// - Unit: Hz.
+	//
+	// - Default value: **44100**.
 	//
 	// example:
 	//
 	// 44100
 	Samplerate *string `json:"Samplerate,omitempty" xml:"Samplerate,omitempty"`
-	// The volume control configurations.
+	// The volume control settings.
 	Volume *UpdateTemplateResponseBodyTemplateAudioVolume `json:"Volume,omitempty" xml:"Volume,omitempty" type:"Struct"`
 }
 
@@ -372,43 +376,43 @@ func (s *UpdateTemplateResponseBodyTemplateAudio) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateAudioVolume struct {
-	// The expected volume.
+	// The target integrated loudness.
 	//
-	// 	- This parameter takes effect only if the value of Method is dynamic.
+	// - This parameter takes effect only when Method is set to dynamic.
 	//
-	// 	- Unit: decibel.
+	// - Unit: dB.
 	//
-	// 	- Valid values: [-70,-5].
+	// - Valid values: [-70,-5].
 	//
-	// 	- Default value: -6.
+	// - Default value: -6.
 	//
 	// example:
 	//
 	// -6
 	IntegratedLoudnessTarget *string `json:"IntegratedLoudnessTarget,omitempty" xml:"IntegratedLoudnessTarget,omitempty"`
-	// The increased volume relative to the volume of the input audio.
+	// The volume increase relative to the input audio.
 	//
-	// 	- This parameter takes effect only if the value of Method is linear.
+	// - This parameter takes effect only when Method is set to linear.
 	//
-	// 	- Unit: decibel.
+	// - Unit: dB.
 	//
-	// 	- Valid values: less than or equal to 20.
+	// - Valid values: up to 20 dB.
 	//
-	// 	- Default value: -20.
+	// - Default value: -20 dB.
 	//
 	// example:
 	//
 	// -20
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The range of the volume relative to the expected volume.
+	// The loudness range relative to the target volume.
 	//
-	// 	- This parameter takes effect only if the value of Method is dynamic.
+	// - This parameter takes effect only when Method is set to dynamic.
 	//
-	// 	- Unit: decibel.
+	// - Unit: dB.
 	//
-	// 	- Valid values: [1,20].
+	// - Valid values: [1,20].
 	//
-	// 	- Default value: 8.
+	// - Default value: 8.
 	//
 	// example:
 	//
@@ -416,11 +420,11 @@ type UpdateTemplateResponseBodyTemplateAudioVolume struct {
 	LoudnessRangeTarget *string `json:"LoudnessRangeTarget,omitempty" xml:"LoudnessRangeTarget,omitempty"`
 	// The volume adjustment method. Valid values:
 	//
-	// 	- **auto**
+	// - **auto**: automatic adjustment.
 	//
-	// 	- **dynamic**
+	// - **dynamic**: dynamic adjustment.
 	//
-	// 	- **linear**
+	// - **linear**: linear adjustment.
 	//
 	// example:
 	//
@@ -428,7 +432,7 @@ type UpdateTemplateResponseBodyTemplateAudioVolume struct {
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
 	// The volume adjustment coefficient.
 	//
-	// This parameter takes effect only if the value of Method is adaptive.
+	// This parameter takes effect only when Method is set to adaptive.
 	//
 	// Valid values: [0,1].
 	//
@@ -440,13 +444,13 @@ type UpdateTemplateResponseBodyTemplateAudioVolume struct {
 	PeakLevel *string `json:"PeakLevel,omitempty" xml:"PeakLevel,omitempty"`
 	// The peak volume.
 	//
-	// 	- This parameter takes effect only if the value of Method is dynamic.
+	// - This parameter takes effect only when Method is set to dynamic.
 	//
-	// 	- Unit: decibel.
+	// - Unit: dB.
 	//
-	// 	- Valid values: [-9,0].
+	// - Valid values: [-9,0].
 	//
-	// 	- Default value: -1.
+	// - Default value: -1.
 	//
 	// example:
 	//
@@ -551,11 +555,11 @@ func (s *UpdateTemplateResponseBodyTemplateContainer) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateMuxConfig struct {
-	// The duration for which the final frame is paused. Unit: milliseconds.
+	// The muxing configuration for GIF.
 	Gif *UpdateTemplateResponseBodyTemplateMuxConfigGif `json:"Gif,omitempty" xml:"Gif,omitempty" type:"Struct"`
-	// The length of the segment. Unit: seconds.
+	// The segment configuration.
 	Segment *UpdateTemplateResponseBodyTemplateMuxConfigSegment `json:"Segment,omitempty" xml:"Segment,omitempty" type:"Struct"`
-	// The loop count.
+	// The muxing configuration for WebP.
 	Webp *UpdateTemplateResponseBodyTemplateMuxConfigWebp `json:"Webp,omitempty" xml:"Webp,omitempty" type:"Struct"`
 }
 
@@ -614,25 +618,25 @@ func (s *UpdateTemplateResponseBodyTemplateMuxConfig) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateMuxConfigGif struct {
-	// The loop count.
+	// The palette color dithering method. Valid values for the dithering algorithm: sierra and bayer.
 	//
 	// example:
 	//
 	// bayer
 	DitherMode *string `json:"DitherMode,omitempty" xml:"DitherMode,omitempty"`
-	// The color dithering algorithm of the palette. Valid values: sierra and bayer.
+	// The pause duration of the last frame. Unit: milliseconds.
 	//
 	// example:
 	//
 	// false
 	FinalDelay *string `json:"FinalDelay,omitempty" xml:"FinalDelay,omitempty"`
-	// The segment configurations.
+	// The custom palette feature.
 	//
 	// example:
 	//
 	// 0
 	IsCustomPalette *string `json:"IsCustomPalette,omitempty" xml:"IsCustomPalette,omitempty"`
-	// Indicates whether the custom palette is used.
+	// The number of loops.
 	//
 	// example:
 	//
@@ -689,7 +693,7 @@ func (s *UpdateTemplateResponseBodyTemplateMuxConfigGif) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateMuxConfigSegment struct {
-	// The name of the template.
+	// The segment duration. Unit: seconds.
 	//
 	// example:
 	//
@@ -719,7 +723,7 @@ func (s *UpdateTemplateResponseBodyTemplateMuxConfigSegment) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateMuxConfigWebp struct {
-	// The transmuxing configurations for GIF.
+	// The number of loops.
 	//
 	// example:
 	//
@@ -749,95 +753,101 @@ func (s *UpdateTemplateResponseBodyTemplateMuxConfigWebp) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateTransConfig struct {
-	// Indicates whether the video bitrate is checked. If this parameter is set to true and the system detects that the video bitrate of the output file is greater than that of the input file, the video bitrate of the input file is retained after transcoding. Valid values:
+	// The resolution rewriting method. Default value: **none**. Valid values:
 	//
-	// 	- **true**: The video bitrate is checked.
+	// - rescale: range stretching
 	//
-	// 	- **false**: The video bitrate is not checked.
+	// - crop: batch cropping
 	//
-	// 	- Default value: **false**.
+	// - none: no change.
 	//
 	// example:
 	//
 	// none
 	AdjDarMethod *string `json:"AdjDarMethod,omitempty" xml:"AdjDarMethod,omitempty"`
-	// The transcoding mode. Default value: **onepass**. Valid values:
+	// Specifies whether to check the audio bitrate. If the output audio bitrate is greater than the source audio bitrate, the output audio bitrate is considered equal to the source audio bitrate, and the specified audio bitrate parameter does not take effect. The priority of this parameter is lower than that of IsCheckAudioBitrateFail.
 	//
-	// 	- **onepass**
+	// - **true**: Checks the audio bitrate.
 	//
-	// 	- **twopass**
+	// - **false**: Does not check the audio bitrate.
 	//
-	// 	- **CBR**
+	// - Default value:
+	//
+	//     - If the parameter is empty and the codec is different from that of the input source: false.
+	//
+	//     - If the parameter is empty and the codec is the same as that of the input source: true.
 	//
 	// example:
 	//
 	// false
 	IsCheckAudioBitrate *string `json:"IsCheckAudioBitrate,omitempty" xml:"IsCheckAudioBitrate,omitempty"`
-	// The status of the template. Valid values:
+	// Specifies whether to check the audio bitrate. The priority of this parameter is higher than that of IsCheckAudioBitrate.
 	//
-	// 	- **Normal**: The template is normal.
+	// - **true**: Checks the audio bitrate.
 	//
-	// 	- **Deleted**: The template is deleted.
+	// - **false**: Does not check the audio bitrate.
+	//
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	IsCheckAudioBitrateFail *string `json:"IsCheckAudioBitrateFail,omitempty" xml:"IsCheckAudioBitrateFail,omitempty"`
-	// Indicates whether the video bitrate is checked. This parameter has a higher priority than the IsCheckVideoBitrate parameter. Valid values:
+	// Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), the output resolution is set to the input resolution.
 	//
-	// 	- **true**: The video bitrate is checked
+	// - **true**: Checks the resolution.
 	//
-	// 	- **false**: The video bitrate is not checked.
+	// - **false**: Does not check the resolution.
 	//
-	// 	- Default value: **false**.
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	IsCheckReso *string `json:"IsCheckReso,omitempty" xml:"IsCheckReso,omitempty"`
-	// Indicates whether the audio bitrate is checked. This parameter has a higher priority than the IsCheckAudioBitrate parameter. Valid values:
+	// Specifies whether to check the resolution. If the output resolution is greater than the input resolution (based on width or height), a transcoding failure is returned.
 	//
-	// 	- **true**: The audio bitrate is checked.
+	// - **true**: Checks the resolution.
 	//
-	// 	- **false**: The audio bitrate is not checked.
+	// - **false**: Does not check the resolution.
 	//
-	// 	- Default value: **false**.
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	IsCheckResoFail *string `json:"IsCheckResoFail,omitempty" xml:"IsCheckResoFail,omitempty"`
-	// Indicates whether the resolution is checked. If this parameter is set to true and the system detects that the resolution of the output file is higher than that of the input file based on the width or height, an error that indicates a transcoding failure is returned. Valid values:
+	// Specifies whether to check the video bitrate. If the output video bitrate is greater than the input video bitrate, the output video bitrate is set to the input video bitrate.
 	//
-	// 	- **true**: The resolution is checked.
+	// - **true**: Checks the video bitrate.
 	//
-	// 	- **false**: The resolution is not checked.
+	// - **false**: Does not check the video bitrate.
 	//
-	// 	- Default value: **false**.
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	IsCheckVideoBitrate *string `json:"IsCheckVideoBitrate,omitempty" xml:"IsCheckVideoBitrate,omitempty"`
-	// The method of resolution adjustment. Default value: **none**. Valid values:
+	// Specifies whether to check the video bitrate. The priority of this parameter is higher than that of IsCheckVideoBitrate.
 	//
-	// 	- rescale: The input video is rescaled.
+	// - **true**: Checks the video bitrate.
 	//
-	// 	- crop: The input video is cropped.
+	// - **false**: Does not check the video bitrate.
 	//
-	// 	- none: No change is made.
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	IsCheckVideoBitrateFail *string `json:"IsCheckVideoBitrateFail,omitempty" xml:"IsCheckVideoBitrateFail,omitempty"`
-	// Indicates whether the resolution is checked. If the output resolution is higher than the input resolution based on the width or height, the input resolution is retained after transcoding. Valid values:
+	// The transcoding mode. Default value: **onepass**. Valid values:
 	//
-	// 	- **true**: The resolution is checked.
+	// - **onepass**
 	//
-	// 	- **false**: The resolution is not checked.
+	// - **twopass**
 	//
-	// 	- Default value: **false**.
+	// - **CBR**
 	//
 	// example:
 	//
@@ -930,117 +940,109 @@ func (s *UpdateTemplateResponseBodyTemplateTransConfig) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateVideo struct {
-	// The maximum bitrate of the video. Unit: Kbit/s.
+	// The average video bitrate. Unit: Kbps.
 	//
 	// example:
 	//
 	// 200
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The upper limit of the total bitrate. Unit: Kbit/s.
+	// The average video bitrate range.
 	BitrateBnd *UpdateTemplateResponseBodyTemplateVideoBitrateBnd `json:"BitrateBnd,omitempty" xml:"BitrateBnd,omitempty" type:"Struct"`
-	// The level of quality control on the video.
+	// The buffer size.
+	//
+	// - Unit: Kb.
+	//
+	// - Default value: **6000**.
 	//
 	// example:
 	//
 	// 6000
 	Bufsize *string `json:"Bufsize,omitempty" xml:"Bufsize,omitempty"`
-	// The height of the output video.
-	//
-	// 	- Unit: pixel.
-	//
-	// 	- Default value: the height of the input video.
+	// The codec format. Default value: **H.264**.
 	//
 	// example:
 	//
 	// H.264
 	Codec *string `json:"Codec,omitempty" xml:"Codec,omitempty"`
-	// Indicates whether the video stream is deleted. Valid values:
+	// The constant rate factor (CRF) for bitrate and quality control.
 	//
-	// 	- **true**: The video stream is deleted.
+	// - Default value: If the encoding format is H.264, the default value is **23**. If the encoding format is H.265, the default value is **26**.
 	//
-	// 	- **false**: The video stream is retained.
-	//
-	// 	- Default value: **false**.
+	// - If Crf is specified, the Bitrate parameter becomes invalid.
 	//
 	// example:
 	//
 	// 15
 	Crf *string `json:"Crf,omitempty" xml:"Crf,omitempty"`
-	// The average bitrate of the video. Unit: Kbit/s.
+	// The video cropping mode. Two modes are supported:
+	//
+	// - **Automatic black border detection and cropping**: Set the value to "border".
+	//
+	// - **Custom cropping**: Crop the video by using a custom format. Parameter format: width:height:left:top. Example: 1280:800:0:140.
 	//
 	// example:
 	//
 	// border
 	Crop *string `json:"Crop,omitempty" xml:"Crop,omitempty"`
-	// The average bitrate range of the video.
+	// The video quality control level.
 	//
 	// example:
 	//
 	// 10
 	Degrain *string `json:"Degrain,omitempty" xml:"Degrain,omitempty"`
-	// The preset video algorithm. Default value: **medium**. Valid values:
+	// The frame rate.
 	//
-	// 	- **veryfast**
+	// - If the frame rate of the input file exceeds 60, the value 60 is used.
 	//
-	// 	- **fast**
-	//
-	// 	- **medium**
-	//
-	// 	- **slow**
-	//
-	// 	- **slower**
+	// - Default value: **the frame rate of the input file**.
 	//
 	// example:
 	//
 	// 25
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// The width of the video.
-	//
-	// 	- Unit: pixel.
-	//
-	// 	- Default value: **the width of the input video**.
+	// The maximum number of frames between keyframes. Default value: **250**.
 	//
 	// example:
 	//
 	// 10
 	Gop *string `json:"Gop,omitempty" xml:"Gop,omitempty"`
-	// Indicates whether the HDR2SDR conversion feature is enabled. If this feature is enabled, high dynamic range (HDR) videos are transcoded to standard dynamic range (SDR) videos.
+	// Specifies whether to enable the HDR to SDR conversion feature. When enabled, HDR videos are converted to SDR videos.
 	//
 	// example:
 	//
 	// true
 	Hdr2sdr *string `json:"Hdr2sdr,omitempty" xml:"Hdr2sdr,omitempty"`
-	// The level of the independent denoising algorithm.
+	// The height.
+	//
+	// - Unit: px.
+	//
+	// - Default value: **the original height of the video**.
 	//
 	// example:
 	//
 	// 800
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The size of the buffer.
+	// Specifies whether to enable the adaptive landscape and portrait mode (long and short edge mode).
 	//
-	// 	- Unit: KB.
+	// - The width of the transcoded output corresponds to the long edge of the input video (the height for portrait videos), and the height corresponds to the short edge (the width for portrait videos).
 	//
-	// 	- Default value: **6000**.
+	// - **true**: Enabled.
+	//
+	// - **false**: Disabled.
+	//
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	LongShortMode *string `json:"LongShortMode,omitempty" xml:"LongShortMode,omitempty"`
-	// The encoding profile. Valid values:
-	//
-	// 	- **baseline**: applicable to mobile devices.
-	//
-	// 	- **main**: applicable to standard-definition devices.
-	//
-	// 	- **high**: applicable to high-definition devices.
-	//
-	// 	- Default value: **high**.
+	// The maximum frame rate.
 	//
 	// example:
 	//
 	// 60
 	MaxFps *string `json:"MaxFps,omitempty" xml:"MaxFps,omitempty"`
-	// The maximum frame rate.
+	// The peak video bitrate. Unit: Kbps.
 	//
 	// example:
 	//
@@ -1048,75 +1050,91 @@ type UpdateTemplateResponseBodyTemplateVideo struct {
 	Maxrate *string `json:"Maxrate,omitempty" xml:"Maxrate,omitempty"`
 	// The Narrowband HD settings.
 	NarrowBand *UpdateTemplateResponseBodyTemplateVideoNarrowBand `json:"NarrowBand,omitempty" xml:"NarrowBand,omitempty" type:"Struct"`
-	// The video codec. Default value: **H.264**.
+	// The black border padding for the video.
+	//
+	// - Parameter format: width:height:left:top.
+	//
+	// - Example: 1280:800:0:140.
 	//
 	// example:
 	//
 	// 1280:800:0:140
 	Pad *string `json:"Pad,omitempty" xml:"Pad,omitempty"`
-	// The black borders added to the video.
-	//
-	// 	- Format: width:height:left:top.
-	//
-	// 	- Example: 1280:800:0:140.
+	// The video color format. Valid values: standard color formats such as yuv420p and yuvj420p.
 	//
 	// example:
 	//
 	// yuv420p
 	PixFmt *string `json:"PixFmt,omitempty" xml:"PixFmt,omitempty"`
-	// The scan mode. Valid values:
+	// The video algorithm preset. Default value: **medium**. Valid values:
 	//
-	// 	- **interlaced**: An interlaced scan is performed.
+	// - **veryfast**: ultra fast.
 	//
-	// 	- **progressive**: A progressive scan is performed.
+	// - **fast**: fast.
+	//
+	// - **medium**: medium.
+	//
+	// - **slow**: slow.
+	//
+	// - **slower**: ultra slow.
 	//
 	// example:
 	//
 	// medium
 	Preset *string `json:"Preset,omitempty" xml:"Preset,omitempty"`
-	// The bitrate quality control factor.
+	// The encoding profile.
 	//
-	// 	- Default value if the Codec parameter is set to H.264: **23**. Default value if the Codec parameter is set to H.265: **26**.
+	// - **baseline**: For mobile devices.
 	//
-	// 	- If this parameter is returned, the setting of the Bitrate parameter is invalid.
+	// - **main**: For standard-resolution devices.
+	//
+	// - **high**: For high-resolution devices.
+	//
+	// - Default value: **high**.
 	//
 	// example:
 	//
 	// high
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The method used to crop the video.
-	//
-	// 	- **border**: automatically detects and removes borders.
-	//
-	// 	- Value in the width:height:left:top format: crops the video based on custom settings.***	- Example: 1280:800:0:140.
+	// The intensity of the independent denoising algorithm.
 	//
 	// example:
 	//
 	// 1
 	Qscale *string `json:"Qscale,omitempty" xml:"Qscale,omitempty"`
-	// The maximum number of frames between two keyframes. Default value: **250**.
+	// Specifies whether to delete the video stream.
+	//
+	// - **true**: Deletes the video stream.
+	//
+	// - **false**: Retains the video stream.
+	//
+	// - Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	Remove *string `json:"Remove,omitempty" xml:"Remove,omitempty"`
-	// The general transcoding configurations.
+	// The resolution adjustment priority.
 	//
 	// example:
 	//
 	// 1
 	ResoPriority *string `json:"ResoPriority,omitempty" xml:"ResoPriority,omitempty"`
-	// The policy of resolution adjustment.
+	// The scan mode. Valid values:
+	//
+	// - **interlaced**: interlaced scan.
+	//
+	// - **progressive**: progressive scan.
 	//
 	// example:
 	//
 	// interlaced
 	ScanMode *string `json:"ScanMode,omitempty" xml:"ScanMode,omitempty"`
-	// The frame rate.
+	// The video width.
 	//
-	// 	- A value of 60 is returned if the frame rate of the input video exceeds 60.
+	// - Unit: px.
 	//
-	// 	- Default value: the frame rate of the input video.
+	// - Default value: **the original width of the video**.
 	//
 	// example:
 	//
@@ -1363,13 +1381,13 @@ func (s *UpdateTemplateResponseBodyTemplateVideo) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateVideoBitrateBnd struct {
-	// The lower limit of the total bitrate. Unit: Kbit/s.
+	// The maximum total bitrate. Unit: Kbps.
 	//
 	// example:
 	//
 	// 500
 	Max *string `json:"Max,omitempty" xml:"Max,omitempty"`
-	// The pixel format. Valid values: standard pixel formats such as yuv420p and yuvj420p.
+	// The minimum total bitrate. Unit: Kbps.
 	//
 	// example:
 	//
@@ -1408,19 +1426,19 @@ func (s *UpdateTemplateResponseBodyTemplateVideoBitrateBnd) Validate() error {
 }
 
 type UpdateTemplateResponseBodyTemplateVideoNarrowBand struct {
-	// The upper limit of the dynamic bitrate. If this parameter is set, the average bitrate is in the range of (0, 1000000].
+	// The maximum dynamic bitrate. After this parameter is specified, the average bitrate ranges within (0, 1000000].
 	//
 	// example:
 	//
 	// 3000
 	Abrmax *float32 `json:"Abrmax,omitempty" xml:"Abrmax,omitempty"`
-	// The maximum ratio of the upper limit of dynamic bitrate. If this parameter is set, the value of Abrmax does not exceed x times of the source video bitrate. Valid values: (0,1.0].
+	// The maximum multiplier for the upper bitrate limit. After this parameter is specified, the abrmax value does not exceed X times the bitrate of the source video. Valid values: (0, 1.0].
 	//
 	// example:
 	//
 	// 1.0
 	MaxAbrRatio *float32 `json:"MaxAbrRatio,omitempty" xml:"MaxAbrRatio,omitempty"`
-	// The Narrowband HD version. Only 1.0 may be returned.
+	// The Narrowband HD version. Valid values: 1.0.
 	//
 	// example:
 	//

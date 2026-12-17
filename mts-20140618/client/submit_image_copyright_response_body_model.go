@@ -20,7 +20,10 @@ type iSubmitImageCopyrightResponseBody interface {
 }
 
 type SubmitImageCopyrightResponseBody struct {
+	// The response data.
 	Data *SubmitImageCopyrightResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The response message.
+	//
 	// example:
 	//
 	// ok
@@ -31,6 +34,8 @@ type SubmitImageCopyrightResponseBody struct {
 	//
 	// D1D5C080-8E2F-5030-8AB4-13092F17631B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The status code.
+	//
 	// example:
 	//
 	// 200
@@ -91,6 +96,8 @@ func (s *SubmitImageCopyrightResponseBody) Validate() error {
 }
 
 type SubmitImageCopyrightResponseBodyData struct {
+	// The job ID.
+	//
 	// example:
 	//
 	// bfb786c639894f4d80648792021e****

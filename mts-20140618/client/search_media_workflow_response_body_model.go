@@ -23,13 +23,13 @@ type iSearchMediaWorkflowResponseBody interface {
 
 type SearchMediaWorkflowResponseBody struct {
 	MediaWorkflowList *SearchMediaWorkflowResponseBodyMediaWorkflowList `json:"MediaWorkflowList,omitempty" xml:"MediaWorkflowList,omitempty" type:"Struct"`
-	// The page number of the returned page.
+	// The page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The number of entries to return on each page.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type SearchMediaWorkflowResponseBody struct {
 	//
 	// 16CD0CDD-457E-420D-9755-8385075A1234
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//

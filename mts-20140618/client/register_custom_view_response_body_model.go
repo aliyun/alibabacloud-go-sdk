@@ -16,10 +16,14 @@ type iRegisterCustomViewResponseBody interface {
 }
 
 type RegisterCustomViewResponseBody struct {
+	// The ID of the view image for the custom entity.
+	//
 	// example:
 	//
 	// 1
 	CustomViewId *string `json:"CustomViewId,omitempty" xml:"CustomViewId,omitempty"`
+	// The unique ID of the request.
+	//
 	// example:
 	//
 	// 580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5

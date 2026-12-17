@@ -28,12 +28,20 @@ type iListCustomEntitiesRequest interface {
 }
 
 type ListCustomEntitiesRequest struct {
+	// The custom type. Valid values:
+	//
+	// - landmark: Custom landmark.
+	//
+	// - object: Custom object.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
+	// The ID of the custom library.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -42,12 +50,16 @@ type ListCustomEntitiesRequest struct {
 	CustomGroupId *string `json:"CustomGroupId,omitempty" xml:"CustomGroupId,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The page number.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page. Maximum value: 50.
+	//
 	// This parameter is required.
 	//
 	// example:

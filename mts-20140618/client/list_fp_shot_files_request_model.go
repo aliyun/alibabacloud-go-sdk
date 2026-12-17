@@ -30,15 +30,15 @@ type iListFpShotFilesRequest interface {
 }
 
 type ListFpShotFilesRequest struct {
-	// The end of the time range to query. The media files to be returned must be stored before the specified end time. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
+	// The end time of the time range during which files were added to the library. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
 	//
-	// > This parameter is available only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.
+	// > This parameter is supported only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions. The Singapore region is not supported.
 	//
 	// example:
 	//
 	// 2022-09-08T23:32:56Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The ID of the media fingerprint library whose files you want to query. You can obtain the library ID from the response parameters of the [CreateFpShotDB](https://help.aliyun.com/document_detail/170149.html) operation.
+	// The ID of the media fingerprint library to query. You can obtain the ID from the response of [Submit a media fingerprint library creation job](https://help.aliyun.com/document_detail/170149.html).
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ListFpShotFilesRequest struct {
 	//
 	// 2288c6ca184c0e47098a5b665e2a12****
 	FpDBId *string `json:"FpDBId,omitempty" xml:"FpDBId,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. You do not need to specify this parameter for the first request.
+	// The paging token for a paging query. Leave this parameter empty for the first page. For subsequent files, set this parameter to the NextPageToken value returned in the previous paging query result.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type ListFpShotFilesRequest struct {
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of entries to return on each page. Default value: 20.
+	// The number of entries per page. Default value: 20.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ type ListFpShotFilesRequest struct {
 	PageSize             *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range to query. The media files to be returned must be stored after the specified start time. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
+	// The start time of the time range during which files were added to the library. Specify the time in the ISO 8601 standard in the `YYYY-MM-DDThh:mm:ssZ` format. The time must be in UTC.
 	//
-	// > This parameter is available only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions.
+	// > This parameter is supported only in the China (Beijing), China (Hangzhou), and China (Shanghai) regions. The Singapore region is not supported.
 	//
 	// example:
 	//

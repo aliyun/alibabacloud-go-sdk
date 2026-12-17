@@ -18,11 +18,11 @@ type iListFpShotImportJobResponseBody interface {
 }
 
 type ListFpShotImportJobResponseBody struct {
-	// The jobs of importing text files to a text fingerprint library.
+	// The text fingerprint import jobs.
 	FpShotImportJobList []*ListFpShotImportJobResponseBodyFpShotImportJobList `json:"FpShotImportJobList,omitempty" xml:"FpShotImportJobList,omitempty" type:"Repeated"`
-	// The job IDs that do not exist. This parameter is not returned if all specified job IDs exist.
+	// The list of non-existent job IDs. This parameter is not returned if no data is found.
 	NonExistIds []*string `json:"NonExistIds,omitempty" xml:"NonExistIds,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -79,37 +79,37 @@ func (s *ListFpShotImportJobResponseBody) Validate() error {
 }
 
 type ListFpShotImportJobResponseBodyFpShotImportJobList struct {
-	// The error code returned when the job fails.
+	// The error code of the import job.
 	//
 	// example:
 	//
 	// 0
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the job was created.
+	// The time when the job was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2020-06-30T00:33:18Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the job was completed.
+	// The time when the job was completed. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2020-06-30T00:34:02Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The ID of the text fingerprint library.
+	// The ID of the fingerprint library.
 	//
 	// example:
 	//
 	// 2288c6ca184c0e47098a5b665e2a12****
 	FpDBId *string `json:"FpDBId,omitempty" xml:"FpDBId,omitempty"`
-	// The import configuration.
+	// The import configurations.
 	//
 	// example:
 	//
 	// ""
 	FpImportConfig *string `json:"FpImportConfig,omitempty" xml:"FpImportConfig,omitempty"`
-	// The job ID.
+	// The ID of the import job.
 	//
 	// example:
 	//
@@ -119,39 +119,39 @@ type ListFpShotImportJobResponseBodyFpShotImportJobList struct {
 	//
 	// example:
 	//
-	// {\\"Bucket\\":\\"mts-example****\\",\\"Location\\":\\"oss-cn-shanghai\\",\\"Object\\":\\"test-0828/video/test.mp4\\"}
+	// {\"Bucket\":\"mts-example****\",\"Location\":\"oss-cn-shanghai\",\"Object\":\"test-0828/video/test.mp4\"}
 	Input *string `json:"Input,omitempty" xml:"Input,omitempty"`
-	// The error message returned when the job fails.
+	// The error message of the import job.
 	//
 	// example:
 	//
 	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the ApsaraVideo Media Processing (MPS) queue to which the job is submitted.
+	// The ID of the MPS queue.
 	//
 	// example:
 	//
 	// ebb51ee30f0b49aba959823fa991****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The processing information of the job.
+	// The processing message of the import job.
 	//
 	// example:
 	//
 	// http://testbucket.oss-cn-shanghai.aliyuncs.com/932ajjw***32ssoj_importResult.txt
 	ProcessMessage *string `json:"ProcessMessage,omitempty" xml:"ProcessMessage,omitempty"`
-	// The status of the job. Valid values:
+	// The status of the import job. Valid values:
 	//
-	// 	- Processing: The job is in progress.
+	// - Processing: The job is being processed.
 	//
-	// 	- Fail: The job fails.
+	// - Fail: The job failed.
 	//
-	// 	- Success: The job is successful.
+	// - Success: The job succeeded.
 	//
 	// example:
 	//
 	// Success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The user-defined data.
+	// The custom user data.
 	//
 	// example:
 	//

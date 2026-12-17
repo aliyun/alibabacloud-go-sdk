@@ -22,6 +22,8 @@ type iQueryIProductionJobRequest interface {
 }
 
 type QueryIProductionJobRequest struct {
+	// The ID of the intelligent production job that you want to query. You can obtain the job ID from the response of the [SubmitMediaProducingJob](https://help.aliyun.com/document_detail/170216.html) operation.
+	//
 	// example:
 	//
 	// 88c6ca184c0e432bbf5b665e2a15****

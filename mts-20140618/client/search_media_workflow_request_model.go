@@ -28,7 +28,7 @@ type iSearchMediaWorkflowRequest interface {
 type SearchMediaWorkflowRequest struct {
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of the page to return. Default value: **1**.
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
@@ -36,9 +36,9 @@ type SearchMediaWorkflowRequest struct {
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
 	// The number of entries to return on each page.
 	//
-	// 	- A maximum of **100*	- entries can be returned on each page.
+	// - Maximum value: **100**.
 	//
-	// 	- Default value: **10**.
+	// - Default value: **10**.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type SearchMediaWorkflowRequest struct {
 	PageSize             *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The status of the media workflows that you want to query. You can specify multiple states. Separate multiple states with commas (,). Default value: **Inactive,Active,Deleted**. Valid values:
+	// The list of media workflow states. You can specify multiple states and separate them with commas (,). Default value: **Inactive,Active,Deleted**, which indicates all states. Valid values:
 	//
-	// 	- **Inactive**: Deactivated media workflows are queried.
+	// - **Inactive**: Inactive.
 	//
-	// 	- **Active**: Activated media workflows are queried.
+	// - **Active**: Active.
 	//
-	// 	- **Deleted**: Deleted media workflows are queried.
+	// - **Deleted**: Deleted.
 	//
 	// example:
 	//

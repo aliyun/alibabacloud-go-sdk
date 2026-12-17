@@ -32,6 +32,11 @@ type iUpdatePipelineRequest interface {
 }
 
 type UpdatePipelineRequest struct {
+	// Extension configuration
+	//
+	// example:
+	//
+	// {\"IsBoostNew\":true,\"MultiSpeedDowngradePolicy\":\"NormalSpeed\",\"MaxMultiSpeed\":20}
 	ExtendConfig *string `json:"ExtendConfig,omitempty" xml:"ExtendConfig,omitempty"`
 	// The new name of the MPS queue. The value can contain letters, digits, and special characters such as hyphens (-) and can be up to 128 bytes in size. The value cannot start with a special character.
 	//

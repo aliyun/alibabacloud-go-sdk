@@ -26,7 +26,7 @@ type QueryTemplateListRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The response parameters.
+	// The IDs of the templates to query. You can specify up to 10 template IDs at a time. Separate multiple IDs with commas (,).
 	//
 	// This parameter is required.
 	//

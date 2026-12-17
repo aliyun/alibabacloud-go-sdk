@@ -28,17 +28,17 @@ type iSearchPipelineRequest interface {
 type SearchPipelineRequest struct {
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The number of the page to return. Default value: **1**.
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The page size Settings for paging in a paged query.
 	//
-	// 	- A maximum of **100*	- entries can be returned on each page.
+	// - Maximum value: **100**.
 	//
-	// 	- Default value: **10**.
+	// - Default value: **10**.
 	//
 	// example:
 	//
@@ -46,15 +46,15 @@ type SearchPipelineRequest struct {
 	PageSize             *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The status of the MPS queues that you want to query. If you leave this parameter empty, all MPS queues are queried.
+	// The status of the MPS queues to search for. If this parameter is left empty, all MPS queues are searched by default. Valid values:
 	//
-	// 	- **All**: queries all MPS queues.
+	// - **All**: all MPS queues.
 	//
-	// 	- **Active**: queries the MPS queues that are active.
+	// - **Active**: the MPS queue is enabled.
 	//
-	// 	- **Paused**: queues the MPS queues that are paused.
+	// - **Paused**: the MPS queue is paused.
 	//
-	// 	- Default value: **All**.
+	// - Default value: **All**.
 	//
 	// example:
 	//

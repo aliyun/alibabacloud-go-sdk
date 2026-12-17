@@ -20,14 +20,14 @@ type iQuerySnapshotJobListResponseBody interface {
 }
 
 type QuerySnapshotJobListResponseBody struct {
-	// The OSS object that is used as the input file.
+	// The token for the next page, which is a 32-character UUID. This parameter is returned and updated for each query when the query results exceed one page.
 	//
 	// example:
 	//
 	// b11c171cced04565b1f38f1ecc39****
 	NextPageToken          *string                                                 `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	NonExistSnapshotJobIds *QuerySnapshotJobListResponseBodyNonExistSnapshotJobIds `json:"NonExistSnapshotJobIds,omitempty" xml:"NonExistSnapshotJobIds,omitempty" type:"Struct"`
-	// The ID of the snapshot job.
+	// The request ID.
 	//
 	// example:
 	//

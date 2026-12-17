@@ -26,7 +26,7 @@ type QuerySmarttagTemplateListRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The ID of the template. You can obtain the template ID from the response of the [AddSmarttagTemplate](https://help.aliyun.com/document_detail/187759.html) operation. If you set this parameter to a specific value, the information about the corresponding template is returned. If you do not specify this parameter, the operation returns the information about all the templates that are created by the current RAM user.
+	// The template ID. You can obtain this value from the response of the [AddTemplate](https://help.aliyun.com/document_detail/187759.html) operation. If you specify this parameter, only the information about the specified template is returned. Otherwise, the information about all templates of the current RAM user is returned.
 	//
 	// example:
 	//

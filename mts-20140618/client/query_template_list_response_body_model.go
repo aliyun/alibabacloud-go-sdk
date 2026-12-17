@@ -19,7 +19,7 @@ type iQueryTemplateListResponseBody interface {
 
 type QueryTemplateListResponseBody struct {
 	NonExistTids *QueryTemplateListResponseBodyNonExistTids `json:"NonExistTids,omitempty" xml:"NonExistTids,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

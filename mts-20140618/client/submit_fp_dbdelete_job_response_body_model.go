@@ -16,13 +16,13 @@ type iSubmitFpDBDeleteJobResponseBody interface {
 }
 
 type SubmitFpDBDeleteJobResponseBody struct {
-	// The ID of the job. We recommend that you keep this ID for subsequent operation calls.
+	// The ID of the job that clears or deletes the DNA library. Save this ID for use in subsequent API calls.
 	//
 	// example:
 	//
 	// d98459323c024947a104f6a50cbf****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

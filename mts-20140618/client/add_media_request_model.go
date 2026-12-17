@@ -40,39 +40,39 @@ type iAddMediaRequest interface {
 }
 
 type AddMediaRequest struct {
-	// The ID of the category to which the media file belongs. The value cannot be negative.
+	// The ID of the category to which the media file belongs. The ID cannot be a negative number.
 	//
 	// example:
 	//
 	// 123
 	CateId *int64 `json:"CateId,omitempty" xml:"CateId,omitempty"`
-	// The URL of the thumbnail. To obtain the URL, you can log on to the **MPS console*	- and choose **Workflows*	- > **Media Buckets**. Alternatively, you can log on to the **OSS console*	- and click **My OSS Paths**.
+	// The URL of the cover image. This is the storage address of the cover image that you want to set. You can obtain the URL by choosing **MPS Console*	- > **Workflows*	- > **Media Buckets*	- or **OSS Console*	- > **My Access Paths**.
 	//
-	// 	- The value can be up to 3,200 bytes in length.
+	// - The URL cannot exceed 3,200 bytes in length.
 	//
-	// 	- The URL complies with RFC 2396 and is encoded in UTF-8, with reserved characters being percent-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+	// - The URL must comply with RFC 2396 and be encoded in UTF-8 and URL-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
 	//
 	// example:
 	//
 	// http://bucket.oss-cn-hangzhou.aliyuncs.com/example/1.png
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The description of the media file.
+	// The description.
 	//
-	// 	- The description can be up to 1,024 bytes in length.
+	// - The description cannot exceed 1,024 bytes in length.
 	//
-	// 	- The value must be encoded in UTF-8.
+	// - The description must be encoded in UTF-8.
 	//
 	// example:
 	//
 	// A test video
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The URL of the input file. You can obtain the URL in the MPS or OSS console. For more information, see the **Triggering and matching rule for a workflow*	- section of this topic.
+	// The path of the input file. You can obtain the path from the MPS or OSS console. For detailed trigger rules, see **Workflow trigger matching rules*	- below.
 	//
-	// 	- Only OSS HTTP URLs are supported. Alibaba Cloud CDN URLs and HTTPS URLs are not supported.
+	// - Only OSS HTTP URLs are supported. CDN URLs and HTTPS URLs are not supported.
 	//
-	// 	- The value can be up to 3,200 bytes in size.
+	// - The URL cannot exceed 3,200 bytes in length.
 	//
-	// 	- The URL complies with RFC 2396 and is encoded in UTF-8. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
+	// - The URL must comply with RFC 2396 and be encoded in UTF-8 and URL-encoded. For more information, see [URL encoding](https://help.aliyun.com/document_detail/423796.html).
 	//
 	// This parameter is required.
 	//
@@ -80,37 +80,41 @@ type AddMediaRequest struct {
 	//
 	// http://bucket.oss-cn-hangzhou.aliyuncs.com/A/B/C/test.mp4
 	FileURL *string `json:"FileURL,omitempty" xml:"FileURL,omitempty"`
-	// Specifies whether to check if the media workflow supports the specified input path. We recommend that you set this parameter to true to prevent errors that may result from invalid paths. Valid values:
+	// Specifies whether to check whether the specified workflow supports the input path. We recommend that you set this parameter to true to avoid errors caused by incorrect paths. Valid values:
 	//
-	// 	- **true**: checks whether the workflow supports the specified input path.
+	// - **true**: checks the input path.
 	//
-	// 	- **false**: does not check whether the workflow supports the specified input path.
+	// - **false**: does not check the input path.
 	//
 	// example:
 	//
 	// false
 	InputUnbind *bool `json:"InputUnbind,omitempty" xml:"InputUnbind,omitempty"`
-	// The ID of the media workflow that you want to run for the media file. To query the ID of a media workflow, you can log on to the MPS console or call the [AddMediaWorkflow](https://help.aliyun.com/document_detail/44437.html) operation.
+	// The ID of the media workflow. You can obtain the ID from the MPS console or by calling the [Add a media workflow](https://help.aliyun.com/document_detail/44437.html) operation.
+	//
+	// >
+	//
+	// > - The task for this parameter is an [asynchronous task](https://help.aliyun.com/document_detail/3027615.html). After the task is submitted, it is not completed immediately but queued for asynchronous execution in the background.
 	//
 	// example:
 	//
 	// 07da6c65da7f458997336e0de192****
 	MediaWorkflowId *string `json:"MediaWorkflowId,omitempty" xml:"MediaWorkflowId,omitempty"`
-	// The custom data of the media workflow.
+	// The custom user data of the media workflow.
 	//
-	// 	- The value can be up to 1,024 bytes in length.
+	// - The data cannot exceed 1,024 bytes in length.
 	//
-	// 	- The value must be encoded in UTF-8.
+	// - The data must be encoded in UTF-8.
 	//
 	// example:
 	//
 	// test
 	MediaWorkflowUserData *string `json:"MediaWorkflowUserData,omitempty" xml:"MediaWorkflowUserData,omitempty"`
-	// The subtitle settings that are used to overwrite the original settings.
+	// The override parameters.
 	//
-	// 	- Example 1: Use `{"WebVTTSubtitleOverrides",[{"RefActivityName":"subtitleNode","WebVTTSubtitleURL":"http://test.oss-cn-hangzhou.aliyuncs.com/example1.vtt"}]}` to overwrite the original subtitle settings during HTTP Live Streaming (HLS) packaging.
+	// - Example 1: Override subtitles for HLS packaging: `{"WebVTTSubtitleOverrides",[{"RefActivityName":"subtitleNode","WebVTTSubtitleURL":"http://test.oss-cn-hangzhou.aliyuncs.com/example1.vtt"}]}`.
 	//
-	// 	- Example 2: Use `{"subtitleTransNodeName":{"InputConfig":{"Format":"stl","InputFile":{"URL":"http://subtitleBucket.oss-cn-hangzhou.aliyuncs.com/package/example/CENG.stl"}}}}` to overwrite the original subtitle settings during Dynamic Adaptive Streaming over HTTP (DASH) packaging.
+	// - Example 2: Override subtitles for DASH packaging: `{"subtitleTransNodeName":{"InputConfig":{"Format":"stl","InputFile":{"URL":"http://subtitleBucket.oss-cn-hangzhou.aliyuncs.com/package/example/CENG.stl"}}}}`.
 	//
 	// example:
 	//
@@ -120,15 +124,15 @@ type AddMediaRequest struct {
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The tags that you want to add to the media file.
+	// The list of tags.
 	//
-	// > In MPS, each tag that is specified for a media file is independent. You can search for all the media files that have the same tags in the Media Library.
+	// > In ApsaraVideo Media Processing, each tag of a media file is independent. You can search the Media Library to find all media files that have the same tag.
 	//
-	// 	- You can specify up to 16 tags for a media file. Separate multiple tags with commas (,).
+	// - Separate multiple tags with commas (,). You can specify up to 16 tags.
 	//
-	// 	- Each tag can be up to 32 bytes in size
+	// - A single tag cannot exceed 32 bytes in length.
 	//
-	// 	- The value must be encoded in UTF-8.
+	// - The tags must be encoded in UTF-8.
 	//
 	// example:
 	//
@@ -136,9 +140,9 @@ type AddMediaRequest struct {
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 	// The title of the media file.
 	//
-	// 	- The title can be up to 128 bytes in length.
+	// - The title cannot exceed 128 bytes in length.
 	//
-	// 	- The value must be encoded in UTF-8.
+	// - The title must be encoded in UTF-8.
 	//
 	// example:
 	//

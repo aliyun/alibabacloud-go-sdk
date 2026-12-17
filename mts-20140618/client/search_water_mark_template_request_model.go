@@ -34,11 +34,11 @@ type SearchWaterMarkTemplateRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size Settings for paging in a paged query.
 	//
-	// 	- A maximum of **100*	- entries can be returned on each page.
+	// - Maximum value: **100**.
 	//
-	// 	- Default value: **10**.
+	// - Default value: **10**.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type SearchWaterMarkTemplateRequest struct {
 	PageSize             *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The state of the watermark templates that you want to query. Valid values:
+	// The status of the watermark template. Valid values:
 	//
-	// 	- **All (default)**
+	// - **All**: all templates. This is the default value.
 	//
-	// 	- **Normal**
+	// - **Normal**: normal templates.
 	//
-	// 	- **Deleted**
+	// - **Deleted**: deleted templates.
 	//
 	// example:
 	//

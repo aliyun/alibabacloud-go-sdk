@@ -16,10 +16,14 @@ type iAddSmarttagTemplateResponseBody interface {
 }
 
 type AddSmarttagTemplateResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// 7B117AF5-2A16-412C-B127-FA6175EDAS3Q
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The template ID. We recommend that you save this ID for subsequent calls to other related operations.
+	//
 	// example:
 	//
 	// 05de22f255284c7a8d2aab535dde****

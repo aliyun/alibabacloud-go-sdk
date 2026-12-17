@@ -22,43 +22,25 @@ type iSearchWaterMarkTemplateResponseBody interface {
 }
 
 type SearchWaterMarkTemplateResponseBody struct {
-	// The width of the watermark image in the output video. The value can be an integer or a decimal.
-	//
-	// 	- **Integer**: the width of the watermark image. This indicates the absolute position. Unit: pixel.
-	//
-	// 	- **Decimal**: the ratio of the width of the watermark image to the width of the output video. The ratio varies based on the size of the video. Four decimal places are supported, such as 0.9999. More decimal places are discarded.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The values of the Height, Width, Dx, and Dy parameters relative to the reference edges. If the values of the Height, Width, Dx, and Dy parameters are decimals between 0 and 1, the values are calculated by referring to the following edges in sequence:
-	//
-	// 	- **Width**: the width edge.
-	//
-	// 	- **Height**: the height edge.
-	//
-	// 	- **Long**: the long edge.
-	//
-	// 	- **Short**: the short edge.
+	// The number of entries per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// FC029D04-8F47-57FF-A759-23383C15617D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The type of the watermark. Valid values:
-	//
-	// 	- Image: an image watermark.
-	//
-	// 	- Text: a text watermark.
-	//
-	// >  Only watermarks of the **Image*	- types are supported.
+	// The total number of entries.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type iListFpShotDBResponseBody interface {
 type ListFpShotDBResponseBody struct {
 	FpShotDBList *ListFpShotDBResponseBodyFpShotDBList `json:"FpShotDBList,omitempty" xml:"FpShotDBList,omitempty" type:"Struct"`
 	NonExistIds  *ListFpShotDBResponseBodyNonExistIds  `json:"NonExistIds,omitempty" xml:"NonExistIds,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

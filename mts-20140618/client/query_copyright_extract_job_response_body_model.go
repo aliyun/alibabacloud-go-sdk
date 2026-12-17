@@ -20,7 +20,10 @@ type iQueryCopyrightExtractJobResponseBody interface {
 }
 
 type QueryCopyrightExtractJobResponseBody struct {
+	// The response data.
 	Data *QueryCopyrightExtractJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The response message.
+	//
 	// example:
 	//
 	// ok
@@ -31,6 +34,8 @@ type QueryCopyrightExtractJobResponseBody struct {
 	//
 	// F24EAE86-5356-528E-A2B1-FEDE269F42DD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The status code.
+	//
 	// example:
 	//
 	// 200
@@ -91,6 +96,8 @@ func (s *QueryCopyrightExtractJobResponseBody) Validate() error {
 }
 
 type QueryCopyrightExtractJobResponseBodyData struct {
+	// The copyright watermark information.
+	//
 	// example:
 	//
 	// example water mark

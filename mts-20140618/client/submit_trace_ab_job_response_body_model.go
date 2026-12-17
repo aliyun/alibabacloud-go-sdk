@@ -20,17 +20,22 @@ type iSubmitTraceAbJobResponseBody interface {
 }
 
 type SubmitTraceAbJobResponseBody struct {
+	// The returned data.
 	Data *SubmitTraceAbJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The response message.
+	//
 	// example:
 	//
 	// ok
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Id of the request
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 030E2671-806A-52AF-A93C-DA8E308603A6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The status code.
+	//
 	// example:
 	//
 	// 200
@@ -91,10 +96,14 @@ func (s *SubmitTraceAbJobResponseBody) Validate() error {
 }
 
 type SubmitTraceAbJobResponseBodyData struct {
+	// The job ID.
+	//
 	// example:
 	//
 	// bfb786c639894f4d80648792021e****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The media file ID.
+	//
 	// example:
 	//
 	// 437bd2b516ffda105d07b12a9a82****

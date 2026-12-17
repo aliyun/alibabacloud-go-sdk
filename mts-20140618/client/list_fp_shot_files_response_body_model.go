@@ -19,13 +19,13 @@ type iListFpShotFilesResponseBody interface {
 
 type ListFpShotFilesResponseBody struct {
 	FpShotFileList *ListFpShotFilesResponseBodyFpShotFileList `json:"FpShotFileList,omitempty" xml:"FpShotFileList,omitempty" type:"Struct"`
-	// The returned value of NextPageToken is a pagination token, which can be used in the next request to retrieve a new page of results.
+	// The token for the next page.
 	//
 	// example:
 	//
 	// ae0fd49c0840e14daf0d66a75b83****
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

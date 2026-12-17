@@ -22,22 +22,38 @@ type iSubmitCopyrightExtractJobRequest interface {
 }
 
 type SubmitCopyrightExtractJobRequest struct {
+	// The callback URL for the node result. Only HTTP URLs are supported.
+	//
 	// example:
 	//
 	// http://example.com/callback
 	CallBack *string `json:"CallBack,omitempty" xml:"CallBack,omitempty"`
+	// The input Object Storage Service (OSS) URL of the file from which the copyright watermark is to be extracted.
+	//
 	// example:
 	//
 	// {"Bucket":"example","Location":"oss-cn-shanghai","Object":"example.mp4"}
 	Input *string `json:"Input,omitempty" xml:"Input,omitempty"`
+	// The watermark job parameters in JSON string format. The following parameters are supported:
+	//
+	// - algoType: the algorithm type. Default value: v1.
+	//
+	//   - v1: long video copyright extraction.
+	//
+	//   - v2: short video copyright extraction.
+	//
 	// example:
 	//
 	// {"algoType":"v1"}
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
+	// The video URL that supports public network access. If you specify this parameter, it is preferentially used as the node input. Otherwise, the Input parameter is used.
+	//
 	// example:
 	//
 	// http://www.example.com/video/test.mp4
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
+	// The custom user data. The maximum length is 1,024 bytes.
+	//
 	// example:
 	//
 	// 123

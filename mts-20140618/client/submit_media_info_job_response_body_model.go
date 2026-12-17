@@ -18,7 +18,7 @@ type iSubmitMediaInfoJobResponseBody interface {
 type SubmitMediaInfoJobResponseBody struct {
 	// The details of the media information analysis job.
 	MediaInfoJob *SubmitMediaInfoJobResponseBodyMediaInfoJob `json:"MediaInfoJob,omitempty" xml:"MediaInfoJob,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,61 +62,61 @@ func (s *SubmitMediaInfoJobResponseBody) Validate() error {
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJob struct {
-	// Indicates whether the job is run in asynchronous mode.
+	// Specifies whether the job is asynchronous.
 	//
 	// example:
 	//
 	// true
 	Async *bool `json:"Async,omitempty" xml:"Async,omitempty"`
-	// The error code returned if the job fails.
+	// The error code returned when the media information analysis fails.
 	//
 	// example:
 	//
 	// InvalidParameter.JsonObjectFormatInvalid
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the job was created.
+	// The time when the job was added. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
 	//
 	// example:
 	//
 	// 2014-01-10T12:00:00Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The information about the input media file.
+	// The job input.
 	Input *SubmitMediaInfoJobResponseBodyMediaInfoJobInput `json:"Input,omitempty" xml:"Input,omitempty" type:"Struct"`
-	// The ID of the job.
+	// The ID of the media information analysis job.
 	//
 	// example:
 	//
 	// 23ca1d184c0e4341e5b665e2a12****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The message sent by Message Service (MNS) to notify users of the job result.
+	// The result of the MNS notification sent upon job completion.
 	MNSMessageResult *SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult `json:"MNSMessageResult,omitempty" xml:"MNSMessageResult,omitempty" type:"Struct"`
-	// The error message returned if the job fails.
+	// The error message returned when the media information analysis fails.
 	//
 	// example:
 	//
 	// The parameter ”*” does not conform to the JSON Object specification
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the MPS queue to which the analysis job is submitted.
+	// The ID of the MPS queue.
 	//
 	// example:
 	//
 	// 88c6ca184c0e432bbf5b665e2a15****
 	PipelineId *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
-	// The properties of the input media file.
+	// The properties of the media file.
 	Properties *SubmitMediaInfoJobResponseBodyMediaInfoJobProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Struct"`
 	// The status of the job. Valid values:
 	//
-	// 	- **Success**: The job is successful.
+	// - **Success**: The job succeeded.
 	//
-	// 	- **Fail**: The job fails.
+	// - **Fail**: The job failed.
 	//
-	// 	- **Analyzing**: The job is being run.
+	// - **Analyzing**: The job is being analyzed.
 	//
 	// example:
 	//
 	// Analyzing
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The custom data.
+	// The custom user data.
 	//
 	// example:
 	//
@@ -251,19 +251,19 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJob) Validate() error {
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobInput struct {
-	// The name of the OSS bucket in which the input media file is stored.
+	// The OSS bucket of the input file.
 	//
 	// example:
 	//
 	// example-bucket
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// The region in which the OSS bucket that stores the input media file resides.
+	// The OSS region of the input file.
 	//
 	// example:
 	//
 	// example-location
 	Location *string `json:"Location,omitempty" xml:"Location,omitempty"`
-	// The name of the OSS object that is used as the input media file.
+	// The OSS object of the input file.
 	//
 	// example:
 	//
@@ -311,19 +311,19 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobInput) Validate() error {
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult struct {
-	// The error code that is returned if the job fails. This parameter is not returned if the job is successful.
+	// The error code returned when the job fails. This parameter is not returned if the job succeeds.
 	//
 	// example:
 	//
-	// The parameter \\"Input\\" does not conform to the JSON Object specification
+	// The parameter \"Input\" does not conform to the JSON Object specification
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message that is returned if the job fails. This parameter is not returned if the job is successful.
+	// The error message returned when the job fails. This parameter is not returned if the job succeeds.
 	//
 	// example:
 	//
 	// InvalidParameter.JsonObjectFormatInvalid
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the message that is returned if the job is successful. This parameter is not returned if the job fails.
+	// The message ID returned when the job succeeds. This parameter is not returned if the job fails.
 	//
 	// example:
 	//
@@ -371,25 +371,25 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobMNSMessageResult) Validate() 
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobProperties struct {
-	// The bitrate. Unit: Kbit/s.
+	// The bitrate, in Kbps.
 	//
 	// example:
 	//
 	// 1630.045
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The duration of the input media file. Unit: seconds.
+	// The total duration, in seconds.
 	//
 	// example:
 	//
 	// 17.226000
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The format of the input media file.
+	// The file format.
 	//
 	// example:
 	//
 	// QuickTime/MOV
 	FileFormat *string `json:"FileFormat,omitempty" xml:"FileFormat,omitempty"`
-	// The size of the file. Unit: bytes.
+	// The size of the file, in bytes.
 	//
 	// example:
 	//
@@ -403,16 +403,21 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobProperties struct {
 	//
 	// 25
 	Fps *string `json:"Fps,omitempty" xml:"Fps,omitempty"`
-	// The height of the video. Unit: pixel.
+	// The height of the video, in pixels.
 	//
 	// example:
 	//
 	// 1080
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	MD5    *string `json:"MD5,omitempty" xml:"MD5,omitempty"`
-	// The media streams that are contained in the input media file.
+	// The MD5 checksum of the media file.
+	//
+	// example:
+	//
+	// ad195fd1317a761d4425232867759d1e
+	MD5 *string `json:"MD5,omitempty" xml:"MD5,omitempty"`
+	// The stream information.
 	Streams *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreams `json:"Streams,omitempty" xml:"Streams,omitempty" type:"Struct"`
-	// The width of the video. Unit: pixel.
+	// The width of the video, in pixels.
 	//
 	// example:
 	//
@@ -533,25 +538,25 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobProperties) Validate() error 
 }
 
 type SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat struct {
-	// The total bitrate. Unit: Kbit/s.
+	// The total bitrate, in Kbps.
 	//
 	// example:
 	//
 	// 1630.045
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The duration of the input media file. Unit: seconds.
+	// The total duration, in seconds.
 	//
 	// example:
 	//
 	// 17.226000
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The full name of the container format.
+	// The long name of the container or wrapper format.
 	//
 	// example:
 	//
 	// QuickTime/MOV
 	FormatLongName *string `json:"FormatLongName,omitempty" xml:"FormatLongName,omitempty"`
-	// The short name of the container format. For more information about the parameters, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
+	// The short name of the container or wrapper format. For more information, see [Parameter details](https://help.aliyun.com/document_detail/29253.html).
 	//
 	// example:
 	//
@@ -569,19 +574,24 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat struct {
 	//
 	// 2
 	NumStreams *string `json:"NumStreams,omitempty" xml:"NumStreams,omitempty"`
-	// The size of the file. Unit: bytes.
+	// The size of the file, in bytes.
 	//
 	// example:
 	//
 	// 3509895
 	Size *string `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The start time.
+	// The start time, in seconds.
 	//
 	// example:
 	//
 	// 0.000000
-	StartTime *string                `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	Tags      map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
+	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	// The tag information of the media file format.
+	//
+	// example:
+	//
+	// {"majorBrand":"isom","minorVersion":"512","compatibleBrands":"isomiso2avc1mp41","encoder":"Lavf58.76.100"}
+	Tags map[string]interface{} `json:"Tags,omitempty" xml:"Tags,omitempty"`
 }
 
 func (s SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesFormat) String() string {
@@ -785,10 +795,14 @@ type SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListA
 	Index              *string `json:"Index,omitempty" xml:"Index,omitempty"`
 	Lang               *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	NumFrames          *string `json:"NumFrames,omitempty" xml:"NumFrames,omitempty"`
-	SampleFmt          *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
-	Samplerate         *string `json:"Samplerate,omitempty" xml:"Samplerate,omitempty"`
-	StartTime          *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	Timebase           *string `json:"Timebase,omitempty" xml:"Timebase,omitempty"`
+	// example:
+	//
+	// aac_he
+	Profile    *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
+	SampleFmt  *string `json:"SampleFmt,omitempty" xml:"SampleFmt,omitempty"`
+	Samplerate *string `json:"Samplerate,omitempty" xml:"Samplerate,omitempty"`
+	StartTime  *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
+	Timebase   *string `json:"Timebase,omitempty" xml:"Timebase,omitempty"`
 }
 
 func (s SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) String() string {
@@ -849,6 +863,10 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamL
 
 func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) GetNumFrames() *string {
 	return s.NumFrames
+}
+
+func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) GetProfile() *string {
+	return s.Profile
 }
 
 func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) GetSampleFmt() *string {
@@ -929,6 +947,11 @@ func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamL
 
 func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) SetNumFrames(v string) *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream {
 	s.NumFrames = &v
+	return s
+}
+
+func (s *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream) SetProfile(v string) *SubmitMediaInfoJobResponseBodyMediaInfoJobPropertiesStreamsAudioStreamListAudioStream {
+	s.Profile = &v
 	return s
 }
 

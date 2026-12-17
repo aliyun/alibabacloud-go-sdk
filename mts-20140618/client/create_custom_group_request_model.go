@@ -26,14 +26,31 @@ type iCreateCustomGroupRequest interface {
 }
 
 type CreateCustomGroupRequest struct {
+	// The custom type. Valid values:
+	//
+	// - landmark: custom landmark.
+	//
+	// - object: custom object.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// landmark
-	Algorithm              *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
+	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
+	// The description of the custom library. The description can be up to 128 bytes in length.
+	//
+	// example:
+	//
+	// For landmark testing
 	CustomGroupDescription *string `json:"CustomGroupDescription,omitempty" xml:"CustomGroupDescription,omitempty"`
+	// The name of the custom library. The name can be up to 64 bytes in length.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// landmark test library
 	CustomGroupName      *string `json:"CustomGroupName,omitempty" xml:"CustomGroupName,omitempty"`
 	OwnerAccount         *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`

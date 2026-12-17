@@ -22,7 +22,7 @@ type iUnbindOutputBucketRequest interface {
 }
 
 type UnbindOutputBucketRequest struct {
-	// The ID of the request.
+	// The name of the output media bucket to detach. You can find it in the **MPS console*	- > **Workflow Management*	- > **Media Buckets**, or in the **OSS console*	- > **My Access Paths**.
 	//
 	// This parameter is required.
 	//

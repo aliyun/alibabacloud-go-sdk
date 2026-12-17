@@ -20,7 +20,7 @@ type iQueryPipelineListResponseBody interface {
 type QueryPipelineListResponseBody struct {
 	NonExistPids *QueryPipelineListResponseBodyNonExistPids `json:"NonExistPids,omitempty" xml:"NonExistPids,omitempty" type:"Struct"`
 	PipelineList *QueryPipelineListResponseBodyPipelineList `json:"PipelineList,omitempty" xml:"PipelineList,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

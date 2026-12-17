@@ -22,7 +22,7 @@ type iActivateMediaWorkflowRequest interface {
 }
 
 type ActivateMediaWorkflowRequest struct {
-	// The ID of the media workflow. You can obtain the ID from the response of the [AddMediaWorkflow](https://help.aliyun.com/document_detail/44437.html) operation.
+	// The ID of the media workflow. You can obtain this parameter from the response parameters of [Create a media workflow](https://help.aliyun.com/document_detail/44437.html).
 	//
 	// This parameter is required.
 	//

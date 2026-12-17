@@ -14,7 +14,7 @@ type iUnbindOutputBucketResponseBody interface {
 }
 
 type UnbindOutputBucketResponseBody struct {
-	// The operation that you want to perform. Set the value to **UnbindOutputBucket**.
+	// The request ID.
 	//
 	// example:
 	//

@@ -26,46 +26,42 @@ type iImAuditRequest interface {
 }
 
 type ImAuditRequest struct {
-	// The business type. By default, the public business type is used.
+	// The business type. Default value: public configuration.
 	//
 	// example:
 	//
 	// 139440480445****
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The custom text entries. You can specify up to 5 text entries. The value must be a JSON array. You must specify at least one of the Images and Contents parameters.
+	// The JSON array of text content. This is a user-defined array. By default, a maximum of five text segments are processed. Each text segment can contain up to 10,000 characters, including punctuation marks. Specify at least one of the Images and Contents parameters.
 	//
 	// example:
 	//
 	// ["Hello","Who are you","Where am I"]
 	Contents *string `json:"Contents,omitempty" xml:"Contents,omitempty"`
-	// The image URLs. You can specify up to 5 image URLs. The value must be a JSON array. To view the URLs of the images, you can log on to the **ApsaraVideo Media Processing (MPS) console*	- and choose **Media Management*	- > **Media List*	- in the left-side navigation pane. You must set at least one of the Images and Contents parameters. The image to be moderated must meet the following limits. Otherwise, the moderation task may fail.
+	// The JSON array of image URLs. By default, a maximum of five images are processed. You can obtain the URLs by choosing **MPS console*	- > **media management*	- > **media list**. Specify at least one of the Images and Contents parameters. The image files to be moderated must meet the following limits. Otherwise, the job may fail:
 	//
-	// 	- The image size cannot exceed 20 MB, the height or width of the image cannot exceed 30,000 pixels, and the image cannot exceed 0.25 billion pixels.
+	// - The size of an image does not exceed 20 MB, the height or width does not exceed 30,000 pixels, and the total number of pixels does not exceed 250 million.
 	//
-	// 	- We recommend that you upload images of at least 256 × 256 pixels to ensure required moderation result.
-	//
-	// example:
-	//
-	// ["http://``127.66.**.**``/image.jpeg","http://``127.66.**.**``/photo.jpeg"]
+	// - (Recommended) The resolution of an image is no less than 256 × 256 pixels. A low resolution may affect the moderation results.
 	Images               *string `json:"Images,omitempty" xml:"Images,omitempty"`
 	OwnerId              *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The moderation scenarios. Separate multiple scenarios with commas (,). For example, if you specify {"porn","terrorism"} for this parameter, both pornographic content detection and terrorist content detection are performed on the images and text. Valid values:
+	// The moderation scenarios. You can specify multiple scenarios and separate them with commas (,). For example, {"porn","terrorism"} indicates that the images are moderated for both pornographic content and terrorist and political content. Valid values:
 	//
-	// 	- porn: pornography
+	// - porn: intelligent detection of pornographic content in images.
 	//
-	// 	- terrorism: terrorist content
+	// - terrorism: detection of terrorist and political content in images.
 	//
-	// 	- ad: ad violation
+	// - ad: detection of ad violations in images and text.
 	//
-	// 	- qrcode: QR code
+	// - qrcode: detection of QR codes in images.
 	//
-	// 	- live: undesirable scene
+	// - live: detection of undesirable scenes in images.
 	//
-	// 	- logo: special logo
+	// - logo: detection of logos in images.
 	//
-	// 	- antispam: text anti-spam (valid only for text)
+	// - antispam: text anti-spam. This value applies only to text.
 	//
 	// This parameter is required.
 	//

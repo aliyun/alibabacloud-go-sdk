@@ -28,24 +28,36 @@ type iDeleteCustomViewRequest interface {
 }
 
 type DeleteCustomViewRequest struct {
+	// The custom type. Valid values:
+	//
+	// - landmark: custom landmark.
+	//
+	// - object: custom object.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
+	// The ID of the entity in the custom library.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	CustomEntityId *string `json:"CustomEntityId,omitempty" xml:"CustomEntityId,omitempty"`
+	// The ID of the custom library.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	CustomGroupId *string `json:"CustomGroupId,omitempty" xml:"CustomGroupId,omitempty"`
+	// The ID of the view image for the entity in the custom library.
+	//
 	// This parameter is required.
 	//
 	// example:

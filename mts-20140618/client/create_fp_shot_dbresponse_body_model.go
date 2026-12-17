@@ -16,9 +16,9 @@ type iCreateFpShotDBResponseBody interface {
 }
 
 type CreateFpShotDBResponseBody struct {
-	// The details of the media fingerprint library.
+	// The details of the DNA library.
 	FpShotDB *CreateFpShotDBResponseBodyFpShotDB `json:"FpShotDB,omitempty" xml:"FpShotDB,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,37 +62,37 @@ func (s *CreateFpShotDBResponseBody) Validate() error {
 }
 
 type CreateFpShotDBResponseBodyFpShotDB struct {
-	// The configurations of the media fingerprint library.
+	// The configuration of the DNA library.
 	//
 	// example:
 	//
 	// null
 	Config *string `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The description of the media fingerprint library.
+	// The description of the DNA library.
 	//
 	// example:
 	//
-	// The library is a text fingerprint library.
+	// This is a text DNA library
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the media fingerprint library. We recommend that you keep this ID for subsequent operation calls.
+	// The ID of the DNA library. Save this ID for subsequent calls to related operations.
 	//
 	// example:
 	//
 	// 88c6ca184c0e47098a5b665e2a12****
 	FpDBId *string `json:"FpDBId,omitempty" xml:"FpDBId,omitempty"`
-	// The model ID of the media fingerprint library.
+	// The model ID of the DNA library.
 	//
 	// example:
 	//
 	// 11
 	ModelId *int32 `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// The name of the media fingerprint library.
+	// The name of the DNA library.
 	//
 	// example:
 	//
 	// example-name-****
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The status of the media fingerprint library. After the media fingerprint library is created, it enters the **offline*	- state. After the media fingerprint library is processed at the backend, it enters the **active*	- state.
+	// The status of the DNA library. After the DNA library is created, the default status is **offline**. The status automatically transforms to **active*	- after spooling is complete.
 	//
 	// example:
 	//

@@ -26,6 +26,12 @@ type iListCustomGroupsRequest interface {
 }
 
 type ListCustomGroupsRequest struct {
+	// The custom type. Valid values:
+	//
+	// - landmark: custom landmark.
+	//
+	// - object: custom object.
+	//
 	// This parameter is required.
 	//
 	// example:
@@ -34,12 +40,16 @@ type ListCustomGroupsRequest struct {
 	Algorithm    *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
+	// The page number.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page. Maximum value: 50.
+	//
 	// This parameter is required.
 	//
 	// example:

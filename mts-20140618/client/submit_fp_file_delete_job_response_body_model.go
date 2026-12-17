@@ -16,13 +16,13 @@ type iSubmitFpFileDeleteJobResponseBody interface {
 }
 
 type SubmitFpFileDeleteJobResponseBody struct {
-	// The job ID.
+	// The ID of the DNA file deletion job.
 	//
 	// example:
 	//
 	// 39f8e0bc005e4f309379701645f4****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iImportFpShotJobResponseBody interface {
 }
 
 type ImportFpShotJobResponseBody struct {
-	// The ID of the import job. We recommend that you save this ID for subsequent operations.
+	// The ID of the batch import job. Save this ID for use in subsequent API calls.
 	//
 	// example:
 	//

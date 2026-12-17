@@ -17,7 +17,7 @@ type iListCustomPersonsResponseBody interface {
 
 type ListCustomPersonsResponseBody struct {
 	Categories *ListCustomPersonsResponseBodyCategories `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

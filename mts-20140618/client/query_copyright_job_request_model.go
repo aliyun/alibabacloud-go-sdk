@@ -24,26 +24,38 @@ type iQueryCopyrightJobRequest interface {
 }
 
 type QueryCopyrightJobRequest struct {
+	// The end creation time, in the UNIX timestamp format.
+	//
 	// example:
 	//
 	// 1627357325
 	CreateTimeEnd *int64 `json:"CreateTimeEnd,omitempty" xml:"CreateTimeEnd,omitempty"`
+	// The start creation time, in the UNIX timestamp format.
+	//
 	// example:
 	//
 	// 1627357322
 	CreateTimeStart *int64 `json:"CreateTimeStart,omitempty" xml:"CreateTimeStart,omitempty"`
+	// The job ID.
+	//
 	// example:
 	//
 	// 2a0697e35a7342859f733a9190c4****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The watermark level, which indicates the embedding channel. Valid values: 0 (u channel), 1 (uv channels), and 2 (yuv channels).
+	//
 	// example:
 	//
 	// 2
 	Level *int64 `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The page number.
+	//
 	// example:
 	//
 	// 0
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 1

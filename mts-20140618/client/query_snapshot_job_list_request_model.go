@@ -34,23 +34,29 @@ type iQuerySnapshotJobListRequest interface {
 }
 
 type QuerySnapshotJobListRequest struct {
-	// The snapshot configuration.
+	// The latest time when the snapshot job was created.
+	//
+	// - Specify the time in the ISO 8601 standard. The time must be in UTC.
+	//
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 2014-01-12T12:00:00Z
 	EndOfJobCreatedTimeRange *string `json:"EndOfJobCreatedTimeRange,omitempty" xml:"EndOfJobCreatedTimeRange,omitempty"`
-	// The ID of the MPS queue to which the snapshot jobs that you want to query are submitted. To obtain the ID, you can log on to the **MPS console*	- and choose **Global Settings*	- > **Pipelines*	- in the left-side navigation pane.
+	// The maximum number of entries to return on each page in a paging query.
+	//
+	// - Valid values: **[1,300\]**.
+	//
+	// - Default value: **30**.
 	//
 	// example:
 	//
 	// 30
 	MaximumPageSize *int64 `json:"MaximumPageSize,omitempty" xml:"MaximumPageSize,omitempty"`
-	// The end of the time range within which the creation time of snapshot jobs to be queried is.
+	// The token for the next page, which is a 32-character UUID.
 	//
-	// 	- Specify the time in the ISO 8601 standard in the
-	//
-	// 	- YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+	// - If the query results exceed one page, the NextPageToken parameter is returned and updated for each query. Use the returned token in the next query.
 	//
 	// example:
 	//
@@ -58,7 +64,11 @@ type QuerySnapshotJobListRequest struct {
 	NextPageToken *string `json:"NextPageToken,omitempty" xml:"NextPageToken,omitempty"`
 	OwnerAccount  *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId       *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The start time for taking snapshots. Unit: milliseconds.
+	// The ID of the MPS queue. For more information, see [Terms](https://help.aliyun.com/document_detail/29197.html).
+	//
+	// - Valid values: You can query and create MPS queues from the [MPS console](https://mps.console.aliyun.com/overview) by choosing **Global Settings*	- > **Pipelines**.
+	//
+	// - If you require asynchronous notifications, bind an MNS message to the MPS queue. For more information, see <props="china">[Receive message notifications](https://help.aliyun.com/document_detail/42618.html)<props="intl">[Receive message notifications](https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications).
 	//
 	// example:
 	//
@@ -66,23 +76,35 @@ type QuerySnapshotJobListRequest struct {
 	PipelineId           *string `json:"PipelineId,omitempty" xml:"PipelineId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The beginning of the time range within which the creation time of snapshot jobs to be queried is.
+	// The list of snapshot job IDs.
 	//
-	// 	- Specify the time in the ISO 8601 standard in the
+	// - You can query up to **10*	- snapshot jobs at a time. Separate multiple IDs with commas (,).
 	//
-	// 	- YYYY-MM-DDThh:mm:ssZ format. The time must be in UTC.
+	// - You can obtain the IDs from the [MPS console](https://mps.console.aliyun.com/overview) by choosing **Job Management*	- > **Snapshots**, or from the response parameters of the [Submit a snapshot job](https://help.aliyun.com/document_detail/602857.html) operation.
 	//
 	// example:
 	//
 	// 72dfa5e679ab4be9a3ed9974c736****
 	SnapshotJobIds *string `json:"SnapshotJobIds,omitempty" xml:"SnapshotJobIds,omitempty"`
-	// The time when the job was created.
+	// The earliest time when the snapshot job was created.
+	//
+	// - Specify the time in the ISO 8601 standard. The time must be in UTC.
+	//
+	// - Format: YYYY-MM-DDThh:mm:ssZ.
 	//
 	// example:
 	//
 	// 2014-01-10T12:00:00Z
 	StartOfJobCreatedTimeRange *string `json:"StartOfJobCreatedTimeRange,omitempty" xml:"StartOfJobCreatedTimeRange,omitempty"`
-	// The information about the snapshot jobs.
+	// The snapshot status to query. Valid values:
+	//
+	// - **Submitted**: submitted
+	//
+	// - **Snapshoting**: in progress
+	//
+	// - **Success**: successful
+	//
+	// - **Fail**: failed
 	//
 	// example:
 	//

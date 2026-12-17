@@ -18,7 +18,10 @@ type iSubmitTraceM3u8JobResponseBody interface {
 }
 
 type SubmitTraceM3u8JobResponseBody struct {
+	// The response data.
 	Data *SubmitTraceM3u8JobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The response message.
+	//
 	// example:
 	//
 	// ok
@@ -76,6 +79,8 @@ func (s *SubmitTraceM3u8JobResponseBody) Validate() error {
 }
 
 type SubmitTraceM3u8JobResponseBodyData struct {
+	// The job ID.
+	//
 	// example:
 	//
 	// bfb786c639894f4d80648792021e****

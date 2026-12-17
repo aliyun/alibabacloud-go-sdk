@@ -20,7 +20,7 @@ type iQueryMediaListByURLResponseBody interface {
 type QueryMediaListByURLResponseBody struct {
 	MediaList        *QueryMediaListByURLResponseBodyMediaList        `json:"MediaList,omitempty" xml:"MediaList,omitempty" type:"Struct"`
 	NonExistFileURLs *QueryMediaListByURLResponseBodyNonExistFileURLs `json:"NonExistFileURLs,omitempty" xml:"NonExistFileURLs,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

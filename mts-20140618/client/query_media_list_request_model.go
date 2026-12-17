@@ -30,47 +30,55 @@ type iQueryMediaListRequest interface {
 }
 
 type QueryMediaListRequest struct {
-	// Specifies whether to include media information in the returned result.
+	// Specifies whether to include media information in the response. Valid values:
 	//
-	// 	- Valid values: true and false.
+	// - true: yes
 	//
-	// 	- Default value: **false**.
+	// - false: no
+	//
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// true
 	IncludeMediaInfo *bool `json:"IncludeMediaInfo,omitempty" xml:"IncludeMediaInfo,omitempty"`
-	// Specifies whether to include playback information in the returned result.
+	// Specifies whether to include playback information in the response. Valid values:
 	//
-	// 	- Valid values: true and false.
+	// - true: yes
 	//
-	// 	- Default value: **false**.
+	// - false: no
+	//
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// true
 	IncludePlayList *bool `json:"IncludePlayList,omitempty" xml:"IncludePlayList,omitempty"`
-	// Specifies whether to include snapshot information in the returned result.
+	// Specifies whether to include snapshot information in the response. Valid values:
 	//
-	// 	- Valid values: true and false.
+	// - true: yes
 	//
-	// 	- Default value: **false**.
+	// - false: no
+	//
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// true
 	IncludeSnapshotList *bool `json:"IncludeSnapshotList,omitempty" xml:"IncludeSnapshotList,omitempty"`
-	// Specifies whether to include summaries in the returned result.
+	// Specifies whether to include summaries in the response. Valid values:
 	//
-	// 	- Valid values: true and false.
+	// - true: yes
 	//
-	// 	- Default value: **false**.
+	// - false: no
+	//
+	// Default value: **false**.
 	//
 	// example:
 	//
 	// true
 	IncludeSummaryList *bool `json:"IncludeSummaryList,omitempty" xml:"IncludeSummaryList,omitempty"`
-	// The IDs of the media files. To obtain the ID of a media file, you can perform the following operations in the ApsaraVideo Media Processing (MPS) console: In the left-side navigation pane, choose **Media Management*	- > **Media List**. Find the required video and click Manage. The ID of the video is displayed on the Basics tab. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.
+	// The IDs of the media files to query. You can log on to the ApsaraVideo Media Processing console and obtain the IDs by choosing **Media Management*	- > **Media List**. Separate multiple IDs with commas (,). You can query up to 10 media files at a time.
 	//
 	// This parameter is required.
 	//

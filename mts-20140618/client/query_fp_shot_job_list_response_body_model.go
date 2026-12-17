@@ -21,7 +21,7 @@ type iQueryFpShotJobListResponseBody interface {
 
 type QueryFpShotJobListResponseBody struct {
 	FpShotJobList *QueryFpShotJobListResponseBodyFpShotJobList `json:"FpShotJobList,omitempty" xml:"FpShotJobList,omitempty" type:"Struct"`
-	// The token that is used to retrieve the next page of the query results. The value is a 32-bit UUID. If the returned query results cannot be displayed within one page, this parameter is returned. The value of this parameter is updated for each query.
+	// The token for the next page. Record this token and use it in the next request.
 	//
 	// example:
 	//

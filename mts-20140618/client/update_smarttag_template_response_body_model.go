@@ -14,6 +14,8 @@ type iUpdateSmarttagTemplateResponseBody interface {
 }
 
 type UpdateSmarttagTemplateResponseBody struct {
+	// The request ID.
+	//
 	// example:
 	//
 	// 5210DBB0-E327-4D45-ADBC-0B83C8796E26

@@ -20,7 +20,10 @@ type iQueryCopyrightJobResponseBody interface {
 }
 
 type QueryCopyrightJobResponseBody struct {
+	// The response data.
 	Data []*QueryCopyrightJobResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The response message.
+	//
 	// example:
 	//
 	// ok
@@ -31,6 +34,8 @@ type QueryCopyrightJobResponseBody struct {
 	//
 	// 5CA6E020-4102-4FFF-AA56-5ED7ECD811A1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The status code.
+	//
 	// example:
 	//
 	// 200
@@ -95,50 +100,74 @@ func (s *QueryCopyrightJobResponseBody) Validate() error {
 }
 
 type QueryCopyrightJobResponseBodyData struct {
+	// The callback URL.
+	//
 	// example:
 	//
 	// http://callbacktest.com/callback
 	Callback *string `json:"Callback,omitempty" xml:"Callback,omitempty"`
+	// The creation time.
+	//
 	// example:
 	//
 	// 1627357322
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
+	// The update time.
+	//
 	// example:
 	//
 	// 1627357328
 	GmtModified *int64 `json:"GmtModified,omitempty" xml:"GmtModified,omitempty"`
+	// The input video for watermarking.
+	//
 	// example:
 	//
 	// {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"gambling.mp4"}
 	Input *string `json:"Input,omitempty" xml:"Input,omitempty"`
+	// The job ID.
+	//
 	// example:
 	//
 	// bfb786c639894f4d80648792021e****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
+	// The watermark level.
+	//
 	// example:
 	//
 	// 2
 	Level *int64 `json:"Level,omitempty" xml:"Level,omitempty"`
+	// The watermark information.
+	//
 	// example:
 	//
-	// 平头哥半导体(上海)
+	// T-Head Semiconductor(Shanghai)
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The output video with the watermark.
+	//
 	// example:
 	//
 	// {"Bucket":"ivison-test","Location":"oss-cn-shanghai","Object":"out.mp4"}
 	Output *string `json:"Output,omitempty" xml:"Output,omitempty"`
+	// The task result.
+	//
 	// example:
 	//
 	// {"Code":"success","Message":"ok"}
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
+	// The status.
+	//
 	// example:
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The user data.
+	//
 	// example:
 	//
 	// 123
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
+	// The user ID.
+	//
 	// example:
 	//
 	// 1346693***

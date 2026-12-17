@@ -23,18 +23,26 @@ type iListCustomViewsResponseBody interface {
 
 type ListCustomViewsResponseBody struct {
 	CustomViews *ListCustomViewsResponseBodyCustomViews `json:"CustomViews,omitempty" xml:"CustomViews,omitempty" type:"Struct"`
+	// The page number.
+	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page.
+	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The unique ID of the request.
+	//
 	// example:
 	//
 	// 580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 1

@@ -28,18 +28,34 @@ type iCreateCustomEntityRequest interface {
 }
 
 type CreateCustomEntityRequest struct {
+	// The custom type. Valid values:
+	//
+	// - landmark: custom landmark.
+	//
+	// - object: custom object.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
+	// The additional information about the custom entity. The value is a JSON string and can be up to 256 bytes in length.
+	//
 	// example:
 	//
 	// { "finegrainName":"examplName" }
 	CustomEntityInfo *string `json:"CustomEntityInfo,omitempty" xml:"CustomEntityInfo,omitempty"`
+	// The name of the custom entity. The name can be up to 64 bytes in length.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// Custom Library Entity Name
 	CustomEntityName *string `json:"CustomEntityName,omitempty" xml:"CustomEntityName,omitempty"`
+	// The ID of the custom library.
+	//
 	// This parameter is required.
 	//
 	// example:

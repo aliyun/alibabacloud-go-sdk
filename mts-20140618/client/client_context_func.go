@@ -13,11 +13,11 @@ import (
 //
 // Description:
 //
-// You can call this operation to activate a media workflow that has been deactivated. After you activate a media workflow, you cannot modify the workflow information, such as the name, topology, or trigger mode. A media workflow is activated by default after it is created.
+// Activates a media workflow that is in the inactive state. When a media workflow is in the active state, you cannot modify the workflow information, such as the name, topology, and trigger mode. A newly created workflow is in the Active state by default and does not require manual activation.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ActivateMediaWorkflowRequest
 //
@@ -77,17 +77,17 @@ func (client *Client) ActivateMediaWorkflowWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Adds a media file.
+// Submits a job to add media.
 //
 // Description:
 //
-//	  You can call this operation to process videos that are uploaded to Object Storage Service (OSS) but not processed. This way, you do not need to upload the videos to OSS again. If you have configured media workflows, OSS automatically notifies ApsaraVideo Media Processing (MPS) when a media file is uploaded to OSS. MPS automatically finds the corresponding workflow in the Active state based on the specified OSS bucket and object. Therefore, in most cases, you do not need to manually call the AddMedia operation to process the media file.
+// - If you have existing videos in OSS, you can use this operation to process them without re-uploading the videos to OSS. If a workflow is configured, OSS automatically notifies ApsaraVideo Media Processing (MPS) after a media file is uploaded to OSS. Based on the configured OSS bucket, the object automatically matches and triggers an active workflow. Therefore, you usually do not need to manually call the AddMedia operation to process files.
 //
-//		- Media information is automatically obtained only when the specified media workflow is in the Active state. If no media workflow is specified or the specified media workflow is not in the Active state, media information is not obtained.
+// - Media information is automatically retrieved only when an active workflow is specified to process the media file. If no workflow is specified or a workflow in another state is specified, media information is not retrieved.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user for this operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - AddMediaRequest
 //
@@ -259,13 +259,13 @@ func (client *Client) AddMediaTagWithContext(ctx context.Context, request *AddMe
 //
 // Description:
 //
-//	  You can call this operation to define the topology, activities, and dependencies of a media workflow. The topology is represented by a directed acyclic graph (DAG) in the console. For more information, see [Workflow activities](https://help.aliyun.com/document_detail/68494.html). You can view and run the workflows that are created by calling this operation in the ApsaraVideo Media Processing (MPS) console.
+// - This operation defines the topology (DAG), activities, and dependencies of a media workflow. For more information about activities, see [Introduction to media workflow activities](https://help.aliyun.com/document_detail/68494.html). Workflows created by using this operation can be viewed and called in the ApsaraVideo Media Processing console.
 //
-//		- MPS media workflows can be automatically triggered only by using the prefix of the file path. Automatic triggering by using the suffix is not supported. For more information about the trigger rules, see [Workflow triggering rules for files](https://help.aliyun.com/document_detail/68574.html).
+// - ApsaraVideo Media Processing media workflows can only be automatically triggered by prefixes (file paths). They cannot be triggered by file name extensions. For detailed trigger rules, see [File trigger matching rules for media workflows](https://help.aliyun.com/document_detail/68574.html).
 //
-// ### [](#qps)QPS limits
+// ## QPS limit
 //
-// You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - AddMediaWorkflowRequest
 //
@@ -333,7 +333,7 @@ func (client *Client) AddMediaWorkflowWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Adds an ApsaraVideo Media Processing (MPS) queue.
+// Creates an MPS queue.
 //
 // @param request - AddPipelineRequest
 //
@@ -409,7 +409,15 @@ func (client *Client) AddPipelineWithContext(ctx context.Context, request *AddPi
 
 // Summary:
 //
-// Adds an analysis template of a smart tagging job.
+// Adds an analysis template for a smart tagging job.
+//
+// Description:
+//
+// The template added by this operation specifies the analysis algorithms used in a smart tagging job. You can combine different parameters based on your actual business requirements.
+//
+// ## QPS limit
+//
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - AddSmarttagTemplateRequest
 //
@@ -529,15 +537,15 @@ func (client *Client) AddSmarttagTemplateWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates a custom transcoding template. You need to configure the information such as the container format, video stream settings, and audio stream settings.
+// Creates a custom template that includes container information, video stream settings, and audio stream settings.
 //
 // Description:
 //
-// When you call this operation, you need to set transcoding parameters such as those related to the container format, video stream, and audio stream. If you do not specify some parameters, streams that are generated by using the template do not contain the information specified by those parameters.
+// The request parameters of this operation include container information, video stream settings, and audio stream settings. If you do not configure a specific part, the corresponding information is not included in the output stream transcoded by using the template.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - AddTemplateRequest
 //
@@ -899,7 +907,15 @@ func (client *Client) CancelJobWithContext(ctx context.Context, request *CancelJ
 
 // Summary:
 //
-// Creates a custom entity in a custom library.
+// Creates a custom entity in the specified custom library.
+//
+// Description:
+//
+// This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.
+//
+// ## QPS limit
+//
+// The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - CreateCustomEntityRequest
 //
@@ -973,6 +989,16 @@ func (client *Client) CreateCustomEntityWithContext(ctx context.Context, request
 //
 // Creates a custom library.
 //
+// Description:
+//
+// - This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.
+//
+// - To use self-registered objects or landmarks (taking objects as an example): create a custom object library and a custom object entity. After creation, register images for the custom object entity. After registration, create Template A that includes the self-registered object library, submit an analysis job by using Template A, and then query the results.
+//
+// ## QPS limits
+//
+// The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+//
 // @param request - CreateCustomGroupRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -1039,19 +1065,19 @@ func (client *Client) CreateCustomGroupWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Submits a job of creating a media fingerprint library.
+// Submits a job to create a DNA library.
 //
 // Description:
 //
-//	  You can call this operation to submit a job to create a video or text fingerprint library. You can use a text fingerprint library to store fingerprints for text.
+// - This operation creates video, audio, image, and text DNA libraries.
 //
-//		- You can submit a job of creating a text fingerprint library only in the China (Shanghai) region.
+// - Text DNA-related operations are currently supported only in the China (Shanghai) region.
 //
-//		- By default, you can submit up to 10 jobs of creating a video fingerprint library to an ApsaraVideo Media Processing (MPS) queue at a time. If you submit more than 10 jobs at a time, the call may fail.
+// - By default, each user can create up to 5 fingerprint libraries. To increase the quota, submit a ticket. You can call the SubmitFpDBDeleteJob operation to delete unused fingerprint libraries.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - CreateFpShotDBRequest
 //
@@ -1123,11 +1149,21 @@ func (client *Client) CreateFpShotDBWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Disables a media workflow.
+// Deactivates a media workflow.
 //
 // Description:
 //
-// The time when the media workflow was created.
+// - You can modify the information about a media workflow when it is deactivated.
+//
+// - After a media workflow is deleted or deactivated, it becomes unavailable. If you upload a file to the bucket path specified for the workflow, the workflow is not automatically triggered.
+//
+// <props="china">
+//
+//	Notice: Deleting or deactivating a media workflow does not affect submitted jobs. If you delete or deactivate a workflow after submitting a job, the job that is already queued for processing cannot be canceled. The job will be executed as usual and you will be charged for it.
+//
+// ## QPS limits
+//
+// The Queries Per Second (QPS) limit per user for this API operation is 100. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this API operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - DeactivateMediaWorkflowRequest
 //
@@ -1187,7 +1223,15 @@ func (client *Client) DeactivateMediaWorkflowWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Deletes a custom entity from a custom library.
+// Deletes a custom library entity.
+//
+// Description:
+//
+// This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.
+//
+// ## QPS limits
+//
+// The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - DeleteCustomEntityRequest
 //
@@ -1255,15 +1299,15 @@ func (client *Client) DeleteCustomEntityWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Delete a custom image library.
+// Deletes a custom library.
 //
 // Description:
 //
-// You can call this operation only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.
+// This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - DeleteCustomGroupRequest
 //
@@ -1327,7 +1371,15 @@ func (client *Client) DeleteCustomGroupWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Deletes an image of a custom entity in a custom library.
+// Deletes custom entity photos.
+//
+// Description:
+//
+// This operation is currently supported only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.
+//
+// ## QPS limit
+//
+// The QPS limit per user for this operation is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - DeleteCustomViewRequest
 //
@@ -1539,15 +1591,19 @@ func (client *Client) DeleteMediaTagWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes a media workflow. This does not affect workflow instances that are running.
+// Deletes a media workflow.
 //
 // Description:
 //
-// After you delete or disable a workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
+// After a workflow is deleted or disabled, it becomes unavailable. In this case, if you upload a file to the bucket path specified by the workflow, the workflow is not automatically triggered.
 //
-// ### QPS limit
+// <props="china">
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+//	Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. They are executed normally and you are charged accordingly.
+//
+// ## QPS limit
+//
+// The QPS limit for a single user calling this API operation is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - DeleteMediaWorkflowRequest
 //
@@ -1675,15 +1731,15 @@ func (client *Client) DeletePipelineWithContext(ctx context.Context, request *De
 
 // Summary:
 //
-// Deletes a template.
+// Deletes an analysis template for an intelligent tag job.
 //
 // Description:
 //
-// You can call this operation to delete only one template at a time.
+// You can delete only one template at a time by calling this operation.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - DeleteSmarttagTemplateRequest
 //
@@ -1879,17 +1935,17 @@ func (client *Client) DeleteWaterMarkTemplateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Reviews images and text and returns the review results.
+// Moderates image and text content and synchronously returns the moderation results.
 //
 // Description:
 //
-//	  The moderation results are synchronously returned after the moderation is complete.
+// - The moderation results are synchronously returned after the moderation is completed.
 //
-//		- You can use the image and text moderation feature only in the China (Beijing), China (Shanghai), and Singapore regions.
+// - The image and text moderation feature is currently available in the China (Beijing), China (Shanghai), and Singapore regions. Other regions are not supported.
 //
-// ### QPS limits
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit per user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ImAuditRequest
 //
@@ -1957,17 +2013,17 @@ func (client *Client) ImAuditWithContext(ctx context.Context, request *ImAuditRe
 
 // Summary:
 //
-// Submits a job of importing text files to a text fingerprint library.
+// Submits a text library import job.
 //
 // Description:
 //
-//	  You can call this operation to import multiple text files to a text fingerprint library at a time. The system extracts fingerprints from the text files and saves the fingerprints to the text fingerprint library.
+// - This operation imports text in batches into a text DNA library by extracting and saving text features.
 //
-//		- You can call this operation only in the China (Shanghai) region.
+// - Text DNA features are currently supported only in the China (Shanghai) region.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit per user for this operation is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ImportFpShotJobRequest
 //
@@ -2115,7 +2171,15 @@ func (client *Client) ListAllMediaBucketWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries a list of entities in a custom library.
+// Queries the list of entities in a custom library.
+//
+// Description:
+//
+// This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.
+//
+// ## QPS limits
+//
+// The QPS limit per user for this API operation is 50 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListCustomEntitiesRequest
 //
@@ -2187,7 +2251,15 @@ func (client *Client) ListCustomEntitiesWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries a list of custom libraries.
+// Queries the list of custom libraries.
+//
+// Description:
+//
+// This API operation is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.
+//
+// ## QPS limits
+//
+// The QPS limit per user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListCustomGroupsRequest
 //
@@ -2255,15 +2327,15 @@ func (client *Client) ListCustomGroupsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the information about all figures and faces in a specific figure library.
+// Lists all persons and face information in a specified person library.
 //
 // Description:
 //
-// You can specify the ID of a figure or a figure library to query the corresponding information. If neither the figure ID nor figure library ID is specified, the operation returns the information about all figures and faces in all figure libraries within the current RAM user.
+// This operation queries by person ID and person library ID. If neither is specified, all person libraries and face information of the current Resource Access Management (RAM) user are listed by default.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invocation is throttled, which may affect your business. Invoke this operation appropriately. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListCustomPersonsRequest
 //
@@ -2327,7 +2399,15 @@ func (client *Client) ListCustomPersonsWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries a list of images of an entity in a custom library.
+// Queries the list of images from different views for an entity in a custom library.
+//
+// Description:
+//
+// This operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.
+//
+// ## QPS limits
+//
+// The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListCustomViewsRequest
 //
@@ -2403,19 +2483,19 @@ func (client *Client) ListCustomViewsWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// Queries media fingerprint libraries.
+// Queries DNA libraries.
 //
 // Description:
 //
-//	  You can call this operation to query the status and information about the media fingerprint libraries based on the specified IDs.
+// - This operation returns the status and information of DNA libraries based on their IDs.
 //
-//		- You can query text fingerprint libraries only in the China (Shanghai) region.
+// - Text DNA-related features are currently supported only in the China (Shanghai) region.
 //
-//		- You can call this operation to query up to 10 media fingerprint libraries.
+// - You can query up to 10 DNA libraries in a single call.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListFpShotDBRequest
 //
@@ -2475,17 +2555,17 @@ func (client *Client) ListFpShotDBWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Queries media files in a media fingerprint library.
+// Queries the list of files in a media fingerprint library.
 //
 // Description:
 //
-//	  You can call this operation to query media files in a specific media fingerprint library based on the library ID. This operation supports paged queries.
+// - This operation queries the file list by media fingerprint library ID and supports paging.
 //
-//		- You can call this operation only in the China (Beijing), China (Hangzhou), China (Shanghai), and Singapore regions.
+// - This operation is currently available in the China (Beijing), China (Hangzhou), China (Shanghai), Asia-Pacific Southeast 1 (Singapore), and Saudi Arabia (Riyadh) regions.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// A single user can invoke this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. Manage your calls appropriately. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListFpShotFilesRequest
 //
@@ -2561,15 +2641,15 @@ func (client *Client) ListFpShotFilesWithContext(ctx context.Context, request *L
 
 // Summary:
 //
-// Queries jobs of importing text files to a text fingerprint library.
+// Queries text fingerprint import jobs.
 //
 // Description:
 //
-// You can call this operation only in the China (Shanghai) region.
+// Text fingerprint-related API operations are currently supported only in the China (Shanghai) region.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListFpShotImportJobRequest
 //
@@ -2629,21 +2709,21 @@ func (client *Client) ListFpShotImportJobWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// # Traverses transcoding jobs
+// Queries transcoding jobs.
 //
 // Description:
 //
-//	  By default, the returned transcoding jobs are sorted by CreationTime in descending order.
+// - By default, the response returned by this operation is sorted in descending order of CreationTime.
 //
-//		- You can call this operation to return transcoding jobs of the last 90 days. The jobs are returned based on the specified time range.
+// - This operation returns only the nodes created within the last 90 days. If the specified time range is less than 90 days, the nodes are returned based on the actual Settings time.
 //
-//		- You can filter query results by configuring request parameters such as job status, creation time interval, and ApsaraVideo Media Processing (MPS) queue for transcoding.
+// - You can perform a filtered query based on the Settings of request parameters such as the job status, creation time range, and MPS queue.
 //
-//		- By default, MPS does not allow you to access data across regions within the same account. Before you call this operation, make sure that the region that you specify is the same as the region of the transcoding jobs to be queried. Otherwise, this operation may fail to be called, or invalid information may be returned.
+// - By default, data in different regions within the same account is not interconnected in ApsaraVideo Media Processing. Before you invoke this operation, confirm that the region you specify is the same as the region where the files to be queried are stored. Otherwise, it may result in a failed API invocation or inconsistent information.
 //
-// ### [](#qps)QPS limits
+// ## QPS limit
 //
-// You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Make API invocations at a reasonable rate. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListJobRequest
 //
@@ -2723,15 +2803,15 @@ func (client *Client) ListJobWithContext(ctx context.Context, request *ListJobRe
 
 // Summary:
 //
-// Queries the execution instances of a media workflow.
+// Lists media workflow execution instances.
 //
 // Description:
 //
-// This operation returns execution instances only in the recent 90 days.
+// This operation returns only the execution instances from the last 90 days.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - ListMediaWorkflowExecutionsRequest
 //
@@ -2807,11 +2887,15 @@ func (client *Client) ListMediaWorkflowExecutionsWithContext(ctx context.Context
 
 // Summary:
 //
-// Queries the template analysis job and returns a list of available preset templates when the template analysis job is complete.
+// Queries template analysis jobs and returns a list of available preset templates after the template analysis jobs are completed.
 //
 // Description:
 //
-// The time when the job was created.
+// This operation queries up to 10 template analysis jobs at a time.
+//
+// ## QPS limits
+//
+// The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryAnalysisJobListRequest
 //
@@ -2871,7 +2955,11 @@ func (client *Client) QueryAnalysisJobListWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries jobs for extracting copyright watermarks.
+// Queries a copyright watermark extraction job.
+//
+// Description:
+//
+// Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.
 //
 // @param request - QueryCopyrightExtractJobRequest
 //
@@ -2915,7 +3003,13 @@ func (client *Client) QueryCopyrightExtractJobWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries jobs for adding copyright watermarks to videos.
+// Queries video copyright watermark jobs.
+//
+// Description:
+//
+// - Currently, digital watermarking API operations are supported only in the China (Shanghai) and China (Beijing) regions.
+//
+// - The maximum time range for querying historical data (job information) is six months.
 //
 // @param request - QueryCopyrightJobRequest
 //
@@ -2979,15 +3073,15 @@ func (client *Client) QueryCopyrightJobWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the jobs of clearing or deleting a media fingerprint library.
+// Queries DNA library deletion jobs.
 //
 // Description:
 //
-// You can call this operation to query the specified jobs of clearing or deleting a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.
+// This operation queries jobs based on the IDs of jobs that clear or delete DNA libraries. If no IDs are specified, a list of the latest 20 jobs is returned by default.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation properly. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryFpDBDeleteJobListRequest
 //
@@ -3047,15 +3141,15 @@ func (client *Client) QueryFpDBDeleteJobListWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the jobs of deleting media files from a media fingerprint library.
+// Queries DNA file deletion jobs.
 //
 // Description:
 //
-// You can call this operation to query the specified jobs of deleting media files from a media fingerprint library based on the job IDs. If you do not specify job IDs, the system returns the latest 20 jobs that are submitted.
+// This operation queries the details of DNA file deletion jobs by job ID. If no job ID is specified, it returns a list of the 20 most recent jobs.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 500 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryFpFileDeleteJobListRequest
 //
@@ -3115,17 +3209,19 @@ func (client *Client) QueryFpFileDeleteJobListWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries media fingerprint analysis jobs. You can call this operation to query video fingerprint analysis jobs and text fingerprint analysis jobs.
+// Queries the results of DNA jobs. This operation supports querying the results of all types of DNA jobs.
 //
 // Description:
 //
-//	  After a media fingerprint analysis job is submitted, the media fingerprinting service compares the fingerprints of the job input with those of the media files in the media fingerprint library. You can call this operation to query the job results.
+// - After you submit a DNA job, the DNA service performs DNA comparison. You can call this operation to query the job results.
 //
-//		- You can query the results of a text fingerprint analysis job only in the China (Shanghai) region.
+// - Querying text DNA jobs is currently supported only in the China (Shanghai) region.
 //
-// ### [](#qps)QPS limits
+// - This operation supports querying DNA job information only within the last six months.
 //
-// You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+// ## QPS limits
+//
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryFpShotJobListRequest
 //
@@ -3209,7 +3305,17 @@ func (client *Client) QueryFpShotJobListWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the information about a smart production job.
+// Queries an intelligent production job.
+//
+// Description:
+//
+// - The query results of this operation contain the processing results of the corresponding request algorithm.
+//
+// - If the response contains only RequestId and JobId, confirm whether the job is an intelligent production job.
+//
+// ## QPS limit
+//
+// The queries per second (QPS) limit for a single user of this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation appropriately. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryIProductionJobRequest
 //
@@ -3269,19 +3375,17 @@ func (client *Client) QueryIProductionJobWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries transcoding jobs at a time by job ID.
+// Queries transcoding jobs in batches by job ID.
 //
 // Description:
 //
-//	  By default, returned jobs are sorted in descending order by CreationTime.
+// - This operation queries up to 10 transcoding jobs at a time.
 //
-//		- You can call this operation to query up to 10 transcoding jobs at a time.
-//
-//		- If you do not set the JobIds parameter, the `InvalidParameter` error code is returned.
+// - If you do not specify JobIds, the `InvalidParameter` error code is returned.
 //
 // ## QPS limit
 //
-// You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit).
+// The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryJobListRequest
 //
@@ -3341,15 +3445,15 @@ func (client *Client) QueryJobListWithContext(ctx context.Context, request *Quer
 
 // Summary:
 //
-// Queries the information about a content moderation job.
+// Queries the details of a content moderation job.
 //
 // Description:
 //
-// In the content moderation results, the moderation results of the video are sorted in ascending order by time into a timeline. If the video is long, the content moderation results are paginated, and the first page is returned. You can call this operation again to query the remaining moderation results of the video.
+// In the content moderation results, the video section is organized into a timeline sorted by timestamp in ascending order. If the video is very long, the query returns only the first page of results. To query the full results of the video section, call this operation separately.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user for this operation is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryMediaCensorJobDetailRequest
 //
@@ -3417,15 +3521,15 @@ func (client *Client) QueryMediaCensorJobDetailWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries content moderation jobs.
+// Queries a list of content moderation jobs.
 //
 // Description:
 //
-// You can call this operation to query only the content moderation jobs within three months.
+// This operation only supports querying content moderation jobs from the past three months.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryMediaCensorJobListRequest
 //
@@ -3509,19 +3613,19 @@ func (client *Client) QueryMediaCensorJobListWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the results of media information analysis jobs.
+// Queries media information analysis jobs.
 //
 // Description:
 //
-//	  In asynchronous mode, the media information can be retrieved only after the Message Service (MNS) callback of **submitting a media information job*	- is returned. If you have not retrieved the media information for a long period, the job may have failed.
+// - In asynchronous mode, media information can be queried only after the Message Service (MNS) callback for the **[Submit a media information analysis job](https://help.aliyun.com/document_detail/602827.html)*	- operation succeeds. If you cannot query the media information after a long period of time, the media information analysis job may have failed.
 //
-//		- You can call this operation to query up to 10 media information analysis jobs at a time.
+// - You can query up to 10 media information analysis jobs at a time by calling this operation.
 //
-//		- By default, returned jobs are sorted in descending order by CreationTime.
+// - By default, the response elements are sorted in descending order of CreationTime.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryMediaInfoJobListRequest
 //
@@ -3581,15 +3685,15 @@ func (client *Client) QueryMediaInfoJobListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries media files based on media file IDs.
+// Queries media files by media ID.
 //
 // Description:
 //
-// You can call this operation to query up to 10 media files at a time.
+// This operation queries up to 10 media files at a time.
 //
 // ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits](https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit).
+// The QPS limit for this operation is 100 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryMediaListRequest
 //
@@ -3665,19 +3769,19 @@ func (client *Client) QueryMediaListWithContext(ctx context.Context, request *Qu
 
 // Summary:
 //
-// Queries media files based on their Object Storage Service (OSS) URLs.
+// Queries media by using OSS file URLs.
 //
 // Description:
 //
-//	  You can call this operation to query up to 10 media files at a time.
+// - This operation queries up to 10 media files at a time.
 //
-//		- Before you call this operation, you must call the [AddMedia](https://help.aliyun.com/document_detail/44458.html) operation to add media files.
+// - Before you call this operation, call the [Add media](https://help.aliyun.com/document_detail/44458.html) operation to add media files, and then call this operation to query media information.
 //
-//		- You can call this operation to query only media files that are processed in a workflow. To obtain comprehensive information about a media file that is newly uploaded to OSS, you can call this operation after the corresponding workflow is complete. To query media files that are not processed in a workflow, you must call the [SubmitMediaInfoJob](https://help.aliyun.com/document_detail/29220.html) operation to submit a media information analysis job. After the job is complete, you can query the information about the media files.
+// - This operation only supports querying file information processed by workflows. For newly uploaded media files, the file information obtained by using this operation is complete only after the workflow execution is completed. To obtain video data information for non-workflow processing tasks, you must call the [SubmitMediaInfoJob](https://help.aliyun.com/document_detail/29220.html) operation to submit a media information analysis job before you can view the information.
 //
-// ## QPS limit
+// ## QPS limits
 //
-// You can call this API operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limit](https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit).
+// The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryMediaListByURLRequest
 //
@@ -3757,13 +3861,13 @@ func (client *Client) QueryMediaListByURLWithContext(ctx context.Context, reques
 //
 // Description:
 //
-//	  You can call this operation to query a maximum of 10 media workflow execution instances at a time.
+// - This operation queries up to 10 media workflow execute instances at a time.
 //
-//		- Before you call this operation, make sure that the workflow pipeline is enabled. Otherwise, the workflow may not run as expected. For example, the following exceptions may occur: the workflow node is invalid and jobs created in the workflow cannot be executed.
+// - Make sure that the MPS queue used in the workflow is in the enabling status. Otherwise, the workflow may not operate in a Normal state. For example, the workflow streaming node may be displayed as invalid, or the workflow status may remain stuck in the commit state.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 times per second. If the limit is exceeded, API invoke requests are throttled, which may affect your business. Invoke APIs at a reasonable frequency. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryMediaWorkflowExecutionListRequest
 //
@@ -3827,11 +3931,11 @@ func (client *Client) QueryMediaWorkflowExecutionListWithContext(ctx context.Con
 //
 // Description:
 //
-// You can call this operation to query up to 10 media workflows at a time.
+// This operation queries up to 10 media workflows at a time.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryMediaWorkflowListRequest
 //
@@ -3891,17 +3995,17 @@ func (client *Client) QueryMediaWorkflowListWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries an ApsaraVideo Media Processing (MPS) queue by using the ID of the queue.
+// Queries MPS queues by MPS queue ID.
 //
 // Description:
 //
-//	  You can call this operation to query up to 10 MPS queues at a time.
+// - You can query up to 10 MPS queues at a time by calling this operation.
 //
-//		- If `"Code": "InvalidIdentity.ServiceDisabled","Message": "The request identity was not allowed operated.","Recommend"` is returned after you call this operation, check whether the RAM user that you use is assigned the AliyunMTSDefaultRole role to obtain the permissions on MPS and whether your Alibaba Cloud account has overdue payments.
+// - If the response contains `"Code": "InvalidIdentity.ServiceDisabled","Message": "The request identity was not allowed operated.","Recommend"`, check whether you have the permissions on ApsaraVideo Media Processing (whether the AliyunMTSDefaultRole role is authorized) and whether your account has overdue payments.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls properly. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryPipelineListRequest
 //
@@ -3961,7 +4065,17 @@ func (client *Client) QueryPipelineListWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries a smart tagging job.
+// Queries a smart tag job.
+//
+// Description:
+//
+// - The response data of this operation includes data obtained through intelligent algorithm analysis, such as figures, scenes, and keywords in a video.
+//
+// - The smart tag feature is currently available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.
+//
+// ### QPS limit
+//
+// The queries per second (QPS) limit on this API operation is 100 calls per second for a single user. If the limit is exceeded, API calls are throttled, which may affect your business. Plan your API calls accordingly. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QuerySmarttagJobRequest
 //
@@ -4025,15 +4139,15 @@ func (client *Client) QuerySmarttagJobWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the analysis template of a smart tagging job.
+// Queries the analysis template of an intelligent tagging job.
 //
 // Description:
 //
-// If you call this operation to query the information about a smart tagging template, you must specify the template ID. Otherwise, the operation returns the information about all the templates that are created by the current RAM user.
+// This operation queries a template by template ID. If no template ID is specified, all templates of the current Resource Access Management (RAM) user are queried by default.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API invoke is throttled, which may affect your business. Invoke this operation appropriately. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QuerySmarttagTemplateListRequest
 //
@@ -4097,15 +4211,15 @@ func (client *Client) QuerySmarttagTemplateListWithContext(ctx context.Context, 
 //
 // Description:
 //
-// The status of the snapshot jobs that you want to query.
+// - You can specify multiple snapshot job IDs (SnapshotJobIds) to query. Alternatively, you can perform a paging query by filtering conditions such as snapshot status, creation time, and MPS queue without specifying specific snapshot job IDs.
 //
-//   - **Submitted**: The job was submitted.
+// - This operation can query up to 10 snapshot jobs at a time.
 //
-//   - **Snapshoting**: The job is being processed.
+// - By default, the response of this operation is sorted in descending order of CreationTime.
 //
-//   - **Success**: The job was successfully processed.
+// ## QPS limit
 //
-//   - **Fail**: The job failed.
+// The queries per second (QPS) limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API properly. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QuerySnapshotJobListRequest
 //
@@ -4189,11 +4303,15 @@ func (client *Client) QuerySnapshotJobListWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// You can call this operation to query up to 10 transcoding templates at a time.
+// Queries the details of transcoding templates.
 //
 // Description:
 //
-// The IDs of the transcoding templates that you want to query. You can query up to 10 transcoding templates at a time. Separate multiple IDs of custom transcoding templates with commas (,).
+// You can query the information of up to 10 templates in a single request.
+//
+// ## QPS limit
+//
+// The QPS limit for a single user is 100 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - QueryTemplateListRequest
 //
@@ -4253,7 +4371,11 @@ func (client *Client) QueryTemplateListWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries jobs for adding tracing watermarks to AB video streams.
+// Queries video tracing watermark A/B stream jobs.
+//
+// Description:
+//
+// Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.
 //
 // @param request - QueryTraceAbJobRequest
 //
@@ -4301,7 +4423,11 @@ func (client *Client) QueryTraceAbJobWithContext(ctx context.Context, request *Q
 
 // Summary:
 //
-// Queries jobs for extracting tracing watermarks.
+// Queries the details of a tracing watermark extraction job.
+//
+// Description:
+//
+// Digital watermarking API operations are currently supported only in the China (Shanghai) and China (Beijing) regions.
 //
 // @param request - QueryTraceExtractJobRequest
 //
@@ -4345,7 +4471,15 @@ func (client *Client) QueryTraceExtractJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Queries jobs for adding tracing watermarks to M3U8 videos.
+// Queries video tracing watermark M3U8 jobs.
+//
+// Description:
+//
+// - Currently, API operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.
+//
+// - The signature authentication for the absolute path of the M3U8 file generated by a video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the information after expiration, recommit the video tracing watermark M3U8 job.
+//
+// - The maximum time range for querying historical data (job information) is six months.
 //
 // @param request - QueryTraceM3u8JobRequest
 //
@@ -4477,13 +4611,13 @@ func (client *Client) QueryWaterMarkTemplateListWithContext(ctx context.Context,
 //
 // Description:
 //
-//	  You can call this operation to register only one custom face at a time.
+// - This operation can register only one custom face at a time.
 //
-//		- A maximum of 10 images can be registered for a custom face.
+// - You can register up to 10 images for a single custom face.
 //
-// ### QPS limit
+// ## Rate limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The rate limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - RegisterCustomFaceRequest
 //
@@ -4555,7 +4689,15 @@ func (client *Client) RegisterCustomFaceWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Registers an image of a custom entity.
+// Registers a custom entity photo.
+//
+// Description:
+//
+// This API operation is currently supported in the China (Beijing), China (Shanghai), and China (Hangzhou) regions. Other regions are not supported.
+//
+// ## QPS limits
+//
+// The QPS limit per user for this API operation is 50 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - RegisterCustomViewRequest
 //
@@ -4631,15 +4773,15 @@ func (client *Client) RegisterCustomViewWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries media workflows in the specified state.
+// Searches for media workflows.
 //
 // Description:
 //
-// You can call this operation to query media workflows in the specified state. If you do not specify the state, all media workflows are queried by default.
+// This operation searches for media workflows by workflow state. If no state is specified, workflows in all states are searched by default.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The queries per second (QPS) limit per user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SearchMediaWorkflowRequest
 //
@@ -4707,15 +4849,15 @@ func (client *Client) SearchMediaWorkflowWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Searches for ApsaraVideo Media Processing (MPS) queues in the specified state.
+// Searches for MPS queues by status.
 //
 // Description:
 //
-// You can call this operation to query MPS queues in the specified state. If you do not specify the state, all MPS queues are queried by default.
+// This operation searches for MPS queues by status. If no status is specified, all MPS queues are searched by default.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SearchPipelineRequest
 //
@@ -4863,7 +5005,11 @@ func (client *Client) SearchTemplateWithContext(ctx context.Context, request *Se
 //
 // Description:
 //
-// The total number of returned entries.
+// This operation searches for watermark templates by status. If no status is specified, all templates are searched by default.
+//
+// ## QPS limits
+//
+// The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SearchWaterMarkTemplateRequest
 //
@@ -4935,13 +5081,13 @@ func (client *Client) SearchWaterMarkTemplateWithContext(ctx context.Context, re
 //
 // Description:
 //
-//	  After you call the SubmitAnalysisJob operation to submit a preset template analysis job, ApsaraVideo Media Processing (MPS) intelligently analyzes the input file of the job and recommends a suitable preset template. You can call the [QueryAnalysisJobList](https://help.aliyun.com/document_detail/29224.html) operation to query the analysis result or enable asynchronous notifications to receive the analysis result.
+// - After you submit a job by calling this operation, ApsaraVideo Media Processing intelligently analyzes the input file and recommends preset templates that are suitable for the input file. You can obtain the template analysis job result by calling the [Query template analysis jobs](https://help.aliyun.com/document_detail/29224.html) operation, or use the asynchronous notification mechanism.
 //
-//		- The analysis result is retained only for two weeks after it is generated. The analysis result is deleted after two weeks. If you use the recommended preset template in a transcoding job after two weeks, the job fails, and the `AnalysisResultNotFound` error code is returned.
+// - The preset template analysis results are retained for only half a month from the time the results are generated. After half a month, the results are deleted. If you use a recommended preset template to submit a job after half a month, the transcoding job fails and the `AnalysisResultNotFound` error code is returned.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitAnalysisJobRequest
 //
@@ -5017,7 +5163,13 @@ func (client *Client) SubmitAnalysisJobWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Submits a job for extracting a copyright watermark.
+// Submits a copyright watermark extraction job.
+//
+// Description:
+//
+// - Currently, digital watermarking-related API operations are only supported in the China (Shanghai) and China (Beijing) regions.
+//
+// - This is an [asynchronous API operation](https://help.aliyun.com/document_detail/3027615.html). After you submit a node, a node ID is returned. The node is not completed at this time and is queued to execute asynchronously in the background. The final result is sent through a callback notification. You can also call the [Query copyright watermark extraction jobs](https://help.aliyun.com/document_detail/2834790.html) operation to query the node status.
 //
 // @param request - SubmitCopyrightExtractJobRequest
 //
@@ -5077,7 +5229,17 @@ func (client *Client) SubmitCopyrightExtractJobWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Submits a job for adding a copyright watermark to a video.
+// Submits a video copyright watermark job.
+//
+// Description:
+//
+// - By default, submitting a video copyright watermark job supports only videos that are 3 minutes or longer. If the video is too short, the API call may fail or produce no output. To add a copyright watermark to a short video that is less than 3 minutes long, you can specify this by using the Params parameter. For more information, see the parameter description.
+//
+// - Each API call for submitting a video copyright watermark job adds a watermark to a single video. Submitting multiple videos at the same time is not supported.
+//
+// - Digital watermark-related API operations are currently supported only in the China (Shanghai) and China (Beijing) regions. For more information about limits, see [Digital watermarking](~~2527021#893034503fwvw~~).
+//
+// - This API operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027615.html). After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by using a callback. You can also call the [Query a video copyright watermark job](https://help.aliyun.com/document_detail/2834792.html) operation to query the job status.
 //
 // @param request - SubmitCopyrightJobRequest
 //
@@ -5161,15 +5323,15 @@ func (client *Client) SubmitCopyrightJobWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Submits a job of clearing or deleting a media fingerprint library.
+// Submits a DNA library deletion job.
 //
 // Description:
 //
-// You can call this operation to clear or delete the specified media fingerprint library based on the library ID. If you clear a media fingerprint library, the content in the library is deleted, but the library is not deleted. If you delete a media fingerprint library, both the library and the content in the library are deleted. If you do not specify the operation type, the system clears the media fingerprint library by default.
+// This operation clears or deletes a DNA library by specifying the DNA library ID. Clearing a DNA library removes all content in the library without deleting the library itself, whereas deleting a DNA library removes the library entirely. If the operation type is not specified, the DNA library is cleared by default. Note that new fingerprint libraries with a modelId in the range of [11, 14] only support the delete operation, which means DelType must be set to Delete.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitFpDBDeleteJobRequest
 //
@@ -5241,19 +5403,17 @@ func (client *Client) SubmitFpDBDeleteJobWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Submits a job of deleting media files from a media fingerprint library.
+// Submits a job to delete DNA files.
 //
 // Description:
 //
-// ## [](#)Limits
+// - This operation deletes up to 200 DNA files at a time.
 //
-//   - You can call this operation to delete up to 200 media files from a media fingerprint library at a time.
+// - This operation is currently supported in the China (Beijing), China (Hangzhou), China (Shanghai), Singapore, and Saudi Arabia (Riyadh) regions.
 //
-//   - This operation is available in the following regions: China (Beijing), China (Hangzhou), China (Shanghai), and Singapore.
+// ## QPS limits
 //
-// ## [](#qps-)QPS limits
-//
-// You can call this operation up to 10 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitFpFileDeleteJobRequest
 //
@@ -5329,27 +5489,29 @@ func (client *Client) SubmitFpFileDeleteJobWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Submits a media fingerprint analysis job to query the media fingerprint repository for a media file with the identical or similar fingerprint as the input file.
+// Queries whether identical or similar media fingerprint results exist in the media fingerprint library.
 //
 // Description:
 //
-//	  You can call this operation to submit a video, audio, image, or text fingerprint analysis job.
+// - You can call this operation to submit video, audio, image, and text DNA jobs.
 //
-//		- This operation asynchronously submits a job. The query results may not have been generated when the response is returned. After the results are generated, an asynchronous message is returned.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027615.html). After you submit a job, a job ID is returned. The job is not completed immediately but queued for asynchronous execution in the background. The final result is sent through a callback notification. You can also call the [Query DNA job results](https://help.aliyun.com/document_detail/602896.html) operation to actively query the job status.
 //
-//		- You can submit a text fingerprint analysis job only in the China (Shanghai) region.
+// - DNA-related operations are currently available in the China (Beijing), China (Shanghai), China (Hangzhou), Singapore, and Saudi Arabia (Riyadh) regions. The Saudi Arabia (Riyadh) region is operated by a partner. Other regions are not supported. Text DNA-related features are currently available only in the China (Shanghai) region.
 //
-//		- The input file of the job must be in one of the following formats:
+// - Input file format limits:
 //
-//	    	- Image formats: JPEG, PNG, and BMP.
+//   - Image formats: JPEG, PNG, and BMP.
 //
-//	    	- Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, MXF.
+//   - Video formats: MP4, AVI, MKV, MPG, TS, MOV, FLV, and MXF.
 //
-//	    	- Video encoding formats: MPEG2, MPEG4, H264, HEVC, and WMV.
+//   - Video codecs: MPEG-2, MPEG-4, H.264, HEVC, and WMV.
 //
-// ### QPS limit
+// - Text DNA scenarios: The library only supports importing long text strings with TextType=Text. For search, the input with TextType=ASR is the ASR recognition result, which is a JSON string array containing start, end, and text.
 //
-// You can call this operation up to 150 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// ## QPS limits
+//
+// The queries per second (QPS) limit on this operation is 100 per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation within the limit. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitFpShotJobRequest
 //
@@ -5421,17 +5583,15 @@ func (client *Client) SubmitFpShotJobWithContext(ctx context.Context, request *S
 
 // Summary:
 //
-// Submits a smart production job.
+// Submits an intelligent production job.
 //
 // Description:
 //
-//	  Jobs that are submitted by calling this operation run in an asynchronous manner. After a job is added to the ApsaraVideo Media Processing (MPS) queue, the job is scheduled to run. You can call the [QueryIProductionJob](https://help.aliyun.com/document_detail/170217.html) operation or configure a callback to query the job result.
+// Jobs committed by invoking this operation are executed in [asynchronous mode](https://help.aliyun.com/document_detail/3027615.html). The job is added to an MPS queue for scheduling and execution. You can invoke the [QueryIProductionJob](https://help.aliyun.com/document_detail/170217.html) operation to query the job execution result, or use the asynchronous message notification mechanism to obtain the result.
 //
-//		- Capabilities provided by the intelligent production feature vary based on the region. Before you call this operation to submit an intelligent production job, check whether the job is supported in the region in which your service is activated. For more information, see [Regions and endpoints](https://help.aliyun.com/document_detail/43248.html).
+// ## QPS limit
 //
-// ### [](#qps)QPS limit
-//
-// You can call this API operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. This may affect your business. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitIProductionJobRequest
 //
@@ -5523,7 +5683,15 @@ func (client *Client) SubmitIProductionJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Generates a transparent image watermark.
+// Submits a job to generate a transparent image watermark.
+//
+// Description:
+//
+// - This operation currently supports transparent image watermarks. A transparent image watermark is a transparent image that contains invisible watermark information. You can place this image at the top layer of a web page to defend against attacks such as screenshot capturing. You must specify the Params, Output, and Message parameters.
+//
+// - This operation is available only in the China (Shanghai) region.
+//
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027615.html). After you submit a job, the system returns a job ID. The job is not completed immediately and is queued for asynchronous execution in the background. The final result is returned through a callback notification.
 //
 // @param request - SubmitImageCopyrightRequest
 //
@@ -5575,25 +5743,27 @@ func (client *Client) SubmitImageCopyrightWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Submits transcoding jobs. If the transcoding jobs and workflows created in the ApsaraVideo Media Processing (MPS) console cannot meet your business requirements, you can call the SubmitJobs operation to submit transcoding jobs. Specify transcoding parameters as required when you call the SubmitJobs operation.
+// Submits a transcoding job. When the transcoding tasks and workflows created in the console cannot meet your business scenarios, you can call the SubmitJobs operation to perform transcoding as needed. Configure the required transcoding parameters based on your business logic.
 //
 // Description:
 //
-//	  SubmitJobs is an asynchronous operation. After you submit transcoding jobs, the jobs are added to an MPS queue to be scheduled and run. The transcoding jobs may not have been complete when the response is returned. After you call this operation, you can call the [QueryJobList](https://help.aliyun.com/document_detail/602836.html) operation to query the job results. You can also associate a Message Service (MNS) queue or topic with the MPS queue to receive notifications on the jobs. For more information, see [Receive notifications](https://help.aliyun.com/document_detail/42618.html).
+// - A transcoding job is an [asynchronous job](https://help.aliyun.com/document_detail/3027615.html), and its completion time is not guaranteed. After you submit a transcoding job, the job is added to an ApsaraVideo Media Processing (MPS) queue for scheduling and execution. Therefore, when the operation returns, transcoding may not be complete. After the job completes, call the [Query transcoding jobs](https://help.aliyun.com/document_detail/602836.html) operation to poll the execution result, or attach a Message Service (MNS) message to the MPS queue to receive the execution result. For more information, see <props="china">[Receive message notifications](https://help.aliyun.com/document_detail/42618.html)<props="intl">[Receive message notifications](https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications).
 //
-//		- An input file can be up to 100 GB in size. If the size of the input file exceeds this limit, the job may fail.
+// - The maximum size of a single input file is 100 GB. If the size exceeds 100 GB, the job may fail.
 //
-//		- If you use an **intelligent preset template*	- to transcode an input file, you must first call the [SubmitAnalysisJob](https://help.aliyun.com/document_detail/29223.html) operation to submit a preset template analysis job. After the analysis job is complete, you can call the [QueryAnalysisJobList](https://help.aliyun.com/document_detail/29224.html)operation to obtain the available preset templates for the input file. When you submit a transcoding job, set TemplateId to the ID of an available preset template. If you specify a preset template that is not in the available preset templates, the transcoding job fails.
+// - To transcode an input file by using a **preset intelligent template**, you must first call the operation that submits a preset template analysis job ([SubmitAnalysisJob](https://help.aliyun.com/document_detail/29223.html)). After the analysis job succeeds, you can call the operation that queries template analysis jobs ([QueryAnalysisJobList](https://help.aliyun.com/document_detail/29224.html)) to obtain the list of available preset templates for the input file. When you submit a transcoding job, the TemplateId parameter Settings must be an available preset template ID. If the template specified in the submitted transcoding job is not in the list of available preset templates, the transcoding job fails.
 //
-//		- If you use a **static preset template*	- to transcode an input file, you do not need to submit a preset template analysis job.
+// - To transcode an input file by using a **preset static template**, you do not need to submit a template analysis job.
 //
-//		- If you want to use multiple accounts in MPS, you can create Resource Access Management (RAM) users by using your Alibaba Cloud account. For more information, see [Create a RAM user and grant permissions to the RAM user](https://help.aliyun.com/document_detail/42841.html). If the Alibaba Cloud account that is used to query transcoding jobs is not the one that is used to submit the transcoding jobs, no data is returned.
+// - If you need to use multiple accounts in MPS, you can create a Resource Access Management (RAM) user for your Alibaba Cloud account and grant permissions to the user. For more information, see [Create a RAM user and grant permissions](https://help.aliyun.com/document_detail/42841.html). If you use different Alibaba Cloud accounts to submit and query a transcoding job, the query returns no data.
 //
-//		- For information about transcoding FAQ, see [FAQ about MPS](https://help.aliyun.com/document_detail/38986.html).
+// <props="china">- If your account has an overdue payment, the service is paused within 24 hours after the payment becomes overdue. For more information, see [Overdue payments](https://help.aliyun.com/document_detail/29203.html).
 //
-// ### [](#qps)QPS limits
+// - For more frequently asked questions about transcoding, see [ApsaraVideo Media Processing FAQ](https://help.aliyun.com/document_detail/38986.html).
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
+// ## QPS limit
+//
+// The single-user queries per second (QPS) limit for this operation is 100 requests per second. If you exceed this limit, API calls are throttled. This may affect your business. Call this operation as needed. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitJobsRequest
 //
@@ -5673,11 +5843,13 @@ func (client *Client) SubmitJobsWithContext(ctx context.Context, request *Submit
 //
 // Description:
 //
-// The job that you submit by calling this operation is run in asynchronous mode. The job is added to an ApsaraVideo Media Processing (MPS) queue and then scheduled, queued, and run. You can call the [QueryMediaCensorJobDetail](https://help.aliyun.com/document_detail/91779.html) operation or configure an asynchronous notification to obtain the job result.
+// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027615.html). After you submit a task, the task ID is returned. The task is not yet complete at this point and enters a backend queue for asynchronous execution. The final result is sent through a callback notification. You can also proactively query the task status by calling [QueryMediaCensorJobDetail](https://help.aliyun.com/document_detail/91779.html).
 //
-// ### QPS limit
+// - The content moderation feature is currently available only in the China (Beijing), China (Shanghai), and Asia-Pacific Southeast 1 (Singapore) regions. Other regions are not supported.
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// ## QPS limit
+//
+// The queries per second (QPS) limit for a single user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitMediaCensorJobRequest
 //
@@ -5769,19 +5941,19 @@ func (client *Client) SubmitMediaCensorJobWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Submits a media information analysis job.
+// Submits a media information analysis job. After this operation is called, ApsaraVideo Media Processing (MPS) analyzes the input file and returns its media information.
 //
 // Description:
 //
-//	  Before you submit a media information analysis job, make sure that the input file is uploaded to an Object Storage Service (OSS) bucket. Otherwise, the job fails. You can configure upload callbacks to be notified of the upload status of files.****
+// - Make sure that the file is successfully uploaded to OSS before you submit a media information analysis job. Otherwise, the job fails. You can check the file upload status by **configuring OSS callback messages**.
 //
-//		- A media information analysis job can be run in synchronous or asynchronous mode.
+// - Media information analysis jobs support synchronous and asynchronous modes.
 //
-//		- In asynchronous mode, the media information analysis job is submitted to and scheduled in an ApsaraVideo Media Processing (MPS) queue. In this case, the media information analysis job may be queued. The media information analysis job may not be generated when the response to the SubmitMediaInfoJob operation is returned. After the execution is complete, you can call the [QueryMediaInfoJobList](https://help.aliyun.com/document_detail/602828.html) operation to poll the execution results, or associate a Message Service (MNS) queue or topic with the MPS queue to receive the execution results. For more information, see [Receive message notifications](https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca).
+// - The asynchronous mode does not guarantee timeliness. After you submit a media information analysis job, the task is added to the MPS queue for scheduling and execution. Therefore, the job may not be generated when the API response is returned. After the execution is complete, you must call the [Query media information analysis jobs](https://help.aliyun.com/document_detail/602828.html) operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see <props="china">[Receive message notifications](https://help.aliyun.com/document_detail/42618.html)<props="intl">[Receive message notifications](https://www.alibabacloud.com/help/en/mps/receive-message-notifications/?spm=a2c63.p38356.0.0.b48576d2jxNSca).
 //
-// ### QPS limits
+// ## QPS limit
 //
-// You can call this operation up to 50 times per second per account. If the number of requests that you send to call this operation within one second reaches the request limit of this operation, new requests fail and you may experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitMediaInfoJobRequest
 //
@@ -5858,6 +6030,22 @@ func (client *Client) SubmitMediaInfoJobWithContext(ctx context.Context, request
 // Summary:
 //
 // Submits a smart tagging job.
+//
+// Description:
+//
+// - When you call this operation to submit a smart tagging job, you must first configure the analysis type by using a template. For more information, see [Add a template](https://help.aliyun.com/document_detail/187759.html).
+//
+// - The smart tagging feature is available only in the China (Beijing), China (Shanghai), and China (Hangzhou) regions.
+//
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027615.html). After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is sent by using a callback notification. You can also call the [Query smart tagging jobs](https://help.aliyun.com/document_detail/602909.html) operation to query the job status.
+//
+// - The default concurrency of a smart tagging MPS queue is 2. If you require a higher concurrency, <props="china">[submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket?product=mts)<props="intl">[submit a ticket](https://workorder-intl.console.aliyun.com/?spm=5176.12246746.top-nav.dticket.68797bbcm8H408#/ticket/add/?productId=1232) to contact Alibaba Cloud technical support for evaluation and configuration.
+//
+// - Smart tagging jobs and related results are retained for 180 days and are automatically cleared after this period.
+//
+// ## QPS limits
+//
+// The queries per second (QPS) limit for a single user calling this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable frequency. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitSmarttagJobRequest
 //
@@ -5957,19 +6145,29 @@ func (client *Client) SubmitSmarttagJobWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Submits a snapshot job.
+// Submits a snapshot job. After you call this operation, ApsaraVideo Media Processing takes snapshots and generates image sprites for the input file.
 //
 // Description:
 //
-//	  Only JPG images can be generated by calling this operation.
+// - The maximum size of a single input file is 100 GB. If the file size exceeds this limit, the job may fail.
 //
-//		- Asynchronous mode: This operation may return a response before snapshots are captured. Snapshot jobs are queued in the background and asynchronously processed by ApsaraVideo Media Processing (MPS). If the **Interval*	- or **Num*	- parameter is set, the snapshot job is processed in asynchronous mode. For more information about FAQ about capturing snapshots, see [FAQ about taking snapshots](https://help.aliyun.com/document_detail/60805.html).
+// - Make sure that the file is uploaded to Object Storage Service (OSS) before you submit the snapshot job. Otherwise, the job fails. You can configure OSS callback messages to check the file upload status.
 //
-//		- Notifications: When you submit a snapshot job, the **PipelineId*	- parameter is required. An asynchronous message is sent only after the notification feature is enabled for the MPS queue.
+// - Snapshot jobs support synchronous and asynchronous modes.
 //
-// ### QPS limit
+//   - The synchronous mode supports only single-frame snapshots. The snapshot is generated when the API response is returned.
 //
-// You can call this operation up to 50 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+//   - The [asynchronous mode](https://help.aliyun.com/document_detail/3027615.html) does not guarantee real-time processing. After you submit a snapshot job, the task is added to an MPS queue for scheduling and execution. Therefore, the snapshot may not be generated when the API response is returned. After the job is completed, you must call the [query snapshot job result](https://help.aliyun.com/document_detail/602858.html) operation to poll the execution result, or bind an MNS message to the MPS queue to receive the execution result. For more information, see <props="china">[Receive message notifications](https://help.aliyun.com/document_detail/42618.html)<props="intl">[Receive message notifications](https://www.alibabacloud.com/help/zh/apsaravideo-for-media-processing/latest/receive-message-notifications).
+//
+//   - If you specify the **Interval*	- or **Num*	- parameter, the asynchronous mode is used.
+//
+// - Only JPG images can be generated.
+//
+// - For more information about snapshot FAQs, see [FAQ about snapshots](https://help.aliyun.com/document_detail/60805.html).
+//
+// ## QPS limits
+//
+// The QPS limit for a single user is 50 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - SubmitSnapshotJobRequest
 //
@@ -6041,7 +6239,15 @@ func (client *Client) SubmitSnapshotJobWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Submits a job for adding a tracing watermark to an AB video stream.
+// The SubmitTraceAbJob operation submits a video tracing watermark A/B stream job.
+//
+// Description:
+//
+// - You can submit a video tracing watermark A/B stream job only for videos that are 3 minutes or longer. Processing shorter videos may cause the operation to fail or produce no output.
+//
+// - Digital watermark-related operations are currently available only in the China (Shanghai) and China (Beijing) regions.
+//
+// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027615.html). After submission, the system returns a job ID and processes the job in the background. A callback notification delivers the final result. You can also call the [QueryTraceAbJob](https://help.aliyun.com/document_detail/2834788.html) operation to query the job status.
 //
 // @param request - SubmitTraceAbJobRequest
 //
@@ -6117,7 +6323,13 @@ func (client *Client) SubmitTraceAbJobWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Submits a job for extracting a tracing watermark.
+// Submits a trace watermark extraction job.
+//
+// Description:
+//
+// - Digital watermark APIs are available only in the China (Shanghai) and China (Beijing) regions.
+//
+// - This is an [asynchronous API](https://help.aliyun.com/document_detail/3027615.html). After you submit a job, a job ID is returned. The job is then queued for background processing. The final result is sent via a callback. You can also check the job status by calling the [Query Trace Extraction Job](https://help.aliyun.com/document_detail/2834787.html) operation.
 //
 // @param request - SubmitTraceExtractJobRequest
 //
@@ -6177,7 +6389,17 @@ func (client *Client) SubmitTraceExtractJobWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Submits a job for adding a tracing watermark to an M3U8 video.
+// Submits a video tracing watermark M3U8 job.
+//
+// Description:
+//
+// - Before invoking this operation, invoke the operation for committing a video tracing watermark AB stream to obtain the media ID of the processed AB stream, and then invoke this operation.
+//
+// - Currently, operations related to digital watermarking are supported only in the China (Shanghai) and China (Beijing) regions.
+//
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027615.html). After a node is committed, a node ID is returned. The node is not completed immediately but is queued and executed asynchronously in the background. The final result is notified through a callback. You can also invoke the [Query a video tracing watermark M3U8 job](https://help.aliyun.com/document_detail/2834784.html) operation to query the node status.
+//
+// - The signature authentication for the M3U8 file generated by the video tracing watermark M3U8 job is valid for 24 hours starting from the completion of the job. Query the result promptly. After the signature authentication expires, the watermark information of the job cannot be queried. To obtain the watermark information after expiration, recommit the video tracing watermark M3U8 job.
 //
 // @param request - SubmitTraceM3u8JobRequest
 //
@@ -6237,11 +6459,21 @@ func (client *Client) SubmitTraceM3u8JobWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Adds tags to a custom figure library or a figure.
+// Add labels to a custom person library or a person.
 //
 // Description:
 //
-// The response parameters.
+// You can add labels to a custom person library or a person in two ways:
+//
+// - Specify CategoryId, and set CategoryName and CategoryDescription.
+//
+// - Specify PersonId, and set PersonName and PersonDescription.
+//
+// You can set both at the same time or set only one at a time.
+//
+// ## Queries per second (QPS) limit
+//
+// The queries per second (QPS) limit for this API is 100 requests per second per user. If you exceed this limit, your API calls will be subject to rate limiting, which may impact your business. Call the API appropriately. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - TagCustomPersonRequest
 //
@@ -6395,15 +6627,15 @@ func (client *Client) UnbindInputBucketWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// You can call this operation to unbind an output media bucket from the media library based on the name of the output media bucket.
-//
-// \\## QPS limit
-//
-// You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limits]\\(https://www.alibabacloud.com/help/en/apsaravideo-for-media-processing/latest/qps-limit).
+// Detaches an output media bucket.
 //
 // Description:
 //
-// The name of the output media bucket to be unbound. To obtain the media bucket name, you can log on to the **ApsaraVideo Media Processing (MPS)*	- console and choose **Workflows*	- > **Media Buckets*	- in the left-side navigation pane. Alternatively, you can log on to the **Object Storage Service (OSS) console*	- and click **My OSS Paths**.
+// This API operation detaches the specified output media bucket by its bucket name.
+//
+// ## QPS limit
+//
+// The queries per second (QPS) limit for this API operation is 100 per user. Exceeding this limit triggers rate limiting, which may affect your business. Call this operation only as needed. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UnbindOutputBucketRequest
 //
@@ -6463,15 +6695,15 @@ func (client *Client) UnbindOutputBucketWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Deletes a custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.
+// Unregisters a custom face or all faces under a specific custom person.
 //
 // Description:
 //
-// You can call this operation to delete a specific custom face, all the custom faces that are registered in a custom figure library, or a custom figure library.
+// This operation unregisters a custom face, or all faces or the person library under a specific custom person library.
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped, and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit per user is 100 queries per second (QPS). If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UnregisterCustomFaceRequest
 //
@@ -6539,15 +6771,15 @@ func (client *Client) UnregisterCustomFaceWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Updates the basic information about a media file.
+// Updates the basic information of a media file.
 //
 // Description:
 //
-// The basic information that you can update by calling this operation includes the title, description, and category of a media file. This operation applies to a full update. You must set all the parameters unless you want to replace the value of a specific parameter with a NULL value.
+// This operation updates the basic information of a media file, including the title, description, and category. Note that this is a full update. You must specify all properties. Unspecified properties will be overwritten with null values.
 //
-// ### QPS limit
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UpdateMediaRequest
 //
@@ -6843,19 +7075,21 @@ func (client *Client) UpdateMediaPublishStateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Updates the topology of a media workflow.
+// Updates a media workflow.
 //
 // Description:
 //
-//	  You can call this operation to update the topology of a media workflow. To update the trigger mode of a media workflow, call the [UpdateMediaWorkflowTriggerMode](https://help.aliyun.com/document_detail/70372.html) operation.
+// - This operation updates the topology of a media workflow. To update the trigger mode of a media workflow, see [Update the trigger mode of a media workflow](https://help.aliyun.com/document_detail/70372.html).
 //
-//		- After you delete or deactivate a media workflow, the workflow cannot be used. In this case, the workflow is not automatically triggered when you upload a file to the bucket specified by the workflow.
+// - After a workflow is deleted or disabled, the workflow becomes unavailable. In this case, if you upload a file to the Object Storage Service (OSS) bucket path specified by the workflow, the workflow is not automatically triggered.
 //
-// <warning>Deleting or deactivating a workflow will not affect tasks that have already been submitted. If a workflow is deleted or deactivated after a task has been submitted, tasks that are already in the processing queue will not be canceled and will be executed normally and charged the corresponding fees.
+// <props="china">
 //
-// ### QPS limit
+//	Notice: Deleting or disabling a workflow does not affect submitted jobs. If you delete or disable a workflow after submitting a job, jobs that have entered the processing queue cannot be canceled. These jobs are executed as usual and you are charged for the execution.
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).>
+// ## QPS limit
+//
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UpdateMediaWorkflowRequest
 //
@@ -6931,11 +7165,11 @@ func (client *Client) UpdateMediaWorkflowWithContext(ctx context.Context, reques
 //
 // Description:
 //
-// You can call this operation only to modify the trigger mode of a media workflow. To modify other information about the workflow, call the [UpdateMediaWorkflow](https://help.aliyun.com/document_detail/44438.html) operation.
+// This operation only modifies the trigger mode of a workflow. To modify other information, refer to [Update a media workflow](https://help.aliyun.com/document_detail/44438.html).
 //
-// ### QPS limit
+// ## QPS limit
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit per user is 100 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency. For more information, refer to [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UpdateMediaWorkflowTriggerModeRequest
 //
@@ -6999,17 +7233,21 @@ func (client *Client) UpdateMediaWorkflowTriggerModeWithContext(ctx context.Cont
 
 // Summary:
 //
-// Updates an ApsaraVideo Media Processing (MPS) queue.
+// Update an MPS queue.
 //
 // Description:
 //
-//	  You can call this operation to modify the name, status, and notification settings of the specified MPS queue.
+// - This API allows you to modify the name, status, and notification settings of a specified MPS queue.
 //
-//		- If a paused MPS queue is selected in a workflow or a job, such as a video review or media fingerprint job, the workflow or job fails.
+// - If an MPS queue is paused, any pipeline or individual job (such as automated review or media fingerprint) that uses this paused queue will fail and cannot proceed.
 //
-// ### QPS limit
+// <props="china">
 //
-// You can call this operation up to 100 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+//	Notice: Pausing an MPS queue does not affect jobs already submitted. If an MPS queue is shut down after a job is submitted, any job already queued for processing cannot be canceled and will execute normally, incurring the corresponding fee.
+//
+// ## Queries per second (QPS) limit
+//
+// The QPS limit for this API is 100 requests per second per user. If this limit is exceeded, API calls will be rate-limited, which may impact your business operations. Please invoke the API appropriately. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UpdatePipelineRequest
 //
@@ -7089,7 +7327,15 @@ func (client *Client) UpdatePipelineWithContext(ctx context.Context, request *Up
 
 // Summary:
 //
-// Updates the analysis template of a smart tagging job.
+// Updates the analysis template of a smart tag job.
+//
+// Description:
+//
+// The template updated by this operation specifies the analysis algorithm for a smart tag job. You can combine different parameters based on your business requirements.
+//
+// ## QPS limit
+//
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UpdateSmarttagTemplateRequest
 //
@@ -7203,13 +7449,17 @@ func (client *Client) UpdateSmarttagTemplateWithContext(ctx context.Context, req
 	return _result, _err
 }
 
+// Summary:
+//
+// Updates the settings of a custom transcoding template.
+//
 // Description:
 //
-// A custom transcoding template cannot be updated if it is being used by a job that has been submitted.The ID of the template. You can obtain the template ID from the response of the [AddTemplate](https://help.aliyun.com/document_detail/213306.html) operation.
+// If a job in the Submitted state is configured to use this custom template, the corresponding transcoding template information cannot be updated.
 //
-// ### QPS limits
+// ## QPS limits
 //
-// You can call this operation up to 100 times per second. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation. For more information, see [QPS limit](https://help.aliyun.com/document_detail/342832.html).
+// The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342832.html).
 //
 // @param request - UpdateTemplateRequest
 //

@@ -16,10 +16,14 @@ type iCreateCustomEntityResponseBody interface {
 }
 
 type CreateCustomEntityResponseBody struct {
+	// The ID of the custom entity.
+	//
 	// example:
 	//
 	// 1
 	CustomEntityId *string `json:"CustomEntityId,omitempty" xml:"CustomEntityId,omitempty"`
+	// The unique ID of the request.
+	//
 	// example:
 	//
 	// 580e8ce3-3b80-44c5-9f3f-36ac3cc5bdd5

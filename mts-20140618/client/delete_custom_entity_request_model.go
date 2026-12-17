@@ -26,18 +26,28 @@ type iDeleteCustomEntityRequest interface {
 }
 
 type DeleteCustomEntityRequest struct {
+	// The custom type. Valid values:
+	//
+	// - landmark: custom landmark.
+	//
+	// - object: custom object.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// landmark
 	Algorithm *string `json:"Algorithm,omitempty" xml:"Algorithm,omitempty"`
+	// The ID of the custom library entity.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1
 	CustomEntityId *string `json:"CustomEntityId,omitempty" xml:"CustomEntityId,omitempty"`
+	// The ID of the custom library.
+	//
 	// This parameter is required.
 	//
 	// example:
