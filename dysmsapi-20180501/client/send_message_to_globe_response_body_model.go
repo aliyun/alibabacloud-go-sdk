@@ -28,45 +28,45 @@ type iSendMessageToGlobeResponseBody interface {
 }
 
 type SendMessageToGlobeResponseBody struct {
-	// The sender ID returned.
+	// The sender ID. The value is the sender ID that you specified in the request.
 	//
 	// example:
 	//
 	// Alicloud321
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The ID of the message.
+	// The message ID.
 	//
 	// example:
 	//
 	// 1008030300****
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
-	// The details about the mobile phone number of the recipient.
+	// The details of the phone number.
 	NumberDetail *SendMessageToGlobeResponseBodyNumberDetail `json:"NumberDetail,omitempty" xml:"NumberDetail,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8DE990
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code of the delivery request.
+	// The submit status code of the text message.
 	//
 	// example:
 	//
 	// OK
 	ResponseCode *string `json:"ResponseCode,omitempty" xml:"ResponseCode,omitempty"`
-	// The description of the delivery request status.
+	// The description of the submit status code.
 	//
 	// example:
 	//
 	// The SMS Send Request was accepted
 	ResponseDescription *string `json:"ResponseDescription,omitempty" xml:"ResponseDescription,omitempty"`
-	// The number of messages that incurred fees.
+	// The number of billed message segments.
 	//
 	// example:
 	//
 	// 1
 	Segments *string `json:"Segments,omitempty" xml:"Segments,omitempty"`
-	// The mobile phone number to which the message was sent.
+	// The recipient phone number.
 	//
 	// example:
 	//
@@ -164,19 +164,19 @@ func (s *SendMessageToGlobeResponseBody) Validate() error {
 }
 
 type SendMessageToGlobeResponseBodyNumberDetail struct {
-	// The carrier that owns the mobile phone number.
+	// The carrier network to which the phone number belongs.
 	//
 	// example:
 	//
 	// CMI
 	Carrier *string `json:"Carrier,omitempty" xml:"Carrier,omitempty"`
-	// The country to which the mobile phone number belongs.
+	// The country to which the phone number belongs.
 	//
 	// example:
 	//
 	// China
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// The region to which the mobile phone number belongs.
+	// The region to which the phone number belongs.
 	//
 	// example:
 	//

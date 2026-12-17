@@ -18,13 +18,13 @@ type iSmsConversionResponseBody interface {
 }
 
 type SmsConversionResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code. If OK is returned, the request is successful. For more information, see [Error codes](https://help.aliyun.com/document_detail/180674.html).
+	// The status code. A value of OK indicates that the request is successful. For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/doc-detail/180674.html).
 	//
 	// example:
 	//

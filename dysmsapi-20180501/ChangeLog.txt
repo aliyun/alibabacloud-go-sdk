@@ -1,3 +1,7 @@
+2026-12-17 Version: v2.1.0
+- Support API SendRcsMessage.
+
+
 2025-12-03 Version: v2.0.8
 - Generated golang 2018-05-01 for Dysmsapi.
 

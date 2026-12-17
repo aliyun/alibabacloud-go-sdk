@@ -26,13 +26,13 @@ type iSendMessageWithTemplateRequest interface {
 }
 
 type SendMessageWithTemplateRequest struct {
-	// The ID of the channel.
+	// The channel ID.
 	//
 	// example:
 	//
 	// 5739
 	ChannelId *string `json:"ChannelId,omitempty" xml:"ChannelId,omitempty"`
-	// The signature. To query the signature, log on to the [Short Message Service (SMS) console](https://sms-intl.console.aliyun.com/overview) and navigate to the **Signatures*	- tab of the **Go China*	- page.
+	// The sender identifier. Specify the name of the text message signature. You can log on to the [Short Message Service console](https://sms-intl.console.aliyun.com/overview), choose **Send to Chinese Mainland*	- > **Signatures**, and view the signature name in the signature list.
 	//
 	// This parameter is required.
 	//
@@ -40,13 +40,13 @@ type SendMessageWithTemplateRequest struct {
 	//
 	// Alicloud321
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The extension code of the MO message.
+	// The extension code for upstream text messages.
 	//
 	// example:
 	//
 	// 90999
 	SmsUpExtendCode *string `json:"SmsUpExtendCode,omitempty" xml:"SmsUpExtendCode,omitempty"`
-	// The code of the message template. To query the code, log on to the [SMS console](https://sms-intl.console.aliyun.com/overview) and navigate to the **Templates*	- tab of the **Go China*	- page.
+	// The code of the text message template. You can log on to the [Short Message Service console](https://sms-intl.console.aliyun.com/overview), choose **Send to Chinese Mainland*	- > **Message Templates**, and view the template code in the template list.
 	//
 	// This parameter is required.
 	//
@@ -54,15 +54,15 @@ type SendMessageWithTemplateRequest struct {
 	//
 	// SMS_****
 	TemplateCode *string `json:"TemplateCode,omitempty" xml:"TemplateCode,omitempty"`
-	// The value of the variable in the message template. If a variable exists in the template, the parameter is required.
+	// The actual values of the variables in the text message template. This parameter is required if the template contains variables.
 	//
 	// example:
 	//
 	// {"code":"1234","product":"ytx"}
 	TemplateParam *string `json:"TemplateParam,omitempty" xml:"TemplateParam,omitempty"`
-	// The mobile phone number to which the message is sent. You must add the country code to the beginning of the mobile phone number. Example: 861503871\\*\\*\\*\\*.
+	// The phone number of the recipient. Format: country code + phone number. Example: 861503871\*\*\*\*.
 	//
-	// For more information, see [Dialing codes](https://www.alibabacloud.com/help/en/sms/product-overview/dialing-codes?spm=a2c63.p38356.0.0.367279cbwQFoeM).
+	// For more information about country codes, see [Dialing codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/dialing-codes).
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type SendMessageWithTemplateRequest struct {
 	//
 	// 861503871****
 	To *string `json:"To,omitempty" xml:"To,omitempty"`
-	// The validity period of the message.
+	// The validity period of the text message.
 	//
 	// example:
 	//

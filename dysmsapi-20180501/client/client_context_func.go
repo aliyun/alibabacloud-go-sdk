@@ -9,19 +9,21 @@ import (
 
 // Summary:
 //
-// Sends a message to multiple recipients in countries or regions outside the Chinese mainland.
+// Sends text messages in batches to destinations outside the Chinese mainland.
 //
 // Description:
 //
-// ## Usage notes
+// - This operation does not support sending text messages to the Chinese mainland.
 //
-//   - You cannot call the BatchSendMessageToGlobe operation to send messages to the Chinese mainland.
+// - The BatchSendMessageToGlobe operation is mainly used for sending small batches of promotional and notification text messages. To send text messages in large batches, use the quick send feature in the Short Message Service (SMS) console.
 //
-//   - You can call the BatchSendMessageToGlobe operation to send notifications and promotional messages to a small number of mobile phone numbers at a time. To send messages to a large number of mobile phone numbers at a time, use the mass messaging feature of the SMS console.
+// - If you have requirements for text message timeliness, use the [SendMessageToGlobe](https://www.alibabacloud.com/help/zh/sms/developer-reference/api-dysmsapi-2018-05-01-batchsendmessagetoglobe) operation.
 //
-//   - To ensure that messages can be sent on time, call the [SendMessageToGlobe](https://help.aliyun.com/document_detail/406238.html) operation.
+// - In a single request, you can send text messages to up to 1,000 mobile phone numbers.
 //
-//   - In each request, you can send messages to up to 1,000 mobile phone numbers.
+// ### QPS limit
+//
+// The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) is 1 call per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.
 //
 // @param request - BatchSendMessageToGlobeRequest
 //
@@ -89,17 +91,17 @@ func (client *Client) BatchSendMessageToGlobeWithContext(ctx context.Context, re
 
 // Summary:
 //
-// This API, sends conversion data to the Alibaba SMS service.
+// Reports SMS conversion rate statistics to the Alibaba Cloud international SMS platform.
 //
 // Description:
 //
-// Metrics:
+// Metric descriptions:
 //
-//   - Requested OTP messages
+// - OTP sent: The number of OTP messages sent.
 //
-//   - Verified OTP messages
+// - OTP conversions: The number of OTP conversions. (The user successfully receives the verification code, and the event is reported back.)
 //
-// An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
+// Conversion rate = OTP conversions / OTP sent.
 //
 // @param request - ConversionDataRequest
 //
@@ -147,13 +149,13 @@ func (client *Client) ConversionDataWithContext(ctx context.Context, request *Co
 
 // Summary:
 //
-// Queries the delivery report of a message.
+// Queries the SMS delivery records by using the message ID.
 //
 // Description:
 //
-// ### QPS limit
+// ### QPS limits
 //
-// You can call this operation up to 300 times per second. If the number of the calls per second exceeds a limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limits when you call this operation.
+// The queries per second (QPS) limit on this API operation for a single user (within the same Alibaba Cloud account) is 300 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
 //
 // @param request - QueryMessageRequest
 //
@@ -197,17 +199,21 @@ func (client *Client) QueryMessageWithContext(ctx context.Context, request *Quer
 
 // Summary:
 //
-// Sends a message to regions outside the Chinese mainland.
+// Sends a text message to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland.
 //
 // Description:
 //
-// ### [](#)
+// - You can invoke this operation to send text messages to Hong Kong (China), Macao (China), Taiwan (China), and regions outside the Chinese mainland, or manually send text messages on the [Send node](https://sms.console.alibabacloud.com/batch) interface.
 //
-// The SendMessageToGlobe API operation does not support message delivery to the Chinese mainland.
+// - This operation does not support sending text messages to the Chinese mainland.
 //
-// ### [](#qps-)QPS limit
+// - Resource plans cannot be used when your account has an overdue payment. Check your [account balance](https://home.console.alibabacloud.com/home/dashboard/ProductAndService) and [resource plan balance](https://sms-intl.console.aliyun.com/expense) before you invoke this operation.
 //
-// You can call this operation up to 2,000 times per second per account. Requests that exceed this limit are dropped and you will experience service interruptions. We recommend that you take note of this limit when you call this operation.
+// - Short Message Service (SMS) on the international site is billed based on the commit status of text messages. You are still charged even if the carrier receipt indicates "failed". For details about resource plans and the pay-as-you-go billing method, see [Billing](https://www.alibabacloud.com/help/zh/sms/product-overview/pricing).
+//
+// ### QPS limit
+//
+// The queries per second (QPS) limit for a single user (the same Alibaba Cloud account) on this operation is 2,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
 //
 // @param request - SendMessageToGlobeRequest
 //
@@ -275,13 +281,13 @@ func (client *Client) SendMessageToGlobeWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Sends a message to the Chinese mainland by using a message template.
+// Sends a text message by using a message template. This operation supports sending text messages only to the Chinese mainland.
 //
 // Description:
 //
 // ### Usage notes
 //
-// You can call the SendMessageWithTemplate operation to send messages only to the Chinese mainland.
+// The SendMessageWithTemplate operation only supports sending text messages to the Chinese mainland.
 //
 // @param request - SendMessageWithTemplateRequest
 //
@@ -349,23 +355,85 @@ func (client *Client) SendMessageWithTemplateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Delivers one-time password (OTP) message statuses to Alibaba Cloud, which calculates and monitors OTP conversion rates.
+// 国际RCS消息受理
+//
+// @param tmpReq - SendRcsMessageRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SendRcsMessageResponse
+func (client *Client) SendRcsMessageWithContext(ctx context.Context, tmpReq *SendRcsMessageRequest, runtime *dara.RuntimeOptions) (_result *SendRcsMessageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &SendRcsMessageShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Content) {
+		request.ContentShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Content, dara.String("Content"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AgentId) {
+		query["AgentId"] = request.AgentId
+	}
+
+	if !dara.IsNil(request.ContentShrink) {
+		query["Content"] = request.ContentShrink
+	}
+
+	if !dara.IsNil(request.Extra) {
+		query["Extra"] = request.Extra
+	}
+
+	if !dara.IsNil(request.Recipient) {
+		query["Recipient"] = request.Recipient
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SendRcsMessage"),
+		Version:     dara.String("2018-05-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SendRcsMessageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Reports the delivery status of the SMS message corresponding to each message ID to the Alibaba Cloud international SMS platform.
 //
 // Description:
 //
-// Metrics:
+// Metric description:
 //
-//   - Requested OTP messages
+// - OTP sent: The number of verification codes sent.
 //
-//   - Verified OTP messages
+// - OTP conversions: The number of verification codes successfully received and reported back by users.
 //
-// An OTP conversion rate is calculated based on the following formula: OTP conversion rate = Number of verified OTP messages/Number of requested OTP messages.
+// Conversion rate = OTP conversions / OTP sent.
 //
-// > If you call the SmsConversion operation to query OTP conversion rates, your business may be affected. We recommend that you perform the following operations:
+// > The conversion rate feedback feature may intrude on your business system to some extent. To prevent API call fluctuations from affecting your business logic, consider the following measures:
 //
-// >	- Call the SmsConversion operation in an asynchronous manner by configuring queues or events.
+// - Use an asynchronous mode, such as a queue or event-driven approach, to call the API.
 //
-// >	- Manually degrade your services or use a circuit breaker to automatically degrade services.
+// - Implement a fallback mechanism to protect your business logic, such as manual fallback or automatic fallback by using a circuit breaker.
 //
 // @param request - SmsConversionRequest
 //

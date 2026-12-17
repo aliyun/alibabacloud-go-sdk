@@ -26,43 +26,43 @@ type iBatchSendMessageToGlobeResponseBody interface {
 }
 
 type BatchSendMessageToGlobeResponseBody struct {
-	// The list of the mobile phone numbers that failed to receive the messages.
+	// The list of numbers to which the text messages failed to be sent.
 	//
 	// example:
 	//
 	// ["931520581****","931530581****"]
 	FailedList *string `json:"FailedList,omitempty" xml:"FailedList,omitempty"`
-	// The sender ID that was returned. The API operation returns the sender ID that you have specified in the request parameters.
+	// The sender ID. The value is the sender ID that you specified in the request.
 	//
 	// example:
 	//
 	// Alicloud321
 	From *string `json:"From,omitempty" xml:"From,omitempty"`
-	// The ID of the sent message.
+	// The IDs of the messages that were successfully sent.
 	//
 	// example:
 	//
 	// ["123****","124****"]
 	MessageIdList *string `json:"MessageIdList,omitempty" xml:"MessageIdList,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8D28D3
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The HTTP status code. If OK is returned, the request is successful. For more information, see [Error codes](https://help.aliyun.com/document_detail/180674.html).
+	// The response code. A value of OK indicates that the request is successful. For other error codes, see [Error codes](https://www.alibabacloud.com/help/zh/short-message-service/latest/error-codes).
 	//
 	// example:
 	//
 	// OK
 	ResponseCode *string `json:"ResponseCode,omitempty" xml:"ResponseCode,omitempty"`
-	// The description of the status code.
+	// The description of the response code.
 	//
 	// example:
 	//
 	// The SMS Send Request was accepted
 	ResponseDescription *string `json:"ResponseDescription,omitempty" xml:"ResponseDescription,omitempty"`
-	// The number of sent messages.
+	// The number of text messages that were successfully sent.
 	//
 	// example:
 	//

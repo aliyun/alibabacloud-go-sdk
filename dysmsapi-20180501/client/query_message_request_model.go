@@ -14,7 +14,7 @@ type iQueryMessageRequest interface {
 }
 
 type QueryMessageRequest struct {
-	// The ID of the message.
+	// The message ID.
 	//
 	// This parameter is required.
 	//

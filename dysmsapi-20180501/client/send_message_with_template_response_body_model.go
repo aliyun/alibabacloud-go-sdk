@@ -26,39 +26,39 @@ type iSendMessageWithTemplateResponseBody interface {
 }
 
 type SendMessageWithTemplateResponseBody struct {
-	// The ID of the message.
+	// The message ID.
 	//
 	// example:
 	//
 	// 1**************3
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
-	// The details about the mobile phone number of the recipient.
+	// The details of the phone number.
 	NumberDetail *SendMessageWithTemplateResponseBodyNumberDetail `json:"NumberDetail,omitempty" xml:"NumberDetail,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8D23D6
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code of the delivery request.
+	// The submission status of the text message.
 	//
 	// example:
 	//
 	// OK
 	ResponseCode *string `json:"ResponseCode,omitempty" xml:"ResponseCode,omitempty"`
-	// The description of the delivery request status.
+	// The detailed description of the text message submission status.
 	//
 	// example:
 	//
 	// The SMS Send Request was accepted
 	ResponseDescription *string `json:"ResponseDescription,omitempty" xml:"ResponseDescription,omitempty"`
-	// The number of messages that incurred fees.
+	// The number of billed text message segments.
 	//
 	// example:
 	//
 	// 1
 	Segments *string `json:"Segments,omitempty" xml:"Segments,omitempty"`
-	// The mobile phone number to which the message was sent. The dialing code was added to the beginning of the mobile phone number. Example: 861503871\\*\\*\\*\\*.
+	// The phone number of the recipient. Format: country code + phone number. Example: 861503871\*\*\*\*.
 	//
 	// example:
 	//
@@ -147,19 +147,19 @@ func (s *SendMessageWithTemplateResponseBody) Validate() error {
 }
 
 type SendMessageWithTemplateResponseBodyNumberDetail struct {
-	// The carrier that owns the mobile phone number.
+	// The carrier network to which the phone number belongs.
 	//
 	// example:
 	//
 	// China Mobile
 	Carrier *string `json:"Carrier,omitempty" xml:"Carrier,omitempty"`
-	// The country to which the mobile phone number belongs.
+	// The country to which the phone number belongs.
 	//
 	// example:
 	//
 	// China
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// The region to which the mobile phone number belongs.
+	// The region to which the phone number belongs.
 	//
 	// example:
 	//

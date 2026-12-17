@@ -36,75 +36,75 @@ type iQueryMessageResponseBody interface {
 }
 
 type QueryMessageResponseBody struct {
-	// The status code of the message.
+	// The delivery status code of the SMS message.
 	//
 	// example:
 	//
 	// DELIVERED
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The description of the status code.
+	// The description of the SMS delivery status code.
 	//
 	// example:
 	//
 	// success
 	ErrorDescription *string `json:"ErrorDescription,omitempty" xml:"ErrorDescription,omitempty"`
-	// The content of the message.
+	// The content of the SMS message.
 	//
 	// example:
 	//
 	// Hello!
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the message.
+	// The message ID.
 	//
 	// example:
 	//
 	// 1008030xxx3003
 	MessageId *string `json:"MessageId,omitempty" xml:"MessageId,omitempty"`
-	// The details about the mobile phone number.
+	// The number details.
 	NumberDetail *QueryMessageResponseBodyNumberDetail `json:"NumberDetail,omitempty" xml:"NumberDetail,omitempty" type:"Struct"`
-	// The time when the delivery receipt was received from the carrier.
+	// The time when the carrier receipt is received for the sent SMS message.
 	//
 	// example:
 	//
 	// Mon, 24 Dec 2018 16:58:22 +0800
 	ReceiveDate *string `json:"ReceiveDate,omitempty" xml:"ReceiveDate,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// F655A8D5-B967-440B-8683-DAD6FF8D28D0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status code of the delivery request.
+	// The submission status of the SMS message.
 	//
 	// example:
 	//
 	// OK
 	ResponseCode *string `json:"ResponseCode,omitempty" xml:"ResponseCode,omitempty"`
-	// The description of the delivery request status.
+	// The detailed description of the SMS submission status.
 	//
 	// example:
 	//
 	// The SMS Send Request was accepted
 	ResponseDescription *string `json:"ResponseDescription,omitempty" xml:"ResponseDescription,omitempty"`
-	// The time when the message was sent to the carrier.
+	// The time when the SMS message is forwarded to the carrier.
 	//
 	// example:
 	//
 	// Mon, 24 Dec 2018 16:58:22 +0800
 	SendDate *string `json:"SendDate,omitempty" xml:"SendDate,omitempty"`
-	// The delivery status of the message.
+	// The delivery status of the SMS message. Valid values:
 	//
-	// 	- 1: The message was sent.
+	// - 1: Delivered.
 	//
-	// 	- 2: The message failed to be sent.
+	// - 2: Delivery failed.
 	//
-	// 	- 3: The message is being sent.
+	// - 3: Delivering.
 	//
 	// example:
 	//
 	// 1
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The mobile phone number to which the message was sent.
+	// The recipient number.
 	//
 	// example:
 	//
@@ -238,19 +238,19 @@ func (s *QueryMessageResponseBody) Validate() error {
 }
 
 type QueryMessageResponseBodyNumberDetail struct {
-	// The carrier that owns the mobile phone number.
+	// The carrier network to which the number belongs.
 	//
 	// example:
 	//
 	// CMI
 	Carrier *string `json:"Carrier,omitempty" xml:"Carrier,omitempty"`
-	// The country to which the mobile phone number belongs.
+	// The country to which the number belongs.
 	//
 	// example:
 	//
 	// China
 	Country *string `json:"Country,omitempty" xml:"Country,omitempty"`
-	// The region to which the mobile phone number belongs.
+	// The region to which the number belongs.
 	//
 	// example:
 	//
