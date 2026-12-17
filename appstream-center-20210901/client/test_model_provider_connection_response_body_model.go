@@ -14,7 +14,7 @@ type iTestModelProviderConnectionResponseBody interface {
 }
 
 type TestModelProviderConnectionResponseBody struct {
-	// The request ID of the connection test.
+	// The request ID for this connection test.
 	//
 	// example:
 	//

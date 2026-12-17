@@ -16,13 +16,13 @@ type iListModelProvidersForRoutingResponseBody interface {
 }
 
 type ListModelProvidersForRoutingResponseBody struct {
-	// The candidate results of the current query.
+	// The candidate results for this query.
 	//
 	// example:
 	//
 	// {"ProviderList":[{"ProviderName":"seedance","Name":"Seedance","ProviderType":"Managed"}]}
 	Data *ListModelProvidersForRoutingResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID, which uniquely identifies the request.
+	// The unique ID that identifies the request.
 	//
 	// example:
 	//
@@ -111,7 +111,7 @@ type ListModelProvidersForRoutingResponseBodyDataProviderList struct {
 	//
 	// Seedance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The provider code used to query candidate models.
+	// The provider code, which is used to query candidate models.
 	//
 	// example:
 	//

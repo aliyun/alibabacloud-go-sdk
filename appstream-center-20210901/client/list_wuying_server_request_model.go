@@ -80,25 +80,25 @@ type ListWuyingServerRequest struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The end time of the creation time range in ISO 8601 format, exclusive.
+	// The end time of the creation time range, in ISO 8601 format. This time is excluded.
 	//
 	// example:
 	//
 	// 2026-08-01T00:00:00Z
 	CreateTimeEnd *string `json:"CreateTimeEnd,omitempty" xml:"CreateTimeEnd,omitempty"`
-	// The start time of the creation time range in ISO 8601 format, inclusive.
+	// The start time of the creation time range, in ISO 8601 format. This time is included.
 	//
 	// example:
 	//
 	// 2026-07-01T00:00:00Z
 	CreateTimeStart *string `json:"CreateTimeStart,omitempty" xml:"CreateTimeStart,omitempty"`
-	// The end time of the expiration time range in ISO 8601 format, exclusive.
+	// The end time of the expiration time range, in ISO 8601 format. This time is excluded.
 	//
 	// example:
 	//
 	// 2026-08-01T00:00:00Z
 	ExpiredTimeEnd *string `json:"ExpiredTimeEnd,omitempty" xml:"ExpiredTimeEnd,omitempty"`
-	// The start time of the expiration time range in ISO 8601 format, inclusive.
+	// The start time of the expiration time range, in ISO 8601 format. This time is included.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type ListWuyingServerRequest struct {
 	//
 	// wuying_server
 	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
-	// The workstation specifications.
+	// The workstation specification.
 	//
 	// example:
 	//

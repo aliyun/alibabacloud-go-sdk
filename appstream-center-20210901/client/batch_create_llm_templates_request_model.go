@@ -28,13 +28,13 @@ type BatchCreateLlmTemplatesRequest struct {
 	//
 	// mt-xxxx
 	ModelTemplateId *string `json:"ModelTemplateId,omitempty" xml:"ModelTemplateId,omitempty"`
-	// To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing, where the LlmCode of each item is RouterModelId. In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
+	// To add an intelligent tier to the target business model group, set this parameter to wuying-preset. To add a configured route, set this parameter to wuying-routing (the LlmCode of each item is RouterModelId). In this case, ModelTemplateId is required and is mutually exclusive with ProviderTemplateId.
 	//
 	// example:
 	//
 	// wuying-routing
 	ProviderName *string `json:"ProviderName,omitempty" xml:"ProviderName,omitempty"`
-	// The ID of the associated model provider template.
+	// The ID of the model provider template.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *BatchCreateLlmTemplatesRequest) Validate() error {
 }
 
 type BatchCreateLlmTemplatesRequestLlmTemplateItems struct {
-	// The JSON object for the model configuration.
+	// The JSON object for model configuration.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type BatchCreateLlmTemplatesRequestLlmTemplateItems struct {
 	//
 	// false
 	IsDefaultModel *bool `json:"IsDefaultModel,omitempty" xml:"IsDefaultModel,omitempty"`
-	// The model code, which must be unique under the same provider.
+	// The model code. The code must be unique under the same provider.
 	//
 	// example:
 	//

@@ -80,7 +80,7 @@ type DescribeWuyingServerResponseBodyData struct {
 	//
 	// PrePaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The creation time in the US English date and time format, using the 12-hour clock.
+	// The creation time, in the 12-hour US English date and time format.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeWuyingServerResponseBodyData struct {
 	//
 	// 10
 	EniPrivateIpAddressQuantity *int32 `json:"EniPrivateIpAddressQuantity,omitempty" xml:"EniPrivateIpAddressQuantity,omitempty"`
-	// The expiration time in the US English date and time format, using the 12-hour clock.
+	// The expiration time, in the 12-hour US English date and time format.
 	//
 	// example:
 	//
@@ -414,7 +414,11 @@ func (s *DescribeWuyingServerResponseBodyData) Validate() error {
 }
 
 type DescribeWuyingServerResponseBodyDataPrivateIpSets struct {
-	// Specifies whether the IP address is the primary private IP address. A value of true indicates that the IP address is the primary private IP address. A value of false indicates that the IP address is a secondary private IP address.
+	// Indicates whether the IP address is the primary private IP address. Valid values:
+	//
+	// - true: The IP address is the primary private IP address.
+	//
+	// - false: The IP address is a secondary private IP address.
 	//
 	// example:
 	//
@@ -471,7 +475,7 @@ type DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo struct {
 	//
 	// 1.00
 	Gpu *string `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
-	// The GPU memory size of the instance type, in MB.
+	// The GPU memory size in MB.
 	//
 	// example:
 	//
@@ -483,7 +487,7 @@ type DescribeWuyingServerResponseBodyDataServerInstanceTypeInfo struct {
 	//
 	// NVIDIA T4
 	GpuSpec *string `json:"GpuSpec,omitempty" xml:"GpuSpec,omitempty"`
-	// The memory size. Unit: MB.
+	// The memory size in MB.
 	//
 	// example:
 	//
@@ -588,7 +592,11 @@ type DescribeWuyingServerResponseBodyDataServerModelInfo struct {
 	//
 	// 4
 	MaxNumSeqs *int32 `json:"MaxNumSeqs,omitempty" xml:"MaxNumSeqs,omitempty"`
-	// The model access method. Valid values: Normal (standard access) and Lan (LAN access).
+	// The model access method. Valid values:
+	//
+	// - Normal: Standard access.
+	//
+	// - Lan: Local area network (LAN) access.
 	//
 	// example:
 	//
@@ -618,7 +626,13 @@ type DescribeWuyingServerResponseBodyDataServerModelInfo struct {
 	//
 	// ["text"]
 	OutputModalities []*string `json:"OutputModalities,omitempty" xml:"OutputModalities,omitempty" type:"Repeated"`
-	// The custom model ID used when integrating with the model service.
+	// The model runtime parameters saved when the workstation is created. The key names and JSON value types are returned based on the purchased specifications.
+	//
+	// example:
+	//
+	// {"serviceType":"ref2va","steps":20}
+	RunConfig map[string]interface{} `json:"RunConfig,omitempty" xml:"RunConfig,omitempty"`
+	// The custom model ID used when connecting to the model service.
 	//
 	// example:
 	//
@@ -670,6 +684,10 @@ func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetOutputModalitie
 	return s.OutputModalities
 }
 
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetRunConfig() map[string]interface{} {
+	return s.RunConfig
+}
+
 func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) GetServedModelName() *string {
 	return s.ServedModelName
 }
@@ -716,6 +734,11 @@ func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetModelServiceInf
 
 func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetOutputModalities(v []*string) *DescribeWuyingServerResponseBodyDataServerModelInfo {
 	s.OutputModalities = v
+	return s
+}
+
+func (s *DescribeWuyingServerResponseBodyDataServerModelInfo) SetRunConfig(v map[string]interface{}) *DescribeWuyingServerResponseBodyDataServerModelInfo {
+	s.RunConfig = v
 	return s
 }
 

@@ -117,7 +117,7 @@ func (s *ListWuyingServerResponseBody) Validate() error {
 }
 
 type ListWuyingServerResponseBodyWuyingServerList struct {
-	// The status of joining a virtual node pool.
+	// The status of adding the instance to a virtual node pool.
 	//
 	// example:
 	//
@@ -129,13 +129,13 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// 1234567890123456
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The bandwidth in Mbit/s.
+	// The bandwidth in Mbps.
 	//
 	// example:
 	//
 	// 10
 	Bandwidth *int32 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// The region.
+	// The region ID.
 	//
 	// example:
 	//
@@ -191,9 +191,9 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// Alibaba Cloud Linux 3.2104 LTS 64-bit
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The list of workspace instance information.
+	// The list of workspace instances.
 	InstanceInfoList []*ListWuyingServerResponseBodyWuyingServerListInstanceInfoList `json:"InstanceInfoList,omitempty" xml:"InstanceInfoList,omitempty" type:"Repeated"`
-	// The maximum price of a spot instance.
+	// The maximum price for a spot instance.
 	//
 	// example:
 	//
@@ -241,7 +241,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	ResourceSessionStatus *string `json:"ResourceSessionStatus,omitempty" xml:"ResourceSessionStatus,omitempty"`
 	// The list of security group IDs.
 	SecurityGroupIds []*string `json:"SecurityGroupIds,omitempty" xml:"SecurityGroupIds,omitempty" type:"Repeated"`
-	// The instance type information.
+	// The instance specifications.
 	ServerInstanceTypeInfo *ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo `json:"ServerInstanceTypeInfo,omitempty" xml:"ServerInstanceTypeInfo,omitempty" type:"Struct"`
 	// The model workspace information. This parameter is returned when a real model ID is configured for the delivery group.
 	ServerModelInfo *ListWuyingServerResponseBodyWuyingServerListServerModelInfo `json:"ServerModelInfo,omitempty" xml:"ServerModelInfo,omitempty" type:"Struct"`
@@ -253,7 +253,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// RUNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The sub-payment type.
+	// The sub-payment method.
 	//
 	// example:
 	//
@@ -265,7 +265,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// true
 	SupportASP *bool `json:"SupportASP,omitempty" xml:"SupportASP,omitempty"`
-	// The system cloud disk type.
+	// The system cloud disk category.
 	//
 	// example:
 	//
@@ -309,7 +309,7 @@ type ListWuyingServerResponseBodyWuyingServerList struct {
 	//
 	// vnp-bp1234567890abcde
 	VirtualNodePoolId *string `json:"VirtualNodePoolId,omitempty" xml:"VirtualNodePoolId,omitempty"`
-	// Specifies whether a Virtual Kubelet upgrade is required.
+	// Indicates whether a Virtual Kubelet upgrade is required.
 	VkUpgradeNeeded *bool `json:"VkUpgradeNeeded,omitempty" xml:"VkUpgradeNeeded,omitempty"`
 	// The Virtual Kubelet version.
 	//
@@ -783,7 +783,7 @@ func (s *ListWuyingServerResponseBodyWuyingServerList) Validate() error {
 }
 
 type ListWuyingServerResponseBodyWuyingServerListDataDisk struct {
-	// The data cloud disk type.
+	// The data cloud disk category.
 	//
 	// example:
 	//
@@ -879,7 +879,7 @@ type ListWuyingServerResponseBodyWuyingServerListInstanceInfoList struct {
 	//
 	// p-0ceitx****c5
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the elastic network interface.
+	// The ID of the elastic network interface (ENI).
 	//
 	// example:
 	//
@@ -918,7 +918,7 @@ func (s *ListWuyingServerResponseBodyWuyingServerListInstanceInfoList) Validate(
 }
 
 type ListWuyingServerResponseBodyWuyingServerListPrivateIpSets struct {
-	// Specifies whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
+	// Indicates whether the IP address is the primary private IP address. A value of true indicates the primary private IP address, and a value of false indicates a secondary private IP address.
 	//
 	// example:
 	//
@@ -981,7 +981,7 @@ type ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo struct {
 	//
 	// 196608
 	GpuMemory *int32 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
-	// The GPU specification description.
+	// The GPU specifications.
 	//
 	// example:
 	//
@@ -993,7 +993,7 @@ type ListWuyingServerResponseBodyWuyingServerListServerInstanceTypeInfo struct {
 	//
 	// 393216
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The workstation specifications.
+	// The workstation specification.
 	//
 	// example:
 	//
@@ -1080,7 +1080,7 @@ type ListWuyingServerResponseBodyWuyingServerListServerModelInfo struct {
 	//
 	// ["text"]
 	InputModalities []*string `json:"InputModalities,omitempty" xml:"InputModalities,omitempty" type:"Repeated"`
-	// The maximum context length in the runtime configuration, in tokens.
+	// The maximum context length in the runtime configuration, measured in tokens.
 	//
 	// example:
 	//
@@ -1092,7 +1092,7 @@ type ListWuyingServerResponseBodyWuyingServerListServerModelInfo struct {
 	//
 	// 4
 	MaxNumSeqs *int32 `json:"MaxNumSeqs,omitempty" xml:"MaxNumSeqs,omitempty"`
-	// The model access method. A value of Normal indicates standard access, and a value of Lan indicates local area network (LAN) access.
+	// The model access method. Valid values: Normal for standard access and Lan for LAN access.
 	//
 	// example:
 	//
@@ -1110,7 +1110,7 @@ type ListWuyingServerResponseBodyWuyingServerListServerModelInfo struct {
 	//
 	// Sample model
 	ModelName *string `json:"ModelName,omitempty" xml:"ModelName,omitempty"`
-	// The model service inference status reported by the unique persistent session of the workstation. This field is omitted when no available status is present.
+	// The model service inference status reported by the unique persistent session of the workspace. This field is omitted when no status is available.
 	//
 	// example:
 	//
@@ -1122,6 +1122,12 @@ type ListWuyingServerResponseBodyWuyingServerListServerModelInfo struct {
 	//
 	// ["text"]
 	OutputModalities []*string `json:"OutputModalities,omitempty" xml:"OutputModalities,omitempty" type:"Repeated"`
+	// The model runtime parameters saved during workspace creation. The key names and JSON value types are returned based on the purchased specifications.
+	//
+	// example:
+	//
+	// {"serviceType":"ref2va","steps":20}
+	RunConfig map[string]interface{} `json:"RunConfig,omitempty" xml:"RunConfig,omitempty"`
 	// The custom model ID used when accessing the model service.
 	//
 	// example:
@@ -1174,6 +1180,10 @@ func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetOutputM
 	return s.OutputModalities
 }
 
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetRunConfig() map[string]interface{} {
+	return s.RunConfig
+}
+
 func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) GetServedModelName() *string {
 	return s.ServedModelName
 }
@@ -1223,6 +1233,11 @@ func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetOutputM
 	return s
 }
 
+func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetRunConfig(v map[string]interface{}) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
+	s.RunConfig = v
+	return s
+}
+
 func (s *ListWuyingServerResponseBodyWuyingServerListServerModelInfo) SetServedModelName(v string) *ListWuyingServerResponseBodyWuyingServerListServerModelInfo {
 	s.ServedModelName = &v
 	return s
@@ -1239,7 +1254,7 @@ type ListWuyingServerResponseBodyWuyingServerListSessions struct {
 	//
 	// 2026-01-01T08:00:00Z
 	ResourceSessionStartTime *string `json:"ResourceSessionStartTime,omitempty" xml:"ResourceSessionStartTime,omitempty"`
-	// The ID of the user.
+	// The user ID.
 	//
 	// example:
 	//

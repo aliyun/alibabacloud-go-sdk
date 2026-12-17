@@ -66,7 +66,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
+// Adds a third-party access configuration of the current tenant to a self-managed model group within the same business. Supports both managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
 //
 // @param request - AddProviderTemplateToModelTemplateRequest
 //
@@ -114,7 +114,7 @@ func (client *Client) AddProviderTemplateToModelTemplateWithOptions(request *Add
 
 // Summary:
 //
-// Adds a third-party access configuration of the current tenant to a self-managed model group for the same business. Supports managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
+// Adds a third-party access configuration of the current tenant to a self-managed model group within the same business. Supports both managed and custom access. All existing and subsequently added models under this configuration are added to the group along with the configuration.
 //
 // @param request - AddProviderTemplateToModelTemplateRequest
 //
@@ -619,13 +619,11 @@ func (client *Client) BatchConfigRuntimeChannel(request *BatchConfigRuntimeChann
 
 // Summary:
 //
-// Creates multiple LLM templates.
+// Creates LLM templates in batches.
 //
 // Description:
 //
-// You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
-//
-// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+// You can perform batch model creation for model templates under the model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
 //
 // @param request - BatchCreateLlmTemplatesRequest
 //
@@ -681,13 +679,11 @@ func (client *Client) BatchCreateLlmTemplatesWithOptions(request *BatchCreateLlm
 
 // Summary:
 //
-// Creates multiple LLM templates.
+// Creates LLM templates in batches.
 //
 // Description:
 //
-// You can perform batch model creation for model templates under a model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again.
-//
-// Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
+// You can perform batch model creation for model templates under the model provider template in the Wuying Agent Management Center. You can add multiple models at a time and specify one of them as the default model. Existing models are automatically skipped and are not created again. Make sure that you are fully familiar with the operations and usage of the Wuying Agent Management Center before you call this operation.
 //
 // @param request - BatchCreateLlmTemplatesRequest
 //
@@ -2301,25 +2297,25 @@ func (client *Client) CreateModelTemplate(request *CreateModelTemplateRequest) (
 //
 // ### Before you begin
 //
-// 1. Determine the region where the workstation is located and specify `BizRegionId`. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
+// 1. Determine the region for the workstation and specify BizRegionId. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
 //
-// 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the `ImageId`.
+// 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the ImageId.
 //
-// 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the `ServerInstanceType`, and confirm that the specification supports the selected billing method.
+// 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.
 //
-// 4. To specify an office network, specify an available `OfficeSiteId` for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password `Password` that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
+// 4. To specify an office network, specify an available OfficeSiteId for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
 //
 // ### Billing parameters
 //
-// - To use the subscription billing method, set `ChargeType` to `PrePaid` and specify both `Period` and `PeriodUnit`. Set `SubPayType` to `prePaid`. If `SubPayType` is not specified, the corresponding value is selected based on the billing method.
+// - To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing type.
 //
-// - The combination of `Period` and `PeriodUnit` indicates the subscription duration. For example, `1` and `Month` indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
+// - The combination of Period and PeriodUnit indicates the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
 //
 // ### Creation results and subsequent operations
 //
-// **A returned workstation ID does not indicate that the resource has been created.*	- If `AutoPay` is set to `false` and the order is unpaid, the returned `WuyingServerIdList` contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+// **A returned workstation ID does not indicate that the resource has been created.*	- If AutoPay is set to false and the order has not been paid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to OrderId first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
 //
-// To associate the workstation with a virtual node pool, you must prepare an existing `VirtualNodePoolId` under the current account. This operation only associates existing node pools and does not create virtual node pools.
+// To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates the workstation with an existing node pool and does not create a virtual node pool.
 //
 // @param tmpReq - CreateWuyingServerRequest
 //
@@ -2500,25 +2496,25 @@ func (client *Client) CreateWuyingServerWithOptions(tmpReq *CreateWuyingServerRe
 //
 // ### Before you begin
 //
-// 1. Determine the region where the workstation is located and specify `BizRegionId`. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
+// 1. Determine the region for the workstation and specify BizRegionId. You can call [ListZones](~~ListZones~~) to query the zones in the region. This operation does not return the office network ID.
 //
-// 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the `ImageId`.
+// 2. Call [ListImage](~~ListImage~~) to query the images applicable to the target workstation and obtain the ImageId.
 //
-// 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the `ServerInstanceType`, and confirm that the specification supports the selected billing method.
+// 3. Call [ListNodeInstanceType](~~ListNodeInstanceType~~) to query the workstation specifications available for purchase in the target region, obtain the ServerInstanceType, and confirm that the specification supports the selected billing method.
 //
-// 4. To specify an office network, specify an available `OfficeSiteId` for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password `Password` that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
+// 4. To specify an office network, specify an available OfficeSiteId for the current account in the target region. If this parameter is not specified, the service attempts to reuse or create a default office network. Prepare a workstation logon password Password that meets the requirements. The image ID, specification, and office network ID cannot be used interchangeably.
 //
 // ### Billing parameters
 //
-// - To use the subscription billing method, set `ChargeType` to `PrePaid` and specify both `Period` and `PeriodUnit`. Set `SubPayType` to `prePaid`. If `SubPayType` is not specified, the corresponding value is selected based on the billing method.
+// - To use the subscription billing method, set ChargeType to PrePaid and specify both Period and PeriodUnit. Set SubPayType to prePaid. If SubPayType is not specified, the system selects the corresponding value based on the billing type.
 //
-// - The combination of `Period` and `PeriodUnit` indicates the subscription duration. For example, `1` and `Month` indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
+// - The combination of Period and PeriodUnit indicates the subscription duration. For example, 1 and Month indicate a subscription duration of one month. The available subscription periods must comply with the sales rules of the target workstation specification.
 //
 // ### Creation results and subsequent operations
 //
-// **A returned workstation ID does not indicate that the resource has been created.*	- If `AutoPay` is set to `false` and the order is unpaid, the returned `WuyingServerIdList` contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to `OrderId` first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
+// **A returned workstation ID does not indicate that the resource has been created.*	- If AutoPay is set to false and the order has not been paid, the returned WuyingServerIdList contains the workstation IDs pre-allocated for this order, and the actual workstations have not been created. Pay the order corresponding to OrderId first, and then call [ListWuyingServer](~~ListWuyingServer~~) to query the resources and their status. Do not use the IDs to perform deletion or other resource operations before the resources are actually created.
 //
-// To associate the workstation with a virtual node pool, you must prepare an existing `VirtualNodePoolId` under the current account. This operation only associates existing node pools and does not create virtual node pools.
+// To associate the workstation with a virtual node pool, you must prepare an existing VirtualNodePoolId under the current account. This operation only associates the workstation with an existing node pool and does not create a virtual node pool.
 //
 // @param request - CreateWuyingServerRequest
 //
@@ -3068,7 +3064,7 @@ func (client *Client) DeleteLlmTemplate(request *DeleteLlmTemplateRequest) (_res
 //
 // Description:
 //
-// You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+// You can delete a created model provider template under Model Templates in the Wuying Agent Management Center. Before deletion, ensure that the model provider is not the provider of the default model and is not a system preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
 //
 // Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
 //
@@ -3118,7 +3114,7 @@ func (client *Client) DeleteModelProviderTemplateWithOptions(request *DeleteMode
 //
 // Description:
 //
-// You can delete a created model provider template under model templates in the Wuying Agent Management Center. Before deletion, make sure that the model provider is not the provider of the default model and is not a system-preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
+// You can delete a created model provider template under Model Templates in the Wuying Agent Management Center. Before deletion, ensure that the model provider is not the provider of the default model and is not a system preset provider (such as the Wuying credit package). After deletion, the associated models and key configurations are also cleared.
 //
 // Before you call this operation, make sure that you fully understand the operations and usage of the Wuying Agent Management Center.
 //
@@ -3227,6 +3223,10 @@ func (client *Client) DeleteWuyingServerWithOptions(request *DeleteWuyingServerR
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.ProductType) {
+		body["ProductType"] = request.ProductType
+	}
+
 	if !dara.IsNil(request.WuyingServerId) {
 		body["WuyingServerId"] = request.WuyingServerId
 	}
@@ -9241,7 +9241,7 @@ func (client *Client) ListModelProviderTemplates(request *ListModelProviderTempl
 
 // Summary:
 //
-// Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.
+// Queries the available third-party model providers based on the routing scenario. You can use the returned provider code to call ListModelsForRouting and query candidate models for the provider.
 //
 // @param request - ListModelProvidersForRoutingRequest
 //
@@ -9285,7 +9285,7 @@ func (client *Client) ListModelProvidersForRoutingWithOptions(request *ListModel
 
 // Summary:
 //
-// Queries available third-party model providers based on the routing scenario. You can call ListModelsForRouting by using the returned provider code to query candidate models for the provider.
+// Queries the available third-party model providers based on the routing scenario. You can use the returned provider code to call ListModelsForRouting and query candidate models for the provider.
 //
 // @param request - ListModelProvidersForRoutingRequest
 //
@@ -10773,7 +10773,7 @@ func (client *Client) ListTenantConfig() (_result *ListTenantConfigResponse, _er
 
 // Summary:
 //
-// Queries the list of workstations.
+// Queries a list of workstations.
 //
 // Description:
 //
@@ -10908,7 +10908,7 @@ func (client *Client) ListWuyingServerWithOptions(request *ListWuyingServerReque
 
 // Summary:
 //
-// Queries the list of workstations.
+// Queries a list of workstations.
 //
 // Description:
 //
@@ -13852,7 +13852,7 @@ func (client *Client) QueryUserUsageReport(request *QueryUserUsageReportRequest)
 
 // Summary:
 //
-// Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.
+// Removes a third-party integration configuration from the current model group. After the removal, the source configuration, models, and associations with other groups are retained. If the default model of the current group uses this configuration, change the default model first.
 //
 // @param request - RemoveProviderTemplateFromModelTemplateRequest
 //
@@ -13900,7 +13900,7 @@ func (client *Client) RemoveProviderTemplateFromModelTemplateWithOptions(request
 
 // Summary:
 //
-// Removes third-party integration configurations from the current model group. The source configuration, models, and associations with other groups are retained after the removal. If the default model of the current group uses these configurations, change the default model first.
+// Removes a third-party integration configuration from the current model group. After the removal, the source configuration, models, and associations with other groups are retained. If the default model of the current group uses this configuration, change the default model first.
 //
 // @param request - RemoveProviderTemplateFromModelTemplateRequest
 //
@@ -15503,7 +15503,7 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
+// Tests whether the provider\\"s model list can be accessed by using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
 //
 // @param request - TestModelProviderConnectionRequest
 //
@@ -15547,7 +15547,7 @@ func (client *Client) TestModelProviderConnectionWithOptions(request *TestModelP
 
 // Summary:
 //
-// Tests whether the model list of a provider can be accessed using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
+// Tests whether the provider\\"s model list can be accessed by using the saved endpoint and key. Select a configuration with SupportConnectionTest set to true from the results of ListModelProviderTemplates.
 //
 // @param request - TestModelProviderConnectionRequest
 //

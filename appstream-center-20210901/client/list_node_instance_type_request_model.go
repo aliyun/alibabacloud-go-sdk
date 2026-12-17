@@ -58,13 +58,13 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// cn-hangzhou
 	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
-	// The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+	// This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	BizType *int32 `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The billing method.
+	// The billing method. When pay-as-you-go purchases are disabled for WUYING Model Server, purchase queries are filtered by PrePaid by default. If you specify PostPaid, an empty list is returned.
 	//
 	// example:
 	//
@@ -82,19 +82,19 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 1
 	Gpu *float32 `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
-	// The GPU memory size. This value is meaningful for GPU-accelerated cloud computers. Unit: MB.
+	// The GPU memory size. This value is applicable to GPU-accelerated cloud computers. Unit: MB.
 	//
 	// example:
 	//
 	// 2048
 	GpuMemory *int32 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
-	// The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a Wuying Model Server by model.
+	// The GPU model for exact match. This parameter takes effect only when you configure WUYING Model Server by model.
 	//
 	// example:
 	//
 	// RTX 5880
 	GpuSpec *string `json:"GpuSpec,omitempty" xml:"GpuSpec,omitempty"`
-	// The current instance type of the instance to be modified.
+	// The current specification of the instance to be modified.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 10240
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// The model ID. Specify this parameter when you configure a Wuying Model Server by model.
+	// The model ID. Specify this parameter when you configure WUYING Model Server by model.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// Windows
 	OsType *string `json:"OsType,omitempty" xml:"OsType,omitempty"`
-	// The page number of the page to return.
+	// The page number of the returned results.
 	//
 	// This parameter is required.
 	//
@@ -156,7 +156,7 @@ type ListNodeInstanceTypeRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Valid values: 1 to 100.
+	// The number of entries per page. Valid values: 1 to 100.
 	//
 	// This parameter is required.
 	//

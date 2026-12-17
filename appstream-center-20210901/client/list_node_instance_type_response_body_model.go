@@ -24,7 +24,7 @@ type iListNodeInstanceTypeResponseBody interface {
 type ListNodeInstanceTypeResponseBody struct {
 	// The list of resource specifications.
 	NodeInstanceTypeModels []*ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels `json:"NodeInstanceTypeModels,omitempty" xml:"NodeInstanceTypeModels,omitempty" type:"Repeated"`
-	// The page number of the current query results.
+	// The current page number of the query results.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels struct {
 	//
 	// 4
 	Cpu *string `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// The GPU memory capacity of a single full card, in MB. This parameter is empty if it is not configured.
+	// The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
 	//
 	// example:
 	//
@@ -141,13 +141,13 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels struct {
 	//
 	// 8192
 	GpuMemory *int64 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
-	// The GPU model for model configuration specifications.
+	// The GPU model for specifications with optional models.
 	//
 	// example:
 	//
 	// RTX 5880
 	GpuSpec *string `json:"GpuSpec,omitempty" xml:"GpuSpec,omitempty"`
-	// The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+	// The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
 	//
 	// - appstreaming.general.2c4g: 1.
 	//
@@ -215,7 +215,7 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels struct {
 	//
 	// 1CBAFFAB-B697-4049-A9B1-67E1FC5F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The deployment parameters of the selected model for the current specification. This parameter is returned when a model is configured.
+	// The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
 	WuyingServerModelMetaInfo *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo `json:"WuyingServerModelMetaInfo,omitempty" xml:"WuyingServerModelMetaInfo,omitempty" type:"Struct"`
 }
 
@@ -345,19 +345,25 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels) Validate() erro
 }
 
 type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo struct {
-	// The default inference engine of the model for the current specification. This parameter is empty if it is not configured.
+	// The default inference engine for the model under the current specification. This parameter is empty if not configured.
 	//
 	// example:
 	//
 	// vLLM
 	DefaultInferenceEngine *string `json:"DefaultInferenceEngine,omitempty" xml:"DefaultInferenceEngine,omitempty"`
-	// The model description returned in the requested language. If the corresponding text is missing, the description falls back to zh-CN.
+	// The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
 	//
 	// example:
 	//
 	// Supports text generation
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The reference first token latency, in seconds. This parameter is empty if it is not evaluated.
+	// The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+	//
+	// example:
+	//
+	// {"outputResolution":"768P","evaluationTimes":"65–70"}
+	DisplayProperties map[string]interface{} `json:"DisplayProperties,omitempty" xml:"DisplayProperties,omitempty"`
+	// The reference first token latency, in seconds. This parameter is empty if not evaluated.
 	//
 	// example:
 	//
@@ -375,13 +381,13 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMeta
 	//
 	// ["text"]
 	InputModalities []*string `json:"InputModalities,omitempty" xml:"InputModalities,omitempty" type:"Repeated"`
-	// The reference machine input processing speed, in tokens/s. This parameter is empty if it is not configured.
+	// The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
 	//
 	// example:
 	//
 	// 500
 	MachineInputTokensPerSecond *int64 `json:"MachineInputTokensPerSecond,omitempty" xml:"MachineInputTokensPerSecond,omitempty"`
-	// The reference machine output processing speed, in tokens/s. This parameter is empty if it is not configured.
+	// The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
 	//
 	// example:
 	//
@@ -393,13 +399,13 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMeta
 	//
 	// 32768
 	MaxModelLen *int64 `json:"MaxModelLen,omitempty" xml:"MaxModelLen,omitempty"`
-	// The upper limit of the configurable maximum contextual length, in tokens, including the border.
+	// The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
 	//
 	// example:
 	//
 	// 65536
 	MaxModelLenMax *int64 `json:"MaxModelLenMax,omitempty" xml:"MaxModelLenMax,omitempty"`
-	// The lower limit of the configurable maximum contextual length, in tokens, including the border.
+	// The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
 	//
 	// example:
 	//
@@ -435,7 +441,7 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMeta
 	//
 	// ["text"]
 	OutputModalities []*string `json:"OutputModalities,omitempty" xml:"OutputModalities,omitempty" type:"Repeated"`
-	// Specifies whether the model is recommended to use the current specification. If this parameter is not configured, the value is false.
+	// Specifies whether the current specification is recommended for the model. The default value is false if not configured.
 	//
 	// example:
 	//
@@ -447,6 +453,18 @@ type ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMeta
 	//
 	// 8
 	RecommendedMaxNumSeqs *int32 `json:"RecommendedMaxNumSeqs,omitempty" xml:"RecommendedMaxNumSeqs,omitempty"`
+	// The model runtime parameters and their default values for the current specification.
+	//
+	// example:
+	//
+	// {"serviceType":"fl2va","steps":4}
+	RunConfigDefaults map[string]interface{} `json:"RunConfigDefaults,omitempty" xml:"RunConfigDefaults,omitempty"`
+	// The list of available values for each runtime parameter. Only parameters configured with enumerations are returned, and the JSON value types of the options are preserved.
+	//
+	// example:
+	//
+	// {"serviceType":["fl2va","ref2va"],"steps":[4,20,50]}
+	RunConfigOptions map[string][]interface{} `json:"RunConfigOptions,omitempty" xml:"RunConfigOptions,omitempty"`
 }
 
 func (s ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) String() string {
@@ -463,6 +481,10 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModel
 
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) GetDescription() *string {
 	return s.Description
+}
+
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) GetDisplayProperties() map[string]interface{} {
+	return s.DisplayProperties
 }
 
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) GetFirstTokenLatencySeconds() *float64 {
@@ -525,6 +547,14 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModel
 	return s.RecommendedMaxNumSeqs
 }
 
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) GetRunConfigDefaults() map[string]interface{} {
+	return s.RunConfigDefaults
+}
+
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) GetRunConfigOptions() map[string][]interface{} {
+	return s.RunConfigOptions
+}
+
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) SetDefaultInferenceEngine(v string) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo {
 	s.DefaultInferenceEngine = &v
 	return s
@@ -532,6 +562,11 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModel
 
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) SetDescription(v string) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo {
 	s.Description = &v
+	return s
+}
+
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) SetDisplayProperties(v map[string]interface{}) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo {
+	s.DisplayProperties = v
 	return s
 }
 
@@ -607,6 +642,16 @@ func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModel
 
 func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) SetRecommendedMaxNumSeqs(v int32) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo {
 	s.RecommendedMaxNumSeqs = &v
+	return s
+}
+
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) SetRunConfigDefaults(v map[string]interface{}) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo {
+	s.RunConfigDefaults = v
+	return s
+}
+
+func (s *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo) SetRunConfigOptions(v map[string][]interface{}) *ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo {
+	s.RunConfigOptions = v
 	return s
 }
 

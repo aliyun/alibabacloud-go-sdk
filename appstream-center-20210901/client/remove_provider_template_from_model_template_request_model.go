@@ -16,7 +16,7 @@ type iRemoveProviderTemplateFromModelTemplateRequest interface {
 }
 
 type RemoveProviderTemplateFromModelTemplateRequest struct {
-	// The ID of the target model group. If both resources are valid and the association has been removed, repeated calls return a success response. The provider configuration and models are retained after the removal.
+	// The ID of the target model group. If both resources are valid and already dissociated, repeated calls return a success response. The provider configuration and models are retained after the removal.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type RemoveProviderTemplateFromModelTemplateRequest struct {
 	//
 	// mt-example
 	ModelTemplateId *string `json:"ModelTemplateId,omitempty" xml:"ModelTemplateId,omitempty"`
-	// The ID of the third-party provider configuration selected by the current tenant. You can obtain this value from ListModelProviderTemplates.
+	// The ID of the third-party provider configuration selected by the current tenant. You can obtain this ID by calling the ListModelProviderTemplates operation.
 	//
 	// This parameter is required.
 	//

@@ -9,11 +9,19 @@ type iDeleteWuyingServerRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetProductType(v string) *DeleteWuyingServerRequest
+	GetProductType() *string
 	SetWuyingServerId(v string) *DeleteWuyingServerRequest
 	GetWuyingServerId() *string
 }
 
 type DeleteWuyingServerRequest struct {
+	// The product type of the workstation. If this parameter is omitted, it is treated as WuyingServer. For an AI model workstation, set this parameter to WuyingModelServer.
+	//
+	// example:
+	//
+	// WuyingModelServer
+	ProductType *string `json:"ProductType,omitempty" xml:"ProductType,omitempty"`
 	// The ID of the workstation.
 	//
 	// This parameter is required.
@@ -32,8 +40,17 @@ func (s DeleteWuyingServerRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteWuyingServerRequest) GetProductType() *string {
+	return s.ProductType
+}
+
 func (s *DeleteWuyingServerRequest) GetWuyingServerId() *string {
 	return s.WuyingServerId
+}
+
+func (s *DeleteWuyingServerRequest) SetProductType(v string) *DeleteWuyingServerRequest {
+	s.ProductType = &v
+	return s
 }
 
 func (s *DeleteWuyingServerRequest) SetWuyingServerId(v string) *DeleteWuyingServerRequest {
