@@ -34,7 +34,7 @@ type QueryAppDatabaseRecordsResponseBody struct {
 	//
 	// example:
 	//
-	// You are not authorized to access the target site
+	// You do not have permissions to access the target site
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
@@ -119,27 +119,27 @@ type QueryAppDatabaseRecordsResponseBodyData struct {
 	//
 	// true
 	HasMore *bool `json:"HasMore,omitempty" xml:"HasMore,omitempty"`
-	// The list of records on the current page. An empty list is returned if no records match the conditions.
+	// The list of records on the current page. An empty list is returned if no records match.
 	Items []map[string]interface{} `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The cursor returned when a next page exists. It includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
+	// The cursor returned when a next page exists. The cursor includes UpdatedAt and Id. Pass the entire object to the Cursor parameter in the next request.
 	//
 	// example:
 	//
 	// {"UpdatedAt":"2026-12-15T08:30:20.123456Z","Id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21"}
 	NextCursor map[string]*string `json:"NextCursor,omitempty" xml:"NextCursor,omitempty"`
-	// The current page number. This parameter is returned only for offset pagination.
+	// The current page number. This field is returned only for standard pagination.
 	//
 	// example:
 	//
 	// 1
 	Page *int32 `json:"Page,omitempty" xml:"Page,omitempty"`
-	// The number of records per page used in the current query.
+	// The number of records per page used in this query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of records that match the conditions. This parameter may not be returned if the total count is not requested.
+	// The total number of records that meet the conditions. This field may not be returned if the total count is not requested.
 	//
 	// example:
 	//

@@ -22,19 +22,19 @@ type iDeleteAppDatabaseRecordRequest interface {
 }
 
 type DeleteAppDatabaseRecordRequest struct {
-	// The business ID of the target site. Use a site that the current account has permissions to manage and that has standard CMS initialized.
+	// The business ID of the target site. Use a site that the current account has permissions to manage and that has been initialized with the standard CMS.
 	//
 	// example:
 	//
 	// WS20261215090000000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// Specifies whether to check reference relationships. This check is mandatory when deleting categories or single pages, and false is not allowed.
+	// Specifies whether to check reference relationships. This parameter must be set to true when you delete categories or single pages.
 	//
 	// example:
 	//
 	// true
 	CheckReferences *bool `json:"CheckReferences,omitempty" xml:"CheckReferences,omitempty"`
-	// Required when modifying a record with a version number. Use the revision returned when reading the record. If a version conflict occurs, re-read the record first.
+	// Required when modifying a record that has a version number. Use the revision returned when you read the record. If a version conflict occurs, re-read the record first.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DeleteAppDatabaseRecordRequest struct {
 	//
 	// c45ac3e8-e885-4b8f-91c9-b5b9a3103c21
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The name of the site content table. Use lowercase table names. The available options depend on the operation. For example, products represents products.
+	// The name of the site content table. Use lowercase table names. The valid values depend on the operation. For example, products represents commodities.
 	//
 	// example:
 	//

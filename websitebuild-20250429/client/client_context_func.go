@@ -113,24 +113,12 @@ func (client *Client) AggregateAppDatabaseRecordsWithContext(ctx context.Context
 		query["DistinctField"] = request.DistinctField
 	}
 
-	if !dara.IsNil(request.FiltersShrink) {
-		query["Filters"] = request.FiltersShrink
-	}
-
-	if !dara.IsNil(request.GroupByShrink) {
-		query["GroupBy"] = request.GroupByShrink
-	}
-
 	if !dara.IsNil(request.IncludeDeleted) {
 		query["IncludeDeleted"] = request.IncludeDeleted
 	}
 
 	if !dara.IsNil(request.Limit) {
 		query["Limit"] = request.Limit
-	}
-
-	if !dara.IsNil(request.MetricsShrink) {
-		query["Metrics"] = request.MetricsShrink
 	}
 
 	if !dara.IsNil(request.Mode) {
@@ -141,8 +129,22 @@ func (client *Client) AggregateAppDatabaseRecordsWithContext(ctx context.Context
 		query["Table"] = request.Table
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.FiltersShrink) {
+		body["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.GroupByShrink) {
+		body["GroupBy"] = request.GroupByShrink
+	}
+
+	if !dara.IsNil(request.MetricsShrink) {
+		body["Metrics"] = request.MetricsShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("AggregateAppDatabaseRecords"),
@@ -439,32 +441,34 @@ func (client *Client) BatchUpdateAppDatabaseRecordsWithContext(ctx context.Conte
 		query["BizId"] = request.BizId
 	}
 
-	if !dara.IsNil(request.ExpectedRevisionsShrink) {
-		query["ExpectedRevisions"] = request.ExpectedRevisionsShrink
-	}
-
-	if !dara.IsNil(request.FiltersShrink) {
-		query["Filters"] = request.FiltersShrink
-	}
-
-	if !dara.IsNil(request.IdsShrink) {
-		query["Ids"] = request.IdsShrink
-	}
-
 	if !dara.IsNil(request.Limit) {
 		query["Limit"] = request.Limit
-	}
-
-	if !dara.IsNil(request.PatchShrink) {
-		query["Patch"] = request.PatchShrink
 	}
 
 	if !dara.IsNil(request.Table) {
 		query["Table"] = request.Table
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ExpectedRevisionsShrink) {
+		body["ExpectedRevisions"] = request.ExpectedRevisionsShrink
+	}
+
+	if !dara.IsNil(request.FiltersShrink) {
+		body["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.IdsShrink) {
+		body["Ids"] = request.IdsShrink
+	}
+
+	if !dara.IsNil(request.PatchShrink) {
+		body["Patch"] = request.PatchShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("BatchUpdateAppDatabaseRecords"),
@@ -525,16 +529,18 @@ func (client *Client) BatchUpsertAppDatabaseRecordsWithContext(ctx context.Conte
 		query["OnExisting"] = request.OnExisting
 	}
 
-	if !dara.IsNil(request.RecordsShrink) {
-		query["Records"] = request.RecordsShrink
-	}
-
 	if !dara.IsNil(request.Table) {
 		query["Table"] = request.Table
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.RecordsShrink) {
+		body["Records"] = request.RecordsShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("BatchUpsertAppDatabaseRecords"),
@@ -1313,16 +1319,18 @@ func (client *Client) CreateAppDatabaseRecordWithContext(ctx context.Context, tm
 		query["ClientToken"] = request.ClientToken
 	}
 
-	if !dara.IsNil(request.RecordShrink) {
-		query["Record"] = request.RecordShrink
-	}
-
 	if !dara.IsNil(request.Table) {
 		query["Table"] = request.Table
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.RecordShrink) {
+		body["Record"] = request.RecordShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("CreateAppDatabaseRecord"),
@@ -2256,7 +2264,7 @@ func (client *Client) CreateRbacRoleWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Soft deletes a site content record.
+// Soft deletes site content records.
 //
 // @param request - DeleteAppDatabaseRecordRequest
 //
@@ -3252,7 +3260,7 @@ func (client *Client) ExportRbacConfigWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Generates a PC share preview for an authorized design service site and queries the result based on the original preview publish order.
+// Builds a PC sharing preview for an authorized design service site and queries the result based on the original preview publish order.
 //
 // @param request - GenerateAppInstanceShareUrlForPartnerRequest
 //
@@ -3587,10 +3595,6 @@ func (client *Client) GetAppDatabaseRecordWithContext(ctx context.Context, tmpRe
 		query["Id"] = request.Id
 	}
 
-	if !dara.IsNil(request.IncludeShrink) {
-		query["Include"] = request.IncludeShrink
-	}
-
 	if !dara.IsNil(request.IncludeDeleted) {
 		query["IncludeDeleted"] = request.IncludeDeleted
 	}
@@ -3599,16 +3603,22 @@ func (client *Client) GetAppDatabaseRecordWithContext(ctx context.Context, tmpRe
 		query["IncludeDeletedChildren"] = request.IncludeDeletedChildren
 	}
 
-	if !dara.IsNil(request.LookupKeyShrink) {
-		query["LookupKey"] = request.LookupKeyShrink
-	}
-
 	if !dara.IsNil(request.Table) {
 		query["Table"] = request.Table
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.IncludeShrink) {
+		body["Include"] = request.IncludeShrink
+	}
+
+	if !dara.IsNil(request.LookupKeyShrink) {
+		body["LookupKey"] = request.LookupKeyShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("GetAppDatabaseRecord"),
@@ -8521,18 +8531,6 @@ func (client *Client) QueryAppDatabaseRecordsWithContext(ctx context.Context, tm
 		query["BizId"] = request.BizId
 	}
 
-	if !dara.IsNil(request.CursorShrink) {
-		query["Cursor"] = request.CursorShrink
-	}
-
-	if !dara.IsNil(request.FiltersShrink) {
-		query["Filters"] = request.FiltersShrink
-	}
-
-	if !dara.IsNil(request.IncludeShrink) {
-		query["Include"] = request.IncludeShrink
-	}
-
 	if !dara.IsNil(request.IncludeDeleted) {
 		query["IncludeDeleted"] = request.IncludeDeleted
 	}
@@ -8543,10 +8541,6 @@ func (client *Client) QueryAppDatabaseRecordsWithContext(ctx context.Context, tm
 
 	if !dara.IsNil(request.NeedTotal) {
 		query["NeedTotal"] = request.NeedTotal
-	}
-
-	if !dara.IsNil(request.OrderByShrink) {
-		query["OrderBy"] = request.OrderByShrink
 	}
 
 	if !dara.IsNil(request.Page) {
@@ -8561,16 +8555,34 @@ func (client *Client) QueryAppDatabaseRecordsWithContext(ctx context.Context, tm
 		query["PaginationMode"] = request.PaginationMode
 	}
 
-	if !dara.IsNil(request.SelectShrink) {
-		query["Select"] = request.SelectShrink
-	}
-
 	if !dara.IsNil(request.Table) {
 		query["Table"] = request.Table
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CursorShrink) {
+		body["Cursor"] = request.CursorShrink
+	}
+
+	if !dara.IsNil(request.FiltersShrink) {
+		body["Filters"] = request.FiltersShrink
+	}
+
+	if !dara.IsNil(request.IncludeShrink) {
+		body["Include"] = request.IncludeShrink
+	}
+
+	if !dara.IsNil(request.OrderByShrink) {
+		body["OrderBy"] = request.OrderByShrink
+	}
+
+	if !dara.IsNil(request.SelectShrink) {
+		body["Select"] = request.SelectShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("QueryAppDatabaseRecords"),
@@ -10483,7 +10495,7 @@ func (client *Client) RollbackAppPluginVersionWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Atomically saves a site product, its category associations, and SKUs.
+// Atomically saves products, category associations, and SKUs for a site.
 //
 // @param tmpReq - SaveAppProductAtomicRequest
 //
@@ -10516,10 +10528,6 @@ func (client *Client) SaveAppProductAtomicWithContext(ctx context.Context, tmpRe
 		query["BizId"] = request.BizId
 	}
 
-	if !dara.IsNil(request.CategoryIdsShrink) {
-		query["CategoryIds"] = request.CategoryIdsShrink
-	}
-
 	if !dara.IsNil(request.ClientToken) {
 		query["ClientToken"] = request.ClientToken
 	}
@@ -10532,24 +10540,30 @@ func (client *Client) SaveAppProductAtomicWithContext(ctx context.Context, tmpRe
 		query["ExternalSyncKey"] = request.ExternalSyncKey
 	}
 
-	if !dara.IsNil(request.ProductShrink) {
-		query["Product"] = request.ProductShrink
-	}
-
 	if !dara.IsNil(request.ProductId) {
 		query["ProductId"] = request.ProductId
-	}
-
-	if !dara.IsNil(request.SkusShrink) {
-		query["Skus"] = request.SkusShrink
 	}
 
 	if !dara.IsNil(request.SyncMode) {
 		query["SyncMode"] = request.SyncMode
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CategoryIdsShrink) {
+		body["CategoryIds"] = request.CategoryIdsShrink
+	}
+
+	if !dara.IsNil(request.ProductShrink) {
+		body["Product"] = request.ProductShrink
+	}
+
+	if !dara.IsNil(request.SkusShrink) {
+		body["Skus"] = request.SkusShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("SaveAppProductAtomic"),
@@ -11615,7 +11629,7 @@ func (client *Client) UpdateAppCodeWithContext(ctx context.Context, request *Upd
 
 // Summary:
 //
-// Updates a site content record.
+// Updates site content.
 //
 // @param tmpReq - UpdateAppDatabaseRecordRequest
 //
@@ -11648,16 +11662,18 @@ func (client *Client) UpdateAppDatabaseRecordWithContext(ctx context.Context, tm
 		query["Id"] = request.Id
 	}
 
-	if !dara.IsNil(request.PatchShrink) {
-		query["Patch"] = request.PatchShrink
-	}
-
 	if !dara.IsNil(request.Table) {
 		query["Table"] = request.Table
 	}
 
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.PatchShrink) {
+		body["Patch"] = request.PatchShrink
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
 	}
 	params := &openapiutil.Params{
 		Action:      dara.String("UpdateAppDatabaseRecord"),

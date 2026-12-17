@@ -22,7 +22,7 @@ type iUpdateAppDatabaseRecordResponseBody interface {
 }
 
 type UpdateAppDatabaseRecordResponseBody struct {
-	// The error code returned when the request fails.
+	// The error code returned if the request fails.
 	//
 	// example:
 	//
@@ -30,19 +30,19 @@ type UpdateAppDatabaseRecordResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The result of updating the site content record.
 	Data *UpdateAppDatabaseRecordResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The error message returned when the request fails.
+	// The error message returned if the request fails.
 	//
 	// example:
 	//
-	// No permission to access the target site
+	// You are not authorized to access the destination site
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used for troubleshooting.
+	// The unique identifier of the request. You can use this ID to troubleshoot issues.
 	//
 	// example:
 	//
 	// 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+	// Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
 	//
 	// example:
 	//
@@ -113,13 +113,13 @@ func (s *UpdateAppDatabaseRecordResponseBody) Validate() error {
 }
 
 type UpdateAppDatabaseRecordResponseBodyData struct {
-	// The record returned by this operation. The fields depend on the target table.
+	// The record returned by the operation. The fields depend on the destination table.
 	//
 	// example:
 	//
-	// {"id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21","title":"Recycled paper bag","slug":"paper-bag","status":"draft","revision":3}
+	// {"id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21","title":"Recycled paper bags","slug":"paper-bag","status":"draft","revision":3}
 	Record map[string]interface{} `json:"Record,omitempty" xml:"Record,omitempty"`
-	// Indicates whether the record was updated by this request.
+	// Indicates whether the record was updated by the request.
 	//
 	// example:
 	//

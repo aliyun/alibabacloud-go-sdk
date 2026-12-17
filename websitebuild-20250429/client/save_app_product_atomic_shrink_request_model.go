@@ -30,15 +30,15 @@ type iSaveAppProductAtomicShrinkRequest interface {
 }
 
 type SaveAppProductAtomicShrinkRequest struct {
-	// The business ID of the target site. Use a site that the current account has permissions to manage and that has the standard CMS initialized.
+	// The business ID of the target site. Use a site that the current account has permission to manage and where the standard CMS is initialized.
 	//
 	// example:
 	//
 	// WS20261215090000000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The list of product category UUIDs to associate.
+	// The array of category UUIDs.
 	CategoryIdsShrink *string `json:"CategoryIds,omitempty" xml:"CategoryIds,omitempty"`
-	// The idempotency token used to identify a specific creation request. Keep the token and request content unchanged during retries.
+	// The idempotency token used to identify the same creation request. Keep the token and request content unchanged during retries.
 	//
 	// example:
 	//
@@ -50,27 +50,23 @@ type SaveAppProductAtomicShrinkRequest struct {
 	//
 	// 2
 	ExpectedRevision *int64 `json:"ExpectedRevision,omitempty" xml:"ExpectedRevision,omitempty"`
-	// The synchronization identifier of the product in an external system. This identifier is used for subsequent lookups by business key.
+	// The synchronization identifier of the product in the external system, used for subsequent lookups by business key.
 	//
 	// example:
 	//
 	// catalog-001
 	ExternalSyncKey *string `json:"ExternalSyncKey,omitempty" xml:"ExternalSyncKey,omitempty"`
-	// The writable fields of the product main record. Provide at least the title and slug when creating a product.
-	//
-	// example:
-	//
-	// {"title":"Recycled paper bag","slug":"paper-bag","status":"draft"}
+	// The product main record JSON.
 	ProductShrink *string `json:"Product,omitempty" xml:"Product,omitempty"`
-	// The UUID of the product to update. Provide this parameter along with ExpectedRevision when updating a product. Omit both parameters when creating a product.
+	// The UUID of the product to update. Provide this parameter along with ExpectedRevision when updating a product. Omit both parameters when creating a new product.
 	//
 	// example:
 	//
 	// c45ac3e8-e885-4b8f-91c9-b5b9a3103c21
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The product specification details. Each object describes a SKU and uses fields such as sku_code, spec_key, and price.
+	// The array of SKUs.
 	SkusShrink *string `json:"Skus,omitempty" xml:"Skus,omitempty"`
-	// The child synchronization mode. Set to patch_children for partial updates or replace_children for full replacement. Provide all child items when performing a full replacement.
+	// The child synchronization mode. Use patch_children for partial updates and replace_children for full replacement. Provide all child items when performing a full replacement.
 	//
 	// example:
 	//

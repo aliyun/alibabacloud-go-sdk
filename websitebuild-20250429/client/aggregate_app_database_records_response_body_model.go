@@ -28,15 +28,15 @@ type AggregateAppDatabaseRecordsResponseBody struct {
 	//
 	// SITE_ACCESS_DENIED
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The aggregation results of the site content records.
+	// The results of aggregating site content records.
 	Data *AggregateAppDatabaseRecordsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message returned when the request fails.
 	//
 	// example:
 	//
-	// You do not have permissions to access the target site
+	// You do not have permission to access the target site
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request. You can use this ID to troubleshoot issues.
+	// The unique identifier of the request, which can be used for troubleshooting.
 	//
 	// example:
 	//
@@ -113,9 +113,9 @@ func (s *AggregateAppDatabaseRecordsResponseBody) Validate() error {
 }
 
 type AggregateAppDatabaseRecordsResponseBodyData struct {
-	// The grouping and aggregation results. Each row contains the grouping fields and the metrics named by the Alias parameter.
+	// The grouping and aggregation results. Each row contains the grouping fields and metrics named by their aliases.
 	Rows []map[string]interface{} `json:"Rows,omitempty" xml:"Rows,omitempty" type:"Repeated"`
-	// The list of available values summarized by product specification name.
+	// The list of available values summarized by item specification name.
 	Specs []map[string]interface{} `json:"Specs,omitempty" xml:"Specs,omitempty" type:"Repeated"`
 	// The list of distinct values for the specified field.
 	Values []interface{} `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`

@@ -36,13 +36,13 @@ type DeleteAppDatabaseRecordResponseBody struct {
 	//
 	// No permission to access the target site
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request, which can be used for troubleshooting.
+	// The unique identifier of the request. You can use this ID for troubleshooting.
 	//
 	// example:
 	//
 	// 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. For batch operations, you should also check the processing result of each record.
+	// Indicates whether the request is successful. For batch operations, also check the processing result of each record.
 	//
 	// example:
 	//
@@ -113,19 +113,19 @@ func (s *DeleteAppDatabaseRecordResponseBody) Validate() error {
 }
 
 type DeleteAppDatabaseRecordResponseBodyData struct {
-	// Indicates whether the record was already soft deleted before the request. Repeated deletions do not update the version or deletion time.
+	// Indicates whether the record was already soft-deleted before the request. Repeated deletions do not update the version or deletion time.
 	//
 	// example:
 	//
 	// false
 	AlreadyDeleted *bool `json:"AlreadyDeleted,omitempty" xml:"AlreadyDeleted,omitempty"`
-	// Indicates whether a soft delete was performed in this request.
+	// Indicates whether the soft delete operation is performed in the current request.
 	//
 	// example:
 	//
 	// true
 	Deleted *bool `json:"Deleted,omitempty" xml:"Deleted,omitempty"`
-	// The time when the record was first soft deleted.
+	// The time when the record was first soft-deleted.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type DeleteAppDatabaseRecordResponseBodyData struct {
 	//
 	// c45ac3e8-e885-4b8f-91c9-b5b9a3103c21
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The record version number after the operation is completed, which can be used for the next version check.
+	// The version number of the record after the operation is completed. You can use this version number for the next version check.
 	//
 	// example:
 	//

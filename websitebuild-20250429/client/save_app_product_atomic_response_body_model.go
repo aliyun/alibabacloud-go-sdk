@@ -28,15 +28,15 @@ type SaveAppProductAtomicResponseBody struct {
 	//
 	// SITE_ACCESS_DENIED
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The result of saving the product, its categories, and its specifications in a single transaction.
+	// The result of saving the product and its categories and specifications in a single transaction.
 	Data *SaveAppProductAtomicResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message returned when the request fails.
 	//
 	// example:
 	//
-	// No permissions to access the target site
+	// No permission to access the target site
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The unique identifier of the request. You can use this ID for troubleshooting.
+	// The unique identifier of the request, which can be used for troubleshooting.
 	//
 	// example:
 	//
@@ -113,7 +113,7 @@ func (s *SaveAppProductAtomicResponseBody) Validate() error {
 }
 
 type SaveAppProductAtomicResponseBodyData struct {
-	// Indicates whether a record was created.
+	// Indicates whether a new record was created.
 	//
 	// example:
 	//
@@ -125,11 +125,11 @@ type SaveAppProductAtomicResponseBodyData struct {
 	//
 	// {"id":"c45ac3e8-e885-4b8f-91c9-b5b9a3103c21","title":"Recycled paper bag","slug":"paper-bag","status":"draft","revision":3}
 	Product map[string]interface{} `json:"Product,omitempty" xml:"Product,omitempty"`
-	// The product-category association records returned in this save operation.
+	// The product-category association records returned by this save operation.
 	ProductCategoryLinks []map[string]interface{} `json:"ProductCategoryLinks,omitempty" xml:"ProductCategoryLinks,omitempty" type:"Repeated"`
-	// The SKU records returned in this save operation.
+	// The SKU records returned by this save operation.
 	ProductSkus []map[string]interface{} `json:"ProductSkus,omitempty" xml:"ProductSkus,omitempty" type:"Repeated"`
-	// The record version number after the operation is completed. You can use this version number for the next version check.
+	// The record version number after the operation is completed, which can be used for the next version check.
 	//
 	// example:
 	//

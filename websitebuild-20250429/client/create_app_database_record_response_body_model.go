@@ -42,7 +42,7 @@ type CreateAppDatabaseRecordResponseBody struct {
 	//
 	// 2BF206B1-8ACB-48D1-9578-3BEF56881FC9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. For batch operations, also check the processing result of each record.
+	// Indicates whether the request was successful. For batch operations, you must also check the processing result of each record.
 	//
 	// example:
 	//

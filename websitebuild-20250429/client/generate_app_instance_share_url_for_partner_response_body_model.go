@@ -16,9 +16,9 @@ type iGenerateAppInstanceShareUrlForPartnerResponseBody interface {
 }
 
 type GenerateAppInstanceShareUrlForPartnerResponseBody struct {
-	// The build status, original publish order ID, and conditionally returned share result of the PC share preview.
+	// The build status, original publish order ID, and conditionally returned sharing result of the PC sharing preview.
 	Module *GenerateAppInstanceShareUrlForPartnerResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
-	// The unique identifier of the current OpenAPI request, which is used to troubleshoot the call result.
+	// The unique identifier of the OpenAPI request, which is used to troubleshoot the call result.
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ func (s *GenerateAppInstanceShareUrlForPartnerResponseBody) Validate() error {
 }
 
 type GenerateAppInstanceShareUrlForPartnerResponseBodyModule struct {
-	// Returned only when the status is READY. The expiration time of the share URL, which is a UNIX timestamp in milliseconds.
+	// Returned only when the status is READY. The expiration time of the sharing URL. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1797436800000
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The build failure description returned when the status is FAILED. You can use this description to provide feedback to the customer about the failure.
+	// Returned when the status is FAILED. The description of the build failure, which can be used to provide feedback to the customer about the failure.
 	//
 	// example:
 	//
-	// The current preview build failed. Generate the share preview again
+	// The current preview build failed. Regenerate the sharing preview
 	FailureReason *string `json:"FailureReason,omitempty" xml:"FailureReason,omitempty"`
-	// The publish order ID of the current PC preview. Use this ID and the BizId of the same site to continue querying during the build process.
+	// The publish order ID of the current PC preview. Use this ID and the BizId of the same site for subsequent queries during the build process.
 	//
 	// example:
 	//
@@ -86,13 +86,13 @@ type GenerateAppInstanceShareUrlForPartnerResponseBodyModule struct {
 	//
 	// https://preview.example.com/build/801234567890123456?token=demo-only
 	ShareUrl *string `json:"ShareUrl,omitempty" xml:"ShareUrl,omitempty"`
-	// The build status. PUBLISHING indicates that the build is still in progress and you should continue to query by using the original ID. READY indicates that the preview is ready to be shared. FAILED indicates that the current build failed and you can read FailureReason for details.
+	// The build status. PUBLISHING indicates that the build is still in progress. Use the original ID for subsequent queries. READY indicates that the preview is ready to be shared. FAILED indicates that the current build failed. You can read FailureReason for details.
 	//
 	// example:
 	//
 	// READY
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Returned only when the status is READY. The temporary share short URL that points to the same build preview.
+	// Returned only when the status is READY. The temporary sharing short URL that points to the same build preview.
 	//
 	// example:
 	//
