@@ -22,7 +22,7 @@ type iEventRebootInstanceRequest interface {
 }
 
 type EventRebootInstanceRequest struct {
-  // The system event ID.
+  // The ID of the system event.
   // 
   // This parameter is required.
   // 
@@ -30,7 +30,7 @@ type EventRebootInstanceRequest struct {
   // 
   // e-9d992570200d86b9126d78aa8c37b54b
   EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-  // The O&M task type. Valid values:
+  // The type of the O&M task. Valid values:
   // 
   // - immediate: Executes the task immediately.
   // 
@@ -42,14 +42,21 @@ type EventRebootInstanceRequest struct {
   // 
   // immediate
   OpsType *string `json:"OpsType,omitempty" xml:"OpsType,omitempty"`
-  // The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+  // The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. **[Deprecated]*	- Use PlanUtcTime instead.
   // 
   // example:
   // 
   // 1742452232000
   PlanTime *int64 `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
+  // The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ.
+  // 
+  // If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.
+  // 
+  // example:
+  // 
+  // 2026-03-20T15:42:09Z
   PlanUtcTime *string `json:"PlanUtcTime,omitempty" xml:"PlanUtcTime,omitempty"`
-  // The resource ID.
+  // The ID of the resource.
   // 
   // This parameter is required.
   // 

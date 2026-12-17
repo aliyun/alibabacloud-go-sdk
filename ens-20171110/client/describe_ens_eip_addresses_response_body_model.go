@@ -29,7 +29,7 @@ type DescribeEnsEipAddressesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paging query. Default value: 10. Valid values: **10*	- to **100**.
+	// The paging Settings for the number of entries per page in a paged query. Default value: 10. Valid values: **10*	- to **100**.
 	//
 	// example:
 	//

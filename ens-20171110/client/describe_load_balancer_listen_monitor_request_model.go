@@ -22,7 +22,7 @@ type iDescribeLoadBalancerListenMonitorRequest interface {
 }
 
 type DescribeLoadBalancerListenMonitorRequest struct {
-	// The end time.
+	// The end time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -30,7 +30,7 @@ type DescribeLoadBalancerListenMonitorRequest struct {
 	//
 	// 2024-01-30 08:00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The load balancer instance ID.
+	// The instance ID of the load balancer.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type DescribeLoadBalancerListenMonitorRequest struct {
 	//
 	// tcp
 	Proto *string `json:"Proto,omitempty" xml:"Proto,omitempty"`
-	// The start time.
+	// The start time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type DescribeLoadBalancerListenMonitorRequest struct {
 	//
 	// 2024-01-15 16:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The VIP port of the load balancer instance.
+	// The virtual IP (VIP) port of the load balancer instance.
 	//
 	// This parameter is required.
 	//

@@ -23,13 +23,13 @@ type iDescribeDataDistResultResponseBody interface {
 
 type DescribeDataDistResultResponseBody struct {
 	DistResults *DescribeDataDistResultResponseBodyDistResults `json:"DistResults,omitempty" xml:"DistResults,omitempty" type:"Struct"`
-	// The page number for the paged query.
+	// The page number for a paging query.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for the paged query.
+	// The number of entries returned per page in a paging query.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type DescribeDataDistResultResponseBody struct {
 	//
 	// 50373E71-7710-4620-8AAB-133CCE49451C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries in the dataset.
+	// The total number of entries.
 	//
 	// example:
 	//

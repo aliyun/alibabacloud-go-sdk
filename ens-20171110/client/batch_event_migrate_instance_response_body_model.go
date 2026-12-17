@@ -22,7 +22,7 @@ type BatchEventMigrateInstanceResponseBody struct {
 	//
 	// FF53E96D-3F1A-42F0-8373-1C2B39D72D44
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of results.
+	// The result list.
 	Results []*BatchEventMigrateInstanceResponseBodyResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
 }
 
@@ -78,7 +78,7 @@ type BatchEventMigrateInstanceResponseBodyResults struct {
 	//
 	// e-d71ff150945b9c02eb6ebc0016328468
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The error message returned when Code is not 200.
+	// The specific error message returned when Code is not 200.
 	//
 	// example:
 	//

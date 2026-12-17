@@ -24,7 +24,7 @@ type AttachNetworkInterfaceRequest struct {
 	//
 	// i-5p67acfmxazb4p****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the elastic network interfaces (ENIs).
+	// The ID of the elastic network interfaces (ENIs), which identifies the network interface controller (NIC).
 	//
 	// This parameter is required.
 	//

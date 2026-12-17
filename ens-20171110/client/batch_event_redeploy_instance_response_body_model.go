@@ -16,7 +16,7 @@ type iBatchEventRedeployInstanceResponseBody interface {
 }
 
 type BatchEventRedeployInstanceResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -72,19 +72,19 @@ type BatchEventRedeployInstanceResponseBodyResults struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The system event ID.
+	// The ID of the system event.
 	//
 	// example:
 	//
 	// e-d71ff150945b9c02eb6ebc0016328468
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The operation message. When code is 200, the message is successful.
+	// The operation message. If Code is 200, the message is successful.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The resource ID.
+	// The ID of the resource.
 	//
 	// example:
 	//

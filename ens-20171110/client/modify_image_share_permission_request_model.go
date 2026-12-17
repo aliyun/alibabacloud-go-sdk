@@ -22,7 +22,7 @@ type ModifyImageSharePermissionRequest struct {
 	//
 	// example:
 	//
-	// 1122334455**
+	// 112233445566
 	AddAccounts *string `json:"AddAccounts,omitempty" xml:"AddAccounts,omitempty"`
 	// The ID of the image. You can specify only one image ID. Custom images and public images are supported.
 	//
@@ -30,13 +30,13 @@ type ModifyImageSharePermissionRequest struct {
 	//
 	// example:
 	//
-	// m-5s7qotzavwbrnzaqh4unm****
+	// m-5s7qotzavwbrnzaqh4unm7lt7
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
 	// The ID of the Alibaba Cloud account from which you want to unshare the image. You can specify only one Alibaba Cloud account ID.
 	//
 	// example:
 	//
-	// 113355**
+	// 11335577
 	RemoveAccounts *string `json:"RemoveAccounts,omitempty" xml:"RemoveAccounts,omitempty"`
 }
 

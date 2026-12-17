@@ -86,19 +86,19 @@ type DescribeSDGsResponseBodySDGs struct {
 	//
 	// standard
 	CreationDiskType *string `json:"CreationDiskType,omitempty" xml:"CreationDiskType,omitempty"`
-	// The instance ID of the instance used to create the SDG.
+	// The instance ID used to create the SDG.
 	//
 	// example:
 	//
 	// aic-5x20dyeos****
 	CreationInstanceId *string `json:"CreationInstanceId,omitempty" xml:"CreationInstanceId,omitempty"`
-	// The edge zone ID where the SDG was created.
+	// The ID of the edge zone where the SDG was created.
 	//
 	// example:
 	//
 	// cn-hangzhou-26
 	CreationRegionId *string `json:"CreationRegionId,omitempty" xml:"CreationRegionId,omitempty"`
-	// The time when the SDG was first created.
+	// The time when the SDG was first created. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type DescribeSDGsResponseBodySDGs struct {
 	//
 	// Test SDG
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the source SDG used for incremental creation. This is the **FromSDGId*	- parameter passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+	// The ID of the source SDG for incremental creation, which is the **FromSDGId*	- passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type DescribeSDGsResponseBodySDGs struct {
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the SDG was last updated.
+	// The last update time of the SDG. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -324,7 +324,7 @@ func (s *DescribeSDGsResponseBodySDGs) Validate() error {
 }
 
 type DescribeSDGsResponseBodySDGsAvaliableRegionIds struct {
-	// The creation time of the SDG in the edge zone.
+	// The time when the SDG was created in the edge zone. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -409,7 +409,7 @@ func (s *DescribeSDGsResponseBodySDGsAvaliableRegionIds) Validate() error {
 }
 
 type DescribeSDGsResponseBodySDGsDeployedInstanceIds struct {
-	// The time when the SDG was deployed on the instance.
+	// The time when the SDG was deployed on the instance. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
@@ -417,9 +417,9 @@ type DescribeSDGsResponseBodySDGsDeployedInstanceIds struct {
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	// The SDG deployment type. Valid values:
 	//
-	// - common: standard deployment
+	// - common: Common deployment.
 	//
-	// - overlay: read/write splitting deployment
+	// - overlay: Read/write splitting deployment.
 	//
 	// example:
 	//

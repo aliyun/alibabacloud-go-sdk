@@ -28,19 +28,19 @@ type DescribeFileSystemsRequest struct {
 	//
 	// cn-beijing-cmcc
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The NAS file system ID.
+	// The ID of the NAS file system.
 	//
 	// example:
 	//
 	// c50f8*****
 	FileSystemId *string `json:"FileSystemId,omitempty" xml:"FileSystemId,omitempty"`
-	// The NAS file system name.
+	// The name of the NAS file system.
 	//
 	// example:
 	//
 	// FileSystem1
 	FileSystemName *string `json:"FileSystemName,omitempty" xml:"FileSystemName,omitempty"`
-	// The page number. Starting value: **1**. Default value: **1**.
+	// The page number. The starting value is **1**. Default value: **1**.
 	//
 	// example:
 	//

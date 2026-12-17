@@ -49,30 +49,35 @@ func (s *BatchEventRebootInstanceRequest) Validate() error {
 }
 
 type BatchEventRebootInstanceRequestEventInfos struct {
-	// The system event ID.
+	// The ID of the system event.
 	//
 	// example:
 	//
 	// e-4452cec5a8f8eb9b2879a054207687d6
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The O&M task type. Valid values:
+	// The type of the O&M task. Valid values:
 	//
-	// - immediate: immediate execution.
+	// - immediate: Executes the task immediately.
 	//
-	// - scheduled: scheduled execution.
+	// - scheduled: Executes the task on a schedule.
 	//
 	// example:
 	//
 	// immediate
 	OpsType *string `json:"OpsType,omitempty" xml:"OpsType,omitempty"`
-	// The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+	// The scheduled execution time, which is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated.
 	//
 	// example:
 	//
 	// 1742452232000
-	PlanTime    *int64  `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
+	PlanTime *int64 `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
+	// The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. If both this parameter and PlanTime are specified, PlanUtcTime takes precedence.
+	//
+	// example:
+	//
+	// 2026-03-20T15:42:09Z
 	PlanUtcTime *string `json:"PlanUtcTime,omitempty" xml:"PlanUtcTime,omitempty"`
-	// The resource ID.
+	// The ID of the resource.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type DescribeSDGResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for the current query.
+	// The number of entries per page in the current query.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *DescribeSDGResponseBody) Validate() error {
 }
 
 type DescribeSDGResponseBodySDGs struct {
-	// The list of edge zones where SDG snapshots exist.
+	// The list of edge zones where the SDG has snapshots.
 	AvaliableRegionIds []*DescribeSDGResponseBodySDGsAvaliableRegionIds `json:"AvaliableRegionIds,omitempty" xml:"AvaliableRegionIds,omitempty" type:"Repeated"`
 	// The billing cycle of the shared disk.
 	//
@@ -125,19 +125,19 @@ type DescribeSDGResponseBodySDGs struct {
 	//
 	// Day
 	BillingCycle *string `json:"BillingCycle,omitempty" xml:"BillingCycle,omitempty"`
-	// The billing type.
+	// The billing method.
 	//
 	// example:
 	//
 	// Open
 	BillingType *string `json:"BillingType,omitempty" xml:"BillingType,omitempty"`
-	// The disk type of the source disk used to create the SDG.
+	// The disk type of the base disk used to create the SDG.
 	//
 	// example:
 	//
 	// standard
 	CreationDiskType *string `json:"CreationDiskType,omitempty" xml:"CreationDiskType,omitempty"`
-	// The instance ID of the instance from which the SDG was created.
+	// The instance ID used to create the SDG.
 	//
 	// example:
 	//
@@ -149,7 +149,7 @@ type DescribeSDGResponseBodySDGs struct {
 	//
 	// cn-hangzhou-26
 	CreationRegionId *string `json:"CreationRegionId,omitempty" xml:"CreationRegionId,omitempty"`
-	// The time when the SDG was first created.
+	// The time when the SDG was first created. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -161,7 +161,7 @@ type DescribeSDGResponseBodySDGs struct {
 	//
 	// Test SDG
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the source SDG for incremental creation. This is the FromSDGId parameter specified when you called [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
+	// The ID of the source SDG for incremental creation, which is the **FromSDGId*	- passed when calling [CreateSDG](https://help.aliyun.com/document_detail/608128.html).
 	//
 	// example:
 	//
@@ -189,9 +189,9 @@ type DescribeSDGResponseBodySDGs struct {
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
 	// The creation status of the SDG. Valid values:
 	//
-	// - **sdg_making**: Being created.
+	// - **sdg_making**: Creating.
 	//
-	// - **sdg_saving**: Being saved.
+	// - **sdg_saving**: Saving.
 	//
 	// - **failed**: Creation failed.
 	//
@@ -201,7 +201,7 @@ type DescribeSDGResponseBodySDGs struct {
 	//
 	// success
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the SDG was last updated.
+	// The time when the SDG was last updated. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -375,7 +375,7 @@ func (s *DescribeSDGResponseBodySDGs) Validate() error {
 }
 
 type DescribeSDGResponseBodySDGsAvaliableRegionIds struct {
-	// The creation time of the SDG in the edge zone.
+	// The time when the SDG was created in the edge zone. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -395,11 +395,11 @@ type DescribeSDGResponseBodySDGsAvaliableRegionIds struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The status of the SDG in the edge zone. Valid values:
 	//
-	// - **sdg_making**: Being created.
+	// - **sdg_making**: Creating.
 	//
-	// - **sdg_saving**: Being saved.
+	// - **sdg_saving**: Saving.
 	//
-	// - **sdg_copying**: Being synchronized across edge zones.
+	// - **sdg_copying**: Synchronizing across edge zones.
 	//
 	// - **failed**: Creation failed.
 	//
@@ -460,13 +460,13 @@ func (s *DescribeSDGResponseBodySDGsAvaliableRegionIds) Validate() error {
 }
 
 type DescribeSDGResponseBodySDGsPreloadInfos struct {
-	// The creation time. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The creation time. The time follows the ISO 8601 standard and is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.
 	//
 	// example:
 	//
 	// 2023-02-16T06:18:40Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The disk type of the redundant shared disks.
+	// The disk type of the redundant shared disk.
 	//
 	// example:
 	//
@@ -478,7 +478,7 @@ type DescribeSDGResponseBodySDGsPreloadInfos struct {
 	//
 	// test-20000
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The number of redundant copies for fast shared mounting response.
+	// The number of redundant copies for fast response to shared disk mounting.
 	//
 	// example:
 	//
@@ -490,7 +490,7 @@ type DescribeSDGResponseBodySDGsPreloadInfos struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The most recent status update time.
+	// The time of the latest status update. Format: yyyy-MM-ddTHH:mmZ (UTC).
 	//
 	// example:
 	//

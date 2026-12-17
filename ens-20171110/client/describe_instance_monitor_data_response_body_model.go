@@ -25,7 +25,7 @@ type DescribeInstanceMonitorDataResponseBody struct {
 	// 0
 	Code        *int32                                              `json:"Code,omitempty" xml:"Code,omitempty"`
 	MonitorData *DescribeInstanceMonitorDataResponseBodyMonitorData `json:"MonitorData,omitempty" xml:"MonitorData,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

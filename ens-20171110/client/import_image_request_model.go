@@ -38,11 +38,11 @@ type iImportImageRequest interface {
 }
 
 type ImportImageRequest struct {
-	// The system architecture. Valid values:</br>
+	// The system architecture. Valid values:<br>
 	//
 	// - x86_64
 	//
-	// Currently, only x86_64 is supported.
+	// Only x86_64 is supported.
 	//
 	// This parameter is required.
 	//
@@ -50,7 +50,7 @@ type ImportImageRequest struct {
 	//
 	// x86_64
 	Architecture *string `json:"Architecture,omitempty" xml:"Architecture,omitempty"`
-	// The image type. Valid values:
+	// `Image type`
 	//
 	// ens_vm: ENS virtual machine image (default).
 	//
@@ -62,11 +62,17 @@ type ImportImageRequest struct {
 	ComputeType *string `json:"ComputeType,omitempty" xml:"ComputeType,omitempty"`
 	// The list of custom image information.
 	DiskDeviceMapping []*ImportImageRequestDiskDeviceMapping `json:"DiskDeviceMapping,omitempty" xml:"DiskDeviceMapping,omitempty" type:"Repeated"`
-	// The image format. Valid values:</br>
+	// The supported image formats. <notice>(QCOW2 is not supported)</notice> Valid values:
 	//
-	// qcow2.</br>
+	// - raw
 	//
-	// Currently, only qcow2 is supported.
+	// - vdi
+	//
+	// - vmdk
+	//
+	// - vhd
+	//
+	// - tar.gz
 	//
 	// This parameter is required.
 	//
@@ -74,21 +80,21 @@ type ImportImageRequest struct {
 	//
 	// qcow2
 	ImageFormat *string `json:"ImageFormat,omitempty" xml:"ImageFormat,omitempty"`
-	// The image name. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
+	// The image name. The name must be 2 to 128 characters in length and can contain letters, digits, half-width colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// ImageName
+	// Image name
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own Key).
+	// The image license type. Valid values: Aliyun (Alibaba Cloud license) and BYOL (Bring Your Own License).
 	//
 	// example:
 	//
 	// Aliyun
 	LicenseType *string `json:"LicenseType,omitempty" xml:"LicenseType,omitempty"`
-	// The OSS bucket that stores the image file.
+	// The OSS bucket where the image file is stored.
 	//
 	// example:
 	//
@@ -100,19 +106,19 @@ type ImportImageRequest struct {
 	//
 	// image-test
 	OSSObject *string `json:"OSSObject,omitempty" xml:"OSSObject,omitempty"`
-	// The region where the image resides. Currently, only cn-beijing is supported.
+	// The region where the image is located. Only cn-beijing is supported.
 	//
 	// example:
 	//
 	// cn-beijing
 	OSSRegion *string `json:"OSSRegion,omitempty" xml:"OSSRegion,omitempty"`
-	// The type of the operating system platform. Valid values:
+	// The operating system platform type. Valid values:
 	//
 	// - windows
 	//
 	// - linux
 	//
-	// Currently, only linux is supported.
+	// Only linux is supported.
 	//
 	// This parameter is required.
 	//
@@ -128,17 +134,17 @@ type ImportImageRequest struct {
 	OSVersion *string `json:"OSVersion,omitempty" xml:"OSVersion,omitempty"`
 	// The operating system distribution. Valid values:
 	//
-	// 	- centos
+	// - centos
 	//
-	// 	- ubuntu
+	// - ubuntu
 	//
 	// example:
 	//
 	// centos
 	Platform *string `json:"Platform,omitempty" xml:"Platform,omitempty"`
-	// The region of the destination OSS bucket where the image is stored.</br>
+	// The destination OSS region where the image is to be stored.<br>
 	//
-	// > Currently, only cn-beijing and ap-southeast-1 are supported.
+	// > Only cn-beijing and ap-southeast-1 are supported.
 	//
 	// example:
 	//
@@ -285,19 +291,19 @@ func (s *ImportImageRequest) Validate() error {
 }
 
 type ImportImageRequestDiskDeviceMapping struct {
-	// The OSS bucket that stores the image.
+	// The OSS bucket where the image is stored.
 	//
 	// example:
 	//
 	// www-cn
 	OSSBucket *string `json:"OSSBucket,omitempty" xml:"OSSBucket,omitempty"`
-	// The file name (key) of the image file stored in the OSS bucket after the image is uploaded.
+	// The name (key) of the image file saved in the OSS bucket after the image is uploaded.
 	//
 	// example:
 	//
 	// image-bucket
 	OSSObject *string `json:"OSSObject,omitempty" xml:"OSSObject,omitempty"`
-	// The region where the image resides.
+	// The region where the image is located.
 	//
 	// example:
 	//

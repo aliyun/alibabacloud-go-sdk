@@ -30,7 +30,7 @@ type DescribeDeviceServiceRequest struct {
 	//
 	// a2bac6f4-75dc-455e-8389-2dc8e47526d3
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// Invalid parameter.
+	// This parameter is invalid.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type DescribeDeviceServiceRequest struct {
 	//
 	// 2661b1dd-3453-418d-8182-bb34f79e8d3c
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The ID of the ENS edge node.
+	// The Edge Node Service (ENS) edge node ID.
 	//
 	// example:
 	//

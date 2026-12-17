@@ -49,30 +49,35 @@ func (s *BatchEventRedeployInstanceRequest) Validate() error {
 }
 
 type BatchEventRedeployInstanceRequestEventInfos struct {
-	// The system event ID.
+	// The ID of the system event.
 	//
 	// example:
 	//
 	// e-d71ff150945b9c02eb6ebc0016328468
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The O&M task type. Valid values:
+	// The type of the O&M task. Valid values:
 	//
-	// - immediate: Immediate execution.
+	// - immediate: Executes the task immediately.
 	//
-	// - scheduled: Scheduled execution.
+	// - scheduled: Executes the task on a schedule.
 	//
 	// example:
 	//
 	// 1742452232000
 	OpsType *string `json:"OpsType,omitempty" xml:"OpsType,omitempty"`
-	// The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled.
+	// The scheduled execution time, which is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.
 	//
 	// example:
 	//
-	// immediate
-	PlanTime    *int64  `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
+	// 1796083200000
+	PlanTime *int64 `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
+	// The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.
+	//
+	// example:
+	//
+	// 2026-03-20T15:42:09Z
 	PlanUtcTime *string `json:"PlanUtcTime,omitempty" xml:"PlanUtcTime,omitempty"`
-	// The resource ID.
+	// The ID of the resource.
 	//
 	// example:
 	//

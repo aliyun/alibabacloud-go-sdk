@@ -22,7 +22,7 @@ type ModifyInstanceAttributeResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

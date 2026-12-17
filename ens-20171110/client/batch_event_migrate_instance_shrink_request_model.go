@@ -14,7 +14,7 @@ type iBatchEventMigrateInstanceShrinkRequest interface {
 }
 
 type BatchEventMigrateInstanceShrinkRequest struct {
-	// The list of events.
+	// The event list.
 	EventInfosShrink *string `json:"EventInfos,omitempty" xml:"EventInfos,omitempty"`
 }
 

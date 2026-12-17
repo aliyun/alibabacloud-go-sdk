@@ -18,7 +18,7 @@ type iDescribeServerLoadBalancerMonitorRequest interface {
 }
 
 type DescribeServerLoadBalancerMonitorRequest struct {
-	// The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.
+	// The end time. The maximum time interval between StartTime and EndTime cannot exceed 24 hours. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type DescribeServerLoadBalancerMonitorRequest struct {
 	//
 	// lb-5sc1s9zrui8lpb8u7cl4f****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The start time in the format of yyyy-MM-dd HH:mm:ss.
+	// The start time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// This parameter is required.
 	//

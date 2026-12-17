@@ -18,7 +18,7 @@ type iDescribeInstanceTypesResponseBody interface {
 }
 
 type DescribeInstanceTypesResponseBody struct {
-	// The business code. A value of 0 indicates success. An error code is returned upon failure.
+	// The business code. Returns 0 for a successful call and an error code for a failed call.
 	//
 	// example:
 	//
@@ -112,13 +112,21 @@ func (s *DescribeInstanceTypesResponseBodyInstanceTypes) Validate() error {
 }
 
 type DescribeInstanceTypesResponseBodyInstanceTypesInstanceType struct {
-	CpuCoreCount        *int32  `json:"CpuCoreCount,omitempty" xml:"CpuCoreCount,omitempty"`
-	InstanceBandwidthRx *int64  `json:"InstanceBandwidthRx,omitempty" xml:"InstanceBandwidthRx,omitempty"`
-	InstanceBandwidthTx *int64  `json:"InstanceBandwidthTx,omitempty" xml:"InstanceBandwidthTx,omitempty"`
-	InstanceType        *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	InstanceTypeId      *string `json:"InstanceTypeId,omitempty" xml:"InstanceTypeId,omitempty"`
-	InstanceTypeName    *string `json:"InstanceTypeName,omitempty" xml:"InstanceTypeName,omitempty"`
-	MemorySize          *int32  `json:"MemorySize,omitempty" xml:"MemorySize,omitempty"`
+	CpuCoreCount        *int32 `json:"CpuCoreCount,omitempty" xml:"CpuCoreCount,omitempty"`
+	InstanceBandwidthRx *int64 `json:"InstanceBandwidthRx,omitempty" xml:"InstanceBandwidthRx,omitempty"`
+	InstanceBandwidthTx *int64 `json:"InstanceBandwidthTx,omitempty" xml:"InstanceBandwidthTx,omitempty"`
+	// example:
+	//
+	// 30000
+	InstancePpsRx    *int64  `json:"InstancePpsRx,omitempty" xml:"InstancePpsRx,omitempty"`
+	InstanceType     *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
+	InstanceTypeId   *string `json:"InstanceTypeId,omitempty" xml:"InstanceTypeId,omitempty"`
+	InstanceTypeName *string `json:"InstanceTypeName,omitempty" xml:"InstanceTypeName,omitempty"`
+	MemorySize       *int32  `json:"MemorySize,omitempty" xml:"MemorySize,omitempty"`
+	// example:
+	//
+	// 4
+	QueueNumber *int64 `json:"QueueNumber,omitempty" xml:"QueueNumber,omitempty"`
 }
 
 func (s DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) String() string {
@@ -141,6 +149,10 @@ func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) GetInstance
 	return s.InstanceBandwidthTx
 }
 
+func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) GetInstancePpsRx() *int64 {
+	return s.InstancePpsRx
+}
+
 func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) GetInstanceType() *string {
 	return s.InstanceType
 }
@@ -157,6 +169,10 @@ func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) GetMemorySi
 	return s.MemorySize
 }
 
+func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) GetQueueNumber() *int64 {
+	return s.QueueNumber
+}
+
 func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) SetCpuCoreCount(v int32) *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType {
 	s.CpuCoreCount = &v
 	return s
@@ -169,6 +185,11 @@ func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) SetInstance
 
 func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) SetInstanceBandwidthTx(v int64) *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType {
 	s.InstanceBandwidthTx = &v
+	return s
+}
+
+func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) SetInstancePpsRx(v int64) *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType {
+	s.InstancePpsRx = &v
 	return s
 }
 
@@ -189,6 +210,11 @@ func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) SetInstance
 
 func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) SetMemorySize(v int32) *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType {
 	s.MemorySize = &v
+	return s
+}
+
+func (s *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType) SetQueueNumber(v int64) *DescribeInstanceTypesResponseBodyInstanceTypesInstanceType {
+	s.QueueNumber = &v
 	return s
 }
 

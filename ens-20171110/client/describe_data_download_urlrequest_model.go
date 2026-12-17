@@ -24,7 +24,7 @@ type iDescribeDataDownloadURLRequest interface {
 type DescribeDataDownloadURLRequest struct {
 	// The application ID.
 	//
-	// You can call ListApplications to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URL.
+	// You can call the ListApplications operation to obtain the AppId. The call chain is as follows: call CreateApplication to create an application, call PushApplicationData or DistApplicationData to upload data, and then call this operation to query the download URLs.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type DescribeDataDownloadURLRequest struct {
 	//
 	// mirror_file/pk-1642597182026-878199448832413.tar
 	DataName *string `json:"DataName,omitempty" xml:"DataName,omitempty"`
-	// The version number of the data.
+	// The data version number.
 	//
 	// This parameter is required.
 	//
@@ -48,17 +48,17 @@ type DescribeDataDownloadURLRequest struct {
 	//
 	// 7895
 	DataVersion *string `json:"DataVersion,omitempty" xml:"DataVersion,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//
 	// 600
 	ExpireTimeout *int64 `json:"ExpireTimeout,omitempty" xml:"ExpireTimeout,omitempty"`
-	// The filter condition for file servers. Multiple canary release strategies are supported. By default, all file servers are queried.
+	// The filter conditions for file servers. Multiple canary release policies are supported. By default, all file servers are queried.
 	//
 	// example:
 	//
-	// {\\"name\\": \\"ScheduleToRegionId\\",\\"parameters\\":{\\"operator\\": \\"In\\",\\"values\\": [\\"cn-shijiazhuang-telecom_unicom_cmcc\\"]}}
+	// {\"name\": \"ScheduleToRegionId\",\"parameters\":{\"operator\": \"In\",\"values\": [\"cn-shijiazhuang-telecom_unicom_cmcc\"]}}
 	ServerFilterStrategy *string `json:"ServerFilterStrategy,omitempty" xml:"ServerFilterStrategy,omitempty"`
 }
 

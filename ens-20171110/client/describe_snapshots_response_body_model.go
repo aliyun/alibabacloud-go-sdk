@@ -22,13 +22,13 @@ type iDescribeSnapshotsResponseBody interface {
 }
 
 type DescribeSnapshotsResponseBody struct {
-	// The page number of the current query.
+	// The number of the page to return.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query.
+	// The number of entries to return on each page for paging in a paged query.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type DescribeSnapshotsResponseBody struct {
 	//
 	// 9635ED2E-3103-1606-84D4-9F8E816B19F9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The collection of snapshot details.
+	// The snapshot details.
 	Snapshots []*DescribeSnapshotsResponseBodySnapshots `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
 	// The total number of snapshots.
 	//
@@ -117,13 +117,13 @@ func (s *DescribeSnapshotsResponseBody) Validate() error {
 }
 
 type DescribeSnapshotsResponseBodySnapshots struct {
-	// The creation time. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format. The time is displayed in UTC.
+	// The time when the snapshot was created. The time is displayed in UTC and follows the [ISO8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddTHH:mm:ss format.
 	//
 	// example:
 	//
 	// 2020-08-20 14:52:28
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The description.
+	// The description of the snapshot.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// cn-beijing-15
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The disk capacity. Unit: MiB.
+	// The size of the cloud disk. Unit: MiB.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// s-bp67acfmxazb4p****
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// The display name of the snapshot. This field is returned if a display name was specified when the snapshot was created.
+	// The display name of the snapshot. This parameter is returned only if a display name was specified when the snapshot was created.
 	//
 	// example:
 	//
@@ -159,15 +159,15 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// manual
 	SnapshotType *string `json:"SnapshotType,omitempty" xml:"SnapshotType,omitempty"`
-	// The disk type. Valid values:
+	// The cloud disk type. Valid values:
 	//
-	// - cloud_efficiency: ultra cloud disk.
+	// - cloud_efficiency: ultra disk
 	//
-	// - cloud_ssd: all-flash cloud disk.
+	// - cloud_ssd: all-flash cloud disk
 	//
-	// - local_hdd: local HDD.
+	// - local_hdd: local HDD
 	//
-	// - local_ssd: local SSD.
+	// - local_ssd: local SSD
 	//
 	// example:
 	//
@@ -179,11 +179,11 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	//
 	// d-bp67acfmxazb4ph****
 	SourceDiskId *string `json:"SourceDiskId,omitempty" xml:"SourceDiskId,omitempty"`
-	// The disk property. Valid values:
+	// The type of the cloud disk. Valid values:
 	//
-	// - 1: system cloud disk.
+	// - 1: system cloud disk
 	//
-	// - 2: data cloud disk.
+	// - 2: data cloud disk
 	//
 	// example:
 	//
@@ -203,13 +203,13 @@ type DescribeSnapshotsResponseBodySnapshots struct {
 	SourceSnapshotId *string `json:"SourceSnapshotId,omitempty" xml:"SourceSnapshotId,omitempty"`
 	// The snapshot status. Valid values:
 	//
-	// - creating: The snapshot is being created.
+	// - creating: creating
 	//
-	// - available: The snapshot is available.
+	// - available: available
 	//
-	// - deleting: The snapshot is being deleted.
+	// - deleting: deleting
 	//
-	// - error: An error occurred.
+	// - error: error
 	//
 	// example:
 	//

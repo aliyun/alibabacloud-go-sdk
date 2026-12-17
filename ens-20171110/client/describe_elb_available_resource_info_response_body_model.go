@@ -18,7 +18,7 @@ type iDescribeElbAvailableResourceInfoResponseBody interface {
 type DescribeElbAvailableResourceInfoResponseBody struct {
 	// The collection of resource information.
 	ElbAvailableResourceInfo []*DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo `json:"ElbAvailableResourceInfo,omitempty" xml:"ElbAvailableResourceInfo,omitempty" type:"Repeated"`
-	// The common parameter. The ID of each request is unique and active for troubleshooting and locating issues.
+	// The ID of the request. This is a common parameter. Each request has a unique ID that can be used for troubleshooting and issue tracking.
 	//
 	// example:
 	//
@@ -66,6 +66,7 @@ func (s *DescribeElbAvailableResourceInfoResponseBody) Validate() error {
 }
 
 type DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo struct {
+	// The product capabilities of the edge zone.
 	Ability []*string `json:"Ability,omitempty" xml:"Ability,omitempty" type:"Repeated"`
 	// The area.
 	//
@@ -73,7 +74,7 @@ type DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo struct
 	//
 	// SouthEast
 	Area *string `json:"Area,omitempty" xml:"Area,omitempty"`
-	// The Quantity available for purchase.
+	// The purchasable quantity.
 	//
 	// example:
 	//
@@ -85,7 +86,7 @@ type DescribeElbAvailableResourceInfoResponseBodyElbAvailableResourceInfo struct
 	//
 	// cn-guangdong-10
 	EnName *string `json:"EnName,omitempty" xml:"EnName,omitempty"`
-	// The edge zone ID.
+	// The ID of the Edge Node Service (ENS) edge zone.
 	//
 	// example:
 	//

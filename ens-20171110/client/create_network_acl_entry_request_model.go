@@ -42,7 +42,7 @@ type CreateNetworkAclEntryRequest struct {
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
 	// The description of the network ACL.
 	//
-	// The description must be 1 to 256 characters in length and cannot start with http\\:// or https\\://.
+	// The description must be 1 to 256 characters in length and cannot start with http\:// or https\://.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type CreateNetworkAclEntryRequest struct {
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
 	// The name of the rule.
 	//
-	// The name must be 1 to 128 characters in length and cannot start with http\\:// or https\\://.
+	// The name must be 1 to 128 characters in length and cannot start with http\:// or https\://.
 	//
 	// example:
 	//

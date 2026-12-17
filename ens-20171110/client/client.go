@@ -141,13 +141,13 @@ func (client *Client) AccosicateNetworkAcl(request *AccosicateNetworkAclRequest)
 
 // Summary:
 //
-// Adds backend servers.
+// Adds one or more backend servers.
 //
 // Description:
 //
 // - API call rate limit: 100 calls per second.
 //
-// - Per-user call rate limit: 10 calls per second.
+// - Rate limit per user: 10 calls per second.
 //
 // @param tmpReq - AddBackendServersRequest
 //
@@ -201,13 +201,13 @@ func (client *Client) AddBackendServersWithOptions(tmpReq *AddBackendServersRequ
 
 // Summary:
 //
-// Adds backend servers.
+// Adds one or more backend servers.
 //
 // Description:
 //
 // - API call rate limit: 100 calls per second.
 //
-// - Per-user call rate limit: 10 calls per second.
+// - Rate limit per user: 10 calls per second.
 //
 // @param request - AddBackendServersRequest
 //
@@ -1129,21 +1129,21 @@ func (client *Client) AttachKeyPair(request *AttachKeyPairRequest) (_result *Att
 
 // Summary:
 //
-// Attaches elastic network interfaces (ENIs) to an ENS instance.
+// Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.
 //
 // Description:
 //
-// Note the following when you call this operation:
+// When you invoke this operation, note the following:
 //
-// - The elastic network interfaces (ENIs) must be in the Available state.
+// - The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.
 //
-// - Each ENI can be attached to only one instance in the same zone and VPC at a time.
+// - Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.
 //
 // - The instance must be in the Stopped state.
 //
-// - You can attach up to 10 elastic network interfaces (ENIs) to an instance.
+// - Up to 10 elastic network interfaces (ENIs) can be attached to an instance.
 //
-// - This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.
+// - This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
 //
 // @param request - AttachNetworkInterfaceRequest
 //
@@ -1191,21 +1191,21 @@ func (client *Client) AttachNetworkInterfaceWithOptions(request *AttachNetworkIn
 
 // Summary:
 //
-// Attaches elastic network interfaces (ENIs) to an ENS instance.
+// Invokes AttachNetworkInterface to attach elastic network interfaces (ENIs), which act as a network interface controller (NIC), to an ENS instance.
 //
 // Description:
 //
-// Note the following when you call this operation:
+// When you invoke this operation, note the following:
 //
-// - The elastic network interfaces (ENIs) must be in the Available state.
+// - The elastic network interfaces (ENIs), which function as a network interface controller (NIC), must be in the Available state.
 //
-// - Each ENI can be attached to only one instance in the same zone and VPC at a time.
+// - Each of the elastic network interfaces (ENIs) can be attached to only one instance in the same zone and VPC at a time.
 //
 // - The instance must be in the Stopped state.
 //
-// - You can attach up to 10 elastic network interfaces (ENIs) to an instance.
+// - Up to 10 elastic network interfaces (ENIs) can be attached to an instance.
 //
-// - This operation is asynchronous. After the call succeeds, you can query the ENI status to check the operation result.
+// - This operation is asynchronous. After you successfully invoke the operation, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
 //
 // @param request - AttachNetworkInterfaceRequest
 //
@@ -1403,13 +1403,13 @@ func (client *Client) AuthorizeSecurityGroupEgress(request *AuthorizeSecurityGro
 
 // Summary:
 //
-// Batch migrates instances under a specified event. Supports immediate or scheduled execution.
+// Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).
+// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
 //
 // @param tmpReq - BatchEventMigrateInstanceRequest
 //
@@ -1459,13 +1459,13 @@ func (client *Client) BatchEventMigrateInstanceWithOptions(tmpReq *BatchEventMig
 
 // Summary:
 //
-// Batch migrates instances under a specified event. Supports immediate or scheduled execution.
+// Migrates instances associated with a specified event in batches, and supports immediate or scheduled execution.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying infrastructure upgrade).
+// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
 //
 // @param request - BatchEventMigrateInstanceRequest
 //
@@ -1483,7 +1483,7 @@ func (client *Client) BatchEventMigrateInstance(request *BatchEventMigrateInstan
 
 // Summary:
 //
-// Batch restarts specified resources immediately or at a scheduled time.
+// Restarts events for specified resources immediately or on a schedule in batches.
 //
 // Description:
 //
@@ -1537,7 +1537,7 @@ func (client *Client) BatchEventRebootInstanceWithOptions(tmpReq *BatchEventRebo
 
 // Summary:
 //
-// Batch restarts specified resources immediately or at a scheduled time.
+// Restarts events for specified resources immediately or on a schedule in batches.
 //
 // Description:
 //
@@ -1559,7 +1559,7 @@ func (client *Client) BatchEventRebootInstance(request *BatchEventRebootInstance
 
 // Summary:
 //
-// Batch redeploys specified resources immediately or at a scheduled time.
+// Redeploys the specified resources immediately or on a schedule in batches.
 //
 // Description:
 //
@@ -1613,7 +1613,7 @@ func (client *Client) BatchEventRedeployInstanceWithOptions(tmpReq *BatchEventRe
 
 // Summary:
 //
-// Batch redeploys specified resources immediately or at a scheduled time.
+// Redeploys the specified resources immediately or on a schedule in batches.
 //
 // Description:
 //
@@ -5203,6 +5203,18 @@ func (client *Client) CreateStorageGateway(request *CreateStorageGatewayRequest)
 //
 // Creates a storage volume.
 //
+// Description:
+//
+// ## 前提条件
+//
+// 1. 先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。
+//
+// 2. 通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。
+//
+// 3. 通过 DescribeNetworks 获取网络。
+//
+// 4. 存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。
+//
 // @param request - CreateStorageVolumeRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5282,6 +5294,18 @@ func (client *Client) CreateStorageVolumeWithOptions(request *CreateStorageVolum
 // Summary:
 //
 // Creates a storage volume.
+//
+// Description:
+//
+// ## 前提条件
+//
+// 1. 先调用 CreateStorageGateway 创建存储网关，并轮询 DescribeStorageGateway 等待网关状态变为 available。
+//
+// 2. 通过 DescribeDisks 获取 Portable=true 且 Status=Available 的云盘，作为 StorageId。
+//
+// 3. 通过 DescribeNetworks 获取网络。
+//
+// 4. 存储网关、云盘与网络必须属于同一个 EnsRegionId；可用节点可通过 DescribeStorageGatewayAvailableResourceInfo 查询。
 //
 // @param request - CreateStorageVolumeRequest
 //
@@ -7137,7 +7161,7 @@ func (client *Client) DeleteNetworkInterfaces(request *DeleteNetworkInterfacesRe
 
 // Summary:
 //
-// Deletes a network peer connection.
+// Releases a network peering connection.
 //
 // @param request - DeleteNetworkPeerConnectionRequest
 //
@@ -7181,7 +7205,7 @@ func (client *Client) DeleteNetworkPeerConnectionWithOptions(request *DeleteNetw
 
 // Summary:
 //
-// Deletes a network peer connection.
+// Releases a network peering connection.
 //
 // @param request - DeleteNetworkPeerConnectionRequest
 //
@@ -8109,7 +8133,7 @@ func (client *Client) DescribeAICImages(request *DescribeAICImagesRequest) (_res
 
 // Summary:
 //
-// Retrieves information about ARM servers and AIC instances.
+// Queries the information about ARM servers and AIC instances.
 //
 // @param tmpReq - DescribeARMServerInstancesRequest
 //
@@ -8175,7 +8199,7 @@ func (client *Client) DescribeARMServerInstancesWithOptions(tmpReq *DescribeARMS
 
 // Summary:
 //
-// Retrieves information about ARM servers and AIC instances.
+// Queries the information about ARM servers and AIC instances.
 //
 // @param request - DescribeARMServerInstancesRequest
 //
@@ -8741,7 +8765,7 @@ func (client *Client) DescribeCluster(request *DescribeClusterRequest) (_result 
 
 // Summary:
 //
-// Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.
+// Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.
 //
 // @param request - DescribeClusterAttachScriptsRequest
 //
@@ -8793,7 +8817,7 @@ func (client *Client) DescribeClusterAttachScriptsWithOptions(request *DescribeC
 
 // Summary:
 //
-// Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing ENS instances to an ECK cluster as worker nodes, or re-add node instances to a node pool after removing worker nodes, ECK supports manually adding existing nodes to a node pool. You can call the DescribeClusterAttachScripts operation to retrieve the script for adding existing nodes.
+// Retrieves the script for adding existing nodes to a cluster node pool. If you need to add existing Edge Node Service (ENS) instances to an ECK cluster as worker nodes or re-add node instances to a node pool after removing worker nodes, you can call this operation to obtain the script for manually adding existing nodes to the node pool.
 //
 // @param request - DescribeClusterAttachScriptsRequest
 //
@@ -9325,7 +9349,7 @@ func (client *Client) DescribeCreatePrePaidInstanceResult(request *DescribeCreat
 
 // Summary:
 //
-// Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.
+// Queries the distribution status of data files on application edge resource instances.
 //
 // @param tmpReq - DescribeDataDistResultRequest
 //
@@ -9407,7 +9431,7 @@ func (client *Client) DescribeDataDistResultWithOptions(tmpReq *DescribeDataDist
 
 // Summary:
 //
-// Retrieves the distribution status of data files across edge resource instances of an application by calling DescribeDataDistResult.
+// Queries the distribution status of data files on application edge resource instances.
 //
 // @param request - DescribeDataDistResultRequest
 //
@@ -9425,7 +9449,7 @@ func (client *Client) DescribeDataDistResult(request *DescribeDataDistResultRequ
 
 // Summary:
 //
-// Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.
+// Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.
 //
 // @param request - DescribeDataDownloadURLRequest
 //
@@ -9465,7 +9489,7 @@ func (client *Client) DescribeDataDownloadURLWithOptions(request *DescribeDataDo
 
 // Summary:
 //
-// Retrieves the download URL of application data from file servers and returns the list of file servers to which the data has been successfully pre-pushed.
+// Retrieves the download URLs of application data on file servers and returns the list of file servers to which the data is successfully pre-pushed.
 //
 // @param request - DescribeDataDownloadURLRequest
 //
@@ -9487,7 +9511,7 @@ func (client *Client) DescribeDataDownloadURL(request *DescribeDataDownloadURLRe
 //
 // Description:
 //
-// Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.
+// Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.
 //
 // @param request - DescribeDataPushResultRequest
 //
@@ -9563,7 +9587,7 @@ func (client *Client) DescribeDataPushResultWithOptions(request *DescribeDataPus
 //
 // Description:
 //
-// Queries the pre-push results of application data. Before calling this operation, make sure that your account has activated the Edge Node Service (ENS) edge application hosting service.
+// Queries the pre-push results of application data. Before you call this operation, make sure that the Edge Node Service (ENS) edge application hosting service is activated for your account.
 //
 // @param request - DescribeDataPushResultRequest
 //
@@ -9581,7 +9605,7 @@ func (client *Client) DescribeDataPushResult(request *DescribeDataPushResultRequ
 
 // Summary:
 //
-// Queries the list of basic property information such as instances and virtual device network status under an edge application.
+// Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.
 //
 // @param request - DescribeDeviceServiceRequest
 //
@@ -9621,7 +9645,7 @@ func (client *Client) DescribeDeviceServiceWithOptions(request *DescribeDeviceSe
 
 // Summary:
 //
-// Queries the list of basic property information such as instances and virtual device network status under an edge application.
+// Queries a list of basic attributes for an edge application, including instances and virtual device network statuses.
 //
 // @param request - DescribeDeviceServiceRequest
 //
@@ -9815,7 +9839,7 @@ func (client *Client) DescribeDisks(request *DescribeDisksRequest) (_result *Des
 
 // Summary:
 //
-// Queries the specifications of available resources for creating an instance.
+// Queries the specifications of available resources for purchase when creating an instance.
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
@@ -9844,7 +9868,7 @@ func (client *Client) DescribeElbAvailableResourceInfoWithOptions(runtime *dara.
 
 // Summary:
 //
-// Queries the specifications of available resources for creating an instance.
+// Queries the specifications of available resources for purchase when creating an instance.
 //
 // @return DescribeElbAvailableResourceInfoResponse
 func (client *Client) DescribeElbAvailableResourceInfo() (_result *DescribeElbAvailableResourceInfoResponse, _err error) {
@@ -11495,7 +11519,7 @@ func (client *Client) DescribeExportImageStatus(request *DescribeExportImageStat
 
 // Summary:
 //
-// Invokes DescribeFileSystems to query NAS file system info.
+// Invokes DescribeFileSystems to query the system info of NAS file systems.
 //
 // @param request - DescribeFileSystemsRequest
 //
@@ -11535,7 +11559,7 @@ func (client *Client) DescribeFileSystemsWithOptions(request *DescribeFileSystem
 
 // Summary:
 //
-// Invokes DescribeFileSystems to query NAS file system info.
+// Invokes DescribeFileSystems to query the system info of NAS file systems.
 //
 // @param request - DescribeFileSystemsRequest
 //
@@ -11767,7 +11791,7 @@ func (client *Client) DescribeHaVips(request *DescribeHaVipsRequest) (_result *D
 //
 // Description:
 //
-// - EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.
+// - You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.
 //
 // @param tmpReq - DescribeHistoryEventsRequest
 //
@@ -11853,7 +11877,7 @@ func (client *Client) DescribeHistoryEventsWithOptions(tmpReq *DescribeHistoryEv
 //
 // Description:
 //
-// - EventTypes must specify at least one event type for the query. Multiple event types can be queried at the same time.
+// - You must specify at least one event type in EventTypes. Multiple event types can be queried simultaneously.
 //
 // @param request - DescribeHistoryEventsRequest
 //
@@ -12007,7 +12031,7 @@ func (client *Client) DescribeImageSharePermission(request *DescribeImageSharePe
 
 // Summary:
 //
-// Queries available images.
+// Queries the image resources that you can use.
 //
 // @param request - DescribeImagesRequest
 //
@@ -12075,7 +12099,7 @@ func (client *Client) DescribeImagesWithOptions(request *DescribeImagesRequest, 
 
 // Summary:
 //
-// Queries available images.
+// Queries the image resources that you can use.
 //
 // @param request - DescribeImagesRequest
 //
@@ -12163,7 +12187,7 @@ func (client *Client) DescribeInstanceAutoRenewAttribute(request *DescribeInstan
 //
 // Description:
 //
-// - Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.
+// - Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.
 //
 // @param request - DescribeInstanceBandwidthDetailRequest
 //
@@ -12207,7 +12231,7 @@ func (client *Client) DescribeInstanceBandwidthDetailWithOptions(request *Descri
 //
 // Description:
 //
-// - Request parameters act as filters. Filters are evaluated by using the logical AND operator. If a parameter is empty, the corresponding filter does not take effect. However, if InstanceIds is set to an empty JSON array, the filter is considered valid and an empty result is returned.
+// - Request parameters act as filters and are combined with the logical AND operator. If a parameter is empty, the filter does not take effect. However, if the InstanceIds parameter is an empty JSON array, the filter is considered valid and an empty result is returned.
 //
 // @param request - DescribeInstanceBandwidthDetailRequest
 //
@@ -12490,7 +12514,7 @@ func (client *Client) DescribeInstanceSpec() (_result *DescribeInstanceSpecRespo
 
 // Summary:
 //
-// Queries the list of instance types by calling DescribeInstanceTypes.
+// Queries the list of instance types.
 //
 // @param request - DescribeInstanceTypesRequest
 //
@@ -12534,7 +12558,7 @@ func (client *Client) DescribeInstanceTypesWithOptions(request *DescribeInstance
 
 // Summary:
 //
-// Queries the list of instance types by calling DescribeInstanceTypes.
+// Queries the list of instance types.
 //
 // @param request - DescribeInstanceTypesRequest
 //
@@ -13098,13 +13122,13 @@ func (client *Client) DescribeLoadBalancerHTTPSListenerAttribute(request *Descri
 
 // Summary:
 //
-// Queries Layer 4 listener-level monitoring data for a load balancer.
+// Queries Layer 4 listener monitoring data for a load balancer.
 //
 // Description:
 //
-// - API call rate: 100 calls per second.
+// - API call rate limit: 100 calls per second.
 //
-// - Call rate per user: 10 calls per second.
+// - Call rate limit per user: 10 calls per second.
 //
 // @param request - DescribeLoadBalancerListenMonitorRequest
 //
@@ -13144,13 +13168,13 @@ func (client *Client) DescribeLoadBalancerListenMonitorWithOptions(request *Desc
 
 // Summary:
 //
-// Queries Layer 4 listener-level monitoring data for a load balancer.
+// Queries Layer 4 listener monitoring data for a load balancer.
 //
 // Description:
 //
-// - API call rate: 100 calls per second.
+// - API call rate limit: 100 calls per second.
 //
-// - Call rate per user: 10 calls per second.
+// - Call rate limit per user: 10 calls per second.
 //
 // @param request - DescribeLoadBalancerListenMonitorRequest
 //
@@ -14105,7 +14129,7 @@ func (client *Client) DescribeNetworkInterfaces(request *DescribeNetworkInterfac
 
 // Summary:
 //
-// Call `DescribeNetworkPeerConnections` to query network peer connections.
+// Queries network peer connections.
 //
 // @param request - DescribeNetworkPeerConnectionsRequest
 //
@@ -14169,7 +14193,7 @@ func (client *Client) DescribeNetworkPeerConnectionsWithOptions(request *Describ
 
 // Summary:
 //
-// Call `DescribeNetworkPeerConnections` to query network peer connections.
+// Queries network peer connections.
 //
 // @param request - DescribeNetworkPeerConnectionsRequest
 //
@@ -14678,7 +14702,7 @@ func (client *Client) DescribeResourceTimeline(request *DescribeResourceTimeline
 
 // Summary:
 //
-// Queries basic SDG information, including node preload information.
+// Queries the basic information of SDGs, including edge zone preload information.
 //
 // @param tmpReq - DescribeSDGRequest
 //
@@ -14740,7 +14764,7 @@ func (client *Client) DescribeSDGWithOptions(tmpReq *DescribeSDGRequest, runtime
 
 // Summary:
 //
-// Queries basic SDG information, including node preload information.
+// Queries the basic information of SDGs, including edge zone preload information.
 //
 // @param request - DescribeSDGRequest
 //
@@ -14940,7 +14964,7 @@ func (client *Client) DescribeSDGSharedDisks(request *DescribeSDGSharedDisksRequ
 
 // Summary:
 //
-// Queries information about created shared data groups (SDGs).
+// Queries the details of created shared data groups.
 //
 // @param tmpReq - DescribeSDGsRequest
 //
@@ -14998,7 +15022,7 @@ func (client *Client) DescribeSDGsWithOptions(tmpReq *DescribeSDGsRequest, runti
 
 // Summary:
 //
-// Queries information about created shared data groups (SDGs).
+// Queries the details of created shared data groups.
 //
 // @param request - DescribeSDGsRequest
 //
@@ -15390,9 +15414,9 @@ func (client *Client) DescribeServcieSchedule(request *DescribeServcieScheduleRe
 //
 // Description:
 //
-// - API call rate: 100 calls per second.
+// - API call rate limit: 100 calls per second.
 //
-// - Per-user call rate: 10 calls per second.
+// - Call rate limit per user: 10 calls per second.
 //
 // @param request - DescribeServerLoadBalancerListenMonitorRequest
 //
@@ -15436,9 +15460,9 @@ func (client *Client) DescribeServerLoadBalancerListenMonitorWithOptions(request
 //
 // Description:
 //
-// - API call rate: 100 calls per second.
+// - API call rate limit: 100 calls per second.
 //
-// - Per-user call rate: 10 calls per second.
+// - Call rate limit per user: 10 calls per second.
 //
 // @param request - DescribeServerLoadBalancerListenMonitorRequest
 //
@@ -15456,13 +15480,13 @@ func (client *Client) DescribeServerLoadBalancerListenMonitor(request *DescribeS
 
 // Summary:
 //
-// Queries request monitoring data of an ESLB instance.
+// Queries the request monitoring data of an ESLB instance.
 //
 // Description:
 //
-// - API call frequency: 100 calls per second.
+// - API call rate: 100 calls per second.
 //
-// - Per-user call frequency: 10 calls per second.
+// - Call rate per user: 10 calls per second.
 //
 // @param request - DescribeServerLoadBalancerMonitorRequest
 //
@@ -15502,13 +15526,13 @@ func (client *Client) DescribeServerLoadBalancerMonitorWithOptions(request *Desc
 
 // Summary:
 //
-// Queries request monitoring data of an ESLB instance.
+// Queries the request monitoring data of an ESLB instance.
 //
 // Description:
 //
-// - API call frequency: 100 calls per second.
+// - API call rate: 100 calls per second.
 //
-// - Per-user call frequency: 10 calls per second.
+// - Call rate per user: 10 calls per second.
 //
 // @param request - DescribeServerLoadBalancerMonitorRequest
 //
@@ -15634,7 +15658,7 @@ func (client *Client) DescribeSharedDiskRecords(request *DescribeSharedDiskRecor
 
 // Summary:
 //
-// Queries snapshot information by calling DescribeSnapshots.
+// Queries snapshot information.
 //
 // @param request - DescribeSnapshotsRequest
 //
@@ -15706,7 +15730,7 @@ func (client *Client) DescribeSnapshotsWithOptions(request *DescribeSnapshotsReq
 
 // Summary:
 //
-// Queries snapshot information by calling DescribeSnapshots.
+// Queries snapshot information.
 //
 // @param request - DescribeSnapshotsRequest
 //
@@ -16388,21 +16412,21 @@ func (client *Client) DetachInstanceSDG(request *DetachInstanceSDGRequest) (_res
 
 // Summary:
 //
-// Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.
+// Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.
 //
 // Description:
 //
-// ## Usage notes
+// ## Request description
 //
-// This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.
+// This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.
 //
-// - You can detach a key pair from a maximum of 30 instances in a single request.
+// - You can detach the key pair from up to 30 instances in a single request.
 //
-// - The operation returns an error if you specify the `KeyPairName` parameter and any of the specified instances are not associated with that key pair name.
+// - If the key pair name of an instance does not match the specified KeyPairName, an error is returned.
 //
-// - You must specify either the `KeyPairName` or `KeyPairId` parameter.
+// - You must specify at least one of KeyPairName and KeyPairId.
 //
-// - We recommend using the `KeyPairId` parameter. The `KeyPairName` parameter will be deprecated in a future release.
+// - Pass KeyPairId when you call this operation. KeyPairName will be deprecated.
 //
 // @param tmpReq - DetachKeyPairRequest
 //
@@ -16460,21 +16484,21 @@ func (client *Client) DetachKeyPairWithOptions(tmpReq *DetachKeyPairRequest, run
 
 // Summary:
 //
-// Detaches a key pair from up to 30 instances in a single request. You can specify the key pair by its key pair name or key pair ID.
+// Detaches a specified key pair from up to 30 instances in a batch. You can specify the key pair by name or ID.
 //
 // Description:
 //
-// ## Usage notes
+// ## Request description
 //
-// This operation detaches a key pair from multiple instances in a batch. The target instances must be in a stopped state.
+// This batch API operation detaches a key pair from instances. You can only perform this operation on stopped instances.
 //
-// - You can detach a key pair from a maximum of 30 instances in a single request.
+// - You can detach the key pair from up to 30 instances in a single request.
 //
-// - The operation returns an error if you specify the `KeyPairName` parameter and any of the specified instances are not associated with that key pair name.
+// - If the key pair name of an instance does not match the specified KeyPairName, an error is returned.
 //
-// - You must specify either the `KeyPairName` or `KeyPairId` parameter.
+// - You must specify at least one of KeyPairName and KeyPairId.
 //
-// - We recommend using the `KeyPairId` parameter. The `KeyPairName` parameter will be deprecated in a future release.
+// - Pass KeyPairId when you call this operation. KeyPairName will be deprecated.
 //
 // @param request - DetachKeyPairRequest
 //
@@ -16492,19 +16516,19 @@ func (client *Client) DetachKeyPair(request *DetachKeyPairRequest) (_result *Det
 
 // Summary:
 //
-// Detach an elastic network interface (ENI) from an instance.
+// Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.
 //
 // Description:
 //
-// Before you call this operation, take note of the following items:
+// When you invoke this operation, take note of the following items:
 //
-// - You cannot detach a primary ENI from an instance.
+// - You cannot uninstall the primary network interface controller (NIC) from an instance.
 //
-// - The ENI must be in the InUse state.
+// - The elastic network interfaces (ENIs) must be in the InUse state.
 //
-// - The instances are in the Stopped state.
+// - The instance must be in the Stopped state.
 //
-// - This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.
+// - This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
 //
 // @param request - DetachNetworkInterfaceRequest
 //
@@ -16548,19 +16572,19 @@ func (client *Client) DetachNetworkInterfaceWithOptions(request *DetachNetworkIn
 
 // Summary:
 //
-// Detach an elastic network interface (ENI) from an instance.
+// Invokes DetachNetworkInterface to uninstall one of the elastic network interfaces (ENIs), which serves as a network interface controller (NIC), from an instance.
 //
 // Description:
 //
-// Before you call this operation, take note of the following items:
+// When you invoke this operation, take note of the following items:
 //
-// - You cannot detach a primary ENI from an instance.
+// - You cannot uninstall the primary network interface controller (NIC) from an instance.
 //
-// - The ENI must be in the InUse state.
+// - The elastic network interfaces (ENIs) must be in the InUse state.
 //
-// - The instances are in the Stopped state.
+// - The instance must be in the Stopped state.
 //
-// - This operation is an asynchronous operation. After this operation is called to detach an ENI, you can check the state of the ENI to determine whether the ENI is detached.
+// - This operation is asynchronous. After you invoke it successfully, you can query the status of the elastic network interfaces (ENIs) to check the operation result.
 //
 // @param request - DetachNetworkInterfaceRequest
 //
@@ -16648,11 +16672,11 @@ func (client *Client) DistApplicationData(request *DistApplicationDataRequest) (
 
 // Summary:
 //
-// Migrates an instance across nodes after an O&M event occurs.
+// Migrates an instance across nodes after an O&M event occurs on the instance.
 //
 // Description:
 //
-// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).
+// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
 //
 // @param request - EventMigrateInstanceRequest
 //
@@ -16720,11 +16744,11 @@ func (client *Client) EventMigrateInstanceWithOptions(request *EventMigrateInsta
 
 // Summary:
 //
-// Migrates an instance across nodes after an O&M event occurs.
+// Migrates an instance across nodes after an O&M event occurs on the instance.
 //
 // Description:
 //
-// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required for underlying upgrades).
+// - This O&M operation currently supports only the following event type: Instance:SystemUpgrade.Migrate (migration required due to underlying upgrades).
 //
 // @param request - EventMigrateInstanceRequest
 //
@@ -17514,6 +17538,14 @@ func (client *Client) GetOssUsageData(request *GetOssUsageDataRequest) (_result 
 //
 // Imports image information.
 //
+// Description:
+//
+// ## Before you begin
+//
+// Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+//
+// For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.
+//
 // @param tmpReq - ImportImageRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -17611,6 +17643,14 @@ func (client *Client) ImportImageWithOptions(tmpReq *ImportImageRequest, runtime
 // Summary:
 //
 // Imports image information.
+//
+// Description:
+//
+// ## Before you begin
+//
+// Before you call this operation, you must grant ENS the permissions to read OSS image files. Create a RAM role whose trusted entity is ens.aliyuncs.com, and attach the AliyunOSSReadOnlyAccess system policy or another OSS read-only policy to the role. Then, store the OSS image files in a bucket that the role can read.
+//
+// For the specific role name and authorization page, refer to the instructions for importing an image in the ENS console. If the authorization is not completed, the operation fails because the OSS files cannot be read.
 //
 // @param request - ImportImageRequest
 //
@@ -18336,7 +18376,7 @@ func (client *Client) ListAddons() (_result *ListAddonsResponse, _err error) {
 
 // Summary:
 //
-// Queries the created applications.
+// Lists the created applications.
 //
 // @param request - ListApplicationsRequest
 //
@@ -18408,7 +18448,7 @@ func (client *Client) ListApplicationsWithOptions(request *ListApplicationsReque
 
 // Summary:
 //
-// Queries the created applications.
+// Lists the created applications.
 //
 // @param request - ListApplicationsRequest
 //
@@ -18558,7 +18598,7 @@ func (client *Client) ListClusterAddonInstances(request *ListClusterAddonInstanc
 
 // Summary:
 //
-// Queries the information about all objects in a bucket.
+// Queries the information of all objects in a bucket.
 //
 // @param request - ListObjectsRequest
 //
@@ -18626,7 +18666,7 @@ func (client *Client) ListObjectsWithOptions(request *ListObjectsRequest, runtim
 
 // Summary:
 //
-// Queries the information about all objects in a bucket.
+// Queries the information of all objects in a bucket.
 //
 // @param request - ListObjectsRequest
 //
@@ -19687,11 +19727,11 @@ func (client *Client) ModifyImageSharePermission(request *ModifyImageSharePermis
 //
 // Description:
 //
-// - You cannot reset the password of an instance when the instance status is Starting.
+// - You cannot reset the instance password when the instance status is Starting.
 //
-// - You cannot modify the password of an instance when the instance status is Running.
+// - You cannot modify the instance password when the instance status is Running.
 //
-// - After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.
+// - After you reset the password, the instance automatically starts and the new password takes effect.
 //
 // @param request - ModifyInstanceAttributeRequest
 //
@@ -19759,11 +19799,11 @@ func (client *Client) ModifyInstanceAttributeWithOptions(request *ModifyInstance
 //
 // Description:
 //
-// - You cannot reset the password of an instance when the instance status is Starting.
+// - You cannot reset the instance password when the instance status is Starting.
 //
-// - You cannot modify the password of an instance when the instance status is Running.
+// - You cannot modify the instance password when the instance status is Running.
 //
-// - After you reset the password, you must restart the instance in the console or invoke the RebootInstance operation for the changes to take effect. Restarting the instance from within the operating system does not take effect.
+// - After you reset the password, the instance automatically starts and the new password takes effect.
 //
 // @param request - ModifyInstanceAttributeRequest
 //
@@ -23321,7 +23361,7 @@ func (client *Client) RevokeSecurityGroupEgress(request *RevokeSecurityGroupEgre
 
 // Summary:
 //
-// Rolls back the container version of edge resources under an application to a historical version.
+// Rolls back the container version of edge resources for an application to a historical version.
 //
 // @param request - RollbackApplicationRequest
 //
@@ -23377,7 +23417,7 @@ func (client *Client) RollbackApplicationWithOptions(request *RollbackApplicatio
 
 // Summary:
 //
-// Rolls back the container version of edge resources under an application to a historical version.
+// Rolls back the container version of edge resources for an application to a historical version.
 //
 // @param request - RollbackApplicationRequest
 //
@@ -26113,7 +26153,7 @@ func (client *Client) UntagResources(request *UntagResourcesRequest) (_result *U
 //
 // - Rate limit per user: 10 calls per second.
 //
-// - Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
+// - Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
 //
 // @param request - UpdateClusterCertificateRequest
 //
@@ -26163,7 +26203,7 @@ func (client *Client) UpdateClusterCertificateWithOptions(request *UpdateCluster
 //
 // - Rate limit per user: 10 calls per second.
 //
-// - Updating the cluster certificate is an asynchronous operation. After you call the API operation, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
+// - Updating a cluster certificate is an asynchronous operation. After the API call returns, wait 5 to 10 minutes for the cluster certificate to be updated and the control components to restart. During this process, you can call the DescribeClustersV1 operation to query the update status of the cluster certificate. After the cluster certificate is updated, you can call the DescribeClusterUserKubeconfig operation to obtain the cluster certificate.
 //
 // @param request - UpdateClusterCertificateRequest
 //
@@ -26325,7 +26365,7 @@ func (client *Client) UpgradeAICInstanceImage(request *UpgradeAICInstanceImageRe
 
 // Summary:
 //
-// Updates the container in an asynchronous manner. You can configure multiple canary release policies.
+// Upgrades the container version of an application asynchronously and supports multiple canary release strategies.
 //
 // @param request - UpgradeApplicationRequest
 //
@@ -26377,7 +26417,7 @@ func (client *Client) UpgradeApplicationWithOptions(request *UpgradeApplicationR
 
 // Summary:
 //
-// Updates the container in an asynchronous manner. You can configure multiple canary release policies.
+// Upgrades the container version of an application asynchronously and supports multiple canary release strategies.
 //
 // @param request - UpgradeApplicationRequest
 //

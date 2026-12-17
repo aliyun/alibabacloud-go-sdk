@@ -92,7 +92,7 @@ type CreateLoadBalancerHTTPSListenerRequest struct {
 	//
 	// example:
 	//
-	// 0
+	// 443
 	ForwardPort *int32 `json:"ForwardPort,omitempty" xml:"ForwardPort,omitempty"`
 	// Indicates whether the health check feature is enabled. Valid values:
 	//

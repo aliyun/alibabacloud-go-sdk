@@ -14,7 +14,7 @@ type iBatchEventMigrateInstanceRequest interface {
 }
 
 type BatchEventMigrateInstanceRequest struct {
-	// The list of events.
+	// The event list.
 	EventInfos []*BatchEventMigrateInstanceRequestEventInfos `json:"EventInfos,omitempty" xml:"EventInfos,omitempty" type:"Repeated"`
 }
 
@@ -53,15 +53,15 @@ type BatchEventMigrateInstanceRequestEventInfos struct {
 	//
 	// - abandon: Does not migrate data. This is the default value.
 	//
-	// - force_transfer: Performs forcible migration of EPS resource data.
+	// - force_transfer: Performs forcible migration of EPS resource.
 	//
-	// - try_transfer: Migrates data on a best-effort basis.
+	// - try_transfer: Attempts to migrate data.
 	//
 	// example:
 	//
 	// abandon
 	DataPolicy *string `json:"DataPolicy,omitempty" xml:"DataPolicy,omitempty"`
-	// The event ID, in the format of e-*.
+	// The event ID.
 	//
 	// This parameter is required.
 	//
@@ -71,9 +71,9 @@ type BatchEventMigrateInstanceRequestEventInfos struct {
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
 	// The O&M task type. Valid values:
 	//
-	// - immediate: immediate execution.
+	// - immediate: Executes the task immediately.
 	//
-	// - scheduled: scheduled execution.
+	// - scheduled: Executes the task at a scheduled time.
 	//
 	// This parameter is required.
 	//
@@ -81,26 +81,25 @@ type BatchEventMigrateInstanceRequestEventInfos struct {
 	//
 	// immediate
 	OpsType *string `json:"OpsType,omitempty" xml:"OpsType,omitempty"`
-	// The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.
-	//
-	// The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.
-	//
-	// Note: Password specification is not supported for scheduled execution.
+	// The instance password. This parameter is optional. If you do not specify this parameter, a random password is used. The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits. Note: You cannot specify a password for scheduled execution.
 	//
 	// example:
 	//
 	// AAaa1234
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The scheduled execution time. The value is a timestamp in milliseconds.
-	//
-	// This parameter is required when OpsType is set to scheduled.
+	// The scheduled execution time. The value is a timestamp in milliseconds. This parameter is required when OpsType is set to scheduled. This parameter is deprecated. Use PlanUtcTime instead.
 	//
 	// example:
 	//
 	// 1742452232000
-	PlanTime    *int64  `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
+	PlanTime *int64 `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
+	// The scheduled execution time in UTC. The format is YYYY-MM-DDThh:mm:ssZ. This parameter is required when OpsType is set to scheduled. If both PlanUtcTime and PlanTime are specified, PlanUtcTime takes precedence.
+	//
+	// example:
+	//
+	// 2026-03-20T15:42:09Z
 	PlanUtcTime *string `json:"PlanUtcTime,omitempty" xml:"PlanUtcTime,omitempty"`
-	// The resource ID, in the format of i-*.
+	// The resource ID.
 	//
 	// This parameter is required.
 	//

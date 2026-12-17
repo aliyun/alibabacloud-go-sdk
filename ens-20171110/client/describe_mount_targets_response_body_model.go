@@ -24,6 +24,8 @@ type iDescribeMountTargetsResponseBody interface {
 type DescribeMountTargetsResponseBody struct {
 	// The collection of mount targets.
 	MountTargets []*DescribeMountTargetsResponseBodyMountTargets `json:"MountTargets,omitempty" xml:"MountTargets,omitempty" type:"Repeated"`
+	// The page number.
+	//
 	// example:
 	//
 	// 1

@@ -38,7 +38,7 @@ type iDescribeEnsEipAddressesRequest interface {
 }
 
 type DescribeEnsEipAddressesRequest struct {
-	// The ID of the EIP instance. You can specify up to 50 EIP instance IDs. Separate multiple instance IDs with commas (,).
+	// The instance IDs of the EIP instances to query. You can specify up to 50 EIP instance IDs, separated by commas (,).
 	//
 	// example:
 	//
@@ -52,7 +52,7 @@ type DescribeEnsEipAddressesRequest struct {
 	AssociatedInstanceId *string `json:"AssociatedInstanceId,omitempty" xml:"AssociatedInstanceId,omitempty"`
 	// The type of the cloud service instance to attach. Valid values:
 	//
-	// - **EnsInstance**: ENS instance in a VPC.
+	// - **EnsInstance**: VPC-connected ENS instance.
 	//
 	// - **SlbInstance**: load balancing instance.
 	//
@@ -60,7 +60,7 @@ type DescribeEnsEipAddressesRequest struct {
 	//
 	// SlbInstance
 	AssociatedInstanceType *string `json:"AssociatedInstanceType,omitempty" xml:"AssociatedInstanceType,omitempty"`
-	// The IP address of the EIP. You can specify up to 50 IP addresses. Separate multiple IP addresses with commas (,).
+	// The IP addresses of the EIPs to query. You can specify up to 50 IP addresses, separated by commas (,).
 	//
 	// example:
 	//
@@ -78,13 +78,13 @@ type DescribeEnsEipAddressesRequest struct {
 	//
 	// cn-chengdu-telecom
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The array of ENS edge zone IDs. The array must contain 1 to 100 IDs.
+	// The array of ENS edge zone IDs. Array length: 1 to 100.
 	EnsRegionIds []*string `json:"EnsRegionIds,omitempty" xml:"EnsRegionIds,omitempty" type:"Repeated"`
 	// Specifies whether to enable ICMP echo reply. Valid values:
 	//
-	// - **true**: ICMP echo reply is enabled. This is the default value.
+	// - **true*	- (default): Enabled.
 	//
-	// - **false**: ICMP echo reply is disabled.
+	// - **false**: Disabled.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type DescribeEnsEipAddressesRequest struct {
 	IcmpReplyEnabled *bool `json:"IcmpReplyEnabled,omitempty" xml:"IcmpReplyEnabled,omitempty"`
 	// The lock reason. Valid values:
 	//
-	// - **financial**: The EIP is locked due to an overdue payment.
+	// - financial: The instance is locked due to overdue payments.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type DescribeEnsEipAddressesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paging query. Maximum value: 100. Default value: 10.
+	// The number of entries per page for paging in a paged query. Maximum value: 100. Default value: 10.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type DescribeEnsEipAddressesRequest struct {
 	Standby *string `json:"Standby,omitempty" xml:"Standby,omitempty"`
 	// The status of the EIP. Valid values:
 	//
-	// - **Associating**: The EIP is being associated.
+	// - **Associating**: Being associated.
 	//
-	// - **Unassociating**: The EIP is being disassociated.
+	// - **Unassociating**: Being disassociated.
 	//
-	// - **InUse**: The EIP is allocated.
+	// - **InUse**: Allocated.
 	//
-	// - **Available**: The EIP is available.
+	// - **Available**: Available.
 	//
 	// example:
 	//

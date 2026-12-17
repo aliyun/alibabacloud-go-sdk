@@ -24,13 +24,13 @@ type iDescribeNetworkPeerConnectionsRequest interface {
 }
 
 type DescribeNetworkPeerConnectionsRequest struct {
-	// The ID of the ENS node.
+	// The ENS edge zone ID.
 	//
 	// example:
 	//
 	// cn-xian-unicom
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The ID of the network peer connection.
+	// The instance ID of the network peer connection.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type DescribeNetworkPeerConnectionsRequest struct {
 	//
 	// test0
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The IDs of the networks involved in the connection. The query does not distinguish between the requester and accepter.
+	// Filters the results by the network IDs of both ends, without distinguishing between the initiator and acceptor.
 	NetworkIds []*string `json:"NetworkIds,omitempty" xml:"NetworkIds,omitempty" type:"Repeated"`
-	// The page number for the returned results. Default: **1**.
+	// The page number. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Default: **10**. Valid values: **10*	- to **100**.
+	// The number of entries per page in the paging Settings for a paged query. Default value: 10. Valid values: **10*	- to **100**.
 	//
 	// example:
 	//

@@ -44,7 +44,7 @@ type CreateKeyPairResponseBody struct {
 	//
 	// example:
 	//
-	// -----BEGIN RSA PRIVATE KEY-----\\nMIIEogIBAAKCAQE****
+	// -----BEGIN RSA PRIVATE KEY-----\nMIIEogIBAAKCAQE****
 	PrivateKeyBody *string `json:"PrivateKeyBody,omitempty" xml:"PrivateKeyBody,omitempty"`
 	// The ID of the request.
 	//

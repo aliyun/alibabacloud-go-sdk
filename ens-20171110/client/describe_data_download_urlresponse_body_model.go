@@ -26,9 +26,9 @@ type DescribeDataDownloadURLResponseBody struct {
 	//
 	// 0
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The list of download URLs for data files.
+	// The list of download URLs for the data file.
 	Data *DescribeDataDownloadURLResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message. A value of success indicates that the request was successful.
+	// The response message. The value is success if the request is successful.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *DescribeDataDownloadURLResponseBody) Validate() error {
 }
 
 type DescribeDataDownloadURLResponseBodyData struct {
-	// The expiration time of the download URL in UTC.
+	// The expiration time of the download URL, in UTC.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type DescribeDataDownloadURLResponseBodyData struct {
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
 	// The list of file servers.
 	ServerList []*DescribeDataDownloadURLResponseBodyDataServerList `json:"ServerList,omitempty" xml:"ServerList,omitempty" type:"Repeated"`
-	// The download URL of the file.
+	// The download URL path of the file.
 	//
 	// example:
 	//
@@ -167,7 +167,7 @@ type DescribeDataDownloadURLResponseBodyDataServerList struct {
 	//
 	// 1.1.1.1:8080
 	Host *string `json:"Host,omitempty" xml:"Host,omitempty"`
-	// The ID of the ENS edge node.
+	// The ID of the Edge Node Service (ENS) edge zone.
 	//
 	// example:
 	//

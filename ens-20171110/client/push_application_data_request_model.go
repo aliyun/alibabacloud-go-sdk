@@ -30,19 +30,19 @@ type PushApplicationDataRequest struct {
 	//
 	// e76f8985-7965-41fc-925b-9648bb6bf650
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The list of data files to be pre-pushed, in the string format of a JSON array.
+	// The list of data files to be pre-pushed, formatted as a JSON array string.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [{\\"name\\":\\"app01\\",       \\"version\\":\\"1.0\\",       \\"size\\":100,\\"archiveType\\":\\"tar.gz\\",       \\"md5\\":\\"\\",       \\"url\\":\\"http://xxxx\\",\\"timeout\\": 1000   },    {       \\"name\\":\\"app02\\",       \\"version\\":\\"1.1\\",       \\"size\\":10,\\"archiveType\\":\\"zip\\",       \\"md5\\":\\"xxxx\\",       \\"url\\":\\"http://xxxxxx\\",\\"timeout\\": 1000   }]
+	// [{\"name\":\"app01\",       \"version\":\"1.0\",       \"size\":100,\"archiveType\":\"tar.gz\",       \"md5\":\"\",       \"url\":\"http://xxxx\",\"timeout\": 1000   },    {       \"name\":\"app02\",       \"version\":\"1.1\",       \"size\":10,\"archiveType\":\"zip\",       \"md5\":\"xxxx\",       \"url\":\"http://xxxxxx\",\"timeout\": 1000   }]
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The canary pre-push policy in JSON string format. Multiple distribution policies are supported. By default, all data is pre-pushed.
+	// The canary push strategy, formatted as a JSON string. Multiple distribution strategies are supported. By default, a full push is performed.
 	//
 	// example:
 	//
-	// {\\"name\\": \\"ScheduleToRegionId\\",  \\"parameters\\":{      \\"operator\\": \\"In\\",       \\"values\\": [\\"cn-chegndu-telecom-4\\", \\"cn-shanghai-cmcc-4\\"]  }}
+	// {\"name\": \"ScheduleToRegionId\",  \"parameters\":{      \"operator\": \"In\",       \"values\": [\"cn-chegndu-telecom-4\", \"cn-shanghai-cmcc-4\"]  }}
 	PushStrategy *string `json:"PushStrategy,omitempty" xml:"PushStrategy,omitempty"`
 	// This parameter is invalid.
 	//

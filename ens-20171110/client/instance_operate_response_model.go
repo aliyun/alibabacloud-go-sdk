@@ -19,10 +19,22 @@ type iInstanceOperateResponse interface {
 
 type InstanceOperateResponse struct {
 	// code
+	//
+	// example:
+	//
+	// 0
 	Code *int64 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// instance id
+	//
+	// example:
+	//
+	// i-5p67acfmxazb4p****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// message
+	//
+	// example:
+	//
+	// Description of the instance operation result
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 }
 

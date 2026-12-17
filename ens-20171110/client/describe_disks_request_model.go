@@ -44,13 +44,13 @@ type iDescribeDisksRequest interface {
 type DescribeDisksRequest struct {
 	// The category of the cloud disk. Valid values:
 	//
-	// - cloud_efficiency: Ultra cloud disk.
+	// - cloud_efficiency: ultra disk
 	//
-	// - cloud_ssd: All-flash cloud disk.
+	// - cloud_ssd: standard SSD
 	//
-	// - local_hdd: Local HDD.
+	// - local_hdd: local HDD
 	//
-	// - local_ssd: Local SSD.
+	// - local_ssd: local SSD
 	//
 	// example:
 	//
@@ -58,15 +58,15 @@ type DescribeDisksRequest struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - prepay: Subscription.
+	// - prepay: subscription
 	//
-	// - postpay: Pay-as-you-go.
+	// - postpay: pay-as-you-go
 	//
 	// example:
 	//
 	// prepay
 	DiskChargeType *string `json:"DiskChargeType,omitempty" xml:"DiskChargeType,omitempty"`
-	// The cloud disk ID.
+	// The ID of the cloud disk.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type DescribeDisksRequest struct {
 	//
 	// example:
 	//
-	// [\\"d-wz99njena32z90ki****\\"]
+	// [\"d-wz99njena32z90ki****\"]
 	DiskIds *string `json:"DiskIds,omitempty" xml:"DiskIds,omitempty"`
 	// The name of the cloud disk.
 	//
@@ -86,11 +86,11 @@ type DescribeDisksRequest struct {
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
 	// The purchase method of the cloud disk. Valid values:
 	//
-	// - ServiceDisk: Created by Edge Node Service.
+	// - ServiceDisk: created by Edge Node Service
 	//
-	// - ResoureDisk: Purchased with an instance.
+	// - ResoureDisk: purchased with an instance
 	//
-	// - PostPayDisk: Purchased separately.
+	// - PostPayDisk: purchased separately
 	//
 	// example:
 	//
@@ -102,25 +102,25 @@ type DescribeDisksRequest struct {
 	//
 	// cn-kunming-telecom
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The list of edge zone IDs.
+	// The list of edge zones.
 	//
 	// example:
 	//
 	// ["cn-suzhou-telecom","cn-chengdu-telecom"]
 	EnsRegionIds *string `json:"EnsRegionIds,omitempty" xml:"EnsRegionIds,omitempty"`
-	// The ID of the instance to which the cloud disk is attached.
+	// The ID of the instance to which the cloud disk is mounted.
 	//
 	// example:
 	//
 	// i-5t77rb0yoz79m28ku60sx****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The sorting parameter. Format example: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
+	// The sorting parameter. Example format: {"EnsRegionId":"desc"}. By default, the results are sorted in descending order of edge zone ID.
 	//
 	// example:
 	//
 	// { "DiskNameSort":"desc","EnsRegionIdSort":"asc" }
 	OrderByParams *string `json:"OrderByParams,omitempty" xml:"OrderByParams,omitempty"`
-	// The page number of the query list. The minimum value is **1**.
+	// The page number of the query list. Pages start from **1**.
 	//
 	// Default value: **1**.
 	//
@@ -128,7 +128,7 @@ type DescribeDisksRequest struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: **50**.
+	// The number of entries per page in a paged query. Maximum value: **50**.
 	//
 	// Default value: **10**.
 	//
@@ -136,7 +136,7 @@ type DescribeDisksRequest struct {
 	//
 	// 10
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The snapshot ID.
+	// The ID of the snapshot.
 	//
 	// example:
 	//
@@ -144,23 +144,23 @@ type DescribeDisksRequest struct {
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
 	// The status of the cloud disk. Valid values:
 	//
-	// - In-use: In use.
+	// - In-use: in use
 	//
-	// - Available: Unattached.
+	// - Available: available for mounting
 	//
-	// - Attaching: Attaching.
+	// - Attaching: being mounted
 	//
-	// - Detaching: Detaching.
+	// - Detaching: being unmounted
 	//
-	// - Creating: Creating.
+	// - Creating: being created
 	//
-	// - ReIniting: Reinitializing.
+	// - ReIniting: being reset
 	//
-	// - Deleting: Releasing.
+	// - Deleting: being released
 	//
-	// - Deleted: Released.
+	// - Deleted: released
 	//
-	// - Expiring: Expiring.
+	// - Expiring: expiring
 	//
 	// example:
 	//
@@ -168,9 +168,9 @@ type DescribeDisksRequest struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The type of the cloud disk. Valid values:
 	//
-	// - system: System cloud disk.
+	// - system: system cloud disk
 	//
-	// - data: Data cloud disk.
+	// - data: data cloud disk
 	//
 	// example:
 	//

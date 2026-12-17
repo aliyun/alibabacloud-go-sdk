@@ -24,6 +24,11 @@ type iModifyInstanceAttributeRequest interface {
 }
 
 type ModifyInstanceAttributeRequest struct {
+	// Specifies whether to enable release protection for the instance. Valid values:
+	//
+	// - true: Enables release protection for the instance.
+	//
+	// - false: Disables release protection for the instance.
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
 	// The hostname of the ECS instance. The hostname must be 2 to 64 characters in length. You can use periods (.) to separate the hostname into multiple segments. Each segment can contain letters, digits, and hyphens (-). Consecutive periods (.) or hyphens (-) are not allowed. The hostname cannot start or end with a period (.) or a hyphen (-).
 	//
@@ -31,7 +36,7 @@ type ModifyInstanceAttributeRequest struct {
 	//
 	// testHostName
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
-	// The ID of the instance to modify. Only a single instance ID is supported.
+	// The ID of the instance. You can specify only one instance ID.
 	//
 	// This parameter is required.
 	//
@@ -53,9 +58,9 @@ type ModifyInstanceAttributeRequest struct {
 	//
 	// yourPassword
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The instance user data. The user data must be encoded in Base64.
+	// The instance user data, which must be Base64-encoded.
 	//
-	// Before encoding, the raw data cannot exceed 16 KB in size. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the information before you encode it in Base64, and then decrypt the information in the same way within the instance.
+	// The size of the raw data cannot exceed 16 KB before encoding. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode the encrypted data in Base64, and then perform decryption in the same way within the instance.
 	//
 	// example:
 	//

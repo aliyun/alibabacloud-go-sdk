@@ -24,7 +24,7 @@ type PrepareUploadRequest struct {
 	//
 	// test
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The client\\"s IP address. Use this parameter when the client\\"s IP address differs from the IP address used to call the API. For example, a server obtains authorization and then sends it to a client.
+	// The client\"s IP address. Use this parameter when the client\"s IP address differs from the IP address used to call the API. For example, a server obtains authorization and then sends it to a client.
 	//
 	// example:
 	//

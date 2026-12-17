@@ -16,7 +16,7 @@ type iCreateApplicationRequest interface {
 }
 
 type CreateApplicationRequest struct {
-	// The edge application template in JSON format. It contains the following information:
+	// The edge application template. It is a JSON-formatted string that includes:
 	//
 	// - Basic information such as the application name.
 	//
@@ -24,13 +24,13 @@ type CreateApplicationRequest struct {
 	//
 	// - Business configurations.
 	//
-	// - Resource requirements.
+	// - Required resource amounts.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// {\\"appMetaData\\":{        \\"appName\\":\\"nginx\\",        \\"clusterName\\":\\"poc\\",        \\"appType\\":\\"Common\\",        \\"description\\":\\" test service\\"    },    \\"resourceAttribute\\":{        \\"resourceType\\":\\"\\",        \\"instanceSpec\\":\\"ens.sn1.tiny\\",        \\"systemDiskSize\\":20,        \\"dataDiskSize\\":0,        \\"bandwithOut\\":10,        \\"areaLevel\\":\\"National\\",        \\"netSecurityStrategy\\":null,        \\"initConfig\\":null    },    \\"resourceSelector\\":[        {            \\"count\\":1        }    ],    \\"workload\\":[        {            \\"podCount\\":1,            \\"serviceConfig\\":null,            \\"name\\":\\"nginx\\",            \\"podSpec\\":{                \\"containers\\":[                    {                        \\"name\\":\\"android\\",                        \\"image\\":\\"edge-registry.alicdn.com/test/nginx\\"                    }                ]            },            \\"count\\":1        }    ]}
+	// {\"appMetaData\":{        \"appName\":\"nginx\",        \"clusterName\":\"poc\",        \"appType\":\"Common\",        \"description\":\" test service\"    },    \"resourceAttribute\":{        \"resourceType\":\"\",        \"instanceSpec\":\"ens.sn1.tiny\",        \"systemDiskSize\":20,        \"dataDiskSize\":0,        \"bandwithOut\":10,        \"areaLevel\":\"National\",        \"netSecurityStrategy\":null,        \"initConfig\":null    },    \"resourceSelector\":[        {            \"count\":1        }    ],    \"workload\":[        {            \"podCount\":1,            \"serviceConfig\":null,            \"name\":\"nginx\",            \"podSpec\":{                \"containers\":[                    {                        \"name\":\"android\",                        \"image\":\"edge-registry.alicdn.com/test/nginx\"                    }                ]            },            \"count\":1        }    ]}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The timeout period for asynchronous processing. Unit: seconds. Default value: 1800.
 	//

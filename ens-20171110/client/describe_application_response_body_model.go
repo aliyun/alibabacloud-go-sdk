@@ -16,7 +16,7 @@ type iDescribeApplicationResponseBody interface {
 }
 
 type DescribeApplicationResponseBody struct {
-	// The returned application information.
+	// The application information.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type DescribeApplicationResponseBody struct {
 	//
 	//         "Phase":"RUNNING",
 	//
-	//         "StatusDescrip":"{\\"status\\":\\"UPDATE_SUCCESS\\",\\"step\\":\\"DONE\\",\\"descrip\\":\\"delVersion success\\",\\"start_time\\":\\"2021-08-18 14:46:45\\"}",
+	//         "StatusDescrip":"{\"status\":\"UPDATE_SUCCESS\",\"step\":\"DONE\",\"descrip\":\"delVersion success\",\"start_time\":\"2021-08-18 14:46:45\"}",
 	//
 	//         "UpdateTime":"2021-08-18 14:46:45"
 	//
@@ -430,7 +430,7 @@ type DescribeApplicationResponseBody struct {
 	//
 	// }
 	Application *string `json:"Application,omitempty" xml:"Application,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -30,9 +30,9 @@ type EventMigrateInstanceRequest struct {
   // 
   // - abandon: Does not migrate data. This is the default value.
   // 
-  // - force_transfer: forcible migration of EPS resource.
+  // - force_transfer: Performs forcible migration of EPS resource data.
   // 
-  // - try_transfer: Tries to migrate data.
+  // - try_transfer: Attempts to migrate data.
   // 
   // example:
   // 
@@ -48,9 +48,9 @@ type EventMigrateInstanceRequest struct {
   EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
   // The type of the O&M task. Valid values:
   // 
-  // - immediate: Immediate execution.
+  // - immediate: Executes the task immediately.
   // 
-  // - scheduled: Scheduled execution.
+  // - scheduled: Executes the task at a scheduled time.
   // 
   // This parameter is required.
   // 
@@ -58,11 +58,11 @@ type EventMigrateInstanceRequest struct {
   // 
   // immediate
   OpsType *string `json:"OpsType,omitempty" xml:"OpsType,omitempty"`
-  // The instance password. This parameter is optional. If you do not specify this parameter, a random password is used.
+  // The password of the instance. This parameter is optional. If you do not specify this parameter, a random password is used.
   // 
   // The password must be 8 to 30 characters in length and must contain uppercase letters, lowercase letters, and digits.
   // 
-  // Note: You cannot specify a password for scheduled execution.
+  // Note: You cannot specify a password when you schedule the execution time.
   // 
   // example:
   // 
@@ -75,6 +75,10 @@ type EventMigrateInstanceRequest struct {
   // 1742452232000
   PlanTime *int64 `json:"PlanTime,omitempty" xml:"PlanTime,omitempty"`
   // The scheduled UTC time.
+  // 
+  // example:
+  // 
+  // 2026-03-20T15:42:09Z
   PlanUtcTime *string `json:"PlanUtcTime,omitempty" xml:"PlanUtcTime,omitempty"`
   // The ID of the resource.
   // 

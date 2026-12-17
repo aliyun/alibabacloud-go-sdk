@@ -24,11 +24,11 @@ type iDescribeHistoryEventsRequest interface {
 }
 
 type DescribeHistoryEventsRequest struct {
-	// The list of event levels.
+	// The event levels.
 	EventLevels []*string `json:"EventLevels,omitempty" xml:"EventLevels,omitempty" type:"Repeated"`
-	// The list of event statuses.
+	// The event statuses.
 	EventStatus []*string `json:"EventStatus,omitempty" xml:"EventStatus,omitempty" type:"Repeated"`
-	// The list of event types.
+	// The event types.
 	//
 	// This parameter is required.
 	EventTypes []*string `json:"EventTypes,omitempty" xml:"EventTypes,omitempty" type:"Repeated"`
@@ -38,13 +38,13 @@ type DescribeHistoryEventsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query.
+	// The number of entries per page for paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of resource IDs.
+	// The resource IDs.
 	ResourceIds []*string `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty" type:"Repeated"`
 }
 

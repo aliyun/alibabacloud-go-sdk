@@ -18,15 +18,15 @@ type iCreateSecurityGroupRequest interface {
 }
 
 type CreateSecurityGroupRequest struct {
-	// The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter and cannot start with `http://` or `https://`.
+	// The description of the security group. The description must be 2 to 256 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// testDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The rules of the security group. Valid values of N: 0 to 200.
+	// The security group rules. Array length: 0 to 200.
 	Permissions []*CreateSecurityGroupRequestPermissions `json:"Permissions,omitempty" xml:"Permissions,omitempty" type:"Repeated"`
-	// The name of the security group. The name must be 2 to 128 characters in length, and can contain digits, colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`. By default, this parameter is empty.
+	// The name of the security group. The name must be 2 to 128 characters in length and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character and cannot start with http:// or https://. Default value: empty.
 	//
 	// example:
 	//
@@ -83,23 +83,23 @@ func (s *CreateSecurityGroupRequest) Validate() error {
 }
 
 type CreateSecurityGroupRequestPermissions struct {
-	// The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The description of the security group rule. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	//
 	// example:
 	//
 	// testDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The destination IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+	// The destination IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
 	//
 	// example:
 	//
 	// 0.0.0.0/0
 	DestCidrIp *string `json:"DestCidrIp,omitempty" xml:"DestCidrIp,omitempty"`
-	// The direction of the security group rule. Valid values:
+	// The authorization direction. Valid values:
 	//
-	// - egress: outbound
+	// - egress: outbound.
 	//
-	// - ingress: inbound
+	// - ingress: inbound.
 	//
 	// This parameter is required.
 	//
@@ -107,29 +107,39 @@ type CreateSecurityGroupRequestPermissions struct {
 	//
 	// ingress
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The transport layer protocol. Valid values:
+	// The protocol type. Valid values:
 	//
-	// - TCP
+	// - TCP: TCP.
 	//
-	// - UDP
+	// - UDP: UDP.
 	//
-	// - ICMP
+	// - ICMP: ICMP.
 	//
-	// - ALL
+	// - ALL: all protocols.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// TCP
-	IpProtocol       *string `json:"IpProtocol,omitempty" xml:"IpProtocol,omitempty"`
-	Ipv6DestCidrIp   *string `json:"Ipv6DestCidrIp,omitempty" xml:"Ipv6DestCidrIp,omitempty"`
+	IpProtocol *string `json:"IpProtocol,omitempty" xml:"IpProtocol,omitempty"`
+	// The destination IPv6 address or CIDR block.
+	//
+	// example:
+	//
+	// 2001:db8:1234:1a00::/56
+	Ipv6DestCidrIp *string `json:"Ipv6DestCidrIp,omitempty" xml:"Ipv6DestCidrIp,omitempty"`
+	// The source IPv6 address or CIDR block.
+	//
+	// example:
+	//
+	// 2001:db8:1234:1a00::/56
 	Ipv6SourceCidrIp *string `json:"Ipv6SourceCidrIp,omitempty" xml:"Ipv6SourceCidrIp,omitempty"`
-	// The policy of the security group rule. Valid values:
+	// The access permissions. Valid values:
 	//
-	// - Accept: allows access.
+	// - Accept: allow access.
 	//
-	// - Drop: denies access.
+	// - Drop: deny access.
 	//
 	// This parameter is required.
 	//
@@ -137,13 +147,13 @@ type CreateSecurityGroupRequestPermissions struct {
 	//
 	// Accept
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
-	// The range of the destination ports for the security group rule. Valid values:
+	// The destination port range for the protocol specified in the security group rule. Valid values:
 	//
-	// - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
+	// - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
 	//
-	// - If you set the IpProtocol to ICMP, the port range is -1/-1.
+	// - For ICMP: -1/-1.
 	//
-	// - If you set the IpProtocol to ALL, the port range is -1/-1.
+	// - For ALL: -1/-1.
 	//
 	// This parameter is required.
 	//
@@ -159,19 +169,19 @@ type CreateSecurityGroupRequestPermissions struct {
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The source IPv4 CIDR block. CIDR blocks and IPv4 addresses are supported.
+	// The source IPv4 CIDR block. You can specify an IP address range in CIDR format or IPv4 format.
 	//
 	// example:
 	//
 	// 0.0.0.0/0
 	SourceCidrIp *string `json:"SourceCidrIp,omitempty" xml:"SourceCidrIp,omitempty"`
-	// The range of the source ports for the security group rule. Valid values:
+	// The source port range for the protocol specified in the security group rule. Valid values:
 	//
-	// - If you set the IpProtocol to TCP or UDP, the port range is 1 to 65535. You must use a forward slash (/) to separate the start port and the end port, for example, 1/200.
+	// - For TCP or UDP: 1 to 65535. Separate the start port and the end port with a forward slash (/). Example: 1/200.
 	//
-	// - If you set the IpProtocol to ICMP, the port range is -1/-1.
+	// - For ICMP: -1/-1.
 	//
-	// - If you set the IpProtocol to ALL, the port range is -1/-1.
+	// - For ALL: -1/-1.
 	//
 	// example:
 	//

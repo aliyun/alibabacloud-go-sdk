@@ -16,9 +16,9 @@ type iDescribeSDGsShrinkRequest interface {
 }
 
 type DescribeSDGsShrinkRequest struct {
-	// The list of AIC instance IDs to query.
+	// The instance ID of the AIC instances to query.
 	InstanceIdsShrink *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The list of SDG IDs to query.
+	// The IDs of the SDGs to query.
 	SDGIdsShrink *string `json:"SDGIds,omitempty" xml:"SDGIds,omitempty"`
 }
 

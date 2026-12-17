@@ -16,13 +16,13 @@ type iDescribeServerLoadBalancerListenMonitorResponseBody interface {
 }
 
 type DescribeServerLoadBalancerListenMonitorResponseBody struct {
-	// Id of the request。
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 125B04C7-3D0D-4245-AF96-14E3758E3F06
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The array of objects.
+	// The array object.
 	ServerLoadBalancerMonitorData []*DescribeServerLoadBalancerListenMonitorResponseBodyServerLoadBalancerMonitorData `json:"ServerLoadBalancerMonitorData,omitempty" xml:"ServerLoadBalancerMonitorData,omitempty" type:"Repeated"`
 }
 
@@ -72,13 +72,13 @@ type DescribeServerLoadBalancerListenMonitorResponseBodyServerLoadBalancerMonito
 	//
 	// 20
 	Acc *int32 `json:"Acc,omitempty" xml:"Acc,omitempty"`
-	// The log business time. The log collection granularity is 1 minute.
+	// The log business time in yyyy-MM-dd HH:mm:ss format. The log collection granularity is 1 minute.
 	//
 	// example:
 	//
 	// 2024-05-16 15:00:00
 	BizTime *string `json:"BizTime,omitempty" xml:"BizTime,omitempty"`
-	// The ID of the edge node.
+	// The ID of the edge zone.
 	//
 	// example:
 	//
@@ -90,49 +90,49 @@ type DescribeServerLoadBalancerListenMonitorResponseBodyServerLoadBalancerMonito
 	//
 	// lb-5rcvo1n1t3hykfhhjwjgqp****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The load balancing instance name.
+	// The name of the load balancing instance.
 	//
 	// example:
 	//
 	// esk-edge-service-lb-8377****
 	LoadBalancerName *string `json:"LoadBalancerName,omitempty" xml:"LoadBalancerName,omitempty"`
-	// The load balancing instance specification.
+	// The specification of the load balancing instance.
 	//
 	// example:
 	//
 	// elb.s2.medium
 	LoadBalancerSpec *string `json:"LoadBalancerSpec,omitempty" xml:"LoadBalancerSpec,omitempty"`
-	// The request protocol, such as http, https, and tcp.
+	// The request protocol, such as http, https, or tcp.
 	//
 	// example:
 	//
 	// tcp
 	Proto *string `json:"Proto,omitempty" xml:"Proto,omitempty"`
-	// The number of 2xx status code responses.
+	// The number of requests with 2xx status codes.
 	//
 	// example:
 	//
 	// 10
 	Reqs2xx *int32 `json:"Reqs2xx,omitempty" xml:"Reqs2xx,omitempty"`
-	// The number of 3xx status code responses.
+	// The number of requests with 3xx status codes.
 	//
 	// example:
 	//
 	// 0
 	Reqs3xx *int32 `json:"Reqs3xx,omitempty" xml:"Reqs3xx,omitempty"`
-	// The number of 4xx status code responses.
+	// The number of requests with 4xx status codes.
 	//
 	// example:
 	//
 	// 0
 	Reqs4xx *int32 `json:"Reqs4xx,omitempty" xml:"Reqs4xx,omitempty"`
-	// The number of 5xx status code responses.
+	// The number of requests with 5xx status codes.
 	//
 	// example:
 	//
 	// 10
 	Reqs5xx *int32 `json:"Reqs5xx,omitempty" xml:"Reqs5xx,omitempty"`
-	// The average request latency in milliseconds.
+	// The average request duration in milliseconds.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type DescribeServerLoadBalancerListenMonitorResponseBodyServerLoadBalancerMonito
 	//
 	// 52497
 	Vni *int32 `json:"Vni,omitempty" xml:"Vni,omitempty"`
-	// The VIP port, such as 80, 8080, and 443.
+	// The VIP port, such as 80, 8080, or 443.
 	//
 	// example:
 	//

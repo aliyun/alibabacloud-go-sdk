@@ -22,7 +22,7 @@ type iDescribeHistoryEventsResponseBody interface {
 }
 
 type DescribeHistoryEventsResponseBody struct {
-	// The list of events.
+	// The events.
 	Events []*DescribeHistoryEventsResponseBodyEvents `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -30,7 +30,7 @@ type DescribeHistoryEventsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query.
+	// The number of entries per page for paging in a paged query.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type DescribeHistoryEventsResponseBodyEvents struct {
 	//
 	// e-d71ff150945b9c02eb6ebc0016328468
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The event level. Valid values:
+	// The specific event level. Valid values:
 	//
 	// - CRITICAL: Critical.
 	//
@@ -157,29 +157,29 @@ type DescribeHistoryEventsResponseBodyEvents struct {
 	EventStatus *string `json:"EventStatus,omitempty" xml:"EventStatus,omitempty"`
 	// The event type. Valid values:
 	//
-	// - Instance:SystemFailure.Redeploy: The instance deployment due to a system fault.
+	// - Instance:SystemFailure.Redeploy: The instance undergoes a new deployment due to a system failure.
 	//
 	// - Instance:SystemFailure.Reboot: The instance is restarted due to a system fault.
 	//
-	// - Instance:RegionNetworkDown: The edge zone network break.
+	// - Instance:RegionNetworkDown: Edge zone network break.
 	//
-	// - Disk:Stalled: The disk performance is degraded.
+	// - Disk:Stalled: The cloud disk performance is impaired.
 	//
 	// - EnsRegion:NetworkMigration: Instance migration due to a system fault.
 	//
-	// - IP:SafeRisk: IP alerting.
+	// - IP:SafeRisk: IP address alerting.
 	//
 	// - IP:SafeBan: The IP address is blocked.
 	//
-	// - Instance:SystemUpgrade.Migrate: The instance needs to be migrated due to an underlying upgrade.
+	// - Instance:SystemUpgrade.Migrate: Instance migration due to an underlying upgrade.
 	//
-	// - Instance:SystemMaintenance.Redeploy: The instance deployment due to system maintenance.
+	// - Instance:SystemMaintenance.Redeploy: The instance undergoes a new deployment due to system maintenance.
 	//
 	// example:
 	//
 	// Instance:SystemFailure.Reboot
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The extended attribute.
+	// The extended attributes.
 	//
 	// example:
 	//
@@ -190,16 +190,26 @@ type DescribeHistoryEventsResponseBodyEvents struct {
 	// example:
 	//
 	// 1715578245000
-	NotBefore        *int64  `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
+	NotBefore *int64 `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
+	// The scheduled execution time of the event in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
+	//
+	// example:
+	//
+	// 2026-03-25T15:42:09Z
 	NotBeforeUtcTime *string `json:"NotBeforeUtcTime,omitempty" xml:"NotBeforeUtcTime,omitempty"`
-	// The publish time, in milliseconds.
+	// The time when the event was published, in milliseconds.
 	//
 	// example:
 	//
 	// 1715578245000
-	PublishTime    *int64  `json:"PublishTime,omitempty" xml:"PublishTime,omitempty"`
+	PublishTime *int64 `json:"PublishTime,omitempty" xml:"PublishTime,omitempty"`
+	// The time when the event was published in UTC. The format is yyyy-MM-ddTHH:mm:ssZ.
+	//
+	// example:
+	//
+	// 2026-03-20T15:42:09Z
 	PublishUtcTime *string `json:"PublishUtcTime,omitempty" xml:"PublishUtcTime,omitempty"`
-	// The reason for the event.
+	// The cause of the event.
 	//
 	// example:
 	//

@@ -38,45 +38,45 @@ type DescribeDataDistResultRequest struct {
 	//
 	// e76f8985-7965-41fc-925b-9648bb6bf650
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The data file names. This parameter is a filter condition. You can specify multiple names separated by commas (,). By default, all data files are queried.
+	// The names of the data files. This parameter is used as a filter condition for the query. You can specify multiple names separated by commas (,). By default, all data files are queried.
 	//
 	// example:
 	//
 	// cloudgame-shanghai/deploy_app/20220215/1644895216305ACG_M21B-ota-1.1.2-D-0215.0628_V1_0002-pre-weiduan.zip
 	DataNames *string `json:"DataNames,omitempty" xml:"DataNames,omitempty"`
-	// The data file version numbers. This parameter is a filter condition. You can specify multiple versions separated by commas (,). By default, all versions are queried.
+	// The version numbers of the data files. This parameter is used as a filter condition for the query. You can specify multiple version numbers separated by commas (,). By default, all versions are queried.
 	//
 	// example:
 	//
 	// 4885
 	DataVersions *string `json:"DataVersions,omitempty" xml:"DataVersions,omitempty"`
-	// The list of ENS edge zone IDs.
+	// The IDs of the ENS edge zones.
 	EnsRegionIds []*string `json:"EnsRegionIds,omitempty" xml:"EnsRegionIds,omitempty" type:"Repeated"`
-	// The list of edge instance IDs. This parameter is a filter condition. You can specify multiple IDs separated by commas (,). By default, all instances are queried.
+	// The list of edge instance IDs. This parameter is used as a filter condition for the query. You can specify multiple instance IDs separated by commas (,). By default, all instance IDs are queried.
 	//
 	// example:
 	//
 	// i-7ecpqvkicnchxccozrp,i-6ecpqvkicnchxccozrp
 	InstanceIds *string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty"`
-	// The end date of the query in the format "2006-01-02". By default, no time limit is applied.
+	// The end time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.
 	//
 	// example:
 	//
 	// 2022-02-01
 	MaxDate *string `json:"MaxDate,omitempty" xml:"MaxDate,omitempty"`
-	// The start date of the query in the format "2006-01-02". By default, no time limit is applied.
+	// The start time of the query. Specify the time in the yyyy-MM-dd format. By default, no time limit is applied.
 	//
 	// example:
 	//
 	// 2022-01-02
 	MinDate *string `json:"MinDate,omitempty" xml:"MinDate,omitempty"`
-	// The page number, starting from 1. You do not need to specify this parameter when exporting all data.
+	// The page number. Pages start from 1. You do not need to specify this parameter when you export all information.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paging queries. This parameter is not required when exporting all data.
+	// The number of entries to return per page in a paging query. You do not need to specify this parameter when you export all entries.
 	//
 	// example:
 	//

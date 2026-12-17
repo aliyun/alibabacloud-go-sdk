@@ -22,9 +22,9 @@ type iDescribeInstanceBandwidthDetailResponseBody interface {
 }
 
 type DescribeInstanceBandwidthDetailResponseBody struct {
-	// The collection of Internet bandwidth cap information.
+	// The Internet bandwidth limit information.
 	Bandwidths []*DescribeInstanceBandwidthDetailResponseBodyBandwidths `json:"Bandwidths,omitempty" xml:"Bandwidths,omitempty" type:"Repeated"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeInstanceBandwidthDetailResponseBody struct {
 	//
 	// C0003E8B-B930-4F59-ADC0-0E209A9012A8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type DescribeInstanceBandwidthDetailResponseBodyBandwidths struct {
 	//
 	// 1972653484384661
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The bandwidth business time. The bandwidth calculation granularity is 5 minutes.
+	// The time when the bandwidth is used. The bandwidth calculation granularity is 5 minutes. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -135,11 +135,7 @@ type DescribeInstanceBandwidthDetailResponseBodyBandwidths struct {
 	//
 	// cn-yichang-2
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The bandwidth type. Valid values:
-	//
-	// - 1: public network.
-	//
-	// - 2: internal network.
+	// The bandwidth type. Valid values: 1: Internet. 2: Internal network.
 	//
 	// example:
 	//
@@ -151,7 +147,7 @@ type DescribeInstanceBandwidthDetailResponseBodyBandwidths struct {
 	//
 	// i-6ecpqvkicnchxccozrpxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The instance type, such as vm, eip, single_tenant, or nc.
+	// The instance type, such as vm, eip, single_tenant, and nc.
 	//
 	// example:
 	//
@@ -163,7 +159,7 @@ type DescribeInstanceBandwidthDetailResponseBodyBandwidths struct {
 	//
 	// 203.107.***
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The Internet service provider (ISP) of the IP address.
+	// The ISP of the IP address.
 	//
 	// example:
 	//
@@ -175,7 +171,7 @@ type DescribeInstanceBandwidthDetailResponseBodyBandwidths struct {
 	//
 	// 43795230
 	RxBw *int64 `json:"RxBw,omitempty" xml:"RxBw,omitempty"`
-	// The service type, such as vm, eip, esk, or meta.
+	// The service type, such as vm, eip, esk, and meta.
 	//
 	// example:
 	//

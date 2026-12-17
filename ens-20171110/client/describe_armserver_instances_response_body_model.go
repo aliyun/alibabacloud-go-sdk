@@ -28,7 +28,7 @@ type DescribeARMServerInstancesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page that was specified in the request.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type DescribeARMServerInstancesResponseBody struct {
 	//
 	// 4EC47282-1B74-4534-BD0E-403F3EE64CAF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The array of ARM server and AIC instance information.
+	// The array of server and AIC instance information.
 	Servers []*DescribeARMServerInstancesResponseBodyServers `json:"Servers,omitempty" xml:"Servers,omitempty" type:"Repeated"`
-	// The total number of instances returned.
+	// The total number of queried instances.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *DescribeARMServerInstancesResponseBody) Validate() error {
 type DescribeARMServerInstancesResponseBodyServers struct {
 	// The array of AIC instance information.
 	AICInstances []*DescribeARMServerInstancesResponseBodyServersAICInstances `json:"AICInstances,omitempty" xml:"AICInstances,omitempty" type:"Repeated"`
-	// The time when the instance was created.
+	// The creation time of the instance. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -131,13 +131,13 @@ type DescribeARMServerInstancesResponseBodyServers struct {
 	//
 	// cn-hanghzou-27
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The time when the instance expires.
+	// The expiration time of the instance. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2027-05-07 11:59:09
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The most recent operation.
+	// The latest operation.
 	//
 	// example:
 	//
@@ -149,7 +149,7 @@ type DescribeARMServerInstancesResponseBodyServers struct {
 	//
 	// Server-Name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The namespace of the cluster to which the card belongs.
+	// The name of the namespace of the cluster to which the board belongs.
 	//
 	// example:
 	//
@@ -175,37 +175,37 @@ type DescribeARMServerInstancesResponseBodyServers struct {
 	SpecName *string `json:"SpecName,omitempty" xml:"SpecName,omitempty"`
 	// The operation state of the server. Valid values:
 	//
-	// - **success**: Succeeded.
+	// - **success**: The operation succeeded.
 	//
-	// - **failed**: Failed.
+	// - **failed**: The operation failed.
 	//
-	// - **creating**: Being created.
+	// - **creating**: The server is being created.
 	//
-	// - **releasing**: Being released.
+	// - **releasing**: The server is being released.
 	//
-	// - **rebooting**: Being restarted.
+	// - **rebooting**: The server is being restarted.
 	//
-	// - **upgrading**: Being upgraded.
+	// - **upgrading**: The server is being upgraded.
 	//
 	// example:
 	//
 	// success
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The running status of the server. Valid values:
+	// The running state of the server. Valid values:
 	//
-	// - **running**: Running.
+	// - **running**: The server is running.
 	//
-	// - **stopping**: Being stopped.
+	// - **stopping**: The server is being stopped.
 	//
-	// - **down**: Shut down.
+	// - **down**: The server is shut down.
 	//
-	// - **starting**: Being started.
+	// - **starting**: The server is being started.
 	//
 	// example:
 	//
 	// running
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The collection of tags.
+	// The tag set.
 	Tags []*DescribeARMServerInstancesResponseBodyServersTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
@@ -357,7 +357,7 @@ func (s *DescribeARMServerInstancesResponseBodyServers) Validate() error {
 }
 
 type DescribeARMServerInstancesResponseBodyServersAICInstances struct {
-	// The refresh rate of the AIC instance. Unit: Hz.
+	// The refresh rate of the AIC instance, in Hz.
 	//
 	// example:
 	//
@@ -375,7 +375,7 @@ type DescribeARMServerInstancesResponseBodyServersAICInstances struct {
 	//
 	// aic-instance****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The most recent operation.
+	// The latest operation.
 	//
 	// example:
 	//
@@ -395,7 +395,7 @@ type DescribeARMServerInstancesResponseBodyServersAICInstances struct {
 	//
 	// 1920*1080
 	Resolution *string `json:"Resolution,omitempty" xml:"Resolution,omitempty"`
-	// The shared data group (SDG) information deployed on the instance.
+	// The information about the shared dataset (SDG) deployed on the instance.
 	SdgDeployInfo *DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo `json:"SdgDeployInfo,omitempty" xml:"SdgDeployInfo,omitempty" type:"Struct"`
 	// The specification of the AIC instance.
 	//
@@ -405,29 +405,29 @@ type DescribeARMServerInstancesResponseBodyServersAICInstances struct {
 	Spec *string `json:"Spec,omitempty" xml:"Spec,omitempty"`
 	// The operation state of the AIC instance. Valid values:
 	//
-	// - **success**: Succeeded.
+	// - **success**: The operation succeeded.
 	//
-	// - **failed**: Failed.
+	// - **failed**: The operation failed.
 	//
-	// - **creating**: Being created.
+	// - **creating**: The instance is being created.
 	//
-	// - **releasing**: Being released.
+	// - **releasing**: The instance is being released.
 	//
-	// - **rebooting**: Being restarted.
+	// - **rebooting**: The instance is being restarted.
 	//
-	// - **reseting**: Being reset.
+	// - **reseting**: The instance is being reset.
 	//
 	// example:
 	//
 	// success
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The running status of the AIC instance. Valid values:
+	// The running state of the AIC instance. Valid values:
 	//
-	// - **running**: Running.
+	// - **running**: The instance is running.
 	//
-	// - **pending**: Pending.
+	// - **pending**: The instance is pending.
 	//
-	// - **terminating**: Being terminated.
+	// - **terminating**: The instance is being terminated.
 	//
 	// example:
 	//
@@ -617,19 +617,19 @@ func (s *DescribeARMServerInstancesResponseBodyServersAICInstancesNetworkAttribu
 }
 
 type DescribeARMServerInstancesResponseBodyServersAICInstancesSdgDeployInfo struct {
-	// The ID of the SDG.
+	// The SDG ID.
 	//
 	// example:
 	//
 	// sdg-xxxxx
 	SDGId *string `json:"SDGId,omitempty" xml:"SDGId,omitempty"`
-	// The deployment status of the SDG. Valid values:
+	// The deployment state of the SDG. Valid values:
 	//
-	// - **sdg_deploying**: Being deployed.
+	// - **sdg_deploying**: The SDG is being deployed.
 	//
-	// - **failed**: Deployment failed.
+	// - **failed**: The deployment failed.
 	//
-	// - **success**: Deployment succeeded.
+	// - **success**: The deployment succeeded.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iDescribeServerLoadBalancerMonitorResponseBody interface {
 }
 
 type DescribeServerLoadBalancerMonitorResponseBody struct {
-	// Id of the request。
+	// The ID of the request.
 	//
 	// example:
 	//
 	// AAE90880-4970-4D81-A534-A6C0F3631F74
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The array of objects.
+	// The array object.
 	ServerLoadBalancerMonitorData []*DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData `json:"ServerLoadBalancerMonitorData,omitempty" xml:"ServerLoadBalancerMonitorData,omitempty" type:"Repeated"`
 }
 
@@ -72,7 +72,7 @@ type DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData 
 	//
 	// 30
 	Acc *int32 `json:"Acc,omitempty" xml:"Acc,omitempty"`
-	// The log business time. The log collection granularity is 1 minute.
+	// The business time of the log. The log collection granularity is 1 minute. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -90,13 +90,13 @@ type DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData 
 	//
 	// lb-5sc1s9zrui8lpb8u7cl4f****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The load balancing instance name.
+	// The name of the load balancing instance.
 	//
 	// example:
 	//
 	// esk-edge-service-lb-a34****
 	LoadBalancerName *string `json:"LoadBalancerName,omitempty" xml:"LoadBalancerName,omitempty"`
-	// The load balancing instance specification.
+	// The specification of the load balancing instance.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData 
 	//
 	// 0
 	Reqs5xx *int32 `json:"Reqs5xx,omitempty" xml:"Reqs5xx,omitempty"`
-	// The average request latency. Unit: milliseconds.
+	// The average request duration, in milliseconds.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type DescribeServerLoadBalancerMonitorResponseBodyServerLoadBalancerMonitorData 
 	//
 	// 10.0****
 	Vip *string `json:"Vip,omitempty" xml:"Vip,omitempty"`
-	// The tunnel ID.
+	// The tunnel identifier.
 	//
 	// example:
 	//

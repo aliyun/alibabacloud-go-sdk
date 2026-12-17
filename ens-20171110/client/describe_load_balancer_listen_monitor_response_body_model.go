@@ -16,7 +16,7 @@ type iDescribeLoadBalancerListenMonitorResponseBody interface {
 }
 
 type DescribeLoadBalancerListenMonitorResponseBody struct {
-	// The array of Layer 4 monitoring data for the load balancer.
+	// The array of Layer 4 monitoring data for ELB.
 	LoadBalancerMonitorListenData []*DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData `json:"LoadBalancerMonitorListenData,omitempty" xml:"LoadBalancerMonitorListenData,omitempty" type:"Repeated"`
 	// Id of the request.
 	//
@@ -72,7 +72,7 @@ type DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData 
 	//
 	// 80285
 	ActConns *string `json:"ActConns,omitempty" xml:"ActConns,omitempty"`
-	// The business time.
+	// The service time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -126,13 +126,13 @@ type DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData 
 	//
 	// 12
 	InPkts *string `json:"InPkts,omitempty" xml:"InPkts,omitempty"`
-	// The number of unavailable backend servers associated with the listener.
+	// The number of unavailable backend servers attached to the listener.
 	//
 	// example:
 	//
 	// 0
 	InValidRsNum *string `json:"InValidRsNum,omitempty" xml:"InValidRsNum,omitempty"`
-	// The load balancing instance.
+	// The load balancer instance.
 	//
 	// example:
 	//
@@ -174,7 +174,7 @@ type DescribeLoadBalancerListenMonitorResponseBodyLoadBalancerMonitorListenData 
 	//
 	// 80
 	VPort *string `json:"VPort,omitempty" xml:"VPort,omitempty"`
-	// The number of available backend servers associated with the listener.
+	// The number of available backend servers attached to the listener.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iDeleteNetworkPeerConnectionRequest interface {
 }
 
 type DeleteNetworkPeerConnectionRequest struct {
-	// The instance ID of the network peer connection to delete.
+	// The instance ID of the network peering connection to delete.
 	//
 	// This parameter is required.
 	//

@@ -36,13 +36,13 @@ type DescribeFileSystemsResponseBody struct {
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 762DD527-358B-1E48-8005-CCE3ED4EB9E0
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total count.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type DescribeFileSystemsResponseBodyFileSystems struct {
 	//
 	// 100000
 	Capacity *int64 `json:"Capacity,omitempty" xml:"Capacity,omitempty"`
-	// The time when the file system was created.
+	// The time when the file system was created. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
@@ -135,27 +135,25 @@ type DescribeFileSystemsResponseBodyFileSystems struct {
 	//
 	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The region ID.
+	// The edge zone ID.
 	//
 	// example:
 	//
 	// cn-beijing-cmcc
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The file system ID.
+	// The ID of the file system.
 	//
 	// example:
 	//
 	// c50f8*****
 	FileSystemId *string `json:"FileSystemId,omitempty" xml:"FileSystemId,omitempty"`
-	// The file system name.
+	// The name of the file system.
 	//
 	// example:
 	//
 	// FileSystem1
 	FileSystemName *string `json:"FileSystemName,omitempty" xml:"FileSystemName,omitempty"`
-	// The file system usage.
-	//
-	// Non-real-time usage. It indicates the maximum usage in the previous hour. Unit: bytes.
+	// The usage of the file system. This is not real-time usage. It indicates the maximum usage in the previous hour. Unit: Byte.
 	//
 	// example:
 	//
@@ -163,13 +161,13 @@ type DescribeFileSystemsResponseBodyFileSystems struct {
 	MeteredSize *int64 `json:"MeteredSize,omitempty" xml:"MeteredSize,omitempty"`
 	// The collection of mount target information.
 	MountTargets []*DescribeFileSystemsResponseBodyFileSystemsMountTargets `json:"MountTargets,omitempty" xml:"MountTargets,omitempty" type:"Repeated"`
-	// The billing method. Valid values: PostPaid (pay-as-you-go).
+	// The billing method. Valid value: PostPaid (pay-as-you-go).
 	//
 	// example:
 	//
 	// PostPaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The file system protocol type. Valid values:
+	// The protocol type of the file system. Valid values:
 	//
 	// - NFS: NFS protocol.
 	//
@@ -179,15 +177,15 @@ type DescribeFileSystemsResponseBodyFileSystems struct {
 	//
 	// NFS
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The file system status. Valid values:
+	// The status of the file system. Valid values:
 	//
 	// - pending: The file system is processing a node.
 	//
-	// - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the status is running.
+	// - running: The file system is active. You can perform What to do next, such as creating a mount target, only when the file system is in the running state.
 	//
 	// - stopped: The file system is unavailable.
 	//
-	// - extending: The file system is being expanded.
+	// - extending: The file system is being scaled out.
 	//
 	// - stopping: The file system is being stopped.
 	//
@@ -199,7 +197,7 @@ type DescribeFileSystemsResponseBodyFileSystems struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The storage type. Valid values:
 	//
-	// - capacity: Storage-optimized.
+	// - capacity: Capacity.
 	//
 	// - performance: Extreme.
 	//
@@ -339,33 +337,33 @@ func (s *DescribeFileSystemsResponseBodyFileSystems) Validate() error {
 }
 
 type DescribeFileSystemsResponseBodyFileSystemsMountTargets struct {
-	// The mount target path.
+	// The path of the mount target.
 	//
 	// example:
 	//
 	// *.*.*.*:/${FileSystemName}/{MountTargetName}
 	MountTargetDomain *string `json:"MountTargetDomain,omitempty" xml:"MountTargetDomain,omitempty"`
-	// The mount target name.
+	// The name of the mount target.
 	//
 	// example:
 	//
 	// target1
 	MountTargetName *string `json:"MountTargetName,omitempty" xml:"MountTargetName,omitempty"`
-	// The network ID.
+	// The ID of the network.
 	//
 	// example:
 	//
 	// n-****
 	NetWorkId *string `json:"NetWorkId,omitempty" xml:"NetWorkId,omitempty"`
-	// The mount target status. Valid values:
+	// The status of the mount target. Valid values:
 	//
 	// - active: Available.
 	//
 	// - inactive: Unavailable.
 	//
-	// - pending: Processing a task.
+	// - pending: The task is being processed.
 	//
-	// - deleting: Being deleted.
+	// - deleting: The mount target is being deleted.
 	//
 	// example:
 	//

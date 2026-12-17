@@ -22,7 +22,7 @@ type iDescribeDeviceServiceResponseBody interface {
 }
 
 type DescribeDeviceServiceResponseBody struct {
-	// The basic properties of the application.
+	// The basic attributes of the application.
 	AppMetaData *DescribeDeviceServiceResponseBodyAppMetaData `json:"AppMetaData,omitempty" xml:"AppMetaData,omitempty" type:"Struct"`
 	// The application status information.
 	AppStatus *DescribeDeviceServiceResponseBodyAppStatus `json:"AppStatus,omitempty" xml:"AppStatus,omitempty" type:"Struct"`
@@ -32,7 +32,7 @@ type DescribeDeviceServiceResponseBody struct {
 	//
 	// 3A535110-3EE3-5EC5-B1ED-10B7067A1FC8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The device list.
+	// The list of devices.
 	ResourceDetailInfos []*DescribeDeviceServiceResponseBodyResourceDetailInfos `json:"ResourceDetailInfos,omitempty" xml:"ResourceDetailInfos,omitempty" type:"Repeated"`
 	// The list of resource instance information.
 	ResourceInfos []*DescribeDeviceServiceResponseBodyResourceInfos `json:"ResourceInfos,omitempty" xml:"ResourceInfos,omitempty" type:"Repeated"`
@@ -144,21 +144,21 @@ type DescribeDeviceServiceResponseBodyAppMetaData struct {
 	AppStableVersion *string `json:"AppStableVersion,omitempty" xml:"AppStableVersion,omitempty"`
 	// The application type. Valid values:
 	//
-	// - Common: common.
+	// - Common: Common application.
 	//
-	// - Scheduler: schedule resource.
+	// - Scheduler: Scheduling unit.
 	//
 	// example:
 	//
 	// Common
 	AppType *string `json:"AppType,omitempty" xml:"AppType,omitempty"`
-	// The application cluster name.
+	// The name of the application cluster.
 	//
 	// example:
 	//
 	// poc
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The time when the application was created.
+	// The time when the application was created. The time is in the yyyy-MM-ddTHH:mm:ss format.
 	//
 	// example:
 	//
@@ -252,23 +252,21 @@ type DescribeDeviceServiceResponseBodyAppStatus struct {
 	//
 	// Three intermediate states:
 	//
-	// -   CREATING
+	// - CREATING
 	//
-	// -   UPDATING
+	// - UPDATING
 	//
-	// -   DELETING
+	// - DELETING
 	//
 	// Four final states:
 	//
-	//
-	//
 	// - CREATE_FAILED
 	//
-	// -   UPDATE_FAILED
+	// - UPDATE_FAILED
 	//
-	// -   DELETE_FAILED
+	// - DELETE_FAILED
 	//
-	// -   RUNNING
+	// - RUNNING
 	//
 	// example:
 	//
@@ -280,7 +278,7 @@ type DescribeDeviceServiceResponseBodyAppStatus struct {
 	//
 	// Creating
 	StatusDescrip *string `json:"StatusDescrip,omitempty" xml:"StatusDescrip,omitempty"`
-	// The most recent status update time.
+	// The latest status update time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).
 	//
 	// example:
 	//
@@ -346,7 +344,7 @@ type DescribeDeviceServiceResponseBodyResourceDetailInfos struct {
 	//
 	// 120.27.219.219
 	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
-	// The Internet service provider (ISP) information.
+	// The ISP information.
 	//
 	// example:
 	//
@@ -364,13 +362,13 @@ type DescribeDeviceServiceResponseBodyResourceDetailInfos struct {
 	//
 	// AA:BB:77:88:99:03
 	Mac *string `json:"Mac,omitempty" xml:"Mac,omitempty"`
-	// The ID of the ENS edge node.
+	// The Edge Node Service (ENS) edge node ID.
 	//
 	// example:
 	//
 	// cn-jiaozuo-2
 	RegionID *string `json:"RegionID,omitempty" xml:"RegionID,omitempty"`
-	// The server NC name of the ENS edge node.
+	// The name of the server NC in the ENS edge node.
 	//
 	// example:
 	//
@@ -511,7 +509,7 @@ type DescribeDeviceServiceResponseBodyResourceInfos struct {
 	//
 	// Central China, Henan Province, Jiaozuo City
 	AreaName *string `json:"AreaName,omitempty" xml:"AreaName,omitempty"`
-	// The time when the resource was created.
+	// The creation time. The time is in the yyyy-MM-ddTHH:mmZ format (UTC).
 	//
 	// example:
 	//
@@ -533,7 +531,7 @@ type DescribeDeviceServiceResponseBodyResourceInfos struct {
 	InstanceStatus *string `json:"InstanceStatus,omitempty" xml:"InstanceStatus,omitempty"`
 	// The list of internal IP addresses.
 	InternalIps []*DescribeDeviceServiceResponseBodyResourceInfosInternalIps `json:"InternalIps,omitempty" xml:"InternalIps,omitempty" type:"Repeated"`
-	// The public IP addresses.
+	// The public IP address.
 	PublicIps []*DescribeDeviceServiceResponseBodyResourceInfosPublicIps `json:"PublicIps,omitempty" xml:"PublicIps,omitempty" type:"Repeated"`
 	// The region code.
 	//
@@ -541,7 +539,7 @@ type DescribeDeviceServiceResponseBodyResourceInfos struct {
 	//
 	// cn-jiaozuo-2
 	RegionCode *string `json:"RegionCode,omitempty" xml:"RegionCode,omitempty"`
-	// The ID of the ENS edge node.
+	// The Edge Node Service (ENS) edge node ID.
 	//
 	// example:
 	//

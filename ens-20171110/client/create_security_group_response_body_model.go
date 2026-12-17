@@ -16,13 +16,13 @@ type iCreateSecurityGroupResponseBody interface {
 }
 
 type CreateSecurityGroupResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 760bad53276431c499e30dc36f6b26be
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the newly created security group.
+	// The security group ID.
 	//
 	// example:
 	//

@@ -38,7 +38,7 @@ type DescribeClusterAttachScriptsRequest struct {
 	//
 	// example:
 	//
-	// {\\"key1\\":\\"val1\\"}
+	// {\"key1\":\"val1\"}
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
 }
 

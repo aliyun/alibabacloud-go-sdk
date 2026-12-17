@@ -22,7 +22,7 @@ type iDescribeNetworkPeerConnectionsResponseBody interface {
 }
 
 type DescribeNetworkPeerConnectionsResponseBody struct {
-	// A list of the network peering connections.
+	// The details of the queried network peer connections.
 	NetworkPeerConnects []*DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects `json:"NetworkPeerConnects,omitempty" xml:"NetworkPeerConnects,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -30,7 +30,7 @@ type DescribeNetworkPeerConnectionsResponseBody struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries per page during paging for a paged query.
 	//
 	// example:
 	//
@@ -117,9 +117,9 @@ func (s *DescribeNetworkPeerConnectionsResponseBody) Validate() error {
 }
 
 type DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects struct {
-	// Details of the accepter network.
+	// The CIDR block information of the acceptor.
 	AcceptingNetwork *DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsAcceptingNetwork `json:"AcceptingNetwork,omitempty" xml:"AcceptingNetwork,omitempty" type:"Struct"`
-	// The network ID of the accepter.
+	// The network ID of the acceptor end of the network peer connection.
 	//
 	// example:
 	//
@@ -131,45 +131,45 @@ type DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects struct {
 	//
 	// 2024-05-31T06:43:29Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The description of the network peering connection.
+	// The description.
 	//
 	// example:
 	//
 	// desc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the ENS node.
+	// The ENS edge zone ID.
 	//
 	// example:
 	//
 	// cn-dongguan-9
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The ID of the network peering connection.
+	// The instance ID of the network peer connection.
 	//
 	// example:
 	//
 	// pcc-521pzxdg****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the network peering connection.
+	// The name of the network peer connection instance.
 	//
 	// example:
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Details of the requester network.
+	// The details of the initiator network instance.
 	Network *DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsNetwork `json:"Network,omitempty" xml:"Network,omitempty" type:"Struct"`
-	// The network ID of the requester.
+	// The network ID of the initiator end of the network peer connection.
 	//
 	// example:
 	//
 	// n-5q73bm****
 	NetworkId *string `json:"NetworkId,omitempty" xml:"NetworkId,omitempty"`
-	// The status of the network peering connection. Valid values:
+	// The status of the network peer connection instance. Valid values:
 	//
-	// - `Creating`: The connection is being created.
+	// - Creating: The network peer connection is being created.
 	//
-	// - `Activated`: The connection is active.
+	// - Activated: The network peer connection is activated.
 	//
-	// - `Deleting`: The connection is being deleted.
+	// - Deleting: The network peer connection is being deleted.
 	//
 	// example:
 	//
@@ -290,9 +290,9 @@ func (s *DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnects) Validate
 }
 
 type DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsAcceptingNetwork struct {
-	// The CIDR blocks of the accepter network.
+	// The CIDR block information of the acceptor.
 	Ipv4Cidrs []*string `json:"Ipv4Cidrs,omitempty" xml:"Ipv4Cidrs,omitempty" type:"Repeated"`
-	// The network ID of the accepter.
+	// The network ID of the acceptor.
 	//
 	// example:
 	//
@@ -331,9 +331,9 @@ func (s *DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsAcceptingN
 }
 
 type DescribeNetworkPeerConnectionsResponseBodyNetworkPeerConnectsNetwork struct {
-	// The CIDR blocks of the requester network.
+	// The IPv4 CIDR block information of the initiator.
 	Ipv4Cidrs []*string `json:"Ipv4Cidrs,omitempty" xml:"Ipv4Cidrs,omitempty" type:"Repeated"`
-	// The network ID of the requester.
+	// The network ID of the initiator.
 	//
 	// example:
 	//

@@ -24,26 +24,26 @@ type iDescribeImagesResponseBody interface {
 }
 
 type DescribeImagesResponseBody struct {
-	// The returned service code. 0 indicates that the request was successful.
+	// The business status code. A value of 0 indicates success.
 	//
 	// example:
 	//
 	// 0
 	Code   *int32                            `json:"Code,omitempty" xml:"Code,omitempty"`
 	Images *DescribeImagesResponseBodyImages `json:"Images,omitempty" xml:"Images,omitempty" type:"Struct"`
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

@@ -22,7 +22,7 @@ type iDescribeServerLoadBalancerListenMonitorRequest interface {
 }
 
 type DescribeServerLoadBalancerListenMonitorRequest struct {
-	// The end time. The maximum interval between StartTime and EndTime cannot exceed 24 hours.
+	// The end time in yyyy-MM-dd HH:mm:ss format. The maximum interval between StartTime and EndTime is 24 hours.
 	//
 	// This parameter is required.
 	//
@@ -38,13 +38,13 @@ type DescribeServerLoadBalancerListenMonitorRequest struct {
 	//
 	// lb-5rcvo1n1t3hykfhhjwjgqp****
 	LoadBalancerId *string `json:"LoadBalancerId,omitempty" xml:"LoadBalancerId,omitempty"`
-	// The request protocol, such as http, https, and tcp.
+	// The request protocol, such as http, https, or tcp.
 	//
 	// example:
 	//
 	// tcp
 	Proto *string `json:"Proto,omitempty" xml:"Proto,omitempty"`
-	// The start time in the format of yyyy-MM-dd HH:mm:ss.
+	// The start time in yyyy-MM-dd HH:mm:ss format.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type DescribeServerLoadBalancerListenMonitorRequest struct {
 	//
 	// 2024-05-16 15:00:00
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The VIP port, such as 80, 8080, and 443.
+	// The VIP port, such as 80, 8080, or 443.
 	//
 	// example:
 	//

@@ -77,6 +77,10 @@ type CreateEipInstanceRequest struct {
 	// PostPaid
 	InstanceChargeType *string `json:"InstanceChargeType,omitempty" xml:"InstanceChargeType,omitempty"`
 	// The instance ID of the EIP.
+	//
+	// example:
+	//
+	// eip-25877c70gddh****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// Billable methods of the EIP. Currently, only **95BandwidthByMonth*	- (monthly 95th percentile bandwidth billing) is supported.
 	//
@@ -87,6 +91,10 @@ type CreateEipInstanceRequest struct {
 	// 95BandwidthByMonth
 	InternetChargeType *string `json:"InternetChargeType,omitempty" xml:"InternetChargeType,omitempty"`
 	// The IP address.
+	//
+	// example:
+	//
+	// 120.24.243.91
 	IpAddress *string `json:"IpAddress,omitempty" xml:"IpAddress,omitempty"`
 	// The Internet service provider (ISP). Valid values:
 	//

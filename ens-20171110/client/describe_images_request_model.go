@@ -26,29 +26,27 @@ type iDescribeImagesRequest interface {
 }
 
 type DescribeImagesRequest struct {
-	// The ID of the Edge Node Service (ENS) node.
+	// The ENS edge zone ID.
 	//
 	// example:
 	//
 	// cn-dalian-unicom
 	EnsRegionId *string `json:"EnsRegionId,omitempty" xml:"EnsRegionId,omitempty"`
-	// The ID of the image. You can specify only one image ID.
-	//
-	// Custom images and public images are supported.
+	// The image ID. Only a single ID is supported. Both custom and public images are supported.
 	//
 	// example:
 	//
 	// m-5qm2r6xo7njrpdkx04q1o****
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The name of the custom image. The name must be 2 to 128 characters in length The name must start with a letter and cannot start with `acs:` or `aliyun`. The name cannot contain `http://` or `https://`. The name can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-).
+	// The name of the custom image. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. It can contain digits, periods (.), colons (:), underscores (_), and hyphens (-).
 	//
-	// By default, this parameter is left empty, which indicates that the original name is retained.
+	// Default value: empty, which indicates that the original name is retained.
 	//
 	// example:
 	//
 	// centos_6_08_64_20G_a****
 	ImageName *string `json:"ImageName,omitempty" xml:"ImageName,omitempty"`
-	// The page number. Pages start from page **1**.
+	// The page number. The starting value is **1**.
 	//
 	// Default value: **1**.
 	//
@@ -56,7 +54,7 @@ type DescribeImagesRequest struct {
 	//
 	// 1
 	PageNumber *string `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: **50**.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: **50**.
 	//
 	// Default value: **10**.
 	//
@@ -64,17 +62,17 @@ type DescribeImagesRequest struct {
 	//
 	// 50
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the snapshot.
+	// The snapshot ID.
 	//
 	// example:
 	//
 	// mock-clone_snapshot_id
 	SnapshotId *string `json:"SnapshotId,omitempty" xml:"SnapshotId,omitempty"`
-	// This parameter is unavailable.
+	// This parameter is not used.
 	//
 	// example:
 	//
-	// This parameter is not in use.
+	// This parameter is not used
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 

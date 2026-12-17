@@ -16,9 +16,9 @@ type iAddBackendServersRequest interface {
 }
 
 type AddBackendServersRequest struct {
-	// The list of backend servers to add. You can add up to 20 backend servers per invoke.
+	// The list of backend servers to be added. You can add up to 20 backend servers each time you invoke the API.
 	//
-	// > Backend servers (ENS instances) must be in the Running state before they can be added to a load balancing instance.
+	// > A backend server (ENS instance) must be in the running state before it can be added to the load balancing instance.
 	//
 	// This parameter is required.
 	BackendServers []*AddBackendServersRequestBackendServers `json:"BackendServers,omitempty" xml:"BackendServers,omitempty" type:"Repeated"`
@@ -82,7 +82,7 @@ type AddBackendServersRequestBackendServers struct {
 	//
 	// example:
 	//
-	// 3309
+	// 0
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
 	// The ENS instance ID.
 	//
@@ -96,7 +96,7 @@ type AddBackendServersRequestBackendServers struct {
 	//
 	// - **ens**: ENS instance.
 	//
-	// - **eni**: network interface controller (NIC) instance.
+	// - **eni**: network interface controller (NIC).
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type AddBackendServersRequestBackendServers struct {
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 	// The weight of the backend server. Default value: 100. Valid values: **0*	- to **100**.
 	//
-	// > A value of 0 indicates that no requests are forwarded to the backend server.
+	// > A value of 0 indicates that requests are not forwarded to the backend server.
 	//
 	// example:
 	//

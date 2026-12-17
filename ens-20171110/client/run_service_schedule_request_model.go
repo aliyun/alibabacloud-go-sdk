@@ -46,11 +46,11 @@ type RunServiceScheduleRequest struct {
 	//
 	// 180.166.45.146
 	ClientIp *string `json:"ClientIp,omitempty" xml:"ClientIp,omitempty"`
-	// The list of directories of user data files to be mounted. The directories must be absolute paths, and the \\"/../\\" format is not supported. Example: ["/data/app01", "/data/user"]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.
+	// The list of directories of user data files to be mounted. The directories must be absolute paths, and the \"/../\" format is not supported. Example: ["/data/app01", "/data/user"]. Note: The input directory path is relative to the /data directory of the virtual device. The actual path on the virtual device is /data/{input path}.
 	//
 	// example:
 	//
-	// [\\"/data/app01\\", \\"/data/user\\"]
+	// [\"/data/app01\", \"/data/user\"]
 	Directorys *string `json:"Directorys,omitempty" xml:"Directorys,omitempty"`
 	// Invalid parameter.
 	//
@@ -68,7 +68,7 @@ type RunServiceScheduleRequest struct {
 	//
 	// example:
 	//
-	// {\\"selectLevel\\": \\"RegionId\\", \\"values\\": [\\"cn-chengdu-telecom-2\\"]  }
+	// {\"selectLevel\": \"RegionId\", \"values\": [\"cn-chengdu-telecom-2\"]  }
 	ScheduleStrategy *string `json:"ScheduleStrategy,omitempty" xml:"ScheduleStrategy,omitempty"`
 	// The scheduling service operation. Valid values:
 	//
@@ -102,7 +102,7 @@ type RunServiceScheduleRequest struct {
 	//
 	// example:
 	//
-	// [{\\"containerName\\": \\"android\\",       \\"commands\\":[\\"cat /tmp/token.json\\"]    },    {      \\"commands\\":[\\"ls -l /data/data\\"]    }]
+	// [{\"containerName\": \"android\",       \"commands\":[\"cat /tmp/token.json\"]    },    {      \"commands\":[\"ls -l /data/data\"]    }]
 	ServiceCommands *string `json:"ServiceCommands,omitempty" xml:"ServiceCommands,omitempty"`
 	// The UUID of the device.
 	//
