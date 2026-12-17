@@ -28,7 +28,7 @@ type iGetPipelineDraftResponseBody interface {
 }
 
 type GetPipelineDraftResponseBody struct {
-	// The time when the draft was created, in UTC RFC 3339 format.
+	// The creation time of the draft in UTC RFC 3339 format.
 	//
 	// example:
 	//
@@ -46,31 +46,31 @@ type GetPipelineDraftResponseBody struct {
 	//
 	// PUBLISHED
 	DraftType *string `json:"draftType,omitempty" xml:"draftType,omitempty"`
-	// The full JSON content of the draft, used to restore the editing state.
+	// The full JSON content of the draft, which is used to restore the editing state.
 	//
 	// example:
 	//
 	// {"version":1,"taskId":"task-uuid-1","scope":{"regionId":"cn-hangzhou","agentSpaceName":"my-agent-space","sourceProject":"demo-project","sourceLogstore":"demo-logstore","modeKey":"create"},"rowModel":"trace","fieldRecords":{},"createdAt":1796868000000,"updatedAt":1796868300000}
 	Payload interface{} `json:"payload,omitempty" xml:"payload,omitempty"`
-	// The name of the associated pipeline. An empty string is returned for new drafts.
+	// The name of the associated pipeline. An empty string is returned for newly created drafts.
 	//
 	// example:
 	//
 	// my-pipeline
 	PipelineName *string `json:"pipelineName,omitempty" xml:"pipelineName,omitempty"`
-	// The request ID used to trace this call.
+	// The request ID used to trace the call.
 	//
 	// example:
 	//
 	// 9ACFB10A-1B2C-4D4E-8F60-0123456789AB
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and timestamps.
+	// The lightweight JSON summary used to display the draft, which includes information such as the source, number of fields, and time.
 	//
 	// example:
 	//
 	// {"rowModel":"trace","sourceProject":"demo-project","sourceLogstore":"demo-logstore","modeKey":"create","totalFields":0,"pickerRecordCount":0,"previewNames":"","hasEntryState":false,"createdAt":1796868000000,"updatedAt":1796868300000}
 	Summary interface{} `json:"summary,omitempty" xml:"summary,omitempty"`
-	// The time when the draft was last saved, in UTC RFC 3339 format.
+	// The time when the draft was last saved in UTC RFC 3339 format.
 	//
 	// example:
 	//

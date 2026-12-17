@@ -100,13 +100,13 @@ func (s *ListPipelineDraftsResponseBody) Validate() error {
 }
 
 type ListPipelineDraftsResponseBodyDrafts struct {
-	// The time when the draft was created. The time is in the UTC RFC 3339 format.
+	// The time when the draft was created. The time is in UTC RFC 3339 format.
 	//
 	// example:
 	//
 	// 2026-12-10T02:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The unique identifier of the draft. For published snapshots, the value is in the published:<pipelineName> format.
+	// The unique identifier of the draft. For published snapshots, the format is published:<pipelineName>.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type ListPipelineDraftsResponseBodyDrafts struct {
 	//
 	// {"rowModel":"trace","sourceProject":"demo-project","sourceLogstore":"demo-logstore","modeKey":"create","totalFields":0,"pickerRecordCount":0,"previewNames":"","hasEntryState":false,"createdAt":1796868000000,"updatedAt":1796868300000}
 	Summary interface{} `json:"summary,omitempty" xml:"summary,omitempty"`
-	// The time when the draft was last saved. The time is in the UTC RFC 3339 format.
+	// The time when the draft was last saved. The time is in UTC RFC 3339 format.
 	//
 	// example:
 	//

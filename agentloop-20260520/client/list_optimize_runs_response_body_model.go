@@ -9,6 +9,8 @@ type iListOptimizeRunsResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetExtra(v map[string]interface{}) *ListOptimizeRunsResponseBody
+	GetExtra() map[string]interface{}
 	SetMaxResults(v int32) *ListOptimizeRunsResponseBody
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListOptimizeRunsResponseBody
@@ -22,6 +24,12 @@ type iListOptimizeRunsResponseBody interface {
 }
 
 type ListOptimizeRunsResponseBody struct {
+	// The summary content is determined by the task type and is not affected by the filter conditions on the current page. For example, BenchmarkRegression can return the run ID and summary of the most recent valid full backtest.
+	//
+	// example:
+	//
+	// {"latestFullRunId":"or-20261215-0001"}
+	Extra map[string]interface{} `json:"extra,omitempty" xml:"extra,omitempty"`
 	// The maximum number of entries per page.
 	//
 	// example:
@@ -58,6 +66,10 @@ func (s ListOptimizeRunsResponseBody) GoString() string {
 	return s.String()
 }
 
+func (s *ListOptimizeRunsResponseBody) GetExtra() map[string]interface{} {
+	return s.Extra
+}
+
 func (s *ListOptimizeRunsResponseBody) GetMaxResults() *int32 {
 	return s.MaxResults
 }
@@ -76,6 +88,11 @@ func (s *ListOptimizeRunsResponseBody) GetRequestId() *string {
 
 func (s *ListOptimizeRunsResponseBody) GetTotalCount() *int32 {
 	return s.TotalCount
+}
+
+func (s *ListOptimizeRunsResponseBody) SetExtra(v map[string]interface{}) *ListOptimizeRunsResponseBody {
+	s.Extra = v
+	return s
 }
 
 func (s *ListOptimizeRunsResponseBody) SetMaxResults(v int32) *ListOptimizeRunsResponseBody {
@@ -129,7 +146,7 @@ type ListOptimizeRunsResponseBodyOptimizeRuns struct {
 	//
 	// 2026-08-12T10:00:00Z
 	CreateTime *string `json:"createTime,omitempty" xml:"createTime,omitempty"`
-	// The current execution stage.
+	// The current run stage.
 	//
 	// example:
 	//
@@ -147,7 +164,7 @@ type ListOptimizeRunsResponseBodyOptimizeRuns struct {
 	//
 	// The optimize run failed.
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
-	// The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.
+	// The run overview and finite state information. Full result references, frozen outputs, and publish receipts are read by calling GetOptimizeRun.
 	//
 	// example:
 	//
@@ -189,7 +206,7 @@ type ListOptimizeRunsResponseBodyOptimizeRuns struct {
 	//
 	// efficiency-analysis
 	OptimizeTaskName *string `json:"optimizeTaskName,omitempty" xml:"optimizeTaskName,omitempty"`
-	// The current execution progress. The fields are defined by the task type.
+	// The current run progress. The fields are defined by the task type.
 	//
 	// example:
 	//
@@ -211,13 +228,13 @@ type ListOptimizeRunsResponseBodyOptimizeRuns struct {
 	//
 	// 2026-08-12T10:00:01Z
 	StartTime *string `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The execution status.
+	// The run status.
 	//
 	// example:
 	//
 	// Succeeded
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The number of analyzed trajectories.
+	// The number of analysis trajectories.
 	//
 	// example:
 	//

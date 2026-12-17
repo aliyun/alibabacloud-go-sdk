@@ -1064,6 +1064,75 @@ func (client *Client) CreateMultiModalTaskWithContext(ctx context.Context, reque
 
 // Summary:
 //
+// Creates an optimization project.
+//
+// Description:
+//
+// Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+//
+// @param request - CreateOptimizationProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateOptimizationProjectResponse
+func (client *Client) CreateOptimizationProjectWithContext(ctx context.Context, agentSpace *string, request *CreateOptimizationProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateOptimizationProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	if !dara.IsNil(request.ProjectName) {
+		body["projectName"] = request.ProjectName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateOptimizationProject"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/optimizationprojects"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateOptimizationProjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.
 //
 // @param request - CreateOptimizeRunRequest
@@ -1186,19 +1255,23 @@ func (client *Client) CreateOptimizeTaskWithContext(ctx context.Context, agentSp
 
 // Summary:
 //
-// Creates a pipeline.
+// Creates a pipeline. When an OSS data source is used, an import task is asynchronously executed after the pipeline is created.
 //
 // Description:
 //
 // ## OSS import
 //
-// - When source.type is oss, format, region, roleArn, and uri in source.oss are required. You can omit formatOptions or pass an empty object {}. The initial version has no available configuration keys. Non-empty objects and other JSON types return a parameter error. Omit source.inputFields. When LeRobot has no processing nodes, you can pass pipeline.nodes: []. For MCAP, you must pass an empty array.
+// - Set `source.type` to `oss`, and specify `format`, `region`, `roleArn`, and `uri` in `source.oss`. Omit `source.inputFields`. For `formatOptions`, you can only omit it or pass an empty object `{}`.
 //
-// - sink.type must be dataset, and sink.dataset must point to an existing dataset.
+// - Valid values for `format`: `media` (audio and video), `mcap` (MCAP), and `lerobot` (LeRobot). To import data directly, set `pipeline.nodes` to `[]`. Audio and video (`media`) and MCAP (`mcap`) only support the `where`, `extend`, and `project` row-by-row processing nodes. The `id` of each node must be non-empty and unique within the same pipeline.
 //
-// - executePolicy.mode must be RunOnce. You can omit runOnce. OSS ignores time windows. If a time field is passed, the value must be an integer.
+// - Set `sink.type` to `dataset`, and specify an existing dataset in the same agent space by using `sink.dataset`. The destination dataset must contain all output fields, and the field types must be compatible. You can call `PreviewPipeline` to view the output fields first.
 //
-// - A successful creation indicates that the submission is accepted. Call ListPipelineRuns with the pipeline name to query the import progress. The formal submission independently discovers the OSS input scope.
+// - Set `executePolicy.mode` to `RunOnce`. You can omit `runOnce`. OSS import ignores time windows. If a time field is passed, the value must be an integer.
+//
+// - The import scope is re-determined upon submission. During formal execution, the service first checks whether the audio, video, and MCAP files exist, are non-empty, and are readable, and then processes each record. A successful preview does not guarantee that the files can be imported.
+//
+// - A successful creation indicates that the asynchronous task has been accepted. Use the pipeline name to call `ListPipelineRuns` to query the import progress and results.
 //
 // ### Sample OSS creation request
 //
@@ -1837,6 +1910,57 @@ func (client *Client) DeleteGymWithContext(ctx context.Context, agentSpace *stri
 
 // Summary:
 //
+// Deletes an optimization project.
+//
+// Description:
+//
+// Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.
+//
+// @param request - DeleteOptimizationProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteOptimizationProjectResponse
+func (client *Client) DeleteOptimizationProjectWithContext(ctx context.Context, agentSpace *string, projectName *string, request *DeleteOptimizationProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *DeleteOptimizationProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RetainData) {
+		query["retainData"] = request.RetainData
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteOptimizationProject"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/optimizationprojects/" + dara.PercentEncode(dara.StringValue(projectName))),
+		Method:      dara.String("DELETE"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteOptimizationProjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Deletes an optimization task in a specified AgentSpace.
 //
 // @param request - DeleteOptimizeTaskRequest
@@ -1929,7 +2053,7 @@ func (client *Client) DeletePipelineWithContext(ctx context.Context, agentSpace 
 //
 // Description:
 //
-// Deletes a single draft or published snapshot in a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response and uses the deleted field to indicate whether a record was actually deleted.
+// Deletes a single draft or published snapshot of a specified AgentSpace by draft ID. If the draft does not exist, the operation still returns a success response, and the deleted field indicates whether a record was actually deleted.
 //
 // @param request - DeletePipelineDraftRequest
 //
@@ -2660,6 +2784,51 @@ func (client *Client) GetGymWithContext(ctx context.Context, agentSpace *string,
 
 // Summary:
 //
+// Queries an optimization project.
+//
+// Description:
+//
+// Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.
+//
+// @param request - GetOptimizationProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetOptimizationProjectResponse
+func (client *Client) GetOptimizationProjectWithContext(ctx context.Context, agentSpace *string, projectName *string, request *GetOptimizationProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetOptimizationProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetOptimizationProject"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/optimizationprojects/" + dara.PercentEncode(dara.StringValue(projectName))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetOptimizationProjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the status, errors, execution progress, type-related results, and artifact references of a specified run.
 //
 // @param request - GetOptimizeRunRequest
@@ -2787,7 +2956,7 @@ func (client *Client) GetPipelineWithContext(ctx context.Context, agentSpace *st
 //
 // Description:
 //
-// Queries a single draft or published snapshot in a specified AgentSpace by draft ID and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
+// Queries a single draft or published snapshot in a specified AgentSpace by draft ID, and returns the summary and full draft content. Returns a 404 error if the draft does not exist.
 //
 // @param request - GetPipelineDraftRequest
 //
@@ -2932,7 +3101,7 @@ func (client *Client) GetPipelineStatsWithContext(ctx context.Context, agentSpac
 
 // Summary:
 //
-// Triggers a gym action.
+// # Invoke a gym action
 //
 // @param request - InvokeGymActionRequest
 //
@@ -3777,16 +3946,20 @@ func (client *Client) ListGymsWithContext(ctx context.Context, agentSpace *strin
 
 // Summary:
 //
-// Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.
+// Lists optimization projects.
 //
-// @param request - ListOptimizeRunsRequest
+// Description:
+//
+// Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.
+//
+// @param request - ListOptimizationProjectsRequest
 //
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
-// @return ListOptimizeRunsResponse
-func (client *Client) ListOptimizeRunsWithContext(ctx context.Context, agentSpace *string, optimizeTaskName *string, request *ListOptimizeRunsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListOptimizeRunsResponse, _err error) {
+// @return ListOptimizationProjectsResponse
+func (client *Client) ListOptimizationProjectsWithContext(ctx context.Context, agentSpace *string, request *ListOptimizationProjectsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListOptimizationProjectsResponse, _err error) {
 	if dara.BoolValue(client.EnableValidate) == true {
 		_err = request.Validate()
 		if _err != nil {
@@ -3794,6 +3967,67 @@ func (client *Client) ListOptimizeRunsWithContext(ctx context.Context, agentSpac
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["nextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListOptimizationProjects"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/optimizationprojects"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListOptimizationProjectsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query on the run records of a specified optimization task. Full result references and frozen outputs are queried by calling GetOptimizeRun.
+//
+// @param tmpReq - ListOptimizeRunsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListOptimizeRunsResponse
+func (client *Client) ListOptimizeRunsWithContext(ctx context.Context, agentSpace *string, optimizeTaskName *string, tmpReq *ListOptimizeRunsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListOptimizeRunsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListOptimizeRunsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Filters) {
+		request.FiltersShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Filters, dara.String("filters"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FiltersShrink) {
+		query["filters"] = request.FiltersShrink
+	}
+
 	if !dara.IsNil(request.MaxResults) {
 		query["maxResults"] = request.MaxResults
 	}
@@ -3840,7 +4074,7 @@ func (client *Client) ListOptimizeRunsWithContext(ctx context.Context, agentSpac
 
 // Summary:
 //
-// Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.
+// Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configuration, and scheduling checkpoints.
 //
 // @param request - ListOptimizeTasksRequest
 //
@@ -3857,8 +4091,16 @@ func (client *Client) ListOptimizeTasksWithContext(ctx context.Context, agentSpa
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.HasActiveRun) {
+		query["hasActiveRun"] = request.HasActiveRun
+	}
+
 	if !dara.IsNil(request.MaxResults) {
 		query["maxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NamePrefix) {
+		query["namePrefix"] = request.NamePrefix
 	}
 
 	if !dara.IsNil(request.NextToken) {
@@ -3899,7 +4141,7 @@ func (client *Client) ListOptimizeTasksWithContext(ctx context.Context, agentSpa
 
 // Summary:
 //
-// Queries pipeline draft summaries. You can filter the results by the associated pipeline name and draft type.
+// Queries a list of pipeline draft summaries. Supports filtering by associated pipeline name and draft type.
 //
 // Description:
 //
@@ -4232,13 +4474,15 @@ func (client *Client) PausePipelineWithContext(ctx context.Context, agentSpace *
 //
 // - agentSpace must be an AgentSpace created under the current account.
 //
-// - source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
+// - source.type supports `logstore`, `dataset`, `trace`, and `oss`. If you select `logstore`, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.
 //
-// - If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.
+// - If you select `oss`, specify source.oss and omit source.inputFields. The server infers the input fields and ignores fromTime and toTime. To preview directly, set pipeline.nodes to `[]`. Audio, video (`media`), and MCAP (`mcap`) support only the `where`, `extend`, and `project` row-by-row processing nodes. The id of each node must be non-empty and unique within the same pipeline.
 //
-// - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.
+// - When previewing audio, video, and MCAP, the directory still lists objects, but no HEAD requests are sent to candidate files. A successful preview does not guarantee that the files can be imported. During formal execution, the service checks whether the files exist, are non-empty, and are readable before processing records.
 //
-// - A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.
+// - For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in Unix seconds. fromTime must be less than toTime.
+//
+// - The preview returns up to 5 samples and filters out internal fields of the data source. OSS tries up to 5 candidate records per batch. Records that fail to be processed or are filtered out also count towards the limit, and no additional samples are provided. If the sample is empty but the schema can be inferred, meta.schema is still returned.
 //
 // @param request - PreviewPipelineRequest
 //
@@ -5552,6 +5796,71 @@ func (client *Client) UpdateGymWithContext(ctx context.Context, agentSpace *stri
 
 // Summary:
 //
+// Updates an optimization project.
+//
+// Description:
+//
+// Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.
+//
+// @param request - UpdateOptimizationProjectRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateOptimizationProjectResponse
+func (client *Client) UpdateOptimizationProjectWithContext(ctx context.Context, agentSpace *string, projectName *string, request *UpdateOptimizationProjectRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateOptimizationProjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["clientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Config) {
+		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["description"] = request.Description
+	}
+
+	if !dara.IsNil(request.DisplayName) {
+		body["displayName"] = request.DisplayName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateOptimizationProject"),
+		Version:     dara.String("2026-05-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/agentspace/" + dara.PercentEncode(dara.StringValue(agentSpace)) + "/optimizationprojects/" + dara.PercentEncode(dara.StringValue(projectName))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateOptimizationProjectResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.
 //
 // @param request - UpdateOptimizeRunRequest
@@ -5609,7 +5918,7 @@ func (client *Client) UpdateOptimizeRunWithContext(ctx context.Context, agentSpa
 
 // Summary:
 //
-// Updates the status and type-related configurations of a specified optimization task.
+// Updates the status and type-specific configurations of a specified optimization task.
 //
 // @param request - UpdateOptimizeTaskRequest
 //
@@ -5633,6 +5942,10 @@ func (client *Client) UpdateOptimizeTaskWithContext(ctx context.Context, agentSp
 	body := map[string]interface{}{}
 	if !dara.IsNil(request.Config) {
 		body["config"] = request.Config
+	}
+
+	if !dara.IsNil(request.ExpectedUpdateTime) {
+		body["expectedUpdateTime"] = request.ExpectedUpdateTime
 	}
 
 	if !dara.IsNil(request.Status) {

@@ -20,21 +20,21 @@ type iInvokeGymActionResponseBody interface {
 }
 
 type InvokeGymActionResponseBody struct {
-	// The name of the accepted gym action.
+	// Accepted gym action name
 	//
 	// example:
 	//
 	// smoke
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The snapshot of the gym resource after the action is accepted. The assets are omitted.
+	// Gym resource snapshot after accepting the action (assets omitted)
 	Gym *Gym `json:"gym,omitempty" xml:"gym,omitempty"`
-	// The request ID.
+	// Request ID
 	//
 	// example:
 	//
 	// 9ACFB10A-1B2C-4D4E-8F6A-7B8C9D0E1F2A
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The trigger ID of the current action. You can use this ID to query the execution result in the gym.actions list of the GetGym response.
+	// Trigger ID for this action, used to correlate and query execution results in gym.actions of the GetGym response
 	//
 	// example:
 	//

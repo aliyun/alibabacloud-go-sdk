@@ -9,11 +9,19 @@ type iUpdateOptimizeTaskResponseBody interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetExtra(v map[string]interface{}) *UpdateOptimizeTaskResponseBody
+	GetExtra() map[string]interface{}
 	SetRequestId(v string) *UpdateOptimizeTaskResponseBody
 	GetRequestId() *string
 }
 
 type UpdateOptimizeTaskResponseBody struct {
+	// The version number and update time returned when saving managed backtesting configurations. Idempotent replays return the original receipt from the first save.
+	//
+	// example:
+	//
+	// {"revision":19,"updateTime":"2026-12-15T06:00:00.123456Z"}
+	Extra map[string]interface{} `json:"extra,omitempty" xml:"extra,omitempty"`
 	// The request ID.
 	//
 	// example:
@@ -30,8 +38,17 @@ func (s UpdateOptimizeTaskResponseBody) GoString() string {
 	return s.String()
 }
 
+func (s *UpdateOptimizeTaskResponseBody) GetExtra() map[string]interface{} {
+	return s.Extra
+}
+
 func (s *UpdateOptimizeTaskResponseBody) GetRequestId() *string {
 	return s.RequestId
+}
+
+func (s *UpdateOptimizeTaskResponseBody) SetExtra(v map[string]interface{}) *UpdateOptimizeTaskResponseBody {
+	s.Extra = v
+	return s
 }
 
 func (s *UpdateOptimizeTaskResponseBody) SetRequestId(v string) *UpdateOptimizeTaskResponseBody {

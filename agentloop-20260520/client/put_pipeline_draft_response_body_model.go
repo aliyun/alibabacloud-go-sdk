@@ -28,7 +28,7 @@ type iPutPipelineDraftResponseBody interface {
 }
 
 type PutPipelineDraftResponseBody struct {
-	// The creation time of the draft, in UTC RFC 3339 format.
+	// The creation time of the draft in UTC RFC 3339 format.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type PutPipelineDraftResponseBody struct {
 	//
 	// PUBLISHED
 	DraftType *string `json:"draftType,omitempty" xml:"draftType,omitempty"`
-	// The full JSON content of the draft after saving, used to restore the edit state.
+	// The full JSON content of the draft after saving, used to restore the editing state.
 	//
 	// example:
 	//
@@ -70,7 +70,7 @@ type PutPipelineDraftResponseBody struct {
 	//
 	// {"rowModel":"trace","sourceProject":"demo-project","sourceLogstore":"demo-logstore","modeKey":"create","totalFields":0,"pickerRecordCount":0,"previewNames":"","hasEntryState":false,"createdAt":1796868000000,"updatedAt":1796868300000}
 	Summary interface{} `json:"summary,omitempty" xml:"summary,omitempty"`
-	// The time when the draft was last saved, in UTC RFC 3339 format.
+	// The time when the draft was last saved in UTC RFC 3339 format.
 	//
 	// example:
 	//

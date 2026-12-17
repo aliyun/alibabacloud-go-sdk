@@ -16,13 +16,13 @@ type iDeletePipelineDraftResponseBody interface {
 }
 
 type DeletePipelineDraftResponseBody struct {
-	// Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not exist.
+	// Indicates whether a record was actually deleted. A value of true indicates that the record was deleted. A value of false indicates that the draft did not originally exist.
 	//
 	// example:
 	//
 	// true
 	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty"`
-	// The request ID used to trace this call.
+	// The request ID used to trace the call.
 	//
 	// example:
 	//

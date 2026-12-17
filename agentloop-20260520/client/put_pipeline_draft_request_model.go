@@ -26,13 +26,13 @@ type PutPipelineDraftRequest struct {
 	//
 	// PUBLISHED
 	DraftType *string `json:"draftType,omitempty" xml:"draftType,omitempty"`
-	// The full JSON content of the draft used to restore the edit state. Maximum size: 2 MiB.
+	// The full JSON content of the draft used to restore the editing state. Maximum size: 2 MiB.
 	//
 	// example:
 	//
 	// {"version":1,"taskId":"task-uuid-1","scope":{"regionId":"cn-hangzhou","agentSpaceName":"my-agent-space","sourceProject":"demo-project","sourceLogstore":"demo-logstore","modeKey":"create"},"rowModel":"trace","fieldRecords":{},"createdAt":1796868000000,"updatedAt":1796868300000}
 	Payload interface{} `json:"payload,omitempty" xml:"payload,omitempty"`
-	// The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or set to an empty string for DRAFT.
+	// The associated pipeline name. This parameter is required for PUBLISHED and must be omitted or left as an empty string for DRAFT.
 	//
 	// example:
 	//

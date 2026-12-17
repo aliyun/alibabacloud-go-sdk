@@ -9,6 +9,8 @@ type iListOptimizeRunsRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetFilters(v map[string]*string) *ListOptimizeRunsRequest
+	GetFilters() map[string]*string
 	SetMaxResults(v int32) *ListOptimizeRunsRequest
 	GetMaxResults() *int32
 	SetNextToken(v string) *ListOptimizeRunsRequest
@@ -22,6 +24,12 @@ type iListOptimizeRunsRequest interface {
 }
 
 type ListOptimizeRunsRequest struct {
+	// The available filter keys are determined by the task type. For example, BenchmarkRegression supports runScope, businessStatus, and triggerSource.
+	//
+	// example:
+	//
+	// {"runScope":"full"}
+	Filters map[string]*string `json:"filters,omitempty" xml:"filters,omitempty"`
 	// The maximum number of entries to return. Default value: 20. Maximum value: 100.
 	//
 	// example:
@@ -34,7 +42,7 @@ type ListOptimizeRunsRequest struct {
 	//
 	// MTIzNDU2Nzg5MA==
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The status used to filter results.
+	// Filters the results by status.
 	//
 	// example:
 	//
@@ -62,6 +70,10 @@ func (s ListOptimizeRunsRequest) GoString() string {
 	return s.String()
 }
 
+func (s *ListOptimizeRunsRequest) GetFilters() map[string]*string {
+	return s.Filters
+}
+
 func (s *ListOptimizeRunsRequest) GetMaxResults() *int32 {
 	return s.MaxResults
 }
@@ -80,6 +92,11 @@ func (s *ListOptimizeRunsRequest) GetWindowStartTimeBegin() *int64 {
 
 func (s *ListOptimizeRunsRequest) GetWindowStartTimeEnd() *int64 {
 	return s.WindowStartTimeEnd
+}
+
+func (s *ListOptimizeRunsRequest) SetFilters(v map[string]*string) *ListOptimizeRunsRequest {
+	s.Filters = v
+	return s
 }
 
 func (s *ListOptimizeRunsRequest) SetMaxResults(v int32) *ListOptimizeRunsRequest {

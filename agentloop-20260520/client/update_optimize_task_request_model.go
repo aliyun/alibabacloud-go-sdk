@@ -11,6 +11,8 @@ type iUpdateOptimizeTaskRequest interface {
 	GoString() string
 	SetConfig(v map[string]interface{}) *UpdateOptimizeTaskRequest
 	GetConfig() map[string]interface{}
+	SetExpectedUpdateTime(v string) *UpdateOptimizeTaskRequest
+	GetExpectedUpdateTime() *string
 	SetStatus(v string) *UpdateOptimizeTaskRequest
 	GetStatus() *string
 	SetClientToken(v string) *UpdateOptimizeTaskRequest
@@ -18,13 +20,19 @@ type iUpdateOptimizeTaskRequest interface {
 }
 
 type UpdateOptimizeTaskRequest struct {
-	// The type-related configurations. For ExperienceMining or SkillOptimize, optional prompts support only inline Markdown. The main text is saved to inputs.prompt.content, which must be a non-empty UTF-8 string of up to 16 KiB.
+	// The type-specific configurations. Optional prompts for ExperienceMining or SkillOptimize support only inline Markdown. The content is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).
 	//
 	// example:
 	//
 	// {"ioVersion":2,"inputs":{"experienceLibrary":{"type":"dataset","dataset":"experiences"},"trajectory":{"type":"sls","project":"my-project","logstore":"agent-trajectory","format":"atif"},"prompt":{"type":"inline","format":"markdown","content":"# Guidance\\nExtract evidence-backed tool contracts."}},"outputs":{"changePlan":{"type":"dataset","dataset":"experience-plans"}},"operators":["tool_contract"],"application":{"mode":"manual"}}
 	Config map[string]interface{} `json:"config,omitempty" xml:"config,omitempty"`
-	// The task status. Valid values: Enabled, Disabled.
+	// The original updateTime value returned by the most recent task query. If the version has changed, a 409 OptimizeTaskUpdateConflict error is returned.
+	//
+	// example:
+	//
+	// 2026-12-14T06:00:00.123456Z
+	ExpectedUpdateTime *string `json:"expectedUpdateTime,omitempty" xml:"expectedUpdateTime,omitempty"`
+	// Valid values: Enabled, Disabled, and Draft. When a task transitions from Draft to another status, it must pass executable configuration validation. An RSIOptimize task can return to the draft state by submitting Draft and replacing the configuration simultaneously.
 	//
 	// example:
 	//
@@ -50,6 +58,10 @@ func (s *UpdateOptimizeTaskRequest) GetConfig() map[string]interface{} {
 	return s.Config
 }
 
+func (s *UpdateOptimizeTaskRequest) GetExpectedUpdateTime() *string {
+	return s.ExpectedUpdateTime
+}
+
 func (s *UpdateOptimizeTaskRequest) GetStatus() *string {
 	return s.Status
 }
@@ -60,6 +72,11 @@ func (s *UpdateOptimizeTaskRequest) GetClientToken() *string {
 
 func (s *UpdateOptimizeTaskRequest) SetConfig(v map[string]interface{}) *UpdateOptimizeTaskRequest {
 	s.Config = v
+	return s
+}
+
+func (s *UpdateOptimizeTaskRequest) SetExpectedUpdateTime(v string) *UpdateOptimizeTaskRequest {
+	s.ExpectedUpdateTime = &v
 	return s
 }
 
