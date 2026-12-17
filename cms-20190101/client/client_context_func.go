@@ -1865,7 +1865,7 @@ func (client *Client) DeleteEventRulesWithContext(ctx context.Context, request *
 //
 // Summary:
 //
-// exporteroutput
+// Deletes a monitoring data export configuration.
 //
 // @param request - DeleteExporterOutputRequest
 //
@@ -2693,7 +2693,7 @@ func (client *Client) DeleteMonitorGroupNotifyPolicyWithContext(ctx context.Cont
 //
 // Description:
 //
-// Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
+// Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
 //
 // @param request - DeleteMonitoringAgentProcessRequest
 //
@@ -3991,7 +3991,7 @@ func (client *Client) DescribeEventRuleTargetListWithContext(ctx context.Context
 //
 // Summary:
 //
-// exporteroutput
+// Queries the monitoring data export list.
 //
 // @param request - DescribeExporterOutputListRequest
 //
@@ -4045,7 +4045,7 @@ func (client *Client) DescribeExporterOutputListWithContext(ctx context.Context,
 //
 // Description:
 //
-// This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+// This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
 //
 // @param request - DescribeExporterRuleListRequest
 //
@@ -5423,6 +5423,43 @@ func (client *Client) DescribeMetricTopWithContext(ctx context.Context, request 
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeMetricTopResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries all metric units.
+//
+// @param request - DescribeMetricUnitListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeMetricUnitListResponse
+func (client *Client) DescribeMetricUnitListWithContext(ctx context.Context, request *DescribeMetricUnitListRequest, runtime *dara.RuntimeOptions) (_result *DescribeMetricUnitListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeMetricUnitList"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeMetricUnitListResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -9145,7 +9182,7 @@ func (client *Client) PutExporterOutputWithContext(ctx context.Context, request 
 //
 // Summary:
 //
-// Invokes the PutExporterRule API operation to create or modify data export rules.
+// Invokes the PutExporterRule operation to create or modify export rules.
 //
 // @param request - PutExporterRuleRequest
 //

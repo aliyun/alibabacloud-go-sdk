@@ -1087,6 +1087,12 @@ type DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJson struct {
 	// Specifies whether to perform SSE probing.
 	Sse   *bool                                                                `json:"sse,omitempty" xml:"sse,omitempty"`
 	Steps *DescribeSiteMonitorAttributeResponseBodySiteMonitorsOptionJsonSteps `json:"steps,omitempty" xml:"steps,omitempty" type:"Struct"`
+	// Specifies whether page elements are allowed to fail to load. Valid values:
+	//
+	// - `false`: Page elements are allowed to fail to load.
+	//
+	// - `true`: Page elements are not allowed to fail to load.
+	//
 	// example:
 	//
 	// false

@@ -20,10 +20,36 @@ type iDeleteExporterOutputResponseBody interface {
 }
 
 type DeleteExporterOutputResponseBody struct {
-	Code      *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	Message   *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The status code.
+	//
+	// > A status code of 200 indicates success, and other values indicate failure.
+	//
+	// example:
+	//
+	// 200
+	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The returned message.
+	//
+	// example:
+	//
+	// Success
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 2DECF751-7AFA-43BB-8C63-2B6B07E51AE1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Success   *bool   `json:"Success,omitempty" xml:"Success,omitempty"`
+	// Indicates whether the call was successful. Valid values:
+	//
+	// - `true`: The call was successful.
+	//
+	// - `false`: The call failed.
+	//
+	// example:
+	//
+	// true
+	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
 func (s DeleteExporterOutputResponseBody) String() string {

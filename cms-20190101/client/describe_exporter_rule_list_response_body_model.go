@@ -55,9 +55,9 @@ type DescribeExporterRuleListResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request was successful. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - `true`: Successful.
 	//
-	// - `false`: The request failed.
+	// - `false`: Failed.
 	//
 	// example:
 	//

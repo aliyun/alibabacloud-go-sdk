@@ -41,6 +41,7 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"ap-northeast-2":        dara.String("metrics.ap-northeast-2.aliyuncs.com"),
 		"ap-northeast-1":        dara.String("metrics.ap-northeast-1.aliyuncs.com"),
 		"ap-southeast-1":        dara.String("metrics.ap-southeast-1.aliyuncs.com"),
+		"ap-southeast-2":        dara.String("metrics.ap-southeast-2.aliyuncs.com"),
 		"ap-southeast-3":        dara.String("metrics.ap-southeast-3.aliyuncs.com"),
 		"ap-southeast-5":        dara.String("metrics.ap-southeast-5.aliyuncs.com"),
 		"ap-southeast-6":        dara.String("metrics.ap-southeast-6.aliyuncs.com"),
@@ -53,6 +54,8 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"cn-shanghai":           dara.String("metrics.cn-shanghai.aliyuncs.com"),
 		"cn-hongkong":           dara.String("metrics.cn-hongkong.aliyuncs.com"),
 		"cn-shenzhen":           dara.String("metrics.cn-shenzhen.aliyuncs.com"),
+		"cn-nanjing":            dara.String("metrics.cn-nanjing.aliyuncs.com"),
+		"cn-fuzhou":             dara.String("metrics.cn-fuzhou.aliyuncs.com"),
 		"cn-chengdu":            dara.String("metrics.cn-chengdu.aliyuncs.com"),
 		"cn-guangzhou":          dara.String("metrics.cn-guangzhou.aliyuncs.com"),
 		"cn-huhehaote":          dara.String("metrics.cn-huhehaote.aliyuncs.com"),
@@ -60,8 +63,10 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"us-southeast-1":        dara.String("metrics.us-southeast-1.aliyuncs.com"),
 		"eu-west-1":             dara.String("metrics.eu-west-1.aliyuncs.com"),
 		"eu-west-2":             dara.String("metrics.eu-west-2.aliyuncs.com"),
+		"eu-west-3":             dara.String("metrics.eu-west-3.aliyuncs.com"),
 		"eu-central-1":          dara.String("metrics.eu-central-1.aliyuncs.com"),
 		"us-east-1":             dara.String("metrics.us-east-1.aliyuncs.com"),
+		"sa-east-1":             dara.String("metrics.sa-east-1.aliyuncs.com"),
 		"us-west-1":             dara.String("metrics.us-west-1.aliyuncs.com"),
 		"na-south-1":            dara.String("metrics.na-south-1.aliyuncs.com"),
 		"me-east-1":             dara.String("metrics.me-east-1.aliyuncs.com"),
@@ -2604,7 +2609,7 @@ func (client *Client) DeleteEventRules(request *DeleteEventRulesRequest) (_resul
 //
 // Summary:
 //
-// exporteroutput
+// Deletes a monitoring data export configuration.
 //
 // @param request - DeleteExporterOutputRequest
 //
@@ -2650,7 +2655,7 @@ func (client *Client) DeleteExporterOutputWithOptions(request *DeleteExporterOut
 //
 // Summary:
 //
-// exporteroutput
+// Deletes a monitoring data export configuration.
 //
 // @param request - DeleteExporterOutputRequest
 //
@@ -3758,7 +3763,7 @@ func (client *Client) DeleteMonitorGroupNotifyPolicy(request *DeleteMonitorGroup
 //
 // Description:
 //
-// Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
+// Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
 //
 // @param request - DeleteMonitoringAgentProcessRequest
 //
@@ -3814,7 +3819,7 @@ func (client *Client) DeleteMonitoringAgentProcessWithOptions(request *DeleteMon
 //
 // Description:
 //
-// Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocess) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
+// Before deleting a process monitoring task, call [DescribeMonitoringAgentProcesses](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-describemonitoringagentprocesses) to query the configured process monitoring tasks for the target `InstanceId` and obtain the process identifier from the returned records for the same host. If no process monitoring task is configured, call [CreateMonitoringAgentProcess](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-createmonitoringagentprocess) to create one first. A process name alone does not indicate that a corresponding monitoring configuration exists.
 //
 // @param request - DeleteMonitoringAgentProcessRequest
 //
@@ -5455,7 +5460,7 @@ func (client *Client) DescribeEventRuleTargetList(request *DescribeEventRuleTarg
 //
 // Summary:
 //
-// exporteroutput
+// Queries the monitoring data export list.
 //
 // @param request - DescribeExporterOutputListRequest
 //
@@ -5505,7 +5510,7 @@ func (client *Client) DescribeExporterOutputListWithOptions(request *DescribeExp
 //
 // Summary:
 //
-// exporteroutput
+// Queries the monitoring data export list.
 //
 // @param request - DescribeExporterOutputListRequest
 //
@@ -5530,7 +5535,7 @@ func (client *Client) DescribeExporterOutputList(request *DescribeExporterOutput
 //
 // Description:
 //
-// This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+// This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
 //
 // @param request - DescribeExporterRuleListRequest
 //
@@ -5584,7 +5589,7 @@ func (client *Client) DescribeExporterRuleListWithOptions(request *DescribeExpor
 //
 // Description:
 //
-// This topic provides an example of querying all alert rules in the alert rule list under the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule. The name of the alert rule is `Rule_01` and the ID is `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
+// This topic provides an example that queries all alert rules in the alert rule list of the current Alibaba Cloud account. The response shows that the alert rule list contains only one alert rule named `Rule_01` with the ID `applyTemplate344cfd42-0f32-4fd6-805a-88d7908a****`.
 //
 // @param request - DescribeExporterRuleListRequest
 //
@@ -7420,6 +7425,61 @@ func (client *Client) DescribeMetricTop(request *DescribeMetricTopRequest) (_res
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeMetricTopResponse{}
 	_body, _err := client.DescribeMetricTopWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries all metric units.
+//
+// @param request - DescribeMetricUnitListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeMetricUnitListResponse
+func (client *Client) DescribeMetricUnitListWithOptions(request *DescribeMetricUnitListRequest, runtime *dara.RuntimeOptions) (_result *DescribeMetricUnitListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeMetricUnitList"),
+		Version:     dara.String("2019-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeMetricUnitListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries all metric units.
+//
+// @param request - DescribeMetricUnitListRequest
+//
+// @return DescribeMetricUnitListResponse
+func (client *Client) DescribeMetricUnitList(request *DescribeMetricUnitListRequest) (_result *DescribeMetricUnitListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeMetricUnitListResponse{}
+	_body, _err := client.DescribeMetricUnitListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -12400,7 +12460,7 @@ func (client *Client) PutExporterOutput(request *PutExporterOutputRequest) (_res
 //
 // Summary:
 //
-// Invokes the PutExporterRule API operation to create or modify data export rules.
+// Invokes the PutExporterRule operation to create or modify export rules.
 //
 // @param request - PutExporterRuleRequest
 //
@@ -12466,7 +12526,7 @@ func (client *Client) PutExporterRuleWithOptions(request *PutExporterRuleRequest
 //
 // Summary:
 //
-// Invokes the PutExporterRule API operation to create or modify data export rules.
+// Invokes the PutExporterRule operation to create or modify export rules.
 //
 // @param request - PutExporterRuleRequest
 //
