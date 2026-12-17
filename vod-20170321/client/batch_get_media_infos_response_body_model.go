@@ -22,7 +22,7 @@ type iBatchGetMediaInfosResponseBody interface {
 }
 
 type BatchGetMediaInfosResponseBody struct {
-	// The list of media asset IDs for which operations are forbidden. This is typically caused by a lack of multi-application permissions. For more information, see [Multi-application](https://help.aliyun.com/document_detail/113600.html).
+	// The list of media asset IDs for which operations are forbidden. This is usually because you do not have the required permissions for the multi-application feature. For more information, see [Multi-application](https://help.aliyun.com/document_detail/113600.html).
 	ForbiddenMediaIds []*string `json:"ForbiddenMediaIds,omitempty" xml:"ForbiddenMediaIds,omitempty" type:"Repeated"`
 	// The list of media assets.
 	MediaInfos []*BatchGetMediaInfosResponseBodyMediaInfos `json:"MediaInfos,omitempty" xml:"MediaInfos,omitempty" type:"Repeated"`
@@ -211,7 +211,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMediaInfo struct {
 	//
 	// https://example.aliyundoc.com/****.jpg
 	CoverURL *string `json:"CoverURL,omitempty" xml:"CoverURL,omitempty"`
-	// The time when the audio or video file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+	// The time when the audio or video file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
@@ -223,11 +223,11 @@ type BatchGetMediaInfosResponseBodyMediaInfosMediaInfo struct {
 	//
 	// Alibaba Cloud VOD video description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline viewing. For more information, see [Offline download](https://help.aliyun.com/document_detail/86107.html). Valid values:
+	// The status of the offline download switch. After you enable the offline download feature, mobile users can use ApsaraVideo Player to cache videos to their local devices for offline playback. For more information, see [Offline download](https://help.aliyun.com/document_detail/86107.html). Valid values:
 	//
-	// - **on**: The offline download feature is enabled.
+	// - **on**: Enabled. Offline download is allowed.
 	//
-	// - **off**: The offline download feature is disabled.
+	// - **off**: Disabled. Offline download is not allowed.
 	//
 	// example:
 	//
@@ -239,13 +239,13 @@ type BatchGetMediaInfosResponseBodyMediaInfosMediaInfo struct {
 	//
 	// 7753d144efd74d6c45fe0570****
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The time when the audio or video file was last updated. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+	// The time when the audio or video file was last updated. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
 	// 2017-06-26T06:38:48Z
 	ModificationTime *string `json:"ModificationTime,omitempty" xml:"ModificationTime,omitempty"`
-	// The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within the user dimension.
+	// The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within a user.
 	//
 	// example:
 	//
@@ -263,25 +263,25 @@ type BatchGetMediaInfosResponseBodyMediaInfosMediaInfo struct {
 	//
 	// - **Success**: The media asset is restored.
 	//
-	// - **Failed**: The restoration failed.
+	// - **Failed**: The media asset failed to be restored.
 	//
 	// example:
 	//
 	// Success
 	RestoreStatus *string `json:"RestoreStatus,omitempty" xml:"RestoreStatus,omitempty"`
-	// The array of video snapshot URLs.
+	// The array of URLs for video snapshots.
 	Snapshots []*string `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
 	// The video status. Valid values:
 	//
 	// - **Uploading**: The video is being uploaded.
 	//
-	// - **UploadFail**: The upload failed.
+	// - **UploadFail**: The video failed to be uploaded.
 	//
-	// - **UploadSucc**: The upload is complete.
+	// - **UploadSucc**: The video is uploaded.
 	//
 	// - **Transcoding**: The video is being transcoded.
 	//
-	// - **TranscodeFail**: The transcoding failed.
+	// - **TranscodeFail**: The video failed to be transcoded.
 	//
 	// - **Blocked**: The video is blocked.
 	//
@@ -548,7 +548,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo struct {
 	//
 	// 771.2280
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The time when the file was created. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+	// The time when the file was created. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
@@ -560,7 +560,11 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo struct {
 	//
 	// 42.4930
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The MD5 hash value of the source file.
+	// The MD5 hash of the source file.
+	//
+	// example:
+	//
+	// 6d5f8c9a3b2e1d4c7a8b9c0d1e2f3a4b
 	FileMD5 *string `json:"FileMD5,omitempty" xml:"FileMD5,omitempty"`
 	// The file name.
 	//
@@ -574,7 +578,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo struct {
 	//
 	// http://example-bucket-****.oss-cn-shanghai.aliyuncs.com/27ffc438-164h67f57ef-0005-6884-51a-1****.mp4
 	FileURL *string `json:"FileURL,omitempty" xml:"FileURL,omitempty"`
-	// The frame rate of the file. Unit: frames per second.
+	// The frame rate of the file, in frames per second.
 	//
 	// example:
 	//
@@ -604,7 +608,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfo struct {
 	//
 	// - **Normal**: The file is uploaded.
 	//
-	// - **UploadFail**: The upload failed.
+	// - **UploadFail**: The file failed to be uploaded.
 	//
 	// - **Deleted**: The file is deleted.
 	//
@@ -801,13 +805,13 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamList struct
 	//
 	// 1
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The long name of the codec.
+	// The long name of the codec format.
 	//
 	// example:
 	//
 	// AAC (Advanced Audio Coding)
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The short name of the codec.
+	// The short name of the codec format.
 	//
 	// example:
 	//
@@ -837,7 +841,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamList struct
 	//
 	// 3.227574
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
-	// The index of the audio stream, which indicates the position of the audio stream in all media streams.
+	// The index of the audio stream, which identifies the position of the audio stream in all media streams.
 	//
 	// example:
 	//
@@ -855,7 +859,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamList struct
 	//
 	// 1
 	NumFrames *string `json:"NumFrames,omitempty" xml:"NumFrames,omitempty"`
-	// The sampling format.
+	// The sample format.
 	//
 	// example:
 	//
@@ -867,7 +871,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoAudioStreamList struct
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+	// The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
@@ -1050,13 +1054,13 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamList struct
 	//
 	// 500
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The long name of the codec.
+	// The long name of the codec format.
 	//
 	// example:
 	//
 	// H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
 	CodecLongName *string `json:"CodecLongName,omitempty" xml:"CodecLongName,omitempty"`
-	// The short name of the codec.
+	// The short name of the codec format.
 	//
 	// example:
 	//
@@ -1104,7 +1108,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamList struct
 	//
 	// HDR
 	HDRType *string `json:"HDRType,omitempty" xml:"HDRType,omitempty"`
-	// Indicates whether the video contains B-frames.
+	// Specifies whether the video has B-frames.
 	//
 	// example:
 	//
@@ -1116,7 +1120,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamList struct
 	//
 	// 320
 	Height *string `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The index of the video stream, which indicates the position of the video stream in all media streams.
+	// The index of the video stream, which identifies the position of the video stream in all media streams.
 	//
 	// example:
 	//
@@ -1152,7 +1156,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamList struct
 	//
 	// Main
 	Profile *string `json:"Profile,omitempty" xml:"Profile,omitempty"`
-	// The rotation angle of the video. Value range: [0, 360).
+	// The rotation angle of the video. Valid values: [0, 360).
 	//
 	// example:
 	//
@@ -1164,7 +1168,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamList struct
 	//
 	// 0:1
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time. The time follows the yyyy-MM-ddTHH:mm:ssZ format and is displayed in UTC.
+	// The start time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
@@ -1413,7 +1417,7 @@ func (s *BatchGetMediaInfosResponseBodyMediaInfosMezzanineInfoVideoStreamList) V
 }
 
 type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
-	// The color depth. The value is an integer.
+	// The color bit depth. The value is an integer.
 	//
 	// example:
 	//
@@ -1425,13 +1429,13 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	//
 	// 450.878
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The short name of the codec.
+	// The short name of the codec format.
 	//
 	// example:
 	//
 	// h264
 	CodecName *string `json:"CodecName,omitempty" xml:"CodecName,omitempty"`
-	// The creation time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The creation time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
 	//
 	// example:
 	//
@@ -1439,25 +1443,25 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
 	// The definition of the video stream. Valid values:
 	//
-	// - **FD**: smooth
+	// - **FD**: Smooth.
 	//
-	// - **LD**: standard definition
+	// - **LD**: Standard definition.
 	//
-	// - **SD**: high definition
+	// - **SD**: High definition.
 	//
-	// - **HD**: ultra-high definition
+	// - **HD**: Ultra high definition.
 	//
-	// - **OD**: original quality
+	// - **OD**: Original.
 	//
-	// - **2K**: 2K
+	// - **2K**: 2K.
 	//
-	// - **4K**: 4K
+	// - **4K**: 4K.
 	//
-	// - **SQ**: standard audio quality
+	// - **SQ**: Standard sound quality.
 	//
-	// - **HQ**: high audio quality
+	// - **HQ**: High sound quality.
 	//
-	// - **AUTO**: adaptive bitrate
+	// - **AUTO**: Adaptive bitrate.
 	//
 	// example:
 	//
@@ -1471,9 +1475,9 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
 	// Specifies whether the media stream is encrypted. Valid values:
 	//
-	// - **0**: no
+	// - **0**: No.
 	//
-	// - **1**: yes
+	// - **1**: Yes.
 	//
 	// example:
 	//
@@ -1481,9 +1485,9 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	Encrypt *int64 `json:"Encrypt,omitempty" xml:"Encrypt,omitempty"`
 	// The encryption mode of the media stream. Valid values:
 	//
-	// - **License**: local decryption mode
+	// - **License**: Local decryption mode.
 	//
-	// > If the encryption mode is **License**, the stream can only be played by using the ApsaraVideo Player SDK.
+	// > If the encryption mode is **License**, the video can be played only by using the ApsaraVideo Player SDK.
 	//
 	// example:
 	//
@@ -1491,11 +1495,11 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	EncryptMode *string `json:"EncryptMode,omitempty" xml:"EncryptMode,omitempty"`
 	// The encryption type of the media stream. Valid values:
 	//
-	// - **AliyunVoDEncryption**: Alibaba Cloud video encryption
+	// - **AliyunVoDEncryption**: Alibaba Cloud video encryption.
 	//
-	// - **HLSEncryption**: HLS encryption
+	// - **HLSEncryption**: HLS encryption.
 	//
-	// > If the encryption type is **AliyunVoDEncryption**, the stream can only be played by using the ApsaraVideo Player SDK.
+	// > If the encryption type is **AliyunVoDEncryption**, the video can be played only by using the ApsaraVideo Player SDK.
 	//
 	// example:
 	//
@@ -1503,9 +1507,9 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	EncryptType *string `json:"EncryptType,omitempty" xml:"EncryptType,omitempty"`
 	// The format of the media stream.
 	//
-	// - If the media file is a video, valid values are **mp4*	- and **m3u8**.
+	// - If the media file is a video, the value is **mp4*	- or **m3u8**.
 	//
-	// - If the media file is audio-only, the valid value is **mp3**.
+	// - If the media file is audio-only, the value is **mp3**.
 	//
 	// example:
 	//
@@ -1535,13 +1539,13 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	//
 	// HLG
 	HDRType *string `json:"HDRType,omitempty" xml:"HDRType,omitempty"`
-	// The height of the media stream. Unit: pixels.
+	// The height of the media stream. Unit: px.
 	//
 	// example:
 	//
 	// 640
 	Height *int64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The custom watermark information for the copyright watermark. This field is returned only when `JobType` is set to `2`.
+	// The custom watermark information of the copyright watermark. This field is returned only when JobType is 2.
 	//
 	// example:
 	//
@@ -1555,15 +1559,15 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
 	// The digital watermarking type. Valid values:
 	//
-	// - **1**: tracing watermark
+	// - **1**: Tracing watermark.
 	//
-	// - **2**: copyright watermark
+	// - **2**: Copyright watermark.
 	//
 	// example:
 	//
 	// 2
 	JobType *int32 `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The update time in the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The update time. Format: yyyy-MM-ddTHH:mm:ssZ (UTC).
 	//
 	// example:
 	//
@@ -1571,11 +1575,11 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	ModificationTime *string `json:"ModificationTime,omitempty" xml:"ModificationTime,omitempty"`
 	// The transcoding type. Valid values:
 	//
-	// - **0**: standard transcoding
+	// - **0**: Standard transcoding.
 	//
-	// - **1.0**: Narrowband HD 1.0 transcoding
+	// - **1.0**: Narrowband HD 1.0 transcoding.
 	//
-	// - **2.0**: Narrowband HD 2.0 transcoding
+	// - **2.0**: Narrowband HD 2.0 transcoding.
 	//
 	// example:
 	//
@@ -1589,7 +1593,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	//
 	// 418112
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The output specification of video transcoding. For more information about the valid values and descriptions, see [Output specifications: Specification](~~124671#section-6bv-l0g-opq~~).
+	// The output specification of the audio and video transcoding. For more information about the valid values and descriptions, see [Output specifications: Specification](~~124671#section-6bv-l0g-opq~~).
 	//
 	// example:
 	//
@@ -1599,15 +1603,13 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	//
 	// - **Normal**: The stream is in the normal state. This state marks the latest transcoded stream for each definition and format.
 	//
-	// - **Invisible**: The stream is in the invisible state. If multiple transcoded streams exist for the same definition and format, only the latest stream is marked as Normal, and the other streams are marked as Invisible.
+	// - **Invisible**: The stream is in the invisible state. If multiple duplicate transcoded streams exist for the same definition and format, only the latest stream is marked as normal, and the other streams are marked as invisible.
 	//
 	// example:
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The type of the media stream.
-	//
-	// If the media stream is a video, the value is **video**. If the media stream is audio-only, the value is **audio**.
+	// The type of the media stream. If the media stream is a video, the value is **video**. If the media stream is audio-only, the value is **audio**.
 	//
 	// example:
 	//
@@ -1631,7 +1633,7 @@ type BatchGetMediaInfosResponseBodyMediaInfosPlayInfoList struct {
 	//
 	// dgfn26457856****
 	WatermarkId *string `json:"WatermarkId,omitempty" xml:"WatermarkId,omitempty"`
-	// The width of the media stream. Unit: pixels.
+	// The width of the media stream. Unit: px.
 	//
 	// example:
 	//

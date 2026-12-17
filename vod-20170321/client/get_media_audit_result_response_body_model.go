@@ -16,7 +16,7 @@ type iGetMediaAuditResultResponseBody interface {
 }
 
 type GetMediaAuditResultResponseBody struct {
-	// The moderation result.
+	// The content moderation result.
 	MediaAuditResult *GetMediaAuditResultResponseBodyMediaAuditResult `json:"MediaAuditResult,omitempty" xml:"MediaAuditResult,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -64,11 +64,11 @@ func (s *GetMediaAuditResultResponseBody) Validate() error {
 type GetMediaAuditResultResponseBodyMediaAuditResult struct {
 	// The moderated content that contains violations. Multiple values are separated by commas (,). Valid values:
 	//
-	// - **video**: Video.
+	// - **video**: video.
 	//
-	// - **image-cover**: Thumbnail.
+	// - **image-cover**: thumbnail.
 	//
-	// - **text-title**: Title.
+	// - **text-title**: title.
 	//
 	// example:
 	//
@@ -78,33 +78,33 @@ type GetMediaAuditResultResponseBodyMediaAuditResult struct {
 	AudioResult []*GetMediaAuditResultResponseBodyMediaAuditResultAudioResult `json:"AudioResult,omitempty" xml:"AudioResult,omitempty" type:"Repeated"`
 	// The image moderation result.
 	ImageResult []*GetMediaAuditResultResponseBodyMediaAuditResultImageResult `json:"ImageResult,omitempty" xml:"ImageResult,omitempty" type:"Repeated"`
-	// The category of the moderation result. Multiple values are separated by commas (,). Valid values:
+	// The category of the content moderation result. Multiple values are separated by commas (,). Valid values:
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornographic content.
 	//
-	// - **terrorism**: Terrorist and political content.
+	// - **terrorism**: terrorism and political content.
 	//
-	// - **ad**: Image and text violations.
+	// - **ad**: image and text violations.
 	//
-	// - **live**: Inappropriate scenes.
+	// - **live**: undesirable scenes.
 	//
-	// - **logo**: Image logos.
+	// - **logo**: image logos.
 	//
-	// - **audio**: Audio anti-spam.
+	// - **audio**: audio anti-spam.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
 	// example:
 	//
 	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
@@ -226,49 +226,49 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResult) Validate() error {
 type GetMediaAuditResultResponseBodyMediaAuditResultAudioResult struct {
 	// The category of the moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **spam**: Spam.
+	// - **spam**: spam.
 	//
-	// - **ad**: Ads.
+	// - **ad**: ads.
 	//
-	// - **politics**: Political content.
+	// - **politics**: political content.
 	//
-	// - **terrorism**: Terrorist content.
+	// - **terrorism**: terrorism.
 	//
-	// - **abuse**: Abuse.
+	// - **abuse**: abuse.
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornography.
 	//
-	// - **flood**: Flooding.
+	// - **flood**: flooding.
 	//
-	// - **contraband**: Contraband.
+	// - **contraband**: contraband.
 	//
-	// - **meaningless**: Meaningless content.
+	// - **meaningless**: meaningless.
 	//
 	// example:
 	//
 	// normal
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The moderation scenario. Fixed value: **antispam**.
+	// The moderation scene. Fixed value: **antispam**.
 	//
 	// example:
 	//
 	// antispam
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
-	// The confidence score for the matched label in the audio. Valid values: `[0, 100]`. The score indicates the probability that the audio belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the audio that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the audio belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 99.91
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
@@ -327,17 +327,17 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultAudioResult) Validate() 
 type GetMediaAuditResultResponseBodyMediaAuditResultImageResult struct {
 	// The category of the image moderation result. Multiple values are separated by commas (,). Valid values:
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornographic content.
 	//
-	// - **terrorism**: Terrorist and political content.
+	// - **terrorism**: terrorism and political content.
 	//
-	// - **ad**: Image and text violations.
+	// - **ad**: image and text violations.
 	//
-	// - **live**: Inappropriate scenes.
+	// - **live**: undesirable scenes.
 	//
-	// - **logo**: Image logos.
+	// - **logo**: image logos.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
 	// example:
 	//
@@ -345,13 +345,13 @@ type GetMediaAuditResultResponseBodyMediaAuditResultImageResult struct {
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 	// The details of the image moderation result.
 	Result []*GetMediaAuditResultResponseBodyMediaAuditResultImageResultResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
@@ -440,121 +440,121 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultImageResult) Validate() 
 type GetMediaAuditResultResponseBodyMediaAuditResultImageResultResult struct {
 	// The category of the moderation result.
 	//
-	// When the scene is **porn**, valid values are:
+	// If the scene is **porn**, valid values:
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornography.
 	//
-	// - **sexy**: Sexy content.
+	// - **sexy**: sexy.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// When the scene is **terrorism**, valid values are:
+	// If the scene is **terrorism**, valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **bloody**: Bloody content.
+	// - **bloody**: bloody.
 	//
-	// - **explosion**: Explosions and smoke.
+	// - **explosion**: explosion and smoke.
 	//
-	// - **outfit**: Special outfits.
+	// - **outfit**: special outfits.
 	//
-	// - **logo**: Special logos.
+	// - **logo**: special logos.
 	//
-	// - **weapon**: Weapons.
+	// - **weapon**: weapons.
 	//
-	// - **politics**: Political content.
+	// - **politics**: political content.
 	//
-	// - **violence**: Violence.
+	// - **violence**: fighting.
 	//
-	// - **crowd**: Crowds.
+	// - **crowd**: gatherings.
 	//
-	// - **parade**: Parades.
+	// - **parade**: parades.
 	//
-	// - **carcrash**: Car crashes.
+	// - **carcrash**: car crashes.
 	//
-	// - **flag**: Flags.
+	// - **flag**: flags.
 	//
-	// - **location**: Landmarks.
+	// - **location**: landmarks.
 	//
-	// - **others**: Others.
+	// - **others**: others.
 	//
-	// When the scene is **ad**, valid values are:
+	// If the scene is **ad**, valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **ad**: Other ads.
+	// - **ad**: other ads.
 	//
-	// - **politics**: Text containing political content.
+	// - **politics**: text containing political content.
 	//
-	// - **porn**: Text containing pornographic content.
+	// - **porn**: text containing pornographic content.
 	//
-	// - **abuse**: Text containing abusive content.
+	// - **abuse**: text containing abusive content.
 	//
-	// - **terrorism**: Text containing terrorist content.
+	// - **terrorism**: text containing terrorism content.
 	//
-	// - **contraband**: Text containing contraband content.
+	// - **contraband**: text containing contraband content.
 	//
-	// - **spam**: Text containing other spam content.
+	// - **spam**: text containing other spam content.
 	//
-	// - **npx**: Intrusive ads.
+	// - **npx**: intrusive ads.
 	//
 	// - **qrcode**: QR codes.
 	//
-	// - **programCode**: Mini program codes.
+	// - **programCode**: mini program codes.
 	//
-	// When the scene is **live**, valid values are:
+	// If the scene is **live**, valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **meaningless**: No content in the image, such as a black or white screen.
+	// - **meaningless**: no content in the image, such as a black or white screen.
 	//
 	// - **PIP**: Picture-in-Picture (PiP).
 	//
-	// - **smoking**: Smoking.
+	// - **smoking**: smoking.
 	//
-	// - **drivelive**: Live streaming in a car.
+	// - **drivelive**: live streaming in a vehicle.
 	//
-	// When the scene is **logo**, valid values are:
+	// If the scene is **logo**, valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **TV**: Regulated logos.
+	// - **TV**: regulated logos.
 	//
-	// - **trademark**: Trademarks.
+	// - **trademark**: trademarks.
 	//
 	// example:
 	//
 	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The moderation scenario. Valid values:
+	// The moderation scene. Valid values:
 	//
-	// - **porn**: Pornography detection.
+	// - **porn**: pornography detection.
 	//
-	// - **terrorism**: Terrorist and political content detection.
+	// - **terrorism**: terrorism and political content detection.
 	//
-	// - **ad**: Image and text violation detection.
+	// - **ad**: image and text violation detection.
 	//
-	// - **live**: Inappropriate scene detection.
+	// - **live**: undesirable scene detection.
 	//
-	// - **logo**: Image logo detection.
+	// - **logo**: image logo detection.
 	//
 	// example:
 	//
 	// porn
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
-	// The confidence score for the matched label in the image. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the image that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the image belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100.00000
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
@@ -619,43 +619,43 @@ type GetMediaAuditResultResponseBodyMediaAuditResultTextResult struct {
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The category of the moderation result. Valid values:
 	//
-	// - **spam**: Spam.
+	// - **spam**: spam.
 	//
-	// - **ad**: Ads.
+	// - **ad**: ads.
 	//
-	// - **abuse**: Abuse.
+	// - **abuse**: abuse.
 	//
-	// - **flood**: Flooding.
+	// - **flood**: flooding.
 	//
-	// - **contraband**: Contraband.
+	// - **contraband**: contraband.
 	//
-	// - **meaningless**: Meaningless content.
+	// - **meaningless**: meaningless.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
 	// example:
 	//
 	// ad
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The moderation scenario. Fixed value: **antispam**.
+	// The moderation scene. Fixed value: **antispam**.
 	//
 	// example:
 	//
 	// antispam
 	Scene *string `json:"Scene,omitempty" xml:"Scene,omitempty"`
-	// The confidence score for the matched label in the text snapshot. Valid values: `[0, 100]`. The score indicates the probability that the text belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the text snapshot that hits the label. Valid values: `[0, 100]`. The score indicates the probability that the text belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100.00000
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
@@ -738,39 +738,39 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultTextResult) Validate() e
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResult struct {
 	// The ad moderation result.
 	AdResult *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult `json:"AdResult,omitempty" xml:"AdResult,omitempty" type:"Struct"`
-	// The GreenEnhanced moderation result.
+	// The moderation result for the GreenEnhanced route.
 	GreenEnhancedResult *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResult `json:"GreenEnhancedResult,omitempty" xml:"GreenEnhancedResult,omitempty" type:"Struct"`
 	// The category of the moderation result. Valid values:
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornographic content.
 	//
-	// - **terrorism**: Terrorist and political content.
+	// - **terrorism**: terrorism and political content.
 	//
-	// - **ad**: Image and text violations.
+	// - **ad**: image and text violations.
 	//
-	// - **live**: Inappropriate scenes.
+	// - **live**: undesirable scenes.
 	//
-	// - **logo**: Image logos.
+	// - **logo**: image logos.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
 	// example:
 	//
 	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The inappropriate content moderation result.
+	// The undesirable content moderation result.
 	LiveResult *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResult `json:"LiveResult,omitempty" xml:"LiveResult,omitempty" type:"Struct"`
 	// The logo moderation result.
 	LogoResult *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResult `json:"LogoResult,omitempty" xml:"LogoResult,omitempty" type:"Struct"`
-	// The pornography moderation result.
+	// The pornography detection result.
 	PornResult *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResult `json:"PornResult,omitempty" xml:"PornResult,omitempty" type:"Struct"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
@@ -895,61 +895,61 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResult) Validate() 
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResult struct {
-	// The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
-	// The number of video snapshots for each category in the moderation result.
+	// The categories of the moderation results and the number of video snapshots for each category.
 	CounterList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
 	// The category of the ad moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **ad**: Other ads.
+	// - **ad**: other ads.
 	//
-	// - **politics**: Text containing political content.
+	// - **politics**: text containing political content.
 	//
-	// - **porn**: Text containing pornographic content.
+	// - **porn**: text containing pornographic content.
 	//
-	// - **abuse**: Text containing abusive content.
+	// - **abuse**: text containing abusive content.
 	//
-	// - **terrorism**: Text containing terrorist content.
+	// - **terrorism**: text containing terrorism content.
 	//
-	// - **contraband**: Text containing contraband content.
+	// - **contraband**: text containing contraband content.
 	//
-	// - **spam**: Text containing other spam content.
+	// - **spam**: text containing other spam content.
 	//
-	// - **npx**: Intrusive ads.
+	// - **npx**: intrusive ads.
 	//
 	// - **qrcode**: QR codes.
 	//
-	// - **programCode**: Mini program codes.
+	// - **programCode**: mini program codes.
 	//
 	// example:
 	//
 	// ad
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the matched label.
+	// The information about the video snapshots with the highest scores for the hit label.
 	TopList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -1046,27 +1046,27 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultCounterLi
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The category of the ad moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **ad**: Other ads.
+	// - **ad**: other ads.
 	//
-	// - **politics**: Text containing political content.
+	// - **politics**: text containing political content.
 	//
-	// - **porn**: Text containing pornographic content.
+	// - **porn**: text containing pornographic content.
 	//
-	// - **abuse**: Text containing abusive content.
+	// - **abuse**: text containing abusive content.
 	//
-	// - **terrorism**: Text containing terrorist content.
+	// - **terrorism**: text containing terrorism content.
 	//
-	// - **contraband**: Text containing contraband content.
+	// - **contraband**: text containing contraband content.
 	//
-	// - **spam**: Text containing other spam content.
+	// - **spam**: text containing other spam content.
 	//
-	// - **npx**: Intrusive ads.
+	// - **npx**: intrusive ads.
 	//
 	// - **qrcode**: QR codes.
 	//
-	// - **programCode**: Mini program codes.
+	// - **programCode**: mini program codes.
 	//
 	// example:
 	//
@@ -1107,33 +1107,33 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultCount
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultTopList struct {
 	// The category of the ad moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **ad**: Other ads.
+	// - **ad**: other ads.
 	//
-	// - **politics**: Text containing political content.
+	// - **politics**: text containing political content.
 	//
-	// - **porn**: Text containing pornographic content.
+	// - **porn**: text containing pornographic content.
 	//
-	// - **abuse**: Text containing abusive content.
+	// - **abuse**: text containing abusive content.
 	//
-	// - **terrorism**: Text containing terrorist content.
+	// - **terrorism**: text containing terrorism content.
 	//
-	// - **contraband**: Text containing contraband content.
+	// - **contraband**: text containing contraband content.
 	//
-	// - **spam**: Text containing other spam content.
+	// - **spam**: text containing other spam content.
 	//
-	// - **npx**: Intrusive ads.
+	// - **npx**: intrusive ads.
 	//
 	// - **qrcode**: QR codes.
 	//
-	// - **programCode**: Mini program codes.
+	// - **programCode**: mini program codes.
 	//
 	// example:
 	//
 	// ad
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
@@ -1202,7 +1202,11 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultAdResultTopLi
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResult struct {
-	// The average confidence score of the matched frames. This parameter is not returned if no frames are matched.
+	// The average confidence score of the matched frames. This field is left empty if no frames are matched.
+	//
+	// example:
+	//
+	// 99.5
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
 	// The aggregation of violation label counts, including Label for the Green label and Count for the number of matched frames for the label.
 	CounterList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
@@ -1212,9 +1216,13 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResu
 	//
 	// normal
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The maximum confidence score of the matched frames. This parameter is not returned if no frames are matched.
+	// The maximum confidence score of the matched frames. This field is left empty if no frames are matched.
+	//
+	// example:
+	//
+	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The image moderation conclusion, which is mapped from frameResult.riskLevel: high is mapped to block, medium or low is mapped to review, and none is mapped to pass.
+	// The frame moderation conclusion, which is mapped from frameResult.riskLevel: high maps to block, medium or low maps to review, and none maps to pass.
 	//
 	// example:
 	//
@@ -1309,9 +1317,17 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhanced
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResultCounterList struct {
-	// The number of video snapshots for the corresponding label.
+	// The number of video frames for the corresponding label.
+	//
+	// example:
+	//
+	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The moderation result label.
+	//
+	// example:
+	//
+	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 }
 
@@ -1347,12 +1363,28 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhanced
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhancedResultTopList struct {
 	// The moderation result category.
+	//
+	// example:
+	//
+	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The confidence score of the video snapshot that matches the label.
+	// The confidence score of the video snapshot for the matched label.
+	//
+	// example:
+	//
+	// 99.5
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The timestamp of the video snapshot in the video.
+	// The position of the video snapshot in the video.
+	//
+	// example:
+	//
+	// 2026-01-02T03:04:05Z
 	Timestamp *string `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
 	// The URL of the video snapshot.
+	//
+	// example:
+	//
+	// https://example.com/audit/snapshot-00001.jpg
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 
@@ -1405,49 +1437,49 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultGreenEnhanced
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResult struct {
-	// The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
-	// The number of video snapshots for each inappropriate content category in the moderation result.
+	// The categories of the undesirable moderation results and the number of video snapshots for each category.
 	CounterList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
 	// The category of the moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **meaningless**: No content in the image, such as a black or white screen.
+	// - **meaningless**: no content in the image, such as a black or white screen.
 	//
 	// - **PIP**: Picture-in-Picture (PiP).
 	//
-	// - **smoking**: Smoking.
+	// - **smoking**: smoking.
 	//
-	// - **drivelive**: Live streaming in a car.
+	// - **drivelive**: live streaming in a vehicle.
 	//
 	// example:
 	//
 	// smoking
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the matched label.
+	// The information about the video snapshots with the highest scores for the hit label.
 	TopList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -1544,15 +1576,15 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultCounter
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The category of the moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **meaningless**: No content in the image, such as a black or white screen.
+	// - **meaningless**: no content in the image, such as a black or white screen.
 	//
 	// - **PIP**: Picture-in-Picture (PiP).
 	//
-	// - **smoking**: Smoking.
+	// - **smoking**: smoking.
 	//
-	// - **drivelive**: Live streaming in a car.
+	// - **drivelive**: live streaming in a vehicle.
 	//
 	// example:
 	//
@@ -1593,21 +1625,21 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultCou
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultTopList struct {
 	// The category of the moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **meaningless**: No content in the image, such as a black or white screen.
+	// - **meaningless**: no content in the image, such as a black or white screen.
 	//
 	// - **PIP**: Picture-in-Picture (PiP).
 	//
-	// - **smoking**: Smoking.
+	// - **smoking**: smoking.
 	//
-	// - **drivelive**: Live streaming in a car.
+	// - **drivelive**: live streaming in a vehicle.
 	//
 	// example:
 	//
 	// smoking
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
@@ -1676,45 +1708,45 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLiveResultTop
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResult struct {
-	// The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
-	// The number of video snapshots for each category in the moderation result.
+	// The categories of the moderation results and the number of video snapshots for each category.
 	CounterList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
 	// The category of the logo moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **TV**: Regulated logos.
+	// - **TV**: regulated logos.
 	//
-	// - **trademark**: Trademarks.
+	// - **trademark**: trademarks.
 	//
 	// example:
 	//
 	// TV
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the content moderation result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the matched label.
+	// The information about the video snapshots with the highest scores for the hit label.
 	TopList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -1811,11 +1843,11 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultCounter
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The category of the logo moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **TV**: Regulated logos.
+	// - **TV**: regulated logos.
 	//
-	// - **trademark**: Trademarks.
+	// - **trademark**: trademarks.
 	//
 	// example:
 	//
@@ -1856,17 +1888,17 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultCou
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultTopList struct {
 	// The category of the logo moderation result. Valid values:
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
-	// - **TV**: Regulated logos.
+	// - **TV**: regulated logos.
 	//
-	// - **trademark**: Trademarks.
+	// - **trademark**: trademarks.
 	//
 	// example:
 	//
 	// TV
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
@@ -1935,45 +1967,45 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultLogoResultTop
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResult struct {
-	// The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
-	// The number of video snapshots for each category in the moderation result.
+	// The categories of the moderation results and the number of video snapshots for each category.
 	CounterList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
-	// The pornography moderation result. Valid values:
+	// The pornography detection result. Valid values:
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornography.
 	//
-	// - **sexy**: Sexy content.
+	// - **sexy**: sexy.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
 	// example:
 	//
 	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The pornography moderation suggestion. Valid values:
+	// The suggestion for the pornography detection result. Valid values:
 	//
-	// - **block**: The content is blocked.
+	// - **block**: violation.
 	//
-	// - **review**: The content requires manual review.
+	// - **review**: suspected.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: passed.
 	//
 	// example:
 	//
 	// pass
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the matched label.
+	// The information about the video snapshots with the highest scores for the hit label.
 	TopList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -2068,13 +2100,13 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultCounter
 	//
 	// 1
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The pornography moderation result. Valid values:
+	// The pornography detection result. Valid values:
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornography.
 	//
-	// - **sexy**: Sexy content.
+	// - **sexy**: sexy.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
 	// example:
 	//
@@ -2113,19 +2145,19 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultCou
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultTopList struct {
-	// The pornography moderation result. Valid values:
+	// The pornography detection result. Valid values:
 	//
-	// - **porn**: Pornographic content.
+	// - **porn**: pornography.
 	//
-	// - **sexy**: Sexy content.
+	// - **sexy**: sexy.
 	//
-	// - **normal**: Normal content.
+	// - **normal**: normal.
 	//
 	// example:
 	//
 	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
@@ -2194,7 +2226,7 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultPornResultTop
 }
 
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResult struct {
-	// The average confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The average score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
@@ -2204,39 +2236,39 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResult s
 	CounterList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
 	// The moderation label for terrorism and political content. Valid values:
 	//
-	// - **normal**: The content is normal.
+	// - **normal**: normal
 	//
-	// - **bloody**: The content contains bloody scenes.
+	// - **bloody**: bloody scenes
 	//
-	// - **explosion**: The content contains explosions and smoke.
+	// - **explosion**: explosions or smoke
 	//
-	// - **outfit**: The content contains special outfits.
+	// - **outfit**: special outfits
 	//
-	// - **logo**: The content contains special logos.
+	// - **logo**: special logos
 	//
-	// - **weapon**: The content contains weapons.
+	// - **weapon**: weapons
 	//
-	// - **politics**: The content contains political elements.
+	// - **politics**: political content
 	//
-	// - **violence**: The content contains violence.
+	// - **violence**: fighting or violence
 	//
-	// - **crowd**: The content contains crowd gatherings.
+	// - **crowd**: crowd gathering
 	//
-	// - **parade**: The content contains parades.
+	// - **parade**: parades
 	//
-	// - **carcrash**: The content contains car crash scenes.
+	// - **carcrash**: car crash scenes
 	//
-	// - **flag**: The content contains flags.
+	// - **flag**: flags
 	//
-	// - **location**: The content contains landmarks.
+	// - **location**: landmarks
 	//
-	// - **others**: The content contains other elements.
+	// - **others**: other content
 	//
 	// example:
 	//
 	// normal
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The maximum confidence score for the matched label in the video snapshots. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The highest score of the video snapshots that hit the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//
@@ -2248,13 +2280,13 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResult s
 	//
 	// - **review**: The content requires manual review.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: The content passes the review.
 	//
 	// example:
 	//
 	// pass
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the matched label.
+	// The information about the video snapshots with the highest scores for the hit label.
 	TopList []*GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -2351,33 +2383,33 @@ type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResultCo
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
 	// The moderation label for terrorism and political content. Valid values:
 	//
-	// - **normal**: The content is normal.
+	// - **normal**: normal
 	//
-	// - **bloody**: The content contains bloody scenes.
+	// - **bloody**: bloody scenes
 	//
-	// - **explosion**: The content contains explosions and smoke.
+	// - **explosion**: explosions or smoke
 	//
-	// - **outfit**: The content contains special outfits.
+	// - **outfit**: special outfits
 	//
-	// - **logo**: The content contains special logos.
+	// - **logo**: special logos
 	//
-	// - **weapon**: The content contains weapons.
+	// - **weapon**: weapons
 	//
-	// - **politics**: The content contains political elements.
+	// - **politics**: political content
 	//
-	// - **violence**: The content contains violence.
+	// - **violence**: fighting or violence
 	//
-	// - **crowd**: The content contains crowd gatherings.
+	// - **crowd**: crowd gathering
 	//
-	// - **parade**: The content contains parades.
+	// - **parade**: parades
 	//
-	// - **carcrash**: The content contains car crash scenes.
+	// - **carcrash**: car crash scenes
 	//
-	// - **flag**: The content contains flags.
+	// - **flag**: flags
 	//
-	// - **location**: The content contains landmarks.
+	// - **location**: landmarks
 	//
-	// - **others**: The content contains other elements.
+	// - **others**: other content
 	//
 	// example:
 	//
@@ -2418,39 +2450,39 @@ func (s *GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResu
 type GetMediaAuditResultResponseBodyMediaAuditResultVideoResultTerrorismResultTopList struct {
 	// The moderation label for terrorism and political content. Valid values:
 	//
-	// - **normal**: The content is normal.
+	// - **normal**: normal
 	//
-	// - **bloody**: The content contains bloody scenes.
+	// - **bloody**: bloody scenes
 	//
-	// - **explosion**: The content contains explosions and smoke.
+	// - **explosion**: explosions or smoke
 	//
-	// - **outfit**: The content contains special outfits.
+	// - **outfit**: special outfits
 	//
-	// - **logo**: The content contains special logos.
+	// - **logo**: special logos
 	//
-	// - **weapon**: The content contains weapons.
+	// - **weapon**: weapons
 	//
-	// - **politics**: The content contains political elements.
+	// - **politics**: political content
 	//
-	// - **violence**: The content contains violence.
+	// - **violence**: fighting or violence
 	//
-	// - **crowd**: The content contains crowd gatherings.
+	// - **crowd**: crowd gathering
 	//
-	// - **parade**: The content contains parades.
+	// - **parade**: parades
 	//
-	// - **carcrash**: The content contains car crash scenes.
+	// - **carcrash**: car crash scenes
 	//
-	// - **flag**: The content contains flags.
+	// - **flag**: flags
 	//
-	// - **location**: The content contains landmarks.
+	// - **location**: landmarks
 	//
-	// - **others**: The content contains other elements.
+	// - **others**: other content
 	//
 	// example:
 	//
 	// normal
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The confidence score for the matched label in the video snapshot. Valid values: `[0, 100]`. The score is accurate to 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding category. A higher score indicates higher accuracy.
+	// The score of the video snapshot that hits the label. Valid values: `[0, 100]`. The precision is 10 decimal places. The score indicates the probability that the video snapshot belongs to the corresponding label category. A higher score indicates higher accuracy.
 	//
 	// example:
 	//

@@ -275,19 +275,17 @@ func (client *Client) AddEditingProjectMaterialsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on the template.
+// Creates a ManifestEdit track orchestration template for the SubmitEditMediaManifestJob task to configure video, audio, and subtitle tracks based on fixed template settings.
 //
 // Description:
 //
-// ## Request description
+// - The **Name*	- parameter is required. It must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.
 //
-// - The `Name` parameter is required and must pass the `COMPLEX_STRING_SPACE_ALLOWED` format validation.
+// - **Templates*	- is a list of track template configurations. You can specify up to three templates, and the **Type*	- values must be unique. If a track type (Video, Audio, or Subtitle) is not specified, a placeholder item in the disabled state is automatically added.
 //
-// - Other parameters are optional, but if provided, they must meet the corresponding format requirements.
+// - Video and Audio tracks are matched with preset templates based on **Definition*	- and **Container.Format*	- (default: m3u8). If no match is found, a custom transcoding template for the MediaConvert pipeline is created. Subtitle tracks always reference preset templates.
 //
-// - The encryption type `EncryptType` supports a combination of multiple encryption methods. For more information, see the valid values.
-//
-// - When HLS encryption is used, `EncryptConfig` must include information such as `DecryptKeyUri`, `KeyServiceType`, `CipherText`, and `MasterKeyId`.
+// - After the template is created, a template ID is returned. You can call the GetManifestEditTemplate operation to query the template or use the SubmitEditMediaManifestJob operation to consume the template.
 //
 // @param request - AddManifestEditTemplateRequest
 //
@@ -325,6 +323,76 @@ func (client *Client) AddManifestEditTemplateWithContext(ctx context.Context, re
 		BodyType:    dara.String("json"),
 	}
 	_result = &AddManifestEditTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a MediaConvert transcoding template group, or appends transcoding template configurations to an existing MediaConvert transcoding template group.
+//
+// Description:
+//
+// - Specify **Name*	- to create a new transcoding template group. Specify **TranscodeTemplateGroupId*	- to append transcoding template configurations to the specified transcoding template group. The total number of existing and new templates cannot exceed 20.
+//
+// - **GroupConfig*	- is not supported in append mode. To modify group-level configurations, call the UpdateMediaConvertTemplateGroup operation.
+//
+// - Creating a transcoding template group requires a valid and available storage address. If no available storage address exists, template creation fails. You can activate the **VOD system bucket*	- to obtain an available storage address by navigating to **ApsaraVideo VOD console > Configuration Management > Media Asset Management Settings > Storage Management**.
+//
+// - The queries per second (QPS) limit per user is 5. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+//
+// @param request - AddMediaConvertTemplateGroupRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddMediaConvertTemplateGroupResponse
+func (client *Client) AddMediaConvertTemplateGroupWithContext(ctx context.Context, request *AddMediaConvertTemplateGroupRequest, runtime *dara.RuntimeOptions) (_result *AddMediaConvertTemplateGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
+	if !dara.IsNil(request.GroupConfig) {
+		query["GroupConfig"] = request.GroupConfig
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.TranscodeTemplateGroupId) {
+		query["TranscodeTemplateGroupId"] = request.TranscodeTemplateGroupId
+	}
+
+	if !dara.IsNil(request.TranscodeTemplateList) {
+		query["TranscodeTemplateList"] = request.TranscodeTemplateList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddMediaConvertTemplateGroup"),
+		Version:     dara.String("2017-03-21"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddMediaConvertTemplateGroupResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -685,13 +753,13 @@ func (client *Client) AddWatermarkWithContext(ctx context.Context, request *AddW
 
 // Summary:
 //
-// Invokes this operation to grant access permissions for ApsaraVideo VOD applications to a specified identity, such as a Resource Access Management (RAM) user or a RAM role.
+// Invokes this operation to attach ApsaraVideo VOD application access permissions to a specified identity (Resource Access Management (RAM) user or RAM role).
 //
 // Description:
 //
-//	Notice:  You can grant a maximum of 10 application permissions to each Resource Access Management (RAM) user or RAM role.
+// <notice>Each Resource Access Management (RAM) user or RAM role can be granted a maximum of 10 application permissions.</notice>
 //
-//	Notice:  You must have application administrator permissions to invoke this operation. We recommend that you use your Alibaba Cloud account to invoke this operation for the first time.
+// <notice>To invoke this operation, you must have application administrator permissions. For the first invocation, use the Alibaba Cloud account.</notice>
 //
 // - If the policy name is VODAppAdministratorAccess, AppId is optional. For other policies, AppId is required.
 //
@@ -749,13 +817,13 @@ func (client *Client) AttachAppPolicyToIdentityWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Retrieves the basic information and source file information of media assets in batches.
+// Retrieves the basic information and source file information of media assets.
 //
 // Description:
 //
 // - You can retrieve the information of up to 20 audio and video files at a time.
 //
-// - After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure [event notifications](https://help.aliyun.com/document_detail/55627.html) for [Audio and Video Analysis Completed](https://help.aliyun.com/document_detail/99935.html). After receiving the [Audio and Video Analysis Completed](https://help.aliyun.com/document_detail/99935.html) event notification, call this operation to retrieve the audio and video information.
+// - After an audio or video file is uploaded, ApsaraVideo VOD analyzes the uploaded source file. Therefore, media asset information is generated asynchronously. You can configure [event notifications](https://help.aliyun.com/document_detail/55627.html) for [audio and video analysis completion](https://help.aliyun.com/document_detail/99935.html). After you receive the event notification for [audio and video analysis completion](https://help.aliyun.com/document_detail/99935.html), call this operation to retrieve the audio and video information.
 //
 // @param request - BatchGetMediaInfosRequest
 //
@@ -2093,7 +2161,7 @@ func (client *Client) DeleteImageWithContext(ctx context.Context, request *Delet
 //
 // - After deletion, the template and its track configurations cannot be recovered. Submitted jobs are not affected, but resubmitting a SubmitEditMediaManifestJob job with the deleted template ID will fail.
 //
-// - The custom transcoding template configurations associated with the template in the MediaConvert pipeline will also be cleared (preset templates are not affected).
+// - The custom transcoding template configurations associated with the MediaConvert pipeline of the template are also cleared (preset templates are not affected).
 //
 // @param request - DeleteManifestEditTemplateRequest
 //
@@ -2127,6 +2195,68 @@ func (client *Client) DeleteManifestEditTemplateWithContext(ctx context.Context,
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteManifestEditTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a MediaConvert transcoding template group, or deletes specified transcoding templates in a template group.
+//
+// Description:
+//
+// - If **ForceDelGroup*	- is set to **true*	- (default), the entire transcoding template group is deleted. If it is set to **false**, you must specify the transcoding templates to delete by using **TranscodeTemplateIdList**.
+//
+// - When deleting templates one by one, you cannot delete the last transcoding template in the group. To delete the entire template group, use the default value of ForceDelGroup.
+//
+// - The deletion request returns a synchronous response, and template cleanup on the MediaConvert side is performed asynchronously.
+//
+// - The per-user QPS limit is 5. Exceeding this limit triggers throttling, which may affect your services. Call this operation at a reasonable frequency.
+//
+// @param request - DeleteMediaConvertTemplateGroupRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteMediaConvertTemplateGroupResponse
+func (client *Client) DeleteMediaConvertTemplateGroupWithContext(ctx context.Context, request *DeleteMediaConvertTemplateGroupRequest, runtime *dara.RuntimeOptions) (_result *DeleteMediaConvertTemplateGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ForceDelGroup) {
+		query["ForceDelGroup"] = request.ForceDelGroup
+	}
+
+	if !dara.IsNil(request.TranscodeTemplateGroupId) {
+		query["TranscodeTemplateGroupId"] = request.TranscodeTemplateGroupId
+	}
+
+	if !dara.IsNil(request.TranscodeTemplateIdList) {
+		query["TranscodeTemplateIdList"] = request.TranscodeTemplateIdList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteMediaConvertTemplateGroup"),
+		Version:     dara.String("2017-03-21"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteMediaConvertTemplateGroupResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3101,11 +3231,11 @@ func (client *Client) DescribeVodAIDataWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Retrieves the certificate list.
+// Queries the certificate list information.
 //
 // Description:
 //
-// - The service endpoint currently supports only **China (Shanghai)**.
+// - Currently, the service endpoint supports only **China (Shanghai)**.
 //
 // @param request - DescribeVodCertificateListRequest
 //
@@ -5337,11 +5467,11 @@ func (client *Client) DescribeVodRefreshTasksWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries certificate list information by domain name.
+// Queries the certificate list by domain name.
 //
 // Description:
 //
-// This operation currently supports only the **China (Shanghai)*	- region.
+// This operation is currently supported only in the **China (Shanghai)*	- region.
 //
 // @param request - DescribeVodSSLCertificateListRequest
 //
@@ -5945,13 +6075,13 @@ func (client *Client) DetachAppPolicyFromIdentityWithContext(ctx context.Context
 
 // Summary:
 //
-// Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos with a key file when they are downloaded to a local device. This ensures that the videos can only be decrypted and played by using the key file generated by a pre-bound unique app, which effectively protects video content and prevents downloaded videos from being maliciously played or distributed.
+// Generates a key for secure download. The secure download feature of ApsaraVideo Player SDK encrypts videos downloaded to local devices by using a key file. This ensures that the videos can only be decrypted and played by the uniquely bound app. This effectively protects video content and prevents downloaded videos from being maliciously played or distributed.
 //
 // Description:
 //
 // - To use the secure download feature, you must first enable the download feature and set the download method to secure download in the ApsaraVideo VOD console. For more information, see [Download settings](https://help.aliyun.com/document_detail/86107.html).
 //
-// - After generating a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see [Secure download](https://help.aliyun.com/document_detail/124735.html).
+// - After you generate a key for secure download, you must configure the key in ApsaraVideo Player SDK. For more information, see [Secure download](https://help.aliyun.com/document_detail/124735.html).
 //
 // @param request - GenerateDownloadSecretKeyRequest
 //
@@ -6135,7 +6265,7 @@ func (client *Client) GetAIImageJobsWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query the job information in real time.
+// Queries automated review jobs. After an AI job is submitted, it is processed asynchronously. You can call this operation to query job information in real time.
 //
 // Description:
 //
@@ -6143,7 +6273,7 @@ func (client *Client) GetAIImageJobsWithContext(ctx context.Context, request *Ge
 //
 // - This operation is supported only in the Singapore region.
 //
-// - Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. They are automatically deleted after two weeks.
+// - Image resources in the results of automated review jobs are retained in the free storage provided by ApsaraVideo VOD for only two weeks. After two weeks, they are automatically deleted.
 //
 // @param request - GetAIMediaAuditJobRequest
 //
@@ -6831,7 +6961,7 @@ func (client *Client) GetEditingProjectWithContext(ctx context.Context, request 
 //
 // Description:
 //
-// During the editing process, materials can be added to the timeline, but they are not necessarily fully used.
+// During video editing, materials can be added to the timeline but may not be fully used.
 //
 // @param request - GetEditingProjectMaterialsRequest
 //
@@ -7215,7 +7345,7 @@ func (client *Client) GetMediaAuditAudioResultDetailWithContext(ctx context.Cont
 //
 // ### QPS limit
 //
-// The queries per second (QPS) limit per user for this operation is 20. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342790.html).
+// The QPS limit per user is 20 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the operation at a reasonable rate. For more information, see [QPS limits](https://help.aliyun.com/document_detail/342790.html).
 //
 // @param request - GetMediaAuditResultRequest
 //
@@ -7359,6 +7489,56 @@ func (client *Client) GetMediaAuditResultTimelineWithContext(ctx context.Context
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetMediaAuditResultTimelineResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the configuration details of a specified MediaConvert (MC) transcoding template group, including the group information and the list of transcoding templates.
+//
+// Description:
+//
+// - This operation only supports querying custom transcoding template groups of the MC link created by calling AddMediaConvertTemplateGroup. If the queried template group does not exist or does not belong to the MC link, the InvalidTranscodeTemplateGroup.NotFound error is returned.
+//
+// - The queries per second (QPS) limit per user for this API operation is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.
+//
+// @param request - GetMediaConvertTemplateGroupRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetMediaConvertTemplateGroupResponse
+func (client *Client) GetMediaConvertTemplateGroupWithContext(ctx context.Context, request *GetMediaConvertTemplateGroupRequest, runtime *dara.RuntimeOptions) (_result *GetMediaConvertTemplateGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.TranscodeTemplateGroupId) {
+		query["TranscodeTemplateGroupId"] = request.TranscodeTemplateGroupId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetMediaConvertTemplateGroup"),
+		Version:     dara.String("2017-03-21"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetMediaConvertTemplateGroupResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -8615,11 +8795,11 @@ func (client *Client) ListAppInfoWithContext(ctx context.Context, request *ListA
 
 // Summary:
 //
-// Invokes this operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).
+// Invokes this API operation to list the application permissions granted to a specified account identity (Resource Access Management (RAM) user or RAM role).
 //
 // Description:
 //
-// - The **IdentityType*	- and **IdentityName*	- parameters take effect only when the caller invokes this operation with administrator permissions. Otherwise, only the application access policies granted to the current account identity are returned.
+// - The **IdentityType*	- and **IdentityName*	- parameters are valid only when the API operation is invoked by an account identity with administrator permissions. Otherwise, only the application access policy granted to the current account identity is returned.
 //
 // @param request - ListAppPoliciesForIdentityRequest
 //
@@ -8831,11 +9011,11 @@ func (client *Client) ListJobInfoWithContext(ctx context.Context, request *ListJ
 
 // Summary:
 //
-// Queries a list of Live to VOD videos.
+// Queries the list of Live to VOD videos.
 //
 // Description:
 //
-// You can retrieve up to 5,000 records that match the specified filter conditions.
+// You can retrieve up to 5,000 records that meet the specified filter conditions.
 //
 // @param request - ListLiveRecordVideoRequest
 //
@@ -8907,7 +9087,7 @@ func (client *Client) ListLiveRecordVideoWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the created ManifestEdit track orchestration templates by paging.
+// Invokes this API to perform a paged query on the list of created ManifestEdit track orchestration templates.
 //
 // @param request - ListManifestEditTemplateRequest
 //
@@ -8945,6 +9125,62 @@ func (client *Client) ListManifestEditTemplateWithContext(ctx context.Context, r
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListManifestEditTemplateResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of custom transcoding template groups in the MediaConvert (MC) pipeline by using paging.
+//
+// Description:
+//
+// - Returns only custom transcoding template groups for the MC pipeline created by calling AddMediaConvertTemplateGroup under the current account (you can specify an application). Preset template groups are not included.
+//
+// - Results are sorted in ascending order by creation time. Pagination is implemented by using MaxResults and NextToken.
+//
+// - The queries per second (QPS) limit for a single user is 15. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+//
+// @param request - ListMediaConvertTemplateGroupRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListMediaConvertTemplateGroupResponse
+func (client *Client) ListMediaConvertTemplateGroupWithContext(ctx context.Context, request *ListMediaConvertTemplateGroupRequest, runtime *dara.RuntimeOptions) (_result *ListMediaConvertTemplateGroupResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListMediaConvertTemplateGroup"),
+		Version:     dara.String("2017-03-21"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListMediaConvertTemplateGroupResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -10251,7 +10487,7 @@ func (client *Client) SetDefaultAITemplateWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Sets the default transcoding template group configuration.
+// Sets the default transcoding template configuration.
 //
 // @param request - SetDefaultTranscodeTemplateGroupRequest
 //
@@ -10266,6 +10502,10 @@ func (client *Client) SetDefaultTranscodeTemplateGroupWithContext(ctx context.Co
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppId) {
+		query["AppId"] = request.AppId
+	}
+
 	if !dara.IsNil(request.TranscodeTemplateGroupId) {
 		query["TranscodeTemplateGroupId"] = request.TranscodeTemplateGroupId
 	}
@@ -10487,11 +10727,11 @@ func (client *Client) SetMessageCallbackWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Configures whether the certificate feature is enabled for a specified domain name and modifies certificate information.
+// Sets the status of the certificate feature for a domain name and updates the certificate information.
 //
 // Description:
 //
-// - Currently, the service address supports only **China (Shanghai)**.
+// - The service endpoint is currently supported only in **China (Shanghai)**.
 //
 // @param request - SetVodDomainCertificateRequest
 //
@@ -10559,15 +10799,17 @@ func (client *Client) SetVodDomainCertificateWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Enables or disables the certificate feature for a domain name and updates the certificate information.
+// Sets whether to enable the certificate feature for a domain name and updates the certificate information.
 //
 // Description:
 //
-// - This operation is currently supported only in the **China (Shanghai)*	- region.
+// - This operation is supported only in the **China (Shanghai)*	- region.
 //
 // - Rate limit per user: 30 calls per second.
 //
 // - Request method: POST.
+//
+// - The DomainName parameter must be set to an accelerated domain name that is added to ApsaraVideo VOD within the current account. You can call the [DescribeVodUserDomains](~~DescribeVodUserDomains~~) operation to query the domain name. If the domain name is not added, you must call the [AddVodDomain](~~AddVodDomain~~) operation to add the domain name first. Before you add the domain name, you must complete the ICP filing and verify the ownership of the domain name.
 //
 // @param request - SetVodDomainSSLCertificateRequest
 //
@@ -10651,19 +10893,19 @@ func (client *Client) SetVodDomainSSLCertificateWithContext(ctx context.Context,
 
 // Summary:
 //
-// Submits an automated review task for an image. The task is asynchronously executed after it is submitted. The task may not be complete when the response is returned.
+// Submits an automated review task for an image. The task runs asynchronously after submission, and may not be completed when the API returns a response.
 //
 // Description:
 //
-// - **Before you use this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">see [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
+// - **Before calling this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Billing of automated review](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
 //
-// - <props="china">This operation is supported only in the **China (Shanghai), China (Beijing), and Singapore*	- regions.<props="intl">This operation is supported only in the Singapore region.
+// - <props="china">This operation is currently supported only in the **China (Shanghai), China (Beijing), and Singapore*	- regions.<props="intl">This operation is supported only in the Singapore region.
 //
-// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a task, the task ID is returned. At this point, the task is not complete and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call [Query automated review job](https://help.aliyun.com/document_detail/454959.html) to query the task status.
+// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After a task is submitted, a task ID is returned. The task is not yet completed and enters a background queue for asynchronous execution. The final result is sent through a callback notification. You can also call the [Query automated review tasks](https://help.aliyun.com/document_detail/454959.html) operation to query the task status.
 //
-// - The size of a single image cannot exceed 20 MB. The height or width cannot exceed 30,000 px. The total number of pixels cannot exceed 250 million px.
+// - The size of a single image cannot exceed 20 MB, the height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million.
 //
-// - (Recommended) The image resolution is at least 256 × 256 px. A lower resolution may affect the review results.
+// - (Recommended) The image resolution is at least 256 × 256 pixels. A lower resolution may affect the review results.
 //
 // @param request - SubmitAIImageAuditJobRequest
 //
@@ -10905,19 +11147,19 @@ func (client *Client) SubmitAIJobWithContext(ctx context.Context, request *Submi
 
 // Summary:
 //
-// Submits an automated review job for audio and video files. The job is executed asynchronously after submission, and the job may not be complete when the response is returned.
+// Submits an automated review job for audio and video files. The job is executed asynchronously after a successful submission, and the job may not be completed when the API response is returned.
 //
 // Description:
 //
-// - **Before using this operation, make sure that you are familiar with the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
+// - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Automated review is a paid feature. For billing details, <props="china">refer to [Automated review billing](~~188310#section-g7l-s3o-9ng~~).<props="intl">submit a ticket or contact your Alibaba Cloud account manager.**
 //
-// - This operation currently supports only the **Shanghai**, **Beijing**, and **Singapore*	- regions.
+// - This operation is currently supported only in the **China (Shanghai)**, **China (Beijing)**, and **Singapore*	- regions.
 //
-// - This is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a task, a task ID is returned. The task is not yet complete at this point and enters a queue for asynchronous execution. The final result is sent through a callback notification. You can also call [Query automated review job](https://help.aliyun.com/document_detail/454959.html) to query the task status.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and is queued for asynchronous execution in the background. The final result is notified through a callback. You can also call the [Query automated review jobs](https://help.aliyun.com/document_detail/454959.html) operation to actively query the job status.
 //
 // - For the development guide on submitting automated review jobs, refer to [Automated review](https://help.aliyun.com/document_detail/101148.html).
 //
-// - After an automated review job is complete, the image resources generated during the job are retained for free for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The images are automatically deleted after two weeks.
+// - After an automated review job is completed, the image resources generated during the job are retained free of charge for only two weeks in the VOD system bucket allocated by ApsaraVideo VOD. The resources are automatically deleted after two weeks.
 //
 // @param request - SubmitAIMediaAuditJobRequest
 //
@@ -11145,15 +11387,15 @@ func (client *Client) SubmitDynamicImageJobWithContext(ctx context.Context, requ
 //
 // - This API operation incrementally edits the manifest of an existing HLS/DASH AUTO stream (definition=7) without re-transcoding.
 //
-// - `VideoId` and `JobId` are required parameters used for authentication isolation and consistency verification.
+// - `VideoId` and `JobId` are required parameters for authentication isolation and consistency verification.
 //
 // - You can specify `TemplateId` to apply a predefined manifest editing template.
 //
-// - This operation supports appending, removing, and replacing audio, subtitle, and video tracks.
+// - Adding, removing, and replacing audio, subtitle, and video tracks are supported.
 //
-// - The `OutputConfig` parameter specifies the storage location of the edited manifest.
+// - The output configuration `OutputConfig` specifies the storage location of the edited manifest.
 //
-// - You can pass custom data in `UserData` as pass-through information.
+// - You can pass custom data `UserData` as pass-through information.
 //
 // @param request - SubmitEditMediaManifestJobRequest
 //
@@ -11543,13 +11785,13 @@ func (client *Client) SubmitTranscodeJobsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Initiates a VOD workflow for a video.
+// Initiates an ApsaraVideo VOD workflow for a video.
 //
 // Description:
 //
-// - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, automated review, and other services. For more information about billing, see [Billing overview of ApsaraVideo VOD](https://help.aliyun.com/document_detail/188307.html).**
+// - **Before you call this operation, make sure that you fully understand the billing methods and pricing of ApsaraVideo VOD. Using a workflow may incur fees for transcoding, encryption, and automated review. For more information about billing, see [Billing overview of ApsaraVideo VOD](https://help.aliyun.com/document_detail/188307.html).**
 //
-// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified by a callback. You can also call the [Get job details](https://help.aliyun.com/document_detail/2861326.html) operation to query the job status.
+// - This operation is an [asynchronous operation](https://help.aliyun.com/document_detail/3027551.html). After you submit a job, a job ID is returned. The job is not completed at this time and enters the background queue for asynchronous execution. The final result is notified through a callback. You can also call the [Get job details](https://help.aliyun.com/document_detail/2861326.html) operation to query the job status.
 //
 // - You can call this operation to initiate a workflow processing job for a video. For more information about workflows, see [Workflows](https://help.aliyun.com/document_detail/115347.html).
 //

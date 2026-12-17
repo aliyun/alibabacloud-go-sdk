@@ -14,7 +14,7 @@ type iSetVodDomainCertificateResponseBody interface {
 }
 
 type SetVodDomainCertificateResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

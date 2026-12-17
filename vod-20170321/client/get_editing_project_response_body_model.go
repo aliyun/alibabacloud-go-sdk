@@ -124,7 +124,7 @@ type GetEditingProjectResponseBodyProject struct {
 	//
 	// example:
 	//
-	// {\\"TimelineIn\\":0,\\"TimelineOut\\":9.42}
+	// {\"TimelineIn\":0,\"TimelineOut\":9.42}
 	Timeline *string `json:"Timeline,omitempty" xml:"Timeline,omitempty"`
 	// The title of the online editing project.
 	//

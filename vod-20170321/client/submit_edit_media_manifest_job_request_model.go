@@ -30,13 +30,13 @@ type iSubmitEditMediaManifestJobRequest interface {
 }
 
 type SubmitEditMediaManifestJobRequest struct {
-	// The list of audio tracks to be added. The value is a JSON string array. Each element contains the following fields:
+	// The list of audio tracks to add, specified as a JSON string array. Each element contains the following fields:
 	//
 	// - **Language**: the language identifier of the audio track.
 	//
 	// - **Name**: the display name of the track. If this field is not specified, the default value is audio-{Language}.
 	//
-	// - **AudioUrl**: the URL of the audio file, which is an OSS object URL.
+	// - **AudioUrl**: the URL of the audio file, which is an OSS file URL.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type SubmitEditMediaManifestJobRequest struct {
 	//
 	// 2c6581d59240de5e258ffa4c71a3****
 	AutoStreamJobId *string `json:"AutoStreamJobId,omitempty" xml:"AutoStreamJobId,omitempty"`
-	// The output configuration. The value is a JSON string. It contains the following fields:
+	// The output configuration, specified as a JSON string. It contains the following fields:
 	//
-	// - **OutputDir**: the output directory. By default, this field is set to the same directory as the source manifest.
+	// - **OutputDir**: the output directory. The default value is the same directory as the source manifest.
 	//
 	// - **ManifestName**: the file name of the output master playlist. Default value: master. The .m3u8 extension is not allowed.
 	//
@@ -60,7 +60,7 @@ type SubmitEditMediaManifestJobRequest struct {
 	//
 	// {"OutputDir":"output/editmanifest/","ManifestName":"master"}
 	OutputConfig *string `json:"OutputConfig,omitempty" xml:"OutputConfig,omitempty"`
-	// The configuration of tracks to be removed. The value is a JSON string. It contains the following fields:
+	// The configuration of tracks to remove, specified as a JSON string. It contains the following fields:
 	//
 	// - **AudioLanguages**: the list of audio language identifiers for which the entire audio tracks are to be removed.
 	//
@@ -70,17 +70,17 @@ type SubmitEditMediaManifestJobRequest struct {
 	//
 	// {"AudioLanguages":["fra"],"SubtitleLanguages":["ger"]}
 	RemoveTracks *string `json:"RemoveTracks,omitempty" xml:"RemoveTracks,omitempty"`
-	// The list of subtitle tracks to be added. The value is a JSON string array. Each element contains the following fields:
+	// The list of subtitle tracks to add, specified as a JSON string array. Each element contains the following fields:
 	//
 	// - **Language**: the language identifier of the subtitle track. If this field is not specified, the subtitle track is ignored.
 	//
-	// - **SubtitleUrl**: the URL of the subtitle file in WebVTT format, which is an OSS object URL.
+	// - **SubtitleUrl**: the URL of the subtitle file (WebVTT), which is an OSS file URL.
 	//
 	// example:
 	//
 	// [{"Language":"eng","SubtitleUrl":"https://your-bucket.oss-cn-shanghai.aliyuncs.com/sub/eng.vtt"}]
 	Subtitles *string `json:"Subtitles,omitempty" xml:"Subtitles,omitempty"`
-	// The manifest editing template ID, which is returned after the AddManifestEditTemplate operation is called. If this parameter is specified, the output tracks are orchestrated based on the fixed video, audio, and subtitle item configurations in the template.
+	// The ID of the manifest editing template, which is returned after the AddManifestEditTemplate operation is called. If this parameter is specified, the output tracks are orchestrated based on the fixed video, audio, and subtitle item configurations in the template.
 	//
 	// This parameter is required.
 	//
@@ -94,7 +94,7 @@ type SubmitEditMediaManifestJobRequest struct {
 	//
 	// {"remark":"add-french-remove-english"}
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// **The target video ID**, used for authentication isolation and consistency verification.
+	// The **target video ID*	- used for authentication isolation and consistency verification.
 	//
 	// This parameter is required.
 	//
@@ -102,11 +102,11 @@ type SubmitEditMediaManifestJobRequest struct {
 	//
 	// 2cd8a4f4a67cb7fb8e1236f847f4****
 	VideoId *string `json:"VideoId,omitempty" xml:"VideoId,omitempty"`
-	// The list of video tracks to be added. The value is a JSON string array. Each element contains the following fields:
+	// The list of video tracks to add, specified as a JSON string array. Each element contains the following fields:
 	//
 	// - **Name**: the display name of the track. If this field is not specified, the video track is ignored.
 	//
-	// - **VideoUrl**: the URL of the video stream manifest file, which is an OSS object URL.
+	// - **VideoUrl**: the URL of the video stream manifest file, which is an OSS file URL.
 	//
 	// example:
 	//

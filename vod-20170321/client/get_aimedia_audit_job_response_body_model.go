@@ -62,7 +62,7 @@ func (s *GetAIMediaAuditJobResponseBody) Validate() error {
 }
 
 type GetAIMediaAuditJobResponseBodyMediaAuditJob struct {
-	// The job error code. Check this field when the job status is fail.
+	// The job error code. This field is applicable when the status is fail.
 	//
 	// example:
 	//
@@ -94,7 +94,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJob struct {
 	//
 	// fe028d09441d*****d1afffb138cd7e
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// The job error message. Check this field when the job status is fail.
+	// The job error message. This field is applicable when the status is fail.
 	//
 	// example:
 	//
@@ -102,9 +102,9 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJob struct {
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The job status. Valid values:
 	//
-	// - **success**: Succeeded.
+	// - **success**: Success.
 	//
-	// - **fail**: Failed.
+	// - **fail**: Failure.
 	//
 	// - **init**: Initialized.
 	//
@@ -257,11 +257,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobData struct {
 	//
 	// normal
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The review suggestion. Valid values:
+	// The review result suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -399,7 +399,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataAudioResult struct {
 	//
 	// - **porn**: Pornographic content.
 	//
-	// - **flood**: Flooding.
+	// - **flood**: Spam flooding.
 	//
 	// - **contraband**: Contraband.
 	//
@@ -421,11 +421,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataAudioResult struct {
 	//
 	// 99.91
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The review suggestion. Valid values:
+	// The review result suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -504,11 +504,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResult struct {
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 	// The image review result details.
 	Result []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Repeated"`
-	// The review suggestion. Valid values:
+	// The review result suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -625,11 +625,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult struct {
 	//
 	// - **violence**: Violence.
 	//
-	// - **crowd**: Crowd.
+	// - **crowd**: Crowd gathering.
 	//
 	// - **parade**: Parade.
 	//
-	// - **carcrash**: Car crash.
+	// - **carcrash**: Car crash scene.
 	//
 	// - **flag**: Flag.
 	//
@@ -677,7 +677,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult struct {
 	//
 	// - **normal**: Normal.
 	//
-	// - **TV**: Regulated logo included.
+	// - **TV**: Controlled logo included.
 	//
 	// - **trademark**: Trademark included.
 	//
@@ -707,11 +707,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataImageResultResult struct {
 	//
 	// 0
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The review suggestion. Valid values:
+	// The review result suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -784,7 +784,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataTextResult struct {
 	//
 	// - **abuse**: Abuse.
 	//
-	// - **flood**: Flooding.
+	// - **flood**: Spam flooding.
 	//
 	// - **contraband**: Contraband.
 	//
@@ -808,11 +808,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataTextResult struct {
 	//
 	// 100
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The review suggestion. Valid values:
+	// The review result suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -897,7 +897,7 @@ func (s *GetAIMediaAuditJobResponseBodyMediaAuditJobDataTextResult) Validate() e
 type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResult struct {
 	// The ad review result.
 	AdResult *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult `json:"AdResult,omitempty" xml:"AdResult,omitempty" type:"Struct"`
-	// The GreenEnhanced moderation result.
+	// The moderation result of the GreenEnhanced route.
 	GreenEnhancedResult *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResult `json:"GreenEnhancedResult,omitempty" xml:"GreenEnhancedResult,omitempty" type:"Struct"`
 	// The review result category. Valid values:
 	//
@@ -921,13 +921,13 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResult struct {
 	LiveResult *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResult `json:"LiveResult,omitempty" xml:"LiveResult,omitempty" type:"Struct"`
 	// The logo moderation result.
 	LogoResult *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResult `json:"LogoResult,omitempty" xml:"LogoResult,omitempty" type:"Struct"`
-	// The pornography detection result.
+	// The pornography detection review result.
 	PornResult *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult `json:"PornResult,omitempty" xml:"PornResult,omitempty" type:"Struct"`
-	// The video review suggestion. Valid values:
+	// The video review result suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -1096,11 +1096,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult struct {
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The review suggestion. Valid values:
+	// The review result suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -1108,7 +1108,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResult struct {
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the hit label.
+	// The information about the video snapshots with the highest scores under the hit label.
 	TopList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -1362,16 +1362,24 @@ func (s *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultAdResultTopLi
 
 type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResult struct {
 	// The average confidence score of the hit frames. This parameter is not returned if no frames are hit.
+	//
+	// example:
+	//
+	// 99.5
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
-	// The aggregated count of violation labels, including Label (the Green label) and Count (the number of frames that hit the label).
+	// The aggregation of violation tag counts, including Label for the Green tag and Count for the number of hit frames for the tag.
 	CounterList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
-	// The union of hit Green native labels, separated by commas, such as pornographic_adultContent_tii. If no labels are hit, the value is normal.
+	// The union of the hit native Green tags, which are concatenated by commas, such as pornographic_adultContent_tii. If no tags are hit, the value is normal.
 	//
 	// example:
 	//
 	// normal
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 	// The highest confidence score of the hit frames. This parameter is not returned if no frames are hit.
+	//
+	// example:
+	//
+	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
 	// The image moderation conclusion, which is mapped from frameResult.riskLevel: high to block, medium or low to review, and none to pass.
 	//
@@ -1379,7 +1387,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResu
 	//
 	// pass
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The details of the hit frames, sorted in descending order of confidence score.
+	// The details of the hit frames, sorted by confidence score in descending order.
 	TopList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -1468,9 +1476,17 @@ func (s *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhanced
 }
 
 type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultCounterList struct {
-	// The number of video frames that correspond to the label.
+	// The number of video frames for the corresponding tag.
+	//
+	// example:
+	//
+	// 10
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The moderation result label.
+	// The category of the moderation result.
+	//
+	// example:
+	//
+	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
 }
 
@@ -1505,13 +1521,29 @@ func (s *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhanced
 }
 
 type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultGreenEnhancedResultTopList struct {
-	// The moderation category.
+	// The category of the moderation result.
+	//
+	// example:
+	//
+	// porn
 	Label *string `json:"Label,omitempty" xml:"Label,omitempty"`
-	// The confidence score of the video snapshot that hits the label.
+	// The confidence score of the video snapshot that hit the label.
+	//
+	// example:
+	//
+	// 99.5
 	Score *string `json:"Score,omitempty" xml:"Score,omitempty"`
 	// The position of the video snapshot in the video.
+	//
+	// example:
+	//
+	// 2026-01-02T03:04:05Z
 	Timestamp *string `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
 	// The URL of the video snapshot.
+	//
+	// example:
+	//
+	// https://example.com/audit/snapshot-00001.jpg
 	Url *string `json:"Url,omitempty" xml:"Url,omitempty"`
 }
 
@@ -1570,19 +1602,19 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResult struct
 	//
 	// 100
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
-	// The moderation categories and the number of video snapshots for each category.
+	// The categories of the moderation result and the number of video snapshots for each category.
 	CounterList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
-	// The moderation category. Valid values:
+	// The category of the moderation result. Valid values:
 	//
 	// - **normal**: normal
 	//
-	// - **meaningless**: the image contains no content, such as a black or white screen
+	// - **meaningless**: no content in the image, such as a black or white screen
 	//
 	// - **PIP**: Picture-in-Picture (PiP)
 	//
 	// - **smoking**: smoking
 	//
-	// - **drivelive**: live streaming inside a vehicle
+	// - **drivelive**: in-car live streaming
 	//
 	// example:
 	//
@@ -1594,19 +1626,19 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResult struct
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The moderation suggestion. Valid values:
+	// The suggestion for the moderation result. Valid values:
 	//
 	// - **block**: The content violates regulations.
 	//
-	// - **review**: The content is suspected of violating regulations.
+	// - **review**: The content is suspected of a violation.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: The content passed the moderation.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the hit label.
+	// The information about the video snapshots with the highest scores under the hit label.
 	TopList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -1701,17 +1733,17 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultCounter
 	//
 	// 4
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The moderation category. Valid values:
+	// The category of the moderation result. Valid values:
 	//
 	// - **normal**: normal
 	//
-	// - **meaningless**: the image contains no content, such as a black or white screen
+	// - **meaningless**: no content in the image, such as a black or white screen
 	//
 	// - **PIP**: Picture-in-Picture (PiP)
 	//
 	// - **smoking**: smoking
 	//
-	// - **drivelive**: live streaming inside a vehicle
+	// - **drivelive**: in-car live streaming
 	//
 	// example:
 	//
@@ -1750,17 +1782,17 @@ func (s *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultCou
 }
 
 type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLiveResultTopList struct {
-	// The moderation category. Valid values:
+	// The category of the moderation result. Valid values:
 	//
 	// - **normal**: normal
 	//
-	// - **meaningless**: the image contains no content, such as a black or white screen
+	// - **meaningless**: no content in the image, such as a black or white screen
 	//
 	// - **PIP**: Picture-in-Picture (PiP)
 	//
 	// - **smoking**: smoking
 	//
-	// - **drivelive**: live streaming inside a vehicle
+	// - **drivelive**: in-car live streaming
 	//
 	// example:
 	//
@@ -1841,15 +1873,15 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResult struct
 	//
 	// 100
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
-	// The moderation categories and the number of video snapshots for each category.
+	// The categories of the moderation result and the number of video snapshots for each category.
 	CounterList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
-	// The logo moderation category. Valid values:
+	// The category of the logo moderation result. Valid values:
 	//
 	// - **normal**: normal
 	//
-	// - **TV**: the image contains a regulated logo
+	// - **TV**: contains a regulated logo
 	//
-	// - **trademark**: the image contains a trademark
+	// - **trademark**: contains a trademark
 	//
 	// example:
 	//
@@ -1861,19 +1893,19 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResult struct
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The logo moderation suggestion. Valid values:
+	// The suggestion for the logo moderation. Valid values:
 	//
 	// - **block**: The content violates regulations.
 	//
-	// - **review**: The content is suspected of violating regulations.
+	// - **review**: The content is suspected of a violation.
 	//
-	// - **pass**: The content passes the moderation.
+	// - **pass**: The content passed the moderation.
 	//
 	// example:
 	//
 	// block
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the hit label.
+	// The information about the video snapshots with the highest scores under the hit label.
 	TopList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -1968,13 +2000,13 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultCounter
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The logo moderation category. Valid values:
+	// The category of the logo moderation result. Valid values:
 	//
 	// - **normal**: normal
 	//
-	// - **TV**: the image contains a regulated logo
+	// - **TV**: contains a regulated logo
 	//
-	// - **trademark**: the image contains a trademark
+	// - **trademark**: contains a trademark
 	//
 	// example:
 	//
@@ -2013,13 +2045,13 @@ func (s *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultCou
 }
 
 type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultLogoResultTopList struct {
-	// The logo moderation category. Valid values:
+	// The category of the logo moderation result. Valid values:
 	//
 	// - **normal**: normal
 	//
-	// - **TV**: the image contains a regulated logo
+	// - **TV**: contains a regulated logo
 	//
-	// - **trademark**: the image contains a trademark
+	// - **trademark**: contains a trademark
 	//
 	// example:
 	//
@@ -2102,7 +2134,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult struct
 	AverageScore *string `json:"AverageScore,omitempty" xml:"AverageScore,omitempty"`
 	// The categories of the review results and the number of video snapshots for each category.
 	CounterList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultCounterList `json:"CounterList,omitempty" xml:"CounterList,omitempty" type:"Repeated"`
-	// The pornography detection result. Valid values:
+	// The pornography detection review result. Valid values:
 	//
 	// - **porn**: Pornographic.
 	//
@@ -2120,11 +2152,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult struct
 	//
 	// 100
 	MaxScore *string `json:"MaxScore,omitempty" xml:"MaxScore,omitempty"`
-	// The pornography detection suggestion. Valid values:
+	// The pornography detection review suggestion. Valid values:
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -2132,7 +2164,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResult struct
 	//
 	// pass
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the hit label.
+	// The information about the video snapshots with the highest scores under the hit label.
 	TopList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -2227,7 +2259,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultCounter
 	//
 	// 0
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The pornography detection result. Valid values:
+	// The pornography detection review result. Valid values:
 	//
 	// - **porn**: Pornographic.
 	//
@@ -2272,7 +2304,7 @@ func (s *GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultCou
 }
 
 type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultPornResultTopList struct {
-	// The pornography detection result. Valid values:
+	// The pornography detection review result. Valid values:
 	//
 	// - **porn**: Pornographic.
 	//
@@ -2379,11 +2411,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResult s
 	//
 	// - **violence**: Violence.
 	//
-	// - **crowd**: Crowd.
+	// - **crowd**: Crowd gathering.
 	//
 	// - **parade**: Parade.
 	//
-	// - **carcrash**: Car crash.
+	// - **carcrash**: Car crash scene.
 	//
 	// - **flag**: Flag.
 	//
@@ -2405,7 +2437,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResult s
 	//
 	// - **block**: Violation.
 	//
-	// - **review**: Suspected violation.
+	// - **review**: Suspected.
 	//
 	// - **pass**: Passed.
 	//
@@ -2413,7 +2445,7 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResult s
 	//
 	// pass
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
-	// The information about the video snapshots with the highest scores for the hit label.
+	// The information about the video snapshots with the highest scores under the hit label.
 	TopList []*GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResultTopList `json:"TopList,omitempty" xml:"TopList,omitempty" type:"Repeated"`
 }
 
@@ -2526,11 +2558,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResultCo
 	//
 	// - **violence**: Violence.
 	//
-	// - **crowd**: Crowd.
+	// - **crowd**: Crowd gathering.
 	//
 	// - **parade**: Parade.
 	//
-	// - **carcrash**: Car crash.
+	// - **carcrash**: Car crash scene.
 	//
 	// - **flag**: Flag.
 	//
@@ -2593,11 +2625,11 @@ type GetAIMediaAuditJobResponseBodyMediaAuditJobDataVideoResultTerrorismResultTo
 	//
 	// - **violence**: Violence.
 	//
-	// - **crowd**: Crowd.
+	// - **crowd**: Crowd gathering.
 	//
 	// - **parade**: Parade.
 	//
-	// - **carcrash**: Car crash.
+	// - **carcrash**: Car crash scene.
 	//
 	// - **flag**: Flag.
 	//

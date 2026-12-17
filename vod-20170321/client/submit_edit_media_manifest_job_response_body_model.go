@@ -16,7 +16,7 @@ type iSubmitEditMediaManifestJobResponseBody interface {
 }
 
 type SubmitEditMediaManifestJobResponseBody struct {
-	// The manifest editing task ID, which is the MediaConvert pipeline task ID.
+	// The ID of the manifest editing task, which is the task ID of the MediaConvert pipeline.
 	//
 	// example:
 	//

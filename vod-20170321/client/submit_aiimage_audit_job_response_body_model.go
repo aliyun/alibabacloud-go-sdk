@@ -16,7 +16,7 @@ type iSubmitAIImageAuditJobResponseBody interface {
 }
 
 type SubmitAIImageAuditJobResponseBody struct {
-	// The image review task ID.
+	// The ID of the image review task.
 	//
 	// example:
 	//

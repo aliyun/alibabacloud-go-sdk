@@ -70,7 +70,7 @@ type GetMezzanineInfoResponseBodyMezzanine struct {
 	//
 	// 771.2280
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The time when the file was created. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The time when the file was created. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -83,6 +83,10 @@ type GetMezzanineInfoResponseBodyMezzanine struct {
 	// 42.4930
 	Duration *string `json:"Duration,omitempty" xml:"Duration,omitempty"`
 	// The MD5 hash of the source file.
+	//
+	// example:
+	//
+	// 6d5f8c9a3b2e1d4c7a8b9c0d1e2f3a4b
 	FileMD5 *string `json:"FileMD5,omitempty" xml:"FileMD5,omitempty"`
 	// The file name.
 	//
@@ -108,13 +112,13 @@ type GetMezzanineInfoResponseBodyMezzanine struct {
 	//
 	// 540
 	Height *int64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// The output URL type. Valid values:
+	// The type of the output URL. Valid values:
 	//
 	// - **oss**: the back-to-origin URL.
 	//
 	// - **cdn*	- (default): the accelerated URL.
 	//
-	// > Only OSS URLs for MP4 playback are supported.
+	// > Only OSS URLs for MP4 files are supported.
 	//
 	// example:
 	//
@@ -122,13 +126,13 @@ type GetMezzanineInfoResponseBodyMezzanine struct {
 	OutputType *string `json:"OutputType,omitempty" xml:"OutputType,omitempty"`
 	// The preprocessing status. Valid values:
 	//
-	// - **UnPreprocess**: Not preprocessed.
+	// - **UnPreprocess**: The file is not preprocessed.
 	//
-	// - **Preprocessing**: Being preprocessed.
+	// - **Preprocessing**: The file is being preprocessed.
 	//
-	// - **PreprocessSucceed**: Preprocessed.
+	// - **PreprocessSucceed**: The file is preprocessed.
 	//
-	// - **PreprocessFailed**: Preprocessing failed.
+	// - **PreprocessFailed**: The file fails to be preprocessed.
 	//
 	// example:
 	//
@@ -140,13 +144,13 @@ type GetMezzanineInfoResponseBodyMezzanine struct {
 	//
 	// 2023-03-30T10:14:14Z
 	RestoreExpiration *string `json:"RestoreExpiration,omitempty" xml:"RestoreExpiration,omitempty"`
-	// The media asset restoration status. Valid values:
+	// The restoration status of the media asset. Valid values:
 	//
 	// - **Processing**: Restoring.
 	//
 	// - **Success**: Restored.
 	//
-	// - **Failed**: Restoration failed.
+	// - **Failed**: The restoration failed.
 	//
 	// example:
 	//
@@ -172,17 +176,17 @@ type GetMezzanineInfoResponseBodyMezzanine struct {
 	//
 	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The media asset storage class. Valid values:
+	// The storage class of the media asset. Valid values:
 	//
 	// - **Standard**: Standard.
 	//
-	// - **IA**: Infrequent Access for media assets.
+	// - **IA**: Infrequent access for media assets.
 	//
 	// - **Archive**: Archive for media assets.
 	//
 	// - **ColdArchive**: Cold Archive for media assets.
 	//
-	// - **SourceIA**: Infrequent Access for source files.
+	// - **SourceIA**: Infrequent access for source files.
 	//
 	// - **SourceArchive**: Archive for source files.
 	//
@@ -436,7 +440,7 @@ type GetMezzanineInfoResponseBodyMezzanineAudioStreamList struct {
 	//
 	// 1
 	Channels *string `json:"Channels,omitempty" xml:"Channels,omitempty"`
-	// The long name of the codec format.
+	// The full name of the codec format.
 	//
 	// example:
 	//
@@ -502,7 +506,7 @@ type GetMezzanineInfoResponseBodyMezzanineAudioStreamList struct {
 	//
 	// 44100
 	SampleRate *string `json:"SampleRate,omitempty" xml:"SampleRate,omitempty"`
-	// The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//
@@ -685,7 +689,7 @@ type GetMezzanineInfoResponseBodyMezzanineVideoStreamList struct {
 	//
 	// 500
 	Bitrate *string `json:"Bitrate,omitempty" xml:"Bitrate,omitempty"`
-	// The long name of the codec format.
+	// The full name of the codec format.
 	//
 	// example:
 	//
@@ -799,7 +803,7 @@ type GetMezzanineInfoResponseBodyMezzanineVideoStreamList struct {
 	//
 	// 0:1
 	Sar *string `json:"Sar,omitempty" xml:"Sar,omitempty"`
-	// The start time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The start time. The time follows the ISO 8601 standard in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
 	//
 	// example:
 	//

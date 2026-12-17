@@ -16,17 +16,17 @@ type iAddManifestEditTemplateResponseBody interface {
 }
 
 type AddManifestEditTemplateResponseBody struct {
-	// **The request ID.**
+	// **The ID of the request.**
 	//
 	// example:
 	//
-	// req-001
+	// 25818875-5F78-4AF6-D7393642CA58****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// **The ID of the new template.**
 	//
 	// example:
 	//
-	// met-abc123
+	// 9c6581d59240de5e258ffa4c71a3e01b
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
 }
 

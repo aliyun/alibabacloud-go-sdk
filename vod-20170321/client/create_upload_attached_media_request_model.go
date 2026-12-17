@@ -82,7 +82,7 @@ type CreateUploadAttachedMediaRequest struct {
 	//
 	// example:
 	//
-	// D:\\test.png
+	// D:\test.png
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The file size. Unit: bytes.
 	//

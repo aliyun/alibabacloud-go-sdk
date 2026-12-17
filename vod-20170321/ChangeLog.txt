@@ -1,3 +1,11 @@
+2026-12-17 Version: v4.14.0
+- Support API AddMediaConvertTemplateGroup.
+- Support API DeleteMediaConvertTemplateGroup.
+- Support API GetMediaConvertTemplateGroup.
+- Support API ListMediaConvertTemplateGroup.
+- Update API SetDefaultTranscodeTemplateGroup: add request parameters AppId.
+
+
 2026-11-25 Version: v4.13.0
 - Support API AddManifestEditTemplate.
 - Support API DeleteManifestEditTemplate.

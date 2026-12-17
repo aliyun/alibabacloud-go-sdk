@@ -26,9 +26,9 @@ type ListAppPoliciesForIdentityRequest struct {
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
 	// The identity name.
 	//
-	// - If IdentityType is set to RamUser, specify the Resource Access Management (RAM) user ID.
+	// - If the type is RamUser, specify the RAM user ID.
 	//
-	// - If IdentityType is set to RamRole, specify the role name.
+	// - If the type is RamRole, specify the role name.
 	//
 	// example:
 	//
@@ -36,9 +36,9 @@ type ListAppPoliciesForIdentityRequest struct {
 	IdentityName *string `json:"IdentityName,omitempty" xml:"IdentityName,omitempty"`
 	// The identity type. Valid values:
 	//
-	// - **RamUser**: Resource Access Management (RAM) user.
+	// - **RamUser**: RAM user
 	//
-	// - **RamRole**: RAM role.
+	// - **RamRole**: RAM role
 	//
 	// example:
 	//

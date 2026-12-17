@@ -112,11 +112,11 @@ type AddEditingProjectMaterialsResponseBodyMaterialList struct {
 	MaterialId *string `json:"MaterialId,omitempty" xml:"MaterialId,omitempty"`
 	// The type of the media asset. Valid values:
 	//
-	// - **video**: video
+	// - **video**: video.
 	//
-	// - **audio**: audio-only
+	// - **audio**: audio-only.
 	//
-	// - **image**: image
+	// - **image**: image.
 	//
 	// example:
 	//
@@ -134,15 +134,15 @@ type AddEditingProjectMaterialsResponseBodyMaterialList struct {
 	//
 	// 1682694
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The array of snapshot URLs for the media asset.
+	// The URLs of the media asset snapshots.
 	Snapshots []*string `json:"Snapshots,omitempty" xml:"Snapshots,omitempty" type:"Repeated"`
-	// The sprite configuration.
+	// The sprite configurations.
 	//
 	// example:
 	//
-	// xxx
+	// {"pad":"1","color":"kqpde","num":"74","tm":"21","mgin":"9","lines":"91","cols":"95","wd":"904","hg":"57"}
 	SpriteConfig *string `json:"SpriteConfig,omitempty" xml:"SpriteConfig,omitempty"`
-	// The array of sprite URLs for the media asset.
+	// The URLs of the media asset sprites.
 	Sprites []*string `json:"Sprites,omitempty" xml:"Sprites,omitempty" type:"Repeated"`
 	// The status of the media asset. Valid values:
 	//

@@ -74,7 +74,7 @@ type ListAppPoliciesForIdentityResponseBodyAppPolicyList struct {
 	//
 	// app-****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The time when the application policy was granted to the role. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The time when the application policy granted to the role was created. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type ListAppPoliciesForIdentityResponseBodyAppPolicyList struct {
 	//
 	// App full access permission
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the application policy granted to the role was last modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
+	// The time when the application policy granted to the role was modified. Format: <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC).
 	//
 	// example:
 	//
@@ -100,9 +100,9 @@ type ListAppPoliciesForIdentityResponseBodyAppPolicyList struct {
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
 	// The policy type. Valid values:
 	//
-	// - **System**: system policy.
+	// - **System**: system policy
 	//
-	// - **Custom**: user-defined policy.
+	// - **Custom**: custom policy
 	//
 	// example:
 	//
@@ -112,7 +112,7 @@ type ListAppPoliciesForIdentityResponseBodyAppPolicyList struct {
 	//
 	// example:
 	//
-	// ****
+	// {"Version":1,"Statement":[{"Action":"*","Resource":"dnh:*","Effect":"Vvxge"}]}
 	PolicyValue *string `json:"PolicyValue,omitempty" xml:"PolicyValue,omitempty"`
 }
 

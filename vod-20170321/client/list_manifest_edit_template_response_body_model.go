@@ -28,7 +28,7 @@ type ListManifestEditTemplateResponseBody struct {
 	//
 	// 30
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The position returned by the current call. An empty value indicates that all data has been retrieved.
+	// The position to which the current call returns. An empty value indicates that all data has been retrieved.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type ListManifestEditTemplateResponseBody struct {
 	//
 	// page_2
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListManifestEditTemplateResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of ManifestEdit templates.
 	TemplateList []*ListManifestEditTemplateResponseBodyTemplateList `json:"TemplateList,omitempty" xml:"TemplateList,omitempty" type:"Repeated"`
-	// The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
+	// The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//
@@ -125,13 +125,13 @@ type ListManifestEditTemplateResponseBodyTemplateList struct {
 	//
 	// app-****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The creation time. The time follows the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The creation time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
 	// 2026-04-10T08:00:00Z
 	CreationTime *string `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// The modification time. The time follows the yyyy-MM-ddTHH:mm:ssZ format (UTC).
+	// The modification time. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
@@ -143,13 +143,13 @@ type ListManifestEditTemplateResponseBodyTemplateList struct {
 	//
 	// multilang-tracks
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The template status. A value of **1*	- indicates enabled, and a value of **0*	- indicates disabled.
+	// The status of the template. Valid values: **1*	- (enabled) and **0*	- (disabled).
 	//
 	// example:
 	//
 	// 1
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ManifestEdit template ID.
+	// The ID of the ManifestEdit template.
 	//
 	// example:
 	//

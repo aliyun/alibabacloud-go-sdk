@@ -22,7 +22,7 @@ type iAttachAppPolicyToIdentityRequest interface {
 type AttachAppPolicyToIdentityRequest struct {
 	// The application ID. Default value: **app-1000000**. For more information, see [Multiple applications](https://help.aliyun.com/document_detail/113600.html).
 	//
-	// > If the policy name is VODAppAdministratorAccess, this parameter is optional. For other policies, this parameter is required.
+	// > If the policy name is VODAppAdministratorAccess, this field is optional. For other policies, this field is required.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type AttachAppPolicyToIdentityRequest struct {
 	//
 	// example:
 	//
-	// ****
+	// 635851491083835335
 	IdentityName *string `json:"IdentityName,omitempty" xml:"IdentityName,omitempty"`
 	// The identity type. Valid values:
 	//
@@ -54,11 +54,11 @@ type AttachAppPolicyToIdentityRequest struct {
 	IdentityType *string `json:"IdentityType,omitempty" xml:"IdentityType,omitempty"`
 	// The policy names. Separate multiple names with commas (,). Currently, only system policies are supported. Valid values:
 	//
-	// - **VODAppFullAccess**: the permissions to manage and operate all resources under the application.
+	// - **VODAppFullAccess**: Permissions to manage and operate all resources in the application.
 	//
-	// - **VODAppReadOnlyAccess**: the read-only permissions on all resources under the application.
+	// - **VODAppReadOnlyAccess**: Read-only permissions for all resources in the application.
 	//
-	// - **VODAppAdministratorAccess**: the application administrator permissions.
+	// - **VODAppAdministratorAccess**: Application administrator permissions.
 	//
 	// This parameter is required.
 	//

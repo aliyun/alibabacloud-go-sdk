@@ -18,7 +18,7 @@ type iAttachAppPolicyToIdentityResponseBody interface {
 }
 
 type AttachAppPolicyToIdentityResponseBody struct {
-	// The Policy Name of the failed policy.
+	// The failed policy names.
 	FailedPolicyNames []*string `json:"FailedPolicyNames,omitempty" xml:"FailedPolicyNames,omitempty" type:"Repeated"`
 	// The list of non-existent policy names.
 	NonExistPolicyNames []*string `json:"NonExistPolicyNames,omitempty" xml:"NonExistPolicyNames,omitempty" type:"Repeated"`

@@ -169,7 +169,7 @@ type GetMediaAuditAudioResultDetailResponseBodyMediaAuditAudioResultDetailList s
 	//
 	// example:
 	//
-	// Tian\\"anmen
+	// Tian\"anmen
 	Text *string `json:"Text,omitempty" xml:"Text,omitempty"`
 }
 

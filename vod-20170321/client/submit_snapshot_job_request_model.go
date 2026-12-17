@@ -90,7 +90,7 @@ type SubmitSnapshotJobRequest struct {
 	//
 	// example:
 	//
-	// {\\"CellWidth\\": 120, \\"CellHeight\\": 68, \\"Columns\\": 3,\\"Lines\\": 10, \\"Padding\\": 20, \\"Margin\\": 50}
+	// {\"CellWidth\": 120, \"CellHeight\": 68, \"Columns\": 3,\"Lines\": 10, \"Padding\": 20, \"Margin\": 50}
 	SpriteSnapshotConfig *string `json:"SpriteSnapshotConfig,omitempty" xml:"SpriteSnapshotConfig,omitempty"`
 	// The custom settings. Only JSON strings are supported. You can use this parameter to pass through custom data and specify callback URL settings. For more information about the parameter structure, see [UserData](https://help.aliyun.com/document_detail/86952.html).
 	//

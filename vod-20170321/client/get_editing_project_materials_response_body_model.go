@@ -17,7 +17,7 @@ type iGetEditingProjectMaterialsResponseBody interface {
 
 type GetEditingProjectMaterialsResponseBody struct {
 	MaterialList *GetEditingProjectMaterialsResponseBodyMaterialList `json:"MaterialList,omitempty" xml:"MaterialList,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

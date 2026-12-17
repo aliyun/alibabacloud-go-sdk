@@ -16,7 +16,11 @@ type iAddManifestEditTemplateRequest interface {
 }
 
 type AddManifestEditTemplateRequest struct {
-	// The name of the template. Spaces are allowed.
+	// The name of the track template group.
+	//
+	// - Required.
+	//
+	// - The name must be 1 to 128 characters in length and can contain Chinese characters, letters, digits, underscores (_), number signs (#), hyphens (-), and spaces.
 	//
 	// This parameter is required.
 	//
@@ -24,11 +28,9 @@ type AddManifestEditTemplateRequest struct {
 	//
 	// add-multilang-tracks
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The video encoding configuration, such as `{"Codec":"H.264","Bitrate":"5000000"}`.
-	//
 	// example:
 	//
-	// {"Codec":"H.264","Bitrate":"5000000"}
+	// [{"Name":"video-hd","Type":"Video","Container":{"Format":"m3u8"},"Video":{"Codec":"H.264","Bitrate":"4000"},"Status":1}]
 	Templates *string `json:"Templates,omitempty" xml:"Templates,omitempty"`
 }
 

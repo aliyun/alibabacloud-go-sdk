@@ -32,11 +32,11 @@ type GetMezzanineInfoRequest struct {
 	//
 	// video
 	AdditionType *string `json:"AdditionType,omitempty" xml:"AdditionType,omitempty"`
-	// The expiration time of the signature for the FileURL (source file URL). Unit: seconds. Default value: **3600**. Minimum value: **1**.
+	// The expiration time of the signature for the FileURL parameter, which specifies the source file URL. Unit: seconds. Default value: **3600**. Minimum value: **1**.
 	//
-	//  - If OutputType is set to **cdn**:
+	//  - If the OutputType parameter is set to **cdn**:
 	//
-	//     - The FileURL expires periodically only if URL authentication is enabled. Otherwise, the FileURL is permanently valid.
+	//     - The FileURL parameter expires periodically only if URL authentication is enabled. Otherwise, the URL is permanently valid.
 	//
 	//     - Minimum value: **1**.
 	//
@@ -44,13 +44,13 @@ type GetMezzanineInfoRequest struct {
 	//
 	//     - Default value: **3600*	- if not specified.
 	//
-	// - If OutputType is set to **oss**:
+	// - If the OutputType parameter is set to **oss**:
 	//
-	//     - The FileURL expires periodically only if the storage permission is set to private. Otherwise, the FileURL is permanently valid.
+	//     - The FileURL parameter expires periodically only if the storage permission is set to private. Otherwise, the URL is permanently valid.
 	//
 	//     - Minimum value: **1**.
 	//
-	//     - Maximum value: To reduce security risks of the origin server, the maximum value is **2592000*	- (30 days) when the audio or video file is stored in an ApsaraVideo VOD bucket, and **129600*	- (36 hours) when the audio or video file is stored in a user-owned OSS bucket.
+	//     - Maximum value: To reduce security risks of the origin server, the maximum value is **2592000*	- (30 days) if the audio or video file is stored in an ApsaraVideo VOD bucket, and **129600*	- (36 hours) if the file is stored in a user-owned OSS bucket.
 	//
 	//     - Default value: **3600*	- if not specified.
 	//
@@ -58,19 +58,19 @@ type GetMezzanineInfoRequest struct {
 	//
 	// 3600
 	AuthTimeout *int64 `json:"AuthTimeout,omitempty" xml:"AuthTimeout,omitempty"`
-	// The output URL type. Valid values:
+	// The type of the output URL. Valid values:
 	//
 	// - **oss**: the back-to-origin URL.
 	//
 	// - **cdn*	- (default): the accelerated URL.
 	//
-	// > If the bucket where the source file is stored is of the in type, only the OSS URL is returned.
+	// > If the type of the bucket where the source file is stored is in, only the OSS URL is returned.
 	//
 	// example:
 	//
 	// oss
 	OutputType *string `json:"OutputType,omitempty" xml:"OutputType,omitempty"`
-	// The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique per user.
+	// The custom ID. The ID must be 6 to 64 characters in length and can contain only lowercase letters, uppercase letters, digits, hyphens (-), and underscores (_). The ID must be unique within a user.
 	//
 	// example:
 	//
@@ -78,11 +78,11 @@ type GetMezzanineInfoRequest struct {
 	ReferenceId *string `json:"ReferenceId,omitempty" xml:"ReferenceId,omitempty"`
 	// The audio or video ID. You can obtain the ID by using one of the following methods:
 	//
-	// - For an audio or video file uploaded in the console, log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com) and choose **Media Assets*	- > **Audio/Video*	- to view the video ID.
+	// - For an audio or video file uploaded in the console, log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com) and choose **Media Assets*	- > **Audio and Video*	- to view the video ID.
 	//
-	// - When you call the [Obtain the upload URL and credential for a video](https://help.aliyun.com/document_detail/55407.html) operation to obtain the upload URL and credential, the audio or video ID is the value of the VideoId response parameter.
+	// - When you call the API operation to [obtain the upload URL and credential for a video](https://help.aliyun.com/document_detail/55407.html), the audio or video ID is the value of the VideoId response parameter.
 	//
-	// - After a video is uploaded, you can call the [Search media information](https://help.aliyun.com/document_detail/86044.html) operation to query the audio or video ID, which is the value of the VideoId response parameter.
+	// - After a video is uploaded, you can call the API operation to [search for media information](https://help.aliyun.com/document_detail/86044.html) to query the audio or video ID. The ID is the value of the VideoId response parameter.
 	//
 	// example:
 	//

@@ -25,7 +25,12 @@ type DescribeVodDomainCertificateInfoRequest struct {
 	// example:
 	//
 	// example.com
-	DomainName         *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The internal version control parameter.
+	//
+	// example:
+	//
+	// 15682584300
 	HeraApiAutoVersion *string `json:"HeraApiAutoVersion,omitempty" xml:"HeraApiAutoVersion,omitempty"`
 	OwnerId            *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 }

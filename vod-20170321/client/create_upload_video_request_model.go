@@ -88,7 +88,7 @@ type CreateUploadVideoRequest struct {
 	//
 	// example:
 	//
-	// D:\\video_01.mp4
+	// D:\video_01.mp4
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The size of the audio or video source file to be uploaded. Unit: bytes.
 	//

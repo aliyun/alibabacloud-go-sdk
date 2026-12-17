@@ -98,7 +98,7 @@ type CreateUploadImageRequest struct {
 	//
 	// example:
 	//
-	// D:\\picture_01
+	// D:\picture_01
 	OriginalFileName *string `json:"OriginalFileName,omitempty" xml:"OriginalFileName,omitempty"`
 	// The storage address. You can obtain the storage address by using the following method:
 	//

@@ -9,12 +9,20 @@ type iSetDefaultTranscodeTemplateGroupRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAppId(v string) *SetDefaultTranscodeTemplateGroupRequest
+	GetAppId() *string
 	SetTranscodeTemplateGroupId(v string) *SetDefaultTranscodeTemplateGroupRequest
 	GetTranscodeTemplateGroupId() *string
 }
 
 type SetDefaultTranscodeTemplateGroupRequest struct {
-	// The transcoding template group ID.
+	// The application ID.
+	//
+	// example:
+	//
+	// app-*
+	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
+	// The ID of the transcoding template group.
 	//
 	// This parameter is required.
 	//
@@ -32,8 +40,17 @@ func (s SetDefaultTranscodeTemplateGroupRequest) GoString() string {
 	return s.String()
 }
 
+func (s *SetDefaultTranscodeTemplateGroupRequest) GetAppId() *string {
+	return s.AppId
+}
+
 func (s *SetDefaultTranscodeTemplateGroupRequest) GetTranscodeTemplateGroupId() *string {
 	return s.TranscodeTemplateGroupId
+}
+
+func (s *SetDefaultTranscodeTemplateGroupRequest) SetAppId(v string) *SetDefaultTranscodeTemplateGroupRequest {
+	s.AppId = &v
+	return s
 }
 
 func (s *SetDefaultTranscodeTemplateGroupRequest) SetTranscodeTemplateGroupId(v string) *SetDefaultTranscodeTemplateGroupRequest {

@@ -26,7 +26,7 @@ type iGetEditingProjectMaterialsRequest interface {
 }
 
 type GetEditingProjectMaterialsRequest struct {
-	// The material type. Valid values:
+	// The type of the material. Valid values:
 	//
 	// - **video**: video
 	//
@@ -42,9 +42,9 @@ type GetEditingProjectMaterialsRequest struct {
 	OwnerId      *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The ID of the online editing project. You can obtain the ID by using one of the following methods:
 	//
-	// - Log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com), choose **Production center*	- > **Video editing**, and view the ID.
+	// - Log on to the [ApsaraVideo VOD console](https://vod.console.aliyun.com), choose **Production Center*	- > **video editing**, and view the ID.
 	//
-	// - The value of the ProjectId response parameter returned when you create a project by calling the **Create an online editing project*	- operation.
+	// - The value of the ProjectId response parameter returned when you call the **Create an online editing project*	- operation.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type GetEditingProjectMaterialsRequest struct {
 	ProjectId            *string `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
 	ResourceOwnerAccount *string `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *string `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	// The material type. Valid values:
+	// The type of the material. Valid values:
 	//
 	// - **video**: video
 	//

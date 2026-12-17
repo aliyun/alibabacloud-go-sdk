@@ -69,13 +69,13 @@ type DescribeVodSSLCertificateListResponseBodyCertificateListModel struct {
 	//
 	// 2
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number. The start value is 1. Default value: 1.
+	// The current page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size. Valid values: any integer from 1 to 1000.
+	// The number of entries per page. Valid values: any integer from 1 to 1000.
 	//
 	// example:
 	//
