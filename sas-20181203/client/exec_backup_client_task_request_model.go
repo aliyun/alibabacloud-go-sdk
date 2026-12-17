@@ -28,15 +28,15 @@ type ExecBackupClientTaskRequest struct {
   // 
   // ExecuteBackupPlan
   ExecType *string `json:"ExecType,omitempty" xml:"ExecType,omitempty"`
-  // The ID of the policy for which the task is to be executed.
+  // The ID of the policy for which you want to execute the task.
   // 
-  // > You can call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
+  // > Call the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
   // 
   // example:
   // 
   // 123
   PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-  // The list of UUIDs of the servers on which to execute the task.
+  // The list of UUIDs of the servers on which you want to execute the task.
   // 
   // > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
   UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`

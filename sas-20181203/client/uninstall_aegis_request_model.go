@@ -22,7 +22,7 @@ type UninstallAegisRequest struct {
 	//
 	// already config in another way
 	Reason *string `json:"Reason,omitempty" xml:"Reason,omitempty"`
-	// The UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
+	// The list of UUIDs of the client machines to uninstall. Separate multiple UUIDs with commas.
 	//
 	// This parameter is required.
 	//

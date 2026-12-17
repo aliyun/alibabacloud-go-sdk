@@ -30,19 +30,19 @@ type iListAttackSurfacePathEventRequest interface {
 }
 
 type ListAttackSurfacePathEventRequest struct {
-	// The region ID of the asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.
+	// The region ID of the asset. This parameter is required. If it is left empty, an invalid parameter error is returned.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	AssetRegionId *string `json:"AssetRegionId,omitempty" xml:"AssetRegionId,omitempty"`
-	// The subtype encoding of the cloud service asset, which is interpreted together with AssetType. Valid values:
+	// The asset subtype encoding of the cloud service asset, interpreted together with AssetType. Valid values:
 	//
-	// - When AssetType is **0*	- (ECS): **100**.
+	// - When AssetType is 0 (ECS): **100**.
 	//
-	// - When AssetType is **1*	- (load balancing): **0*	- for CLB, **1*	- for ALB, and **3*	- for NLB.
+	// - When AssetType is 1 (load balancing): **0*	- for CLB, **1*	- for ALB, and **3*	- for NLB.
 	//
-	// - When AssetType is **9*	- (VPC): **0*	- for NAT and **1*	- for EIP.
+	// - When AssetType is 9 (VPC): **0*	- for NAT gateway and **1*	- for EIP.
 	//
 	// This parameter is required.
 	//
@@ -58,17 +58,17 @@ type ListAttackSurfacePathEventRequest struct {
 	//
 	// - **1**: load balancing (CLB/ALB/NLB).
 	//
-	// - **3**: ApsaraDB RDS.
+	// - **3**: RDS.
 	//
-	// - **4**: ApsaraDB for MongoDB.
+	// - **4**: MongoDB.
 	//
-	// - **5**: ApsaraDB for Redis.
+	// - **5**: Redis.
 	//
 	// - **9**: VPC (NAT/EIP).
 	//
-	// - **12**: Alibaba Cloud CDN.
+	// - **12**: CDN.
 	//
-	// - **13**: Certificate.
+	// - **13**: certificate.
 	//
 	// - **17**: WAF.
 	//
@@ -80,13 +80,13 @@ type ListAttackSurfacePathEventRequest struct {
 	//
 	// - **40**: Function Compute.
 	//
-	// - **50**: Domain name.
+	// - **50**: domain name.
 	//
 	// - **53**: PAI.
 	//
-	// - **71**: ApsaraDB for Memcache.
+	// - **71**: Memcache.
 	//
-	// This parameter is required and used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.
+	// This parameter is required and is used together with Vendor, AssetSubType, region, and instance ID to locate the destination asset.
 	//
 	// This parameter is required.
 	//
@@ -94,7 +94,7 @@ type ListAttackSurfacePathEventRequest struct {
 	//
 	// 0
 	AssetType *int32 `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The advanced filter conditions in JSON string format. The structure is {"combinator":"AND or OR","rules":[{"name":"filter key","operator":"operator","value":"filter value"}]}. The rules can be nested. Supported filter keys:
+	// The advanced filter conditions, specified as a JSON string. The structure is {"combinator":"AND or OR","rules":[{"name":"filter key","operator":"operator","value":"filter value"}]}. The rules can be nested. Supported filter keys:
 	//
 	// - **pathName**: Fuzzy match by path name description.
 	//
@@ -110,13 +110,13 @@ type ListAttackSurfacePathEventRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The instance ID of the destination asset. This parameter is actually required. If it is left empty, an invalid parameter error is returned.
+	// The instance ID of the destination asset. This parameter is required. If it is left empty, an invalid parameter error is returned.
 	//
 	// example:
 	//
 	// i-bp1g6wxdwps7s9dz****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The rendering language for the path name and path type descriptions. Default value: **zh**. Valid values:
+	// The language used to render the path name and path type descriptions. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -126,7 +126,7 @@ type ListAttackSurfacePathEventRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of entries to return on each page during paging in a paged query. Default value: **10**. Maximum value: 200.
+	// The maximum number of entries to return on each page. Default value: **10**. Maximum value: 200.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type ListAttackSurfacePathEventRequest struct {
 	//
 	// - **16**: GCP.
 	//
-	// This parameter is required and used to locate the destination asset of the path.
+	// This parameter is required and is used to locate the destination asset of the path.
 	//
 	// This parameter is required.
 	//

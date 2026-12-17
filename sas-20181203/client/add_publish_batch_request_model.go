@@ -26,7 +26,7 @@ type AddPublishBatchRequest struct {
 	//
 	// example:
 	//
-	// Batch1
+	// Batch 1
 	BatchName *string `json:"BatchName,omitempty" xml:"BatchName,omitempty"`
 	// The interval between release batches.
 	//
@@ -36,11 +36,11 @@ type AddPublishBatchRequest struct {
 	//
 	// 60
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The dimension for asset selection. Valid values:
+	// The asset selection dimension. Valid values:
 	//
-	// - **0**: server instance
+	// - **0**: machine instance
 	//
-	// - **1**: server group
+	// - **1**: machine group
 	//
 	// - **2**: VPC-connected instance ID
 	//
@@ -48,7 +48,7 @@ type AddPublishBatchRequest struct {
 	//
 	// 0
 	OperationBase *int32 `json:"OperationBase,omitempty" xml:"OperationBase,omitempty"`
-	// The target version to which you want to upgrade.
+	// Specifies the target upgrade version.
 	//
 	// This parameter is required.
 	//

@@ -14,7 +14,7 @@ type iCreateHybridProxyClusterResponseBody interface {
 }
 
 type CreateHybridProxyClusterResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

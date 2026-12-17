@@ -34,7 +34,7 @@ type iDescribeSuspEventExportInfoResponseBody interface {
 }
 
 type DescribeSuspEventExportInfoResponseBody struct {
-	// The processing status of suspicious events. Valid values:
+	// The processing status of the suspicious events. Valid values:
 	//
 	// - **exporting**: Processing.
 	//
@@ -78,7 +78,7 @@ type DescribeSuspEventExportInfoResponseBody struct {
 	//
 	// http://suspicious-xxxxxxx.oss-cn-shanghai.aliyuncs.com/xxxxxxxxxxx/suspicious_event_20221221_1671590525269.zip?Expires=1671594125&OSSAccessKeyId=yourAccessKeyID&Signature=xxxxxxxxxxxxxxxxxx
 	Link *string `json:"Link,omitempty" xml:"Link,omitempty"`
-	// The export progress percentage of suspicious events.
+	// The export progress percentage of the suspicious events.
 	//
 	// example:
 	//

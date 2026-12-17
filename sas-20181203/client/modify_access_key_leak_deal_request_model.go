@@ -22,27 +22,27 @@ type iModifyAccessKeyLeakDealRequest interface {
 type ModifyAccessKeyLeakDealRequest struct {
 	// The ID of the AccessKey leak record.
 	//
-	// >Call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and **IdList*	- cannot both be empty.
+	// > You can call the [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) operation to obtain this parameter. This parameter and the **IdList*	- parameter cannot both be empty.
 	//
 	// example:
 	//
 	// 123
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The collection of AccessKey leak record IDs.
+	// The list of AccessKey leak record IDs.
 	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
-	// The remarks for handling the AccessKey leak record.
+	// The remarks for processing the AccessKey leak record.
 	//
 	// example:
 	//
 	// disabled.
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The method used to handle the AccessKey leak information. Valid values:
+	// The method used to process the AccessKey leak information. Valid values:
 	//
-	// - **manual**: Manual handling.
+	// - **manual**: Manually processes the record.
 	//
-	// - **disable**: Disable.
+	// - **disable**: Disables the AccessKey.
 	//
-	// - **add-whitelist**: Add to whitelist.
+	// - **add-whitelist**: Adds the AccessKey to the whitelist.
 	//
 	// This parameter is required.
 	//

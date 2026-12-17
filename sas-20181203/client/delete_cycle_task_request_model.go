@@ -14,9 +14,7 @@ type iDeleteCycleTaskRequest interface {
 }
 
 type DeleteCycleTaskRequest struct {
-	// The ID of the configuration.
-	//
-	// >Call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
+	// The ID of the configuration. You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to query the value of this parameter.
 	//
 	// This parameter is required.
 	//

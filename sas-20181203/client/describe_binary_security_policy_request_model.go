@@ -18,9 +18,21 @@ type iDescribeBinarySecurityPolicyRequest interface {
 }
 
 type DescribeBinarySecurityPolicyRequest struct {
+	// The policy name.
+	//
+	// > Note: This parameter is actually required. If it is not provided, the API returns an InvalidParam (HTTP 400) error with the error message "The parameter Name should not be empty".
+	//
+	// example:
+	//
+	// policy-auto-5patxz
 	Name            *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	SourceIp        *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
+	// The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
+	//
+	// example:
+	//
+	// 1.2.XXX.XXX
+	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 }
 
 func (s DescribeBinarySecurityPolicyRequest) String() string {

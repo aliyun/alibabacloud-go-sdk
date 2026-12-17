@@ -18,11 +18,11 @@ type iAddFileProtectBindMachineRequest interface {
 }
 
 type AddFileProtectBindMachineRequest struct {
-	// The list of servers with the alert protection level enabled.
+	// The list of servers for which the alert protection level is enabled.
 	AlertUuids []*string `json:"AlertUuids,omitempty" xml:"AlertUuids,omitempty" type:"Repeated"`
-	// The list of servers with tamper-proofing enabled.
+	// The list of servers for which tamper-proofing is enabled.
 	BlockUuids []*string `json:"BlockUuids,omitempty" xml:"BlockUuids,omitempty" type:"Repeated"`
-	// The list of servers with the file protection feature disabled.
+	// The list of servers for which the file protection feature is disabled.
 	NoneUuids []*string `json:"NoneUuids,omitempty" xml:"NoneUuids,omitempty" type:"Repeated"`
 }
 

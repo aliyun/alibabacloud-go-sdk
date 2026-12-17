@@ -26,37 +26,37 @@ type iListRiskAttackSurfaceAssetsRequest interface {
 }
 
 type ListRiskAttackSurfaceAssetsRequest struct {
-	// The advanced filter conditions. The value is a JSON string in the following format: {"combinator":"AND or OR","rules":[{"name":"Filter key","value":"Filter value"}]}. The rules array can be nested. Supported filter keys:
+	// The advanced filter conditions in JSON string format. The structure is {"combinator":"AND or OR","rules":[{"name":"filter key","value":"filter value"}]}. Rules can be nested. Supported filter keys:
 	//
-	// - **publicIpConnection**: Public IP address connection.
+	// - **publicIpConnection**: The public IP address connection.
 	//
-	// - **vendor**: Vendor code.
+	// - **vendor**: The vendor code.
 	//
-	// - **instanceName**: Instance name (fuzzy match).
+	// - **instanceName**: The instance name. Fuzzy match is supported.
 	//
-	// - **instanceId**: Instance ID (fuzzy match).
+	// - **instanceId**: The instance ID. Fuzzy match is supported.
 	//
-	// - **AssetTypeKey**: Asset type key, in the format of vendor_@_assetType.
+	// - **AssetTypeKey**: The asset type key in the format of vendor_@_assetType.
 	//
-	// - **regionId**: Region ID.
+	// - **regionId**: The region ID.
 	//
-	// - **Tags**: Risk tag names. Separate multiple tags with commas (,).
+	// - **Tags**: The risk tag names. Separate multiple tags with commas (,).
 	//
-	// - **id**: Risky asset record ID.
+	// - **id**: The ID of the risky asset record.
 	//
-	// - **vertexPkey**: Graph vertex primary key.
+	// - **vertexPkey**: The primary key of the graph vertex.
 	//
 	// example:
 	//
 	// {"combinator":"AND","rules":[{"name":"vendor","value":"0"}]}
 	Criteria *string `json:"Criteria,omitempty" xml:"Criteria,omitempty"`
-	// The page number of the page to return. Default value: 1.
+	// The number of the page to return. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.
+	// The reserved parameter. The server does not use this parameter in the current version. Specifying this parameter does not take effect or affect the filtering results.
 	//
 	// example:
 	//
@@ -68,25 +68,25 @@ type ListRiskAttackSurfaceAssetsRequest struct {
 	//
 	// - **DESC**: Descending order.
 	//
-	// The value is case-insensitive. If OrderBy or Order is empty or invalid, the default sort order is used, which sorts assets by asset score in descending order and then by record ID in ascending order.
+	// Values are case-insensitive. If OrderBy or Order is empty or invalid, the default sort order applies. The default sort order sorts results by asset score in descending order and then by record ID in ascending order.
 	//
 	// example:
 	//
 	// DESC
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
-	// The field by which to sort. Only PathCnt (sort by the number of reachable attack paths) is supported. Other values fall back to the default sort order, which sorts assets by asset score in descending order and then by record ID in ascending order.
+	// The sort field. Only **PathCnt*	- is supported. This value sorts results by the number of reachable attack paths. Other values fall back to the default sort order, which sorts results by asset score in descending order and then by record ID in ascending order.
 	//
 	// example:
 	//
 	// PathCnt
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The maximum number of entries to return on each page during a paged query. Default value: **10**. Maximum value: 200.
+	// The maximum number of entries to return per page in a paging query. Default value: **10**. Maximum value: 200.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Reserved. The server in the current version does not use this parameter. Specifying this parameter does not take effect and is not used for filtering.
+	// The reserved parameter. The server does not use this parameter in the current version. Specifying this parameter does not take effect or affect the filtering results.
 	//
 	// example:
 	//

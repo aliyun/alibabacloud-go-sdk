@@ -101,7 +101,7 @@ type ListCheckConfigsResponseBodyCheckConfigs struct {
 	//
 	// 90b6d732-8fe2-4bac-980f-xxxxxxx
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The specific days of the month for monthly reminders. Valid values: 1 to 31.
+	// The specific days of the month for reminders. Valid values: 1 to 31.
 	//
 	// example:
 	//
@@ -109,19 +109,19 @@ type ListCheckConfigsResponseBodyCheckConfigs struct {
 	DaysOfMonth []*int32 `json:"DaysOfMonth,omitempty" xml:"DaysOfMonth,omitempty" type:"Repeated"`
 	// The check cycle. You can specify multiple days, separated by commas. Valid values:
 	//
-	// - **1**: Monday.
+	// - **1**: Monday
 	//
-	// - **2**: Tuesday.
+	// - **2**: Tuesday
 	//
-	// - **3**: Wednesday.
+	// - **3**: Wednesday
 	//
-	// - **4**: Thursday.
+	// - **4**: Thursday
 	//
-	// - **5**: Friday.
+	// - **5**: Friday
 	//
-	// - **6**: Saturday.
+	// - **6**: Saturday
 	//
-	// - **7**: Sunday.
+	// - **7**: Sunday
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type ListCheckConfigsResponseBodyCheckConfigs struct {
 	//
 	// true
 	EnableAutoCheck *bool `json:"EnableAutoCheck,omitempty" xml:"EnableAutoCheck,omitempty"`
-	// The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Valid values:
+	// The end time of the check. The value is the hour of the day (on the hour, 0 to 24). Unit: hours. Valid values:
 	//
 	// - **6**: The check ends between 00:00 and 06:00.
 	//
@@ -157,15 +157,7 @@ type ListCheckConfigsResponseBodyCheckConfigs struct {
 	//
 	// 86399
 	EndTimeSeconds *int32 `json:"EndTimeSeconds,omitempty" xml:"EndTimeSeconds,omitempty"`
-	// The frequency type. Valid values:
-	//
-	// - DAILY: Daily.
-	//
-	// - WEEKLY: Weekly.
-	//
-	// - MONTHLY: Monthly.
-	//
-	// - 6HOURLY: Every 6 hours.
+	// The frequency type. Valid values: DAILY: daily, WEEKLY: weekly, MONTHLY: monthly, 6HOURLY: every 6 hours.
 	//
 	// example:
 	//
@@ -187,13 +179,13 @@ type ListCheckConfigsResponseBodyCheckConfigs struct {
 	//
 	// 1796265447000
 	GmtModifiedTime *string `json:"GmtModifiedTime,omitempty" xml:"GmtModifiedTime,omitempty"`
-	// Specifies whether the policy is the default policy.
+	// Indicates whether the policy is the default policy.
 	//
 	// example:
 	//
 	// true
 	IsDefault *bool `json:"IsDefault,omitempty" xml:"IsDefault,omitempty"`
-	// The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Valid values:
+	// The start time of the check. The value is the hour of the day (on the hour, 0 to 23). Unit: hours. Valid values:
 	//
 	// - **0**: The check starts between 00:00 and 06:00.
 	//

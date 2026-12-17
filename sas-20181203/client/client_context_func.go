@@ -422,7 +422,7 @@ func (client *Client) AddClientUserDefineRuleWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Adds multi-cloud asset configuration information.
+// Creates multi-cloud asset configuration information.
 //
 // @param request - AddCloudVendorAccountAKRequest
 //
@@ -518,7 +518,7 @@ func (client *Client) AddCloudVendorAccountAKWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Adds an audit log access configuration for third-party cloud assets.
+// Adds the ingestion configuration for third-party cloud asset audit logs.
 //
 // @param request - AddCloudVendorTrialConfigRequest
 //
@@ -768,11 +768,11 @@ func (client *Client) AddFileProtectBindMachineWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Creates an IDC probe to add assets in a data center to Security Center and manage the assets by using the Security Center console.
+// Adds an IDC probe to connect assets in an on-premises Internet Data Center (IDC) to Security Center, allowing unified management of IDC asset information through the Security Center console.
 //
 // Description:
 //
-// Security Center allows you to create an IDC probe only on servers on which the Security Center agent is installed.
+// Security Center supports adding IDC probes only on IDC servers where the agent is installed.
 //
 // @param request - AddIdcProbeRequest
 //
@@ -1048,7 +1048,7 @@ func (client *Client) AddInstallCodeWithContext(ctx context.Context, request *Ad
 
 // Summary:
 //
-// Creates or updates the automatic vulnerability fix configuration in Security Center and supports configuring the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
+// Creates or updates the automatic vulnerability fix configuration in Security Center. You can configure the task type, fix cycle, execution time window, fix scope, and snapshot options. If ConfigId is specified, the existing configuration is updated.
 //
 // @param request - AddOrUpdateAutoFixConfigRequest
 //
@@ -1288,11 +1288,11 @@ func (client *Client) AddProtectVpcListWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Creates a release batch for Security Center upgrades.
+// Creates an upgrade release batch for Security Center.
 //
 // Description:
 //
-// Before calling this operation, call GetCurrentVersionPublish to check the account eligibility. You can call this operation only when the returned BigCustomer parameter is true, which indicates that the account is a premium customer.
+// Before calling this operation, call GetCurrentVersionPublish to check account eligibility. You can call this operation only if the returned BigCustomer value is true, which indicates that the account has key account eligibility.
 //
 // @param request - AddPublishBatchRequest
 //
@@ -4289,7 +4289,51 @@ func (client *Client) CreateFileDetectWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// 创建文件检测自定义规则
+// Creates a custom threat tag.
+//
+// @param request - CreateFileDetectCustomEventNameRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateFileDetectCustomEventNameResponse
+func (client *Client) CreateFileDetectCustomEventNameWithContext(ctx context.Context, request *CreateFileDetectCustomEventNameRequest, runtime *dara.RuntimeOptions) (_result *CreateFileDetectCustomEventNameResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EventName) {
+		query["EventName"] = request.EventName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateFileDetectCustomEventName"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateFileDetectCustomEventNameResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a custom rule for file detection.
 //
 // @param request - CreateFileDetectCustomRuleRequest
 //
@@ -4983,7 +5027,7 @@ func (client *Client) CreateHoneypotProbeBindWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates a hybrid-cloud proxy cluster.
+// Creates a hybrid cloud proxy cluster.
 //
 // @param request - CreateHybridProxyClusterRequest
 //
@@ -5035,7 +5079,7 @@ func (client *Client) CreateHybridProxyClusterWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Creates a micro-segmentation interception rule.
+// Creates a microsegmentation interception rule.
 //
 // @param tmpReq - CreateInterceptionRuleRequest
 //
@@ -6729,7 +6773,7 @@ func (client *Client) CreateUniBackupPolicyWithContext(ctx context.Context, tmpR
 
 // Summary:
 //
-// Creates a recovery task for database anti-ransomware.
+// Creates a database anti-ransomware recovery task.
 //
 // @param request - CreateUniRestorePlanRequest
 //
@@ -6961,7 +7005,7 @@ func (client *Client) CreateUserSettingWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Generates a ticket for accessing Simple Log Service (SLS) logs without logging on. This ticket is used to view the SLS logs of member accounts in multi-account (resource directory) scenarios.
+// Generates a ticket for password-free access to Simple Log Service (SLS) logs to view the SLS logs of member accounts without logging on in multi-account (resource directory) scenarios.
 //
 // @param request - CreateUserTicketRequest
 //
@@ -8078,7 +8122,7 @@ func (client *Client) DeleteCustomizedDictWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Deletes an epoch-based scan node, including image scans, emergency vulnerability scanning, and virus scans.
+// Deletes epoch scan nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
 //
 // @param request - DeleteCycleTaskRequest
 //
@@ -8156,6 +8200,50 @@ func (client *Client) DeleteDingTalkWithContext(ctx context.Context, request *De
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteDingTalkResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes custom threat labels.
+//
+// @param request - DeleteFileDetectCustomEventNameRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteFileDetectCustomEventNameResponse
+func (client *Client) DeleteFileDetectCustomEventNameWithContext(ctx context.Context, request *DeleteFileDetectCustomEventNameRequest, runtime *dara.RuntimeOptions) (_result *DeleteFileDetectCustomEventNameResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.IdList) {
+		query["IdList"] = request.IdList
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteFileDetectCustomEventName"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteFileDetectCustomEventNameResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -8670,7 +8758,7 @@ func (client *Client) DeleteHybridProxyClusterWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Deletes an IDC probe that is created in the IDC probe feature of Security Center.
+// Deletes an existing IDC probe in Security Center.
 //
 // @param request - DeleteIdcProbeRequest
 //
@@ -9856,7 +9944,7 @@ func (client *Client) DeleteUnknownThreatDetectStrategyWithContext(ctx context.C
 
 // Summary:
 //
-// sasClaw删除
+// Deletes a specified SasClaw instance of the current user. Locates the instance that belongs to the current account by using the ClawId, calls an internal API to delete the instance resources, and sets the instance status to DELETING. After the server polls and confirms the deletion, the status changes to DELETED. Returns the ID of the deleted instance.
 //
 // @param request - DeleteUserClawRequest
 //
@@ -10092,7 +10180,7 @@ func (client *Client) DescribeAIAssetSummaryWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the details of an AccessKey pair leak event.
+// Retrieves the details of an AccessKey leak event.
 //
 // @param request - DescribeAccessKeyLeakDetailRequest
 //
@@ -10482,7 +10570,7 @@ func (client *Client) DescribeAgentlessSensitiveFileByKeyWithContext(ctx context
 
 // Summary:
 //
-// Queries the overview information of AI-BOM and returns asset names, counts, and extended information based on the business type.
+// Queries the overview information of the AI Bill of Materials (AI-BOM) and returns asset names, counts, and extended information by business type.
 //
 // @param request - DescribeAiBomSummaryRequest
 //
@@ -11364,7 +11452,7 @@ func (client *Client) DescribeAttackAnalysisDataWithContext(ctx context.Context,
 
 // Summary:
 //
-// 查询证明者
+// Queries the details of a specified attestor in the container image signing feature and returns the attestor name, remarks, and bound KMS key information, including the key ID, region, and key version. If the attestor does not exist, AttestorNotExists is returned.
 //
 // @param request - DescribeAttestorRequest
 //
@@ -11520,7 +11608,7 @@ func (client *Client) DescribeAutoDelConfigWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix interval, execution time window, fix scope, and snapshot settings.
+// Queries the automatic vulnerability fix configurations in Security Center, including the task type, fix cycle, execution time window, fix scope, and snapshot settings.
 //
 // @param request - DescribeAutoFixConfigRequest
 //
@@ -12068,7 +12156,7 @@ func (client *Client) DescribeBinarySecurityPoliciesWithContext(ctx context.Cont
 
 // Summary:
 //
-// 查询策略
+// Queries the details of a specified binary security policy for container image signing and verification. Returns the policy name, status, policy content, remarks, and effective namespaces. Returns PolicyNotExists if the policy does not exist.
 //
 // @param request - DescribeBinarySecurityPolicyRequest
 //
@@ -14126,7 +14214,7 @@ func (client *Client) DescribeConcernNecessityWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Retrieves the list of apps in a cluster.
+// Retrieves the list of applications in a cluster.
 //
 // @param request - DescribeContainerAppsRequest
 //
@@ -21407,7 +21495,7 @@ func (client *Client) DescribeOnceTaskLeafRecordPageWithContext(ctx context.Cont
 
 // Summary:
 //
-// 查询运营信息
+// Queries operational information.
 //
 // @param request - DescribeOperateInfoRequest
 //
@@ -22735,7 +22823,7 @@ func (client *Client) DescribeQuaraFileDownloadInfoWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the global multi-account configurations in a resource directory (RD) folder and retrieves the global configuration values saved in the administrator account dimension based on the configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If the Settings for this configuration have not been applied, an empty Config object is returned.
+// Queries the global multi-account configurations in a resource folder (RD). This operation retrieves the global configuration values saved at the administrator account dimension based on a configuration item code and an optional child configuration item code. The multi-account management feature must be enabled. If no Settings are configured for this configuration, an empty Config object is returned.
 //
 // @param request - DescribeRdGlobalConfigRequest
 //
@@ -22777,6 +22865,58 @@ func (client *Client) DescribeRdGlobalConfigWithContext(ctx context.Context, req
 		BodyType:    dara.String("json"),
 	}
 	_result = &DescribeRdGlobalConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查看地域对应的endpoint
+//
+// @param request - DescribeRegionsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeRegionsResponse
+func (client *Client) DescribeRegionsWithContext(ctx context.Context, request *DescribeRegionsRequest, runtime *dara.RuntimeOptions) (_result *DescribeRegionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AliUid) {
+		query["AliUid"] = request.AliUid
+	}
+
+	if !dara.IsNil(request.BizType) {
+		query["BizType"] = request.BizType
+	}
+
+	if !dara.IsNil(request.QueryRegion) {
+		query["QueryRegion"] = request.QueryRegion
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeRegions"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeRegionsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -23523,7 +23663,7 @@ func (client *Client) DescribeSasAssetStatisticsColumnWithContext(ctx context.Co
 
 // Summary:
 //
-// 查询健康状况
+// Queries the left-side filter conditions of the asset list in Security Center. Returns the value identifiers, display names, and corresponding asset counts for each filter option based on the filter condition type (ConditionType), and supports additional filtering by using FilterConditions.
 //
 // @param request - DescribeSasLeftConditionRequest
 //
@@ -26289,7 +26429,7 @@ func (client *Client) DescribeUniBackupPoliciesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the details of an anti-ransomware backup policy for databases.
+// Queries the details of a database anti-ransomware backup policy.
 //
 // @param request - DescribeUniBackupPolicyDetailRequest
 //
@@ -27065,7 +27205,7 @@ func (client *Client) DescribeVpcListWithContext(ctx context.Context, request *D
 
 // Summary:
 //
-// Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and vulnerability name.
+// Queries the AI assessment results for vulnerabilities. You can filter the results by vulnerability type and name.
 //
 // @param request - DescribeVulAiAssessmentResultsRequest
 //
@@ -28109,7 +28249,7 @@ func (client *Client) DescribeWebLockConfigListWithContext(ctx context.Context, 
 
 // Summary:
 //
-// 查询防止篡改事件
+// Queries a list of web tamper-proofing exception events by page. You can filter events by event name, vulnerability priority, processing status, asset name, asset tag, and asset group. The response includes event details and affected asset information. By default, 10 entries are returned per page and sorted in descending order of event time.
 //
 // @param request - DescribeWebLockEventsRequest
 //
@@ -31733,7 +31873,7 @@ func (client *Client) GetAttackPathWhitelistWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries the asset overview statistics information for attack surface management and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
+// Queries the statistics information of the asset overview for attack surface management, and returns statistical data across dimensions such as assets, attack paths, and event statuses based on statistical scenarios.
 //
 // @param request - GetAttackSurfaceStatisticsRequest
 //
@@ -32083,6 +32223,54 @@ func (client *Client) GetCanTrySasWithContext(ctx context.Context, request *GetC
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetCanTrySasResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the AI analysis results of a specified check item in Cloud Security Posture Management (CSPM) and returns check item interpretations, remediation policy recommendations, and check reports by type.
+//
+// @param request - GetCheckAiAnalysisRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCheckAiAnalysisResponse
+func (client *Client) GetCheckAiAnalysisWithContext(ctx context.Context, request *GetCheckAiAnalysisRequest, runtime *dara.RuntimeOptions) (_result *GetCheckAiAnalysisResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CheckId) {
+		query["CheckId"] = request.CheckId
+	}
+
+	if !dara.IsNil(request.Types) {
+		query["Types"] = request.Types
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCheckAiAnalysis"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCheckAiAnalysisResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -33665,7 +33853,7 @@ func (client *Client) GetFeedbackInfoWithContext(ctx context.Context, request *G
 
 // Summary:
 //
-// Queries the statistics information of feedback tickets.
+// Queries feedback ticket statistics information.
 //
 // @param request - GetFeedbackSummaryRequest
 //
@@ -36111,7 +36299,7 @@ func (client *Client) GetPublishCronWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). Specifically, it queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batch across all managed member accounts. The multi-account management service must be activated.
+// Queries the execution results of a global one-time task for multiple accounts in a resource directory (RD). This operation queries the total number of subtasks, the number of completed subtasks, the status, and the start time of the most recent root task based on the task name. The task is triggered by GenerateRdGlobalOnceTask and executed in batches across all managed member accounts. The multi-account management feature must be enabled.
 //
 // @param request - GetRdGlobalOnceTaskResultInfoRequest
 //
@@ -37906,7 +38094,7 @@ func (client *Client) IgnoreIdcProbeScanResultWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Initializes the business module configurations of Security Center, such as weak password baselines and Cloud Security Posture Management (CSPM) check items. Binds pay-as-you-go host authorizations to a specified list of assets, and supports trial activation and automatic binding settings for new assets.
+// Initializes the business module configurations of Security Center, such as the weak password baseline and Cloud Security Posture Management (CSPM) check items, binds pay-as-you-go authorizations to hosts for a specified list of assets, and supports trial activation and automatic binding settings for new assets.
 //
 // @param request - InitSasModuleRuleRequest
 //
@@ -37958,7 +38146,7 @@ func (client *Client) InitSasModuleRuleWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, initializes business module configurations, and supports specifying an asset list, trial activation, and automatic binding of new assets.
+// Asynchronously activates the pay-as-you-go billing method for Security Center and configures basic security capabilities. This operation creates a one-time asynchronous task to activate trial resource plans and pay-as-you-go instances, and initializes business module configurations. It supports specifying an asset list, trial activation, and automatic binding of new assets.
 //
 // @param request - InitSasPostPaidAsyncRequest
 //
@@ -39010,7 +39198,7 @@ func (client *Client) ListAgentlessTaskWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Queries the list of AI Bill of Materials (AI-BOM) for a user. Filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
+// Queries the AI Bill of Materials (AI-BOM) list for a user, filters the results by BOM type, name, and risk status, and returns the paginated asset count and risk count for each BOM asset subtype.
 //
 // @param request - ListAiBomRequest
 //
@@ -39338,7 +39526,7 @@ func (client *Client) ListAssetSelectionTargetWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries whether specified server assets can be selected under a specified asset selection business type. If an asset is not supported, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
+// Queries whether specified server assets can be selected for a specified business type. If an asset cannot be selected, the reason is returned. This operation is used to gray out unselectable assets in real time in asset selection scenarios.
 //
 // @param request - ListAssetSelectionTargetSupportStatusRequest
 //
@@ -39606,7 +39794,7 @@ func (client *Client) ListAttackPathWhitelistWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Performs a paged query to retrieve the list of attack surface path events that end at a specified cloud service asset. This paging operation locates the destination asset by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
+// Queries a paginated list of attack surface path events that end at a specified cloud service asset. The destination asset is located by the combination of Vendor, AssetType, AssetSubType, AssetRegionId, and InstanceId. The response includes the path score, risk level, path length, number of risks, path type, and last discovery time.
 //
 // @param request - ListAttackSurfacePathEventRequest
 //
@@ -39964,11 +40152,11 @@ func (client *Client) ListBaselineCheckWhiteRecordWithContext(ctx context.Contex
 
 // Summary:
 //
-// Queries the cloud platform configuration check policies.
+// Queries the cloud platform check policies.
 //
 // Description:
 //
-// Queries the cloud platform check policies of the current account in pages. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, which includes the system default policy row. Therefore, the threshold for disabling the creation button is 20, and you do not need to subtract one from TotalCount to calculate the available quota. The minimum value of PageNumber is 1. Valid values of PageSize: 1 to 20. If the value exceeds the limit, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds, and the original database values are passed through for multiple policies. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact time window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip executing some policies for the current run and will not rerun them on the same day. Callers with strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If this parameter is not specified, no filtering by type is performed and all policies under the account are returned. It is also returned as an output parameter of CheckConfigs with the original database column value. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
+// Queries the list of cloud platform check policies under the current account by page. Both TotalCount and CheckConfigs include the system default policy row (ConfigId=default, IsDefault=true). TotalCount represents the total number of policy rows under the Alibaba Cloud account, including the system default policy. The maximum number of policies is 20, including the system default policy. Therefore, the threshold for graying out the create button is 20, and you do not need to subtract one from TotalCount. The minimum value of PageNumber is 1, and the value range of PageSize is 1 to 20. If the limit is exceeded, IllegalParam is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds. For multiple policies, the original database values are passed through. StartTime and EndTime on multiple policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to deduce the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the caller must perform a null check. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current run of some policies and will not execute them later on the same day. Callers with strong consistency requirements for the execution time should avoid concentrated periods such as the top of the hour. Type can be used as a filter input parameter. If it is not specified, no filtering is performed by type, and all policies under the account are returned. It is also used as an output parameter of CheckConfigs and passed through from the original database column. Valid values: ai_recommend (intelligent recommendation policy), user (user-configured policy), and default (default policy).
 //
 // @param request - ListCheckConfigsRequest
 //
@@ -40796,7 +40984,7 @@ func (client *Client) ListCheckTypesWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Queries the list of choke points in attack surface management by using paging and returns the node type, name, details, number of attack paths passing through each node, and number of sensitive assets.
+// Performs a paged query to retrieve the list of choke points in attack surface management, and returns the paging results, including the node type, name, details, number of attack paths passing through the node, and number of sensitive assets.
 //
 // @param request - ListChokePointNodeRequest
 //
@@ -41716,11 +41904,101 @@ func (client *Client) ListCriteriaStrategyWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Performs a paged query on the asset discovery checklist for Attack Surface Management (CAASM). This paging operation returns discovered expose assets, along with their ownership status, sources, and statistics information, categorized by type such as subdomains, IP addresses, certificates, cloud resources, and websites.
+// Queries the history of Cloud Security Posture Management (CSPM) AI-generated reports. Supports filtering by status, generation mode, cloud provider, creation time range, and keywords, and returns paginated report task records.
 //
 // Description:
 //
-// The paginated inventory of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain their historical category semantics. For domain name details, applications, endpoints, URLs, APIs, and certificates, use the GetDiscoveryAsset operation for pagination. This operation does not support Category values from 20 to 24.
+// ## Request description
+//
+// This API operation retrieves the history of CSPM AI-generated reports based on specified conditions. You can set different filter parameters to precisely find the required report information, such as report status, generation mode, and cloud provider. In addition, you can search by creation time range and keywords.
+//
+// - The **StartTime*	- and **EndTime*	- parameters require UNIX timestamps in milliseconds.
+//
+// - The **Keyword*	- parameter supports fuzzy matching for report names or ReportId.
+//
+// @param request - ListCspmAiReportHistoryRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListCspmAiReportHistoryResponse
+func (client *Client) ListCspmAiReportHistoryWithContext(ctx context.Context, request *ListCspmAiReportHistoryRequest, runtime *dara.RuntimeOptions) (_result *ListCspmAiReportHistoryResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.Keyword) {
+		query["Keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Mode) {
+		query["Mode"] = request.Mode
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.Vendor) {
+		query["Vendor"] = request.Vendor
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListCspmAiReportHistory"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListCspmAiReportHistoryResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paged query for paging the Attack Surface Management (CAASM) asset discovery checklist and returns discovered assets that expose the attack surface along with their ownership status, sources, and statistics information by category, such as subdomains, IP addresses, certificates, cloud resources, and websites.
+//
+// Description:
+//
+// The paginated list of discovered assets. If Category is set to 0, the operation returns the basic domain name information, owning department, and list statistics for the current page without reading reports or relationships. Values 1 to 7 retain historical category semantics. For domain name details and the pagination of applications, endpoints, URLs, APIs, and certificates, use GetDiscoveryAsset. This operation does not support Category values from 20 to 24.
 //
 // @param request - ListDiscoveryAssetsRequest
 //
@@ -41942,6 +42220,74 @@ func (client *Client) ListFileDetectCustomEventNameWithContext(ctx context.Conte
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListFileDetectCustomEventNameResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries custom file detection rules.
+//
+// @param request - ListFileDetectCustomRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListFileDetectCustomRuleResponse
+func (client *Client) ListFileDetectCustomRuleWithContext(ctx context.Context, request *ListFileDetectCustomRuleRequest, runtime *dara.RuntimeOptions) (_result *ListFileDetectCustomRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CurrentPage) {
+		query["CurrentPage"] = request.CurrentPage
+	}
+
+	if !dara.IsNil(request.EventName) {
+		query["EventName"] = request.EventName
+	}
+
+	if !dara.IsNil(request.IdList) {
+		query["IdList"] = request.IdList
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RiskLevel) {
+		query["RiskLevel"] = request.RiskLevel
+	}
+
+	if !dara.IsNil(request.Source) {
+		query["Source"] = request.Source
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListFileDetectCustomRule"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListFileDetectCustomRuleResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -44543,7 +44889,7 @@ func (client *Client) ListPluginForUuidWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Queries the list of kernels supported by plugins.
+// Queries the list of kernels supported by the plugin.
 //
 // @param request - ListPluginSupportKernelStatusRequest
 //
@@ -44893,7 +45239,7 @@ func (client *Client) ListRdDefaultSyncListWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Performs a paged query on the list of risky assets in the attack surface. Risky assets refer to cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic information of the assets, the number of reachable attack paths, and the statistics of path risk levels.
+// Queries the list of risky assets in the attack surface by using paging. Risky assets are cloud assets that serve as endpoints of attack paths. The query is based on the latest valid attack surface snapshot and returns the basic asset information, the number of reachable attack paths, and statistics on path risk levels.
 //
 // @param request - ListRiskAttackSurfaceAssetsRequest
 //
@@ -46487,11 +46833,11 @@ func (client *Client) MarkMonitorAccountsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Handles AccessKey leak records.
+// Processes AccessKey leak records.
 //
 // Description:
 //
-// An HTTP 200 status code only indicates that the request was accepted, not that the record was actually modified. Call [DescribeAccesskeyLeakList](~~DescribeAccesskeyLeakList~~) to query and verify the operation result.
+// An HTTP 200 status code only indicates that the request was accepted and does not mean that the records were actually modified. Call DescribeAccesskeyLeakList to query and verify the operation results.
 //
 // @param request - ModifyAccessKeyLeakDealRequest
 //
@@ -48373,6 +48719,54 @@ func (client *Client) ModifyGroupPropertyWithContext(ctx context.Context, reques
 
 // Summary:
 //
+// Toggles the hybrid billing switch.
+//
+// @param request - ModifyHybridPaidModuleSwitchRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyHybridPaidModuleSwitchResponse
+func (client *Client) ModifyHybridPaidModuleSwitchWithContext(ctx context.Context, request *ModifyHybridPaidModuleSwitchRequest, runtime *dara.RuntimeOptions) (_result *ModifyHybridPaidModuleSwitchResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.HybridSwitch) {
+		query["HybridSwitch"] = request.HybridSwitch
+	}
+
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyHybridPaidModuleSwitch"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyHybridPaidModuleSwitchResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Modifies the remarks of a proxy cluster.
 //
 // @param request - ModifyHybridProxyClusterRequest
@@ -49089,7 +49483,7 @@ func (client *Client) ModifyLoginSwitchConfigWithContext(ctx context.Context, re
 
 // Summary:
 //
-// 修改模块配置
+// Modifies the configuration of the client (Agent) module. Enables the scheduled Webshell scan feature for specified assets based on the UuidList parameter and disables the feature for all other assets within the account. This is a legacy Server Guard operation. The current implementation does not differentiate configurations by ModuleName or ConfigName.
 //
 // @param request - ModifyModuleConfigRequest
 //
@@ -49647,7 +50041,7 @@ func (client *Client) ModifyPushAllTaskWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Sets the global configurations for a resource directory (RD) in multi-account management. Saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
+// Configures the global settings for multi-account management in a resource directory (RD). This operation saves global configuration items at the administrator account level and asynchronously delivers the configurations to all managed member accounts. The multi-account management feature must be enabled.
 //
 // @param request - ModifyRdGlobalConfigRequest
 //
@@ -51481,7 +51875,7 @@ func (client *Client) OpenSensitiveFileScanWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// 开通后付费免费试用套餐
+// Activates the pay-as-you-go free trial plan for Security Center. The automatic deactivation behavior after the trial expires is controlled by the AutoCloseSwitch parameter.
 //
 // @param request - OpenTrialPackageRequest
 //
@@ -51767,7 +52161,7 @@ func (client *Client) OperateCommonOverallConfigWithContext(ctx context.Context,
 
 // Summary:
 //
-// Configures the general switches for feature modules by type, including image scanning, endpoint engine detection, container network visualization, and container escape prevention.
+// Configures the general switches for feature modules based on the type, such as image scanning, endpoint engine detection, container network visualization, and container escape prevention.
 //
 // @param request - OperateCommonTargetConfigRequest
 //
@@ -52075,7 +52469,11 @@ func (client *Client) OperateSuspiciousTargetConfigWithContext(ctx context.Conte
 
 // Summary:
 //
-// Changes the status of a container file defense rule.
+// Modifies the status of a container file defense rule.
+//
+// Description:
+//
+// Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Ultimate Edition for containers (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be an existing rule ID. If it is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled).
 //
 // @param request - OperateSwitchStatusRequest
 //
@@ -55299,6 +55697,54 @@ func (client *Client) SubmitCspmAiReportWithContext(ctx context.Context, request
 
 // Summary:
 //
+// Submits a feedback ticket.
+//
+// @param request - SubmitFeedbackRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubmitFeedbackResponse
+func (client *Client) SubmitFeedbackWithContext(ctx context.Context, request *SubmitFeedbackRequest, runtime *dara.RuntimeOptions) (_result *SubmitFeedbackResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.UserAttachments) {
+		query["UserAttachments"] = request.UserAttachments
+	}
+
+	if !dara.IsNil(request.UserContent) {
+		query["UserContent"] = request.UserContent
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubmitFeedback"),
+		Version:     dara.String("2018-12-03"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubmitFeedbackResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Submits a remediation task for risky check items in cloud product configuration checks, or rolls back a remediation task that has been executed.
 //
 // @param request - SubmitOperationTaskRequest
@@ -55707,7 +56153,7 @@ func (client *Client) UninstallUniBackupAgentWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Creates or deletes account labels of a specified series for an Alibaba Cloud account, and supports batch input of label values for user tagging scenarios such as the public preview of Attack Surface Management (CAASM).
+// Creates or deletes account labels of a specified series for an Alibaba Cloud account. This operation supports batch input of label values and applies to user tagging scenarios such as the public preview of attack surface management (CAASM).
 //
 // @param request - UpdateAccountLabelRequest
 //
@@ -56049,7 +56495,7 @@ func (client *Client) UpdateBaselineCheckWhiteRecordWithContext(ctx context.Cont
 
 // Summary:
 //
-// Processes the ownership status of domain name, IP address, and certificate assets in attack surface management (asset discovery) in batches. For domain names, it also maintains ownership information such as the business system, owner department, and exclusion reason, and handles associated IP assets in conjunction.
+// Updates the ownership status of domain name, IP address, and certificate assets in batches in Attack Surface Management (Asset Discovery). For domain names, this operation also maintains ownership information such as the business system, owner department, and exclusion reason, and can synchronously process associated IP assets.
 //
 // @param request - UpdateCaasmAssetStatusRequest
 //
@@ -58585,7 +59031,7 @@ func (client *Client) UpdateUnknownThreatDetectStrategyWithContext(ctx context.C
 
 // Summary:
 //
-// 更新sasClaw相关配置
+// Updates the configuration of a specified SasClaw instance for the current user. You can modify the ApiKey, Model, WhiteIp, and Description parameters. Unspecified parameters retain their original values. The ClawId parameter is required. The instance must belong to the current account and be in the RUNNING state. An updated ApiKey parameter is encrypted and stored. Changes to the ApiKey or Model parameter are pushed to running instances to take effect. Changes to the WhiteIp parameter synchronously update the security group whitelist rules of the instance. The operation returns the instance ID.
 //
 // @param request - UpdateUserClawRequest
 //
@@ -58877,7 +59323,7 @@ func (client *Client) UpgradeHoneypotNodeWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Manually upgrades the client of an asset.
+// Manually upgrades the agent for an asset.
 //
 // @param request - UpgradeVersionByUuidsRequest
 //

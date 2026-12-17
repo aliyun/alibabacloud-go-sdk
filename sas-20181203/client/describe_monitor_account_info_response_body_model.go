@@ -20,7 +20,7 @@ type DescribeMonitorAccountInfoResponseBody struct {
 	//
 	// - **0**: Custom policy.
 	//
-	// - **1**: Inherits the policy of the management account.
+	// - **1**: Inherited management account policy.
 	//
 	// example:
 	//

@@ -14,7 +14,7 @@ type iDeleteSasContainerWebDefenseRuleResponseBody interface {
 }
 
 type DeleteSasContainerWebDefenseRuleResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

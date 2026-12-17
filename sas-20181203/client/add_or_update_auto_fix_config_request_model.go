@@ -42,9 +42,9 @@ type iAddOrUpdateAutoFixConfigRequest interface {
 type AddOrUpdateAutoFixConfigRequest struct {
 	// Specifies whether the configuration applies to all assets. Valid values:
 	//
-	// - **0**: no. The configuration applies only to the assets specified by Uuids.
+	// - **0**: No. The configuration applies only to the assets specified by Uuids.
 	//
-	// - **1**: yes.
+	// - **1**: Yes.
 	//
 	// This parameter is required.
 	//
@@ -66,9 +66,9 @@ type AddOrUpdateAutoFixConfigRequest struct {
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
 	// Specifies whether the automatic fix configuration is enabled. Valid values:
 	//
-	// - **0**: disabled
+	// - **0**: Disabled.
 	//
-	// - **1**: enabled
+	// - **1**: Enabled.
 	//
 	// This parameter is required.
 	//
@@ -78,11 +78,11 @@ type AddOrUpdateAutoFixConfigRequest struct {
 	Enable *int32 `json:"Enable,omitempty" xml:"Enable,omitempty"`
 	// The priority levels of the vulnerabilities to be fixed. Separate multiple levels with commas (,). Valid values:
 	//
-	// - **asap**: high
+	// - **asap**: High priority.
 	//
-	// - **later**: medium
+	// - **later**: Medium priority.
 	//
-	// - **nntf**: low
+	// - **nntf**: Low priority.
 	//
 	// example:
 	//
@@ -90,9 +90,9 @@ type AddOrUpdateAutoFixConfigRequest struct {
 	Necessity *string `json:"Necessity,omitempty" xml:"Necessity,omitempty"`
 	// Specifies whether to create a snapshot before the fix. Valid values:
 	//
-	// - **0**: no
+	// - **0**: Do not create a snapshot.
 	//
-	// - **1**: yes
+	// - **1**: Create a snapshot.
 	//
 	// This parameter is required.
 	//
@@ -102,11 +102,9 @@ type AddOrUpdateAutoFixConfigRequest struct {
 	NeedSnapshot *int32 `json:"NeedSnapshot,omitempty" xml:"NeedSnapshot,omitempty"`
 	// The unit of the fix cycle. Valid values:
 	//
-	// - **day**: days
+	// - **day**: Day.
 	//
-	// - **week**: weeks
-	//
-	// Default value: day.
+	// - **week**: Week. Default value: day.
 	//
 	// example:
 	//
@@ -124,7 +122,7 @@ type AddOrUpdateAutoFixConfigRequest struct {
 	//
 	// sas_fix_2024-12-04
 	SnapshotName *string `json:"SnapshotName,omitempty" xml:"SnapshotName,omitempty"`
-	// The retention period in days for the snapshot created before the fix.
+	// The retention period of the snapshot created before the fix. Unit: days.
 	//
 	// example:
 	//
@@ -136,7 +134,7 @@ type AddOrUpdateAutoFixConfigRequest struct {
 	//
 	// 1657244824669
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24.
+	// The end hour of the daily execution window for the fix task. Valid values: 0 to 24. Default value: 24. Unit: hours.
 	//
 	// example:
 	//
@@ -150,9 +148,9 @@ type AddOrUpdateAutoFixConfigRequest struct {
 	TargetStartTime *int32 `json:"TargetStartTime,omitempty" xml:"TargetStartTime,omitempty"`
 	// The type of the automatic fix task. Valid values:
 	//
-	// - **cron**: periodic task
+	// - **cron**: Periodic task.
 	//
-	// - **once**: one-time task
+	// - **once**: One-time task.
 	//
 	// example:
 	//

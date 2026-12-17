@@ -22,7 +22,7 @@ type iAddImageEventOperationResponseBody interface {
 }
 
 type AddImageEventOperationResponseBody struct {
-	// The status code returned.
+	// The status code returned by the API request.
 	//
 	// example:
 	//
@@ -30,21 +30,21 @@ type AddImageEventOperationResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The returned data.
 	Data *AddImageEventOperationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message returned.
+	// The message returned by the API request.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 0C8487EF-50C2-54BB-8634-10F8C35D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values:
+	// Indicates whether the API call was successful. Valid values:
 	//
-	// - **true**: The API call succeeded.
+	// - **true**: The API call was successful.
 	//
 	// - **false**: The API call failed.
 	//
@@ -117,7 +117,7 @@ func (s *AddImageEventOperationResponseBody) Validate() error {
 }
 
 type AddImageEventOperationResponseBodyData struct {
-	// The rule conditions. The value is in JSON format. Valid keys:
+	// The rule conditions in JSON format. Valid keys:
 	//
 	// - **condition**: The matching condition.
 	//
@@ -129,21 +129,21 @@ type AddImageEventOperationResponseBodyData struct {
 	//
 	// [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
 	Conditions *string `json:"Conditions,omitempty" xml:"Conditions,omitempty"`
-	// The alert metric keyword.
+	// The alert item keyword.
 	//
 	// example:
 	//
 	// PEM
 	EventKey *string `json:"EventKey,omitempty" xml:"EventKey,omitempty"`
-	// The alert metric name.
+	// The alert item name.
 	//
 	// example:
 	//
 	// PEM
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The Alarm Metric for alerting. Valid values:
+	// The alerting type. Valid values:
 	//
-	// - **sensitiveFile**: Sensitive file.
+	// - **sensitiveFile**: Sensitive files.
 	//
 	// example:
 	//
@@ -163,7 +163,7 @@ type AddImageEventOperationResponseBodyData struct {
 	//
 	// whitelist
 	OperationCode *string `json:"OperationCode,omitempty" xml:"OperationCode,omitempty"`
-	// The rule scope. The value is in JSON format. Valid keys:
+	// The rule scope in JSON format. Valid keys:
 	//
 	// - **type**: The scope type.
 	//

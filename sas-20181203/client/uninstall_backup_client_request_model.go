@@ -41,10 +41,6 @@ type UninstallBackupClientRequest struct {
 	// The list of UUIDs of the servers from which you want to uninstall the anti-ransomware client.
 	//
 	// > UuidList and UUID cannot both be empty.
-	//
-	// example:
-	//
-	// ["D0D6E6E4-CB8C-4897-B852-46AEFDA0****", "3bb30859-b3b5-4f28-868f-b0892c98****"]
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 

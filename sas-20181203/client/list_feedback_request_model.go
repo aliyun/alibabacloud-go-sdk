@@ -24,7 +24,7 @@ type iListFeedbackRequest interface {
 }
 
 type ListFeedbackRequest struct {
-	// The current page number in a paged query. If no paging Settings are specified, page 1 is displayed by default.
+	// The number of the current page displayed in a paged query. When using paging, if no Settings are specified, page 1 is displayed by default.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListFeedbackRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+	// The number of entries to return per page in a paginated query. Valid values: 1 to 100. Default value: 10.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type ListFeedbackRequest struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The token that specifies the position from which to start reading. If you leave this parameter empty, the query starts from the beginning.
 	//
-	// > You do not need to specify this parameter in the first call. The response to the first call includes the NextToken value for the second call. The response to each subsequent call includes the NextToken value for the next call.
+	// > You do not need to specify this parameter in the first call. The response includes the NextToken value for the second call. Each subsequent response includes the NextToken value for the next call.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type ListFeedbackRequest struct {
 	//
 	// 1
 	ReadStatus *int32 `json:"ReadStatus,omitempty" xml:"ReadStatus,omitempty"`
-	// Specifies whether to use the NextToken method to retrieve data. Default value: **false**. Valid values:
+	// Specifies whether to use the NextToken method to retrieve the feedback ticket list. Default value: **false**. Valid values:
 	//
 	// - **true**: Use the NextToken method.
 	//

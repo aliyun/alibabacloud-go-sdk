@@ -18,9 +18,9 @@ type iAddCloudVendorTrialConfigRequest interface {
 }
 
 type AddCloudVendorTrialConfigRequest struct {
-	// The unique ID of the AccessKey pair.
+	// The unique ID of the AccessKey.
 	//
-	// > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to obtain the AuthId.
+	// > You can call [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) to retrieve the AuthId.
 	//
 	// > -
 	//
@@ -32,9 +32,9 @@ type AddCloudVendorTrialConfigRequest struct {
 	AuthId *int64 `json:"AuthId,omitempty" xml:"AuthId,omitempty"`
 	// The multi-cloud configuration information:
 	//
-	// - *AWS*: Input parameters sqsQueueName and sqsRegion.
+	// - *AWS*: Specify the sqsQueueName and sqsRegion parameters.
 	//
-	// - *Tencent*: Input parameters kafkaUserName, kafkaBootstrapServers, and kafkaTopic.
+	// - *Tencent*: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.
 	//
 	// This parameter is required.
 	//
@@ -44,23 +44,23 @@ type AddCloudVendorTrialConfigRequest struct {
 	AuthInfo *string `json:"AuthInfo,omitempty" xml:"AuthInfo,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - **Tencent**: Tencent Cloud.
+	// - **Tencent**: Tencent Cloud
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud.
+	// - **HUAWEICLOUD**: Huawei Cloud
 	//
-	// - **Azure**: Azure.
+	// - **Azure**: Azure
 	//
-	// - **AWS**: AWS.
+	// - **AWS**: AWS
 	//
-	// - **VOLCENGINE**: Volcengine.
+	// - **VOLCENGINE**: Volcengine
 	//
-	// - **google**: Google Cloud.
+	// - **google**: Google Cloud
 	//
-	// - **CHAITIN**: Chaitin Technology.
+	// - **CHAITIN**: Chaitin Tech
 	//
-	// - **FORTINET**: Fortinet.
+	// - **FORTINET**: Fortinet
 	//
-	// - **THREATBOOK**: ThreatBook.
+	// - **THREATBOOK**: ThreatBook
 	//
 	// This parameter is required.
 	//

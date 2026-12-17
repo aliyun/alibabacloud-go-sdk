@@ -18,7 +18,7 @@ type iListAssetSelectionTargetSupportStatusRequest interface {
 }
 
 type ListAssetSelectionTargetSupportStatusRequest struct {
-	// The business type of asset selection. Valid values:
+	// The business type for asset selection. Valid values:
 	//
 	// - **TEST**: Testing.
 	//
@@ -36,15 +36,15 @@ type ListAssetSelectionTargetSupportStatusRequest struct {
 	//
 	// - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: Core file monitoring.
 	//
-	// - **AGENTLESS_SCAN_CYCLE_CONFIG_INSTANCE**: Agentless detection configuration.
+	// - **AGENTLESS_SCAN_CYCLE_CONFIG_INSTANCE**: Agentless scan configuration.
 	//
 	// - **CSPM_CHECK_SCOPE_CONFIG**: Cloud Security Posture Management (CSPM) check scope configuration.
 	//
-	// - **AGENTLESS_SCAN_ONCE_TASK_[ID]**: One-time agentless detection task.
+	// - **AGENTLESS_SCAN_ONCE_TASK_[ID]**: One-time agentless scan task.
 	//
 	// - **UNKNOWN_THREAT_DETECT_CONFIG_[ID]**: Unknown threat detection (EDR) configuration.
 	//
-	// For values with [ID], append the specific configuration ID. Currently, support verification applies only to the UNKNOWN_THREAT_DETECT_CONFIG_ prefix. All other types are supported by default.
+	// For values with [ID], append the specific configuration ID. Currently, support verification applies only to the UNKNOWN_THREAT_DETECT_CONFIG_ prefix. All other types return supported.
 	//
 	// example:
 	//

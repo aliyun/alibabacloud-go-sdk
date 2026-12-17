@@ -16,7 +16,21 @@ type iDescribeOperateInfoRequest interface {
 }
 
 type DescribeOperateInfoRequest struct {
-	Lang     *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
+	//
+	// - **zh**: Chinese
+	//
+	// - **en**: English
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The source IP address of the request. You do not need to specify this parameter because the system automatically retrieves the value.
+	//
+	// example:
+	//
+	// 1.2.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 }
 

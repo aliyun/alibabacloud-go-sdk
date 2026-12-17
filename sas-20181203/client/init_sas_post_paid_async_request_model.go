@@ -32,7 +32,7 @@ type InitSasPostPaidAsyncRequest struct {
 	//
 	// 1
 	AutoBind *int32 `json:"AutoBind,omitempty" xml:"AutoBind,omitempty"`
-	// Specifies whether to automatically disable the service when the trial plan expires. Valid values: 1 (enabled) and 0 (disabled). Default value: 1.
+	// Specifies whether to automatically disable the service when the trial plan expires. A value of 1 indicates that the feature is enabled. A value of 0 indicates that the feature is disabled. Default value: 1.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ type InitSasPostPaidAsyncRequestInstances struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The UUID of the asset instance, which is the UUID of the Server Guard agent.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the value of this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
 	//
 	// example:
 	//

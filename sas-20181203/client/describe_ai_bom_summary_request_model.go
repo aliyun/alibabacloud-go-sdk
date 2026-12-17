@@ -24,13 +24,13 @@ type iDescribeAiBomSummaryRequest interface {
 type DescribeAiBomSummaryRequest struct {
 	// The business type. Valid values:
 	//
-	// - **ai_bom**: AI-BOM.
+	// - **ai_bom**: AI Bill of Materials.
 	//
 	// - **ai_bom_risk**: AI asset risk trend.
 	//
-	// - **secret_key**: Secret key asset.
+	// - **secret_key**: Key asset.
 	//
-	// - **exposure**: Exposed asset. The match is case-insensitive. Invalid values are processed as **ai_bom**.
+	// - **exposure**: Exposed asset. The match is case-insensitive. Invalid values are processed as ai_bom.
 	//
 	// This parameter is required.
 	//
@@ -38,19 +38,19 @@ type DescribeAiBomSummaryRequest struct {
 	//
 	// ai_bom
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The end time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to **ai_bom_risk**. The time range between StartTime and this parameter must not exceed 20 data points per day, and you can query data for up to the last 8 days.
+	// The end time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to ai_bom_risk. The interval between StartTime and EndTime must not exceed 20 data points per day, and you can query data for up to the last 8 days.
 	//
 	// example:
 	//
 	// 1657331224669
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The extended parameter. This parameter is required when BizType is set to **secret_key**.
+	// The extended parameter. This parameter is required when BizType is set to secret_key.
 	//
 	// example:
 	//
 	// ecs
 	Extend *string `json:"Extend,omitempty" xml:"Extend,omitempty"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for requests and responses. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//
@@ -60,7 +60,7 @@ type DescribeAiBomSummaryRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The start time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to **ai_bom_risk**.
+	// The start time of the query. The value is a UNIX timestamp in milliseconds. This parameter is required when BizType is set to ai_bom_risk.
 	//
 	// example:
 	//

@@ -84,7 +84,7 @@ func (s *ListFeedbackResponseBody) Validate() error {
 }
 
 type ListFeedbackResponseBodyFeedbacks struct {
-	// The time when the feedback ticket was created.
+	// The time when the feedback ticket was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -199,15 +199,15 @@ func (s *ListFeedbackResponseBodyFeedbacks) Validate() error {
 }
 
 type ListFeedbackResponseBodyPageInfo struct {
-	// The number of entries returned on the current page.
+	// The number of entries on the current page.
 	//
 	// example:
 	//
 	// 4
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The page number of the current page in a paged query. This parameter applies to standard paging.
+	// The page number of the current page displayed in a paged query when using paging.
 	//
-	// > This parameter is not returned when **UseNextToken*	- is set to **true**.
+	// > This parameter is not returned if **UseNextToken*	- is set to **true**.
 	//
 	// example:
 	//
@@ -221,7 +221,7 @@ type ListFeedbackResponseBodyPageInfo struct {
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
 	// The NextToken value returned when the NextToken method is used.
 	//
-	// > This parameter is returned when the NextToken method is used. If this parameter is empty, no more data is available.
+	// > This parameter is returned only when the NextToken method is used. If this parameter is empty, no more data is available.
 	//
 	// example:
 	//

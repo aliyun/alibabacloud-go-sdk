@@ -18,7 +18,7 @@ type iListChokePointNodeRequest interface {
 }
 
 type ListChokePointNodeRequest struct {
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ListChokePointNodeRequest struct {
 	//
 	// admin-role
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The number of entries to return on each page. Default value: 10.
+	// The number of entries per page. Default value: 10.
 	//
 	// example:
 	//

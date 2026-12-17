@@ -18,13 +18,13 @@ type iInitSasModuleRuleRequest interface {
 }
 
 type InitSasModuleRuleRequest struct {
-	// The automatic binding mode for protecting new assets. Valid values:
+	// Specifies the automatic protection binding mode for new assets. Valid values:
 	//
-	// - **0**: Do not bind.
+	// - **0**: No binding.
 	//
-	// - **1**: Bind only for the Free Edition.
+	// - **1**: Bind only for free protection.
 	//
-	// - **2**: Bind for paid editions.
+	// - **2**: Bind for paid protection.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type InitSasModuleRuleRequest struct {
 	Instances []*InitSasModuleRuleRequestInstances `json:"Instances,omitempty" xml:"Instances,omitempty" type:"Repeated"`
 	// Specifies whether to activate the service in trial mode. Valid values:
 	//
-	// - **true**: Trial.
+	// - **true**: Trial mode.
 	//
 	// - **false**: Official activation.
 	IsTrial *bool `json:"IsTrial,omitempty" xml:"IsTrial,omitempty"`
@@ -109,7 +109,7 @@ type InitSasModuleRuleRequestInstances struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The UUID of the asset instance, which is the Server Guard agent UUID.
 	//
-	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
 	//
 	// example:
 	//

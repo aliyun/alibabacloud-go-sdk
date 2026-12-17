@@ -28,7 +28,7 @@ type iAddIdcProbeRequest interface {
 }
 
 type AddIdcProbeRequest struct {
-	// The name of the data center.
+	// The name of the IDC.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type AddIdcProbeRequest struct {
 	//
 	// test
 	IdcName *string `json:"IdcName,omitempty" xml:"IdcName,omitempty"`
-	// The region ID.
+	// The region.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type AddIdcProbeRequest struct {
 	//
 	// 1
 	IntervalPeriod *int32 `json:"IntervalPeriod,omitempty" xml:"IntervalPeriod,omitempty"`
-	// The settings of the CIDR block.
+	// The CIDR block settings.
 	//
 	// This parameter is required.
 	//
@@ -70,9 +70,9 @@ type AddIdcProbeRequest struct {
 	LinuxPort *string `json:"LinuxPort,omitempty" xml:"LinuxPort,omitempty"`
 	// The unit of the scan interval. Valid values:
 	//
-	// 	- **day**
+	// - **day**: Day.
 	//
-	// 	- **hour**
+	// - **hour**: Hour.
 	//
 	// This parameter is required.
 	//
@@ -80,9 +80,9 @@ type AddIdcProbeRequest struct {
 	//
 	// day
 	PeriodUnit *string `json:"PeriodUnit,omitempty" xml:"PeriodUnit,omitempty"`
-	// The UUID of the server. Separate multiple UUIDs with commas (,).
+	// The UUIDs of the servers. Separate multiple UUIDs with commas (,).
 	//
-	// >  You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUID.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to retrieve this parameter.
 	//
 	// This parameter is required.
 	//

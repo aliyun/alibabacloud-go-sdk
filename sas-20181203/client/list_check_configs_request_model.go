@@ -28,7 +28,7 @@ type ListCheckConfigsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of entries to return on each page during a paged query. This parameter specifies the paging size.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListCheckConfigsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The ID of the member account in the resource directory (Alibaba Cloud account).
 	//
-	// >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//

@@ -30,32 +30,66 @@ type iCreateFileDetectCustomRuleRequest interface {
 }
 
 type CreateFileDetectCustomRuleRequest struct {
+	// The asset scope. Valid values:
+	//
+	// - **all_bucket**: All assets.
+	//
 	// example:
 	//
 	// all_bucket
-	AssetSelectionFlag *string   `json:"AssetSelectionFlag,omitempty" xml:"AssetSelectionFlag,omitempty"`
-	BucketList         []*string `json:"BucketList,omitempty" xml:"BucketList,omitempty" type:"Repeated"`
+	AssetSelectionFlag *string `json:"AssetSelectionFlag,omitempty" xml:"AssetSelectionFlag,omitempty"`
+	// The list of buckets to which the rule applies.
+	BucketList []*string `json:"BucketList,omitempty" xml:"BucketList,omitempty" type:"Repeated"`
+	// The alert description.
+	//
 	// example:
 	//
-	// 检测到核心业务目录下的可疑脚本文件
+	// Suspicious script file detected in the core business directory
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The name of the threat tag.
+	//
 	// example:
 	//
 	// WEBSHELL
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
+	// The remark.
+	//
 	// example:
 	//
-	// 核心业务目录检测规则
+	// Detection rule for core business directories
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The risk level. Valid values:
+	//
+	// - **high**: High risk.
+	//
+	// - **medium**: Medium risk.
+	//
+	// - **low**: Low risk.
+	//
 	// example:
 	//
 	// high
-	RiskLevel   *string                                         `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
+	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
+	// The rule content.
 	RuleContent []*CreateFileDetectCustomRuleRequestRuleContent `json:"RuleContent,omitempty" xml:"RuleContent,omitempty" type:"Repeated"`
+	// The type of the service to which the rule applies. Valid values:
+	//
+	// - **OSS**: Object Storage Service (OSS).
+	//
+	// - **NAS**: File Storage NAS.
+	//
+	// If you do not specify this parameter, the rule applies to file detection events of all service types.
+	//
 	// example:
 	//
 	// OSS
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
+	// The enabling status of the rule. Valid values:
+	//
+	// - **0**: Disabled.
+	//
+	// - **1**: Enabled.
+	//
 	// example:
 	//
 	// 0
@@ -165,14 +199,36 @@ func (s *CreateFileDetectCustomRuleRequest) Validate() error {
 }
 
 type CreateFileDetectCustomRuleRequestRuleContent struct {
+	// The type of the matching item. Valid values:
+	//
+	// - **md5**: The MD5 hash of the file.
+	//
+	// - **sha256**: The SHA-256 hash of the file.
+	//
+	// - **path**: The file path.
+	//
 	// example:
 	//
 	// PATH
 	ItemType *string `json:"ItemType,omitempty" xml:"ItemType,omitempty"`
+	// The value of the matching item.
+	//
 	// example:
 	//
 	// /root/1.sh
 	ItemValue *string `json:"ItemValue,omitempty" xml:"ItemValue,omitempty"`
+	// The matching operator. Valid values:
+	//
+	// - **str_equal**: Equal to.
+	//
+	// - **str_not_equal**: Not equal to.
+	//
+	// - **contains**: Contains.
+	//
+	// - **not_contains**: Does not contain.
+	//
+	// - **regex**: Regular expression match.
+	//
 	// example:
 	//
 	// contains

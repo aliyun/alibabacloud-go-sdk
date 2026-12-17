@@ -46,7 +46,7 @@ type UpdateCaasmAssetStatusRequest struct {
 	//
 	// - **2**: certificate.
 	//
-	// Other values return an invalid parameter error.
+	// If you specify other values, an invalid parameter error is returned.
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,7 @@ type UpdateCaasmAssetStatusRequest struct {
 	//
 	// 0
 	Category *int32 `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The filter condition, which is a JSON array string in the format of [{"name":"filter key","logicalExp":"AND or OR","value":"filter value"}]. Filter keys include rootDomain, subDomain, relatedIp, ip, port, status, license, createTime, expireTime, and tagIdList. The default value of logicalExp is OR. An empty array **[]*	- indicates that all matching assets of the current tenant are selected. This parameter is ignored if IdList is specified. Batch status changes filtered by tag (tagIdList) are not supported.
+	// The filter condition. The value is a JSON array string in the format of [{"name":"filter key","logicalExp":"AND or OR","value":"filter value"}]. Filter keys include rootDomain, subDomain, relatedIp, ip, port, status, license, createTime, expireTime, and tagIdList. The default value of logicalExp is OR. An empty array **[]*	- indicates that all matching assets of the current tenant are selected. This parameter is ignored if IdList is specified. Batch status changes filtered by tag (tagIdList) are not supported.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type UpdateCaasmAssetStatusRequest struct {
 	//
 	// Third-party hosted domain name, not owned by the company
 	ExclusionReason *string `json:"ExclusionReason,omitempty" xml:"ExclusionReason,omitempty"`
-	// Specifies whether to handle associated assets in conjunction. Default value: false. Domain names are associated with their related IP addresses. IP addresses are associated with associated domain names. Certificates are associated with associated domain names. If the Status of a domain name is IGNORED or NOT_OWNED, no associated assets are handled in conjunction. If RelatedIpAssetIdList is explicitly specified, the exact selected assets are handled in conjunction.
+	// Specifies whether to handle associated assets in a coordinated manner. Default value: false. Domain names are handled along with their associated IP addresses. IP addresses are handled along with their associated domain names. Certificates are handled along with their associated domain names. Coordinated handling is not performed for domain names whose Status is IGNORED or NOT_OWNED. If RelatedIpAssetIdList is explicitly specified, the coordinated handling is performed based on the exact selection.
 	HandleRelated *bool `json:"HandleRelated,omitempty" xml:"HandleRelated,omitempty"`
 	// The list of asset record IDs to be processed. A maximum of 100 IDs are supported. If IdList is specified, the Criteria filter condition is ignored. If IdList is not specified, assets are selected based on Criteria. Batch processing automatically skips assets from cloud synchronization sources.
 	IdList []*int64 `json:"IdList,omitempty" xml:"IdList,omitempty" type:"Repeated"`
@@ -86,13 +86,13 @@ type UpdateCaasmAssetStatusRequest struct {
 	//
 	// example:
 	//
-	// Security O&M department
+	// Security O&M Department
 	OwnerDepartment *string `json:"OwnerDepartment,omitempty" xml:"OwnerDepartment,omitempty"`
-	// The list of associated IP asset IDs whose ownership needs to be synchronized. A maximum of 100 IDs are supported. This parameter is supported only for single domain name operations (Status must be specified and IdList must contain exactly one domain name), and you can only select IP assets that are directly resolved from the domain name. An empty array indicates that no associated assets are handled in conjunction. If this parameter is not specified and HandleRelated is set to true, all recommended IP addresses are handled in conjunction.
+	// The list of associated IP asset IDs whose ownership needs to be synchronously updated. A maximum of 100 IDs are supported. This parameter is supported only for single domain name operations. You must specify Status and exactly one domain name in IdList. You can only select IP assets that are directly resolved from the domain name. An empty array indicates that no associated assets are synchronously processed. If you do not specify this parameter and HandleRelated is set to true, all recommended IP addresses are synchronously processed.
 	RelatedIpAssetIdList []*int64 `json:"RelatedIpAssetIdList,omitempty" xml:"RelatedIpAssetIdList,omitempty" type:"Repeated"`
 	// The target asset status. Valid values:
 	//
-	// - **ASSIGNED**: assigned. The attack surface management feature must be enabled. Otherwise, an unsupported operation error is returned.
+	// - **ASSIGNED**: assigned. The Attack Surface Management feature must be enabled. Otherwise, an unsupported operation error is returned.
 	//
 	// - **UNCONFIRMED**: unconfirmed.
 	//
@@ -102,7 +102,7 @@ type UpdateCaasmAssetStatusRequest struct {
 	//
 	// - **NOT_OWNED**: not owned by the company. This value is supported only for domain names (Category=0).
 	//
-	// When the status is IGNORED or NOT_OWNED, the ownership of associated IP addresses is not modified in conjunction. For domain names, you can leave Status empty to update only the ownership information.
+	// When the status is IGNORED or NOT_OWNED, the ownership of associated IP addresses is not synchronously modified. For domain names, you can leave Status empty to update only the ownership information.
 	//
 	// example:
 	//

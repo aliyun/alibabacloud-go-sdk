@@ -14,6 +14,8 @@ type iOpenTrialPackageRequest interface {
 }
 
 type OpenTrialPackageRequest struct {
+	// Specifies whether to automatically deactivate the trial plan upon expiration. Valid values: 1: Enabled. 0: Disabled. Default value: 1.
+	//
 	// example:
 	//
 	// 1

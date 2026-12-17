@@ -16,7 +16,7 @@ type iDeleteIdcProbeRequest interface {
 type DeleteIdcProbeRequest struct {
 	// The UUID of the asset.
 	//
-	// > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+	// > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//

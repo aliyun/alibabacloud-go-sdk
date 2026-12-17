@@ -18,9 +18,21 @@ type iDescribeAttestorRequest interface {
 }
 
 type DescribeAttestorRequest struct {
+	// The name of the attestor.
+	//
+	// > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message "The parameter Name should not be empty".
+	//
+	// example:
+	//
+	// attestor-auto-ad5316
 	Name            *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	ResourceOwnerId *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
-	SourceIp        *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
+	//
+	// example:
+	//
+	// 1.2.XXX.XXX
+	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 }
 
 func (s DescribeAttestorRequest) String() string {

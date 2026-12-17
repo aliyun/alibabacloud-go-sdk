@@ -32,9 +32,9 @@ type CreateUniRestorePlanRequest struct {
 	//
 	// qtc
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
-	// The unique identifier of the database backup client on the destination server for restoration.
+	// The unique identifier of the database backup client on the target server for recovery.
 	//
-	// >Call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -42,19 +42,19 @@ type CreateUniRestorePlanRequest struct {
 	InstanceUuid *string `json:"InstanceUuid,omitempty" xml:"InstanceUuid,omitempty"`
 	// The ID of the database anti-ransomware backup policy.
 	//
-	// >Call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
 	//
-	// Before calling this operation, complete the following steps in order:
+	// Before you call this operation, complete the following steps in sequence:
 	//
 	// 1. Install the Security Center agent on the ECS instance and deploy a MySQL, Oracle, or MSSQL database.
 	//
-	// 2. Call the StartDiscoverDatabaseTask operation to discover databases.
+	// 2. Call the StartDiscoverDatabaseTask operation to discover the database.
 	//
 	// 3. Call the CreateUniBackupPolicy operation to create a backup policy and obtain the PolicyId.
 	//
 	// 4. Wait for the policy to complete at least one successful backup.
 	//
-	// Dependency order: Database and agent preparation → Database discovery → Create backup policy → Successful backup → Create restoration task.
+	// Dependency sequence: Database and agent preparation → Database discovery → Backup policy creation → Successful backup → Recovery plan creation.
 	//
 	// This parameter is required.
 	//
@@ -62,29 +62,29 @@ type CreateUniRestorePlanRequest struct {
 	//
 	// 123
 	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The **reset_scn*	- value of the selected record from the recoverable points in time when you query backups for an Oracle database.
+	// The **reset_scn*	- value of the selected record among the queried recoverable points in time for an Oracle database backup.
 	//
-	// >Call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// 925702.0
 	ResetScn *string `json:"ResetScn,omitempty" xml:"ResetScn,omitempty"`
-	// The **reset_time*	- value of the selected record from the recoverable points in time when you query backups for an Oracle database.
+	// The **reset_time*	- value of the selected record among the queried recoverable points in time for an Oracle database backup.
 	//
-	// >Call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter. Format: YYYY-MM-DD HH:mm:ss.
+	// > You can call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter. The format is YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//
 	// 2022-10-29 01:06:24
 	ResetTime *string `json:"ResetTime,omitempty" xml:"ResetTime,omitempty"`
-	// The database restoration information when the database type is MSSQL. The value is a JSON string. Valid values:
+	// The database recovery information when the recovered database type is MSSQL. The value is a JSON string that contains the following fields:
 	//
 	// - **name**: the name of the database.
 	//
-	// - **files**: the file path of the database.
+	// - **files**: the path of the database files.
 	//
-	// >Call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniRecoverableList](~~DescribeUniRecoverableList~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -92,9 +92,9 @@ type CreateUniRestorePlanRequest struct {
 	//
 	// "name":"qtc"}
 	RestoreInfo *string `json:"RestoreInfo,omitempty" xml:"RestoreInfo,omitempty"`
-	// The point in time to which you want to restore the database.
+	// The recovery point in time.
 	//
-	// >Call the [DescribeRestorePlans](~~DescribeRestorePlans~~) operation to obtain this parameter. The value is a UNIX timestamp. Unit: milliseconds.
+	// > You can call the [DescribeRestorePlans](~~DescribeRestorePlans~~) operation to obtain this parameter. The value is a UNIX timestamp in milliseconds.
 	//
 	// This parameter is required.
 	//

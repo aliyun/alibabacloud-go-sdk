@@ -16,7 +16,7 @@ type iListPluginSupportKernelStatusResponseBody interface {
 }
 
 type ListPluginSupportKernelStatusResponseBody struct {
-	// The list of information about kernels supported by plugins.
+	// The list of information about the kernels supported by the plugin.
 	List []*ListPluginSupportKernelStatusResponseBodyList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
 	// Id of the request
 	//
@@ -72,7 +72,7 @@ type ListPluginSupportKernelStatusResponseBodyList struct {
 	//
 	// - **alisecguard**: Executes the attack prevention feature.
 	//
-	// - **alinet**: Protects servers against network attacks.
+	// - **alinet**: Protects servers against network-side attacks.
 	//
 	// - **aliwebguard**: Executes the file tamper-proofing feature.
 	//

@@ -30,11 +30,11 @@ type iCreateInterceptionRuleRequest interface {
 }
 
 type CreateInterceptionRuleRequest struct {
-	// The ID of the container cluster to query.
+	// Specifies the ID of the container cluster to query.
 	//
 	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
 	//
-	// This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.
+	// This parameter must be from an ACK cluster. You can query existing clusters by calling the DescribeClustersV1 operation of Container Service, or create a cluster by calling the CreateCluster operation, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of the managed cluster.
 	//
 	// This parameter is required.
 	//
@@ -76,7 +76,7 @@ type CreateInterceptionRuleRequest struct {
 	//
 	// ]
 	DstTargetList map[string]interface{} `json:"DstTargetList,omitempty" xml:"DstTargetList,omitempty"`
-	// The block mode. Valid values:
+	// The interception mode. Valid values:
 	//
 	// - **1**: Block mode.
 	//
@@ -106,7 +106,7 @@ type CreateInterceptionRuleRequest struct {
 	//
 	// test-rule-1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// Specifies whether the rule is enabled. Valid values:
+	// Specifies whether to enable the rule. Valid values:
 	//
 	// - **0**: Disabled.
 	//

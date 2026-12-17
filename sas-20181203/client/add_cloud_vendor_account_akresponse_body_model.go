@@ -64,9 +64,9 @@ func (s *AddCloudVendorAccountAKResponseBody) Validate() error {
 type AddCloudVendorAccountAKResponseBodyData struct {
 	// The AK type. Valid values:
 	//
-	// - **primary**: primary account
+	// - **primary**: Primary account.
 	//
-	// - **sub**: sub-account
+	// - **sub**: Sub-account.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type AddCloudVendorAccountAKResponseBodyData struct {
 	//
 	// azure_demo_1
 	CtdrCloudUserId *string `json:"CtdrCloudUserId,omitempty" xml:"CtdrCloudUserId,omitempty"`
-	// The exception information of the AK.
+	// The AK exception information.
 	//
 	// example:
 	//
@@ -102,23 +102,23 @@ type AddCloudVendorAccountAKResponseBodyData struct {
 	SecretId *string `json:"SecretId,omitempty" xml:"SecretId,omitempty"`
 	// The usage status of the AK. Valid values:
 	//
-	// - **0**: In use
+	// - **0**: In use.
 	//
-	// - **1**: Usage exception
+	// - **1**: Usage exception.
 	//
-	// - **2**: Validating
+	// - **2**: Validity verification in progress.
 	//
-	// - **3**: Validation timed out
+	// - **3**: Validity verification timed out.
 	//
 	// example:
 	//
 	// 0
 	ServiceStatus *int32 `json:"ServiceStatus,omitempty" xml:"ServiceStatus,omitempty"`
-	// The status of the AK. Valid values:
+	// The AK status. Valid values:
 	//
-	// - **0**: Enabled
+	// - **0**: Enabled.
 	//
-	// - **1**: Disabled
+	// - **1**: Disabled.
 	//
 	// example:
 	//
@@ -126,35 +126,35 @@ type AddCloudVendorAccountAKResponseBodyData struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The cloud asset vendor. Valid values:
 	//
-	// - **Tencent**: Tencent Cloud
+	// - **Tencent**: Tencent Cloud.
 	//
-	// - **HUAWEICLOUD**: Huawei Cloud
+	// - **HUAWEICLOUD**: Huawei Cloud.
 	//
-	// - **Azure**: Azure
+	// - **Azure**: Azure.
 	//
-	// - **AWS**: AWS
+	// - **AWS**: AWS.
 	//
-	// - **VOLCENGINE**: Volcengine
+	// - **VOLCENGINE**: Volcengine.
 	//
-	// - **google**: Google Cloud
+	// - **google**: Google Cloud.
 	//
-	// - **CHAITIN**: Chaitin Tech
+	// - **CHAITIN**: Chaitin Tech.
 	//
-	// - **FORTINET**: Fortinet
+	// - **FORTINET**: Fortinet.
 	//
-	// - **THREATBOOK**: ThreatBook
+	// - **THREATBOOK**: ThreatBook.
 	//
-	// - **KingsoftCloud**: Kingsoft Cloud
+	// - **KingsoftCloud**: Kingsoft Cloud.
 	//
-	// - **UCloud**: UCloud
+	// - **UCloud**: UCloud.
 	//
-	// - **BaiduCloud**: Baidu AI Cloud
+	// - **BaiduCloud**: Baidu AI Cloud.
 	//
-	// - **WIZ**: Wiz
+	// - **WIZ**: Wiz.
 	//
-	// - **OracleCloud**: Oracle Cloud
+	// - **OracleCloud**: Oracle Cloud.
 	//
-	// - **StateCloud**: China Telecom Cloud
+	// - **StateCloud**: e-Surfing Cloud.
 	//
 	// example:
 	//
@@ -162,7 +162,7 @@ type AddCloudVendorAccountAKResponseBodyData struct {
 	Vendor *string `json:"Vendor,omitempty" xml:"Vendor,omitempty"`
 	// The name of the AK account.
 	//
-	// >This parameter is used to identify the account to which the third-party host assets belong.
+	// >This parameter is used to identify the account information to which the third-party host assets belong.
 	//
 	// example:
 	//
@@ -282,21 +282,21 @@ func (s *AddCloudVendorAccountAKResponseBodyData) Validate() error {
 }
 
 type AddCloudVendorAccountAKResponseBodyDataAuthModules struct {
-	// The exception information of the module.
+	// The module exception information.
 	//
 	// example:
 	//
 	// ak_domain_error
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The code of the module. Valid values:
+	// The module code. Valid values:
 	//
-	// - **HOST**: Host
+	// - **HOST**: Host.
 	//
-	// - **CSPM**: Cloud product configuration check
+	// - **CSPM**: Cloud product configuration check.
 	//
-	// - **SIEM**: CloudSiem
+	// - **SIEM**: Cloud SIEM.
 	//
-	// - **TRIAL**: Log audit
+	// - **TRIAL**: Log audit.
 	//
 	// example:
 	//
@@ -314,21 +314,21 @@ type AddCloudVendorAccountAKResponseBodyDataAuthModules struct {
 	//
 	// Host Assets
 	ModuleDisp *string `json:"ModuleDisp,omitempty" xml:"ModuleDisp,omitempty"`
-	// The status of the module. Valid values:
+	// The module status. Valid values:
 	//
-	// - **0**: In use
+	// - **0**: In use.
 	//
-	// - **1**: Usage exception
+	// - **1**: Usage exception.
 	//
-	// - **2**: Validating
+	// - **2**: Validity verification in progress.
 	//
-	// - **3**: Validation timed out
+	// - **3**: Validity verification timed out.
 	//
 	// example:
 	//
 	// 0
 	ModuleServiceStatus *int32 `json:"ModuleServiceStatus,omitempty" xml:"ModuleServiceStatus,omitempty"`
-	// The description of the permissions associated with the module.
+	// The description of the associated permissions for the module.
 	//
 	// example:
 	//

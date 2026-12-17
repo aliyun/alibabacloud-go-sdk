@@ -14,7 +14,7 @@ type iRetryAgentlessTaskRequest interface {
 }
 
 type RetryAgentlessTaskRequest struct {
-	// The task ID. Call [ListAgentlessTask](~~ListAgentlessTask~~) to obtain the task ID.
+	// The ID of the task. Call [ListAgentlessTask](~~ListAgentlessTask~~) to obtain the task ID.
 	//
 	// example:
 	//

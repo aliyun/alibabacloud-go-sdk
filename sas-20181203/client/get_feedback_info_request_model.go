@@ -26,11 +26,11 @@ type GetFeedbackInfoRequest struct {
 	//
 	// 818a1fa5-42d8-48d8-8a24-8d67ed9e****
 	FeedbackId *string `json:"FeedbackId,omitempty" xml:"FeedbackId,omitempty"`
-	// The language of the request and response messages. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//

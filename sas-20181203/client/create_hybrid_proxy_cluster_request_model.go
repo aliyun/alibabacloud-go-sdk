@@ -18,27 +18,27 @@ type iCreateHybridProxyClusterRequest interface {
 }
 
 type CreateHybridProxyClusterRequest struct {
-	// The name of the cluster.
+	// The cluster name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Chester-Test
+	// hybrid-proxy-cluster-01
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The endpoint of the cluster.
+	// The access address of the cluster.
 	//
-	// >  You can specify an IP address or a domain name
+	// > The access IP address or domain name.
 	//
 	// example:
 	//
-	// 192.168.xx.xx
+	// 117.71.xx.xx
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The description of the cluster.
+	// The cluster remark.
 	//
 	// example:
 	//
-	// remark test
+	// testRemark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 }
 
