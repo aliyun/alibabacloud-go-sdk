@@ -18,7 +18,7 @@ type iCreateNotifyStrategyRequest interface {
 type CreateNotifyStrategyRequest struct {
 	// The request body.
 	Body *NotifyStrategyForModify `json:"body,omitempty" xml:"body,omitempty"`
-	// The name of the workspace.
+	// The workspace name.
 	//
 	// example:
 	//

@@ -70,9 +70,9 @@ type GetIntegrationPolicyResponseBodyPolicy struct {
 	//
 	// v2
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
-	// The bound resource information.
+	// The information about the bound resources.
 	BindResource *GetIntegrationPolicyResponseBodyPolicyBindResource `json:"bindResource,omitempty" xml:"bindResource,omitempty" type:"Struct"`
-	// The installation status of umodel in the container environment.
+	// The umodel installation status in the container environment.
 	//
 	// example:
 	//
@@ -291,6 +291,8 @@ func (s *GetIntegrationPolicyResponseBodyPolicy) Validate() error {
 }
 
 type GetIntegrationPolicyResponseBodyPolicyBindResource struct {
+	// The internal API server connectivity of the cluster attached to the access policy. This field is returned only when you query a single Container Service (CS) policy and obtain the internal load balancer information.
+	ApiServerAccess *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess `json:"apiServerAccess,omitempty" xml:"apiServerAccess,omitempty" type:"Struct"`
 	// The cluster ID.
 	//
 	// example:
@@ -303,7 +305,7 @@ type GetIntegrationPolicyResponseBodyPolicyBindResource struct {
 	//
 	// ManagedKubernetes
 	ClusterType *string `json:"clusterType,omitempty" xml:"clusterType,omitempty"`
-	// The UID of the actual owner of the bound resource in cross-account scenarios.
+	// The actual owner UID of the bound resource in cross-account scenarios.
 	//
 	// example:
 	//
@@ -331,6 +333,10 @@ func (s GetIntegrationPolicyResponseBodyPolicyBindResource) GoString() string {
 	return s.String()
 }
 
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) GetApiServerAccess() *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess {
+	return s.ApiServerAccess
+}
+
 func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) GetClusterId() *string {
 	return s.ClusterId
 }
@@ -349,6 +355,11 @@ func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) GetVpcCidr() *strin
 
 func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) GetVpcId() *string {
 	return s.VpcId
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) SetApiServerAccess(v *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) *GetIntegrationPolicyResponseBodyPolicyBindResource {
+	s.ApiServerAccess = v
+	return s
 }
 
 func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) SetClusterId(v string) *GetIntegrationPolicyResponseBodyPolicyBindResource {
@@ -377,6 +388,105 @@ func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) SetVpcId(v string) 
 }
 
 func (s *GetIntegrationPolicyResponseBodyPolicyBindResource) Validate() error {
+	if s.ApiServerAccess != nil {
+		if err := s.ApiServerAccess.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess struct {
+	// The access control type of the Classic Load Balancer (CLB) listener. Valid values:
+	//
+	// - off: Disabled.
+	//
+	// - white: Whitelist.
+	//
+	// - black: Blacklist.
+	//
+	// This field is omitted for Network Load Balancer (NLB) instances.
+	//
+	// example:
+	//
+	// white
+	AclType *string `json:"aclType,omitempty" xml:"aclType,omitempty"`
+	// Indicates whether the control plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+	//
+	// example:
+	//
+	// true
+	ControlPlaneAccessible *bool `json:"controlPlaneAccessible,omitempty" xml:"controlPlaneAccessible,omitempty"`
+	// Indicates whether the data plane can access the internal API server. If this field is not returned, the accessibility cannot be determined in the current query.
+	//
+	// example:
+	//
+	// false
+	DataPlaneAccessible *bool `json:"dataPlaneAccessible,omitempty" xml:"dataPlaneAccessible,omitempty"`
+	// The access control entries for the internal API server port listener. Bare IP addresses are normalized to /32 or /128. This field is omitted for Network Load Balancer (NLB) instances.
+	Entries []*string `json:"entries,omitempty" xml:"entries,omitempty" type:"Repeated"`
+	// The ID of the internal load balancer instance for the control plane. Both Classic Load Balancer (CLB) instances with the lb- prefix and Network Load Balancer (NLB) instances with the nlb- prefix are supported.
+	//
+	// example:
+	//
+	// lb-bp1example123456789
+	LoadBalancerId *string `json:"loadBalancerId,omitempty" xml:"loadBalancerId,omitempty"`
+}
+
+func (s GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) GoString() string {
+	return s.String()
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) GetAclType() *string {
+	return s.AclType
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) GetControlPlaneAccessible() *bool {
+	return s.ControlPlaneAccessible
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) GetDataPlaneAccessible() *bool {
+	return s.DataPlaneAccessible
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) GetEntries() []*string {
+	return s.Entries
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) GetLoadBalancerId() *string {
+	return s.LoadBalancerId
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) SetAclType(v string) *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess {
+	s.AclType = &v
+	return s
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) SetControlPlaneAccessible(v bool) *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess {
+	s.ControlPlaneAccessible = &v
+	return s
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) SetDataPlaneAccessible(v bool) *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess {
+	s.DataPlaneAccessible = &v
+	return s
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) SetEntries(v []*string) *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess {
+	s.Entries = v
+	return s
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) SetLoadBalancerId(v string) *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess {
+	s.LoadBalancerId = &v
+	return s
+}
+
+func (s *GetIntegrationPolicyResponseBodyPolicyBindResourceApiServerAccess) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -401,7 +511,7 @@ type GetIntegrationPolicyResponseBodyPolicyEntityGroup struct {
 	EntityGroupName *string `json:"entityGroupName,omitempty" xml:"entityGroupName,omitempty"`
 	// The entity rules.
 	EntityRules *GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules `json:"entityRules,omitempty" xml:"entityRules,omitempty" type:"Struct"`
-	// The query condition.
+	// Used for queries.
 	//
 	// example:
 	//
@@ -521,11 +631,11 @@ type GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules struct {
 	Annotations []*GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations `json:"annotations,omitempty" xml:"annotations,omitempty" type:"Repeated"`
 	// The list of entity types.
 	EntityTypes []*string `json:"entityTypes,omitempty" xml:"entityTypes,omitempty" type:"Repeated"`
-	// The list of property rules.
+	// The list of field rules.
 	FieldRules []*GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesFieldRules `json:"fieldRules,omitempty" xml:"fieldRules,omitempty" type:"Repeated"`
 	// The instance IDs.
 	InstanceIds []*string `json:"instanceIds,omitempty" xml:"instanceIds,omitempty" type:"Repeated"`
-	// The IP address matching rule.
+	// The IP match rule.
 	IpMatchRule *GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatchRule `json:"ipMatchRule,omitempty" xml:"ipMatchRule,omitempty" type:"Struct"`
 	// The labels.
 	Labels []*GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels `json:"labels,omitempty" xml:"labels,omitempty" type:"Repeated"`
@@ -676,7 +786,7 @@ func (s *GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRules) Validate(
 }
 
 type GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesAnnotations struct {
-	// The operation performed.
+	// The operation to perform.
 	//
 	// example:
 	//
@@ -738,9 +848,9 @@ type GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesFieldRules stru
 	//
 	// test
 	FieldKey *string `json:"fieldKey,omitempty" xml:"fieldKey,omitempty"`
-	// The field content.
+	// The field values.
 	FieldValues []*string `json:"fieldValues,omitempty" xml:"fieldValues,omitempty" type:"Repeated"`
-	// The operation performed.
+	// The operation to perform.
 	//
 	// example:
 	//
@@ -794,7 +904,7 @@ type GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatchRule str
 	//
 	// 10.10.0.1/16
 	IpCidr *string `json:"ipCidr,omitempty" xml:"ipCidr,omitempty"`
-	// The key of the IP address field.
+	// The key of the IP field.
 	//
 	// example:
 	//
@@ -833,7 +943,7 @@ func (s *GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesIpMatchRule
 }
 
 type GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels struct {
-	// The operation performed.
+	// The operation to perform.
 	//
 	// example:
 	//
@@ -889,7 +999,7 @@ func (s *GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesLabels) Val
 }
 
 type GetIntegrationPolicyResponseBodyPolicyEntityGroupEntityRulesTags struct {
-	// The operation performed.
+	// The operation to perform.
 	//
 	// example:
 	//

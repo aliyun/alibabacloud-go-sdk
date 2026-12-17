@@ -46,7 +46,7 @@ type UpdateDigitalEmployeeSkillRequest struct {
 	//
 	// This parameter is required.
 	Files []*UpdateDigitalEmployeeSkillRequestFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//

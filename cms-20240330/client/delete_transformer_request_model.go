@@ -14,7 +14,7 @@ type iDeleteTransformerRequest interface {
 }
 
 type DeleteTransformerRequest struct {
-	// The name of the workspace.
+	// The workspace name.
 	//
 	// This parameter is required.
 	//

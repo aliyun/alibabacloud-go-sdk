@@ -16,7 +16,7 @@ type iResolveIncidentResponseBody interface {
 }
 
 type ResolveIncidentResponseBody struct {
-	// The single alert template object.
+	// The alert template object.
 	//
 	// example:
 	//

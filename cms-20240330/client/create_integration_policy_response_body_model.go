@@ -24,7 +24,7 @@ type CreateIntegrationPolicyResponseBody struct {
 	//
 	// true
 	Created *bool `json:"created,omitempty" xml:"created,omitempty"`
-	// The policy.
+	// The uploaded policy.
 	Policy *CreateIntegrationPolicyResponseBodyPolicy `json:"policy,omitempty" xml:"policy,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -103,7 +103,7 @@ type CreateIntegrationPolicyResponseBodyPolicy struct {
 	//
 	// CS
 	PolicyType *string `json:"policyType,omitempty" xml:"policyType,omitempty"`
-	// The region ID.
+	// The region.
 	//
 	// example:
 	//

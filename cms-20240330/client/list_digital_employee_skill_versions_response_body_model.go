@@ -86,7 +86,7 @@ type ListDigitalEmployeeSkillVersionsResponseBodyData struct {
 	//
 	// test
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Indicates whether it is enabled.
+	// Indicates whether the skill version is enabled.
 	//
 	// example:
 	//

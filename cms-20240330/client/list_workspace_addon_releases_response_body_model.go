@@ -20,13 +20,13 @@ type iListWorkspaceAddonReleasesResponseBody interface {
 }
 
 type ListWorkspaceAddonReleasesResponseBody struct {
-	// The pagination token for the next page. An empty value indicates that there are no more pages. The example shows the format only. Do not construct it manually.
+	// The pagination token for the next page. An empty value indicates that no more pages are available. The example shows only the format. Do not construct the value.
 	//
 	// example:
 	//
 	// MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The add-on releases on the current page. Use the nextToken value in the response to query the next page.
+	// The add-on releases on the current page. To query the next page, use the nextToken value in the response.
 	Releases []*ListWorkspaceAddonReleasesResponseBodyReleases `json:"releases,omitempty" xml:"releases,omitempty" type:"Repeated"`
 	// The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
 	//
@@ -112,7 +112,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleases struct {
 	//
 	// eg-c61103c012345678
 	EntityGroupId *string `json:"entityGroupId,omitempty" xml:"entityGroupId,omitempty"`
-	// The statements used to query the workspace EntityStore and obtain the connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
+	// The statements used to query the workspace EntityStore and retrieve connected entities. Only queries that match the entity type bound to the add-on in the current environment are retained. This field is empty if no type is bound or the group does not contain this type.
 	EntityQueries []*ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries `json:"entityQueries,omitempty" xml:"entityQueries,omitempty" type:"Repeated"`
 	// The environment type to which this release belongs, which is the same as the envType in the request.
 	//
@@ -144,7 +144,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleases struct {
 	//
 	// cloud-acs-ecs-monitor
 	ReleaseName *string `json:"releaseName,omitempty" xml:"releaseName,omitempty"`
-	// The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
+	// The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
 	//
 	// example:
 	//
@@ -290,13 +290,13 @@ func (s *ListWorkspaceAddonReleasesResponseBodyReleases) Validate() error {
 }
 
 type ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries struct {
-	// The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+	// The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
 	//
 	// example:
 	//
 	// acs.ecs.instance
 	EntityType *string `json:"entityType,omitempty" xml:"entityType,omitempty"`
-	// The SPL used to query this entity type. Filter conditions are retained in this statement.
+	// The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
 	//
 	// example:
 	//
@@ -635,7 +635,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus struct {
 	//
 	// https://cn-hangzhou.arms.aliyuncs.com
 	InterURL *string `json:"interURL,omitempty" xml:"interURL,omitempty"`
-	// The internal network endpoint of the storage instance.
+	// The internal network access endpoint of the storage instance.
 	//
 	// example:
 	//
@@ -647,7 +647,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus struct {
 	//
 	// storage-prometheus
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The project to which data is actually written.
+	// The actual project to which data is written.
 	//
 	// example:
 	//

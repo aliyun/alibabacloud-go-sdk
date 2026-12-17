@@ -32,7 +32,7 @@ type ResolveIncidentRequest struct {
 	//
 	// example:
 	//
-	// Zhang San
+	// John Doe
 	OperatorName *string `json:"operatorName,omitempty" xml:"operatorName,omitempty"`
 	// The root cause category.
 	//
@@ -40,11 +40,11 @@ type ResolveIncidentRequest struct {
 	//
 	// CONFIGURATION_ERROR
 	RootCauseCategory *string `json:"rootCauseCategory,omitempty" xml:"rootCauseCategory,omitempty"`
-	// The description of the Solutions.
+	// The Solutions description.
 	//
 	// example:
 	//
-	// Normal operation restored after restarting the service
+	// Recovered to normal after restarting the service
 	Solution *string `json:"solution,omitempty" xml:"solution,omitempty"`
 	// The name of the workspace.
 	//

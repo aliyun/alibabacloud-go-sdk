@@ -14,7 +14,7 @@ type iUpdateDigitalEmployeeSkillResponseBody interface {
 }
 
 type UpdateDigitalEmployeeSkillResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

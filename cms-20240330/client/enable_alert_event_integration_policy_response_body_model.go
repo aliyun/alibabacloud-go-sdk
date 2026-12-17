@@ -16,7 +16,7 @@ type iEnableAlertEventIntegrationPolicyResponseBody interface {
 }
 
 type EnableAlertEventIntegrationPolicyResponseBody struct {
-  // The ID of the integration.
+  // The returned integration ID.
   // 
   // example:
   // 

@@ -11,6 +11,8 @@ type iCreateIntegrationPolicyRequest interface {
 	GoString() string
 	SetApiVersion(v string) *CreateIntegrationPolicyRequest
 	GetApiVersion() *string
+	SetDryRun(v bool) *CreateIntegrationPolicyRequest
+	GetDryRun() *bool
 	SetEntityGroup(v *CreateIntegrationPolicyRequestEntityGroup) *CreateIntegrationPolicyRequest
 	GetEntityGroup() *CreateIntegrationPolicyRequestEntityGroup
 	SetPolicyName(v string) *CreateIntegrationPolicyRequest
@@ -26,12 +28,18 @@ type iCreateIntegrationPolicyRequest interface {
 }
 
 type CreateIntegrationPolicyRequest struct {
-	// The policy creation version. Valid values: v1 and v2. If you do not specify this parameter or leave it empty, v2 is used. If you specify v1, a v1-compatible environment is created for ECS and Cloud.
+	// The policy creation version. Valid values: v1 and v2. If this parameter is not specified or is left empty, v2 is used. If v1 is specified, a v1-compatible environment is created for ECS and Cloud.
 	//
 	// example:
 	//
 	// v2
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
+	// Specifies whether to perform only pre-checks. Default value: false. If this parameter is set to true, parameter, permission, and resource read checks are retained, but no policy or dependent resources are created, no data is written to the business database, and no asynchronous tasks are submitted. If this parameter is not specified or is set to false, the normal process is executed.
+	//
+	// example:
+	//
+	// true
+	DryRun *bool `json:"dryRun,omitempty" xml:"dryRun,omitempty"`
 	// The entity group used to create the policy. You can quickly create the policy by using the entity group. The clusterId and vpcId parameters are independent of each other.
 	EntityGroup *CreateIntegrationPolicyRequestEntityGroup `json:"entityGroup,omitempty" xml:"entityGroup,omitempty" type:"Struct"`
 	// The policy name.
@@ -40,7 +48,7 @@ type CreateIntegrationPolicyRequest struct {
 	//
 	// prod-database
 	PolicyName *string `json:"policyName,omitempty" xml:"policyName,omitempty"`
-	// The policy type, such as CS, ECS, or Cloud.
+	// The policy type. Valid values: CS, ECS, and Cloud.
 	//
 	// This parameter is required.
 	//
@@ -56,7 +64,7 @@ type CreateIntegrationPolicyRequest struct {
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
 	// The resource tags.
 	Tags []*CreateIntegrationPolicyRequestTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The workspace. If you do not specify this parameter, a default workspace is created or used.
+	// The workspace.
 	//
 	// example:
 	//
@@ -74,6 +82,10 @@ func (s CreateIntegrationPolicyRequest) GoString() string {
 
 func (s *CreateIntegrationPolicyRequest) GetApiVersion() *string {
 	return s.ApiVersion
+}
+
+func (s *CreateIntegrationPolicyRequest) GetDryRun() *bool {
+	return s.DryRun
 }
 
 func (s *CreateIntegrationPolicyRequest) GetEntityGroup() *CreateIntegrationPolicyRequestEntityGroup {
@@ -102,6 +114,11 @@ func (s *CreateIntegrationPolicyRequest) GetWorkspace() *string {
 
 func (s *CreateIntegrationPolicyRequest) SetApiVersion(v string) *CreateIntegrationPolicyRequest {
 	s.ApiVersion = &v
+	return s
+}
+
+func (s *CreateIntegrationPolicyRequest) SetDryRun(v bool) *CreateIntegrationPolicyRequest {
+	s.DryRun = &v
 	return s
 }
 
@@ -172,7 +189,7 @@ type CreateIntegrationPolicyRequestEntityGroup struct {
 	//
 	// arms-prom
 	ClusterNamespace *string `json:"clusterNamespace,omitempty" xml:"clusterNamespace,omitempty"`
-	// Specifies whether to disable unique policy binding. If this feature is enabled, you can create multiple policies for a single container cluster.
+	// Specifies whether to disable the unique binding of the policy. If this parameter is set to true, you can create multiple policies for a single container cluster.
 	//
 	// example:
 	//
@@ -274,13 +291,13 @@ func (s *CreateIntegrationPolicyRequestEntityGroup) Validate() error {
 }
 
 type CreateIntegrationPolicyRequestTags struct {
-	// The tag key.
+	// The key of the tag.
 	//
 	// example:
 	//
 	// use
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The tag value.
+	// The value of the tag.
 	//
 	// example:
 	//

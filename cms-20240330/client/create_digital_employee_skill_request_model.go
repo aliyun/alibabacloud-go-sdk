@@ -24,7 +24,7 @@ type iCreateDigitalEmployeeSkillRequest interface {
 }
 
 type CreateDigitalEmployeeSkillRequest struct {
-	// The skill description.
+	// The description of the skill.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type CreateDigitalEmployeeSkillRequest struct {
 	//
 	// This parameter is required.
 	Files []*CreateDigitalEmployeeSkillRequestFiles `json:"files,omitempty" xml:"files,omitempty" type:"Repeated"`
-	// The remark.
+	// The remarks.
 	//
 	// example:
 	//
 	// remark
 	Remark *string `json:"remark,omitempty" xml:"remark,omitempty"`
-	// The skill name.
+	// The name of the skill.
 	//
 	// This parameter is required.
 	//
