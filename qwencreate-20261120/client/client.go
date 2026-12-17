@@ -70,7 +70,7 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 //
 // Description:
 //
-// Activates the pay-as-you-go Qwen Creation API service for the current Alibaba Cloud account or queries the activation status of the current request. Authorized RAM users activate the service for their parent Alibaba Cloud accounts. The service becomes available after ACTIVE is returned.
+// Activates the pay-as-you-go Qwen Creation API service for the current Alibaba Cloud account, or queries the activation status. Authorized RAM users can activate the service for their parent Alibaba Cloud accounts. The service becomes available after the ACTIVE status is returned.
 //
 // @param request - ActivateQwenCreateApiRequest
 //
@@ -115,7 +115,7 @@ func (client *Client) ActivateQwenCreateApiWithOptions(request *ActivateQwenCrea
 //
 // Description:
 //
-// Activates the pay-as-you-go Qwen Creation API service for the current Alibaba Cloud account or queries the activation status of the current request. Authorized RAM users activate the service for their parent Alibaba Cloud accounts. The service becomes available after ACTIVE is returned.
+// Activates the pay-as-you-go Qwen Creation API service for the current Alibaba Cloud account, or queries the activation status. Authorized RAM users can activate the service for their parent Alibaba Cloud accounts. The service becomes available after the ACTIVE status is returned.
 //
 // @param request - ActivateQwenCreateApiRequest
 //
@@ -138,7 +138,7 @@ func (client *Client) ActivateQwenCreateApi(request *ActivateQwenCreateApiReques
 //
 // Description:
 //
-// Creates a video generation task by submitting a JSON body through a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instances of the account. Use the returned taskId to query the progress and results. For accepted tasks that fail during preparation, refer to data.code and data.message for the cause of failure.
+// Creates a video generation task by submitting a JSON body through a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instances of the Alibaba Cloud account. You can use the returned taskId to query the progress and results. For accepted tasks, if preparation fails, refer to data.code and data.message for the cause.
 //
 // @param request - CreateVideoTaskRequest
 //
@@ -197,7 +197,7 @@ func (client *Client) CreateVideoTaskWithOptions(request *CreateVideoTaskRequest
 //
 // Description:
 //
-// Creates a video generation task by submitting a JSON body through a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instances of the account. Use the returned taskId to query the progress and results. For accepted tasks that fail during preparation, refer to data.code and data.message for the cause of failure.
+// Creates a video generation task by submitting a JSON body through a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instances of the Alibaba Cloud account. You can use the returned taskId to query the progress and results. For accepted tasks, if preparation fails, refer to data.code and data.message for the cause.
 //
 // @param request - CreateVideoTaskRequest
 //
@@ -220,7 +220,7 @@ func (client *Client) CreateVideoTask(request *CreateVideoTaskRequest) (_result 
 //
 // Description:
 //
-// Creates a viral video replication task by submitting a JSON payload in a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instance of the Alibaba Cloud account. After the task is created, use the taskId to call GetGenerationTask. If task preparation fails, the response may still return HTTP 200 and a top-level OK status. Check data.taskStatus, data.code, and data.message for details. Each submission generates a unique task ID.
+// Creates a viral video replication task by submitting a JSON body through a POST request. Supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Verifies the activated instance of the account before creation. After the task is created, use the taskId to call GetGenerationTask. If task preparation fails, the response may still return HTTP 200 and a top-level OK status. Check data.taskStatus, data.code, and data.message for details. Each submission generates a unique task ID.
 //
 // @param request - CreateViralReplicaTaskRequest
 //
@@ -275,7 +275,7 @@ func (client *Client) CreateViralReplicaTaskWithOptions(request *CreateViralRepl
 //
 // Description:
 //
-// Creates a viral video replication task by submitting a JSON payload in a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instance of the Alibaba Cloud account. After the task is created, use the taskId to call GetGenerationTask. If task preparation fails, the response may still return HTTP 200 and a top-level OK status. Check data.taskStatus, data.code, and data.message for details. Each submission generates a unique task ID.
+// Creates a viral video replication task by submitting a JSON body through a POST request. Supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Verifies the activated instance of the account before creation. After the task is created, use the taskId to call GetGenerationTask. If task preparation fails, the response may still return HTTP 200 and a top-level OK status. Check data.taskStatus, data.code, and data.message for details. Each submission generates a unique task ID.
 //
 // @param request - CreateViralReplicaTaskRequest
 //
@@ -294,11 +294,11 @@ func (client *Client) CreateViralReplicaTask(request *CreateViralReplicaTaskRequ
 
 // Summary:
 //
-// Queries the details of a production task.
+// Queries production tasks.
 //
 // Description:
 //
-// Queries video generation or viral video replica tasks under the current Alibaba Cloud account by using the taskId returned by the create operation. This operation supports both the Alibaba Cloud account and RAM users. It uses a GET request without a body, and the taskId is passed once as a query parameter. If the task is not found, HTTP 404 and TaskNotFound are returned.
+// Queries video generation or viral replica tasks under the current Alibaba Cloud account by using the taskId returned by the create operation. Both Alibaba Cloud accounts and RAM users are supported. This operation uses a GET request without a body, and the taskId is passed once as a query parameter. If the task is not found, an HTTP 404 status code and the TaskNotFound error code are returned.
 //
 // @param request - GetGenerationTaskRequest
 //
@@ -345,11 +345,11 @@ func (client *Client) GetGenerationTaskWithOptions(request *GetGenerationTaskReq
 
 // Summary:
 //
-// Queries the details of a production task.
+// Queries production tasks.
 //
 // Description:
 //
-// Queries video generation or viral video replica tasks under the current Alibaba Cloud account by using the taskId returned by the create operation. This operation supports both the Alibaba Cloud account and RAM users. It uses a GET request without a body, and the taskId is passed once as a query parameter. If the task is not found, HTTP 404 and TaskNotFound are returned.
+// Queries video generation or viral replica tasks under the current Alibaba Cloud account by using the taskId returned by the create operation. Both Alibaba Cloud accounts and RAM users are supported. This operation uses a GET request without a body, and the taskId is passed once as a query parameter. If the task is not found, an HTTP 404 status code and the TaskNotFound error code are returned.
 //
 // @param request - GetGenerationTaskRequest
 //

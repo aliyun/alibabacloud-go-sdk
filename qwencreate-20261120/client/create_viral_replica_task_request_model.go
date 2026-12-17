@@ -16,7 +16,7 @@ type iCreateViralReplicaTaskRequest interface {
 }
 
 type CreateViralReplicaTaskRequest struct {
-	// The input materials and customization requirements for the replication task. You must provide a main reference video and product images. You can also add character materials, brand logos, other reference images, and text descriptions.
+	// The input materials and customization requirements for the replication task. A main reference video and product images are required. You can also add character materials, brand logos, other reference images, and text descriptions.
 	//
 	// This parameter is required.
 	Input *CreateViralReplicaTaskRequestInput `json:"input,omitempty" xml:"input,omitempty" type:"Struct"`
@@ -67,11 +67,11 @@ func (s *CreateViralReplicaTaskRequest) Validate() error {
 }
 
 type CreateViralReplicaTaskRequestInput struct {
-	// The optional brand logo image, provided through the url.
+	// The optional brand logo image, provided through url.
 	LogoImage *CreateViralReplicaTaskRequestInputLogoImage `json:"logoImage,omitempty" xml:"logoImage,omitempty" type:"Struct"`
-	// The optional other reference image, such as a scene image, provided through the url.
+	// The optional other reference image, such as a scene image, provided through url.
 	OtherImage *CreateViralReplicaTaskRequestInputOtherImage `json:"otherImage,omitempty" xml:"otherImage,omitempty" type:"Struct"`
-	// The list of product images to be displayed in the replicated video. This parameter is required. You can specify 1 to 5 images. For each item, provide the url of the image.
+	// The list of product images to be displayed in the replicated video. This parameter is required. Supports 1 to 5 images. Specify the url for each image.
 	//
 	// This parameter is required.
 	ProductImages []*CreateViralReplicaTaskRequestInputProductImages `json:"productImages,omitempty" xml:"productImages,omitempty" type:"Repeated"`
@@ -81,7 +81,7 @@ type CreateViralReplicaTaskRequestInput struct {
 	//
 	// Showcase the provided product
 	Prompt *string `json:"prompt,omitempty" xml:"prompt,omitempty"`
-	// The optional list of character reference materials. You can specify up to 3 items in total, including at most 1 video. The remaining items can be images.
+	// The optional list of character reference materials. A maximum of 3 items are allowed in total, including at most 1 video. The rest can be images.
 	RoleMaterials []*CreateViralReplicaTaskRequestInputRoleMaterials `json:"roleMaterials,omitempty" xml:"roleMaterials,omitempty" type:"Repeated"`
 	// The public HTTP or HTTPS URL of the main reference video used to guide the replication. The duration must be greater than 0 and no more than 60 seconds. The file size must not exceed 200 MiB.
 	//
@@ -333,19 +333,19 @@ func (s *CreateViralReplicaTaskRequestInputRoleMaterials) Validate() error {
 }
 
 type CreateViralReplicaTaskRequestParameters struct {
-	// Specifies whether to add an AI watermark to the output video. Set to true to enable this feature, or set to false or omit this parameter to disable it. This feature can be enabled simultaneously with brandWatermark.
+	// Specifies whether to add an AI watermark to the output video. Set to true to enable, or set to false or omit to disable. Can be enabled simultaneously with brandWatermark.
 	//
 	// example:
 	//
 	// true
 	AiWatermark *bool `json:"aiWatermark,omitempty" xml:"aiWatermark,omitempty"`
-	// Specifies whether to add a brand watermark to the output video. Set to true to enable this feature, or set to false or omit this parameter to disable it. This feature can be enabled simultaneously with aiWatermark.
+	// Specifies whether to add a brand watermark to the output video. Set to true to enable, or set to false or omit to disable. Can be enabled simultaneously with aiWatermark.
 	//
 	// example:
 	//
 	// true
 	BrandWatermark *bool `json:"brandWatermark,omitempty" xml:"brandWatermark,omitempty"`
-	// The target video duration in seconds. Valid values: integers from 1 to 60. If this parameter is omitted, the duration of the main reference video is rounded up to the nearest whole second.
+	// The target video duration in seconds. Supports integers from 1 to 60. If omitted, the duration of the main reference video is rounded up to the nearest whole second.
 	//
 	// example:
 	//

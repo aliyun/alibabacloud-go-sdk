@@ -20,21 +20,21 @@ type iCreateVideoTaskResponseBody interface {
 }
 
 type CreateVideoTaskResponseBody struct {
-	// The result code of the request processing. `OK` indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.
+	// The result code of the request. A value of OK indicates that the call is successful, and the task progress is subject to data.taskStatus. If the call fails, the corresponding error code is returned.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The video generation task information, including the task ID, task type, current status, and submission time. The value is `null` if the call fails.
+	// The video generation task information, including the task ID, task type, current status, and submission time. The value is null if the call fails.
 	Data *CreateVideoTaskResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The result description of the API call. The value is `SUCCESS` if the call is successful, or the cause of failure if the call fails.
+	// The result description of the API call. The value is SUCCESS if the call is successful, or the cause of the failure if the call fails.
 	//
 	// example:
 	//
 	// SUCCESS
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.
+	// The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ type CreateVideoTaskResponseBodyData struct {
 	//
 	// InvalidParameter
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The task end time in ISO 8601 format with the time zone offset, such as `2026-11-20T20:01:00+08:00`. This parameter can be empty if the task has not ended.
+	// The task end time in ISO 8601 format with the time zone offset, such as 2026-11-20T20:01:00+08:00. This parameter is empty if the task has not ended.
 	//
 	// example:
 	//
@@ -114,25 +114,25 @@ type CreateVideoTaskResponseBodyData struct {
 	//
 	// Input material URL is unavailable or expired
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as `2026-11-19T00:00:00+08:00`.
+	// The task submission time in ISO 8601 format with the UTC+8 time zone offset, such as 2026-11-19T00:00:00+08:00.
 	//
 	// example:
 	//
 	// 2026-11-19T00:00:00+08:00
 	SubmitTime *string `json:"submitTime,omitempty" xml:"submitTime,omitempty"`
-	// The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.
+	// The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.
 	//
 	// example:
 	//
 	// tsk_8a7247f39b2c4d80a6e51c70fd93b142
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The task status. Valid values: `PENDING` for waiting to be processed, `RUNNING` for processing, `SUCCEEDED` for success, `FAILED` for failure, and `CANCELED` for canceled.
+	// The task status. Valid values: PENDING (waiting to be processed), RUNNING (being processed), SUCCEEDED (successful), FAILED (failed), and CANCELED (canceled).
 	//
 	// example:
 	//
 	// FAILED
 	TaskStatus *string `json:"taskStatus,omitempty" xml:"taskStatus,omitempty"`
-	// The task type. For video generation tasks created by this operation, the value is `VIDEO_GENERATION`.
+	// The task type. For video generation tasks created by this operation, the value is VIDEO_GENERATION.
 	//
 	// example:
 	//
