@@ -42,7 +42,7 @@ type SubmitTranslationTaskResponseBody struct {
 	//
 	// F6E6D23C-D6FC-5AD4-B90B-1E32850393AB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

@@ -22,15 +22,15 @@ type iSubmitTranslationTaskRequest interface {
 }
 
 type SubmitTranslationTaskRequest struct {
-	// The API key that identifies the identity of the member account. You can obtain this from the RuiYiBao console.
+	// The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
 	//
 	// example:
 	//
-	// ***
+	// sk-0123456789ab****0123456789abcdef
 	APIKey *string `json:"APIKey,omitempty" xml:"APIKey,omitempty"`
-	// The translation task ID of a previously submitted translation task. Pass in this parameter when resubmitting a translation task.
+	// The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.
 	//
-	// - You must pass in either this parameter or TaskId.
+	// - Specify either this parameter or TaskId.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type SubmitTranslationTaskRequest struct {
 	Config *SubmitTranslationTaskRequestConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
 	// The custom terms.
 	//
-	// 	Notice: Custom terms are for reference only. Actual translation results may differ. Refer to the final output for the definitive result.</notice>
+	// 	Notice: Custom terms are for reference only. The actual translation results may vary. The final output shall prevail.</notice>
 	//
 	// example:
 	//
@@ -64,9 +64,9 @@ type SubmitTranslationTaskRequest struct {
 	CustomTerms []*SubmitTranslationTaskRequestCustomTerms `json:"CustomTerms,omitempty" xml:"CustomTerms,omitempty" type:"Repeated"`
 	// The translation task ID.
 	//
-	// - Obtained from the TaskId returned by UploadTranslationFile.
+	// - The task ID obtained from UploadTranslationFile.
 	//
-	// - You must pass in either this parameter or BaseTaskId.
+	// - Specify either this parameter or BaseTaskId.
 	//
 	// example:
 	//
@@ -147,7 +147,7 @@ func (s *SubmitTranslationTaskRequest) Validate() error {
 
 type SubmitTranslationTaskRequestConfig struct {
 	Agent *string `json:"Agent,omitempty" xml:"Agent,omitempty"`
-	// The agent ID passed to the Agent Console platform.
+	// The agent ID of the Agent Console platform.
 	//
 	// example:
 	//
@@ -155,15 +155,15 @@ type SubmitTranslationTaskRequestConfig struct {
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
 	// The font.
 	//
-	// - For new tasks, obtain this from UploadTranslationFile.
+	// - For a new task, obtain the font from UploadTranslationFile.
 	//
-	// - For retranslation of historical tasks, obtain this from GetTranslationTask.
+	// - For a resubmitted historical task, obtain the font from GetTranslationTask.
 	//
 	// example:
 	//
 	// Arial
 	Font *string `json:"Font,omitempty" xml:"Font,omitempty"`
-	// The language of the source file.
+	// The source language of the file.
 	//
 	// This parameter is required.
 	//
@@ -171,7 +171,7 @@ type SubmitTranslationTaskRequestConfig struct {
 	//
 	// zh
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
-	// The translation style. Takes effect only when the translation file is a PPT file.
+	// The translation style. This parameter takes effect only when the file to be translated is a PPT file.
 	//
 	// example:
 	//

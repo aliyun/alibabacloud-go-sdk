@@ -16,13 +16,13 @@ type iGetTranslationTaskRequest interface {
 }
 
 type GetTranslationTaskRequest struct {
-	// The API key that identifies a member accounts identity. You can obtain it from the RuiYiBao console.
+	// The API key that represents the identity of member accounts. You can obtain the API key from the Ruiyibao console.
 	//
 	// example:
 	//
-	// ***
+	// sk-0123456789ab****0123456789abcdef
 	APIKey *string `json:"APIKey,omitempty" xml:"APIKey,omitempty"`
-	// The translation task ID, which is the TaskId obtained from UploadTranslationFile.
+	// The ID of the translation task. This ID is returned by the UploadTranslationFile operation.
 	//
 	// This parameter is required.
 	//

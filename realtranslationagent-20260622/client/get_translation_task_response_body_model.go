@@ -113,7 +113,25 @@ func (s *GetTranslationTaskResponseBody) Validate() error {
 }
 
 type GetTranslationTaskResponseBodyData struct {
-	// The translation task ID of a previously submitted task. This parameter is passed in when resubmitting a translation task.
+	// The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+	//
+	// example:
+	//
+	// mq-408cc8807278e81cdfab3940af825d03ecc33aa2d9d35d95f57bac406587
+	AgentRequestId *string `json:"AgentRequestId,omitempty" xml:"AgentRequestId,omitempty"`
+	// The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+	//
+	// example:
+	//
+	// word-62199-1797410206185
+	AgentSessionId *string `json:"AgentSessionId,omitempty" xml:"AgentSessionId,omitempty"`
+	// The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+	//
+	// example:
+	//
+	// cc8e9885-a08c-393a-b9cf-eea9a37a0f74
+	AgentTraceId *string `json:"AgentTraceId,omitempty" xml:"AgentTraceId,omitempty"`
+	// The ID of the original translation task. This field is returned when a translation task is resubmitted.
 	//
 	// example:
 	//
@@ -121,7 +139,7 @@ type GetTranslationTaskResponseBodyData struct {
 	BaseTaskId *string `json:"BaseTaskId,omitempty" xml:"BaseTaskId,omitempty"`
 	// The translation configuration.
 	Config *GetTranslationTaskResponseBodyDataConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The credits consumed by this task.
+	// The number of credits consumed by the task.
 	//
 	// example:
 	//
@@ -133,13 +151,13 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// 43
 	CostTime *int64 `json:"CostTime,omitempty" xml:"CostTime,omitempty"`
-	// The error message when the task fails.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// error
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The estimated credits to be consumed.
+	// The estimated number of credits to be consumed.
 	//
 	// example:
 	//
@@ -151,7 +169,7 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// 40000
 	EstimatedTime *int64 `json:"EstimatedTime,omitempty" xml:"EstimatedTime,omitempty"`
-	// The terms used in this task.
+	// The terms used in the task.
 	ExtractedTerms []*GetTranslationTaskResponseBodyDataExtractedTerms `json:"ExtractedTerms,omitempty" xml:"ExtractedTerms,omitempty" type:"Repeated"`
 	// The parsed file format.
 	//
@@ -159,27 +177,83 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// PPTX
 	FileFormat *string `json:"FileFormat,omitempty" xml:"FileFormat,omitempty"`
-	// The file name.
+	// The name of the file.
 	//
 	// example:
 	//
 	// translated_a_file.pptx
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The task completion time, expressed as a 13-digit timestamp.
+	// The time when the task was completed. The value is a 13-digit timestamp.
 	//
 	// example:
 	//
 	// 1774147442
 	FinishedAt *string `json:"FinishedAt,omitempty" xml:"FinishedAt,omitempty"`
-	// The languages that support font modification and the corresponding font lists. The key of the map identifies the language type. Currently supported languages include English, French, Indonesian, and Japanese.
+	// The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "default": [
+	//
+	//         "Arial",
+	//
+	//         "Calibri",
+	//
+	//         "Times New Roman"
+	//
+	//     ],
+	//
+	//     "ja": [
+	//
+	//         "MS Mincho",
+	//
+	//         "Yu Mincho",
+	//
+	//         "Meiryo"
+	//
+	//     ],
+	//
+	//     "en": [
+	//
+	//         "Times New Roman",
+	//
+	//         "Calibri",
+	//
+	//         "Arial"
+	//
+	//     ],
+	//
+	//     "id": [
+	//
+	//         "Arial",
+	//
+	//         "Calibri",
+	//
+	//         "Times New Roman"
+	//
+	//     ],
+	//
+	//     "fr": [
+	//
+	//         "Calibri",
+	//
+	//         "Arial",
+	//
+	//         "Marianne"
+	//
+	//     ]
+	//
+	// }
 	Fonts map[string][]*string `json:"Fonts,omitempty" xml:"Fonts,omitempty"`
-	// The organization ID.
+	// The ID of the organization to which the task belongs.
 	//
 	// example:
 	//
 	// org_e5b74*****9c94209
 	OrgId *string `json:"OrgId,omitempty" xml:"OrgId,omitempty"`
-	// The source file address.
+	// The URL of the source file.
 	//
 	// example:
 	//
@@ -191,27 +265,27 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// 0
 	PageCount *int64 `json:"PageCount,omitempty" xml:"PageCount,omitempty"`
-	// The progress, expressed as a percentage number.
+	// The progress of the task, represented as a percentage.
 	//
 	// example:
 	//
 	// 90
 	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The task status.
+	// The status of the task.
 	//
 	// example:
 	//
 	// PROCESSING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The translation task ID.
+	// The ID of the translation task.
 	//
 	// example:
 	//
 	// f9c35b0453b
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The task type.
+	// The type of the task. Valid values:
 	//
-	// - DOCUMENT: Document type.
+	// - DOCUMENT: Document.
 	//
 	// example:
 	//
@@ -223,7 +297,7 @@ type GetTranslationTaskResponseBodyData struct {
 	//
 	// 1600
 	WordCount *int64 `json:"WordCount,omitempty" xml:"WordCount,omitempty"`
-	// The workspace ID.
+	// The ID of the workspace to which the task belongs.
 	//
 	// example:
 	//
@@ -237,6 +311,18 @@ func (s GetTranslationTaskResponseBodyData) String() string {
 
 func (s GetTranslationTaskResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *GetTranslationTaskResponseBodyData) GetAgentRequestId() *string {
+	return s.AgentRequestId
+}
+
+func (s *GetTranslationTaskResponseBodyData) GetAgentSessionId() *string {
+	return s.AgentSessionId
+}
+
+func (s *GetTranslationTaskResponseBodyData) GetAgentTraceId() *string {
+	return s.AgentTraceId
 }
 
 func (s *GetTranslationTaskResponseBodyData) GetBaseTaskId() *string {
@@ -321,6 +407,21 @@ func (s *GetTranslationTaskResponseBodyData) GetWordCount() *int64 {
 
 func (s *GetTranslationTaskResponseBodyData) GetWorkSpaceId() *string {
 	return s.WorkSpaceId
+}
+
+func (s *GetTranslationTaskResponseBodyData) SetAgentRequestId(v string) *GetTranslationTaskResponseBodyData {
+	s.AgentRequestId = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyData) SetAgentSessionId(v string) *GetTranslationTaskResponseBodyData {
+	s.AgentSessionId = &v
+	return s
+}
+
+func (s *GetTranslationTaskResponseBodyData) SetAgentTraceId(v string) *GetTranslationTaskResponseBodyData {
+	s.AgentTraceId = &v
+	return s
 }
 
 func (s *GetTranslationTaskResponseBodyData) SetBaseTaskId(v string) *GetTranslationTaskResponseBodyData {
@@ -447,7 +548,7 @@ func (s *GetTranslationTaskResponseBodyData) Validate() error {
 }
 
 type GetTranslationTaskResponseBodyDataConfig struct {
-	// The security level.
+	// The confidentiality level. Valid values:
 	//
 	// - public: Standard confidentiality.
 	//
@@ -455,17 +556,17 @@ type GetTranslationTaskResponseBodyDataConfig struct {
 	//
 	// public
 	SecurityLevel *string `json:"SecurityLevel,omitempty" xml:"SecurityLevel,omitempty"`
-	// The source file language.
+	// The source language of the file.
 	//
 	// example:
 	//
 	// zh
 	SourceLanguage *string `json:"SourceLanguage,omitempty" xml:"SourceLanguage,omitempty"`
-	// The translation style. This parameter takes effect only when the translation file is a PPT file.
+	// The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
 	//
-	// - normal: Standard. The original information is fully preserved.
+	// - normal: Standard. Complete original information is preserved.
 	//
-	// - minimal: More concise information with a more visually appealing layout.
+	// - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
 	//
 	// example:
 	//
@@ -477,9 +578,9 @@ type GetTranslationTaskResponseBodyDataConfig struct {
 	//
 	// en
 	TargetLanguage *string `json:"TargetLanguage,omitempty" xml:"TargetLanguage,omitempty"`
-	// The translation template.
+	// The translation template. Valid values:
 	//
-	// - common: General-purpose.
+	// - common: General.
 	//
 	// example:
 	//
@@ -551,7 +652,7 @@ type GetTranslationTaskResponseBodyDataExtractedTerms struct {
 	//
 	// puppy
 	SourceTerm *string `json:"SourceTerm,omitempty" xml:"SourceTerm,omitempty"`
-	// The translated term.
+	// The target term.
 	//
 	// example:
 	//
