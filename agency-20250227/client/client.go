@@ -612,6 +612,286 @@ func (client *Client) GetCommissionDetailFileList(request *GetCommissionDetailFi
 
 // Summary:
 //
+// Queries the basic details of a customer (basic information block).
+//
+// @param request - GetCustomerBasicDetailRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCustomerBasicDetailResponse
+func (client *Client) GetCustomerBasicDetailWithOptions(request *GetCustomerBasicDetailRequest, runtime *dara.RuntimeOptions) (_result *GetCustomerBasicDetailResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessRelationType) {
+		query["BusinessRelationType"] = request.BusinessRelationType
+	}
+
+	if !dara.IsNil(request.CustomerPk) {
+		query["CustomerPk"] = request.CustomerPk
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCustomerBasicDetail"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCustomerBasicDetailResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the basic details of a customer (basic information block).
+//
+// @param request - GetCustomerBasicDetailRequest
+//
+// @return GetCustomerBasicDetailResponse
+func (client *Client) GetCustomerBasicDetail(request *GetCustomerBasicDetailRequest) (_result *GetCustomerBasicDetailResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetCustomerBasicDetailResponse{}
+	_body, _err := client.GetCustomerBasicDetailWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the customer invitations for a registration record.
+//
+// @param request - GetCustomerInvitationListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCustomerInvitationListResponse
+func (client *Client) GetCustomerInvitationListWithOptions(request *GetCustomerInvitationListRequest, runtime *dara.RuntimeOptions) (_result *GetCustomerInvitationListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.RecordId) {
+		query["RecordId"] = request.RecordId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCustomerInvitationList"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCustomerInvitationListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the customer invitations for a registration record.
+//
+// @param request - GetCustomerInvitationListRequest
+//
+// @return GetCustomerInvitationListResponse
+func (client *Client) GetCustomerInvitationList(request *GetCustomerInvitationListRequest) (_result *GetCustomerInvitationListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetCustomerInvitationListResponse{}
+	_body, _err := client.GetCustomerInvitationListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the customers associated with a partner.
+//
+// @param tmpReq - GetCustomerListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCustomerListResponse
+func (client *Client) GetCustomerListWithOptions(tmpReq *GetCustomerListRequest, runtime *dara.RuntimeOptions) (_result *GetCustomerListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &GetCustomerListShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.GlobalConsumptionTag) {
+		request.GlobalConsumptionTagShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.GlobalConsumptionTag, dara.String("GlobalConsumptionTag"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.MaasConsumptionTag) {
+		request.MaasConsumptionTagShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.MaasConsumptionTag, dara.String("MaasConsumptionTag"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessRelationType) {
+		query["BusinessRelationType"] = request.BusinessRelationType
+	}
+
+	if !dara.IsNil(request.CashBalanceMax) {
+		query["CashBalanceMax"] = request.CashBalanceMax
+	}
+
+	if !dara.IsNil(request.CashBalanceMin) {
+		query["CashBalanceMin"] = request.CashBalanceMin
+	}
+
+	if !dara.IsNil(request.CustomerAccount) {
+		query["CustomerAccount"] = request.CustomerAccount
+	}
+
+	if !dara.IsNil(request.CustomerClassification) {
+		query["CustomerClassification"] = request.CustomerClassification
+	}
+
+	if !dara.IsNil(request.CustomerPk) {
+		query["CustomerPk"] = request.CustomerPk
+	}
+
+	if !dara.IsNil(request.CustomerRebateType) {
+		query["CustomerRebateType"] = request.CustomerRebateType
+	}
+
+	if !dara.IsNil(request.GlobalConsumptionTagShrink) {
+		query["GlobalConsumptionTag"] = request.GlobalConsumptionTagShrink
+	}
+
+	if !dara.IsNil(request.IsNewCustomer) {
+		query["IsNewCustomer"] = request.IsNewCustomer
+	}
+
+	if !dara.IsNil(request.MaasConsumptionTagShrink) {
+		query["MaasConsumptionTag"] = request.MaasConsumptionTagShrink
+	}
+
+	if !dara.IsNil(request.MaasLibraryType) {
+		query["MaasLibraryType"] = request.MaasLibraryType
+	}
+
+	if !dara.IsNil(request.PageNum) {
+		query["PageNum"] = request.PageNum
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PaymentNotificationStatus) {
+		query["PaymentNotificationStatus"] = request.PaymentNotificationStatus
+	}
+
+	if !dara.IsNil(request.PendingInvoiceAmountMax) {
+		query["PendingInvoiceAmountMax"] = request.PendingInvoiceAmountMax
+	}
+
+	if !dara.IsNil(request.PendingInvoiceAmountMin) {
+		query["PendingInvoiceAmountMin"] = request.PendingInvoiceAmountMin
+	}
+
+	if !dara.IsNil(request.PlanReleaseDateEnd) {
+		query["PlanReleaseDateEnd"] = request.PlanReleaseDateEnd
+	}
+
+	if !dara.IsNil(request.PlanReleaseDateStart) {
+		query["PlanReleaseDateStart"] = request.PlanReleaseDateStart
+	}
+
+	if !dara.IsNil(request.PlanReleaseReason) {
+		query["PlanReleaseReason"] = request.PlanReleaseReason
+	}
+
+	if !dara.IsNil(request.RealName) {
+		query["RealName"] = request.RealName
+	}
+
+	if !dara.IsNil(request.ReportType) {
+		query["ReportType"] = request.ReportType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCustomerList"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCustomerListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the customers associated with a partner.
+//
+// @param request - GetCustomerListRequest
+//
+// @return GetCustomerListResponse
+func (client *Client) GetCustomerList(request *GetCustomerListRequest) (_result *GetCustomerListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetCustomerListResponse{}
+	_body, _err := client.GetCustomerListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries partner customer acquisition orders.
 //
 // @param tmpReq - GetCustomerOrderListRequest
@@ -752,6 +1032,124 @@ func (client *Client) GetCustomerOrderList(request *GetCustomerOrderListRequest)
 
 // Summary:
 //
+// Queries a list of customer registration records by using paging.
+//
+// @param request - GetCustomerReportListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetCustomerReportListResponse
+func (client *Client) GetCustomerReportListWithOptions(request *GetCustomerReportListRequest, runtime *dara.RuntimeOptions) (_result *GetCustomerReportListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ApplyType) {
+		query["ApplyType"] = request.ApplyType
+	}
+
+	if !dara.IsNil(request.BusinessRelationType) {
+		query["BusinessRelationType"] = request.BusinessRelationType
+	}
+
+	if !dara.IsNil(request.CustomerAccount) {
+		query["CustomerAccount"] = request.CustomerAccount
+	}
+
+	if !dara.IsNil(request.CustomerPk) {
+		query["CustomerPk"] = request.CustomerPk
+	}
+
+	if !dara.IsNil(request.PageNum) {
+		query["PageNum"] = request.PageNum
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.ReportInvalidTimeEnd) {
+		query["ReportInvalidTimeEnd"] = request.ReportInvalidTimeEnd
+	}
+
+	if !dara.IsNil(request.ReportInvalidTimeStart) {
+		query["ReportInvalidTimeStart"] = request.ReportInvalidTimeStart
+	}
+
+	if !dara.IsNil(request.ReportName) {
+		query["ReportName"] = request.ReportName
+	}
+
+	if !dara.IsNil(request.ReportStatus) {
+		query["ReportStatus"] = request.ReportStatus
+	}
+
+	if !dara.IsNil(request.ReportTimeEnd) {
+		query["ReportTimeEnd"] = request.ReportTimeEnd
+	}
+
+	if !dara.IsNil(request.ReportTimeStart) {
+		query["ReportTimeStart"] = request.ReportTimeStart
+	}
+
+	if !dara.IsNil(request.SceneType) {
+		query["SceneType"] = request.SceneType
+	}
+
+	if !dara.IsNil(request.SubmittedByAccount) {
+		query["SubmittedByAccount"] = request.SubmittedByAccount
+	}
+
+	if !dara.IsNil(request.SubmittedByName) {
+		query["SubmittedByName"] = request.SubmittedByName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetCustomerReportList"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetCustomerReportListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries a list of customer registration records by using paging.
+//
+// @param request - GetCustomerReportListRequest
+//
+// @return GetCustomerReportListResponse
+func (client *Client) GetCustomerReportList(request *GetCustomerReportListRequest) (_result *GetCustomerReportListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetCustomerReportListResponse{}
+	_body, _err := client.GetCustomerReportListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Downloads the commission details of international partners.
 //
 // Description:
@@ -841,6 +1239,132 @@ func (client *Client) GetIntlCommissionDetailFileList(request *GetIntlCommission
 	runtime := &dara.RuntimeOptions{}
 	_result = &GetIntlCommissionDetailFileListResponse{}
 	_body, _err := client.GetIntlCommissionDetailFileListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the list of released customers for a partner.
+//
+// @param request - GetReleasedCustomerListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetReleasedCustomerListResponse
+func (client *Client) GetReleasedCustomerListWithOptions(request *GetReleasedCustomerListRequest, runtime *dara.RuntimeOptions) (_result *GetReleasedCustomerListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ActualReleaseDateEnd) {
+		query["ActualReleaseDateEnd"] = request.ActualReleaseDateEnd
+	}
+
+	if !dara.IsNil(request.ActualReleaseDateStart) {
+		query["ActualReleaseDateStart"] = request.ActualReleaseDateStart
+	}
+
+	if !dara.IsNil(request.ActualReleaseReason) {
+		query["ActualReleaseReason"] = request.ActualReleaseReason
+	}
+
+	if !dara.IsNil(request.BusinessRelationType) {
+		query["BusinessRelationType"] = request.BusinessRelationType
+	}
+
+	if !dara.IsNil(request.CashBalanceMax) {
+		query["CashBalanceMax"] = request.CashBalanceMax
+	}
+
+	if !dara.IsNil(request.CashBalanceMin) {
+		query["CashBalanceMin"] = request.CashBalanceMin
+	}
+
+	if !dara.IsNil(request.CustomerAccount) {
+		query["CustomerAccount"] = request.CustomerAccount
+	}
+
+	if !dara.IsNil(request.CustomerClassification) {
+		query["CustomerClassification"] = request.CustomerClassification
+	}
+
+	if !dara.IsNil(request.CustomerPk) {
+		query["CustomerPk"] = request.CustomerPk
+	}
+
+	if !dara.IsNil(request.CustomerRebateType) {
+		query["CustomerRebateType"] = request.CustomerRebateType
+	}
+
+	if !dara.IsNil(request.PageNum) {
+		query["PageNum"] = request.PageNum
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.PaymentNotificationStatus) {
+		query["PaymentNotificationStatus"] = request.PaymentNotificationStatus
+	}
+
+	if !dara.IsNil(request.PendingInvoiceAmountMax) {
+		query["PendingInvoiceAmountMax"] = request.PendingInvoiceAmountMax
+	}
+
+	if !dara.IsNil(request.PendingInvoiceAmountMin) {
+		query["PendingInvoiceAmountMin"] = request.PendingInvoiceAmountMin
+	}
+
+	if !dara.IsNil(request.RealName) {
+		query["RealName"] = request.RealName
+	}
+
+	if !dara.IsNil(request.ReportType) {
+		query["ReportType"] = request.ReportType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetReleasedCustomerList"),
+		Version:     dara.String("2025-02-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetReleasedCustomerListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Performs a paging query to retrieve the list of released customers for a partner.
+//
+// @param request - GetReleasedCustomerListRequest
+//
+// @return GetReleasedCustomerListResponse
+func (client *Client) GetReleasedCustomerList(request *GetReleasedCustomerListRequest) (_result *GetReleasedCustomerListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &GetReleasedCustomerListResponse{}
+	_body, _err := client.GetReleasedCustomerListWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
