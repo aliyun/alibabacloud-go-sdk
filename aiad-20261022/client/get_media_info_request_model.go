@@ -14,9 +14,13 @@ type iGetMediaInfoRequest interface {
 }
 
 type GetMediaInfoRequest struct {
-	// 媒资业务 ID。
+	// The business ID of the media asset.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// d493ec9b612371f1b3e6bb9d5492a201
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
 }
 

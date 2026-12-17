@@ -30,27 +30,59 @@ type iConfirmUploadResponseBody interface {
 }
 
 type ConfirmUploadResponseBody struct {
-	// 本次上传目标 Bucket；调用方使用签发结果，不自行指定。
+	// The destination bucket for the current upload.
+	//
+	// example:
+	//
+	// creative-assets-7c82a9
 	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
-	// 本次上传目标 OSS Endpoint。
+	// The destination OSS endpoint for the current upload.
+	//
+	// example:
+	//
+	// https://oss-cn-shanghai.aliyuncs.com
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// 文件大小，字节。
+	// The file size, in bytes.
+	//
+	// example:
+	//
+	// 245760
 	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// 媒资业务 ID。
+	// The media asset business ID.
+	//
+	// example:
+	//
+	// d493ec9b612371f1b3e6bb9d5492a201
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// 本次上传目标对象键。
+	// The destination object key for the current upload.
+	//
+	// example:
+	//
+	// assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png
 	ObjectKey *string `json:"ObjectKey,omitempty" xml:"ObjectKey,omitempty"`
-	// 本次请求标识。
+	// The ID of the request.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 1F48455F-482B-5E6A-94DD-C633F3BB6629
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// 状态；不同模块的枚举见状态说明。
+	// The current status.
+	//
+	// example:
+	//
+	// REGISTERED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。
+	// Indicates whether the request is successful. A value of `true` indicates that the request is successful.
 	//
 	// This parameter is required.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// 上传记录业务句柄；值是服务端返回的字符串，不是自增主键。
+	// The upload record ID, which can be used to confirm the upload or reference the file.
+	//
+	// example:
+	//
+	// upl_5811457b1f3949239c7183159b67a2ec
 	UploadRecordId *string `json:"UploadRecordId,omitempty" xml:"UploadRecordId,omitempty"`
 }
 

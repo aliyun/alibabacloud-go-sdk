@@ -18,13 +18,17 @@ type iGetMediaInfoResponseBody interface {
 }
 
 type GetMediaInfoResponseBody struct {
-	// 媒资详情。
+	// The details of the media asset.
 	MediaInfo *GetMediaInfoResponseBodyMediaInfo `json:"MediaInfo,omitempty" xml:"MediaInfo,omitempty" type:"Struct"`
-	// 本次请求标识。
+	// The ID of the request.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// A799AB26-A957-53AB-8ECE-3EE8365A9759
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// POP 成功响应固定为 true；由 PopResponseAdvice 在 DTO 外补充。
+	// Indicates whether the request is successful. The value is `true` if the request is successful.
 	//
 	// This parameter is required.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
@@ -75,35 +79,91 @@ func (s *GetMediaInfoResponseBody) Validate() error {
 }
 
 type GetMediaInfoResponseBodyMediaInfo struct {
-	// 封面临时访问地址。
+	// The temporary access URL of the cover image.
+	//
+	// example:
+	//
+	// https://cdn.example.com/previews/d493ec9b612371f1b3e6bb9d5492a201/cover.jpg
 	CoverUrl *string `json:"CoverUrl,omitempty" xml:"CoverUrl,omitempty"`
-	// 创建时间，Unix 毫秒时间戳。 单位毫秒（宽高不在此列）。
+	// The creation time. The value is a UNIX timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1894003200000
 	CreationTime *int64 `json:"CreationTime,omitempty" xml:"CreationTime,omitempty"`
-	// 媒体或灵感时长，毫秒。 单位毫秒（宽高不在此列）。
+	// The duration of the media or inspiration, in milliseconds.
+	//
+	// example:
+	//
+	// 5000
 	DurationMs *int64 `json:"DurationMs,omitempty" xml:"DurationMs,omitempty"`
-	// 可见动态元数据；默认仅允许的产品字段，不是任意内部元数据。
+	// The additional attributes of the media asset.
+	//
+	// example:
+	//
+	// {}
 	DynamicMetadata map[string]*string `json:"DynamicMetadata,omitempty" xml:"DynamicMetadata,omitempty"`
-	// 文件名；媒资查询结果中为可下载名称。
+	// The file name. In the media asset query result, this is the downloadable name.
+	//
+	// example:
+	//
+	// travel-cup.png
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// 文件大小，字节。
+	// The size of the file, in bytes.
+	//
+	// example:
+	//
+	// 245760
 	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// 文件临时访问地址；不要视为永久 URL，失效后重新查询。
+	// The temporary access URL of the file. Do not treat this as a permanent URL. Query it again after it expires.
+	//
+	// example:
+	//
+	// https://cdn.example.com/assets/2030/01/07/08/image/d493ec9b612371f1b3e6bb9d5492a201.png
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// 像素高度；尚未探测完成时可能为空。
+	// The height in pixels. This value may be empty if media probing is not completed.
+	//
+	// example:
+	//
+	// 1024
 	Height *int64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// 媒资业务 ID。
+	// The business ID of the media asset.
+	//
+	// example:
+	//
+	// d493ec9b612371f1b3e6bb9d5492a201
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// 媒体类型；模型配置使用 image/video，媒资返回值以实际上游为准。
+	// The media type, such as `image` or `video`.
+	//
+	// example:
+	//
+	// image
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// 来源类型；取值按对应模块定义。
+	// The source type. Valid values are defined by the corresponding module.
+	//
+	// example:
+	//
+	// LocalUpload
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// 状态；不同模块的枚举见状态说明。
+	// The current status.
+	//
+	// example:
+	//
+	// Normal
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// 展示标题；媒资改名时不带扩展名。
+	// The display title. The file name extension is not included when the media asset is renamed.
+	//
+	// example:
+	//
+	// New travel mug product display
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// 独立水印处理信息。POP 保留外层原始媒资并附带本对象；水印功能关闭或没有映射记录时省略。本对象的成功或失败不改变原任务计费结算。
+	// The watermark processing status and available watermark version information. This is provided when watermark information is available. The outer `MediaId` identifies the original media asset.
 	Watermark *GetMediaInfoResponseBodyMediaInfoWatermark `json:"Watermark,omitempty" xml:"Watermark,omitempty" type:"Struct"`
-	// 像素宽度；尚未探测完成时可能为空。
+	// The width in pixels. This value may be empty if media probing is not completed.
+	//
+	// example:
+	//
+	// 1024
 	Width *int64 `json:"Width,omitempty" xml:"Width,omitempty"`
 }
 
@@ -260,33 +320,89 @@ func (s *GetMediaInfoResponseBodyMediaInfo) Validate() error {
 }
 
 type GetMediaInfoResponseBodyMediaInfoWatermark struct {
-	// 水印媒资封面地址，可能省略。
+	// The cover URL of the watermarked media asset. This may be omitted.
+	//
+	// example:
+	//
+	// https://cdn.example.com/previews/fe3b2ee26aa271f1b3b1861cdce01201/cover.jpg
 	CoverUrl *string `json:"CoverUrl,omitempty" xml:"CoverUrl,omitempty"`
-	// 水印失败的展示错误信息。
+	// The display error message for watermark failure.
+	//
+	// example:
+	//
+	// Resource not found
 	DisplayErrorMessage *string `json:"DisplayErrorMessage,omitempty" xml:"DisplayErrorMessage,omitempty"`
-	// 时长，毫秒。水印媒资可用且对应信息存在时返回。
+	// The duration, in milliseconds. This is returned when the watermarked media asset is available and the corresponding information exists.
+	//
+	// example:
+	//
+	// 5000
 	DurationMs *int64 `json:"DurationMs,omitempty" xml:"DurationMs,omitempty"`
-	// 水印失败的公共错误码，仅失败时返回。
+	// The common error code for watermark failure. This is returned only when the processing fails.
+	//
+	// example:
+	//
+	// ResourceNotFound
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// 水印失败的公共英文错误信息。
+	// The common English error message for watermark failure.
+	//
+	// example:
+	//
+	// The requested resource was not found
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// 水印媒资文件名。
+	// The file name of the watermarked media asset.
+	//
+	// example:
+	//
+	// travel-cup.png
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// 文件大小，字节。水印媒资可用且对应信息存在时返回。
+	// The size of the file, in bytes. This is returned when the watermarked media asset is available and the corresponding information exists.
+	//
+	// example:
+	//
+	// 245760
 	FileSize *int64 `json:"FileSize,omitempty" xml:"FileSize,omitempty"`
-	// 水印文件临时访问地址，仅可用时返回，失效后重新查询。
+	// The temporary access URL of the watermarked file. This is returned only when the file is available. Query it again after it expires.
+	//
+	// example:
+	//
+	// https://cdn.example.com/assets/2030/01/07/08/image/fe3b2ee26aa271f1b3b1861cdce01201.png
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	// 像素高度。水印媒资可用且对应信息存在时返回。
+	// The height in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.
+	//
+	// example:
+	//
+	// 1024
 	Height *int64 `json:"Height,omitempty" xml:"Height,omitempty"`
-	// 水印媒资 ID；仅水印任务成功且原始/水印媒资均可用时返回。
+	// The ID of the watermarked media asset. This is returned only when the watermark task is successful and both the original and watermarked media assets are available.
+	//
+	// example:
+	//
+	// fe3b2ee26aa271f1b3b1861cdce01201
 	MediaId *string `json:"MediaId,omitempty" xml:"MediaId,omitempty"`
-	// 水印媒资类型，使用媒资服务的返回值。
+	// The media type of the watermarked version.
+	//
+	// example:
+	//
+	// image
 	MediaType *string `json:"MediaType,omitempty" xml:"MediaType,omitempty"`
-	// 水印交付状态：PROCESSING 处理中、SUCCESS 可用、FAILED 失败；与外层原始媒资状态独立。
+	// The watermark processing status. PROCESSING indicates that the watermark is being processed. SUCCESS indicates that the watermark is ready. FAILED indicates that the processing failed.
+	//
+	// example:
+	//
+	// SUCCESS
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// 水印媒资展示标题。
+	// The display title of the watermarked media asset.
+	//
+	// example:
+	//
+	// New travel mug product display
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// 像素宽度。水印媒资可用且对应信息存在时返回。
+	// The width in pixels. This is returned when the watermarked media asset is available and the corresponding information exists.
+	//
+	// example:
+	//
+	// 1024
 	Width *int64 `json:"Width,omitempty" xml:"Width,omitempty"`
 }
 

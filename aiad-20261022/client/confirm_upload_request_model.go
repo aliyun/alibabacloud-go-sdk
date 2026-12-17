@@ -14,9 +14,13 @@ type iConfirmUploadRequest interface {
 }
 
 type ConfirmUploadRequest struct {
-	// 上传记录业务句柄；值是服务端返回的字符串，不是自增主键。
+	// The upload record ID, which can be used to confirm the upload or reference the file.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// upl_5811457b1f3949239c7183159b67a2ec
 	UploadRecordId *string `json:"UploadRecordId,omitempty" xml:"UploadRecordId,omitempty"`
 }
 
