@@ -30,35 +30,36 @@ type iDescribeChangeLogsRequest interface {
 }
 
 type DescribeChangeLogsRequest struct {
-	// The end time. This value is a UNIX timestamp.
+	// The end time (UNIX timestamp).
 	//
 	// example:
 	//
 	// 2516779348000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The type of log to obtain. Valid values:
+	// The log type to retrieve. Valid values:
 	//
-	// - **PV_ZONE**: operation logs of built-in authoritative zones.
+	// - **PV_ZONE**: Operation logs for built-in authoritative zones.
 	//
-	// - **PV_RECORD**: operation logs of DNS records.
+	// - **PV_RECORD**: Operation logs for DNS records.
 	//
-	// - **RESOLVER_RULE**: operation logs of forwarding rules.
+	// - **RESOLVER_RULE**: Operation logs for forwarding rules.
 	//
-	// - **CUSTOM_LINE**: operation logs of custom lines.
+	// - **CUSTOM_LINE**: Operation logs for custom lines.
 	//
-	// - **RESOLVER_ENDPOINT**: operation logs of outbound endpoints.
+	// - **RESOLVER_ENDPOINT**: Operation logs for outbound endpoints.
 	//
-	// - **INBOUND_ENDPOINT**: operation logs of inbound endpoints.
+	// - **INBOUND_ENDPOINT**: Operation logs for inbound endpoints.
 	//
-	// - **CACHE_RESERVE_DOMAIN**: operation logs of domains for which cache is retained.
+	// - **CACHE_RESERVE_DOMAIN**: Operation logs for cache-reserved domain names.
 	//
-	// > If you specify another value, this parameter is ignored and logs of all types are returned.
+	//
+	// > Other values are ignored, and logs of all types are retrieved.
 	//
 	// example:
 	//
 	// PV_ZONE
 	EntityType *string `json:"EntityType,omitempty" xml:"EntityType,omitempty"`
-	// The keyword, such as a behavior or content. Fuzzy search is supported. The keyword is not case-sensitive.
+	// The keyword, such as an action or content. Fuzzy match is supported and is case-insensitive.
 	//
 	// example:
 	//
@@ -70,25 +71,25 @@ type DescribeChangeLogsRequest struct {
 	//
 	// - en: English.
 	//
-	// Default value: en
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.
+	// The page number for a paged query. The starting value is 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: 100. Default value: 20.
+	// The number of entries per page for a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start time. This value is a UNIX timestamp.
+	// The start time (UNIX timestamp).
 	//
 	// example:
 	//
@@ -100,11 +101,11 @@ type DescribeChangeLogsRequest struct {
 	//
 	// 192.0.XX.XX
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// The ID of the zone.
+	// The zone ID.
 	//
-	// - If you specify this parameter, the operation returns the change logs of DNS records for the specified zone.<br>
+	// - If ZoneId is not empty, the change logs of DNS records for the specified zone are retrieved.<br>
 	//
-	// - If you leave this parameter empty, the operation returns the change logs of all zones and DNS records that belong to the current account.
+	// - If ZoneId is empty, the operation logs for all zones and the change logs of DNS records for all zones under the current account are retrieved.
 	//
 	// example:
 	//

@@ -24,27 +24,27 @@ type iDescribePvtzStatisticsZoneOverviewRequest interface {
 }
 
 type DescribePvtzStatisticsZoneOverviewRequest struct {
-	// The language of the response. Valid values:
+	// The supported language. Valid values:
 	//
-	// - `zh-CN`: Chinese
+	// - zh-CN: Chinese
 	//
-	// - `en-US`: English
+	// - en-US: English
 	//
-	// Default value: `en-US`.
+	// Default value: en-US.
 	//
-	// > This parameter takes precedence over the `Lang` parameter.
+	// >This parameter takes precedence over Lang.
 	//
 	// example:
 	//
 	// zh-CN
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// A client token to ensure request idempotence. Your client must generate a unique token for each request. The token can contain only ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.
 	//
 	// example:
 	//
 	// 234534535432323...
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The statistical module.
+	// The statistics module.
 	//
 	// example:
 	//
@@ -57,8 +57,10 @@ type DescribePvtzStatisticsZoneOverviewRequest struct {
 	// example:
 	//
 	// DAY
+	//
+	// The statistical period (DAY, WEEK, MONTH)
 	OverviewPeriod *string `json:"OverviewPeriod,omitempty" xml:"OverviewPeriod,omitempty"`
-	// The region ID.
+	// The service region.
 	//
 	// example:
 	//
@@ -148,23 +150,23 @@ type DescribePvtzStatisticsZoneOverviewRequestNetworkParams struct {
 	//
 	// cn-hongkong
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the VPC.
+	// VPC ID。
 	//
 	// example:
 	//
 	// vpc-uf68l2l04nqoyg7ie1kaw
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the Alibaba Cloud account to which the VPC belongs.
+	// The VPC owner.
 	//
 	// example:
 	//
 	// 5209821778041881
 	VpcOwner *string `json:"VpcOwner,omitempty" xml:"VpcOwner,omitempty"`
-	// The type of the VPC. Valid values:
+	// The VPC type. Valid values:
 	//
-	// - `STANDARD`: standard VPC
+	// - STANDARD: standard VPC.
 	//
-	// - `EDS`: Elastic Desktop Service (EDS) VPC
+	// - EDS: Wuying Workspace VPC.
 	//
 	// example:
 	//

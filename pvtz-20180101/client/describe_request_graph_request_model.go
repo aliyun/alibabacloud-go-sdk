@@ -28,7 +28,7 @@ type iDescribeRequestGraphRequest interface {
 }
 
 type DescribeRequestGraphRequest struct {
-	// The data ID. This parameter is used with BizType.
+	// The data ID. This parameter is used together with BizType:
 	//
 	// - If BizType is set to AUTH_ZONE, set this parameter to the zone ID.
 	//
@@ -40,15 +40,15 @@ type DescribeRequestGraphRequest struct {
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
 	// The business type. Valid values:
 	//
-	// - AUTH_ZONE: An authoritative zone.
+	// - AUTH_ZONE: Authoritative zone.
 	//
-	// - RESOLVER_RULE: A forwarding rule.
+	// - RESOLVER_RULE: Forwarding rule.
 	//
 	// example:
 	//
 	// AUTH_ZONE
 	BizType *string `json:"BizType,omitempty" xml:"BizType,omitempty"`
-	// The end of the time range to query. This is a UNIX timestamp.
+	// The end time (timestamp).
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type DescribeRequestGraphRequest struct {
 	//
 	// 1721723624000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The language of the response. Valid values:
+	// The language of the returned values. Valid values:
 	//
 	// - zh: Chinese.
 	//
@@ -68,7 +68,7 @@ type DescribeRequestGraphRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The start of the time range to query. This is a UNIX timestamp.
+	// The start time (timestamp).
 	//
 	// This parameter is required.
 	//
@@ -76,13 +76,13 @@ type DescribeRequestGraphRequest struct {
 	//
 	// 1721036404000
 	StartTimestamp *int64 `json:"StartTimestamp,omitempty" xml:"StartTimestamp,omitempty"`
-	// The user\\"s IP address.
+	// The IP address of the user.
 	//
 	// example:
 	//
 	// 192.168.XX.XX
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// The ID of the Virtual Private Cloud (VPC).
+	// The VPC ID.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type DescribeRequestGraphRequest struct {
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
 	// The zone ID.
 	//
-	// > To query the number of requests for a zone, specify either ZoneId or both BizType and BizId.
+	// >When querying the request volume data for a zone, you can specify either ZoneId or the combination of BizType and BizId.
 	//
 	// example:
 	//

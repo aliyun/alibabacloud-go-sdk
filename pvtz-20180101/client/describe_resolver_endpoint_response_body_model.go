@@ -40,13 +40,13 @@ type iDescribeResolverEndpointResponseBody interface {
 }
 
 type DescribeResolverEndpointResponseBody struct {
-	// The time when the endpoint was created.
+	// The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2020-07-13 10:45:56
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the endpoint was created. This is a UNIX timestamp.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type DescribeResolverEndpointResponseBody struct {
 	//
 	// hra0**
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// A list of IP address configurations for the outbound traffic source.
+	// The list of source IP configurations for outbound traffic.
 	IpConfigs []*DescribeResolverEndpointResponseBodyIpConfigs `json:"IpConfigs,omitempty" xml:"IpConfigs,omitempty" type:"Repeated"`
 	// The name of the endpoint.
 	//
@@ -66,13 +66,13 @@ type DescribeResolverEndpointResponseBody struct {
 	//
 	// Endpoint-test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 45020ED9-6319-4CA7-9475-6E8D6446E84F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The ID of the security group. The rules in the security group are applied to the outbound VPC.
+	// The ID of the security group whose rules are applied to the outbound VPC.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type DescribeResolverEndpointResponseBody struct {
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	// The status of the endpoint. Valid values:
 	//
-	// - SUCCESS: The endpoint works as expected.
+	// - SUCCESS: The endpoint is working properly.
 	//
 	// - INIT: The endpoint is being created.
 	//
@@ -90,19 +90,19 @@ type DescribeResolverEndpointResponseBody struct {
 	//
 	// - CHANGE_FAILED: The endpoint failed to be modified.
 	//
-	// - EXCEPTION: An exception occurred on the endpoint.
+	// - EXCEPTION: The endpoint is working abnormally.
 	//
 	// example:
 	//
 	// SUCCESS
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the endpoint was last updated.
+	// The update time. The time is in the yyyy-MM-dd HH:mm:ss format.
 	//
 	// example:
 	//
 	// 2020-07-13 10:48:39
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The time when the endpoint was last updated. This is a UNIX timestamp.
+	// The update timestamp.
 	//
 	// example:
 	//
@@ -282,25 +282,25 @@ func (s *DescribeResolverEndpointResponseBody) Validate() error {
 }
 
 type DescribeResolverEndpointResponseBodyIpConfigs struct {
-	// The ID of the zone where the vSwitch is located.
+	// The ID of the zone to which the vSwitch belongs.
 	//
 	// example:
 	//
 	// cn-hangzhou-a
 	AzId *string `json:"AzId,omitempty" xml:"AzId,omitempty"`
-	// The IPv4 CIDR block of the vSwitch.
+	// The subnet mask, which is the IPv4 CIDR block of the vSwitch.
 	//
 	// example:
 	//
 	// 172.16.XX.XX/24
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// An IP address within the specified CIDR block. If you leave this parameter empty, the system automatically assigns an IP address.
+	// The IP address within the range specified by the subnet mask. If this parameter is left empty, the system automatically assigns an IP address.
 	//
 	// example:
 	//
 	// 172.16.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//

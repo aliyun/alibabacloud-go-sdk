@@ -18,17 +18,17 @@ type iCheckZoneNameResponseBody interface {
 }
 
 type CheckZoneNameResponseBody struct {
-	// The result of the check. Valid values:
+	// The check result. Valid values:
 	//
-	// - **true**: The zone name can be added.
+	// - **true**: The zone can be added.
 	//
-	// - **false**: The zone name cannot be added.
+	// - **false**: The zone cannot be added.
 	//
 	// example:
 	//
 	// true
 	Check *bool `json:"Check,omitempty" xml:"Check,omitempty"`
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

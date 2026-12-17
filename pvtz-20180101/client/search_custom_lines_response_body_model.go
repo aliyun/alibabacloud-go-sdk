@@ -25,13 +25,13 @@ type iSearchCustomLinesResponseBody interface {
 
 type SearchCustomLinesResponseBody struct {
 	CustomLines *SearchCustomLinesResponseBodyCustomLines `json:"CustomLines,omitempty" xml:"CustomLines,omitempty" type:"Struct"`
-	// The page number. The default value is 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for a paged query. The maximum value is **100**. The default value is **10**.
+	// The settings for the number of entries to return on each page during paging in a paged query. Maximum value: **100**. Default value: **10**.
 	//
 	// example:
 	//

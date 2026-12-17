@@ -44,25 +44,25 @@ type iDescribeZoneRecordResponseBody interface {
 }
 
 type DescribeZoneRecordResponseBody struct {
-	// The time when the record was created.
+	// The creation time in UTC. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// example:
 	//
 	// 2018-01-23T03:15Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The timestamp that indicates when the record was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
 	// 1516775741000
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The DNS resolution line.
+	// The DNS line.
 	//
 	// example:
 	//
 	// default
 	Line *string `json:"Line,omitempty" xml:"Line,omitempty"`
-	// The priority of the mail exchange (MX) record.
+	// The priority of the MX record.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DescribeZoneRecordResponseBody struct {
 	//
 	// 5808
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type DescribeZoneRecordResponseBody struct {
 	//
 	// 0B7AD377-7E86-44A8-B9A8-53E8666E72FE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The host record.
+	// The hostname record.
 	//
 	// example:
 	//
@@ -94,15 +94,15 @@ type DescribeZoneRecordResponseBody struct {
 	Rr *string `json:"Rr,omitempty" xml:"Rr,omitempty"`
 	// The status of the DNS record. Valid values:
 	//
-	// - **ENABLE**: The DNS record is enabled.
+	// - **ENABLE**: Enabled.
 	//
-	// - **DISABLE**: The DNS record is paused.
+	// - **DISABLE**: Disabled.
 	//
 	// example:
 	//
 	// ENABLE
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time to live (TTL).
+	// The time-to-live (TTL).
 	//
 	// example:
 	//
@@ -114,13 +114,13 @@ type DescribeZoneRecordResponseBody struct {
 	//
 	// A
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The time when the record was last updated.
+	// The update time in UTC. Format: yyyy-MM-ddTHH:mmZ.
 	//
 	// example:
 	//
 	// 2018-01-24T06:35Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The timestamp that indicates when the record was last updated.
+	// The update timestamp.
 	//
 	// example:
 	//

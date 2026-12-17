@@ -18,17 +18,17 @@ type iDescribeZoneInfoRequest interface {
 type DescribeZoneInfoRequest struct {
 	// The language of the response. Valid values:
 	//
-	// - **zh**: Chinese.
+	// 	- **zh**: Chinese.
 	//
-	// - **en**: English.
+	// 	- **en**: English.
 	//
-	// Default: **en**
+	// Default value: **en**.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The unique ID of the zone.
+	// The ID of the zone.
 	//
 	// This parameter is required.
 	//

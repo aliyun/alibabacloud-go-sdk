@@ -22,7 +22,7 @@ type iBindZoneVpcRequest interface {
 }
 
 type BindZoneVpcRequest struct {
-	// A client-generated token that is used to ensure the idempotence of the request. You can use the client to generate a unique token for the request. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// Ensures the idempotence of the request. Generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
@@ -30,27 +30,27 @@ type BindZoneVpcRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// The language of the response. Valid values:
 	//
-	// - `zh`: Chinese.
+	// - zh: Chinese.
 	//
-	// - `en`: English.
+	// - en: English.
 	//
-	// Default value: `en`.
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The IP address of the client.
+	// The user IP address.
 	//
 	// example:
 	//
 	// 127.0.XX.XX
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// The VPCs.
+	// The list of VPCs.
 	//
-	// > If you leave this parameter empty, all VPCs bound to the zone are unbound.
+	// >If this parameter is left empty, all VPCs are dissociated.
 	Vpcs []*BindZoneVpcRequestVpcs `json:"Vpcs,omitempty" xml:"Vpcs,omitempty" type:"Repeated"`
-	// The unique ID of the zone.
+	// The ID of the zone.
 	//
 	// This parameter is required.
 	//
@@ -127,13 +127,13 @@ func (s *BindZoneVpcRequest) Validate() error {
 }
 
 type BindZoneVpcRequestVpcs struct {
-	// The ID of the region where the VPC is located.
+	// The region ID of the VPC.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the VPC.
+	// The ID of the VPC. If the zone is already associated with a VPC and this parameter is not specified, the zone is dissociated from the VPC.
 	//
 	// example:
 	//
@@ -141,9 +141,9 @@ type BindZoneVpcRequestVpcs struct {
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
 	// The type of the VPC. Valid values:
 	//
-	// - **STANDARD**: a standard VPC.
+	// - **STANDARD**: standard VPC.
 	//
-	// - **EDS**: an Elastic Desktop Service VPC.
+	// - **EDS**: EDS workspace VPC.
 	//
 	// example:
 	//

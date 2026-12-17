@@ -16,13 +16,13 @@ type iUpdateRecordRemarkResponseBody interface {
 }
 
 type UpdateRecordRemarkResponseBody struct {
-	// The ID of the DNS record.
+	// The DNS record ID.
 	//
 	// example:
 	//
 	// 202991****
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

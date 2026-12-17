@@ -28,7 +28,7 @@ type AddCustomLineResponseBody struct {
 	//
 	// example:
 	//
-	// Custom Route-test
+	// CustomLine-test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The request ID.
 	//

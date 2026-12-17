@@ -20,13 +20,13 @@ type iDescribePvtzStatisticsGlobalOverviewRequest interface {
 type DescribePvtzStatisticsGlobalOverviewRequest struct {
 	// The network parameters.
 	NetworkParams []*DescribePvtzStatisticsGlobalOverviewRequestNetworkParams `json:"NetworkParams,omitempty" xml:"NetworkParams,omitempty" type:"Repeated"`
-	// The statistical period. Valid values: `DAY`, `WEEK`, and `MONTH`.
+	// The statistical period.
 	//
 	// example:
 	//
 	// DAY, WEEK, MONTH
 	OverviewPeriod *string `json:"OverviewPeriod,omitempty" xml:"OverviewPeriod,omitempty"`
-	// The region.
+	// The service region.
 	//
 	// example:
 	//
@@ -89,23 +89,25 @@ type DescribePvtzStatisticsGlobalOverviewRequestNetworkParams struct {
 	//
 	// cn-hongkong
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The VPC ID.
+	// VPC ID。
 	//
 	// example:
 	//
 	// vpc-bp1y5y4wk5810n50cx765
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the Alibaba Cloud account to which the VPC belongs.
+	// The VPC owner.
 	//
 	// example:
 	//
 	// 5924158341670144
 	VpcOwner *string `json:"VpcOwner,omitempty" xml:"VpcOwner,omitempty"`
-	// The type of the VPC. Valid values:
+	// The VPC type.
 	//
-	// - **STANDARD**: standard VPC
+	// Valid values:
 	//
-	// - **EDS**: Elastic Desktop Service (EDS) VPC
+	// - **STANDARD**: standard VPC.
+	//
+	// - **EDS**: Elastic Desktop Service workspace VPC.
 	//
 	// example:
 	//

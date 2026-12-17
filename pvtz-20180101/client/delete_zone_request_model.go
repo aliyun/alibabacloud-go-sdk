@@ -20,7 +20,7 @@ type iDeleteZoneRequest interface {
 }
 
 type DeleteZoneRequest struct {
-	// A client token to ensure the idempotence of the request. Generate a unique value from your client for this parameter. The token must contain only ASCII characters and be no more than 64 characters in length.
+	// Ensures the idempotence of the request. You can generate a value from your client to ensure that the value is unique across different requests. The value can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -32,21 +32,21 @@ type DeleteZoneRequest struct {
 	//
 	// - en: English.
 	//
-	// Default: en.
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The IP address of the client.
+	// The IP address of the user.
 	//
 	// example:
 	//
 	// 127.0.XX.XX
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// The unique ID of the zone.
+	// The zone ID, which uniquely identifies the zone.
 	//
-	// > You must dissociate a built-in authoritative domain name from its scope before you delete it.
+	// > If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
 	//
 	// This parameter is required.
 	//

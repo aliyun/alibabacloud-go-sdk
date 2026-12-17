@@ -30,7 +30,7 @@ type BindResolverRuleVpcRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The forwarding rule ID.
+	// The ID of the forwarding rule.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type BindResolverRuleVpcRequest struct {
 	//
 	// hr****
 	RuleId *string `json:"RuleId,omitempty" xml:"RuleId,omitempty"`
-	// The VPCs to associate.
+	// The list of VPCs to associate.
 	Vpc []*BindResolverRuleVpcRequestVpc `json:"Vpc,omitempty" xml:"Vpc,omitempty" type:"Repeated"`
 }
 

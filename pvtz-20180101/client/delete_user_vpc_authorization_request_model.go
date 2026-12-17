@@ -18,11 +18,11 @@ type iDeleteUserVpcAuthorizationRequest interface {
 type DeleteUserVpcAuthorizationRequest struct {
 	// The authorization type. Valid values:
 	//
-	// - NORMAL: Standard authorization.
+	// - NORMAL: standard authorization.
 	//
-	// - CLOUD_PRODUCT: Cloud product authorization.
+	// - CLOUD_PRODUCT: cloud service authorization.
 	//
-	// Default value: NORMAL
+	// Default value: NORMAL.
 	//
 	// example:
 	//

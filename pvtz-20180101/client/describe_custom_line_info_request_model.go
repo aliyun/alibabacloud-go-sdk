@@ -16,7 +16,7 @@ type iDescribeCustomLineInfoRequest interface {
 }
 
 type DescribeCustomLineInfoRequest struct {
-	// The language of the response.
+	// The language.
 	//
 	// example:
 	//

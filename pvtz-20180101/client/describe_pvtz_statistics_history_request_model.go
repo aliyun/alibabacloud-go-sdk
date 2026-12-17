@@ -36,7 +36,7 @@ type DescribePvtzStatisticsHistoryRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The end of the query time range. This value is a UNIX timestamp in milliseconds.
+	// The end time (timestamp).
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DescribePvtzStatisticsHistoryRequest struct {
 	//
 	// example:
 	//
-	// AUTH
+	// Statistics module (AUTH\FORWARD)
 	Module *string `json:"Module,omitempty" xml:"Module,omitempty"`
 	// The network parameters.
 	NetworkParams []*DescribePvtzStatisticsHistoryRequestNetworkParams `json:"NetworkParams,omitempty" xml:"NetworkParams,omitempty" type:"Repeated"`
@@ -62,31 +62,31 @@ type DescribePvtzStatisticsHistoryRequest struct {
 	//
 	// cn-hangzhou
 	ServerRegion *string `json:"ServerRegion,omitempty" xml:"ServerRegion,omitempty"`
-	// The start of the query time range. This value is a UNIX timestamp in milliseconds.
+	// The start time (timestamp).
 	//
 	// example:
 	//
 	// 1516779348000
 	StartTimestamp *string `json:"StartTimestamp,omitempty" xml:"StartTimestamp,omitempty"`
-	// The type of statistics to collect.
+	// The collection statistics type.
 	//
 	// example:
 	//
-	// - PROTOCOL: DNS request statistics by UDP and TCP protocol (global domain statistics only).
+	// PROTOCOL: statistics on DNS requests by UDP and TCP protocols (only for global domain name statistics).
 	//
-	// - FORWARD: Forwarding resolution volume, including successful resolutions, failed resolutions, and total resolutions.
+	// FORWARD: forwarded resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
 	//
-	// - RECURSION: Recursive resolution volume, including successful resolutions, failed resolutions, and total resolutions.
+	// RECURSION: recursive resolution volume, including the number of successful resolutions, failed resolutions, and total resolutions.
 	//
-	// - QTYPE: Distribution of DNS request record types, such as A, AAAA, CNAME, and MX.
+	// QTYPE: distribution of DNS request record types, such as A, AAAA, CNAME, and MX.
 	//
-	// - RCODE: Negative DNS response statistics.
+	// RCODE: statistics on DNS negative responses.
 	//
-	// - SUCCESS_RATIO: Average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).
+	// SUCCESS_RATIO: average resolution success rate (resolution success rate = number of valid responses matching the requested record type (QTYPE) / total number of resolutions).
 	//
-	// - LATENCY: Average DNS resolution latency (ms), which is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query to when it generates and returns a response.
+	// LATENCY: average DNS resolution latency (ms), which refers to the average time taken by Alibaba Cloud DNS servers from receiving a DNS query request to generating and returning a resolution response.
 	//
-	// - REQUEST: DNS request volume statistics, showing QPS query trends.
+	// REQUEST: statistics on DNS request volume, showing the QPS query trend
 	StatisticalType *string `json:"StatisticalType,omitempty" xml:"StatisticalType,omitempty"`
 	// The zone name.
 	//
@@ -205,13 +205,13 @@ type DescribePvtzStatisticsHistoryRequestNetworkParams struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the VPC.
+	// The VPC ID. The unique identifier of the VPC.
 	//
 	// example:
 	//
 	// vpc-bp1hneq5pcy2gv87op0uf
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the VPC owner.
+	// The VPC owner.
 	//
 	// example:
 	//
@@ -219,9 +219,9 @@ type DescribePvtzStatisticsHistoryRequestNetworkParams struct {
 	VpcOwner *string `json:"VpcOwner,omitempty" xml:"VpcOwner,omitempty"`
 	// The VPC type. Valid values:
 	//
-	// - `STANDARD`: Standard VPC.
+	// - STANDARD: standard VPC.
 	//
-	// - `EDS`: Elastic Desktop Service VPC.
+	// - EDS: EDS workspace VPC.
 	//
 	// example:
 	//

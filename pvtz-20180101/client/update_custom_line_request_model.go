@@ -22,12 +22,17 @@ type iUpdateCustomLineRequest interface {
 }
 
 type UpdateCustomLineRequest struct {
+	// The network category. Valid values: INTERNET (public network) and INTRANET (internal network).
+	//
+	// example:
+	//
+	// INTRANET
 	DnsCategory *string `json:"DnsCategory,omitempty" xml:"DnsCategory,omitempty"`
-	// An array of IPv4 address ranges for the custom line. Specify each range in the `StartIP-EndIP` format.
+	// The list of IPv4 CIDR blocks.
 	//
 	// This parameter is required.
 	Ipv4s []*string `json:"Ipv4s,omitempty" xml:"Ipv4s,omitempty" type:"Repeated"`
-	// The language of the response. Valid values: `en` and `zh`. Default value: `en`.
+	// The language.
 	//
 	// example:
 	//

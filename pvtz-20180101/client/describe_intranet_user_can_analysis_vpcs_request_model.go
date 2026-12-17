@@ -26,43 +26,43 @@ type iDescribeIntranetUserCanAnalysisVpcsRequest interface {
 }
 
 type DescribeIntranetUserCanAnalysisVpcsRequest struct {
-	// The network type.
+	// The query type.
 	//
 	// example:
 	//
 	// CLOUD
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The page number.
+	// The current page number of the returned data.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The level in the query hierarchy. For example, you can query for VPCs that belong to a specific cloud account.
+	// The query level, such as a specific VPC under an account.
 	//
 	// example:
 	//
 	// 1
 	QueryTreeLevel *int32 `json:"QueryTreeLevel,omitempty" xml:"QueryTreeLevel,omitempty"`
-	// The region ID.
+	// The region ID, returned when the query level is region.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The owner of the VPC.
+	// The VPC owner.
 	//
 	// example:
 	//
 	// 1204673843521685
 	VpcOwner *int64 `json:"VpcOwner,omitempty" xml:"VpcOwner,omitempty"`
-	// The VPC type.
+	// The VPC type, returned when the query level is VPC type.
 	//
 	// example:
 	//

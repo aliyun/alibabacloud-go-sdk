@@ -32,13 +32,13 @@ type iSearchCustomLinesRequest interface {
 }
 
 type SearchCustomLinesRequest struct {
-	// The end of the creation time range. This value is a UNIX timestamp.
+	// The end of the creation time range. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1672136518234
 	CreateTimestampEnd *int64 `json:"CreateTimestampEnd,omitempty" xml:"CreateTimestampEnd,omitempty"`
-	// The start of the creation time range. This value is a UNIX timestamp.
+	// The start of the creation time range. The value is a UNIX timestamp.
 	//
 	// example:
 	//
@@ -58,31 +58,31 @@ type SearchCustomLinesRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the custom ACL.
+	// The name of the custom line.
 	//
 	// example:
 	//
 	// Test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The page number. The value starts from **1**. The default value is **1**.
+	// The current page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for a paged query. The maximum value is **100**. The default value is **10**.
+	// The settings for the number of entries to return on each page during paging in a paged query. Maximum value: **100**. Default value: **10**.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The end of the update time range. This value is a UNIX timestamp.
+	// The end of the update time range. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1672136518000
 	UpdateTimestampEnd *int64 `json:"UpdateTimestampEnd,omitempty" xml:"UpdateTimestampEnd,omitempty"`
-	// The start of the update time range. This value is a UNIX timestamp.
+	// The start of the update time range. The value is a UNIX timestamp.
 	//
 	// example:
 	//

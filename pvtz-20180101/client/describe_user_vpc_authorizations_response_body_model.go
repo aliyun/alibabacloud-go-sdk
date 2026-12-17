@@ -24,7 +24,7 @@ type iDescribeUserVpcAuthorizationsResponseBody interface {
 }
 
 type DescribeUserVpcAuthorizationsResponseBody struct {
-	// The page number of the returned data.
+	// The current page number.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type DescribeUserVpcAuthorizationsResponseBody struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeUserVpcAuthorizationsResponseBody struct {
 	//
 	// 5
 	TotalPages *int32 `json:"TotalPages,omitempty" xml:"TotalPages,omitempty"`
-	// The information about the Alibaba Cloud accounts that own the authorized resources.
+	// The information about the Alibaba Cloud accounts to which the authorized resources belong.
 	Users []*DescribeUserVpcAuthorizationsResponseBodyUsers `json:"Users,omitempty" xml:"Users,omitempty" type:"Repeated"`
 }
 
@@ -136,33 +136,33 @@ func (s *DescribeUserVpcAuthorizationsResponseBody) Validate() error {
 type DescribeUserVpcAuthorizationsResponseBodyUsers struct {
 	// The authorization type. Valid values:
 	//
-	// - NORMAL: A regular authorization.
+	// - NORMAL: Regular authorization.
 	//
-	// - CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.
+	// - CLOUD_PRODUCT: Cloud service authorization.
 	//
 	// example:
 	//
 	// NORMAL
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The name of the Alibaba Cloud account that owns the authorized resources.
+	// The name of the Alibaba Cloud account to which the authorized resources belong.
 	//
 	// example:
 	//
 	// alidn****@test.com
 	AuthorizedAliyunId *string `json:"AuthorizedAliyunId,omitempty" xml:"AuthorizedAliyunId,omitempty"`
-	// The ID of the Alibaba Cloud account that owns the authorized resources.
+	// The ID of the Alibaba Cloud account to which the authorized resources belong.
 	//
 	// example:
 	//
 	// 141339776561****
 	AuthorizedUserId *int64 `json:"AuthorizedUserId,omitempty" xml:"AuthorizedUserId,omitempty"`
-	// The time when the authorization was created.
+	// The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2023-05-08T02:31Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The timestamp that indicates when the authorization was created.
+	// The creation timestamp.
 	//
 	// example:
 	//

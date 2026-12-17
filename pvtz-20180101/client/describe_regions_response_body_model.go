@@ -17,7 +17,7 @@ type iDescribeRegionsResponseBody interface {
 
 type DescribeRegionsResponseBody struct {
 	Regions *DescribeRegionsResponseBodyRegions `json:"Regions,omitempty" xml:"Regions,omitempty" type:"Struct"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

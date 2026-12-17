@@ -28,7 +28,7 @@ type AddCustomLineRequest struct {
 	//
 	// INTRANET
 	DnsCategory *string `json:"DnsCategory,omitempty" xml:"DnsCategory,omitempty"`
-	// The list of IPv4 address segments.
+	// The list of IPv4 CIDR blocks.
 	//
 	// This parameter is required.
 	Ipv4s []*string `json:"Ipv4s,omitempty" xml:"Ipv4s,omitempty" type:"Repeated"`
@@ -44,7 +44,7 @@ type AddCustomLineRequest struct {
 	//
 	// example:
 	//
-	// Custom Route-test
+	// CustomLine-test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// This parameter is not available to users. You do not need to specify this parameter.
 	//

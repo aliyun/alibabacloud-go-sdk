@@ -26,21 +26,21 @@ type UpdateSyncEcsHostTaskRequest struct {
 	//
 	// - en: English.
 	//
-	// Default value: en
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The regions for synchronization.
+	// The list of regions to synchronize.
 	//
 	// This parameter is required.
 	Region []*UpdateSyncEcsHostTaskRequestRegion `json:"Region,omitempty" xml:"Region,omitempty" type:"Repeated"`
-	// The status of the ECS hostname sync task. Valid values:
+	// The status of the hostname synchronization task. Valid values:
 	//
-	// - ON: enables the task.
+	// - ON: Enabled.
 	//
-	// - OFF: disables the task.
+	// - OFF: Disabled.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type UpdateSyncEcsHostTaskRequest struct {
 	//
 	// ON
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The unique ID of the zone.
+	// The zone ID.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +122,7 @@ type UpdateSyncEcsHostTaskRequestRegion struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the user who owns the region. This parameter is used for cross-account synchronization.
+	// The ID of the user that owns the region. This parameter is used in cross-account synchronization scenarios.
 	//
 	// example:
 	//

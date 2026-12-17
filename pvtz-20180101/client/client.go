@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,23 +25,14 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
-	client.EndpointRule = dara.String("regional")
-	client.EndpointMap = map[string]*string{
-		"ap-northeast-1":        dara.String("pvtz.aliyuncs.com"),
-		"cn-hangzhou":           dara.String("pvtz.aliyuncs.com"),
-		"cn-qingdao":            dara.String("pvtz.aliyuncs.com"),
-		"cn-zhangjiakou":        dara.String("pvtz.aliyuncs.com"),
-		"eu-west-1":             dara.String("pvtz.aliyuncs.com"),
-		"us-east-1":             dara.String("pvtz.aliyuncs.com"),
-		"us-west-1":             dara.String("pvtz.aliyuncs.com"),
-		"ap-south-1":            dara.String("pvtz.aliyuncs.com"),
-		"me-east-1":             dara.String("pvtz.aliyuncs.com"),
-		"cn-beijing-finance-1":  dara.String("pvtz.aliyuncs.com"),
-		"cn-hangzhou-finance":   dara.String("pvtz.aliyuncs.com"),
-		"cn-north-2-gov-1":      dara.String("pvtz.aliyuncs.com"),
-		"cn-shanghai-finance-1": dara.String("pvtz.aliyuncs.com"),
-		"cn-shenzhen-finance-1": dara.String("pvtz.aliyuncs.com"),
+	client.ProductId = dara.String("pvtz")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
 	}
+
+	client.Spi = gatewayClient
+	client.EndpointRule = dara.String("central")
 	_err = client.CheckConfig(config)
 	if _err != nil {
 		return _err
@@ -152,7 +144,105 @@ func (client *Client) AddCustomLine(request *AddCustomLineRequest) (_result *Add
 
 // Summary:
 //
-// You can call this operation to add an endpoint.
+// Creates an inbound endpoint.
+//
+// Description:
+//
+// Creates an inbound endpoint for PrivateZone.
+//
+// @param request - AddInboundEndpointRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddInboundEndpointResponse
+func (client *Client) AddInboundEndpointWithOptions(request *AddInboundEndpointRequest, runtime *dara.RuntimeOptions) (_result *AddInboundEndpointResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.IpConfig) {
+		query["IpConfig"] = request.IpConfig
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.SecurityGroupId) {
+		query["SecurityGroupId"] = request.SecurityGroupId
+	}
+
+	if !dara.IsNil(request.SpecVersion) {
+		query["SpecVersion"] = request.SpecVersion
+	}
+
+	if !dara.IsNil(request.VpcId) {
+		query["VpcId"] = request.VpcId
+	}
+
+	if !dara.IsNil(request.VpcRegionId) {
+		query["VpcRegionId"] = request.VpcRegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddInboundEndpoint"),
+		Version:     dara.String("2018-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddInboundEndpointResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an inbound endpoint.
+//
+// Description:
+//
+// Creates an inbound endpoint for PrivateZone.
+//
+// @param request - AddInboundEndpointRequest
+//
+// @return AddInboundEndpointResponse
+func (client *Client) AddInboundEndpoint(request *AddInboundEndpointRequest) (_result *AddInboundEndpointResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &AddInboundEndpointResponse{}
+	_body, _err := client.AddInboundEndpointWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an outbound endpoint.
 //
 // @param request - AddResolverEndpointRequest
 //
@@ -216,7 +306,7 @@ func (client *Client) AddResolverEndpointWithOptions(request *AddResolverEndpoin
 
 // Summary:
 //
-// You can call this operation to add an endpoint.
+// Creates an outbound endpoint.
 //
 // @param request - AddResolverEndpointRequest
 //
@@ -234,11 +324,13 @@ func (client *Client) AddResolverEndpoint(request *AddResolverEndpointRequest) (
 
 // Summary:
 //
-// Adds a forwarding rule.
+// Creates a forwarding rule.
 //
 // Description:
 //
-// If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.
+// #### **Precautions**
+//
+// If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.
 //
 // @param request - AddResolverRuleRequest
 //
@@ -310,11 +402,13 @@ func (client *Client) AddResolverRuleWithOptions(request *AddResolverRuleRequest
 
 // Summary:
 //
-// Adds a forwarding rule.
+// Creates a forwarding rule.
 //
 // Description:
 //
-// If the outbound VPC and the inbound VPC are the same, the IP address of the external DNS system in the forwarding rule for the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. This is because if the IP addresses are the same, a request loopback occurs and DNS resolution fails.
+// #### **Precautions**
+//
+// If the outbound VPC and the inbound VPC are the same VPC, the IP address of the external DNS system in the forwarding rule associated with the outbound endpoint cannot be the same as the IP address of the inbound endpoint service. Otherwise, a request loop occurs and causes resolution failures.
 //
 // @param request - AddResolverRuleRequest
 //
@@ -430,11 +524,11 @@ func (client *Client) AddUserVpcAuthorization(request *AddUserVpcAuthorizationRe
 
 // Summary:
 //
-// Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.
+// Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.
 //
 // Description:
 //
-// Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, [enable NSCD for your ECS instances](https://help.aliyun.com/document_detail/2592999.html).
+// Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the lack of local cache.
 //
 // @param request - AddZoneRequest
 //
@@ -506,11 +600,11 @@ func (client *Client) AddZoneWithOptions(request *AddZoneRequest, runtime *dara.
 
 // Summary:
 //
-// Call the AddZone operation to create a built-in authoritative zone. The built-in authoritative zone can be a standard zone or an accelerated zone.
+// Creates a built-in authoritative zone, which can be added to a normal zone or an accelerated zone.
 //
 // Description:
 //
-// Starting from April 30, 2025 (UTC+8), zones added by new users of Alibaba Cloud DNS PrivateZone are set as accelerated zones by default. Starting from <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), all built-in authoritative standard zones will be automatically switched to accelerated zones. After the switch, the number of DNS queries may increase, which can increase your costs. To reduce the increase in DNS queries caused by the absence of a local cache, [enable NSCD for your ECS instances](https://help.aliyun.com/document_detail/2592999.html).
+// Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the zone Settings default to an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to the accelerated zone. After the switchover, the number of parse requests may increase, resulting in higher costs. Enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the lack of local cache.
 //
 // @param request - AddZoneRequest
 //
@@ -528,7 +622,7 @@ func (client *Client) AddZone(request *AddZoneRequest) (_result *AddZoneResponse
 
 // Summary:
 //
-// Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.
+// Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.
 //
 // @param request - AddZoneRecordRequest
 //
@@ -616,7 +710,7 @@ func (client *Client) AddZoneRecordWithOptions(request *AddZoneRecordRequest, ru
 
 // Summary:
 //
-// Call the AddZoneRecord operation to add a DNS record to an authoritative zone. Within the effective scope of the zone, the internal DNS record for a domain name overwrites its public DNS record.
+// Calls AddZoneRecord to add a built-in authoritative DNS record. Within the effective scope of resolution, the internal network DNS records of the domain name overwrite its public network DNS records.
 //
 // @param request - AddZoneRecordRequest
 //
@@ -634,13 +728,11 @@ func (client *Client) AddZoneRecord(request *AddZoneRecordRequest) (_result *Add
 
 // Summary:
 //
-// The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).
+// Associates a forwarding rule with a VPC.
 //
 // Description:
 //
-//	Notice:
-//
-// This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.
+//	Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
 //
 // @param request - BindResolverRuleVpcRequest
 //
@@ -692,13 +784,11 @@ func (client *Client) BindResolverRuleVpcWithOptions(request *BindResolverRuleVp
 
 // Summary:
 //
-// The BindResolverRuleVpc operation associates a forwarding rule with a virtual private cloud (VPC).
+// Associates a forwarding rule with a VPC.
 //
 // Description:
 //
-//	Notice:
-//
-// This operation performs a full replacement. Any existing VPC associations not included in your request will be removed. To add a new VPC, you must include the IDs of all VPCs that should remain associated.
+//	Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC bindings that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
 //
 // @param request - BindResolverRuleVpcRequest
 //
@@ -716,15 +806,15 @@ func (client *Client) BindResolverRuleVpc(request *BindResolverRuleVpcRequest) (
 
 // Summary:
 //
-// Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.
+// Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.
 //
 // Description:
 //
-// ##### Notes
+// ##### Precautions:
 //
-// We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.
+// Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.
 //
-//	Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.
+//	Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
 //
 // @param request - BindZoneVpcRequest
 //
@@ -784,15 +874,15 @@ func (client *Client) BindZoneVpcWithOptions(request *BindZoneVpcRequest, runtim
 
 // Summary:
 //
-// Binds a Zone to, or unbinds it from, one or more VPCs to define its effective scope.
+// Associates or dissociates a zone with or from a list of VPCs to set the effective scope of the zone.
 //
 // Description:
 //
-// ##### Notes
+// ##### Precautions:
 //
-// We recommend binding VPCs to a Zone only after you configure all its DNS records. Otherwise, DNS queries for the domain name in the specified VPCs may fail. This issue does not occur if the subdomain recursive resolution proxy feature is enabled.
+// Set the effective scope of a zone after you configure all DNS records. If you set the effective scope when you create a zone, DNS resolution for the zone fails in the effective scope after the zone is created and before DNS records are added, unless the recursive resolution proxy for subdomains is enabled.
 //
-//	Notice: This API operation performs a full overwrite. The list of VPCs provided in a request replaces all existing associated VPCs. To add a VPC, you must include the IDs of the new VPC and all existing VPCs that you want to retain.
+//	Notice: This operation uses a full overwrite mechanism. When you call this operation, all existing VPC associations that are not included in the current request are removed. To add a VPC, make sure to include all existing VPC IDs in the request.
 //
 // @param request - BindZoneVpcRequest
 //
@@ -810,11 +900,11 @@ func (client *Client) BindZoneVpc(request *BindZoneVpcRequest) (_result *BindZon
 
 // Summary:
 //
-// Modify the location of a ZONE.
+// Modifies the location zone of a zone.
 //
 // Description:
 //
-// Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. <props="china">Starting October 30, 2025 (UTC+8)<props="intl">Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in DNS requests caused by the lack of a local cache.
+// Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. [Enable NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the absence of a local cache.
 //
 // @param request - ChangeZoneDnsGroupRequest
 //
@@ -866,11 +956,11 @@ func (client *Client) ChangeZoneDnsGroupWithOptions(request *ChangeZoneDnsGroupR
 
 // Summary:
 //
-// Modify the location of a ZONE.
+// Modifies the location zone of a zone.
 //
 // Description:
 //
-// Starting April 30, 2025 (UTC+8), zones added by new Alibaba Cloud DNS PrivateZone users will be set to acceleration zones by default. <props="china">Starting October 30, 2025 (UTC+8)<props="intl">Starting April 30, 2026 (UTC+8), built-in authoritative zones in the standard zone group for all users will be automatically switched to the acceleration zone group. After the switch, the number of DNS requests may increase, which can result in higher usage costs. You can enable [NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in DNS requests caused by the lack of a local cache.
+// Starting April 30, 2025 (UTC+8), when users who newly activate Alibaba Cloud DNS PrivateZone add a zone, the default Settings will be an accelerated zone. Starting <props="china">October 30, 2025 (UTC+8)<props="intl">April 30, 2026 (UTC+8), the built-in authoritative zones in the normal zone for all users will undergo an automatic switchover to accelerated zones. After the switchover, the number of parse requests may increase, resulting in higher costs. [Enable NSCD for ECS](https://help.aliyun.com/document_detail/2592999.html) to reduce the increase in parse requests caused by the absence of a local cache.
 //
 // @param request - ChangeZoneDnsGroupRequest
 //
@@ -888,7 +978,7 @@ func (client *Client) ChangeZoneDnsGroup(request *ChangeZoneDnsGroupRequest) (_r
 
 // Summary:
 //
-// You can call the CheckZoneName operation to check whether a zone name is available.
+// Checks whether a zone name can be added based on rules.
 //
 // @param request - CheckZoneNameRequest
 //
@@ -940,7 +1030,7 @@ func (client *Client) CheckZoneNameWithOptions(request *CheckZoneNameRequest, ru
 
 // Summary:
 //
-// You can call the CheckZoneName operation to check whether a zone name is available.
+// Checks whether a zone name can be added based on rules.
 //
 // @param request - CheckZoneNameRequest
 //
@@ -1024,7 +1114,85 @@ func (client *Client) DeleteCustomLine(request *DeleteCustomLineRequest) (_resul
 
 // Summary:
 //
-// You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.
+// Deletes an inbound endpoint.
+//
+// Description:
+//
+// Deletes an inbound endpoint.
+//
+// @param request - DeleteInboundEndpointRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteInboundEndpointResponse
+func (client *Client) DeleteInboundEndpointWithOptions(request *DeleteInboundEndpointRequest, runtime *dara.RuntimeOptions) (_result *DeleteInboundEndpointResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.EndpointId) {
+		query["EndpointId"] = request.EndpointId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteInboundEndpoint"),
+		Version:     dara.String("2018-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteInboundEndpointResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an inbound endpoint.
+//
+// Description:
+//
+// Deletes an inbound endpoint.
+//
+// @param request - DeleteInboundEndpointRequest
+//
+// @return DeleteInboundEndpointResponse
+func (client *Client) DeleteInboundEndpoint(request *DeleteInboundEndpointRequest) (_result *DeleteInboundEndpointResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteInboundEndpointResponse{}
+	_body, _err := client.DeleteInboundEndpointWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes an endpoint based on the endpoint ID.
 //
 // @param request - DeleteResolverEndpointRequest
 //
@@ -1072,7 +1240,7 @@ func (client *Client) DeleteResolverEndpointWithOptions(request *DeleteResolverE
 
 // Summary:
 //
-// You can call the DeleteResolverEndpoint operation to delete an endpoint by its ID.
+// Deletes an endpoint based on the endpoint ID.
 //
 // @param request - DeleteResolverEndpointRequest
 //
@@ -1156,7 +1324,7 @@ func (client *Client) DeleteResolverRule(request *DeleteResolverRuleRequest) (_r
 
 // Summary:
 //
-// Deletes a cross-account authorization based on a specified account ID and authorization type.
+// Deletes cross-account authorization based on the account ID and authorization type.
 //
 // @param request - DeleteUserVpcAuthorizationRequest
 //
@@ -1204,7 +1372,7 @@ func (client *Client) DeleteUserVpcAuthorizationWithOptions(request *DeleteUserV
 
 // Summary:
 //
-// Deletes a cross-account authorization based on a specified account ID and authorization type.
+// Deletes cross-account authorization based on the account ID and authorization type.
 //
 // @param request - DeleteUserVpcAuthorizationRequest
 //
@@ -1222,13 +1390,13 @@ func (client *Client) DeleteUserVpcAuthorization(request *DeleteUserVpcAuthoriza
 
 // Summary:
 //
-// Deletes an idle zone (built-in authoritative domain name).
+// Deletes an idle built-in authoritative zone.
 //
 // Description:
 //
-// #### Notes
+// #### Precautions
 //
-// You must dissociate a zone from its scope before you delete it.
+// If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
 //
 // @param request - DeleteZoneRequest
 //
@@ -1284,13 +1452,13 @@ func (client *Client) DeleteZoneWithOptions(request *DeleteZoneRequest, runtime 
 
 // Summary:
 //
-// Deletes an idle zone (built-in authoritative domain name).
+// Deletes an idle built-in authoritative zone.
 //
 // Description:
 //
-// #### Notes
+// #### Precautions
 //
-// You must dissociate a zone from its scope before you delete it.
+// If a domain name effective scope is configured for a built-in authoritative zone, you must dissociate the zone from the domain name effective scope before deleting it.
 //
 // @param request - DeleteZoneRequest
 //
@@ -1308,13 +1476,13 @@ func (client *Client) DeleteZone(request *DeleteZoneRequest) (_result *DeleteZon
 
 // Summary:
 //
-// The DeleteZoneRecord operation deletes a DNS record by its ID.
+// Deletes a DNS record based on the record ID.
 //
 // Description:
 //
-// #### **Notes**
+// #### **Precautions**
 //
-// This operation is irreversible. Deleted records cannot be recovered.
+// Deleted records cannot be recovered. Proceed with caution.
 //
 // @param request - DeleteZoneRecordRequest
 //
@@ -1370,13 +1538,13 @@ func (client *Client) DeleteZoneRecordWithOptions(request *DeleteZoneRecordReque
 
 // Summary:
 //
-// The DeleteZoneRecord operation deletes a DNS record by its ID.
+// Deletes a DNS record based on the record ID.
 //
 // Description:
 //
-// #### **Notes**
+// #### **Precautions**
 //
-// This operation is irreversible. Deleted records cannot be recovered.
+// Deleted records cannot be recovered. Proceed with caution.
 //
 // @param request - DeleteZoneRecordRequest
 //
@@ -1394,13 +1562,13 @@ func (client *Client) DeleteZoneRecord(request *DeleteZoneRecordRequest) (_resul
 
 // Summary:
 //
-// You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.
+// Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.
 //
 // Description:
 //
 // #### **Limits**
 //
-// You can query operation logs for a private zone generated within the last six months.
+// The time limit for querying internal DNS operation logs is 6 months.
 //
 // @param request - DescribeChangeLogsRequest
 //
@@ -1476,13 +1644,13 @@ func (client *Client) DescribeChangeLogsWithOptions(request *DescribeChangeLogsR
 
 // Summary:
 //
-// You can call the DescribeChangeLogs operation to retrieve the operation logs for a private zone. The logs record operations related to built-in authoritative zones, cache management, forwarding management, endpoints, and DNS record queries. You can perform a fuzzy search by keywords such as behavior and content.
+// Queries the operation logs for internal DNS resolution. The operation logs record operations on built-in authoritative zones, cache management, forwarding management, service addresses, and DNS record queries. You can perform fuzzy searches by using keywords such as actions and content.
 //
 // Description:
 //
 // #### **Limits**
 //
-// You can query operation logs for a private zone generated within the last six months.
+// The time limit for querying internal DNS operation logs is 6 months.
 //
 // @param request - DescribeChangeLogsRequest
 //
@@ -1500,7 +1668,7 @@ func (client *Client) DescribeChangeLogs(request *DescribeChangeLogsRequest) (_r
 
 // Summary:
 //
-// Retrieves the details of a custom line.
+// Queries the details of a custom line.
 //
 // @param request - DescribeCustomLineInfoRequest
 //
@@ -1548,7 +1716,7 @@ func (client *Client) DescribeCustomLineInfoWithOptions(request *DescribeCustomL
 
 // Summary:
 //
-// Retrieves the details of a custom line.
+// Queries the details of a custom line.
 //
 // @param request - DescribeCustomLineInfoRequest
 //
@@ -1566,7 +1734,7 @@ func (client *Client) DescribeCustomLineInfo(request *DescribeCustomLineInfoRequ
 
 // Summary:
 //
-// Queries a list of custom lines.
+// Queries the list of custom lines.
 //
 // @param request - DescribeCustomLinesRequest
 //
@@ -1618,7 +1786,7 @@ func (client *Client) DescribeCustomLinesWithOptions(request *DescribeCustomLine
 
 // Summary:
 //
-// Queries a list of custom lines.
+// Queries the list of custom lines.
 //
 // @param request - DescribeCustomLinesRequest
 //
@@ -1636,11 +1804,163 @@ func (client *Client) DescribeCustomLines(request *DescribeCustomLinesRequest) (
 
 // Summary:
 //
-// Retrieves a list of VPCs that a user can analyze.
+// Retrieves the inbound endpoint.
 //
 // Description:
 //
-// This operation is not recommended due to its low performance. To retrieve a list of zones, call the `DescribeZones` operation. To get details about a VPC in a specific zone, call `DescribeZoneInfo` and specify the `zoneId`.
+// Retrieves the inbound endpoint.
+//
+// @param request - DescribeInboundEndpointRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeInboundEndpointResponse
+func (client *Client) DescribeInboundEndpointWithOptions(request *DescribeInboundEndpointRequest, runtime *dara.RuntimeOptions) (_result *DescribeInboundEndpointResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndpointId) {
+		query["EndpointId"] = request.EndpointId
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeInboundEndpoint"),
+		Version:     dara.String("2018-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeInboundEndpointResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the inbound endpoint.
+//
+// Description:
+//
+// Retrieves the inbound endpoint.
+//
+// @param request - DescribeInboundEndpointRequest
+//
+// @return DescribeInboundEndpointResponse
+func (client *Client) DescribeInboundEndpoint(request *DescribeInboundEndpointRequest) (_result *DescribeInboundEndpointResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeInboundEndpointResponse{}
+	_body, _err := client.DescribeInboundEndpointWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of inbound endpoints.
+//
+// Description:
+//
+// Queries the list of inbound endpoints.
+//
+// @param request - DescribeInboundEndpointsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeInboundEndpointsResponse
+func (client *Client) DescribeInboundEndpointsWithOptions(request *DescribeInboundEndpointsRequest, runtime *dara.RuntimeOptions) (_result *DescribeInboundEndpointsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeInboundEndpoints"),
+		Version:     dara.String("2018-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeInboundEndpointsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of inbound endpoints.
+//
+// Description:
+//
+// Queries the list of inbound endpoints.
+//
+// @param request - DescribeInboundEndpointsRequest
+//
+// @return DescribeInboundEndpointsResponse
+func (client *Client) DescribeInboundEndpoints(request *DescribeInboundEndpointsRequest) (_result *DescribeInboundEndpointsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeInboundEndpointsResponse{}
+	_body, _err := client.DescribeInboundEndpointsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the list of VPCs that the user can analyze.
+//
+// Description:
+//
+// This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.
 //
 // @param request - DescribeIntranetUserCanAnalysisVpcsRequest
 //
@@ -1708,11 +2028,11 @@ func (client *Client) DescribeIntranetUserCanAnalysisVpcsWithOptions(request *De
 
 // Summary:
 //
-// Retrieves a list of VPCs that a user can analyze.
+// Retrieves the list of VPCs that the user can analyze.
 //
 // Description:
 //
-// This operation is not recommended due to its low performance. To retrieve a list of zones, call the `DescribeZones` operation. To get details about a VPC in a specific zone, call `DescribeZoneInfo` and specify the `zoneId`.
+// This API operation has low performance and is not recommended. Use DescribeZones to retrieve the list of zones. To retrieve the details of associated VPCs, call DescribeZoneInfo based on the zone ID.
 //
 // @param request - DescribeIntranetUserCanAnalysisVpcsRequest
 //
@@ -1730,13 +2050,15 @@ func (client *Client) DescribeIntranetUserCanAnalysisVpcs(request *DescribeIntra
 
 // Summary:
 //
-// Retrieves global DNS resolution statistics for PrivateZone.
+// Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.
 //
 // Description:
 //
-// #### **Usage notes**
+// #### **Limits**
 //
-// This operation queries tag information only for zone resources.
+// - Currently, only label information of zone resources can be queried.
+//
+// - This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
 //
 // @param request - DescribePvtzStatisticsGlobalOverviewRequest
 //
@@ -1788,13 +2110,15 @@ func (client *Client) DescribePvtzStatisticsGlobalOverviewWithOptions(request *D
 
 // Summary:
 //
-// Retrieves global DNS resolution statistics for PrivateZone.
+// Queries the global overview of DNS resolution statistics for Alibaba Cloud DNS PrivateZone.
 //
 // Description:
 //
-// #### **Usage notes**
+// #### **Limits**
 //
-// This operation queries tag information only for zone resources.
+// - Currently, only label information of zone resources can be queried.
+//
+// - This operation can be invoked only by customers who are added to a whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
 //
 // @param request - DescribePvtzStatisticsGlobalOverviewRequest
 //
@@ -1812,13 +2136,15 @@ func (client *Client) DescribePvtzStatisticsGlobalOverview(request *DescribePvtz
 
 // Summary:
 //
-// # PrivateZone Resolution Trends
+// Queries the trends of PrivateZone resolution statistics.
 //
 // Description:
 //
 // #### **Limits**
 //
-// Currently, you can only query tags for availability zone resources.
+// - Currently, only the tag information of zone resources can be queried.
+//
+// - This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.
 //
 // @param request - DescribePvtzStatisticsHistoryRequest
 //
@@ -1894,13 +2220,15 @@ func (client *Client) DescribePvtzStatisticsHistoryWithOptions(request *Describe
 
 // Summary:
 //
-// # PrivateZone Resolution Trends
+// Queries the trends of PrivateZone resolution statistics.
 //
 // Description:
 //
 // #### **Limits**
 //
-// Currently, you can only query tags for availability zone resources.
+// - Currently, only the tag information of zone resources can be queried.
+//
+// - This operation is available only to customers who have been added to the whitelist. To use this operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access.
 //
 // @param request - DescribePvtzStatisticsHistoryRequest
 //
@@ -1918,13 +2246,15 @@ func (client *Client) DescribePvtzStatisticsHistory(request *DescribePvtzStatist
 
 // Summary:
 //
-// # PrivateZone Resolution Statistics Summary
+// Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.
 //
 // Description:
 //
 // #### **Limits**
 //
-// You can only query tags for zone resources.
+// - Currently, only label information of Zone resources can be queried.
+//
+// - This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or [submit a ticket](~~recent~~) to request whitelist access permissions.
 //
 // @param request - DescribePvtzStatisticsSummaryRequest
 //
@@ -2024,13 +2354,15 @@ func (client *Client) DescribePvtzStatisticsSummaryWithOptions(request *Describe
 
 // Summary:
 //
-// # PrivateZone Resolution Statistics Summary
+// Queries the summary list of Alibaba Cloud DNS PrivateZone parse statistics information.
 //
 // Description:
 //
 // #### **Limits**
 //
-// You can only query tags for zone resources.
+// - Currently, only label information of Zone resources can be queried.
+//
+// - This operation can be invoked only by customers who have been added to the whitelist. To use this operation, contact your account manager or [submit a ticket](~~recent~~) to request whitelist access permissions.
 //
 // @param request - DescribePvtzStatisticsSummaryRequest
 //
@@ -2048,11 +2380,13 @@ func (client *Client) DescribePvtzStatisticsSummary(request *DescribePvtzStatist
 
 // Summary:
 //
-// Provides an overview of resolution statistics for zones in PrivateZone.
+// Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.
 //
 // Description:
 //
-// This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.
+// - This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.
+//
+// - This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
 //
 // @param request - DescribePvtzStatisticsZoneOverviewRequest
 //
@@ -2116,11 +2450,13 @@ func (client *Client) DescribePvtzStatisticsZoneOverviewWithOptions(request *Des
 
 // Summary:
 //
-// Provides an overview of resolution statistics for zones in PrivateZone.
+// Queries the overview of DNS parse statistics information at the zone dimension for Alibaba Cloud DNS PrivateZone.
 //
 // Description:
 //
-// This is a low-performance operation and is not recommended. To retrieve a list of zones, use the DescribeZones operation. To get details of the VPCs bound to a zone, call the DescribeZoneInfo operation and specify the zone ID.
+// - This API operation has low performance. Use DescribeZones to obtain the zone list instead. To obtain the details of attached VPCs, invoke DescribeZoneInfo with the corresponding zoneId.
+//
+// - This API operation is available only to customers who have been added to the whitelist. To use this operation, contact your account manager or submit a ticket to request whitelist access permissions.
 //
 // @param request - DescribePvtzStatisticsZoneOverviewRequest
 //
@@ -2138,7 +2474,7 @@ func (client *Client) DescribePvtzStatisticsZoneOverview(request *DescribePvtzSt
 
 // Summary:
 //
-// Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.
+// Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -2202,7 +2538,7 @@ func (client *Client) DescribeRegionsWithOptions(request *DescribeRegionsRequest
 
 // Summary:
 //
-// Call the DescribeRegions operation to query a list of available regions. You can filter the list by criteria such as the scenario and VPC type.
+// Queries the list of available regions for selection, which can be filtered by scenario, VPC type, and other conditions.
 //
 // @param request - DescribeRegionsRequest
 //
@@ -2220,7 +2556,7 @@ func (client *Client) DescribeRegions(request *DescribeRegionsRequest) (_result 
 
 // Summary:
 //
-// Queries details about the number of requests based on conditions such as a time range.
+// Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.
 //
 // @param request - DescribeRequestGraphRequest
 //
@@ -2292,7 +2628,7 @@ func (client *Client) DescribeRequestGraphWithOptions(request *DescribeRequestGr
 
 // Summary:
 //
-// Queries details about the number of requests based on conditions such as a time range.
+// Invokes DescribeRequestGraph to perform a conditional query on request volume details based on conditions such as the time range.
 //
 // @param request - DescribeRequestGraphRequest
 //
@@ -2380,7 +2716,7 @@ func (client *Client) DescribeResolverAvailableZones(request *DescribeResolverAv
 
 // Summary:
 //
-// You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.
+// Retrieves the details of an endpoint based on the endpoint ID.
 //
 // @param request - DescribeResolverEndpointRequest
 //
@@ -2428,7 +2764,7 @@ func (client *Client) DescribeResolverEndpointWithOptions(request *DescribeResol
 
 // Summary:
 //
-// You can call DescribeResolverEndpoint to retrieve the details of an endpoint by its ID.
+// Retrieves the details of an endpoint based on the endpoint ID.
 //
 // @param request - DescribeResolverEndpointRequest
 //
@@ -2446,7 +2782,7 @@ func (client *Client) DescribeResolverEndpoint(request *DescribeResolverEndpoint
 
 // Summary:
 //
-// You can call DescribeResolverEndpoints to retrieve a list of endpoints.
+// Queries a list of endpoints.
 //
 // @param request - DescribeResolverEndpointsRequest
 //
@@ -2510,7 +2846,7 @@ func (client *Client) DescribeResolverEndpointsWithOptions(request *DescribeReso
 
 // Summary:
 //
-// You can call DescribeResolverEndpoints to retrieve a list of endpoints.
+// Queries a list of endpoints.
 //
 // @param request - DescribeResolverEndpointsRequest
 //
@@ -2528,7 +2864,7 @@ func (client *Client) DescribeResolverEndpoints(request *DescribeResolverEndpoin
 
 // Summary:
 //
-// Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.
+// Queries the details of a forwarding rule by forwarding rule ID.
 //
 // @param request - DescribeResolverRuleRequest
 //
@@ -2576,7 +2912,7 @@ func (client *Client) DescribeResolverRuleWithOptions(request *DescribeResolverR
 
 // Summary:
 //
-// Call the DescribeResolverRule operation to retrieve the details of a forwarding rule.
+// Queries the details of a forwarding rule by forwarding rule ID.
 //
 // @param request - DescribeResolverRuleRequest
 //
@@ -2594,7 +2930,7 @@ func (client *Client) DescribeResolverRule(request *DescribeResolverRuleRequest)
 
 // Summary:
 //
-// Describes one or more forwarding rules.
+// Queries a list of forwarding rules.
 //
 // @param request - DescribeResolverRulesRequest
 //
@@ -2658,7 +2994,7 @@ func (client *Client) DescribeResolverRulesWithOptions(request *DescribeResolver
 
 // Summary:
 //
-// Describes one or more forwarding rules.
+// Queries a list of forwarding rules.
 //
 // @param request - DescribeResolverRulesRequest
 //
@@ -2956,7 +3292,7 @@ func (client *Client) DescribeUserServiceStatus(request *DescribeUserServiceStat
 
 // Summary:
 //
-// Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.
+// Queries the cross-account authorizations.
 //
 // @param request - DescribeUserVpcAuthorizationsRequest
 //
@@ -3012,7 +3348,7 @@ func (client *Client) DescribeUserVpcAuthorizationsWithOptions(request *Describe
 
 // Summary:
 //
-// Call the DescribeUserVpcAuthorizations operation to retrieve a list of cross-account authorizations.
+// Queries the cross-account authorizations.
 //
 // @param request - DescribeUserVpcAuthorizationsRequest
 //
@@ -3030,7 +3366,7 @@ func (client *Client) DescribeUserVpcAuthorizations(request *DescribeUserVpcAuth
 
 // Summary:
 //
-// Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.
+// Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.
 //
 // @param request - DescribeZoneInfoRequest
 //
@@ -3078,7 +3414,7 @@ func (client *Client) DescribeZoneInfoWithOptions(request *DescribeZoneInfoReque
 
 // Summary:
 //
-// Call the DescribeZoneInfo operation to retrieve the details of a specified built-in authoritative zone. The details include the list of VPCs that are bound to the zone.
+// Queries the details of a specified built-in authoritative zone, including the list of VPCs associated with the zone.
 //
 // @param request - DescribeZoneInfoRequest
 //
@@ -3158,7 +3494,7 @@ func (client *Client) DescribeZoneRecord(request *DescribeZoneRecordRequest) (_r
 
 // Summary:
 //
-// You can call DescribeZoneRecords to query DNS records for a zone.
+// Queries the DNS records.
 //
 // @param request - DescribeZoneRecordsRequest
 //
@@ -3230,7 +3566,7 @@ func (client *Client) DescribeZoneRecordsWithOptions(request *DescribeZoneRecord
 
 // Summary:
 //
-// You can call DescribeZoneRecords to query DNS records for a zone.
+// Queries the DNS records.
 //
 // @param request - DescribeZoneRecordsRequest
 //
@@ -3322,7 +3658,7 @@ func (client *Client) DescribeZoneVpcTree(request *DescribeZoneVpcTreeRequest) (
 
 // Summary:
 //
-// You can call the DescribeZones operation to query a list of zones available to your account.
+// Queries the zones of the current user.
 //
 // @param request - DescribeZonesRequest
 //
@@ -3406,7 +3742,7 @@ func (client *Client) DescribeZonesWithOptions(request *DescribeZonesRequest, ru
 
 // Summary:
 //
-// You can call the DescribeZones operation to query a list of zones available to your account.
+// Queries the zones of the current user.
 //
 // @param request - DescribeZonesRequest
 //
@@ -3604,7 +3940,7 @@ func (client *Client) MoveResourceGroup(request *MoveResourceGroupRequest) (_res
 
 // Summary:
 //
-// Searches for custom access control lists (ACLs).
+// Searches for custom lines.
 //
 // @param request - SearchCustomLinesRequest
 //
@@ -3684,7 +4020,7 @@ func (client *Client) SearchCustomLinesWithOptions(request *SearchCustomLinesReq
 
 // Summary:
 //
-// Searches for custom access control lists (ACLs).
+// Searches for custom lines.
 //
 // @param request - SearchCustomLinesRequest
 //
@@ -3780,13 +4116,13 @@ func (client *Client) SetProxyPattern(request *SetProxyPatternRequest) (_result 
 
 // Summary:
 //
-// Sets the weight enabling status.
+// Sets the weight enablement status.
 //
 // Description:
 //
 // #### Precautions
 //
-// Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.
+// You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.
 //
 // @param request - SetZoneLbaStatusRequest
 //
@@ -3858,13 +4194,13 @@ func (client *Client) SetZoneLbaStatusWithOptions(request *SetZoneLbaStatusReque
 
 // Summary:
 //
-// Sets the weight enabling status.
+// Sets the weight enablement status.
 //
 // Description:
 //
 // #### Precautions
 //
-// Built-in authoritative domain names that have configured domain name effective scopes must first be dissociated from the domain name effective scope before they can be deleted.
+// You must dissociate a built-in authoritative domain name from its effective domain name scope before you can delete it.
 //
 // @param request - SetZoneLbaStatusRequest
 //
@@ -4218,7 +4554,181 @@ func (client *Client) UpdateCustomLine(request *UpdateCustomLineRequest) (_resul
 
 // Summary:
 //
-// You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.
+// Modifies an inbound endpoint.
+//
+// Description:
+//
+// #### **Precautions**
+//
+// Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.
+//
+// @param request - UpdateInboundEndpointRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateInboundEndpointResponse
+func (client *Client) UpdateInboundEndpointWithOptions(request *UpdateInboundEndpointRequest, runtime *dara.RuntimeOptions) (_result *UpdateInboundEndpointResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.EndpointId) {
+		query["EndpointId"] = request.EndpointId
+	}
+
+	if !dara.IsNil(request.IpConfig) {
+		query["IpConfig"] = request.IpConfig
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.Name) {
+		query["Name"] = request.Name
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateInboundEndpoint"),
+		Version:     dara.String("2018-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateInboundEndpointResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies an inbound endpoint.
+//
+// Description:
+//
+// #### **Precautions**
+//
+// Modifying DNS records for regular zone domain names takes effect only after the TTL expires. Modifying DNS records for accelerated zone domain names takes effect immediately and is not affected by the TTL value.
+//
+// @param request - UpdateInboundEndpointRequest
+//
+// @return UpdateInboundEndpointResponse
+func (client *Client) UpdateInboundEndpoint(request *UpdateInboundEndpointRequest) (_result *UpdateInboundEndpointResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdateInboundEndpointResponse{}
+	_body, _err := client.UpdateInboundEndpointWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the global alert configuration for private DNS resolution.
+//
+// @param tmpReq - UpdatePvtzGlobalAlertRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdatePvtzGlobalAlertResponse
+func (client *Client) UpdatePvtzGlobalAlertWithOptions(tmpReq *UpdatePvtzGlobalAlertRequest, runtime *dara.RuntimeOptions) (_result *UpdatePvtzGlobalAlertResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdatePvtzGlobalAlertShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.AlertConfig) {
+		request.AlertConfigShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AlertConfig, dara.String("AlertConfig"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.AlertGroup) {
+		request.AlertGroupShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.AlertGroup, dara.String("AlertGroup"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AcceptLanguage) {
+		query["AcceptLanguage"] = request.AcceptLanguage
+	}
+
+	if !dara.IsNil(request.AlertConfigShrink) {
+		query["AlertConfig"] = request.AlertConfigShrink
+	}
+
+	if !dara.IsNil(request.AlertGroupShrink) {
+		query["AlertGroup"] = request.AlertGroupShrink
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdatePvtzGlobalAlert"),
+		Version:     dara.String("2018-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdatePvtzGlobalAlertResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the global alert configuration for private DNS resolution.
+//
+// @param request - UpdatePvtzGlobalAlertRequest
+//
+// @return UpdatePvtzGlobalAlertResponse
+func (client *Client) UpdatePvtzGlobalAlert(request *UpdatePvtzGlobalAlertRequest) (_result *UpdatePvtzGlobalAlertResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &UpdatePvtzGlobalAlertResponse{}
+	_body, _err := client.UpdatePvtzGlobalAlertWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the remark of a DNS record based on the DNS record ID.
 //
 // @param request - UpdateRecordRemarkRequest
 //
@@ -4274,7 +4784,7 @@ func (client *Client) UpdateRecordRemarkWithOptions(request *UpdateRecordRemarkR
 
 // Summary:
 //
-// You can call the UpdateRecordRemark operation to modify the remarks of a DNS record based on its ID.
+// Updates the remark of a DNS record based on the DNS record ID.
 //
 // @param request - UpdateRecordRemarkRequest
 //
@@ -4448,7 +4958,7 @@ func (client *Client) UpdateResolverRule(request *UpdateResolverRuleRequest) (_r
 
 // Summary:
 //
-// Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.
+// Creates or updates a hostname synchronization task.
 //
 // @param request - UpdateSyncEcsHostTaskRequest
 //
@@ -4504,7 +5014,7 @@ func (client *Client) UpdateSyncEcsHostTaskWithOptions(request *UpdateSyncEcsHos
 
 // Summary:
 //
-// Call the UpdateSyncEcsHostTask operation to add or update a hostname sync task.
+// Creates or updates a hostname synchronization task.
 //
 // @param request - UpdateSyncEcsHostTaskRequest
 //
@@ -4636,11 +5146,11 @@ func (client *Client) UpdateZoneRecord(request *UpdateZoneRecordRequest) (_resul
 
 // Summary:
 //
-// Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+// Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
 //
 // Description:
 //
-// Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+// Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
 //
 // @param request - UpdateZoneRecordWeightRequest
 //
@@ -4696,11 +5206,11 @@ func (client *Client) UpdateZoneRecordWeightWithOptions(request *UpdateZoneRecor
 
 // Summary:
 //
-// Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+// Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
 //
 // Description:
 //
-// Updates the weight value of an authoritative DNS record in Alibaba Cloud DNS PrivateZone.
+// Updates the weight of an internal authoritative DNS record in Alibaba Cloud DNS PrivateZone.
 //
 // @param request - UpdateZoneRecordWeightRequest
 //

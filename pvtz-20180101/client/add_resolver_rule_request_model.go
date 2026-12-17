@@ -28,16 +28,17 @@ type iAddResolverRuleRequest interface {
 }
 
 type AddResolverRuleRequest struct {
+	// The list of self-managed DNS clusters associated with the forwarding rule.
 	EdgeDnsClusters []*AddResolverRuleRequestEdgeDnsClusters `json:"EdgeDnsClusters,omitempty" xml:"EdgeDnsClusters,omitempty" type:"Repeated"`
-	// The ID of the outbound endpoint. The outbound endpoint forwards DNS queries to the specified destination IP addresses.
+	// The ID of the outbound endpoint. The outbound endpoint is used to forward DNS query traffic to the IP addresses specified in the destination IP address list.
 	//
 	// example:
 	//
 	// hr****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The IP addresses and ports of the destination servers in the external DNS system to which DNS queries are forwarded. You can specify up to **6*	- destination servers. Both private and public IP addresses are supported.
+	// The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to **6*	- IP addresses and ports. Both private and private IP addresses are supported.
 	//
-	// > If you specify public IP addresses for the external DNS servers, and the Elastic Compute Service (ECS) instances in the VPC of the outbound endpoint do not have public IP addresses, enable a NAT Gateway and configure SNAT entries.
+	// > If the external DNS server you specify uses a private IP address and the ECS instances in the VPC of the outbound endpoint do not have private IP addresses, activate a NAT gateway and configure SNAT entries for the VPC NAT gateway.
 	//
 	// This parameter is required.
 	ForwardIp []*AddResolverRuleRequestForwardIp `json:"ForwardIp,omitempty" xml:"ForwardIp,omitempty" type:"Repeated"`
@@ -53,22 +54,25 @@ type AddResolverRuleRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the forwarding rule. Name the rule as needed.
+	// The name of the forwarding rule. Specify a name based on your business requirements and the business meaning.
 	//
 	// example:
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The type of the forwarding rule. The only valid value is OUTBOUND. This value indicates that DNS queries are forwarded to an external IP address.
+	// The type of the forwarding rule. Valid values:
+	//
+	// - OUTBOUND: Forwards DNS queries to external IP addresses. Currently, this is the only supported value.
 	//
 	// > You cannot change this value after the forwarding rule is created.
 	//
 	// example:
 	//
 	// OUTBOUND
-	Type *string                       `json:"Type,omitempty" xml:"Type,omitempty"`
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The list of VPCs associated with the forwarding rule.
 	Vpcs []*AddResolverRuleRequestVpcs `json:"Vpcs,omitempty" xml:"Vpcs,omitempty" type:"Repeated"`
-	// The domain name (zone) for which you want to forward DNS queries.
+	// The domain name (zone) for which DNS resolution requests need to be forwarded.
 	//
 	// > You cannot change this value after the forwarding rule is created.
 	//
@@ -192,6 +196,11 @@ func (s *AddResolverRuleRequest) Validate() error {
 }
 
 type AddResolverRuleRequestEdgeDnsClusters struct {
+	// The ID of the self-managed DNS cluster.
+	//
+	// example:
+	//
+	// ec-1234567890123456789
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 }
 
@@ -217,9 +226,9 @@ func (s *AddResolverRuleRequestEdgeDnsClusters) Validate() error {
 }
 
 type AddResolverRuleRequestForwardIp struct {
-	// The IP address of the destination server.
+	// The IP address of the forwarding destination.
 	//
-	// > The IP addresses in the following ranges are reserved by the system and cannot be used as the IP addresses of external DNS systems: 100.100.2.136 to 100.100.2.138 and 100.100.2.116 to 100.100.2.118.
+	// > IP addresses in the following CIDR blocks are reserved for the system and cannot be configured as IP addresses of the external DNS system: 100.100.2.136 to 100.100.2.138, and 100.100.2.116 to 100.100.2.118.
 	//
 	// This parameter is required.
 	//
@@ -227,7 +236,7 @@ type AddResolverRuleRequestForwardIp struct {
 	//
 	// 172.16.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The port number of the destination server.
+	// The port number of the forwarding destination.
 	//
 	// This parameter is required.
 	//
@@ -268,10 +277,30 @@ func (s *AddResolverRuleRequestForwardIp) Validate() error {
 }
 
 type AddResolverRuleRequestVpcs struct {
-	RegionId  *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	VpcId     *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	VpcType   *string `json:"VpcType,omitempty" xml:"VpcType,omitempty"`
-	VpcUserId *int64  `json:"VpcUserId,omitempty" xml:"VpcUserId,omitempty"`
+	// The ID of the region where the VPC resides.
+	//
+	// example:
+	//
+	// cn-shenzhen
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The ID of the VPC.
+	//
+	// example:
+	//
+	// vpc-bp1abcdefghijklmno
+	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
+	// The type of the VPC.
+	//
+	// example:
+	//
+	// STANDARD
+	VpcType *string `json:"VpcType,omitempty" xml:"VpcType,omitempty"`
+	// The ID of the user to which the VPC belongs.
+	//
+	// example:
+	//
+	// 1344387
+	VpcUserId *int64 `json:"VpcUserId,omitempty" xml:"VpcUserId,omitempty"`
 }
 
 func (s AddResolverRuleRequestVpcs) String() string {

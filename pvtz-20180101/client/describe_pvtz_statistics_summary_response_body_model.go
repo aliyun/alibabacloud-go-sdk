@@ -30,15 +30,15 @@ type DescribePvtzStatisticsSummaryResponseBody struct {
 	//
 	// 1
 	CurPage *int32 `json:"CurPage,omitempty" xml:"CurPage,omitempty"`
-	// A list of statistical entries for the current page.
+	// The pagination data.
 	PageData []*DescribePvtzStatisticsSummaryResponseBodyPageData `json:"PageData,omitempty" xml:"PageData,omitempty" type:"Repeated"`
-	// The number of entries per page. The maximum value is **100**. The default value is **10**.
+	// The number of entries per page for paging. Maximum value: **100**. Default value: **10**.
 	//
 	// example:
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -134,13 +134,13 @@ func (s *DescribePvtzStatisticsSummaryResponseBody) Validate() error {
 }
 
 type DescribePvtzStatisticsSummaryResponseBodyPageData struct {
-	// The UNIX timestamp for the start of the current statistical period, rounded down to the minute.
+	// The start time of the current period (the 0th second of the minute).
 	//
 	// example:
 	//
 	// 1776774900000
 	AggrTimestamp *int64 `json:"AggrTimestamp,omitempty" xml:"AggrTimestamp,omitempty"`
-	// The total number of requests.
+	// The total number of tasks.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type DescribePvtzStatisticsSummaryResponseBodyPageData struct {
 	//
 	// 19
 	FluctuationValue *int32 `json:"FluctuationValue,omitempty" xml:"FluctuationValue,omitempty"`
-	// The average resolution latency, in milliseconds (ms).
+	// The average resolution latency, in ms.
 	//
 	// example:
 	//
@@ -176,7 +176,7 @@ type DescribePvtzStatisticsSummaryResponseBodyPageData struct {
 	//
 	// AUTHORITY
 	Module *string `json:"Module,omitempty" xml:"Module,omitempty"`
-	// The value from the previous statistical period.
+	// The value of the previous period.
 	//
 	// example:
 	//
@@ -188,13 +188,13 @@ type DescribePvtzStatisticsSummaryResponseBodyPageData struct {
 	//
 	// UDP
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The DNS query type.
+	// The request record type.
 	//
 	// example:
 	//
 	// A
 	Qtype *string `json:"Qtype,omitempty" xml:"Qtype,omitempty"`
-	// The success rate.
+	// The success rate or ratio.
 	//
 	// example:
 	//
@@ -206,35 +206,35 @@ type DescribePvtzStatisticsSummaryResponseBodyPageData struct {
 	//
 	// 0
 	Rcode *string `json:"Rcode,omitempty" xml:"Rcode,omitempty"`
-	// The source IP address of the request.
+	// The request source IP address.
 	//
 	// example:
 	//
 	// 110.19.60.72
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The source ISP of the request.
+	// The ISP of the request source.
 	//
 	// example:
 	//
 	// telecom
 	SourceIsp *string `json:"SourceIsp,omitempty" xml:"SourceIsp,omitempty"`
-	// The source region of the request.
+	// The source region of the product.
 	//
 	// example:
 	//
 	// cn-beijing
 	SourceRegion *string `json:"SourceRegion,omitempty" xml:"SourceRegion,omitempty"`
-	// The VPC ID.
+	// VPC ID。
 	//
 	// example:
 	//
 	// vpc-bp1uvv79h1t8unnzdh3nq
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the zone. The operation\\"s behavior depends on whether you specify this parameter:
+	// The zone ID. Whether this parameter is empty:<br>
 	//
-	// - If you specify a ZoneId, the operation returns the change log of DNS records for that zone.<br>
+	// - If ZoneId is not empty, the DNS record change logs of the current zone are returned.<br>
 	//
-	// - If you omit ZoneId, the operation returns the change log of all zone operations and DNS resolution changes for all zones in your account.
+	// - If ZoneId is empty, the operation logs and DNS record change logs of all zones under the current account are returned.
 	//
 	// example:
 	//

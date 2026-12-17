@@ -20,7 +20,7 @@ type iUpdateRecordRemarkRequest interface {
 }
 
 type UpdateRecordRemarkRequest struct {
-	// A client token used to ensure the idempotence of a request. The client generates this value, which must be unique across different requests. The token can be up to 64 ASCII characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type UpdateRecordRemarkRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the DNS record.
+	// The DNS record ID.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type UpdateRecordRemarkRequest struct {
 	//
 	// 202991****
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The remarks.
+	// The remark. The value can be up to 50 characters in length.
 	//
 	// example:
 	//

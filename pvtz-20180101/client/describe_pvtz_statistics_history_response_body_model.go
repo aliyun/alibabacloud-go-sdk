@@ -16,9 +16,9 @@ type iDescribePvtzStatisticsHistoryResponseBody interface {
 }
 
 type DescribePvtzStatisticsHistoryResponseBody struct {
-	// The statistical data.
+	// The statistics results.
 	Data []*DescribePvtzStatisticsHistoryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ func (s *DescribePvtzStatisticsHistoryResponseBody) Validate() error {
 }
 
 type DescribePvtzStatisticsHistoryResponseBodyData struct {
-	// The number of requests.
+	// The total number of tasks.
 	//
 	// example:
 	//
@@ -78,43 +78,43 @@ type DescribePvtzStatisticsHistoryResponseBodyData struct {
 	//
 	// wget At8P8tza.popscan.xaliyun.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The number of failed requests.
+	// The number of negative responses.
 	//
 	// example:
 	//
 	// 100
 	FailCount *int64 `json:"FailCount,omitempty" xml:"FailCount,omitempty"`
-	// The protocol.
+	// The protocol type.
 	//
 	// example:
 	//
 	// UDP、TCP
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The query type.
+	// The request record type.
 	//
 	// example:
 	//
 	// A
 	Qtype *string `json:"Qtype,omitempty" xml:"Qtype,omitempty"`
-	// The success rate.
+	// The success rate or proportion.
 	//
 	// example:
 	//
 	// 95
 	Ratio *int64 `json:"Ratio,omitempty" xml:"Ratio,omitempty"`
-	// The number of successful requests.
+	// The total number of successes.
 	//
 	// example:
 	//
 	// 5
 	SuccessCount *int64 `json:"SuccessCount,omitempty" xml:"SuccessCount,omitempty"`
-	// The timestamp of the data point. Unit: milliseconds.
+	// The statistics time (timestamp).
 	//
 	// example:
 	//
 	// 1687190400000
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The name of the zone.
+	// The zone name.
 	//
 	// example:
 	//

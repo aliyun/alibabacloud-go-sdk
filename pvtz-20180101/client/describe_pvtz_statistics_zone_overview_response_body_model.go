@@ -16,9 +16,9 @@ type iDescribePvtzStatisticsZoneOverviewResponseBody interface {
 }
 
 type DescribePvtzStatisticsZoneOverviewResponseBody struct {
-	// The statistical results.
+	// The statistics result.
 	Data *DescribePvtzStatisticsZoneOverviewResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
@@ -62,19 +62,19 @@ func (s *DescribePvtzStatisticsZoneOverviewResponseBody) Validate() error {
 }
 
 type DescribePvtzStatisticsZoneOverviewResponseBodyData struct {
-	// The number of domains with refused responses.
+	// The number of domain names with negative responses.
 	//
 	// example:
 	//
 	// 2
 	RefusedDomainCount *int64 `json:"RefusedDomainCount,omitempty" xml:"RefusedDomainCount,omitempty"`
-	// The number of domains with a sudden drop in QPS.
+	// The number of domain names with a sudden QPS drop.
 	//
 	// example:
 	//
 	// 3
 	SuddenDropDomainCount *int64 `json:"SuddenDropDomainCount,omitempty" xml:"SuddenDropDomainCount,omitempty"`
-	// The number of domains with a sudden increase in QPS.
+	// The number of domain names with a sudden QPS increase.
 	//
 	// example:
 	//

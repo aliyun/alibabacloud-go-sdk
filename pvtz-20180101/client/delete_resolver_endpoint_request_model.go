@@ -16,7 +16,7 @@ type iDeleteResolverEndpointRequest interface {
 }
 
 type DeleteResolverEndpointRequest struct {
-	// The unique ID of the endpoint.
+	// The endpoint ID, which is the unique identifier of the endpoint.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DeleteResolverEndpointRequest struct {
 	//
 	// hra0**
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The language of the response. Valid values:
+	// Specifies the language of the response. Valid values:
 	//
 	// - zh: Chinese.
 	//

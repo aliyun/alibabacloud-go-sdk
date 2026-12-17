@@ -16,7 +16,7 @@ type iAddResolverRuleResponseBody interface {
 }
 
 type AddResolverRuleResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

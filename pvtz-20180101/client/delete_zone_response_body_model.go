@@ -16,13 +16,13 @@ type iDeleteZoneResponseBody interface {
 }
 
 type DeleteZoneResponseBody struct {
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// E246E023-F2EB-4034-83F7-B13FCF31459C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The unique ID of the zone.
+	// The zone ID, which uniquely identifies the zone.
 	//
 	// example:
 	//

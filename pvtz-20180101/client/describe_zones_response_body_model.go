@@ -24,7 +24,7 @@ type iDescribeZonesResponseBody interface {
 }
 
 type DescribeZonesResponseBody struct {
-	// The page number of the returned data.
+	// The page number of the returned page.
 	//
 	// example:
 	//

@@ -24,13 +24,13 @@ type iDescribeResolverRulesResponseBody interface {
 }
 
 type DescribeResolverRulesResponseBody struct {
-	// The page number of the returned page.
+	// The current page number of the returned data.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
@@ -134,16 +134,17 @@ func (s *DescribeResolverRulesResponseBody) Validate() error {
 }
 
 type DescribeResolverRulesResponseBodyRules struct {
+	// The list of associated self-managed DNS clusters.
 	BindEdgeDnsClusters []*DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters `json:"BindEdgeDnsClusters,omitempty" xml:"BindEdgeDnsClusters,omitempty" type:"Repeated"`
 	// The list of associated VPCs.
 	BindVpcs []*DescribeResolverRulesResponseBodyRulesBindVpcs `json:"BindVpcs,omitempty" xml:"BindVpcs,omitempty" type:"Repeated"`
-	// The time when the rule was created.
+	// The creation time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2020-07-13 10:51:44
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The UNIX timestamp when the rule was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -161,7 +162,7 @@ type DescribeResolverRulesResponseBodyRules struct {
 	//
 	// Endpoint-test
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// The IP addresses and ports of the destination servers in an external DNS system. DNS query traffic is forwarded to these servers.
+	// The IP addresses and ports of the external DNS system. The IP addresses and ports of the destination servers to which DNS query traffic is forwarded.
 	ForwardIps []*DescribeResolverRulesResponseBodyRulesForwardIps `json:"ForwardIps,omitempty" xml:"ForwardIps,omitempty" type:"Repeated"`
 	// The ID of the forwarding rule.
 	//
@@ -173,30 +174,31 @@ type DescribeResolverRulesResponseBodyRules struct {
 	//
 	// example:
 	//
-	// Forwarding rule-test
-	Name                   *string                                                         `json:"Name,omitempty" xml:"Name,omitempty"`
+	// ForwardingRule-test
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The list of priority forwarding configurations.
 	PriorityForwardConfigs []*DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs `json:"PriorityForwardConfigs,omitempty" xml:"PriorityForwardConfigs,omitempty" type:"Repeated"`
-	// The type of the forwarding rule. Currently, only forwarding to an external IP address is supported. Valid value:
+	// The type of the forwarding rule. Currently, only forwarding to external IP addresses is supported. Valid values:
 	//
-	// OUTBOUND: Forwards DNS requests to an external IP address.
+	// OUTBOUND: Forward to external IP addresses.
 	//
 	// example:
 	//
 	// OUTBOUND
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The time when the rule was last updated.
+	// The update time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2020-07-13 10:51:44
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The UNIX timestamp when the rule was last updated.
+	// The update timestamp.
 	//
 	// example:
 	//
 	// 1594608704000
 	UpdateTimestamp *int64 `json:"UpdateTimestamp,omitempty" xml:"UpdateTimestamp,omitempty"`
-	// The domain name (zone) for which DNS requests are forwarded.
+	// The domain name (zone) for which resolution requests need to be forwarded.
 	//
 	// example:
 	//
@@ -379,9 +381,24 @@ func (s *DescribeResolverRulesResponseBodyRules) Validate() error {
 }
 
 type DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters struct {
-	ClusterId     *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	ClusterName   *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	ClusterUserId *int64  `json:"ClusterUserId,omitempty" xml:"ClusterUserId,omitempty"`
+	// The ID of the self-managed DNS cluster.
+	//
+	// example:
+	//
+	// 1344387
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// The name of the self-managed DNS cluster.
+	//
+	// example:
+	//
+	// Test1
+	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The user ID of the owner of the self-managed DNS cluster.
+	//
+	// example:
+	//
+	// 52352345
+	ClusterUserId *int64 `json:"ClusterUserId,omitempty" xml:"ClusterUserId,omitempty"`
 }
 
 func (s DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters) String() string {
@@ -424,19 +441,19 @@ func (s *DescribeResolverRulesResponseBodyRulesBindEdgeDnsClusters) Validate() e
 }
 
 type DescribeResolverRulesResponseBodyRulesBindVpcs struct {
-	// The ID of the region where the VPC resides.
+	// The ID of the region to which the VPC belongs.
 	//
 	// example:
 	//
 	// cn-wulanchabu
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the region where the VPC resides.
+	// The name of the region to which the VPC belongs.
 	//
 	// example:
 	//
 	// China (Ulanqab)
 	RegionName *string `json:"RegionName,omitempty" xml:"RegionName,omitempty"`
-	// The unique ID of the VPC.
+	// The ID of the VPC, which is the unique identifier of the VPC.
 	//
 	// example:
 	//
@@ -450,15 +467,15 @@ type DescribeResolverRulesResponseBodyRulesBindVpcs struct {
 	VpcName *string `json:"VpcName,omitempty" xml:"VpcName,omitempty"`
 	// The type of the VPC. Valid values:
 	//
-	// - STANDARD: a standard VPC.
+	// - STANDARD: Standard VPC.
 	//
-	// - EDS: a workspace VPC of Elastic Desktop Service (EDS).
+	// - EDS: EDS workspace VPC.
 	//
 	// example:
 	//
 	// STANDARD
 	VpcType *string `json:"VpcType,omitempty" xml:"VpcType,omitempty"`
-	// The user ID (UID) of the account to which the VPC belongs.
+	// The UID of the Alibaba Cloud account to which the VPC actually belongs.
 	//
 	// example:
 	//
@@ -533,13 +550,13 @@ func (s *DescribeResolverRulesResponseBodyRulesBindVpcs) Validate() error {
 }
 
 type DescribeResolverRulesResponseBodyRulesForwardIps struct {
-	// The destination IP address.
+	// The destination IP address for forwarding.
 	//
 	// example:
 	//
 	// 172.16.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The port of the destination IP address.
+	// The port number of the destination IP address for forwarding.
 	//
 	// example:
 	//
@@ -578,11 +595,28 @@ func (s *DescribeResolverRulesResponseBodyRulesForwardIps) Validate() error {
 }
 
 type DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs struct {
+	// The list of DoH service addresses provided by Alibaba Cloud DNS.
 	AlidnsServiceAddresses []*string `json:"AlidnsServiceAddresses,omitempty" xml:"AlidnsServiceAddresses,omitempty" type:"Repeated"`
-	CustomAddresses        []*string `json:"CustomAddresses,omitempty" xml:"CustomAddresses,omitempty" type:"Repeated"`
-	EnableStatus           *string   `json:"EnableStatus,omitempty" xml:"EnableStatus,omitempty"`
-	Priority               *int32    `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	Protocol               *string   `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
+	// The list of custom DoH service addresses.
+	CustomAddresses []*string `json:"CustomAddresses,omitempty" xml:"CustomAddresses,omitempty" type:"Repeated"`
+	// The enabling status of the priority forwarding configuration.
+	//
+	// example:
+	//
+	// enable
+	EnableStatus *string `json:"EnableStatus,omitempty" xml:"EnableStatus,omitempty"`
+	// The priority of the priority forwarding configuration.
+	//
+	// example:
+	//
+	// 0
+	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
+	// The protocol used for priority forwarding.
+	//
+	// example:
+	//
+	// doh
+	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 }
 
 func (s DescribeResolverRulesResponseBodyRulesPriorityForwardConfigs) String() string {

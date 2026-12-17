@@ -25,7 +25,7 @@ type iDescribeChangeLogsResponseBody interface {
 
 type DescribeChangeLogsResponseBody struct {
 	ChangeLogs *DescribeChangeLogsResponseBodyChangeLogs `json:"ChangeLogs,omitempty" xml:"ChangeLogs,omitempty" type:"Struct"`
-	// The page number of the returned data.
+	// The current page number of the returned data.
 	//
 	// example:
 	//
@@ -43,13 +43,13 @@ type DescribeChangeLogsResponseBody struct {
 	//
 	// F0FCB52A-D512-41A0-8595-40234EDCFD8B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of logs.
+	// The total number of log entries.
 	//
 	// example:
 	//
 	// 1
 	TotalItems *int32 `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
-	// The total number of pages returned.
+	// The total number of pages.
 	//
 	// example:
 	//

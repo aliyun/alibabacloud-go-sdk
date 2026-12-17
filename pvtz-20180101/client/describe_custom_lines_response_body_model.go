@@ -25,13 +25,13 @@ type iDescribeCustomLinesResponseBody interface {
 
 type DescribeCustomLinesResponseBody struct {
 	CustomLines *DescribeCustomLinesResponseBodyCustomLines `json:"CustomLines,omitempty" xml:"CustomLines,omitempty" type:"Struct"`
-	// The page number of the returned page.
+	// The current page number. Starting value: **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page.
+	// The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **10**.
 	//
 	// example:
 	//
@@ -43,13 +43,13 @@ type DescribeCustomLinesResponseBody struct {
 	//
 	// AF7D4DCE-0776-47F2-A9B2-6FB85A87AA60
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries.
 	//
 	// example:
 	//
 	// 100
 	TotalItems *int32 `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
-	// The total number of pages returned.
+	// The total number of pages.
 	//
 	// example:
 	//

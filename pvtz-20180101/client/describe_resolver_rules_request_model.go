@@ -30,7 +30,7 @@ type DescribeResolverRulesRequest struct {
 	//
 	// hr****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The keyword for the name of the forwarding rule. The search is case-insensitive and supports fuzzy match.
+	// The keyword for the forwarding rule name. Fuzzy match is supported and the search is case-insensitive.
 	//
 	// example:
 	//
@@ -42,17 +42,17 @@ type DescribeResolverRulesRequest struct {
 	//
 	// - en: English.
 	//
-	// Default value: en
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies whether to return the list of virtual private clouds (VPCs) that are associated with the forwarding rule. Valid values:
+	// Specifies whether to return additional information, such as the list of VPCs associated with the forwarding rule. Valid values:
 	//
-	// - true: returns the list.
+	// - true: Yes.
 	//
-	// - false: does not return the list.
+	// - false: No.
 	//
 	// Default value: false.
 	//
@@ -60,13 +60,13 @@ type DescribeResolverRulesRequest struct {
 	//
 	// true
 	NeedDetailAttributes *bool `json:"NeedDetailAttributes,omitempty" xml:"NeedDetailAttributes,omitempty"`
-	// The number of the page to return. The start value is 1. Default value: 1.
+	// The paging settings for the page number in the paged query. The starting value is 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: 100. Default value: 20.
+	// The paging settings for the data volume per page in the paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//

@@ -40,22 +40,23 @@ type iDescribeResolverRuleResponseBody interface {
 }
 
 type DescribeResolverRuleResponseBody struct {
+	// The list of associated self-managed DNS clusters.
 	BindEdgeDnsClusters []*DescribeResolverRuleResponseBodyBindEdgeDnsClusters `json:"BindEdgeDnsClusters,omitempty" xml:"BindEdgeDnsClusters,omitempty" type:"Repeated"`
-	// A list of Virtual Private Clouds (VPCs) that are associated with the forwarding rule.
+	// The list of VPCs associated with the forwarding rule.
 	BindVpcs []*DescribeResolverRuleResponseBodyBindVpcs `json:"BindVpcs,omitempty" xml:"BindVpcs,omitempty" type:"Repeated"`
-	// The time when the rule was created.
+	// The creation time. The format is yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2020-07-13 10:51:44
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The timestamp that indicates when the rule was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
 	// 1594608704000
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The endpoint ID.
+	// The ID of the endpoint.
 	//
 	// example:
 	//
@@ -67,9 +68,9 @@ type DescribeResolverRuleResponseBody struct {
 	//
 	// Endpoint-test
 	EndpointName *string `json:"EndpointName,omitempty" xml:"EndpointName,omitempty"`
-	// A list of destination IP addresses.
+	// The list of destination IP addresses.
 	ForwardIps []*DescribeResolverRuleResponseBodyForwardIps `json:"ForwardIps,omitempty" xml:"ForwardIps,omitempty" type:"Repeated"`
-	// The forwarding rule ID.
+	// The ID of the forwarding rule.
 	//
 	// example:
 	//
@@ -81,27 +82,27 @@ type DescribeResolverRuleResponseBody struct {
 	//
 	// Forwarding rule-test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 13D5113B-7E34-407F-A9C1-D96CD2B04277
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The type of the forwarding rule. The only valid value is OUTBOUND, which indicates that traffic is forwarded to an external IP address.
+	// The type of the forwarding rule. Only forwarding to external IP addresses is supported. Valid values:
 	//
-	// OUTBOUND: Forwards to an external IP.
+	// OUTBOUND: forwards traffic to external IP addresses.
 	//
 	// example:
 	//
 	// OUTBOUND
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The time when the rule was last updated.
+	// The update time. The format is yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2020-07-13 10:51:44
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The timestamp that indicates when the rule was last updated.
+	// The update timestamp.
 	//
 	// example:
 	//
@@ -281,9 +282,24 @@ func (s *DescribeResolverRuleResponseBody) Validate() error {
 }
 
 type DescribeResolverRuleResponseBodyBindEdgeDnsClusters struct {
-	ClusterId     *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	ClusterName   *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	ClusterUserId *int64  `json:"ClusterUserId,omitempty" xml:"ClusterUserId,omitempty"`
+	// The ID of the self-managed DNS cluster.
+	//
+	// example:
+	//
+	// 1344387
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// The name of the self-managed DNS cluster.
+	//
+	// example:
+	//
+	// Test 1
+	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The ID of the owner of the self-managed DNS cluster.
+	//
+	// example:
+	//
+	// 52352345
+	ClusterUserId *int64 `json:"ClusterUserId,omitempty" xml:"ClusterUserId,omitempty"`
 }
 
 func (s DescribeResolverRuleResponseBodyBindEdgeDnsClusters) String() string {
@@ -326,7 +342,7 @@ func (s *DescribeResolverRuleResponseBodyBindEdgeDnsClusters) Validate() error {
 }
 
 type DescribeResolverRuleResponseBodyBindVpcs struct {
-	// The region ID.
+	// The ID of the region.
 	//
 	// example:
 	//
@@ -344,7 +360,7 @@ type DescribeResolverRuleResponseBodyBindVpcs struct {
 	//
 	// vpc-f8zvrvr1payllgz38****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The VPC name.
+	// The name of the VPC.
 	//
 	// example:
 	//
@@ -352,15 +368,15 @@ type DescribeResolverRuleResponseBodyBindVpcs struct {
 	VpcName *string `json:"VpcName,omitempty" xml:"VpcName,omitempty"`
 	// The type of the VPC. Valid values:
 	//
-	// - STANDARD: A standard VPC.
+	// - STANDARD: standard VPC.
 	//
-	// - EDS: An Elastic Desktop Service (EDS) workspace VPC.
+	// - EDS: Elastic Desktop Service (EDS) workspace VPC.
 	//
 	// example:
 	//
 	// STANDARD
 	VpcType *string `json:"VpcType,omitempty" xml:"VpcType,omitempty"`
-	// The ID of the user to which the VPC belongs.
+	// The ID of the VPC owner.
 	//
 	// example:
 	//
@@ -441,7 +457,7 @@ type DescribeResolverRuleResponseBodyForwardIps struct {
 	//
 	// 172.16.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The destination port.
+	// The destination port number.
 	//
 	// example:
 	//

@@ -16,17 +16,17 @@ type iUpdateSyncEcsHostTaskResponseBody interface {
 }
 
 type UpdateSyncEcsHostTaskResponseBody struct {
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// test-FC9A-4595-8D96-089D73D7A63D
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - True: The request succeeded.
+	// - True: Successful.
 	//
-	// - False: The request failed.
+	// - False: Failed.
 	//
 	// example:
 	//

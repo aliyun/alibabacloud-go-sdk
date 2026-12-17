@@ -18,19 +18,19 @@ type iAddZoneRecordResponseBody interface {
 }
 
 type AddZoneRecordResponseBody struct {
-	// The ID of the DNS record.
+	// The DNS record ID.
 	//
 	// example:
 	//
 	// 429570****
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 0B7AD377-7E86-44A8-B9A8-53E8666E72FE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

@@ -36,13 +36,13 @@ type iDescribeCustomLineInfoResponseBody interface {
 }
 
 type DescribeCustomLineInfoResponseBody struct {
-	// The creation time.
+	// The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2018-01-23T03:15Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The creation timestamp in milliseconds.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -54,32 +54,37 @@ type DescribeCustomLineInfoResponseBody struct {
 	//
 	// 260282302749096109
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
-	// The subtype of the creator. Valid values:
+	// The type of the creator. Valid values:
 	//
-	// - `CUSTOM`: Alibaba Cloud account
+	// - CUSTOM: Alibaba Cloud account
 	//
-	// - `SUB`: RAM user
+	// - SUB: RAM user
 	//
-	// - `STS`: assumed role
+	// - STS: role assumption
 	//
-	// - `OTHER`: other roles
+	// - OTHER: other roles
 	//
 	// example:
 	//
 	// CUSTOM
 	CreatorSubType *string `json:"CreatorSubType,omitempty" xml:"CreatorSubType,omitempty"`
-	// The creator type. Valid values:
+	// The role of the creator. Valid values:
 	//
-	// - `USER`: user
+	// - USER: user
 	//
-	// - `SYSTEM`: system
+	// - SYSTEM: system
 	//
 	// example:
 	//
 	// USER
 	CreatorType *string `json:"CreatorType,omitempty" xml:"CreatorType,omitempty"`
+	// The network type. Valid values: INTERNET (public network) and INTRANET (internal network).
+	//
+	// example:
+	//
+	// INTRANET
 	Dnscategory *string `json:"Dnscategory,omitempty" xml:"Dnscategory,omitempty"`
-	// A list of IPv4 address segments.
+	// The list of IPv4 CIDR blocks.
 	Ipv4s []*string `json:"Ipv4s,omitempty" xml:"Ipv4s,omitempty" type:"Repeated"`
 	// The unique ID of the custom line.
 	//
@@ -87,7 +92,7 @@ type DescribeCustomLineInfoResponseBody struct {
 	//
 	// 100003
 	LineId *string `json:"LineId,omitempty" xml:"LineId,omitempty"`
-	// The custom line name.
+	// The name of the custom line.
 	//
 	// example:
 	//
@@ -99,13 +104,13 @@ type DescribeCustomLineInfoResponseBody struct {
 	//
 	// 0B7AD377-7E86-44A8-B9A8-53E8666E72FE
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The last update time.
+	// The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2018-01-24T06:35Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The last update timestamp in milliseconds.
+	// The update timestamp.
 	//
 	// example:
 	//

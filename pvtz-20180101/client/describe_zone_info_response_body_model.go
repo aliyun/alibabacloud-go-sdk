@@ -56,13 +56,13 @@ type iDescribeZoneInfoResponseBody interface {
 type DescribeZoneInfoResponseBody struct {
 	BindEdgeDnsClusters *DescribeZoneInfoResponseBodyBindEdgeDnsClusters `json:"BindEdgeDnsClusters,omitempty" xml:"BindEdgeDnsClusters,omitempty" type:"Struct"`
 	BindVpcs            *DescribeZoneInfoResponseBodyBindVpcs            `json:"BindVpcs,omitempty" xml:"BindVpcs,omitempty" type:"Struct"`
-	// The time when the zone was created.
+	// The creation time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2024-07-15T09:40Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The timestamp that indicates when the zone was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -80,21 +80,21 @@ type DescribeZoneInfoResponseBody struct {
 	//
 	// USER
 	CreatorType *string `json:"CreatorType,omitempty" xml:"CreatorType,omitempty"`
-	// The DNS group. Valid values:
+	// The built-in authoritative zone group. Valid values:
 	//
-	// - **NORMAL_ZONE**: Regular group
+	// - **NORMAL_ZONE**: Standard zone group.
 	//
-	// - **FAST_ZONE**: Fast group
+	// - **FAST_ZONE**: Fast zone group.
 	//
 	// example:
 	//
 	// FAST_ZONE
 	DnsGroup *string `json:"DnsGroup,omitempty" xml:"DnsGroup,omitempty"`
-	// The status of switching the DNS group for the zone. You can switch a zone between the regular and fast groups. Valid values:
+	// Indicates whether the zone is switching zone groups (between the standard zone group and the fast zone group). Valid values:
 	//
-	// - true: The DNS group is being switched.
+	// - true: Switching.
 	//
-	// - false: The DNS group is not being switched.
+	// - false: Not switching.
 	//
 	// example:
 	//
@@ -102,37 +102,37 @@ type DescribeZoneInfoResponseBody struct {
 	DnsGroupChanging *bool `json:"DnsGroupChanging,omitempty" xml:"DnsGroupChanging,omitempty"`
 	// Indicates whether the zone is a reverse lookup zone. Valid values:
 	//
-	// - true: The zone is a reverse lookup zone.
+	// - true: Yes.
 	//
-	// - false: The zone is not a reverse lookup zone.
+	// - false: No.
 	//
 	// example:
 	//
 	// false
 	IsPtr *bool `json:"IsPtr,omitempty" xml:"IsPtr,omitempty"`
-	// Indicates whether the recursive proxy for subdomains is enabled.
+	// Indicates whether recursive proxying for subdomains is enabled. Description:
 	//
-	// - ZONE: Disabled. If a non-existent subdomain is resolved, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
+	// - ZONE: Disabled. If a query is made for a non-existent subdomain under the domain name, NXDOMAIN is returned to indicate that the subdomain does not exist.
 	//
-	// - RECORD: Enabled. If a non-existent subdomain is resolved, the system queries the forwarding and recursion modules in sequence and uses the final result to respond to the DNS query.
+	// - RECORD: Enabled. If a query is made for a non-existent subdomain under the domain name, the system queries the forwarding and recursive modules in sequence and responds with the final resolution result.
 	//
 	// example:
 	//
 	// ZONE
 	ProxyPattern *string `json:"ProxyPattern,omitempty" xml:"ProxyPattern,omitempty"`
-	// The total number of DNS records in the zone.
+	// The total number of DNS records configured for the zone.
 	//
 	// example:
 	//
 	// 5
 	RecordCount *int32 `json:"RecordCount,omitempty" xml:"RecordCount,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -144,29 +144,29 @@ type DescribeZoneInfoResponseBody struct {
 	//
 	// rg-acfmykd63gt****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether secondary DNS is enabled. Valid values:
+	// Indicates whether Secondary DNS is enabled. Valid values:
 	//
-	// - **true**: Enabled
+	// - **true**: Enabled.
 	//
-	// - **false**: Disabled
+	// - **false**: Disabled.
 	//
 	// example:
 	//
 	// false
 	SlaveDns *bool `json:"SlaveDns,omitempty" xml:"SlaveDns,omitempty"`
-	// The time when the zone was last updated.
+	// The update time. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2024-07-22T09:39Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The timestamp that indicates when the zone was last updated.
+	// The update timestamp.
 	//
 	// example:
 	//
 	// 1721641148000
 	UpdateTimestamp *int64 `json:"UpdateTimestamp,omitempty" xml:"UpdateTimestamp,omitempty"`
-	// The unique ID of the zone.
+	// The ID of the zone.
 	//
 	// example:
 	//
@@ -184,11 +184,11 @@ type DescribeZoneInfoResponseBody struct {
 	//
 	// pvtz
 	ZoneTag *string `json:"ZoneTag,omitempty" xml:"ZoneTag,omitempty"`
-	// The type of the zone. Valid values:
+	// The zone type. Valid values:
 	//
 	// - **AUTH_ZONE**: Authoritative zone.
 	//
-	// - **CLOUD_PRODUCT_ZONE**: Authoritative zone for a cloud product.
+	// - **CLOUD_PRODUCT_ZONE**: Cloud product authoritative zone.
 	//
 	// example:
 	//

@@ -22,27 +22,27 @@ type iDescribeUserVpcAuthorizationsRequest interface {
 type DescribeUserVpcAuthorizationsRequest struct {
 	// The authorization type. Valid values:
 	//
-	// - NORMAL: A regular authorization.
+	// - NORMAL: Regular authorization.
 	//
-	// - CLOUD_PRODUCT: An authorization for an Alibaba Cloud service.
+	// - CLOUD_PRODUCT: Cloud service authorization.
 	//
 	// example:
 	//
 	// NORMAL
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The ID of the Alibaba Cloud account that owns the authorized resources.
+	// The ID of the Alibaba Cloud account to which the authorized resources belong.
 	//
 	// example:
 	//
 	// 141339776561****
 	AuthorizedUserId *int64 `json:"AuthorizedUserId,omitempty" xml:"AuthorizedUserId,omitempty"`
-	// The page number. The value starts from 1. The default value is 1.
+	// The page number for paging in a paged query. Settings: the starting value is 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. The maximum value is 100. The default value is 20.
+	// The data volume per page for paging in a paged query. Settings: the maximum value is 100. Default value: 20.
 	//
 	// example:
 	//

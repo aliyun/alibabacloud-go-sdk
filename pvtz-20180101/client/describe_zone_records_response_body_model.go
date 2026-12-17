@@ -24,20 +24,20 @@ type iDescribeZoneRecordsResponseBody interface {
 }
 
 type DescribeZoneRecordsResponseBody struct {
-	// The page number.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The number of entries returned per page.
 	//
 	// example:
 	//
 	// 100
 	PageSize *int32                                  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	Records  *DescribeZoneRecordsResponseBodyRecords `json:"Records,omitempty" xml:"Records,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique identifier of the request.
 	//
 	// example:
 	//

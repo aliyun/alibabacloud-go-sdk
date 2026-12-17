@@ -28,7 +28,7 @@ type DescribeStatisticSummaryRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The user\\"s IP address.
+	// The user\"s IP address.
 	//
 	// example:
 	//

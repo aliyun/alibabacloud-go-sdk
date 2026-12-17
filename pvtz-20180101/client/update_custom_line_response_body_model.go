@@ -22,7 +22,7 @@ type UpdateCustomLineResponseBody struct {
 	//
 	// 765001
 	LineId *string `json:"LineId,omitempty" xml:"LineId,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

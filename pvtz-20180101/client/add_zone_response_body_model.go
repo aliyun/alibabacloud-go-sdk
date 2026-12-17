@@ -20,19 +20,19 @@ type iAddZoneResponseBody interface {
 }
 
 type AddZoneResponseBody struct {
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 54F10A2A-C3CF-59D4-810F-F18DDD93FE20
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The unique ID of the zone.
+	// The ID of the zone, which is the unique identifier of the zone.
 	//
 	// example:
 	//

@@ -34,13 +34,13 @@ type iDescribeZonesRequest interface {
 }
 
 type DescribeZonesRequest struct {
-	// The keyword of the zone name. The search is not case-sensitive. You can set the SearchMode parameter to switch between exact search and fuzzy search. The default mode is fuzzy search.
+	// The keyword of the zone name. The keyword is case-insensitive. You can set the SearchMode parameter to specify exact search or fuzzy search. By default, fuzzy search is used.
 	//
 	// example:
 	//
 	// test
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The language of the response. Valid values:
+	// The language of the returned values. Valid values:
 	//
 	// - zh: Chinese.
 	//
@@ -52,25 +52,25 @@ type DescribeZonesRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. Pages start from page 1. Default value: 1.
+	// The page number Settings for paging in a paged query. The starting value is 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+	// The number of entries per page Settings for paging in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the VPC that is associated with the zone.
+	// The region ID of the VPC associated with the zone.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	QueryRegionId *string `json:"QueryRegionId,omitempty" xml:"QueryRegionId,omitempty"`
-	// The ID of the VPC that is associated with the zone.
+	// The ID of the VPC associated with the zone.
 	//
 	// example:
 	//
@@ -82,13 +82,13 @@ type DescribeZonesRequest struct {
 	//
 	// rg-aekz2qj7awz****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The resource tags that are added to the zone.
+	// The resource tags associated with the zone.
 	ResourceTag []*DescribeZonesRequestResourceTag `json:"ResourceTag,omitempty" xml:"ResourceTag,omitempty" type:"Repeated"`
-	// The search mode. This parameter takes effect only when the Keyword parameter is specified. Valid values:
+	// The search mode that applies to the Keyword parameter. Valid values:
 	//
-	// - **LIKE**: fuzzy search (default)
+	// - **LIKE**: fuzzy search (default).
 	//
-	// - **EXACT**: exact search
+	// - **EXACT**: exact search.
 	//
 	// Default value: **LIKE**.
 	//
@@ -97,16 +97,12 @@ type DescribeZonesRequest struct {
 	// EXACT
 	SearchMode *string `json:"SearchMode,omitempty" xml:"SearchMode,omitempty"`
 	// The list of cloud service types.
-	//
-	// example:
-	//
-	// BLINK
 	ZoneTag []*string `json:"ZoneTag,omitempty" xml:"ZoneTag,omitempty" type:"Repeated"`
-	// The type of the zones to query. Valid values:
+	// The type of zones to query. Valid values:
 	//
 	// - **AUTH_ZONE**: authoritative zones.
 	//
-	// - **CLOUD_PRODUCT_ZONE**: zones for cloud services.
+	// - **CLOUD_PRODUCT_ZONE**: zones used by cloud services.
 	//
 	// Default value: **AUTH_ZONE**.
 	//

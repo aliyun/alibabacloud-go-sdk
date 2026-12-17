@@ -24,9 +24,9 @@ type iAddResolverEndpointRequest interface {
 }
 
 type AddResolverEndpointRequest struct {
-	// The list of source IP addresses for outbound traffic. You must add at least two IP addresses. You can add up to six IP addresses.
+	// The list of source IP addresses for outbound traffic. You must add at least 2 and at most 6 IP addresses.
 	//
-	// > To ensure high availability (HA), add at least two source IP addresses for the outbound endpoint. We recommend that you allocate these IP addresses in different zones. You can add a maximum of six source IP addresses.
+	// > To ensure high availability, an outbound endpoint requires at least two outbound source IP addresses. Assign these two IP addresses to different zones. You can add up to six outbound source IP addresses for an outbound endpoint.
 	//
 	// This parameter is required.
 	IpConfig []*AddResolverEndpointRequestIpConfig `json:"IpConfig,omitempty" xml:"IpConfig,omitempty" type:"Repeated"`
@@ -36,13 +36,13 @@ type AddResolverEndpointRequest struct {
 	//
 	// - en: English.
 	//
-	// Default value: en
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The name of the endpoint. The name can be up to 20 characters long. An error is reported if the limit is exceeded.
+	// The name of the endpoint. The name can be up to 20 characters in length. An error is returned if the limit is exceeded.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type AddResolverEndpointRequest struct {
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The ID of the security group. The rules in the security group are applied to the outbound VPC.
 	//
-	// > To prevent service interruptions, you cannot change this value after you create the outbound endpoint.
+	// > To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type AddResolverEndpointRequest struct {
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	// The ID of the outbound virtual private cloud (VPC). All outbound DNS query traffic from the Resolver is forwarded through this VPC.
 	//
-	// > To prevent service interruptions, you cannot change this value after you create the outbound endpoint.
+	// > To prevent service interruptions caused by accidental operations, this value cannot be changed after the outbound endpoint is created.
 	//
 	// This parameter is required.
 	//
@@ -156,7 +156,7 @@ func (s *AddResolverEndpointRequest) Validate() error {
 }
 
 type AddResolverEndpointRequestIpConfig struct {
-	// The ID of the zone where the vSwitch resides.
+	// The zone ID of the vSwitch.
 	//
 	// This parameter is required.
 	//
@@ -164,7 +164,7 @@ type AddResolverEndpointRequestIpConfig struct {
 	//
 	// cn-hangzhou-a
 	AzId *string `json:"AzId,omitempty" xml:"AzId,omitempty"`
-	// The IPv4 CIDR block of the vSwitch.
+	// The subnet mask, which is the IPv4 CIDR block of the vSwitch.
 	//
 	// This parameter is required.
 	//
@@ -172,7 +172,7 @@ type AddResolverEndpointRequestIpConfig struct {
 	//
 	// 172.16.XX.XX/24
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// The IP address. The IP address must be within the specified CIDR block. If you leave this parameter empty, the system automatically assigns an IP address.
+	// The IP address within the range specified by the subnet mask. If left empty, the system automatically assigns an IP address.
 	//
 	// example:
 	//

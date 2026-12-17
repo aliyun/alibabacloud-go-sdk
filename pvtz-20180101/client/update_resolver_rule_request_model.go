@@ -30,9 +30,9 @@ type UpdateResolverRuleRequest struct {
 	//
 	// hr****
 	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
-	// The IP addresses and ports of external DNS servers. DNS queries are forwarded to these servers. You can specify up to six servers. Both private and public IP addresses are supported.
+	// The list of IP addresses and ports of external DNS servers. These are the IP addresses and ports of the destination servers to which DNS query traffic is forwarded. You can specify up to six destination servers. Both private and public IP addresses are supported.
 	//
-	// > If you specify a public IP address for an external DNS server, and the Elastic Compute Service (ECS) instances in the virtual private cloud (VPC) for the outbound endpoint do not have public IP addresses, enable a NAT Gateway and configure Source Network Address Translation (SNAT) entries for it.
+	// >If the specified external DNS server uses a public IP address and the ECS instances in the VPC of your outbound endpoint are not assigned public IP addresses, activate NAT Gateway and create and manage SNAT entries for the VPC NAT gateway.
 	ForwardIp []*UpdateResolverRuleRequestForwardIp `json:"ForwardIp,omitempty" xml:"ForwardIp,omitempty" type:"Repeated"`
 	// The language of the response. Valid values:
 	//
@@ -40,7 +40,7 @@ type UpdateResolverRuleRequest struct {
 	//
 	// - en: English.
 	//
-	// Default value: en
+	// Default value: en.
 	//
 	// example:
 	//
@@ -50,8 +50,9 @@ type UpdateResolverRuleRequest struct {
 	//
 	// example:
 	//
-	// Forwarding rule-test
-	Name                   *string                                            `json:"Name,omitempty" xml:"Name,omitempty"`
+	// ForwardingRule-test
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The list of priority forwarding configurations.
 	PriorityForwardConfigs []*UpdateResolverRuleRequestPriorityForwardConfigs `json:"PriorityForwardConfigs,omitempty" xml:"PriorityForwardConfigs,omitempty" type:"Repeated"`
 	// The ID of the forwarding rule.
 	//
@@ -148,19 +149,19 @@ func (s *UpdateResolverRuleRequest) Validate() error {
 }
 
 type UpdateResolverRuleRequestForwardIp struct {
-	// The IP address of the destination server.
+	// The destination IP address for forwarding.
 	//
-	// > The IP addresses in the following ranges are reserved by the system and cannot be used for external DNS servers:
+	// > IP addresses in the following ranges are reserved for the system and cannot be configured as IP addresses of the external DNS system:
 	//
-	// > 100.100.2.136-100.100.2.138
+	//  100.100.2.136-100.100.2.138
 	//
-	// > 100.100.2.116-100.100.2.118
+	//  100.100.2.116-100.100.2.118
 	//
 	// example:
 	//
 	// 172.16.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The port number of the destination server.
+	// The port number of the destination IP address for forwarding.
 	//
 	// example:
 	//
@@ -199,11 +200,32 @@ func (s *UpdateResolverRuleRequestForwardIp) Validate() error {
 }
 
 type UpdateResolverRuleRequestPriorityForwardConfigs struct {
+	// The list of DNS over HTTPS (DoH) service addresses provided by Alibaba Cloud DNS.
 	AlidnsServiceAddresses []*string `json:"AlidnsServiceAddresses,omitempty" xml:"AlidnsServiceAddresses,omitempty" type:"Repeated"`
-	CustomAddresses        []*string `json:"CustomAddresses,omitempty" xml:"CustomAddresses,omitempty" type:"Repeated"`
-	EnableStatus           *string   `json:"EnableStatus,omitempty" xml:"EnableStatus,omitempty"`
-	Priority               *int32    `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	Protocol               *string   `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
+	// The list of custom DoH service addresses.
+	CustomAddresses []*string `json:"CustomAddresses,omitempty" xml:"CustomAddresses,omitempty" type:"Repeated"`
+	// The enabling status of the priority forwarding configuration. Valid values:
+	//
+	// - enable: Enabled.
+	//
+	// - disable: Disabled.
+	//
+	// example:
+	//
+	// enable
+	EnableStatus *string `json:"EnableStatus,omitempty" xml:"EnableStatus,omitempty"`
+	// The priority of the priority forwarding configuration.
+	//
+	// example:
+	//
+	// 1
+	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
+	// The protocol used for priority forwarding.
+	//
+	// example:
+	//
+	// doh
+	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 }
 
 func (s UpdateResolverRuleRequestPriorityForwardConfigs) String() string {

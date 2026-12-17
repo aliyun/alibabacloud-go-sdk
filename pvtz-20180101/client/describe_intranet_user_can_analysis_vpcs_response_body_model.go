@@ -30,7 +30,7 @@ type DescribeIntranetUserCanAnalysisVpcsResponseBody struct {
 	//
 	// 11
 	CurPage *int32 `json:"CurPage,omitempty" xml:"CurPage,omitempty"`
-	// The number of entries returned per page.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeIntranetUserCanAnalysisVpcsResponseBody struct {
 	//
 	// C6F1D541-E7A6-447A-A2B5-9F7A20B2A8FB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of pages.
+	// The total number of pages of the queried workspaces.
 	//
 	// example:
 	//
@@ -53,8 +53,7 @@ type DescribeIntranetUserCanAnalysisVpcsResponseBody struct {
 	// example:
 	//
 	// 35
-	TotalSize *int32 `json:"TotalSize,omitempty" xml:"TotalSize,omitempty"`
-	// A list of VPCs that the user can analyze.
+	TotalSize                     *int32                                                                        `json:"TotalSize,omitempty" xml:"TotalSize,omitempty"`
 	UserCanAnalysisVpcsPopResults *DescribeIntranetUserCanAnalysisVpcsResponseBodyUserCanAnalysisVpcsPopResults `json:"UserCanAnalysisVpcsPopResults,omitempty" xml:"UserCanAnalysisVpcsPopResults,omitempty" type:"Struct"`
 }
 

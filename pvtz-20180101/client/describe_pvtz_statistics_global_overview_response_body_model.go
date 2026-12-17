@@ -16,9 +16,9 @@ type iDescribePvtzStatisticsGlobalOverviewResponseBody interface {
 }
 
 type DescribePvtzStatisticsGlobalOverviewResponseBody struct {
-	// The statistical results.
+	// The statistics result.
 	Data *DescribePvtzStatisticsGlobalOverviewResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//
@@ -62,37 +62,37 @@ func (s *DescribePvtzStatisticsGlobalOverviewResponseBody) Validate() error {
 }
 
 type DescribePvtzStatisticsGlobalOverviewResponseBodyData struct {
-	// The average resolution latency for all VPCs with traffic analysis enabled. The average resolution latency is the average time from when an Alibaba Cloud DNS server receives a DNS query to when it returns a response.
+	// The average resolution latency across all VPCs that have network traffic analysis enabled. The average resolution latency is the average time elapsed from when the Alibaba Cloud DNS server receives a DNS query request to when it generates and returns a resolution response.
 	//
 	// example:
 	//
 	// 15
 	AvgResolveLatency *int64 `json:"AvgResolveLatency,omitempty" xml:"AvgResolveLatency,omitempty"`
-	// The trend in the average resolution latency for all VPCs with traffic analysis enabled.
+	// The trend of the average resolution latency across all VPCs that have network traffic analysis enabled.
 	//
 	// example:
 	//
 	// -2
 	AvgResolveLatencyTrend *int64 `json:"AvgResolveLatencyTrend,omitempty" xml:"AvgResolveLatencyTrend,omitempty"`
-	// The average resolution success rate for all VPCs with traffic analysis enabled.
+	// The average resolution success rate across all VPCs that have network traffic analysis enabled.
 	//
 	// example:
 	//
 	// 98
 	AvgSuccessRatio *int64 `json:"AvgSuccessRatio,omitempty" xml:"AvgSuccessRatio,omitempty"`
-	// The trend in the average resolution success rate for all VPCs with traffic analysis enabled.
+	// The trend of the average resolution success rate across all VPCs that have network traffic analysis enabled.
 	//
 	// example:
 	//
 	// 1
 	AvgSuccessRatioTrend *int64 `json:"AvgSuccessRatioTrend,omitempty" xml:"AvgSuccessRatioTrend,omitempty"`
-	// The total number of resolutions for all VPCs with traffic analysis enabled.
+	// The total number of DNS resolutions across all VPCs that have network traffic analysis enabled.
 	//
 	// example:
 	//
 	// 100000
 	TotalResolveCount *int64 `json:"TotalResolveCount,omitempty" xml:"TotalResolveCount,omitempty"`
-	// The trend in the resolution volume for all VPCs with traffic analysis enabled.
+	// The trend of DNS resolution volume across all VPCs that have network traffic analysis enabled.
 	//
 	// example:
 	//

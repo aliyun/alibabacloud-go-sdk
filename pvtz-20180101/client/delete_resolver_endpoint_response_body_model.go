@@ -14,7 +14,7 @@ type iDeleteResolverEndpointResponseBody interface {
 }
 
 type DeleteResolverEndpointResponseBody struct {
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

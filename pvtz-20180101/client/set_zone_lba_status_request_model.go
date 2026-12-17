@@ -28,7 +28,7 @@ type iSetZoneLbaStatusRequest interface {
 }
 
 type SetZoneLbaStatusRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+	// Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length. For more information, see How to ensure idempotence.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type SetZoneLbaStatusRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The resolution line.
+	// The DNS line.
 	//
 	// This parameter is required.
 	//
@@ -48,7 +48,7 @@ type SetZoneLbaStatusRequest struct {
 	//
 	// default
 	Line *string `json:"Line,omitempty" xml:"Line,omitempty"`
-	// Specifies whether to enable the weight configuration. Valid values:
+	// Specifies whether to enable weight configuration. Valid values:
 	//
 	// - **true**: Enabled.
 	//
@@ -68,7 +68,7 @@ type SetZoneLbaStatusRequest struct {
 	//
 	// www
 	Rr *string `json:"Rr,omitempty" xml:"Rr,omitempty"`
-	// The DNS record type. Currently, only **A*	- and **AAAA*	- record types support the weight toggle.
+	// The DNS record type. Only **A*	- and **AAAA*	- records support the weight switch.
 	//
 	// This parameter is required.
 	//
@@ -76,13 +76,13 @@ type SetZoneLbaStatusRequest struct {
 	//
 	// A
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The IP address of the user.
+	// The user IP address.
 	//
 	// example:
 	//
 	// 127.0.0.1
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// Zone ID。
+	// The zone ID.
 	//
 	// This parameter is required.
 	//

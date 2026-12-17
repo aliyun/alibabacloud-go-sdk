@@ -26,7 +26,7 @@ type iDescribeResolverEndpointsResponseBody interface {
 type DescribeResolverEndpointsResponseBody struct {
 	// The list of endpoints.
 	Endpoints []*DescribeResolverEndpointsResponseBodyEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Repeated"`
-	// The page number of the returned data.
+	// The current page number.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DescribeResolverEndpointsResponseBody struct {
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeResolverEndpointsResponseBody struct {
 	//
 	// 1
 	TotalItems *int32 `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
-	// The total number of pages returned.
+	// The total number of pages.
 	//
 	// example:
 	//
@@ -134,13 +134,13 @@ func (s *DescribeResolverEndpointsResponseBody) Validate() error {
 }
 
 type DescribeResolverEndpointsResponseBodyEndpoints struct {
-	// The time when the endpoint was created.
+	// The creation time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2020-07-13 10:36:26
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the endpoint was created. This is a UNIX timestamp.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -166,37 +166,37 @@ type DescribeResolverEndpointsResponseBodyEndpoints struct {
 	//
 	// sg-0jld3m9yq7l2cw12****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The status of the endpoint. Description:
+	// The status of the endpoint. Valid values:
 	//
-	// - SUCCESS: The endpoint is working as expected.
+	// - SUCCESS: Normal.
 	//
-	// - INIT: The endpoint is being created.
+	// - INIT: Creating.
 	//
-	// - FAILED: The endpoint failed to be created.
+	// - FAILED: Creation failed.
 	//
-	// - CHANGE_INIT: The endpoint is being modified.
+	// - CHANGE_INIT: Updating.
 	//
-	// - CHANGE_FAILED: The endpoint failed to be modified.
+	// - CHANGE_FAILED: Update failed.
 	//
-	// - EXCEPTION: The endpoint is not working as expected.
+	// - EXCEPTION: Abnormal.
 	//
 	// example:
 	//
 	// SUCCESS
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the endpoint was last updated.
+	// The update time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
 	//
 	// 2020-07-13 10:38:24
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The time when the endpoint was last updated. This is a UNIX timestamp.
+	// The update timestamp.
 	//
 	// example:
 	//
 	// 1594607904000
 	UpdateTimestamp *int64 `json:"UpdateTimestamp,omitempty" xml:"UpdateTimestamp,omitempty"`
-	// The ID of the outbound VPC. All outbound DNS query traffic from the Resolver is forwarded through this VPC.
+	// The ID of the outbound VPC. All outbound DNS query traffic of the Resolver is forwarded through this VPC.
 	//
 	// example:
 	//
@@ -208,13 +208,13 @@ type DescribeResolverEndpointsResponseBodyEndpoints struct {
 	//
 	// vpc-test-name
 	VpcName *string `json:"VpcName,omitempty" xml:"VpcName,omitempty"`
-	// The ID of the region where the outbound VPC is located.
+	// The region ID of the outbound VPC.
 	//
 	// example:
 	//
 	// cn-zhangjiakou
 	VpcRegionId *string `json:"VpcRegionId,omitempty" xml:"VpcRegionId,omitempty"`
-	// The name of the region where the outbound VPC is located.
+	// The region name of the outbound VPC.
 	//
 	// example:
 	//
@@ -361,25 +361,25 @@ func (s *DescribeResolverEndpointsResponseBodyEndpoints) Validate() error {
 }
 
 type DescribeResolverEndpointsResponseBodyEndpointsIpConfigs struct {
-	// The ID of the zone where the vSwitch is located.
+	// The zone ID of the vSwitch.
 	//
 	// example:
 	//
 	// cn-zhangjiakou-a
 	AzId *string `json:"AzId,omitempty" xml:"AzId,omitempty"`
-	// The subnet mask, which is the IPv4 CIDR block of the vSwitch.
+	// The subnet mask and IPv4 CIDR block of the vSwitch.
 	//
 	// example:
 	//
 	// 172.16.XX.XX/24
 	CidrBlock *string `json:"CidrBlock,omitempty" xml:"CidrBlock,omitempty"`
-	// The IP address within the CIDR block.
+	// The IP address within the subnet mask range.
 	//
 	// example:
 	//
 	// 172.16.XX.XX
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//

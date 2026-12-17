@@ -26,9 +26,9 @@ type iDescribeRegionsRequest interface {
 type DescribeRegionsRequest struct {
 	// The supported language. Valid values:
 	//
-	// - zh-CN: Chinese
+	// - zh-CN: Chinese.
 	//
-	// - en-US: English
+	// - en-US: English.
 	//
 	// Default value: en-US.
 	//
@@ -38,7 +38,7 @@ type DescribeRegionsRequest struct {
 	//
 	// zh-CN
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// The ID of the Alibaba Cloud account to which the authorized resources belong.
+	// The ID of the Alibaba Cloud account to which the authorized resource belongs.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type DescribeRegionsRequest struct {
 	AuthorizedUserId *int64 `json:"AuthorizedUserId,omitempty" xml:"AuthorizedUserId,omitempty"`
 	// The language of the response. Valid values:
 	//
-	// - **zh**: Chinese.
+	// 	- **zh**: Chinese.
 	//
-	// - **en**: English.
+	// 	- **en**: English.
 	//
 	// Default value: **en**.
 	//
@@ -60,11 +60,11 @@ type DescribeRegionsRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The scenario. Valid values:
 	//
-	// - AUTH: built-in authoritative server
+	// - AUTH: built-in authoritative DNS.
 	//
-	// - FWD: forwarding management
+	// - FWD: forwarding management.
 	//
-	// - RA: traffic analysis
+	// - RA: network traffic analysis.
 	//
 	// example:
 	//
@@ -76,11 +76,13 @@ type DescribeRegionsRequest struct {
 	//
 	// 192.0.XX.XX
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// The type of the VPC. Valid values:
+	// The VPC type. Valid values:
 	//
 	// - STANDARD: standard VPC.
 	//
-	// - EDS: Elastic Desktop Service (EDS) VPC.
+	// - EDS: EDS workspace VPC.
+	//
+	// Default value: STANDARD.
 	//
 	// example:
 	//

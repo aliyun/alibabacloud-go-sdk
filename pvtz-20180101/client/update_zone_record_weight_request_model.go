@@ -20,7 +20,7 @@ type iUpdateZoneRecordWeightRequest interface {
 }
 
 type UpdateZoneRecordWeightRequest struct {
-	// The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, the system automatically generates a value. To ensure uniqueness across different requests, the value cannot exceed 64 ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, the server generates a random value. The token must be unique across different requests and can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type UpdateZoneRecordWeightRequest struct {
 	//
 	// 5808
 	RecordId *int64 `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The updated weight value `[0,100]`.
+	// The updated weight. Valid values: 0 to 100.
 	//
 	// This parameter is required.
 	//
