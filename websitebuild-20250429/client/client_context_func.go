@@ -4796,6 +4796,54 @@ func (client *Client) GetAppTemplateWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
+// Queries the intelligent translation configuration of an application.
+//
+// Description:
+//
+// Queries the AutoTranslate configuration of a website. Returns the translation switch, source language, list of target languages, frontend switcher display mode, translation billing pre-check information, and the catalog of 105 supported languages from the backend single source of truth. The caller must be the account that owns the application instance corresponding to the BizId.
+//
+// @param request - GetAppTranslateConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetAppTranslateConfigResponse
+func (client *Client) GetAppTranslateConfigWithContext(ctx context.Context, request *GetAppTranslateConfigRequest, runtime *dara.RuntimeOptions) (_result *GetAppTranslateConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetAppTranslateConfig"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetAppTranslateConfigResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the details of website requirement analysis.
 //
 // @param request - GetAppWebsiteRequirementAnalysisForPartnerRequest
@@ -12119,6 +12167,84 @@ func (client *Client) UpdateAppSupabaseSecretWithContext(ctx context.Context, re
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateAppSupabaseSecretResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the intelligent translation configuration for an application.
+//
+// Description:
+//
+// Updates the AutoTranslate configuration for a website. This operation supports configuring the enablement switch, source language, target language list, display mode, target selector, and crawler skip switch. When translation is enabled, SourceLanguage and TargetLanguages are required. After the configuration is saved, the platform automatically refreshes the website translation configuration. When translation is disabled, only the switch is turned off and the existing configuration is retained. The caller must be the account to which the application instance corresponding to the BizId belongs.
+//
+// @param tmpReq - UpdateAppTranslateConfigRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateAppTranslateConfigResponse
+func (client *Client) UpdateAppTranslateConfigWithContext(ctx context.Context, tmpReq *UpdateAppTranslateConfigRequest, runtime *dara.RuntimeOptions) (_result *UpdateAppTranslateConfigResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateAppTranslateConfigShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.TargetLanguages) {
+		request.TargetLanguagesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TargetLanguages, dara.String("TargetLanguages"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BizId) {
+		query["BizId"] = request.BizId
+	}
+
+	if !dara.IsNil(request.DisplayMode) {
+		query["DisplayMode"] = request.DisplayMode
+	}
+
+	if !dara.IsNil(request.Enabled) {
+		query["Enabled"] = request.Enabled
+	}
+
+	if !dara.IsNil(request.SkipBotTranslate) {
+		query["SkipBotTranslate"] = request.SkipBotTranslate
+	}
+
+	if !dara.IsNil(request.SourceLanguage) {
+		query["SourceLanguage"] = request.SourceLanguage
+	}
+
+	if !dara.IsNil(request.TargetLanguagesShrink) {
+		query["TargetLanguages"] = request.TargetLanguagesShrink
+	}
+
+	if !dara.IsNil(request.TargetSelector) {
+		query["TargetSelector"] = request.TargetSelector
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateAppTranslateConfig"),
+		Version:     dara.String("2025-04-29"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateAppTranslateConfigResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

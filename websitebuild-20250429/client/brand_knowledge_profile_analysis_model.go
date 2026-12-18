@@ -21,6 +21,8 @@ type iBrandKnowledgeProfileAnalysis interface {
 	GetExcludedMaterials() []*string
 	SetFaqs(v []*BrandKnowledgeProfileFaq) *BrandKnowledgeProfileAnalysis
 	GetFaqs() []*BrandKnowledgeProfileFaq
+	SetImpression(v *BrandKnowledgeProfile) *BrandKnowledgeProfileAnalysis
+	GetImpression() *BrandKnowledgeProfile
 	SetKeywords(v []*string) *BrandKnowledgeProfileAnalysis
 	GetKeywords() []*string
 	SetName(v string) *BrandKnowledgeProfileAnalysis
@@ -46,11 +48,11 @@ type iBrandKnowledgeProfileAnalysis interface {
 }
 
 type BrandKnowledgeProfileAnalysis struct {
-	// The differentiation advantages of the brand.
+	// The differentiating advantages of the brand.
 	//
 	// example:
 	//
-	// Providing implementation support based on business processes
+	// Provides implementation support based on business processes
 	Advantages *string `json:"Advantages,omitempty" xml:"Advantages,omitempty"`
 	// The knowledge base version at the start of the analysis.
 	//
@@ -58,27 +60,29 @@ type BrandKnowledgeProfileAnalysis struct {
 	//
 	// 1
 	BaseVersion *int64 `json:"BaseVersion,omitempty" xml:"BaseVersion,omitempty"`
-	// The profile of the brand or collection object.
+	// The profile of the brand or collected object.
 	//
 	// example:
 	//
-	// Providing software services for enterprises
+	// Provides software services to enterprises
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The list of source evidence supporting the analysis results.
+	// The list of source evidence used to support the analysis results.
 	Evidence []*BrandKnowledgeProfileEvidence `json:"Evidence,omitempty" xml:"Evidence,omitempty" type:"Repeated"`
-	// The unread materials and reasons for this analysis.
+	// The materials not read during this analysis and the corresponding reasons.
 	ExcludedMaterials []*string `json:"ExcludedMaterials,omitempty" xml:"ExcludedMaterials,omitempty" type:"Repeated"`
 	// The list of brand FAQs with answers.
 	Faqs []*BrandKnowledgeProfileFaq `json:"Faqs,omitempty" xml:"Faqs,omitempty" type:"Repeated"`
+	// The independent brand impression, saved after a successful analysis.
+	Impression *BrandKnowledgeProfile `json:"Impression,omitempty" xml:"Impression,omitempty"`
 	// The list of core brand keywords.
 	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
 	// The brand name.
 	//
 	// example:
 	//
-	// Example Technology
+	// Sample Technology
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The one-sentence positioning of the brand.
+	// The one-sentence positioning statement of the brand.
 	//
 	// example:
 	//
@@ -90,7 +94,7 @@ type BrandKnowledgeProfileAnalysis struct {
 	//
 	// Enterprise collaboration software and implementation services
 	Products *string `json:"Products,omitempty" xml:"Products,omitempty"`
-	// The list of recommended questions for GEO monitoring.
+	// The list of suggested questions for GEO monitoring.
 	Questions []*BrandKnowledgeQuestion `json:"Questions,omitempty" xml:"Questions,omitempty" type:"Repeated"`
 	// The list of web page IDs successfully read during the analysis.
 	ReadPageIds []*string `json:"ReadPageIds,omitempty" xml:"ReadPageIds,omitempty" type:"Repeated"`
@@ -108,9 +112,9 @@ type BrandKnowledgeProfileAnalysis struct {
 	//
 	// bwb_example001
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The list of web page IDs where body text was not read during the analysis.
+	// The list of web page IDs from which the main content was not read during the analysis.
 	UnreadPageIds []*string `json:"UnreadPageIds,omitempty" xml:"UnreadPageIds,omitempty" type:"Repeated"`
-	// The tone used in content creation.
+	// The writing tone used for content creation.
 	//
 	// example:
 	//
@@ -148,6 +152,10 @@ func (s *BrandKnowledgeProfileAnalysis) GetExcludedMaterials() []*string {
 
 func (s *BrandKnowledgeProfileAnalysis) GetFaqs() []*BrandKnowledgeProfileFaq {
 	return s.Faqs
+}
+
+func (s *BrandKnowledgeProfileAnalysis) GetImpression() *BrandKnowledgeProfile {
+	return s.Impression
 }
 
 func (s *BrandKnowledgeProfileAnalysis) GetKeywords() []*string {
@@ -224,6 +232,11 @@ func (s *BrandKnowledgeProfileAnalysis) SetFaqs(v []*BrandKnowledgeProfileFaq) *
 	return s
 }
 
+func (s *BrandKnowledgeProfileAnalysis) SetImpression(v *BrandKnowledgeProfile) *BrandKnowledgeProfileAnalysis {
+	s.Impression = v
+	return s
+}
+
 func (s *BrandKnowledgeProfileAnalysis) SetKeywords(v []*string) *BrandKnowledgeProfileAnalysis {
 	s.Keywords = v
 	return s
@@ -296,6 +309,11 @@ func (s *BrandKnowledgeProfileAnalysis) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.Impression != nil {
+		if err := s.Impression.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.Questions != nil {

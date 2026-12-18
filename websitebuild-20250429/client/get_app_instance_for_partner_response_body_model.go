@@ -321,7 +321,7 @@ type GetAppInstanceForPartnerResponseBodyModule struct {
 	//
 	// example:
 	//
-	// https://yzm.zshud.com:34901/cloud-phone/养生_1763631730804.png
+	// https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png
 	IconUrl *string `json:"IconUrl,omitempty" xml:"IconUrl,omitempty"`
 	// The application name.
 	//

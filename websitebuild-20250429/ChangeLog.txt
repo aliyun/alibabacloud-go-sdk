@@ -1,3 +1,8 @@
+2026-12-18 Version: v2.28.0
+- Support API GetAppTranslateConfig.
+- Support API UpdateAppTranslateConfig.
+
+
 2026-12-17 Version: v2.27.2
 - Generated golang 2025-04-29 for WebsiteBuild.
 
