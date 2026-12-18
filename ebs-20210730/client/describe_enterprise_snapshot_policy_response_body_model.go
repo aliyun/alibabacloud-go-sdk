@@ -24,7 +24,7 @@ type iDescribeEnterpriseSnapshotPolicyResponseBody interface {
 }
 
 type DescribeEnterpriseSnapshotPolicyResponseBody struct {
-	// The pagination token (Token) returned for the next query.
+	// The query token. The value is the NextToken parameter value returned from the previous API call.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type DescribeEnterpriseSnapshotPolicyResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paged queries.
+	// The number of records per page for paged queries.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The list of policies.
+	// The policy list.
 	Policies []*DescribeEnterpriseSnapshotPolicyResponseBodyPolicies `json:"Policies,omitempty" xml:"Policies,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -50,7 +50,7 @@ type DescribeEnterpriseSnapshotPolicyResponseBody struct {
 	//
 	// 549BB71F-6778-53CE-AA73-E94ACE802AB4
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -140,17 +140,17 @@ type DescribeEnterpriseSnapshotPolicyResponseBodyPolicies struct {
 	//
 	// 2023-06-24T06:03:35Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The snapshot cross-region copy information.
+	// The cross-region snapshot copy information.
 	CrossRegionCopyInfo *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo `json:"CrossRegionCopyInfo,omitempty" xml:"CrossRegionCopyInfo,omitempty" type:"Struct"`
-	// The snapshot policy description.
+	// The description of the snapshot policy.
 	//
 	// example:
 	//
-	// xxx
+	// A snapshot policy for demonstration
 	Desc *string `json:"Desc,omitempty" xml:"Desc,omitempty"`
-	// The list of bound cloud disk IDs.
+	// The list of bound cloud disks.
 	DiskIds []*string `json:"DiskIds,omitempty" xml:"DiskIds,omitempty" type:"Repeated"`
-	// The snapshot managed status.
+	// The snapshot hosting status.
 	//
 	// example:
 	//
@@ -160,9 +160,9 @@ type DescribeEnterpriseSnapshotPolicyResponseBodyPolicies struct {
 	//
 	// example:
 	//
-	// xxx
+	// demo-snapshot-policy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The snapshot policy ID.
+	// The ID of the snapshot policy.
 	//
 	// example:
 	//
@@ -174,11 +174,11 @@ type DescribeEnterpriseSnapshotPolicyResponseBodyPolicies struct {
 	//
 	// rg-xxx
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The snapshot policy retention rule.
+	// The retention rule of the snapshot policy.
 	RetainRule *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule `json:"RetainRule,omitempty" xml:"RetainRule,omitempty" type:"Struct"`
-	// The snapshot policy schedule rule.
+	// The scheduling rule of the snapshot policy.
 	Schedule *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule `json:"Schedule,omitempty" xml:"Schedule,omitempty" type:"Struct"`
-	// The special retention rules for the snapshot policy.
+	// The special retention rules of the snapshot policy.
 	SpecialRetainRules *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules `json:"SpecialRetainRules,omitempty" xml:"SpecialRetainRules,omitempty" type:"Struct"`
 	// The status. Valid values:
 	//
@@ -190,7 +190,7 @@ type DescribeEnterpriseSnapshotPolicyResponseBodyPolicies struct {
 	//
 	// DISABLED
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The snapshot policy storage rule.
+	// The storage rule of the snapshot policy.
 	StorageRule *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesStorageRule `json:"StorageRule,omitempty" xml:"StorageRule,omitempty" type:"Struct"`
 	// the pair tags
 	Tags []*DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
@@ -200,7 +200,7 @@ type DescribeEnterpriseSnapshotPolicyResponseBodyPolicies struct {
 	//
 	// 10
 	TargetCount *int32 `json:"TargetCount,omitempty" xml:"TargetCount,omitempty"`
-	// The type. Valid values:
+	// The target type. Valid values:
 	//
 	// - DISK
 	//
@@ -401,7 +401,7 @@ func (s *DescribeEnterpriseSnapshotPolicyResponseBodyPolicies) Validate() error 
 }
 
 type DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo struct {
-	// Indicates whether cross-region copy is enabled.
+	// Indicates whether cross-region replication is enabled.
 	//
 	// example:
 	//
@@ -451,13 +451,13 @@ func (s *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfo
 }
 
 type DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesCrossRegionCopyInfoRegions struct {
-	// The snapshot copy destination region.
+	// The destination region for the snapshot copy.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The number of days to retain snapshots at the destination region.
+	// The number of days to retain snapshots in the destination region.
 	//
 	// example:
 	//
@@ -508,7 +508,7 @@ type DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule struct {
 	//
 	// 14
 	TimeInterval *int32 `json:"TimeInterval,omitempty" xml:"TimeInterval,omitempty"`
-	// The retention time unit.
+	// The unit of the retention time.
 	//
 	// example:
 	//
@@ -556,7 +556,7 @@ func (s *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesRetainRule) Validat
 }
 
 type DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule struct {
-	// The cron expression.
+	// The crontab expression.
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
 }
 
@@ -582,7 +582,7 @@ func (s *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSchedule) Validate(
 }
 
 type DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules struct {
-	// Indicates whether special retention is enabled.
+	// Indicates whether the special retention time is enabled.
 	//
 	// example:
 	//
@@ -632,7 +632,7 @@ func (s *DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRules)
 }
 
 type DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRules struct {
-	// The special period unit.
+	// The unit of the special period.
 	//
 	// example:
 	//
@@ -644,7 +644,7 @@ type DescribeEnterpriseSnapshotPolicyResponseBodyPoliciesSpecialRetainRulesRules
 	//
 	// 1
 	TimeInterval *int32 `json:"TimeInterval,omitempty" xml:"TimeInterval,omitempty"`
-	// The retention time unit.
+	// The unit of the retention time.
 	//
 	// example:
 	//

@@ -38,7 +38,7 @@ type iCreateEnterpriseSnapshotPolicyRequest interface {
 }
 
 type CreateEnterpriseSnapshotPolicyRequest struct {
-	// Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -50,17 +50,17 @@ type CreateEnterpriseSnapshotPolicyRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// A snapshot policy for demonstration
 	Desc *string `json:"Desc,omitempty" xml:"Desc,omitempty"`
-	// The Policy Name.
+	// The policy name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// xx
+	// demo-snapshot-policy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.
+	// The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.
 	//
 	// This parameter is required.
 	//
@@ -68,11 +68,11 @@ type CreateEnterpriseSnapshotPolicyRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
-	// xxx
+	// rg-abcdefg1hijklmn
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The retention rule.
 	//
@@ -84,7 +84,7 @@ type CreateEnterpriseSnapshotPolicyRequest struct {
 	Schedule *CreateEnterpriseSnapshotPolicyRequestSchedule `json:"Schedule,omitempty" xml:"Schedule,omitempty" type:"Struct"`
 	// The special retention rules.
 	SpecialRetainRules *CreateEnterpriseSnapshotPolicyRequestSpecialRetainRules `json:"SpecialRetainRules,omitempty" xml:"SpecialRetainRules,omitempty" type:"Struct"`
-	// The status. Valid values:
+	// The state. Valid values:
 	//
 	// - DISABLED
 	//
@@ -96,7 +96,7 @@ type CreateEnterpriseSnapshotPolicyRequest struct {
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The advanced snapshot feature.
 	StorageRule *CreateEnterpriseSnapshotPolicyRequestStorageRule `json:"StorageRule,omitempty" xml:"StorageRule,omitempty" type:"Struct"`
-	// The tag key-value pairs. Valid values of n: 1 to 20.
+	// The tag key-value pairs. Valid values of N: 1 to 20.
 	Tag []*CreateEnterpriseSnapshotPolicyRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The type. Valid values:
 	//
@@ -328,13 +328,13 @@ func (s *CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfo) Validate() er
 }
 
 type CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions struct {
-	// The ID of the destination region for snapshot replication. You can invoke [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) to query the region information of existing asynchronous replication relationships.
+	// The ID of the destination region for snapshot replication. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the region information of existing asynchronous replication relationships.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The number of days to retain snapshots in the destination region. The value must be greater than 1.
+	// The number of days to retain snapshots in the destination region. Valid values: greater than 1.
 	//
 	// example:
 	//
@@ -373,13 +373,13 @@ func (s *CreateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions) Valida
 }
 
 type CreateEnterpriseSnapshotPolicyRequestRetainRule struct {
-	// The number of snapshots to retain. Valid values: 1 to 256.
+	// The number of retained snapshots. Valid values: 1 to 256.
 	//
 	// example:
 	//
 	// 10
 	Number *int32 `json:"Number,omitempty" xml:"Number,omitempty"`
-	// The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
+	// The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.
 	//
 	// example:
 	//
@@ -437,9 +437,9 @@ func (s *CreateEnterpriseSnapshotPolicyRequestRetainRule) Validate() error {
 }
 
 type CreateEnterpriseSnapshotPolicyRequestSchedule struct {
-	// The cycle and time at which the policy is executed. Specify the value in a cron expression.
+	// The cycle and time for policy execution. Use a cron expression.
 	//
-	// For example, `0 0 4 1/1 	- ?` specifies that the snapshot operation is performed at 4:00 AM every day, starting from the first day of each month.
+	// For example, 0 0 4 1/1 	- ? indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
 	//
 	// This parameter is required.
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
@@ -521,7 +521,7 @@ func (s *CreateEnterpriseSnapshotPolicyRequestSpecialRetainRules) Validate() err
 }
 
 type CreateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules struct {
-	// The period unit for specially retained snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is specially retained. The retention duration is determined by TimeUnit and TimeInterval. Valid values:
+	// The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:
 	//
 	// - WEEKS
 	//
@@ -533,7 +533,7 @@ type CreateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules struct {
 	//
 	// WEEKS
 	SpecialPeriodUnit *string `json:"SpecialPeriodUnit,omitempty" xml:"SpecialPeriodUnit,omitempty"`
-	// The time interval of the retention rule. The unit is specified by the TimeUnit parameter. The value must be greater than 1.
+	// The time interval of the retention rule. The unit is specified by the TimeUnit parameter. Valid values: greater than 1.
 	//
 	// example:
 	//

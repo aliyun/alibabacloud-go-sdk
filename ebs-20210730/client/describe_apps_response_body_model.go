@@ -32,7 +32,7 @@ type iDescribeAppsResponseBody interface {
 }
 
 type DescribeAppsResponseBody struct {
-	// The details about the access denial.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type DescribeAppsResponseBody struct {
 	//
 	// OK
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace the %s variable in the ErrMessage error message.
+	// The dynamic error message, which is used to replace the %s placeholder in the ErrMessage response parameter.
 	//
 	// example:
 	//
-	// -
+	// Custom error occurred
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The HTTP status code.
 	//
@@ -76,7 +76,7 @@ type DescribeAppsResponseBody struct {
 	//
 	// A1C00637-AC84-5EFD-89B5-D5CE39F0F2B1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -208,13 +208,13 @@ type DescribeAppsResponseBodyAppInfos struct {
 	//
 	// app-bd5e3533
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The application name. This parameter takes effect only when ReportType is set to present.
+	// The application name. This parameter is optional and takes effect only when ReportType is set to present.
 	//
 	// example:
 	//
 	// app1
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The tags contained in the user application.
+	// The tags associated with the application.
 	//
 	// example:
 	//
@@ -230,25 +230,25 @@ type DescribeAppsResponseBodyAppInfos struct {
 	//
 	// example:
 	//
-	// This app is used to collect cloud disk usage statistics across the network
+	// This application is used to collect statistics on the overall cloud disk usage
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether delivery to EventBridge is enabled.
+	// Specifies whether to deliver events to EventBridge.
 	EventBridgeSendEnabled *bool `json:"EventBridgeSendEnabled,omitempty" xml:"EventBridgeSendEnabled,omitempty"`
 	// The modification time in UTC.
 	//
 	// example:
 	//
-	// 2025-11-14T02:11:32Z
+	// 1796028600290
 	ModifyTime *int64 `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// Indicates whether delivery to CloudMonitor is enabled.
+	// Specifies whether to deliver metrics to CloudMonitor.
 	MonitorSendEnabled *bool `json:"MonitorSendEnabled,omitempty" xml:"MonitorSendEnabled,omitempty"`
-	// Indicates whether report sending is enabled.
+	// Specifies whether to send reports.
 	//
 	// example:
 	//
 	// true
 	ReportSendEnabled *bool `json:"ReportSendEnabled,omitempty" xml:"ReportSendEnabled,omitempty"`
-	// Indicates whether delivery to Simple Log Service (SLS) is enabled.
+	// Specifies whether to deliver logs to Simple Log Service.
 	SlsSendEnabled *bool `json:"SlsSendEnabled,omitempty" xml:"SlsSendEnabled,omitempty"`
 	// The report subscription period.
 	//
@@ -258,9 +258,9 @@ type DescribeAppsResponseBodyAppInfos struct {
 	SubscribePeriod *string `json:"SubscribePeriod,omitempty" xml:"SubscribePeriod,omitempty"`
 	// The subscription status. Valid values:
 	//
-	// - Subscribe: subscribed.
+	// - Subscribe: Subscribed.
 	//
-	// - UnSubscribe: not subscribed.
+	// - UnSubscribe: Unsubscribed.
 	//
 	// example:
 	//

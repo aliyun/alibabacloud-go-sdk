@@ -30,7 +30,7 @@ type iDescribeMetricDataRequest interface {
 }
 
 type DescribeMetricDataRequest struct {
-	// The method for aggregating data over time. Valid values:
+	// The aggregation method for the time dimension. Valid values:
 	//
 	// - SUM_OVER_TIME
 	//
@@ -42,65 +42,69 @@ type DescribeMetricDataRequest struct {
 	//
 	// - MIN_OVER_TIME
 	//
-	// - SUM_OVER_TIME_LCRO: The sum of values in a left-closed, right-open interval.
+	// - SUM_OVER_TIME_LCRO: calculates the sum over a left-closed and right-open interval.
 	//
-	// - AVG_OVER_TIME_LCRO: The average of values in a left-closed, right-open interval.
+	// - AVG_OVER_TIME_LCRO: calculates the average over a left-closed and right-open interval.
 	//
-	// - SUM_OVER_TIME_LORC: The sum of values in a left-open, right-closed interval.
+	// - SUM_OVER_TIME_LORC: calculates the sum over a left-open and right-closed interval.
 	//
-	// - AVG_OVER_TIME_LORC: The average of values in a left-open, right-closed interval.
+	// - AVG_OVER_TIME_LORC: calculates the average over a left-open and right-closed interval.
 	//
 	// example:
 	//
 	// AVG_OVER_TIME
 	AggreOps *string `json:"AggreOps,omitempty" xml:"AggreOps,omitempty"`
-	// The method for aggregating data across different lines. Valid values:
+	// The aggregation method across time series. Valid values:
 	//
-	// - NON: No aggregation is performed.
+	// - NON: Does not perform aggregation.
 	//
-	// - SUM: The sum of values.
+	// - SUM: Calculates the sum.
 	//
-	// - AVG: The average of values.
+	// - AVG: Calculates the average.
 	//
-	// - COUNT: The number of values.
+	// - COUNT: Calculates the count.
 	//
-	// - MAX: The maximum value.
+	// - MAX: Calculates the maximum value.
 	//
-	// - MIN: The minimum value.
+	// - MIN: Calculates the minimum value.
 	//
 	// example:
 	//
 	// NON
 	AggreOverLineOps *string `json:"AggreOverLineOps,omitempty" xml:"AggreOverLineOps,omitempty"`
-	// A map of dimensions in the JSON format. The map specifies the dimensions to query. The following keys are supported:
+	// The dimension map in JSON format, which specifies the dimensions to query. Valid keys:
 	//
-	// - DiskId: The disk name, such as d-xxx.
+	// - DiskId: the cloud disk ID, such as d-xxx.
 	//
-	// - DeviceType: The disk category. \\`system\\` indicates a system disk and \\`data\\` indicates a data disk.
+	// - DeviceType: the cloud disk category. Valid values: system (system cloud disk) and data (data cloud disk).
 	//
-	// - DeviceCategory: The disk type, such as cloud_essd.
+	// - DeviceCategory: the cloud disk type, such as cloud_essd.
 	//
-	// - EcsInstanceId: The name of the ECS instance to which the disk is attached, such as i-xxx.
+	// - EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached, such as i-xxx.
 	//
-	// - Azone: The zone, such as cn-hangzhou-a.
+	// - Azone: the zone, such as cn-hangzhou-a.
 	//
-	// The returned results are the intersection of all specified dimension-based filter conditions.
+	// The returned results are the intersection of all dimension filter conditions.
 	//
 	// example:
 	//
 	// {"DiskId":["d-bp14xxxx","d-bp11xxxx"], "DeviceCategory": ["cloud_essd"]}
 	Dimensions *string `json:"Dimensions,omitempty" xml:"Dimensions,omitempty"`
-	// The end of the time range to query metric data. The time cannot be later than the current time. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The end time to retrieve metric data. The end time cannot be later than the current time. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//
 	// 2023-11-21T02:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// A list of fields for grouping and aggregation.
+	// The list of fields used for grouping and aggregation.
 	GroupByLabels []*string `json:"GroupByLabels,omitempty" xml:"GroupByLabels,omitempty" type:"Repeated"`
-	// The name of the metric. Valid values:
+	// The metric name. Valid values:
+	//
+	//
 	//
 	// - disk_bps_percent
+	//
+	// - disk_burst_io_count
 	//
 	// - disk_iops_percent
 	//
@@ -122,19 +126,19 @@ type DescribeMetricDataRequest struct {
 	//
 	// disk_bps_percent
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// The interval at which to query metric data. Unit: seconds. The default value is 5. Valid values:
+	// The interval to retrieve metric data. Unit: seconds. Default value: 5. Valid values:
 	//
-	// - 5: 5-second precision. You can query data within a 12-hour time range.
+	// - 5: 5-second precision. The maximum query time range is 12 hours.
 	//
-	// - 10: 10-second precision. You can query data within a 24-hour time range.
+	// - 10: 10-second precision. The maximum query time range is 24 hours.
 	//
-	// - 60: 60-second precision. You can query data within a 7-day time range.
+	// - 60: 60-second precision. The maximum query time range is 7 days.
 	//
-	// - 300: 300-second precision. You can query data within a 30-day time range.
+	// - 300: 300-second precision. The maximum query time range is 30 days.
 	//
-	// - 600: 600-second precision. You can query data within a 30-day time range.
+	// - 600: 600-second precision. The maximum query time range is 30 days.
 	//
-	// - 3600: 3600-second precision. You can query data within a 30-day time range.
+	// - 3600: 3600-second precision. The maximum query time range is 30 days.
 	//
 	// example:
 	//
@@ -146,7 +150,7 @@ type DescribeMetricDataRequest struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range to query metric data. The start time can be up to 30 days before the current time. If you leave both the StartTime and EndTime parameters empty, the system queries the metrics for the most recent period. The time must be in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The start time to retrieve metric data. The earliest start time can be 30 days before the current time. If both the StartTime and EndTime parameters are left empty, the monitoring metrics of the most recent period are queried by default. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
 	//
 	// example:
 	//

@@ -34,7 +34,7 @@ type iUpdateEnterpriseSnapshotPolicyRequest interface {
 }
 
 type UpdateEnterpriseSnapshotPolicyRequest struct {
-	// Ensures the idempotence of the request. Generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken value supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -46,15 +46,15 @@ type UpdateEnterpriseSnapshotPolicyRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// Snapshot policy for demonstration
 	Desc *string `json:"Desc,omitempty" xml:"Desc,omitempty"`
-	// The ID of the policy to modify.
+	// The Policy Name of the snapshot policy to be modified.
 	//
 	// example:
 	//
-	// xxx
+	// demoAbc
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The snapshot policy ID.
+	// The ID of the snapshot policy.
 	//
 	// This parameter is required.
 	//
@@ -62,7 +62,7 @@ type UpdateEnterpriseSnapshotPolicyRequest struct {
 	//
 	// esp-xxx
 	PolicyId *string `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The region ID. You can call [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type UpdateEnterpriseSnapshotPolicyRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The retention rule.
 	RetainRule *UpdateEnterpriseSnapshotPolicyRequestRetainRule `json:"RetainRule,omitempty" xml:"RetainRule,omitempty" type:"Struct"`
-	// The schedule rule.
+	// The scheduling rule.
 	Schedule *UpdateEnterpriseSnapshotPolicyRequestSchedule `json:"Schedule,omitempty" xml:"Schedule,omitempty" type:"Struct"`
 	// The special retention rules.
 	SpecialRetainRules *UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRules `json:"SpecialRetainRules,omitempty" xml:"SpecialRetainRules,omitempty" type:"Struct"`
@@ -86,7 +86,7 @@ type UpdateEnterpriseSnapshotPolicyRequest struct {
 	//
 	// ENABLED
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The advanced snapshot feature.
+	// The advanced snapshot features.
 	StorageRule *UpdateEnterpriseSnapshotPolicyRequestStorageRule `json:"StorageRule,omitempty" xml:"StorageRule,omitempty" type:"Struct"`
 }
 
@@ -281,7 +281,7 @@ func (s *UpdateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfo) Validate() er
 }
 
 type UpdateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions struct {
-	// The destination region ID for snapshot replication. You can call [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) to query the region information of existing asynchronous replication relationships.
+	// The ID of the destination region for snapshot replication. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the region information of existing asynchronous replication relationships.
 	//
 	// example:
 	//
@@ -326,7 +326,7 @@ func (s *UpdateEnterpriseSnapshotPolicyRequestCrossRegionCopyInfoRegions) Valida
 }
 
 type UpdateEnterpriseSnapshotPolicyRequestRetainRule struct {
-	// The number of snapshots to retain. Valid values: 1 to 256.
+	// The number of retained snapshots. Valid values: 1 to 256.
 	//
 	// example:
 	//
@@ -338,7 +338,7 @@ type UpdateEnterpriseSnapshotPolicyRequestRetainRule struct {
 	//
 	// 14
 	TimeInterval *int32 `json:"TimeInterval,omitempty" xml:"TimeInterval,omitempty"`
-	// The unit of the retention time. Valid values:
+	// The unit of the retention period. Valid values:
 	//
 	// - DAYS
 	//
@@ -390,9 +390,9 @@ func (s *UpdateEnterpriseSnapshotPolicyRequestRetainRule) Validate() error {
 }
 
 type UpdateEnterpriseSnapshotPolicyRequestSchedule struct {
-	// The execution cycle and time of the policy. A cron expression is used.
+	// The cycle and time for policy execution. A cron expression is used.
 	//
-	// For example, `0 0 4 1/1 	- ?` specifies that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
+	// For example, `0 0 4 1/1 	- ?` indicates that the snapshot operation is performed at 04:00 every day, starting from the first day of each month.
 	//
 	// This parameter is required.
 	CronExpression *string `json:"CronExpression,omitempty" xml:"CronExpression,omitempty"`
@@ -474,7 +474,7 @@ func (s *UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRules) Validate() err
 }
 
 type UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules struct {
-	// The period unit for special retention snapshots. For example, if this parameter is set to WEEKS, the first snapshot of each week is given special retention. The retention duration is determined by the TimeUnit and TimeInterval parameters. Valid values:
+	// The period unit for specially retained snapshots. If this parameter is set to WEEKS, special retention is provided for the first snapshot of each week. The retention period is determined by the TimeUnit and TimeInterval parameters. Valid values:
 	//
 	// - WEEKS
 	//
@@ -492,7 +492,7 @@ type UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules struct {
 	//
 	// 30
 	TimeInterval *int32 `json:"TimeInterval,omitempty" xml:"TimeInterval,omitempty"`
-	// The unit of the retention time for special snapshots. Valid values:
+	// The unit of the retention period for special snapshots. Valid values:
 	//
 	// - DAYS
 	//
@@ -544,7 +544,7 @@ func (s *UpdateEnterpriseSnapshotPolicyRequestSpecialRetainRulesRules) Validate(
 }
 
 type UpdateEnterpriseSnapshotPolicyRequestStorageRule struct {
-	// Specifies whether to enable instant access for snapshots. Valid values:
+	// Specifies whether to enable instant access to snapshots. Valid values:
 	//
 	// - true
 	//

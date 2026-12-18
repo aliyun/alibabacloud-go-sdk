@@ -20,7 +20,7 @@ type iDescribeMetricDataResponseBody interface {
 }
 
 type DescribeMetricDataResponseBody struct {
-	// A collection of monitoring data for the disk.
+	// The collection of monitoring data for cloud disks.
 	DataList []*DescribeMetricDataResponseBodyDataList `json:"DataList,omitempty" xml:"DataList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -28,13 +28,13 @@ type DescribeMetricDataResponseBody struct {
 	//
 	// 11B55F58-D3A4-4A9B-9596-342420D0****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of data entries returned.
+	// The total number of queried data records.
 	//
 	// example:
 	//
 	// 1
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// A list of warning messages.
+	// The list of warning messages.
 	Warnings []*string `json:"Warnings,omitempty" xml:"Warnings,omitempty" type:"Repeated"`
 }
 
@@ -96,7 +96,7 @@ func (s *DescribeMetricDataResponseBody) Validate() error {
 }
 
 type DescribeMetricDataResponseBodyDataList struct {
-	// A list of monitoring data. The list contains a series of consecutive second-level timestamps and the corresponding metric values.
+	// The list of monitoring data, which consists of a series of consecutive second-level timestamps and the corresponding metric values at the queried time.
 	//
 	// example:
 	//

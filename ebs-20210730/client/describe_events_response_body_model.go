@@ -20,7 +20,7 @@ type iDescribeEventsResponseBody interface {
 }
 
 type DescribeEventsResponseBody struct {
-	// The token for the next query. If NextToken is empty, no more results exist.
+	// The pagination token for the next query. If the NextToken parameter is empty, no more results are available.
 	//
 	// example:
 	//
@@ -104,9 +104,9 @@ type DescribeEventsResponseBodyResourceEvents struct {
 	//
 	// example:
 	//
-	// You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, costs are estimated to decrease by 16%
+	// You can purchase 4296 provisioned IOPS for cost optimization. Based on your usage over the past 7 days, the estimated cost can be reduced by 16%
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end time of the event. This value is a timestamp in milliseconds.
+	// The end timestamp of the event, in milliseconds.
 	//
 	// example:
 	//
@@ -128,15 +128,15 @@ type DescribeEventsResponseBodyResourceEvents struct {
 	//
 	// - NoSnapshot: data protection
 	//
-	// - BurstIOTriggered: burst I/O
+	// - BurstIOTriggered: I/O burst
 	//
 	// - CostOptimizationNeeded: cost optimization
 	//
-	// - DiskSpecNotMatchedWithInstance: instance and disk specification mismatch
+	// - DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications
 	//
-	// - DiskIONo4kAligned: non-4K aligned read/write
+	// - DiskIONo4kAligned: non-4K aligned read and write operations
 	//
-	// - DiskIOHang: disk IOHang occurred
+	// - DiskIOHang: disk I/O hang
 	//
 	// - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
 	//
@@ -166,23 +166,23 @@ type DescribeEventsResponseBodyResourceEvents struct {
 	//
 	// Alert
 	EventType *string `json:"EventType,omitempty" xml:"EventType,omitempty"`
-	// The additional properties. Possible fields:
+	// The additional property. Possible fields:
 	//
-	// - EcsInstanceId: the ID of the ECS instance to which the cloud disk is attached.
+	// - EcsInstanceId: the ECS instance ID to which the cloud disk is mounted.
 	//
 	// - Adapter: the mount point of the cloud disk.
 	//
 	// example:
 	//
-	// {\\"EcsInstanceId\\":\\"i-uf6dkn9qpcw6y94g7ag7\\",\\"Adapter\\":\\"hda\\"}
+	// {\"EcsInstanceId\":\"i-uf6dkn9qpcw6y94g7ag7\",\"Adapter\":\"hda\"}
 	ExtraAttributes *string `json:"ExtraAttributes,omitempty" xml:"ExtraAttributes,omitempty"`
 	// The recommended action after the event occurs. Valid values:
 	//
-	// - ModifyDiskSpec: change disk specifications
+	// - ModifyDiskSpec: change specifications
 	//
 	// - CreateSnapshot: create a snapshot
 	//
-	// - ResizeDisk: expand disk capacity
+	// - ResizeDisk: expand the capacity
 	//
 	// - AdjustProvision: adjust provisioned performance
 	//
@@ -210,7 +210,7 @@ type DescribeEventsResponseBodyResourceEvents struct {
 	//
 	// disk
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The start time of the event. This value is a timestamp in milliseconds.
+	// The start timestamp of the event, in milliseconds.
 	//
 	// example:
 	//

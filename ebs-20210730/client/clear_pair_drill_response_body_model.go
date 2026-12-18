@@ -14,7 +14,7 @@ type iClearPairDrillResponseBody interface {
 }
 
 type ClearPairDrillResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

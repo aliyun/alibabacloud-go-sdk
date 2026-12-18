@@ -18,7 +18,7 @@ type iDescribeDiskMonitorDataResponseBody interface {
 }
 
 type DescribeDiskMonitorDataResponseBody struct {
-	// The near real-time monitoring data of the disk.
+	// The collection of second-level monitoring data for the cloud disk.
 	MonitorData []*DescribeDiskMonitorDataResponseBodyMonitorData `json:"MonitorData,omitempty" xml:"MonitorData,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -83,79 +83,81 @@ func (s *DescribeDiskMonitorDataResponseBody) Validate() error {
 }
 
 type DescribeDiskMonitorDataResponseBodyMonitorData struct {
-	// The percentage of BPS.
+	// The bandwidth usage percentage of the cloud disk. Unit: %.
 	//
 	// example:
 	//
-	// 80(%)
+	// 80
 	BPSPercent *int64 `json:"BPSPercent,omitempty" xml:"BPSPercent,omitempty"`
-	// The number of burst I/O operations.
+	// The number of burst I/O operations for the cloud disk.
 	//
 	// example:
 	//
 	// 0
 	BurstIOCount *int64 `json:"BurstIOCount,omitempty" xml:"BurstIOCount,omitempty"`
-	// The ID of the disk.
+	// The cloud disk ID.
 	//
 	// example:
 	//
 	// d-bp1bq5g3dxxo1x4o****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// The percentage of IOPS.
+	// The IOPS usage percentage of the cloud disk. Unit: %.
 	//
 	// example:
 	//
-	// 80(%)
+	// 80
 	IOPSPercent *int64 `json:"IOPSPercent,omitempty" xml:"IOPSPercent,omitempty"`
-	// The read bandwidth of the disk. Unit: MByte/s.
+	// The read bandwidth of the cloud disk. Unit: MBps.
 	//
 	// example:
 	//
 	// 10
 	ReadBPS *int64 `json:"ReadBPS,omitempty" xml:"ReadBPS,omitempty"`
-	// Read IO block size. Unit: Bytes
+	// The read I/O block size. Unit: bytes.
 	//
 	// example:
 	//
 	// 4096
 	ReadBlockSize *int64 `json:"ReadBlockSize,omitempty" xml:"ReadBlockSize,omitempty"`
-	// The maximum number of read IOPS.
+	// The maximum number of read operations per second. Unit: operations/s.
 	//
 	// example:
 	//
 	// 2000
 	ReadIOPS *int64 `json:"ReadIOPS,omitempty" xml:"ReadIOPS,omitempty"`
-	// Read IO latency. Unit:  microsecond
+	// The read latency. Unit: microseconds.
 	//
 	// example:
 	//
 	// 100
 	ReadLatency *int64 `json:"ReadLatency,omitempty" xml:"ReadLatency,omitempty"`
-	// The timestamp that is used to query the near real-time monitoring data of the disk. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// The timestamp of the second-level monitoring data for the cloud disk. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+	//
+	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// example:
 	//
 	// 2022-06-01T08:00:00Z
 	Timestamp *string `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The write bandwidth of the disk. Unit: MByte/s.
+	// The write bandwidth of the cloud disk. Unit: MBps.
 	//
 	// example:
 	//
 	// 204
 	WriteBPS *int64 `json:"WriteBPS,omitempty" xml:"WriteBPS,omitempty"`
-	// Write IO block size. Unit: Bytes
+	// The write I/O block size. Unit: bytes.
 	//
 	// example:
 	//
 	// 4096
 	WriteBlockSize *int64 `json:"WriteBlockSize,omitempty" xml:"WriteBlockSize,omitempty"`
-	// The maximum number of write IOPS.
+	// The maximum number of write operations per second. Unit: operations/s.
 	//
 	// example:
 	//
 	// 2000
 	WriteIOPS *int64 `json:"WriteIOPS,omitempty" xml:"WriteIOPS,omitempty"`
-	// Write IO latency. Unit: microsecond
+	// The write latency. Unit: microseconds.
 	//
 	// example:
 	//

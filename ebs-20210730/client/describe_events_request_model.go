@@ -40,11 +40,11 @@ type DescribeEventsRequest struct {
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The event level. Valid values:
 	//
-	// - **INFO**: Notification.
+	// - **INFO**: notification
 	//
-	// - **WARN**: Warning.
+	// - **WARN**: warning
 	//
-	// - **CRITICAL**: Critical.
+	// - **CRITICAL**: critical
 	//
 	// example:
 	//
@@ -54,15 +54,15 @@ type DescribeEventsRequest struct {
 	//
 	// - NoSnapshot: data protection
 	//
-	// - BurstIOTriggered: burst I/O
+	// - BurstIOTriggered: I/O burst
 	//
 	// - CostOptimizationNeeded: cost optimization
 	//
-	// - DiskSpecNotMatchedWithInstance: instance and disk specification mismatch
+	// - DiskSpecNotMatchedWithInstance: mismatched instance and disk specifications
 	//
-	// - DiskIONo4kAligned: non-4K aligned read/write
+	// - DiskIONo4kAligned: non-4K aligned read and write operations
 	//
-	// - DiskIOHang: disk IOHang occurred
+	// - DiskIOHang: disk I/O hang
 	//
 	// - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
 	//
@@ -80,7 +80,7 @@ type DescribeEventsRequest struct {
 	//
 	// DiskIOHang
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
-	// The maximum number of entries per page for a paged query. If you specify this parameter, the `MaxResults` and `NextToken` parameters are used together for the query.
+	// The maximum number of entries to return per page. If you specify this parameter, the query is paginated by using the MaxResults and NextToken parameters in combination.
 	//
 	// Valid values: 1 to 100.
 	//
@@ -90,13 +90,13 @@ type DescribeEventsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+	// The pagination token. Set the value to the NextToken value returned from the last API call.
 	//
 	// example:
 	//
 	// AAAAAdDWBF2****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID. You can call DescribeRegions to query the list of regions supported by EBS Lens.
+	// The region ID. You can call the DescribeRegions operation to query the list of regions supported by EBS Lens.
 	//
 	// This parameter is required.
 	//

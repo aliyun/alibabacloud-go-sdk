@@ -26,7 +26,7 @@ type AddDiskReplicaPairRequest struct {
 	//
 	// 123e4567-e89b-12d3-a456-42665544****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The region ID of the replication pair-consistent group.
+	// The region ID of the consistency replication group.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type AddDiskReplicaPairRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the replication pair-consistent group.
+	// The ID of the consistency replication group.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type AddDiskReplicaPairRequest struct {
 	//
 	// pg-myreplica****
 	ReplicaGroupId *string `json:"ReplicaGroupId,omitempty" xml:"ReplicaGroupId,omitempty"`
-	// The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the IDs of existing replication pairs.
+	// The ID of the replication pair. You can call the [DescribeDiskReplicaPairs](https://help.aliyun.com/document_detail/354206.html) operation to query the IDs of created replication pairs.
 	//
 	// This parameter is required.
 	//

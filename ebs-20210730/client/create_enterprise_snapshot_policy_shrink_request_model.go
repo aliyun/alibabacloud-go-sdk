@@ -38,7 +38,7 @@ type iCreateEnterpriseSnapshotPolicyShrinkRequest interface {
 }
 
 type CreateEnterpriseSnapshotPolicyShrinkRequest struct {
-	// Ensures the idempotence of the request. Generate a parameter value from your client that is unique across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -50,17 +50,17 @@ type CreateEnterpriseSnapshotPolicyShrinkRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// A snapshot policy for demonstration
 	Desc *string `json:"Desc,omitempty" xml:"Desc,omitempty"`
-	// The Policy Name.
+	// The policy name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// xx
+	// demo-snapshot-policy
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The region ID. You can call DescribeRegions to query the regions that support asynchronous replication.
+	// The region ID. You can call the DescribeRegions operation to query the regions that support asynchronous replication.
 	//
 	// This parameter is required.
 	//
@@ -68,11 +68,11 @@ type CreateEnterpriseSnapshotPolicyShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
-	// xxx
+	// rg-abcdefg1hijklmn
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The retention rule.
 	//
@@ -84,7 +84,7 @@ type CreateEnterpriseSnapshotPolicyShrinkRequest struct {
 	ScheduleShrink *string `json:"Schedule,omitempty" xml:"Schedule,omitempty"`
 	// The special retention rules.
 	SpecialRetainRulesShrink *string `json:"SpecialRetainRules,omitempty" xml:"SpecialRetainRules,omitempty"`
-	// The status. Valid values:
+	// The state. Valid values:
 	//
 	// - DISABLED
 	//
@@ -96,7 +96,7 @@ type CreateEnterpriseSnapshotPolicyShrinkRequest struct {
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
 	// The advanced snapshot feature.
 	StorageRuleShrink *string `json:"StorageRule,omitempty" xml:"StorageRule,omitempty"`
-	// The tag key-value pairs. Valid values of n: 1 to 20.
+	// The tag key-value pairs. Valid values of N: 1 to 20.
 	Tag []*CreateEnterpriseSnapshotPolicyShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The type. Valid values:
 	//

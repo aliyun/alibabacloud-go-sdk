@@ -24,7 +24,7 @@ type iQueryDedicatedBlockStorageClusterInventoryDataResponseBody interface {
 }
 
 type QueryDedicatedBlockStorageClusterInventoryDataResponseBody struct {
-	// The returned data.
+	// The monitoring data of cloud disks.
 	Data []*QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The ID of the dedicated block storage cluster.
 	//
@@ -38,9 +38,7 @@ type QueryDedicatedBlockStorageClusterInventoryDataResponseBody struct {
 	//
 	// myDBSCCluster
 	DbscName *string `json:"DbscName,omitempty" xml:"DbscName,omitempty"`
-	// The type of the disk. Valid values:
-	//
-	// 	- cloud_essd: enhanced SSD (ESSD).
+	// The disk category.
 	//
 	// example:
 	//
@@ -52,7 +50,7 @@ type QueryDedicatedBlockStorageClusterInventoryDataResponseBody struct {
 	//
 	// F1A4258A-0C8C-5329-B495-BC5AD7AD****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of queried data entries.
 	//
 	// example:
 	//
@@ -136,15 +134,15 @@ func (s *QueryDedicatedBlockStorageClusterInventoryDataResponseBody) Validate() 
 }
 
 type QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData struct {
-	// The returned metrics.
+	// The collection of monitoring metric values.
 	MonitorItems *QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonitorItems `json:"MonitorItems,omitempty" xml:"MonitorItems,omitempty" type:"Struct"`
-	// The ID list of the resource.
+	// The ID of the resource.
 	//
 	// example:
 	//
 	// dbsc-xxx
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The timestamp when the data is collected.
+	// The timestamp of the queried monitoring information.
 	//
 	// example:
 	//
@@ -197,13 +195,13 @@ func (s *QueryDedicatedBlockStorageClusterInventoryDataResponseBodyData) Validat
 }
 
 type QueryDedicatedBlockStorageClusterInventoryDataResponseBodyDataMonitorItems struct {
-	// Available capacity size of the dedicated block storage cluster.
+	// The available capacity of the dedicated block storage cluster. Unit: GiB.
 	//
 	// example:
 	//
 	// 61360
 	AvailableSize *int64 `json:"AvailableSize,omitempty" xml:"AvailableSize,omitempty"`
-	// Total capacity size of the dedicated block storage cluster.
+	// The total capacity of the dedicated block storage cluster. Unit: GiB.
 	//
 	// example:
 	//

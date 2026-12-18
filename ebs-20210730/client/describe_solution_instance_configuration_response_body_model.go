@@ -16,7 +16,7 @@ type iDescribeSolutionInstanceConfigurationResponseBody interface {
 }
 
 type DescribeSolutionInstanceConfigurationResponseBody struct {
-	// The returned data.
+	// The result set.
 	Data []map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The request ID.
 	//

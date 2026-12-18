@@ -24,9 +24,9 @@ type iDescribeDedicatedBlockStorageClustersResponseBody interface {
 }
 
 type DescribeDedicatedBlockStorageClustersResponseBody struct {
-	// Details about the dedicated block storage clusters.
+	// The array of dedicated block storage clusters.
 	DedicatedBlockStorageClusters []*DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClusters `json:"DedicatedBlockStorageClusters,omitempty" xml:"DedicatedBlockStorageClusters,omitempty" type:"Repeated"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The query token returned by this call.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribeDedicatedBlockStorageClustersResponseBody struct {
 	//
 	// 11B55F58-D3A4-4A9B-9596-342420D0****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries returned in a paged query.
 	//
 	// example:
 	//
@@ -138,21 +138,21 @@ type DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClust
 	//
 	// example:
 	//
-	// 12345601234560***
+	// 1234560123456****
 	AliUid *string `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The category of disks that can be created in the dedicated block storage cluster.
+	// The type of cloud disk that can be created in the dedicated block storage cluster.
 	//
 	// example:
 	//
 	// cloud_essd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The time when the dedicated block storage cluster was created. The value is a UNIX timestamp. Unit: seconds.
+	// The time when the dedicated block storage cluster was created. The time is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1657113211
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Details about the storage capacity of the dedicated block storage cluster.
+	// The storage capacity information of the dedicated block storage cluster.
 	DedicatedBlockStorageClusterCapacity *DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersDedicatedBlockStorageClusterCapacity `json:"DedicatedBlockStorageClusterCapacity,omitempty" xml:"DedicatedBlockStorageClusterCapacity,omitempty" type:"Struct"`
 	// The ID of the dedicated block storage cluster.
 	//
@@ -172,29 +172,29 @@ type DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClust
 	//
 	// This is description.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Indicates whether Thin Provision is enabled.
+	// Specifies whether thin provisioning is enabled.
 	//
 	// example:
 	//
 	// true
 	EnableThinProvision *bool `json:"EnableThinProvision,omitempty" xml:"EnableThinProvision,omitempty"`
-	// The time when the dedicated block storage cluster expires. The value is a UNIX timestamp. Unit: seconds.
+	// The time when the dedicated block storage cluster expires. The time is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1673020800
 	ExpiredTime *string `json:"ExpiredTime,omitempty" xml:"ExpiredTime,omitempty"`
-	// The performance level of disks. Valid values:
+	// The performance level of the cloud disk. Valid values:
 	//
-	// 	- PL0
+	// - PL0
 	//
-	// 	- PL1
+	// - PL1
 	//
-	// 	- PL2
+	// - PL2
 	//
-	// 	- PL3
+	// - PL3
 	//
-	// >  This parameter is valid only when the SupportedCategory value is cloud_essd.
+	// > This parameter is valid only when SupportedCategory is set to cloud_essd.
 	//
 	// example:
 	//
@@ -206,27 +206,27 @@ type DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClust
 	//
 	// cn-heyuan
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to obtain the ID of the resource group.
+	// The ID of the enterprise resource group to which the dedicated block storage cluster belongs. You can call the [ListResourceGroups](https://help.aliyun.com/document_detail/158855.html) operation to query resource group IDs.
 	//
 	// example:
 	//
 	// rg-aekzsoux****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The capacity oversold ratio.
+	// The capacity overselling ratio.
 	//
 	// example:
 	//
 	// 1.2
 	SizeOverSoldRatio *float64 `json:"SizeOverSoldRatio,omitempty" xml:"SizeOverSoldRatio,omitempty"`
-	// The state of the dedicated block storage cluster. Valid values:
+	// The status of the dedicated block storage cluster. Valid values:
 	//
-	// 	- Preparing
+	// - Preparing: Pending delivery.
 	//
-	// 	- Running
+	// - Running: Running.
 	//
-	// 	- Expired
+	// - Expired: Expired.
 	//
-	// 	- Offline
+	// - Offline: Offline.
 	//
 	// example:
 	//
@@ -244,13 +244,13 @@ type DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClust
 	//
 	// cloud_essd
 	SupportedCategory *string `json:"SupportedCategory,omitempty" xml:"SupportedCategory,omitempty"`
-	// The tags of the dedicated block storage cluster.
+	// The tags of the dedicated cluster.
 	Tags []*DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The type of the dedicated block storage cluster. Valid values:
+	// The performance type of the dedicated block storage cluster. Valid values:
 	//
-	// 	- Standard: basic dedicated block storage cluster. ESSDs at performance level 0 (PL0 ESSDs) can be created in basic dedicated block storage clusters.
+	// - Standard: Basic. You can create PL0 ESSDs in this type of dedicated block storage cluster.
 	//
-	// 	- Premium: performance dedicated block storage cluster. ESSDs at performance level 1 (PL1 ESSDs) can be created in performance dedicated block storage clusters.
+	// - Premium: Performance. You can create PL1 ESSDs in this type of dedicated block storage cluster.
 	//
 	// example:
 	//
@@ -462,73 +462,73 @@ func (s *DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageC
 }
 
 type DescribeDedicatedBlockStorageClustersResponseBodyDedicatedBlockStorageClustersDedicatedBlockStorageClusterCapacity struct {
-	// The available capacity of the dedicated block storage cluster. Unit: GiB.
+	// The available capacity of the dedicated block storage cluster, in GiB.
 	//
 	// example:
 	//
 	// 61440
 	AvailableCapacity *int64 `json:"AvailableCapacity,omitempty" xml:"AvailableCapacity,omitempty"`
-	// The total capacity of the dedicated block storage cluster that was delivered in disk creation orders. Unit: GB.
+	// The total allowed cloud disk creation capacity of the current cluster, which is the delivered order capacity, in GB.
 	//
 	// example:
 	//
 	// 61440
 	AvailableDeviceCapacity *int64 `json:"AvailableDeviceCapacity,omitempty" xml:"AvailableDeviceCapacity,omitempty"`
-	// This parameter is displayed only if Thin Provision is enabled.
+	// This parameter is displayed after thin provisioning is enabled.
 	//
 	// example:
 	//
 	// 40000.3
 	AvailableSpaceCapacity *float64 `json:"AvailableSpaceCapacity,omitempty" xml:"AvailableSpaceCapacity,omitempty"`
-	// The capacity of the dedicated block storage cluster that was delivered in orders. Unit: GB.
+	// The delivered order capacity of the dedicated cluster, in GB.
 	//
 	// example:
 	//
 	// 61440
 	ClusterAvailableCapacity *int64 `json:"ClusterAvailableCapacity,omitempty" xml:"ClusterAvailableCapacity,omitempty"`
-	// The capacity of the dedicated block storage cluster that is to be delivered in orders. Unit: GB.
+	// The pending delivery order capacity of the dedicated cluster, in GB.
 	//
 	// example:
 	//
 	// 0
 	ClusterDeliveryCapacity *int64 `json:"ClusterDeliveryCapacity,omitempty" xml:"ClusterDeliveryCapacity,omitempty"`
-	// The capacity to be delivered for the dedicated block storage cluster. Unit: GiB.
+	// The pending delivery capacity, in GiB.
 	//
 	// example:
 	//
 	// 0
 	DeliveryCapacity *int64 `json:"DeliveryCapacity,omitempty" xml:"DeliveryCapacity,omitempty"`
-	// The total capacity of the dedicated block storage cluster. Unit: GiB.
+	// The total capacity of the dedicated block storage cluster, in GiB.
 	//
 	// example:
 	//
 	// 61440
 	TotalCapacity *int64 `json:"TotalCapacity,omitempty" xml:"TotalCapacity,omitempty"`
-	// The total capacity of the dedicated block storage cluster that is to be delivered in disk creation orders. Unit: GB.
+	// The total cloud disk creation capacity of the current cluster, which is the ordered capacity, in GB.
 	//
 	// example:
 	//
 	// 61440
 	TotalDeviceCapacity *int64 `json:"TotalDeviceCapacity,omitempty" xml:"TotalDeviceCapacity,omitempty"`
-	// This parameter is displayed only if Thin Provision is enabled.
+	// This parameter is displayed after thin provisioning is enabled.
 	//
 	// example:
 	//
 	// 73728
 	TotalSpaceCapacity *int64 `json:"TotalSpaceCapacity,omitempty" xml:"TotalSpaceCapacity,omitempty"`
-	// The used capacity of the dedicated block storage cluster. Unit: GiB.
+	// The used capacity of the current cluster, in GiB.
 	//
 	// example:
 	//
 	// 1440
 	UsedCapacity *int64 `json:"UsedCapacity,omitempty" xml:"UsedCapacity,omitempty"`
-	// The capacity of the dedicated block storage cluster that was used to create disks. Unit: GB.
+	// The actual cloud disk creation capacity, in GB.
 	//
 	// example:
 	//
 	// 32000
 	UsedDeviceCapacity *int64 `json:"UsedDeviceCapacity,omitempty" xml:"UsedDeviceCapacity,omitempty"`
-	// This parameter is displayed only if Thin Provision is enabled.
+	// This parameter is displayed after thin provisioning is enabled.
 	//
 	// example:
 	//

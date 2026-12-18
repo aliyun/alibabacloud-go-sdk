@@ -16,7 +16,7 @@ type iCreateDiskReplicaGroupResponseBody interface {
 }
 
 type CreateDiskReplicaGroupResponseBody struct {
-	// The ID of the replication pair-consistent group.
+	// The ID of the consistent replication group.
 	//
 	// example:
 	//

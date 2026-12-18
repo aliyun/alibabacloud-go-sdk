@@ -30,7 +30,7 @@ type iModifyAppResponseBody interface {
 }
 
 type ModifyAppResponseBody struct {
-	// The details about the access denial.
+	// The details of the access denial.
 	//
 	// example:
 	//
@@ -42,17 +42,17 @@ type ModifyAppResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error code.
+	// The dynamic error code.
 	//
 	// example:
 	//
 	// 200
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic message. This parameter is not in use. Ignore it.
+	// The dynamic message. This parameter is not used. Ignore this parameter.
 	//
 	// example:
 	//
-	// -
+	// Custom error occurred
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The HTTP status code.
 	//
@@ -72,7 +72,11 @@ type ModifyAppResponseBody struct {
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: true: The request was successful. false: The request failed.
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: The request is successful.
+	//
+	// - false: The request fails.
 	//
 	// example:
 	//

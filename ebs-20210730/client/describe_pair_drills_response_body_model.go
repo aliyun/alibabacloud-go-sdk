@@ -24,21 +24,21 @@ type iDescribePairDrillsResponseBody interface {
 }
 
 type DescribePairDrillsResponseBody struct {
-	// The information of disaster recovery drills that were performed on the replication pair.
+	// The collection of information about disaster recovery drills for the replication pair.
 	Drills []*DescribePairDrillsResponseBodyDrills `json:"Drills,omitempty" xml:"Drills,omitempty" type:"Repeated"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The query token returned by the current call.
 	//
 	// example:
 	//
 	// AAAAAdDWBF2****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number.
+	// The page number for paged queries.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of records per page for paged queries.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type DescribePairDrillsResponseBody struct {
 	//
 	// C46FF5A8-C5F0-4024-8262-B16B6392****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries returned for a paged query.
 	//
 	// example:
 	//
@@ -134,63 +134,63 @@ func (s *DescribePairDrillsResponseBody) Validate() error {
 }
 
 type DescribePairDrillsResponseBodyDrills struct {
-	// The ID of the drill disk.
+	// The drill disk ID.
 	//
 	// example:
 	//
 	// d-xxx
 	DrillDiskId *string `json:"DrillDiskId,omitempty" xml:"DrillDiskId,omitempty"`
-	// The status of the drill disk. Valid values:
+	// The drill disk status. Valid values:
 	//
-	// 	- created
+	// - created: The disk was created.
 	//
-	// 	- deleted
+	// - deleted: The disk was deleted.
 	//
-	// 	- creating
+	// - creating: The disk is being created.
 	//
-	// 	- deleting
+	// - deleting: The disk is being deleted.
 	//
-	// >  This parameter can also display error code details if your drill disk fails to be created or deleted.
+	// > In addition to the drill disk status, the error code details for disk creation or deletion failures can also be displayed.
 	//
 	// example:
 	//
 	// created
 	DrillDiskStatus *string `json:"DrillDiskStatus,omitempty" xml:"DrillDiskStatus,omitempty"`
-	// The ID of the drill.
+	// The drill ID.
 	//
 	// example:
 	//
 	// drill-xxx
 	DrillId *string `json:"DrillId,omitempty" xml:"DrillId,omitempty"`
-	// The recovery point of the drill. The value of this parameter is a timestamp. Unit: seconds.
+	// The recovery point for the drill. The value of this parameter is a timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1690855931
 	RecoverPoint *int64 `json:"RecoverPoint,omitempty" xml:"RecoverPoint,omitempty"`
-	// The beginning time of the drill. The value of this parameter is a timestamp. Unit: seconds.
+	// The start time of the drill. The value of this parameter is a timestamp. Unit: seconds.
 	//
 	// example:
 	//
 	// 1690855888
 	StartAt *int64 `json:"StartAt,omitempty" xml:"StartAt,omitempty"`
-	// The status of the drill. Valid values:
+	// The drill status. Valid values:
 	//
-	// 	- execute_failed
+	// - execute_failed: The execution failed.
 	//
-	// 	- executed
+	// - executed: The drill was executed.
 	//
-	// 	- executing
+	// - executing: The drill is being executed.
 	//
-	// 	- clear_failed
+	// - clear_failed: The cleanup failed.
 	//
-	// 	- clearing
+	// - clearing: The cleanup is in progress.
 	//
 	// example:
 	//
 	// executing
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The error message that was displayed if the drill failed to be executed.
+	// The error message for a task execution failure.
 	//
 	// example:
 	//

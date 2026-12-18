@@ -36,27 +36,27 @@ type iCreateDiskReplicaGroupRequest interface {
 }
 
 type CreateDiskReplicaGroupRequest struct {
-	// The bandwidth in Kbps.
+	// The bandwidth value. Unit: Kbit/s.
 	//
-	// > This parameter is not yet available.
+	// > This parameter is not available.
 	//
 	// example:
 	//
 	// 5
 	Bandwidth *int64 `json:"Bandwidth,omitempty" xml:"Bandwidth,omitempty"`
-	// A client token to ensure the idempotence of the request. Generate a unique value from your client for this parameter. The \\`ClientToken\\` parameter value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
 	// 123e4567-e89b-12d3-a456-42665544****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The description of the replication pair-consistent group. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
+	// The description of the consistent replication group. The description must be 2 to 256 characters in length, and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// This is description.
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the region where the disaster recovery site is located.
+	// The region ID of the disaster recovery site.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +64,7 @@ type CreateDiskReplicaGroupRequest struct {
 	//
 	// cn-shanghai
 	DestinationRegionId *string `json:"DestinationRegionId,omitempty" xml:"DestinationRegionId,omitempty"`
-	// The ID of the zone where the disaster recovery site is located.
+	// The zone ID of the disaster recovery site.
 	//
 	// This parameter is required.
 	//
@@ -74,31 +74,31 @@ type CreateDiskReplicaGroupRequest struct {
 	DestinationZoneId *string `json:"DestinationZoneId,omitempty" xml:"DestinationZoneId,omitempty"`
 	// Specifies whether to enable replication time control (RTC). Valid values:
 	//
-	// - false: Disable RTC.
+	// - false: Disables RTC.
 	//
-	// - true: Enable RTC.
+	// - true: Enables RTC.
 	//
 	// Default value: false.
 	//
-	// > If you set this parameter to true, RTC is enabled for the replication pair-consistent group. RTC is also enabled for all asynchronous replication pairs that are added to the group.
+	// > If this parameter is set to true, RTC is enabled for the consistent replication group, and RTC is also enabled for all asynchronous replication pairs added to the group.
 	//
 	// example:
 	//
 	// true
 	EnableRtc *bool `json:"EnableRtc,omitempty" xml:"EnableRtc,omitempty"`
-	// The name of the replication pair-consistent group. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`. It can contain digits, colons (:), underscores (_), and hyphens (-).
+	// The name of the consistent replication group. The name must be 2 to 128 characters in length, and can contain letters, digits, colons (:), underscores (_), and hyphens (-). It must start with a letter or a Chinese character, and cannot start with `http://` or `https://`.
 	//
 	// example:
 	//
 	// myreplicagrouptest
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The recovery point objective (RPO) of the replication pair-consistent group, in seconds. The only supported value is 900.
+	// The recovery point objective (RPO) of the consistent replication group. Unit: seconds. Only 900 seconds is supported.
 	//
 	// example:
 	//
 	// 900
 	RPO *int64 `json:"RPO,omitempty" xml:"RPO,omitempty"`
-	// The ID of the region where the replication pair-consistent group resides. This is the same as the region of the production site.
+	// The region ID of the consistent replication group, which is the same as the region ID of the production site.
 	//
 	// This parameter is required.
 	//
@@ -106,13 +106,13 @@ type CreateDiskReplicaGroupRequest struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group to which the replication pair-consistent group belongs.
+	// The ID of the resource group to which the consistent replication group belongs.
 	//
 	// example:
 	//
 	// rg-acfmvs*******
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The ID of the zone where the production site is located.
+	// The zone ID of the production site.
 	//
 	// This parameter is required.
 	//
@@ -120,7 +120,7 @@ type CreateDiskReplicaGroupRequest struct {
 	//
 	// cn-beijing-f
 	SourceZoneId *string `json:"SourceZoneId,omitempty" xml:"SourceZoneId,omitempty"`
-	// The tags to add to the resource. You can add up to 20 tags.
+	// The list of tags. You can add up to 20 tags.
 	Tag []*CreateDiskReplicaGroupRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -254,13 +254,13 @@ func (s *CreateDiskReplicaGroupRequest) Validate() error {
 }
 
 type CreateDiskReplicaGroupRequestTag struct {
-	// The key of the tag.
+	// The tag key of the consistent replication group.
 	//
 	// example:
 	//
 	// tag-key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of the tag.
+	// The tag value of the consistent replication group.
 	//
 	// example:
 	//

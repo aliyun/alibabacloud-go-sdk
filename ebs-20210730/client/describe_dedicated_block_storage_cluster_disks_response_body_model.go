@@ -20,7 +20,7 @@ type iDescribeDedicatedBlockStorageClusterDisksResponseBody interface {
 type DescribeDedicatedBlockStorageClusterDisksResponseBody struct {
 	// The collection of cloud disk information.
 	Disks *DescribeDedicatedBlockStorageClusterDisksResponseBodyDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Struct"`
-	// The pagination token returned in this call.
+	// The query token returned by the current call.
 	//
 	// example:
 	//
@@ -114,23 +114,23 @@ func (s *DescribeDedicatedBlockStorageClusterDisksResponseBodyDisks) Validate() 
 }
 
 type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
-	// The time when the cloud disk was last attached. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the yyyy-MM-ddThh:mmZ format. The time is displayed in UTC.
+	// The time when the cloud disk was last attached. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC+0. Format: yyyy-MM-ddThh:mmZ.
 	//
 	// example:
 	//
 	// 2021-06-07T06:08:56Z
 	AttachedTime *string `json:"AttachedTime,omitempty" xml:"AttachedTime,omitempty"`
-	// This parameter is in invitational preview and is not publicly available.
+	// This parameter is in invitational preview and is not available.
 	//
 	// example:
 	//
 	// null
 	BdfId *string `json:"BdfId,omitempty" xml:"BdfId,omitempty"`
-	// Indicates whether the burst (performance burst) feature is enabled. Valid values:
+	// Specifies whether to enable the burst feature. Valid values:
 	//
-	// - true: Enabled.
+	// - true: enabled
 	//
-	// - false: Disabled.
+	// - false: disabled
 	//
 	// This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
 	//
@@ -138,53 +138,53 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	//
 	// false
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The category of the cloud disk or local disk is cloud_essd, which indicates an ESSD.
+	// The category of the cloud disk or local disk. A value of cloud_essd indicates an ESSD cloud disk.
 	//
 	// example:
 	//
 	// cloud_essd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// Indicates whether automatic snapshots are deleted when the cloud disk is released. Valid values:
+	// Specifies whether to delete automatic snapshots when the cloud disk is released. Valid values:
 	//
-	// - true: Automatic snapshots are deleted when the cloud disk is released.
+	// - true: deletes the snapshots of the cloud disk
 	//
-	// - false: Automatic snapshots are retained when the cloud disk is released.
+	// - false: retains the snapshots of the cloud disk
 	//
-	// Snapshots created by calling [CreateSnapshot](https://help.aliyun.com/document_detail/25524.html) or by using the console are not affected by this parameter and are always retained.
+	// Snapshots created by calling the [CreateSnapshot](https://help.aliyun.com/document_detail/25524.html) operation or in the console are not affected by this parameter and are always retained.
 	//
 	// example:
 	//
 	// false
 	DeleteAutoSnapshot *bool `json:"DeleteAutoSnapshot,omitempty" xml:"DeleteAutoSnapshot,omitempty"`
-	// Indicates whether the cloud disk is released when the instance is released. Valid values:
+	// Specifies whether to release the cloud disk when the instance is released. Valid values:
 	//
-	// - true: The cloud disk is released when the instance is released.
+	// - true: releases the cloud disk when the instance is released
 	//
-	// - false: The cloud disk is retained when the instance is released.
+	// - false: retains the cloud disk when the instance is released
 	//
 	// example:
 	//
 	// true
 	DeleteWithInstance *bool `json:"DeleteWithInstance,omitempty" xml:"DeleteWithInstance,omitempty"`
-	// The cloud disk description.
+	// The description of the cloud disk.
 	//
 	// example:
 	//
 	// testDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the cloud disk was last detached.
+	// The time when the cloud disk was last detached. The time follows the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in UTC+0. Format: yyyy-MM-ddTHH:mm:ssZ. Example: 2021-06-07T21:01:22Z.
 	//
 	// example:
 	//
 	// 2021-06-07T21:01:22Z
 	DetachedTime *string `json:"DetachedTime,omitempty" xml:"DetachedTime,omitempty"`
-	// The device name of the instance to which the cloud disk is attached, such as /dev/xvdb. Note the following items:
+	// The device name of the instance to which the cloud disk is attached, such as /dev/xvdb. Take note of the following items:
 	//
-	// - This parameter has a value only when the `Status` parameter is set to `In_use`. This parameter is empty in other states.
+	// - This parameter has a value only when the `Status` parameter is set to `In_use`. Otherwise, it is empty.
 	//
-	// - For cloud disks with the multi-attach feature enabled, this value is always empty. You can view all attachment information of the cloud disk from the returned `Attachment` list.
+	// - For a cloud disk with the multi-attach feature enabled, this value is always empty. You can view all attachment information of the cloud disk from the list of returned `Attachment` objects.
 	//
-	// > This parameter will be deprecated. To ensure code compatibility, do not use this parameter.
+	// > **[Deprecated]*	- This parameter will be deprecated. To improve code compatibility, do not use this parameter.
 	//
 	// example:
 	//
@@ -192,21 +192,21 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
 	// The billing method of the cloud disk. Valid values:
 	//
-	// - PrePaid: subscription.
+	// - PrePaid: subscription
 	//
-	// - PostPaid: pay-as-you-go.
+	// - PostPaid: pay-as-you-go
 	//
 	// example:
 	//
 	// PrePaid
 	DiskChargeType *string `json:"DiskChargeType,omitempty" xml:"DiskChargeType,omitempty"`
-	// The cloud disk ID.
+	// The ID of the cloud disk.
 	//
 	// example:
 	//
 	// d-bp67acfmxazb4p****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// The cloud disk name.
+	// The name of the cloud disk.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
 	// Indicates whether the automatic snapshot policy feature is enabled for the cloud disk.
 	//
-	// >This parameter is deprecated. After a cloud disk is created, the automatic snapshot policy feature is enabled by default. You only need to associate an automatic snapshot policy with the cloud disk.
+	// > **[Deprecated]*	- The automatic snapshot policy feature is enabled by default for created cloud disks. You only need to apply an automatic snapshot policy to the cloud disk to use it normally.
 	//
 	// example:
 	//
@@ -226,29 +226,29 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	//
 	// false
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The maximum number of read/write (I/O) operations per second. Unit: operations/s.
+	// The maximum number of read and write (I/O) operations per second. Unit: operations per second.
 	//
 	// example:
 	//
 	// 4000
 	IOPS *int64 `json:"IOPS,omitempty" xml:"IOPS,omitempty"`
-	// The ID of the image used to create the ECS instance. This parameter has a value only for cloud disks created from an image. Otherwise, this value is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
+	// The ID of the image used to create the ECS instance. This parameter has a value only for cloud disks created from images. Otherwise, it is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
 	//
 	// example:
 	//
 	// m-bp13aqm171qynt3u***
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The instance ID of the instance to which the cloud disk is mounted. Note the following items:
+	// The ID of the instance to which the cloud disk is attached. Take note of the following items:
 	//
-	// - This parameter has a value only when the `Status` parameter is set to `In_use`. This parameter is empty in other states.
+	// - This parameter has a value only when the `Status` parameter is set to `In_use`. Otherwise, it is empty.
 	//
-	// - For cloud disks with the multi-attach attribute enabled, this value is always empty. You can view all mount information of the cloud disk from the returned `Attachment` list.
+	// - For a cloud disk with the multi-attach attribute enabled, this value is always empty. You can view all attachment information of the cloud disk from the list of returned `Attachment` objects.
 	//
 	// example:
 	//
 	// i-bp67acfmxazb4q****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The KMS key ID used by the cloud disk.
+	// The ID of the KMS key used by the cloud disk.
 	//
 	// example:
 	//
@@ -266,27 +266,27 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	//
 	// Disabled
 	MultiAttach *string `json:"MultiAttach,omitempty" xml:"MultiAttach,omitempty"`
-	// The performance level of the ESSD. Valid values:
+	// The performance level of the ESSD cloud disk. Valid values:
 	//
-	// - PL0: a maximum of 10,000 random read/write IOPS per cloud disk.
+	// - PL0: up to 10,000 random read/write IOPS per disk
 	//
-	// - PL1: a maximum of 50,000 random read/write IOPS per cloud disk.
+	// - PL1: up to 50,000 random read/write IOPS per disk
 	//
-	// - PL2: a maximum of 100,000 random read/write IOPS per cloud disk.
+	// - PL2: up to 100,000 random read/write IOPS per disk
 	//
-	// - PL3: a maximum of 1,000,000 random read/write IOPS per cloud disk.
+	// - PL3: up to 1,000,000 random read/write IOPS per disk
 	//
 	// example:
 	//
 	// PL0
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// Indicates whether the cloud disk is removable.
+	// Indicates whether the cloud disk is detachable.
 	//
 	// example:
 	//
 	// false
 	Portable *bool `json:"Portable,omitempty" xml:"Portable,omitempty"`
-	// The provisioned read/write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
+	// The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.
 	//
 	// Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
 	//
@@ -302,7 +302,7 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	//
 	// cn-heyuan
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The cloud disk size. Unit: GiB.
+	// The size of the cloud disk. Unit: GiB.
 	//
 	// example:
 	//
@@ -310,37 +310,37 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
 	// The ID of the snapshot used to create the cloud disk.
 	//
-	// If no snapshot was specified when the cloud disk was created, this value is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
+	// If no snapshot is specified when the cloud disk is created, this parameter is empty. This value remains unchanged throughout the lifecycle of the cloud disk.
 	//
 	// example:
 	//
 	// s-bp67acfmxazb4p****
 	SourceSnapshotId *string `json:"SourceSnapshotId,omitempty" xml:"SourceSnapshotId,omitempty"`
-	// The cloud disk status. For more information, see [Cloud disk status](https://help.aliyun.com/document_detail/25689.html). Valid values:
+	// The status of the cloud disk. For more information, see [Cloud disk status](https://help.aliyun.com/document_detail/25689.html). Valid values:
 	//
-	// -   In_use.
+	// - In_use
 	//
-	// -   Available.
+	// - Available
 	//
-	// -   Attaching.
+	// - Attaching
 	//
-	// -   Detaching.
+	// - Detaching
 	//
-	// -   Creating.
+	// - Creating
 	//
-	// -   ReIniting.
+	// - ReIniting
 	//
 	// example:
 	//
 	// In_use
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The ID of the dedicated block storage cluster to which the cloud disk belongs. If the cloud disk belongs to a public cloud block storage cluster, this value is empty.
+	// The ID of the dedicated block storage cluster to which the cloud disk belongs. If your cloud disk is in a public cloud block storage cluster, this value is empty.
 	//
 	// example:
 	//
 	// dbsc-j5e1sf2vaf5he8m2****
 	StorageClusterId *string `json:"StorageClusterId,omitempty" xml:"StorageClusterId,omitempty"`
-	// The storage set ID.
+	// The ID of the storage set.
 	//
 	// example:
 	//
@@ -354,7 +354,7 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	StorageSetPartitionNumber *int32 `json:"StorageSetPartitionNumber,omitempty" xml:"StorageSetPartitionNumber,omitempty"`
 	// The tags of the cloud disk.
 	Tags []*DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDiskTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
-	// The amount of data that can be transferred per unit of time. Unit: MB/s.
+	// The amount of data successfully transferred per unit of time. Unit: MB/s.
 	//
 	// example:
 	//
@@ -362,9 +362,9 @@ type DescribeDedicatedBlockStorageClusterDisksResponseBodyDisksDisk struct {
 	Throughput *int64 `json:"Throughput,omitempty" xml:"Throughput,omitempty"`
 	// The type of the cloud disk. Valid values:
 	//
-	// - system: system cloud disk.
+	// - system: system cloud disk
 	//
-	// - data: data cloud disk.
+	// - data: data cloud disk
 	//
 	// example:
 	//

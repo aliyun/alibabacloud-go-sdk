@@ -34,7 +34,7 @@ type iCreateAppResponseBody interface {
 }
 
 type CreateAppResponseBody struct {
-	// The detailed reason why access was denied.
+	// The detailed reasons for access denial.
 	//
 	// example:
 	//
@@ -64,11 +64,11 @@ type CreateAppResponseBody struct {
 	//
 	// 200
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic message. This parameter is not in use. Ignore this parameter.
+	// The dynamic message. This parameter is not used. Ignore it.
 	//
 	// example:
 	//
-	// -
+	// Custom error occurred
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The error code description.
 	//
@@ -76,7 +76,7 @@ type CreateAppResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The additional information. If the request is successful, "success" is returned. If the request fails, a specific error code is returned.
+	// The additional information. If the request is successful, success is returned. If the request fails, a specific error code is returned.
 	//
 	// example:
 	//
@@ -88,7 +88,11 @@ type CreateAppResponseBody struct {
 	//
 	// E604ABBF-FD0F-5080-BE2B-BCF674A9E941
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the app was created successfully. Valid values: true: The app was created successfully. false: The app failed to be created.
+	// Indicates whether the app was created. Valid values:
+	//
+	// - true: The app was created.
+	//
+	// - false: The app failed to be created.
 	//
 	// example:
 	//

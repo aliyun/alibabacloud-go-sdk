@@ -28,35 +28,35 @@ type iDescribeLensMonitorDisksRequest interface {
 }
 
 type DescribeLensMonitorDisksRequest struct {
-	// The cloud disk type. Valid values:
+	// The cloud disk category. Valid values:
 	//
-	// - cloud: basic cloud disk.
+	// - cloud: Basic cloud disk.
 	//
-	// - cloud_efficiency: ultra cloud disk.
+	// - cloud_efficiency: Ultra disk.
 	//
-	// - cloud_ssd: standard SSD.
+	// - cloud_ssd: Standard SSD.
 	//
-	// - cloud_essd: Enterprise SSD (ESSD).
+	// - cloud_essd: ESSD.
 	//
-	// - cloud_auto: ESSD AutoPL cloud disk.
+	// - cloud_auto: ESSD AutoPL.
 	//
-	// - cloud_essd_entry: ESSD Entry disk.
+	// - cloud_essd_entry: ESSD Entry.
 	//
 	// example:
 	//
 	// cloud_auto
 	DiskCategory *string `json:"DiskCategory,omitempty" xml:"DiskCategory,omitempty"`
-	// The regular expression pattern used for fuzzy match filtering of cloud disk IDs.
+	// The regular expression used to fuzzy match and filter cloud disk IDs.
 	//
 	// example:
 	//
 	// d-cd40hxfu0v*
 	DiskIdPattern *string `json:"DiskIdPattern,omitempty" xml:"DiskIdPattern,omitempty"`
-	// The list of cloud disk IDs.
+	// The IDs of the cloud disks.
 	//
 	// example:
 	//
-	// [\\"d-1\\", \\"d-2\\"]
+	// ["d-cd40hxfu0v*****"]
 	DiskIds []*string `json:"DiskIds,omitempty" xml:"DiskIds,omitempty" type:"Repeated"`
 	// The ECS instance ID.
 	//
@@ -64,51 +64,51 @@ type DescribeLensMonitorDisksRequest struct {
 	//
 	// i-2zedroc0yv8z19ubnyos
 	EcsInstanceId *string `json:"EcsInstanceId,omitempty" xml:"EcsInstanceId,omitempty"`
-	// The list of cloud disk event tags, used to filter cloud disks that have experienced these event types within the last 24 hours. Valid values:
+	// The list of cloud disk event tags, which are used to filter cloud disks that have experienced these event types within the last 24 hours. Valid values:
 	//
-	// - NoSnapshot: data protection
+	// - NoSnapshot: Data protection.
 	//
-	// - BurstIOTriggered: burst I/O
+	// - BurstIOTriggered: I/O burst.
 	//
-	// - CostOptimizationNeeded: cost optimization
+	// - CostOptimizationNeeded: Cost optimization.
 	//
-	// - DiskSpecNotMatchedWithInstance: instance and cloud disk specifications do not match
+	// - DiskSpecNotMatchedWithInstance: Mismatch between instance and cloud disk specifications.
 	//
-	// - DiskIONo4kAligned: non-4K aligned read/write
+	// - DiskIONo4kAligned: Non-4K aligned I/O.
 	//
-	// - DiskIOHang: I/O hang occurred on the cloud disk
+	// - DiskIOHang: I/O hang.
 	//
-	// - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
+	// - InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reached the upper limit.
 	//
-	// - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
+	// - InstanceBPSExceedInstanceMaxLimit: Instance BPS reached the upper limit.
 	//
-	// - DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit
+	// - DiskIOPSExceedInstanceMaxLimit: Cloud disk IOPS reached the instance upper limit.
 	//
-	// - DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit
+	// - DiskBPSExceedInstanceMaxLimit: Cloud disk BPS reached the instance upper limit.
 	//
-	// - DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the disk upper limit
+	// - DiskIOPSExceedDiskMaxLimit: Cloud disk IOPS reached the cloud disk upper limit.
 	//
-	// - DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the disk upper limit
+	// - DiskBPSExceedDiskMaxLimit: Cloud disk BPS reached the cloud disk upper limit.
 	LensTags []*string `json:"LensTags,omitempty" xml:"LensTags,omitempty" type:"Repeated"`
 	// The maximum number of entries per page for a paged query. Maximum value: 100.
 	//
 	// Default value:
 	//
-	// - The default value is 10.
+	// - 10.
 	//
-	// - If the specified value is greater than 100, the default value of 100 is used.
+	// - 100 if the specified value is greater than 100.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+	// The pagination token. Set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID. You can call DescribeRegions to query the list of regions supported by EBS Lens.
+	// The region ID. You can call the DescribeRegions operation to query the list of regions supported by EBS Lens.
 	//
 	// This parameter is required.
 	//

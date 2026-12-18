@@ -24,7 +24,7 @@ type CreateDiskReplicaPairResponseBody struct {
 	//
 	// 123456****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
-	// The ID of the replication pair.
+	// The ID of the asynchronous replication relationship.
 	//
 	// example:
 	//

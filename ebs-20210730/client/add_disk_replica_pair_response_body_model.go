@@ -14,7 +14,7 @@ type iAddDiskReplicaPairResponseBody interface {
 }
 
 type AddDiskReplicaPairResponseBody struct {
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

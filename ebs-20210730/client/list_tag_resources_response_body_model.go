@@ -24,13 +24,13 @@ type ListTagResourcesResponseBody struct {
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request. The request ID is returned regardless of whether the call is successful.
+	// The request ID.
 	//
 	// example:
 	//
 	// 484256DA-D816-44D2-9D86-B6EE4D5B****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Details about the resources and tags, including resource IDs, resource types, and tag key-value pairs.
+	// The collection of resources and their tags, which includes information such as the resource ID, resource type, and tag key-value pairs.
 	TagResources []*ListTagResourcesResponseBodyTagResources `json:"TagResources,omitempty" xml:"TagResources,omitempty" type:"Repeated"`
 }
 
@@ -83,19 +83,19 @@ func (s *ListTagResourcesResponseBody) Validate() error {
 }
 
 type ListTagResourcesResponseBodyTagResources struct {
-	// The ID of the resource.
+	// The resource ID.
 	//
 	// example:
 	//
 	// pair-cn-c4d2t7f****
 	ResourceId *string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// 	- dedicatedblockstoragecluster: dedicated block storage cluster
+	// - dedicatedblockstoragecluster: dedicated block storage cluster.
 	//
-	// 	- diskreplicapair: replication pair
+	// - diskreplicapair: asynchronous replication relationship.
 	//
-	// 	- diskreplicagroup: replication pair-consistent group
+	// - diskreplicagroup: consistency replication group.
 	//
 	// example:
 	//

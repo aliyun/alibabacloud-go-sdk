@@ -22,13 +22,13 @@ type iDescribeLensMonitorDisksResponseBody interface {
 type DescribeLensMonitorDisksResponseBody struct {
 	// The list of cloud disk information.
 	DiskInfos []*DescribeLensMonitorDisksResponseBodyDiskInfos `json:"DiskInfos,omitempty" xml:"DiskInfos,omitempty" type:"Repeated"`
-	// The pagination token. Set this parameter to the NextToken value returned in the previous API call.
+	// The pagination token. Set the value to the NextToken value returned from the previous API call.
 	//
 	// example:
 	//
 	// caeba0bbb2be03f84eb48b699f0a****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID. A request ID is returned regardless of whether the API call succeeds.
+	// The request ID. This ID is returned regardless of whether the API call is successful.
 	//
 	// example:
 	//
@@ -100,37 +100,37 @@ func (s *DescribeLensMonitorDisksResponseBody) Validate() error {
 }
 
 type DescribeLensMonitorDisksResponseBodyDiskInfos struct {
-	// The maximum data throughput for read/write (I/O) operations per second. Unit: MB/s.
+	// The maximum throughput for read and write operations. Unit: MB/s.
 	//
 	// example:
 	//
 	// 300
 	Bps *int32 `json:"Bps,omitempty" xml:"Bps,omitempty"`
-	// Indicates whether burst (performance bursting) is enabled. Valid values:
+	// Specifies whether the burst feature is enabled. Valid values:
 	//
-	// - true: Enabled.
+	// - true: Yes.
 	//
-	// - false: Disabled.
+	// - false: No.
 	//
-	// This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/368372.html).
+	// This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
 	// true
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The cloud disk type. Valid values:
+	// The cloud disk category. Valid values:
 	//
-	// - cloud: basic cloud disk.
+	// - cloud: Basic cloud disk.
 	//
-	// - cloud_efficiency: ultra cloud disk.
+	// - cloud_efficiency: Ultra disk.
 	//
-	// - cloud_ssd: standard SSD.
+	// - cloud_ssd: Standard SSD.
 	//
-	// - cloud_essd: Enterprise SSD (ESSD).
+	// - cloud_essd: ESSD.
 	//
-	// - cloud_auto: ESSD AutoPL cloud disk.
+	// - cloud_auto: ESSD AutoPL.
 	//
-	// - cloud_essd_entry: ESSD Entry disk.
+	// - cloud_essd_entry: ESSD Entry.
 	//
 	// example:
 	//
@@ -150,9 +150,9 @@ type DescribeLensMonitorDisksResponseBodyDiskInfos struct {
 	DiskName *string `json:"DiskName,omitempty" xml:"DiskName,omitempty"`
 	// The cloud disk status. Valid values:
 	//
-	// - Available: in use.
+	// - Available: In use.
 	//
-	// - Deleted: deleted.
+	// - Deleted: Deleted.
 	//
 	// example:
 	//
@@ -160,41 +160,41 @@ type DescribeLensMonitorDisksResponseBodyDiskInfos struct {
 	DiskStatus *string `json:"DiskStatus,omitempty" xml:"DiskStatus,omitempty"`
 	// The cloud disk type. Valid values:
 	//
-	// - system: system cloud disk.
+	// - system: System cloud disk.
 	//
-	// - data: data cloud disk.
+	// - data: Data cloud disk.
 	//
 	// example:
 	//
 	// system
 	DiskType *string `json:"DiskType,omitempty" xml:"DiskType,omitempty"`
-	// The maximum number of read/write (I/O) operations per second. Unit: operations/s.
+	// The maximum number of input/output operations per second (IOPS). Unit: operations per second.
 	//
 	// example:
 	//
 	// 4000
 	Iops *int32 `json:"Iops,omitempty" xml:"Iops,omitempty"`
-	// The collection of event tags for the cloud disk. Event tags display events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.
+	// The event tags of the cloud disk. Event tags display the events that occurred on the cloud disk within the last 24 hours, with a delay of up to 1 hour compared to the actual events.
 	LensTags []*string `json:"LensTags,omitempty" xml:"LensTags,omitempty" type:"Repeated"`
-	// The performance level (PL) of the ESSD cloud disk. Valid values:
+	// The performance level (PL) of the ESSD. Valid values:
 	//
-	// - PL0: maximum random read/write IOPS of 10,000 per standard SSD.
+	// - PL0: A single cloud disk can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1: maximum random read/write IOPS of 50,000 per standard SSD.
+	// - PL1: A single cloud disk can deliver up to 50,000 random read/write IOPS.
 	//
-	// - PL2: maximum random read/write IOPS of 100,000 per standard SSD.
+	// - PL2: A single cloud disk can deliver up to 100,000 random read/write IOPS.
 	//
-	// - PL3: maximum random read/write IOPS of 1,000,000 per standard SSD.
+	// - PL3: A single cloud disk can deliver up to 1,000,000 random read/write IOPS.
 	//
 	// example:
 	//
 	// PL0
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// The provisioned read/write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.
+	// The provisioned read and write IOPS of the ESSD AutoPL cloud disk. Valid values: 0 to min{50000, 1000 × Capacity - Baseline performance}.
 	//
 	// Baseline performance = min{1,800 + 50 × Capacity, 50,000}.
 	//
-	// This parameter is supported only when DiskCategory is set to cloud_auto. For more information, see [ESSD AutoPL cloud disk](https://help.aliyun.com/document_detail/368372.html).
+	// This parameter is supported only when `DiskCategory` is set to `cloud_auto`. For more information, see [ESSD AutoPL cloud disks](https://help.aliyun.com/document_detail/368372.html).
 	//
 	// example:
 	//
@@ -206,19 +206,19 @@ type DescribeLensMonitorDisksResponseBodyDiskInfos struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Indicates whether the cloud disk is a shared cloud disk.
+	// Specifies whether the cloud disk is shared.
 	//
 	// example:
 	//
 	// true
 	SharingEnabled *string `json:"SharingEnabled,omitempty" xml:"SharingEnabled,omitempty"`
-	// The cloud disk size. Unit: GiB.
+	// The size of the cloud disk. Unit: GiB.
 	//
 	// example:
 	//
 	// 64
 	Size *int32 `json:"Size,omitempty" xml:"Size,omitempty"`
-	// The collection of tags for the cloud disk.
+	// The tags of the cloud disk.
 	Tags []*DescribeLensMonitorDisksResponseBodyDiskInfosTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The zone ID of the cloud disk.
 	//

@@ -20,13 +20,13 @@ type iDescribeDiagnoseReportResponseBody interface {
 }
 
 type DescribeDiagnoseReportResponseBody struct {
-	// The pagination token returned in this call.
+	// The pagination token returned by this call.
 	//
 	// example:
 	//
 	// f07b150eadfa1d7a
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The list of diagnostic reports.
+	// The diagnostic report ID.
 	Reports []*DescribeDiagnoseReportResponseBodyReports `json:"Reports,omitempty" xml:"Reports,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -34,7 +34,7 @@ type DescribeDiagnoseReportResponseBody struct {
 	//
 	// AAA478A0-BEE6-1D42-BEB6-A9CFEAD6****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of returned entries.
 	//
 	// example:
 	//
@@ -106,7 +106,7 @@ type DescribeDiagnoseReportResponseBodyReports struct {
 	//
 	// 196380451****
 	AliUid *int64 `json:"AliUid,omitempty" xml:"AliUid,omitempty"`
-	// The time when the diagnostic report was created, in Unix/POSIX timestamp (seconds).
+	// The creation time of the diagnostic report. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -124,7 +124,7 @@ type DescribeDiagnoseReportResponseBodyReports struct {
 	//
 	// 1727229294
 	DiagnoseStartTime *int64 `json:"DiagnoseStartTime,omitempty" xml:"DiagnoseStartTime,omitempty"`
-	// The type of diagnosis.
+	// The diagnosis type.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type DescribeDiagnoseReportResponseBodyReports struct {
 	DiagnoseType *string `json:"DiagnoseType,omitempty" xml:"DiagnoseType,omitempty"`
 	// The list of diagnosed issues.
 	Events []*DescribeDiagnoseReportResponseBodyReportsEvents `json:"Events,omitempty" xml:"Events,omitempty" type:"Repeated"`
-	// The time when the diagnostic report was completed, in Unix/POSIX timestamp (seconds).
+	// The end time of the diagnostic report. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -144,13 +144,13 @@ type DescribeDiagnoseReportResponseBodyReports struct {
 	//
 	// cn-zhangjiakou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The diagnostic report ID.
+	// The diagnostic report IDs.
 	//
 	// example:
 	//
 	// report-sag8d****
 	ReportId *string `json:"ReportId,omitempty" xml:"ReportId,omitempty"`
-	// The resource ID.
+	// The resource IDs.
 	//
 	// example:
 	//
@@ -166,11 +166,11 @@ type DescribeDiagnoseReportResponseBodyReports struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The severity level of the diagnosis. The severity levels in ascending order are:
 	//
-	// - Info: Associated information that may be related to an anomaly.
+	// - Info: Associated information that may be related to an exception.
 	//
-	// - Warn: Associated information that may cause an anomaly.
+	// - Warn: Associated information that may cause an exception.
 	//
-	// - Critical: A critical anomaly exists.
+	// - Critical: A critical exception.
 	//
 	// example:
 	//
@@ -341,29 +341,29 @@ type DescribeDiagnoseReportResponseBodyReportsEvents struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The issue name. Valid values:
 	//
-	// - NoSnapshot: data protection
+	// - NoSnapshot: Data protection.
 	//
-	// - BurstIOTriggered: I/O burst
+	// - BurstIOTriggered: I/O burst.
 	//
-	// - CostOptimizationNeeded: cost optimization
+	// - CostOptimizationNeeded: Cost optimization.
 	//
-	// - DiskSpecNotMatchedWithInstance: instance and cloud disk specification mismatch
+	// - DiskSpecNotMatchedWithInstance: Instance and disk specifications mismatch.
 	//
-	// - DiskIONo4kAligned: non-4K-aligned read/write
+	// - DiskIONo4kAligned: Non-4K aligned read and write.
 	//
-	// - DiskIOHang: IOHang occurred on the cloud disk
+	// - DiskIOHang: Disk I/O hang.
 	//
-	// - InstanceIOPSExceedInstanceMaxLimit: instance IOPS reached the upper limit
+	// - InstanceIOPSExceedInstanceMaxLimit: Instance IOPS reaches the upper limit.
 	//
-	// - InstanceBPSExceedInstanceMaxLimit: instance BPS reached the upper limit
+	// - InstanceBPSExceedInstanceMaxLimit: Instance BPS reaches the upper limit.
 	//
-	// - DiskIOPSExceedInstanceMaxLimit: cloud disk IOPS reached the instance upper limit
+	// - DiskIOPSExceedInstanceMaxLimit: Disk IOPS reaches the instance upper limit.
 	//
-	// - DiskBPSExceedInstanceMaxLimit: cloud disk BPS reached the instance upper limit
+	// - DiskBPSExceedInstanceMaxLimit: Disk BPS reaches the instance upper limit.
 	//
-	// - DiskIOPSExceedDiskMaxLimit: cloud disk IOPS reached the cloud disk upper limit
+	// - DiskIOPSExceedDiskMaxLimit: Disk IOPS reaches the disk upper limit.
 	//
-	// - DiskBPSExceedDiskMaxLimit: cloud disk BPS reached the cloud disk upper limit
+	// - DiskBPSExceedDiskMaxLimit: Disk BPS reaches the disk upper limit.
 	//
 	// example:
 	//
@@ -371,15 +371,15 @@ type DescribeDiagnoseReportResponseBodyReportsEvents struct {
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
 	// The recommended action after the event occurs. Valid values:
 	//
-	// - ModifyDiskSpec: change cloud disk specifications
+	// - ModifyDiskSpec: Change specifications.
 	//
-	// - CreateSnapshot: create a snapshot
+	// - CreateSnapshot: Create a snapshot.
 	//
-	// - ResizeDisk: expand the cloud disk
+	// - ResizeDisk: Expand the capacity.
 	//
-	// - AdjustProvision: adjust provisioned performance
+	// - AdjustProvision: Adjust provisioned performance.
 	//
-	// - ModifyInstanceSpec: change instance specifications
+	// - ModifyInstanceSpec: Change instance specifications.
 	//
 	// example:
 	//
@@ -393,17 +393,17 @@ type DescribeDiagnoseReportResponseBodyReportsEvents struct {
 	RecommendParams *string `json:"RecommendParams,omitempty" xml:"RecommendParams,omitempty"`
 	// The severity level of the diagnosed issue. The severity levels in ascending order are:
 	//
-	// - Info: Associated information that may be related to an anomaly.
+	// - Info: Associated information that may be related to an exception.
 	//
-	// - Warn: Associated information that may cause an anomaly.
+	// - Warn: Associated information that may cause an exception.
 	//
-	// - Critical: A critical anomaly exists.
+	// - Critical: A critical exception.
 	//
 	// example:
 	//
 	// Warn
 	Severity *string `json:"Severity,omitempty" xml:"Severity,omitempty"`
-	// The start timestamp of the event, in milliseconds.
+	// The start timestamp of the event in milliseconds.
 	//
 	// example:
 	//

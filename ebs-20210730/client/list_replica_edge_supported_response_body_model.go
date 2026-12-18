@@ -20,7 +20,7 @@ type iListReplicaEdgeSupportedResponseBody interface {
 }
 
 type ListReplicaEdgeSupportedResponseBody struct {
-	// The maximum number of entries to return on each page.
+	// The maximum number of entries per page for a paged query.
 	//
 	// Valid values: 1 to 500.
 	//
@@ -30,7 +30,7 @@ type ListReplicaEdgeSupportedResponseBody struct {
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to start the next query. If NextToken is empty, no more results are available.
+	// The token for the next query. An empty NextToken indicates that no more results are available.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListReplicaEdgeSupportedResponseBody struct {
 	//
 	// 17EE62D8-064E-5404-8B0D-72122478****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The set of region information.
+	// The collection of region information.
 	SupportedRegions []*ListReplicaEdgeSupportedResponseBodySupportedRegions `json:"SupportedRegions,omitempty" xml:"SupportedRegions,omitempty" type:"Repeated"`
 }
 
@@ -110,7 +110,7 @@ type ListReplicaEdgeSupportedResponseBodySupportedRegions struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The set of zone information.
+	// The collection of zone information.
 	Zones []*ListReplicaEdgeSupportedResponseBodySupportedRegionsZones `json:"Zones,omitempty" xml:"Zones,omitempty" type:"Repeated"`
 }
 
@@ -154,7 +154,7 @@ func (s *ListReplicaEdgeSupportedResponseBodySupportedRegions) Validate() error 
 }
 
 type ListReplicaEdgeSupportedResponseBodySupportedRegionsZones struct {
-	// Indicates whether replication time control is supported.
+	// Specifies whether replication time control (RTC) is supported.
 	//
 	// example:
 	//

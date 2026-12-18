@@ -24,11 +24,11 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to remove all tags from the resource. This parameter is valid only when the TagKey.N parameter is not specified. Valid values:
+	// Specifies whether to remove all tags from the resources. This parameter takes effect only when TagKey.N is not specified in the request. Valid values:
 	//
-	// 	- true: removes all tags from the resource.
+	// - true
 	//
-	// 	- false: does not remove all tags from the resource.
+	// - false
 	//
 	// Default value: false.
 	//
@@ -36,13 +36,13 @@ type UntagResourcesRequest struct {
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken*	- value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken*	- parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
 	// 0c593ea1-3bea-11e9-b96b-88e9fe63****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The region ID of the resource. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+	// The region ID of the resources. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
 	//
 	// This parameter is required.
 	//
@@ -50,21 +50,21 @@ type UntagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID list of the resource. You can specify up to 50 resource IDs in each call.
+	// The resource IDs. You can specify up to 50 resource IDs.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// disk-123
+	// ["pair-cn-c4d2t7f****"]
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// 	- dedicatedblockstoragecluster: dedicated block storage cluster
+	// - dedicatedblockstoragecluster: Dedicated Block Storage cluster.
 	//
-	// 	- diskreplicapair: the replication pair.
+	// - diskreplicapair: asynchronous replication relationship.
 	//
-	// 	- diskreplicagroup: replication pair-consistent group
+	// - diskreplicagroup: consistent replication group.
 	//
 	// This parameter is required.
 	//
@@ -72,11 +72,11 @@ type UntagResourcesRequest struct {
 	//
 	// diskreplicapair
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The list of tag keys. You can specify up to 20 tag keys in the list.
+	// The tag keys. You can specify up to 20 tag keys.
 	//
 	// example:
 	//
-	// disk-123
+	// ["TestKey"]
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

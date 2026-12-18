@@ -14,7 +14,7 @@ type iUpdateEnterpriseSnapshotPolicyResponseBody interface {
 }
 
 type UpdateEnterpriseSnapshotPolicyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

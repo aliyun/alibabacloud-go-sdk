@@ -24,7 +24,7 @@ type iDescribeDiskMonitorDataRequest interface {
 }
 
 type DescribeDiskMonitorDataRequest struct {
-	// The ID of the disk.
+	// The cloud disk ID.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,9 @@ type DescribeDiskMonitorDataRequest struct {
 	//
 	// d-bp67acfmxazb4p****
 	DiskId *string `json:"DiskId,omitempty" xml:"DiskId,omitempty"`
-	// The end of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	// The end time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	//
+	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// This parameter is required.
 	//
@@ -40,11 +42,11 @@ type DescribeDiskMonitorDataRequest struct {
 	//
 	// 2022-06-01T05:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The interval at which the near real-time monitoring data is collected. Unit: seconds. Valid values:
+	// The time interval to query the second-level monitoring data of the cloud disk. Unit: seconds. Valid values:
 	//
-	// 	- 5
+	// - 5
 	//
-	// 	- 60
+	// - 60
 	//
 	// Default value: 5.
 	//
@@ -52,7 +54,7 @@ type DescribeDiskMonitorDataRequest struct {
 	//
 	// 5
 	Period *int64 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The region ID of the disk.
+	// The region ID.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +62,9 @@ type DescribeDiskMonitorDataRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The beginning of the time range during which you want to query the near real-time monitoring data of the disk. Specify the time in the [ISO 8601](https://help.aliyun.com/document_detail/25696.html) standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	// The start time to query the second-level monitoring data of the cloud disk. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	//
+	// [ISO 8601](https://help.aliyun.com/document_detail/25696.html)
 	//
 	// This parameter is required.
 	//
@@ -68,11 +72,11 @@ type DescribeDiskMonitorDataRequest struct {
 	//
 	// 2022-06-01T03:00:00Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The type of the monitoring data. Valid values:
+	// The type of cloud disk monitoring data. Valid values:
 	//
-	// 	- basic: baseline performance data.
+	// - basic: basic performance data
 	//
-	// 	- pro: burst performance data, such as burst I/O operations.
+	// - pro: burst I/O data
 	//
 	// example:
 	//

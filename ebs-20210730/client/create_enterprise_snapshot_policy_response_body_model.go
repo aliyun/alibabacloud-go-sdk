@@ -16,7 +16,7 @@ type iCreateEnterpriseSnapshotPolicyResponseBody interface {
 }
 
 type CreateEnterpriseSnapshotPolicyResponseBody struct {
-	// The snapshot policy ID.
+	// The ID of the snapshot policy.
 	//
 	// example:
 	//

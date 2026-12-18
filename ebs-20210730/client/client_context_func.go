@@ -9,21 +9,21 @@ import (
 
 // Summary:
 //
-// Adds a replication pair to a replication pair-consistent group. You can use a replication pair-consistent group to batch manage replication pairs. When you call this operation, you can specify parameters, such as ReplicaGroupId, ReplicaPairId, and ClientToken, in the request.
+// Adds a replication pair to a consistency replication group. You can specify parameters such as ReplicaGroupId, ReplicaPairId, and ClientToken to manage replication pairs in batches by using the consistency replication group.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-//   - For information about the regions in which the replication pair-consistent group feature is available, see [Overview](https://help.aliyun.com/document_detail/314563.html).
+// - For the regions supported by the consistency replication group feature, see [Overview of asynchronous replication for cloud disks](https://help.aliyun.com/document_detail/314563.html).
 //
-//   - A replication pair and a replication pair-consistent group replicate in the same direction if they have the same primary region (production region), primary zone (production zone), secondary region (disaster recovery region), and secondary zone (disaster recovery zone). A replication pair can be added only to a replication pair-consistent group that replicates in the same direction as the replication pair.
+// - You can add a replication pair to a consistency replication group only if the data replication direction of the replication pair is the same as that of the consistency replication group. Specifically, the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.
 //
-//   - Before you can add a replication pair to a replication pair-consistent group, make sure that the pair and the group are in the **Created*	- (`created`) or **Stopped*	- (`stopped`) state.
+// - Both the replication pair to be added and the consistency replication group must be in the **Created*	- (`created`) or **Stopped*	- (`stopped`) state.
 //
-//   - Up to 17 replication pairs can be added to a single replication pair-consistent group.
+// - A single consistency replication group supports a maximum of 17 replication pairs.
 //
-//   - After replication pairs are added to a replication pair-consistent group, the recovery point objective (RPO) of the group takes effect on the pairs in place of their original RPOs.
+// - After a replication pair is added to a consistency replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and the replication pair operates based on the RPO of the consistency replication group.
 //
 // @param request - AddDiskReplicaPairRequest
 //
@@ -79,7 +79,7 @@ func (client *Client) AddDiskReplicaPairWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Bind disks into a enterprise-level snapshot policy.
+// Binds cloud disks to an enterprise snapshot policy.
 //
 // @param request - BindEnterpriseSnapshotPolicyRequest
 //
@@ -135,7 +135,7 @@ func (client *Client) BindEnterpriseSnapshotPolicyWithContext(ctx context.Contex
 
 // Summary:
 //
-// Changes the resource group to which an Elastic Block Storage (EBS) resource belongs.
+// Modifies the resource group of an EBS resource.
 //
 // @param request - ChangeResourceGroupRequest
 //
@@ -195,7 +195,25 @@ func (client *Client) ChangeResourceGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Clears the disaster recovery drills that were initiated from the secondary disk of a replication pair and deletes the auto-created drill disks.
+// Cleans up disaster recovery drills previously started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+//
+// Description:
+//
+// ## Operation description
+//
+// This operation cleans up disaster recovery drills started on the secondary disk of a replication pair and attempts to delete the automatically created drill cloud disks.
+//
+// Before you call this operation, prepare an asynchronous replication pair with replication started:
+//
+// 1. Create a primary disk and a secondary disk. Asynchronous replication currently supports only ESSD cloud disks. You can call the CreateDisk operation of ECS to create cloud disks. The secondary disk must reside in a different region from the primary disk.
+//
+// 2. Call CreateDiskReplicaPair to create an asynchronous replication relationship by specifying the primary disk, the secondary disk, and their regions and active zones.
+//
+// 3. Call StartDiskReplicaPair to start asynchronous replication.
+//
+// 4. Call StartPairDrill to start a disaster recovery drill on the secondary disk and obtain the drill ID (DrillId) from the response.
+//
+// After you call this operation, you can call DescribePairDrills to query the drill status.
 //
 // @param request - ClearPairDrillRequest
 //
@@ -247,7 +265,29 @@ func (client *Client) ClearPairDrillWithContext(ctx context.Context, request *Cl
 
 // Summary:
 //
-// Clears the disaster recovery drills that were initiated from the secondary disks of a replication pair-consistent group and deletes the auto-created drill disks.
+// Cleans up disaster recovery drills previously started for the secondary cloud disks of a replication group and attempts to delete the drill cloud disks resulting from automatic creation.
+//
+// Description:
+//
+// ## Operation description
+//
+// This operation cleans up disaster recovery drills started for the secondary cloud disks of a consistent replication group and attempts to delete the cloud disks resulting from automatic creation for the drills.
+//
+// Before invoking this operation, prepare a consistent replication group with replication started:
+//
+// 1. Create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD cloud disks. You can invoke the CreateDisk operation of ECS to create cloud disks. The secondary cloud disk must reside in a different region from the primary cloud disk.
+//
+// 2. Invoke CreateDiskReplicaPair to create an asynchronous replication relationship.
+//
+// 3. Invoke CreateDiskReplicaGroup to create a consistent replication group.
+//
+// 4. Invoke AddDiskReplicaPair to add the asynchronous replication relationship to the consistent replication group. Both the replication pair and the consistent replication group must be in the Created or Stopped state, and the data replication direction must be the same.
+//
+// 5. Invoke StartDiskReplicaGroup to start asynchronous replication for the replication pairs in the replication group.
+//
+// 6. Invoke StartReplicaGroupDrill to start disaster recovery drills for the consistent replication group and obtain the drill ID (DrillId) from the response.
+//
+// You can invoke DescribeDiskReplicaGroups to query the replication group ID and invoke DescribeReplicaGroupDrills to query the drill ID.
 //
 // @param request - ClearReplicaGroupDrillRequest
 //
@@ -299,7 +339,7 @@ func (client *Client) ClearReplicaGroupDrillWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Creates an app with the centralized role.
+// Creates an app.
 //
 // @param request - CreateAppRequest
 //
@@ -375,19 +415,19 @@ func (client *Client) CreateAppWithContext(ctx context.Context, request *CreateA
 
 // Summary:
 //
-// Creates a dedicated block storage cluster by calling the CreateDedicatedBlockStorageCluster operation with parameters such as Azone, Capacity, Type, and PeriodUnit.
+// Creates a dedicated block storage cluster.
 //
 // Description:
 //
 // ## Operation description
 //
-// - Dedicated Block Storage Cluster is a block storage service that is physically isolated from other public cloud block storage clusters and provides exclusive access to all cluster resources for the owner.<props="china"> For more information, see [What is Dedicated Block Storage Cluster](https://help.aliyun.com/document_detail/208883.html).
+// - A dedicated block storage cluster is a block storage service that is physically isolated from other public cloud block storage clusters. The owner has exclusive access to all resources in the cluster.<props="china">For more information, see [What is a dedicated block storage cluster?](https://help.aliyun.com/document_detail/208883.html).
 //
-// - Cloud disks created on a dedicated block storage cluster can be attached only to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone for the resources.
+// - Cloud disks created in a dedicated block storage cluster can only be mounted to ECS instances in the same zone. Before you create a dedicated block storage cluster, plan the region and zone to which the resources belong.
 //
-// - Dedicated block storage clusters are classified into basic and performance types. Select the appropriate cluster performance type based on your business requirements when you create a cluster.
+// - Dedicated block storage clusters are divided into basic and premium types. When you create a cluster, select the appropriate cluster performance type based on your actual needs.
 //
-// - You are charged for creating a dedicated block storage cluster.<props="china"> For more information, see [Billing](https://help.aliyun.com/document_detail/208884.html).
+// - Creating a dedicated block storage cluster incurs fees.<props="china">For more information, see [Billing](https://help.aliyun.com/document_detail/208884.html).
 //
 // @param request - CreateDedicatedBlockStorageClusterRequest
 //
@@ -467,7 +507,17 @@ func (client *Client) CreateDedicatedBlockStorageClusterWithContext(ctx context.
 
 // Summary:
 //
-// Creates a diagnostic report for a specified resource.
+// Triggers a diagnostic task.
+//
+// Description:
+//
+// ## Operation description
+//
+// This operation creates a performance diagnostics report (DiagnoseType set to Performance) for an existing cloud disk.
+//
+// The diagnostic target is specified by ResourceType and ResourceId: set ResourceType to Disk and pass the cloud disk ID to ResourceId. You can create a cloud disk by calling the CreateDisk operation of ECS, and query the cloud disk ID by calling the DescribeDisks operation of ECS.
+//
+// ResourceId and ResourceType must be specified at the same time. If you specify only DiagnoseType and the region ID without specifying these two parameters, the operation returns InvalidParameter.Conflict. You can query the generated diagnostic report by calling the DescribeDiagnoseReport operation.
 //
 // @param request - CreateDiagnoseReportRequest
 //
@@ -535,23 +585,113 @@ func (client *Client) CreateDiagnoseReportWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Creates a replication pair-consistent group.
+// Creates a disk pool.
+//
+// @param request - CreateDiskPoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDiskPoolResponse
+func (client *Client) CreateDiskPoolWithContext(ctx context.Context, request *CreateDiskPoolRequest, runtime *dara.RuntimeOptions) (_result *CreateDiskPoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		query["ResourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.Tag) {
+		query["Tag"] = request.Tag
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CapacityGb) {
+		body["CapacityGb"] = request.CapacityGb
+	}
+
+	if !dara.IsNil(request.DiskPoolName) {
+		body["DiskPoolName"] = request.DiskPoolName
+	}
+
+	if !dara.IsNil(request.EnableAutoExpand) {
+		body["EnableAutoExpand"] = request.EnableAutoExpand
+	}
+
+	if !dara.IsNil(request.ExpandTargetThreshold) {
+		body["ExpandTargetThreshold"] = request.ExpandTargetThreshold
+	}
+
+	if !dara.IsNil(request.ExpandTriggerFreeThreshold) {
+		body["ExpandTriggerFreeThreshold"] = request.ExpandTriggerFreeThreshold
+	}
+
+	if !dara.IsNil(request.PaymentType) {
+		body["PaymentType"] = request.PaymentType
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Type) {
+		body["Type"] = request.Type
+	}
+
+	if !dara.IsNil(request.ZoneId) {
+		body["ZoneId"] = request.ZoneId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDiskPool"),
+		Version:     dara.String("2021-07-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDiskPoolResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a consistent replication group.
 //
 // Description:
 //
-// ## Operation Description
+// ## Operation description
 //
-// Replication pair-consistent groups help you manage asynchronous replication for multiple disks in disaster recovery scenarios. You can centrally manage operations for these disks. The groups ensure that data on all disks can be recovered to the same point in time. This provides disaster recovery protection for one or more instances.
+// Consistent replication groups allow you to centrally manage and operate asynchronous replication across multiple cloud disks in disaster recovery scenarios for business systems. They also ensure that data on multiple cloud disks within the same replication group can be restored to the same point in time, providing instance-level or multi-instance-level disaster recovery protection.
 //
-// When you create a replication pair-consistent group, note the following:
+// When you create a consistent replication group, take note of the following items:
 //
-// - For information about the regions that support replication pair-consistent groups, see [Async replication overview](https://help.aliyun.com/document_detail/314563.html).
+// - For the regions where consistent replication groups are supported, see [Overview of asynchronous replication for cloud disks](https://help.aliyun.com/document_detail/314563.html).
 //
-// - Replication pair-consistent groups support asynchronous disaster recovery across zones in the same region or across regions.
+// - Consistent replication groups support asynchronous disaster recovery across zones within the same region or across regions.
 //
-// - A replication pair can be added to a replication pair-consistent group only if the pair and the group have the same data replication direction. This means their production regions, production zones, disaster recovery regions, and disaster recovery zones must be the same.
+// - You can add a replication pair to a consistent replication group only if the data replication direction of the replication pair is the same as that of the consistent replication group. This means the production region, production zone, disaster recovery region, and disaster recovery zone must be identical.
 //
-// - After a replication pair is added to a replication pair-consistent group, the original Recovery Point Object (RPO) of the pair becomes invalid. Data is then replicated based on the RPO of the group.
+// - After a replication pair is added to a consistent replication group, the original recovery point objective (RPO) of the replication pair becomes invalid, and replication is performed based on the RPO of the consistent replication group.
 //
 // @param request - CreateDiskReplicaGroupRequest
 //
@@ -639,29 +779,25 @@ func (client *Client) CreateDiskReplicaGroupWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Creates a disk replication pair.
+// Creates an asynchronous replication relationship for cloud disks.
 //
 // Description:
 //
-// ## Description
+// ## Operation description
 //
-// <props="china">
+// <props="china">Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. For more information about the precautions and billing of this feature, see [Asynchronous replication overview](https://help.aliyun.com/document_detail/314563.html). In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method and also supports charging traffic fees to the payer based on the pay-as-you-go billing method.
 //
-// Asynchronous replication is a feature that provides cross-region data protection using the data replication capabilities of Elastic Block Storage. The feature asynchronously replicates data from a disk in one region to another disk in a different region to provide cross-region disaster recovery and backup for your data. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. For more information about the feature notes and billing, see [Overview of asynchronous replication for disks](https://help.aliyun.com/document_detail/314563.html). The asynchronous replication feature is billed for bandwidth on a subscription basis. Pay-as-you-go billing for traffic is also supported.
+// <props="intl">Asynchronous replication for cloud disks is a feature that implements cross-region data protection based on the data replication capability of block storage. This feature allows you to asynchronously replicate data from one cloud disk to another cloud disk in a different region to implement cross-region disaster recovery and backup for stored data. You can use this feature to build disaster recovery capabilities for critical workloads, protect database data, and improve business continuity. In addition, the asynchronous replication feature charges bandwidth fees based on the subscription billing method.
 //
-// <props="intl">
+// Currently, the asynchronous replication feature supports only Enhanced SSDs (ESSDs), and cloud disk features are subject to certain limits.
 //
-// Async replication is a feature that provides cross-region data protection based on the data replication capabilities of Elastic Block Storage (EBS). The feature asynchronously replicates data from a disk in one region to a disk in another region for disaster recovery. You can use this feature to build disaster recovery capabilities for critical services, protect database data, and improve business continuity. The async replication feature is billed for bandwidth on a subscription basis.
+// Before you create an asynchronous replication relationship, take note of the following items:
 //
-// Currently, the asynchronous replication feature is available only for Enhanced SSD (ESSD) disks and has certain limitations.
+// - The source cloud disk (primary disk in the replication relationship) that requires disaster recovery is prepared, and the destination cloud disk (secondary disk in the replication relationship) is created. You can call the [CreateDisk](https://help.aliyun.com/document_detail/25513.html) operation to create a cloud disk.
 //
-// Before you create a replication pair, note the following:
+// - The region of the secondary disk must be different from that of the primary disk. For more information about the regions supported by the asynchronous replication feature, see [Asynchronous replication overview](https://help.aliyun.com/document_detail/314563.html).
 //
-// - Prepare a source disk (primary disk) and a destination disk (secondary disk). The source disk is the disk that you want to protect with disaster recovery, and the destination disk is the replication target. You can call the [CreateDisk](https://help.aliyun.com/document_detail/25513.html) operation to create the disks.
-//
-// - The secondary disk must be in a different region from the primary disk. For more information about the regions that support asynchronous replication, see [Overview of asynchronous replication for disks](https://help.aliyun.com/document_detail/314563.html).
-//
-// - This operation creates a replication pair between the primary and secondary disks. After you create the pair, you must call the [StartDiskReplicaPair](https://help.aliyun.com/document_detail/354205.html) operation to activate it. Activating the replication pair starts the periodic, cross-region data replication from the primary disk to the secondary disk.
+// - Calling this operation only creates an asynchronous replication relationship between the primary and secondary disks. After the relationship is created, you must call the [StartDiskReplicaPair](https://help.aliyun.com/document_detail/354205.html) operation to activate the asynchronous replication feature. This enables cross-region asynchronous replication of data from the primary disk to the secondary disk on a periodic basis.
 //
 // @param request - CreateDiskReplicaPairRequest
 //
@@ -769,7 +905,7 @@ func (client *Client) CreateDiskReplicaPairWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Creates an enterprise-level snapshot policy by calling CreateEnterpriseSnapshotPolicy.
+// Creates an enterprise-level snapshot policy.
 //
 // @param tmpReq - CreateEnterpriseSnapshotPolicyRequest
 //
@@ -883,7 +1019,7 @@ func (client *Client) CreateEnterpriseSnapshotPolicyWithContext(ctx context.Cont
 
 // Summary:
 //
-// Deletes an application using the centralized role.
+// Deletes an application.
 //
 // @param request - DeleteAppRequest
 //
@@ -939,17 +1075,71 @@ func (client *Client) DeleteAppWithContext(ctx context.Context, request *DeleteA
 
 // Summary:
 //
-// Deletes a replication pair-consistent group.
+// Releases a DiskPool instance.
+//
+// @param request - DeleteDiskPoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDiskPoolResponse
+func (client *Client) DeleteDiskPoolWithContext(ctx context.Context, request *DeleteDiskPoolRequest, runtime *dara.RuntimeOptions) (_result *DeleteDiskPoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DiskPoolId) {
+		body["DiskPoolId"] = request.DiskPoolId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteDiskPool"),
+		Version:     dara.String("2021-07-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteDiskPoolResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a consistency replication group.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-//   - For information about the regions in which the replication pair-consistent group feature is available, see [Overview](https://help.aliyun.com/document_detail/314563.html).
+// - For the regions supported by the consistency replication group feature, see [Overview of asynchronous replication for cloud disks](https://help.aliyun.com/document_detail/314563.html).
 //
-//   - Before you can delete a replication pair-consistent group, make sure that no replication pairs exist in the group.
+// - Before deleting a consistency replication group, ensure that all replication pairs are removed from the group.
 //
-//   - The replication pair-consistent group that you want to delete must be in the **Created*	- (`created`), **Creation Failed*	- (`create_failed`), **Stopped*	- (`stopped`), **Failovered*	- (`failovered`), **Deleting*	- (`deleting`), **Deletion Failed*	- (`delete_failed`), or **Invalid*	- (`invalid`) state.
+// - The consistency replication group must be in the **Created*	- (`created`), **Creation Failed*	- (`create_failed`), **Stopped*	- (`stopped`), **Failover Completed*	- (`failovered`), **Deleting*	- (`deleting`), **Deletion Failed*	- (`delete_failed`), or **Invalid*	- (`invalid`) state.
 //
 // @param request - DeleteDiskReplicaGroupRequest
 //
@@ -1001,17 +1191,17 @@ func (client *Client) DeleteDiskReplicaGroupWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Deletes replication pairs.
+// Deletes an asynchronous replication relationship.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-//   - For information about the regions in which async replication is available, see [Overview](https://help.aliyun.com/document_detail/314563.html).
+// - For the regions supported by the asynchronous replication feature, see [Overview of cloud disk asynchronous replication](https://help.aliyun.com/document_detail/314563.html).
 //
-//   - Only replication pairs that are in the **Stopped*	- (`stopped`), **Invalid*	- (`invalid`), or **Failovered*	- (`failovered`) state can be deleted. This operation deletes only replication pairs. The primary and secondary disks in the deleted replication pairs are retained.
+// - You can delete an asynchronous replication relationship only when it is in the **Stopped*	- (`stopped`), **Invalid*	- (`invalid`), or **Failovered*	- (`failovered`) state. Deleting an asynchronous replication relationship removes only the relationship. The cloud disk resources corresponding to the primary and secondary disks are retained.
 //
-//   - To delete a replication pair, you must call this operation in the region where the primary disk is located. After the replication pair is deleted, the functionality limits are lifted from the primary and secondary disks. For example, you can attach the secondary disk, resize the disk, or read data from or write data to the disk.
+// - You must perform the deletion operation in the region where the primary disk resides. After the asynchronous replication relationship is deleted, the restrictions on the primary and secondary disks are lifted. For example, you can perform operations such as mounting, reading, writing, and resizing on the secondary disk.
 //
 // @param request - DeleteDiskReplicaPairRequest
 //
@@ -1063,7 +1253,7 @@ func (client *Client) DeleteDiskReplicaPairWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Delete a enterprise-level snapshot policy.
+// Deletes an enterprise snapshot policy.
 //
 // @param request - DeleteEnterpriseSnapshotPolicyRequest
 //
@@ -1115,13 +1305,13 @@ func (client *Client) DeleteEnterpriseSnapshotPolicyWithContext(ctx context.Cont
 
 // Summary:
 //
-// Queries application information as a centralized role.
+// Queries application information.
 //
 // Description:
 //
 // ## Operation description
 //
-// Queries the tag keys and values of cloud disks and snapshots contained in a user-defined application. You can use filterTagKey to narrow the query scope.
+// Queries the tag keys and values of the cloud disks and snapshots contained in user-defined applications. You can use filterTagKey to narrow the query scope.
 //
 // @param request - DescribeAppsRequest
 //
@@ -1181,21 +1371,21 @@ func (client *Client) DescribeAppsWithContext(ctx context.Context, request *Desc
 
 // Summary:
 //
-// Queries information about one or more cloud disks that you have created in a dedicated block storage cluster.
+// Queries the details of one or more cloud disks in a dedicated block storage cluster.
 //
 // Description:
 //
-// - The following two methods are supported to view returned data:
+// - You can use one of the following methods to view the returned data:
 //
-//   - Method 1: Use `NextToken` to set a query token. Set its value to the `NextToken` value returned by the previous call to DescribeDisks, and use `MaxResults` to set the maximum number of entries per page.
+//   - Method 1: Set the query token by using `NextToken`. The value is the `NextToken` parameter value returned from the previous call to DescribeDisks. Then, set the maximum number of entries per page by using `MaxResults`.
 //
-//   - Method 2: Use `PageSize` to set the number of entries per page, and use `PageNumber` to set the page number.
+//   - Method 2: Set the number of entries per page by using `PageSize`, and then set the page number by using `PageNumber`.
 //
-//     You can use only one of the preceding methods. When a large number of entries are returned, we recommend that you use Method 1. If you set `NextToken`, the `PageSize` and `PageNumber` request parameters do not take effect, and `TotalCount` in the returned data is invalid.
+//     You can use only one of the preceding methods. Use Method 1 when a large number of entries are returned. If `NextToken` is specified, the `PageSize` and `PageNumber` request parameters become invalid, and the `TotalCount` value in the response is invalid.
 //
-// - Cloud disks with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of a cloud disk based on the `Attachment` list in the response.
+// - A cloud disk with the multi-attach feature enabled can be attached to multiple instances. You can view all attachment information of the cloud disk based on the `Attachment` list in the response.
 //
-// When you invoke an API operation by using Cloud Assistant CLI, specify request parameters of different data types in the required formats. For more information, see [Parameter format of CLI](https://help.aliyun.com/document_detail/110340.html).
+// When you invoke API operations by using Cloud Assistant CLI, request parameter values of different data types must meet format requirements. For more information, see [CLI parameter formats](https://help.aliyun.com/document_detail/110340.html).
 //
 // @param request - DescribeDedicatedBlockStorageClusterDisksRequest
 //
@@ -1251,17 +1441,17 @@ func (client *Client) DescribeDedicatedBlockStorageClusterDisksWithContext(ctx c
 
 // Summary:
 //
-// Queries dedicated clusters.
+// Queries dedicated block storage clusters.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-// >  The Dedicated Block Storage Cluster feature is available only in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.
+// > The dedicated block storage cluster feature is currently supported in the China (Heyuan), Indonesia (Jakarta), and China (Shenzhen) regions.
 //
-//   - You can specify multiple request parameters to be queried. Specified parameters are evaluated by using the AND operator. Only the specified parameters are included in the filter conditions.
+// - Request parameters act as filters and use the logical AND operator. If a parameter is empty, the filter does not take effect.
 //
-//   - We recommend that you use NextToken and MaxResults to perform paged queries. We recommend that you use MaxResults to specify the maximum number of entries to return in each request. The return value of NextToken is a pagination token, which can be used in the next request to retrieve a new page of results. When you call the DescribeDedicatedBlockStorageClusters operation to retrieve a new page of results, set NextToken to the NextToken value that is returned in the previous call and specify MaxResults to limit the number of entries returned.
+// - When performing a paging query, we recommend that you use the MaxResults and NextToken parameters. Instructions: When querying the first page of a paging query, you only need to configure the Settings for MaxResults to limit the number of returned entries. The NextToken value in the response serves as the token for querying subsequent pages. When querying subsequent pages, set the NextToken parameter to the NextToken value obtained from the previous response, and configure the Settings for MaxResults to limit the number of returned entries.
 //
 // @param request - DescribeDedicatedBlockStorageClustersRequest
 //
@@ -1431,17 +1621,15 @@ func (client *Client) DescribeDiagnoseReportWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries fine-grained monitoring data of a disk.
+// Queries the second-level monitoring data of a single cloud disk.
 //
 // Description:
 //
-// ## Usage notes
+// ## Operation description
 //
-//   - CloudLens for EBS is in invitational preview in the China (Hangzhou), China (Shanghai), China (Zhangjiakou), China (Shenzhen), and China (Hong Kong) regions. To use the feature, [submit a ticket](https://workorder-intl.console.aliyun.com/#/ticket/createIndex).
+// - A single query returns a maximum of 400 data entries. The value of `(EndTime - StartTime) / Period` cannot exceed 400.
 //
-//   - Up to 400 monitoring data entries can be returned at a time. An error is returned if the value calculated based on the following formula is greater than 400: `(EndTime - StartTime)/Period`.
-//
-//   - You can query the monitoring data collected in the last three days. An error is returned if the time specified by `StartTime` is more than three days prior to the current time.
+// - A single query can retrieve monitoring data from the last three days. The time specified by `StartTime` cannot be more than three days earlier than the current time.
 //
 // @param request - DescribeDiskMonitorDataRequest
 //
@@ -1735,7 +1923,7 @@ func (client *Client) DescribeDiskReplicaPairsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries enterprise-level snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.
+// Queries enterprise snapshot policies by specifying parameters such as PolicyIds, ResourceGroupId, and Tag.
 //
 // @param request - DescribeEnterpriseSnapshotPolicyRequest
 //
@@ -1815,7 +2003,7 @@ func (client *Client) DescribeEnterpriseSnapshotPolicyWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries cloud disk risk events.
+// Queries risk events for cloud disks.
 //
 // @param request - DescribeEventsRequest
 //
@@ -1967,7 +2155,7 @@ func (client *Client) DescribeLensMonitorDisksWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the monitoring metrics of a resource.
+// Queries resource monitoring metrics.
 //
 // @param tmpReq - DescribeMetricDataRequest
 //
@@ -2049,7 +2237,7 @@ func (client *Client) DescribeMetricDataWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Queries the disaster recovery drills that were performed on the replication pair whose secondary disk resides in a specific region.
+// Queries the disaster recovery drills initiated for a replication pair when the disk in the current region serves as the secondary disk.
 //
 // @param request - DescribePairDrillsRequest
 //
@@ -2237,7 +2425,7 @@ func (client *Client) DescribeReplicaGroupDrillsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the default configurations of a solution.
+// Queries the default configurations of Solutions.
 //
 // @param request - DescribeSolutionInstanceConfigurationRequest
 //
@@ -2551,6 +2739,60 @@ func (client *Client) FailoverDiskReplicaPairWithContext(ctx context.Context, re
 
 // Summary:
 //
+// Queries the details of a disk pool.
+//
+// @param request - GetDiskPoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDiskPoolResponse
+func (client *Client) GetDiskPoolWithContext(ctx context.Context, request *GetDiskPoolRequest, runtime *dara.RuntimeOptions) (_result *GetDiskPoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DiskPoolId) {
+		body["DiskPoolId"] = request.DiskPoolId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDiskPool"),
+		Version:     dara.String("2021-07-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDiskPoolResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves a user usage report by report ID using the centralized role.
 //
 // @param request - GetReportRequest
@@ -2609,7 +2851,89 @@ func (client *Client) GetReportWithContext(ctx context.Context, request *GetRepo
 
 // Summary:
 //
-// Queries the destination regions and zones that support asynchronous replication for a specified zone.
+// Queries the list of DiskPool instances.
+//
+// @param request - ListDiskPoolsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDiskPoolsResponse
+func (client *Client) ListDiskPoolsWithContext(ctx context.Context, request *ListDiskPoolsRequest, runtime *dara.RuntimeOptions) (_result *ListDiskPoolsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DiskPoolIds) {
+		query["DiskPoolIds"] = request.DiskPoolIds
+	}
+
+	if !dara.IsNil(request.DiskPoolName) {
+		query["DiskPoolName"] = request.DiskPoolName
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["PageSize"] = request.PageSize
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.ZoneId) {
+		body["ZoneId"] = request.ZoneId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDiskPools"),
+		Version:     dara.String("2021-07-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDiskPoolsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the destination regions and zones supported for asynchronous replication in a specified zone.
 //
 // @param request - ListReplicaEdgeSupportedRequest
 //
@@ -2731,17 +3055,19 @@ func (client *Client) ListReportsWithContext(ctx context.Context, request *ListR
 
 // Summary:
 //
-// Queries the tags that are added to EBS resources, or queries the IDs and tags of resources in a non-default resource group.
+// Queries the tag information bound to one or more Elastic Block Storage (EBS) resources, or queries the resource IDs and tag information in a specified non-default resource group.
 //
 // Description:
 //
-// Specify at least one of the following parameters or parameter pairs in a request to determine a query object:
+// ## Operation description
 //
-//   - `ResourceId.N`
+// Specify at least one of the following parameters in the request to identify the resources to query:
 //
-//   - `Tag.N` parameter pair (`Tag.N.Key` and `Tag.N.Value`)
+// - `ResourceId.N`
 //
-// If you set `Tag.N` and `ResourceId.N` at the same time, the EBS resources that match both the parameters are returned.
+// - `Tag.N` (`Tag.N.Key` and `Tag.N.Value`)
+//
+// If you specify both `Tag.N` and `ResourceId.N`, the response includes only the EBS resources that meet both conditions.
 //
 // @param request - ListTagResourcesRequest
 //
@@ -2805,7 +3131,7 @@ func (client *Client) ListTagResourcesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Modifies an app from a centralized role.
+// Modifies an application.
 //
 // @param request - ModifyAppRequest
 //
@@ -2949,15 +3275,15 @@ func (client *Client) ModifyDedicatedBlockStorageClusterAttributeWithContext(ctx
 
 // Summary:
 //
-// Modifies the name, description, or Recovery Point Objective (RPO) of a replication pair-consistent group.
+// Modifies the name, description, or recovery point objective (RPO) of a replication group.
 //
 // Description:
 //
-// ## Description
+// ## Operation description
 //
-// - For information about the regions that support the replication pair-consistent group feature, see [Overview of asynchronous replication](https://help.aliyun.com/document_detail/314563.html).
+// - For the regions supported by the replication group feature, see [Overview of asynchronous replication for cloud disks](https://help.aliyun.com/document_detail/314563.html).
 //
-// - The replication pair-consistent group must be in the **Created*	- (`created`) or **Stopped*	- (`stopped`) state.
+// - The replication group must be in the **Created*	- (`created`) or **Stopped*	- (`stopped`) state.
 //
 // @param request - ModifyDiskReplicaGroupRequest
 //
@@ -3163,11 +3489,11 @@ func (client *Client) QueryDedicatedBlockStorageClusterDiskThroughputStatusWithC
 
 // Summary:
 //
-// Queries the capacity trend data of a dedicated Elastic Block Storage (EBS) cluster within a specific time period, including the available capacity and total capacity.
+// Queries the capacity trend data of a dedicated block storage cluster within a specified time range, including the available capacity and total capacity.
 //
 // Description:
 //
-// Period is the time interval between data retrieval points. When set to 60 (minute interval), a maximum of 1440 data points can be returned; when set to 3600 (hour interval), a maximum of 744 data points can be returned; and when set to 86400 (day interval), a maximum of 366 data points can be returned.
+// Period is the interval between returned data points. If Period is set to 60 (minute interval), a maximum of 1,440 data points are returned. If Period is set to 3600 (hour interval), a maximum of 744 data points are returned. If Period is set to 86400 (day interval), a maximum of 366 data points are returned.
 //
 // @param request - QueryDedicatedBlockStorageClusterInventoryDataRequest
 //
@@ -3297,21 +3623,35 @@ func (client *Client) RemoveDiskReplicaPairWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Enables the reverse replication feature for replication pairs that belong to a replication pair-consistent group. After reverse replication is enabled, data stored on the original secondary disks is replicated to the original primary disks. When a reverse replication is being performed, the primary and secondary sites of the replication pair-consistent group remain unchanged, but data is replicated from the secondary site to the primary site.
+// Enables reverse replication for replication pairs in a consistent replication group. After you enable reverse replication, you can replicate data from cloud disks at the original disaster recovery site to cloud disks at the original production site. During reverse replication, the original site information in the consistent replication group remains unchanged, but the primary and secondary roles are reversed.
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-//   - For information about the regions in which the replication pair-consistent group feature is available, see [Overview](https://help.aliyun.com/document_detail/314563.html).
+// - For the regions supported by the consistent replication group feature, refer to [Overview of cloud disk asynchronous replication](https://help.aliyun.com/document_detail/314563.html).
 //
-//   - The replication pair-consistent group for which you want to enable reverse replication must be in the **Failovered*	- (`failovered`) state. You can call the `FailoverDiskReplicaPair` operation to enable failover.
+// - The consistent replication group must be in the **Fault switch completed*	- (`failovered`) state. You can invoke the `FailoverDiskReplicaGroup` operation to enable the fault switch feature.
 //
-//   - Before a reverse replication is performed, the primary disks must be detached from its associated Elastic Compute Service (ECS) instance and must be in the Unattached state. You can call the [DetachDisk](https://help.aliyun.com/document_detail/25516.html) operation to detach the disks.
+// - If the consistent replication group is not in the `failovered` state, you must complete the following prerequisite operations in order before you invoke this operation:
 //
-//   - After you enable reverse replication, you must call the `StartDiskReplicaPair` operation again to enable the async replication feature before data can be replicated from the original secondary disks to the original primary disks.
+//  1. Invoke the ECS CreateDisk operation to create a primary cloud disk and a secondary cloud disk. Asynchronous replication currently supports only ESSD standard SSDs, and the secondary cloud disk must reside in a different region from the primary cloud disk.
 //
-//   - You can set the ReverseReplicate parameter to false to cancel the **Failovered*	- (`failovered`) state and restore the original replication direction.
+//  2. Invoke the CreateDiskReplicaPair operation to create an asynchronous replication relationship for the two cloud disks.
+//
+//  3. Invoke the AddDiskReplicaPair operation to add the replication pair to the consistent replication group. Both the replication pair and the consistent replication group must be in the **Created*	- (`created`) or **Stopped*	- (`stopped`) state, and the data replication direction must be the same.
+//
+//  4. Invoke the StartDiskReplicaGroup operation to start asynchronous replication and wait for the initial data synchronization to complete.
+//
+//  5. Invoke the FailoverDiskReplicaGroup operation to execute a fault switch and transition the consistent replication group to the **Fault switch completed*	- (`failovered`) state.
+//
+//     You can check the Status field returned by [DescribeDiskReplicaGroups](https://help.aliyun.com/document_detail/426614.html) to confirm whether the current state has reached `failovered`.
+//
+// - Before reverse replication, the primary cloud disk at the production site must be uninstalled from its associated ECS instance, meaning it must be in the unmounted state. You can invoke the [DetachDisk](https://help.aliyun.com/document_detail/25516.html) operation to uninstall the cloud disk.
+//
+// - After you enable the reverse replication feature, you must invoke the `StartDiskReplicaGroup` operation again to start asynchronous replication before data can be replicated from cloud disks at the original disaster recovery site to cloud disks at the original production site.
+//
+// - By changing the Settings of the ReverseReplicate parameter to false, you can cancel the **Fault switch completed*	- (`failovered`) state and restore the original replication direction.
 //
 // @param request - ReprotectDiskReplicaGroupRequest
 //
@@ -3439,6 +3779,18 @@ func (client *Client) ReprotectDiskReplicaPairWithContext(ctx context.Context, r
 //
 // In the elastic type dedicated block storage cluster, you can easily achieve the specified throughput (Bps) for the target disk. You only need to set the cloud disk ID and the target throughput, simplifying the process of configuring.
 //
+// Description:
+//
+// 接口限制：
+//
+// - 吞吐下限：取值范围：60
+//
+// ~ 单盘最大吞吐量；更多信息，请参见[云盘性能](https://help.aliyun.com/document_detail/25382.html)。
+//
+// - 吞吐上限：受限于[AutoPL云盘](https://help.aliyun.com/document_detail/368372.html)规格限制。
+//
+// - 云盘限制：规格AutoPL，是running状态的弹性型专属存储集群下的云盘，云盘状态需要是 In_use（使用中）或者Available（待挂载）。
+//
 // @param request - SetDedicatedBlockStorageClusterDiskThroughputRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -3495,19 +3847,19 @@ func (client *Client) SetDedicatedBlockStorageClusterDiskThroughputWithContext(c
 
 // Summary:
 //
-// Enables the async replication feature for replication pairs that belong to a replication pair-consistent group. The first time the async replication feature is enabled for the replication pairs, the system performs a full synchronization to synchronize all data from disks at the primary site (primary disks) to disks at the secondary site (secondary disks). Then, the system periodically synchronizes incremental data based on the recovery point objective (RPO) of the replication pair-consistent group.
+// Starts the asynchronous replication feature for replication pairs in a replication pair-consistent group. During the initial synchronization, the system performs a full synchronization and then performs incremental synchronization at intervals that guarantee the recovery point objective (RPO).
 //
 // Description:
 //
-// ## [](#)Usage notes
+// ## Operation description
 //
-//   - For information about the regions in which the replication pair-consistent group feature is available, see [Overview](https://help.aliyun.com/document_detail/314563.html).
+// - For the regions where the replication pair-consistent group feature is supported, refer to [Overview of asynchronous replication for cloud disks](https://help.aliyun.com/document_detail/314563.html).
 //
-//   - If you set the `OneShot` to `false`, the replication pair-consistent group must be in the **Created*	- (`created` ), **Synchronizing*	- (`syncing` ), **Normal*	- (`normal` ), or **Stopped*	- (`stopped`) state.
+// - When you use automatic synchronization (that is, the `OneShot` setting is `false`), the replication pair-consistent group must be in the **Created*	- (`created`), **Synchronizing*	- (`syncing`), **Normal*	- (`normal`), or **Stopped*	- (`stopped`) state.
 //
-//   - If you set `OneShot` to `true`, the replication pair-consistent group must be in the **Created*	- (`created` ), **One-time Syncing*	- (`manual_syncing` ), or **Stopped*	- (`stopped`) state. The time interval between two consecutive one-time synchronizations must be longer than one half of the recovery point objective (RPO).
+// - When you use single synchronization (that is, the `OneShot` setting is `true`), the replication pair-consistent group must be in the **Created*	- (`created`), **Manual synchronizing*	- (`manual_syncing`), or **Stopped*	- (`stopped`) state. The interval between two single synchronization operations must be greater than half of the RPO.
 //
-//   - After a replication pair-consistent group is activated, the group enters the **Initial Syncing*	- (`initial_syncing`) state and the system performs the first async replication to replicate all data from the primary disks to secondary disks.
+// - After a replication pair-consistent group is started, the system automatically performs the first asynchronous replication operation. During this operation, the replication pair-consistent group is in the **Initial synchronizing*	- (`initial_syncing`) state, and the system performs data replication to copy all data from the primary cloud disk to the secondary cloud disk.
 //
 // @param request - StartDiskReplicaGroupRequest
 //
@@ -3863,11 +4215,13 @@ func (client *Client) StopDiskReplicaPairWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Creates tags and adds the tags to Elastic Block Storage (EBS) resources.
+// Binds tags to the specified Elastic Block Storage (EBS) resources.
 //
 // Description:
 //
-// Before you add tags to a resource, Alibaba Cloud checks the number of existing tags of the resource. If the maximum number of tags is reached, an error message is returned. For more information, see the "Tag limits" section in [Limits](https://help.aliyun.com/document_detail/25412.html).
+// ## Operation description
+//
+// Before binding tags, Alibaba Cloud verifies the number of existing tags on the resource. If the limit is exceeded, an error message is returned. For more information, see [Limits](https://help.aliyun.com/document_detail/25412.html).
 //
 // @param request - TagResourcesRequest
 //
@@ -3983,13 +4337,15 @@ func (client *Client) UnbindEnterpriseSnapshotPolicyWithContext(ctx context.Cont
 
 // Summary:
 //
-// Removes tags from specified Elastic Block Storage (EBS) resources.
+// Removes tags from the specified Elastic Block Storage (EBS) resources.
 //
 // Description:
 //
-//	  You can remove up to 20 tags at a time.
+// ## Operation description
 //
-//		- After a tag is removed from an EBS resource, the tag is automatically deleted if the tag is not added to any instance.
+// - You can remove up to 20 tags at a time.
+//
+// - If a tag is not bound to any instances after it is removed, the tag is deleted.
 //
 // @param request - UntagResourcesRequest
 //
@@ -4043,6 +4399,70 @@ func (client *Client) UntagResourcesWithContext(ctx context.Context, request *Un
 		BodyType:    dara.String("json"),
 	}
 	_result = &UntagResourcesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates the attributes of a DiskPool instance and triggers a specification change order. Currently, only capacity changes are supported.
+//
+// @param request - UpdateDiskPoolRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateDiskPoolResponse
+func (client *Client) UpdateDiskPoolWithContext(ctx context.Context, request *UpdateDiskPoolRequest, runtime *dara.RuntimeOptions) (_result *UpdateDiskPoolResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.CapacityGb) {
+		query["CapacityGb"] = request.CapacityGb
+	}
+
+	if !dara.IsNil(request.ClientToken) {
+		query["ClientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.DiskPoolId) {
+		query["DiskPoolId"] = request.DiskPoolId
+	}
+
+	if !dara.IsNil(request.ModifyType) {
+		query["ModifyType"] = request.ModifyType
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.Type) {
+		query["Type"] = request.Type
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateDiskPool"),
+		Version:     dara.String("2021-07-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateDiskPoolResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

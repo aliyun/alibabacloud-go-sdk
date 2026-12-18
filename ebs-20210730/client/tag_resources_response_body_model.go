@@ -14,7 +14,7 @@ type iTagResourcesResponseBody interface {
 }
 
 type TagResourcesResponseBody struct {
-	// The ID of the request. The request ID is returned regardless of whether the call is successful.
+	// The request ID.
 	//
 	// example:
 	//

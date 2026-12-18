@@ -14,11 +14,11 @@ type iBindEnterpriseSnapshotPolicyResponseBody interface {
 }
 
 type BindEnterpriseSnapshotPolicyResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
-	// EF4CA176-3358-5B74-B317-B1908B4B1F7D
+	// D763F3A9-EB16-5E85-BFD5-AA9E07D18CB9
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

@@ -24,7 +24,7 @@ type iListTagResourcesRequest interface {
 }
 
 type ListTagResourcesRequest struct {
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The **ClientToken*	- value can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The **ClientToken*	- parameter can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [How to ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
 	//
 	// example:
 	//
@@ -44,19 +44,21 @@ type ListTagResourcesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID list of the resource. You can specify up to 50 resource IDs in each call.
+	// The resource IDs. You can specify up to 50 resource IDs.
+	//
+	// **You must specify at least one of ResourceId.N and Tag.N**. If neither is specified, the request fails due to missing query conditions and returns the MissingParameter.ResourceIdsOrTags error. If you specify both Tag.N and ResourceId.N, the response includes only the EBS resources that meet both conditions.
 	//
 	// example:
 	//
-	// disk-123
+	// ["pair-cn-c4d2t7f****"]
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The type of the resource. Valid values:
+	// The resource type. Valid values:
 	//
-	// 	- dedicatedblockstoragecluster: dedicated block storage cluster
+	// - dedicatedblockstoragecluster: dedicated block storage cluster.
 	//
-	// 	- diskreplicapair: replication pair
+	// - diskreplicapair: asynchronous replication relationship.
 	//
-	// 	- diskreplicagroup: replication pair-consistent group
+	// - diskreplicagroup: consistency replication group.
 	//
 	// This parameter is required.
 	//
@@ -64,9 +66,9 @@ type ListTagResourcesRequest struct {
 	//
 	// diskreplicagroup
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	// The information about the tags.
+	// The tags. You can specify up to 20 tags.
 	//
-	// You can specify at most 20 tags in each call.
+	// **You must specify at least one of Tag.N and ResourceId.N**. If neither is specified, the request fails due to missing query conditions and returns the MissingParameter.ResourceIdsOrTags error. If you specify both Tag.N and ResourceId.N, the response includes only the EBS resources that meet both conditions.
 	Tag []*ListTagResourcesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -146,21 +148,21 @@ func (s *ListTagResourcesRequest) Validate() error {
 }
 
 type ListTagResourcesRequestTag struct {
-	// The key of tag N used for exact search of EBS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 20.
+	// The tag key used to exactly match EBS resources. The tag key must be 1 to 128 characters in length. Valid values of N: 1 to 20.
 	//
-	// The `Tag.N` parameter pair (Tag.N.Key and Tag.N.Value) is used for exact search of EBS resources that have specified tags added. Each tag is a key-value pair.
+	// Usage notes for the `Tag.N` parameter: This parameter is used to exactly match EBS resources that are bound to specific tags. It consists of a key-value pair.
 	//
-	// 	- If you specify only `Tag.N.Key`, all EBS resources whose tags contain the specified tag key are returned.
+	// - If you specify only `Tag.N.Key`, all resources associated with the tag key are returned.
 	//
-	// 	- If you specify only `Tag.N.Value`, the `InvalidParameter.TagValue` error is returned.
+	// - If you specify only `Tag.N.Value`, the `InvalidParameter.TagValue` error is returned.
 	//
-	// 	- If you specify multiple tag key-value pairs at the same time, only EBS resources that match all tag key-value pairs are returned.
+	// - If you specify multiple tag key-value pairs, only the EBS resources that meet all the tag key-value pairs are returned.
 	//
 	// example:
 	//
 	// tag-key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The value of tag N used for exact search of EBS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 20.
+	// The tag value used to exactly match EBS resources. The tag value must be 1 to 128 characters in length. Valid values of N: 1 to 20.
 	//
 	// example:
 	//
