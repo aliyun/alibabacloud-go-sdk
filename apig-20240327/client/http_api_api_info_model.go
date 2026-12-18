@@ -54,17 +54,17 @@ type HttpApiApiInfo struct {
 	AiProtocols []*string `json:"aiProtocols,omitempty" xml:"aiProtocols,omitempty" type:"Repeated"`
 	// The authentication configuration.
 	AuthConfig *AuthConfig `json:"authConfig,omitempty" xml:"authConfig,omitempty"`
-	// The base path of the API.
+	// The API base path.
 	//
 	// example:
 	//
 	// /v1
 	BasePath *string `json:"basePath,omitempty" xml:"basePath,omitempty"`
-	// The publish status of the API operation.
+	// The deployment status of API operations.
 	DeployCntMap map[string]*HttpApiApiInfoDeployCntMapValue `json:"deployCntMap,omitempty" xml:"deployCntMap,omitempty"`
 	// The list of API deployment configurations.
 	DeployConfigs []*HttpApiDeployConfig `json:"deployConfigs,omitempty" xml:"deployConfigs,omitempty" type:"Repeated"`
-	// The description of the API.
+	// The API description.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type HttpApiApiInfo struct {
 	//
 	// api-xxx
 	HttpApiId *string `json:"httpApiId,omitempty" xml:"httpApiId,omitempty"`
-	// The information of the HTTP Ingress API.
+	// The HTTP Ingress API information.
 	IngressInfo *HttpApiApiInfoIngressInfo `json:"ingressInfo,omitempty" xml:"ingressInfo,omitempty" type:"Struct"`
 	// The model category.
 	//
@@ -118,7 +118,7 @@ type HttpApiApiInfo struct {
 	//
 	// Rest
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The versioning information of the API.
+	// The API versioning information.
 	VersionInfo *HttpApiVersionInfo `json:"versionInfo,omitempty" xml:"versionInfo,omitempty"`
 }
 
@@ -336,7 +336,7 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// test
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
-	// The release scenario.
+	// The deployment scenario.
 	//
 	// example:
 	//
@@ -348,7 +348,7 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// Service
 	BackendType *string `json:"backendType,omitempty" xml:"backendType,omitempty"`
-	// The published domain name information.
+	// The custom domain name information.
 	CustomDomains []*HttpApiDomainInfo `json:"customDomains,omitempty" xml:"customDomains,omitempty" type:"Repeated"`
 	// The deployment status of the API in the current environment.
 	//
@@ -362,7 +362,7 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// env-xxx
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The gateway instance information for the current environment.
+	// The information about the gateway instance to which the current environment belongs.
 	GatewayInfo *HttpApiApiInfoEnvironmentsGatewayInfo `json:"gatewayInfo,omitempty" xml:"gatewayInfo,omitempty" type:"Struct"`
 	// The environment name.
 	//
@@ -370,10 +370,16 @@ type HttpApiApiInfoEnvironments struct {
 	//
 	// test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The existing service configuration.
+	// The existing service configurations.
 	ServiceConfigs []*HttpApiApiInfoEnvironmentsServiceConfigs `json:"serviceConfigs,omitempty" xml:"serviceConfigs,omitempty" type:"Repeated"`
-	// The default domain names for the environment.
+	// The list of default domain names for the environment.
 	SubDomains []*HttpApiApiInfoEnvironmentsSubDomains `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
+	// Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+	//
+	// example:
+	//
+	// true
+	SubDomainsPublished *bool `json:"subDomainsPublished,omitempty" xml:"subDomainsPublished,omitempty"`
 }
 
 func (s HttpApiApiInfoEnvironments) String() string {
@@ -424,6 +430,10 @@ func (s *HttpApiApiInfoEnvironments) GetSubDomains() []*HttpApiApiInfoEnvironmen
 	return s.SubDomains
 }
 
+func (s *HttpApiApiInfoEnvironments) GetSubDomainsPublished() *bool {
+	return s.SubDomainsPublished
+}
+
 func (s *HttpApiApiInfoEnvironments) SetAlias(v string) *HttpApiApiInfoEnvironments {
 	s.Alias = &v
 	return s
@@ -471,6 +481,11 @@ func (s *HttpApiApiInfoEnvironments) SetServiceConfigs(v []*HttpApiApiInfoEnviro
 
 func (s *HttpApiApiInfoEnvironments) SetSubDomains(v []*HttpApiApiInfoEnvironmentsSubDomains) *HttpApiApiInfoEnvironments {
 	s.SubDomains = v
+	return s
+}
+
+func (s *HttpApiApiInfoEnvironments) SetSubDomainsPublished(v bool) *HttpApiApiInfoEnvironments {
+	s.SubDomainsPublished = &v
 	return s
 }
 
@@ -784,7 +799,7 @@ func (s *HttpApiApiInfoEnvironmentsSubDomains) Validate() error {
 type HttpApiApiInfoIngressInfo struct {
 	// The environment context.
 	EnvironmentInfo *HttpApiApiInfoIngressInfoEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
-	// The Ingress class to listen on.
+	// The Ingress class to listen to.
 	//
 	// example:
 	//
@@ -792,7 +807,7 @@ type HttpApiApiInfoIngressInfo struct {
 	IngressClass *string `json:"ingressClass,omitempty" xml:"ingressClass,omitempty"`
 	// The Kubernetes cluster information.
 	K8sClusterInfo *HttpApiApiInfoIngressInfoK8sClusterInfo `json:"k8sClusterInfo,omitempty" xml:"k8sClusterInfo,omitempty" type:"Struct"`
-	// Specifies whether to update the IP address in the Ingress status.
+	// Specifies whether to update the address in the Ingress status.
 	//
 	// example:
 	//
@@ -804,7 +819,7 @@ type HttpApiApiInfoIngressInfo struct {
 	//
 	// src-xxx
 	SourceId *string `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The namespace to watch.
+	// The watched namespace.
 	//
 	// example:
 	//

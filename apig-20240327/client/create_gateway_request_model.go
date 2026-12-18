@@ -36,27 +36,27 @@ type iCreateGatewayRequest interface {
 }
 
 type CreateGatewayRequest struct {
-	// The billing method. This parameter is required for the Serverless edition and must be set to POSTPAY.
+	// The billing method. This parameter is required for Serverless instances and must be set to POSTPAY.
 	//
 	// example:
 	//
 	// POSTPAY
 	ChargeType *string `json:"chargeType,omitempty" xml:"chargeType,omitempty"`
-	// The gateway instance edition:
+	// The gateway instance edition. Valid values:
 	//
-	// - Standard instance: Professional
+	// - Professional: Standard instance.
 	//
-	// - Serverless: Serverless
+	// - Serverless: Serverless instance.
 	//
-	// - Multi-tenant Serverless: MultiTenantServerless
+	// - MultiTenantServerless: Multi-tenant Serverless instance.
 	//
-	// - Unknown: Unknown
+	// - Unknown: Unknown.
 	//
 	// example:
 	//
 	// Professional
 	GatewayEdition *string `json:"gatewayEdition,omitempty" xml:"gatewayEdition,omitempty"`
-	// The operation mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless.
+	// The running mode for AI multi-tenant V2. The default value is ENTERPRISE. This parameter is only allowed for AI and MultiTenantServerless gateways.
 	//
 	// example:
 	//
@@ -68,37 +68,37 @@ type CreateGatewayRequest struct {
 	//
 	// API
 	GatewayType *string `json:"gatewayType,omitempty" xml:"gatewayType,omitempty"`
-	// The log configuration for the gateway.
+	// The log configuration of the gateway.
 	LogConfig *CreateGatewayRequestLogConfig `json:"logConfig,omitempty" xml:"logConfig,omitempty" type:"Struct"`
-	// The name of the gateway. This parameter is required for all editions.
+	// The name of the gateway. This parameter is required for all instance types.
 	//
 	// example:
 	//
 	// test-ceshi
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The network access configuration. This parameter is actually required. If it is not provided, the service returns InvalidParameter.IsEmpty (400).
+	// The network access configuration. This parameter is required. If it is not provided, the service returns an InvalidParameter.IsEmpty (400) error.
 	NetworkAccessConfig *CreateGatewayRequestNetworkAccessConfig `json:"networkAccessConfig,omitempty" xml:"networkAccessConfig,omitempty" type:"Struct"`
-	// The ID of the resource group.
+	// The ID of the resource group to which the gateway belongs.
 	//
 	// example:
 	//
 	// rg-ahr5uil8raz0rq3b
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The node specifications. This parameter is required for the Serverless edition.
+	// The node specifications. This parameter is required for Serverless instances.
 	//
 	// example:
 	//
 	// apigw.dev.x1
 	Spec *string `json:"spec,omitempty" xml:"spec,omitempty"`
-	// The list of tags.
+	// The list of tags for the gateway.
 	Tag []*CreateGatewayRequestTag `json:"tag,omitempty" xml:"tag,omitempty" type:"Repeated"`
-	// The ID of the VPC. This parameter is required for all editions.
+	// The VPC ID. This parameter is required for all instance types.
 	//
 	// example:
 	//
 	// vpc-zm0x16tomfiat1mk9f6rs
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The zone configuration. This parameter is required for all editions.
+	// The zone configuration. This parameter is required for all instance types.
 	ZoneConfig *CreateGatewayRequestZoneConfig `json:"zoneConfig,omitempty" xml:"zoneConfig,omitempty" type:"Struct"`
 }
 
@@ -278,7 +278,7 @@ func (s *CreateGatewayRequestLogConfig) Validate() error {
 }
 
 type CreateGatewayRequestLogConfigSls struct {
-	// Specifies whether to enable SLS.
+	// Specifies whether to enable SLS log collection.
 	//
 	// example:
 	//
@@ -308,13 +308,13 @@ func (s *CreateGatewayRequestLogConfigSls) Validate() error {
 }
 
 type CreateGatewayRequestNetworkAccessConfig struct {
-	// The ID of the endpoint security group. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition selects private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
+	// The endpoint security group ID. This parameter is required when a multi-tenant API gateway or multi-tenant AI gateway Enterprise Edition uses private network or dual-entry access. It must be an unmanaged security group in the user VPC. Do not pass this parameter for public network requests.
 	//
 	// example:
 	//
 	// sg-bp1example123456789
 	EndpointSecurityGroupId *string `json:"endpointSecurityGroupId,omitempty" xml:"endpointSecurityGroupId,omitempty"`
-	// The network access type.
+	// The network access type, such as Internet.
 	//
 	// example:
 	//
@@ -353,13 +353,13 @@ func (s *CreateGatewayRequestNetworkAccessConfig) Validate() error {
 }
 
 type CreateGatewayRequestTag struct {
-	// The tag key.
+	// The key of the tag.
 	//
 	// example:
 	//
 	// key
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The tag value.
+	// The value of the tag.
 	//
 	// example:
 	//
@@ -398,13 +398,13 @@ func (s *CreateGatewayRequestTag) Validate() error {
 }
 
 type CreateGatewayRequestZoneConfig struct {
-	// The zone option.
+	// The zone selection method, such as Manual.
 	//
 	// example:
 	//
 	// Manual
 	SelectOption *string `json:"selectOption,omitempty" xml:"selectOption,omitempty"`
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//
@@ -463,13 +463,13 @@ func (s *CreateGatewayRequestZoneConfig) Validate() error {
 }
 
 type CreateGatewayRequestZoneConfigZones struct {
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//
 	// vsw-xx
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// The zone ID.
+	// The zone ID, such as cn-hangzhou-j.
 	//
 	// example:
 	//

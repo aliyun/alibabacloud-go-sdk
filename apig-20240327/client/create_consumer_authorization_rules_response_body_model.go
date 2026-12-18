@@ -20,21 +20,21 @@ type iCreateConsumerAuthorizationRulesResponseBody interface {
 }
 
 type CreateConsumerAuthorizationRulesResponseBody struct {
-	// The response status code.
+	// The response status code. If the request is successful, Ok is returned.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The response data, which contains the list of IDs of the newly created consumer authorization rules.
 	Data *CreateConsumerAuthorizationRulesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//

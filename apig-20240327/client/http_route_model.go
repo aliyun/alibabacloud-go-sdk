@@ -33,6 +33,10 @@ type iHttpRoute interface {
 	GetMcpServerInfo() *HttpRouteMcpServerInfo
 	SetName(v string) *HttpRoute
 	GetName() *string
+	SetPolicyConfigs(v []*HttpApiPolicyConfigs) *HttpRoute
+	GetPolicyConfigs() []*HttpApiPolicyConfigs
+	SetPolicyRevision(v string) *HttpRoute
+	GetPolicyRevision() *string
 	SetRouteId(v string) *HttpRoute
 	GetRouteId() *string
 	SetUpdateTimestamp(v int64) *HttpRoute
@@ -48,7 +52,7 @@ type HttpRoute struct {
 	//
 	// true
 	Builtin *string `json:"builtin,omitempty" xml:"builtin,omitempty"`
-	// The creation time, in milliseconds.
+	// The creation time. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -66,15 +70,15 @@ type HttpRoute struct {
 	//
 	// Product center staging route
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The ExtProc service selection mounted for fixed dynamic forwarding routes. This field is not returned when no matching binding exists.
+	// The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
 	DfpConfig *HttpRouteDfpConfig `json:"dfpConfig,omitempty" xml:"dfpConfig,omitempty" type:"Struct"`
-	// The domain name information list.
+	// The list of domain name information.
 	DomainInfos []*HttpRouteDomainInfos `json:"domainInfos,omitempty" xml:"domainInfos,omitempty" type:"Repeated"`
 	// The environment context of the routing.
 	EnvironmentInfo *HttpRouteEnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty" type:"Struct"`
 	// The route publish status.
 	GatewayStatus map[string]*string `json:"gatewayStatus,omitempty" xml:"gatewayStatus,omitempty"`
-	// The route matching rules.
+	// The matching rules for the route.
 	Match *HttpRouteMatch `json:"match,omitempty" xml:"match,omitempty"`
 	// The MCP service information.
 	McpServerInfo *HttpRouteMcpServerInfo `json:"mcpServerInfo,omitempty" xml:"mcpServerInfo,omitempty" type:"Struct"`
@@ -84,13 +88,21 @@ type HttpRoute struct {
 	//
 	// itemcenter-pre-route
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+	PolicyConfigs []*HttpApiPolicyConfigs `json:"policyConfigs,omitempty" xml:"policyConfigs,omitempty" type:"Repeated"`
+	// The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+	//
+	// example:
+	//
+	// 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+	PolicyRevision *string `json:"policyRevision,omitempty" xml:"policyRevision,omitempty"`
 	// The HTTP API route ID.
 	//
 	// example:
 	//
 	// hr-crf5l7tlhtgp91t***
 	RouteId *string `json:"routeId,omitempty" xml:"routeId,omitempty"`
-	// The update time, in milliseconds.
+	// The update time. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -152,6 +164,14 @@ func (s *HttpRoute) GetMcpServerInfo() *HttpRouteMcpServerInfo {
 
 func (s *HttpRoute) GetName() *string {
 	return s.Name
+}
+
+func (s *HttpRoute) GetPolicyConfigs() []*HttpApiPolicyConfigs {
+	return s.PolicyConfigs
+}
+
+func (s *HttpRoute) GetPolicyRevision() *string {
+	return s.PolicyRevision
 }
 
 func (s *HttpRoute) GetRouteId() *string {
@@ -222,6 +242,16 @@ func (s *HttpRoute) SetName(v string) *HttpRoute {
 	return s
 }
 
+func (s *HttpRoute) SetPolicyConfigs(v []*HttpApiPolicyConfigs) *HttpRoute {
+	s.PolicyConfigs = v
+	return s
+}
+
+func (s *HttpRoute) SetPolicyRevision(v string) *HttpRoute {
+	s.PolicyRevision = &v
+	return s
+}
+
 func (s *HttpRoute) SetRouteId(v string) *HttpRoute {
 	s.RouteId = &v
 	return s
@@ -265,6 +295,15 @@ func (s *HttpRoute) Validate() error {
 	if s.McpServerInfo != nil {
 		if err := s.McpServerInfo.Validate(); err != nil {
 			return err
+		}
+	}
+	if s.PolicyConfigs != nil {
+		for _, item := range s.PolicyConfigs {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
 		}
 	}
 	return nil
@@ -381,8 +420,14 @@ type HttpRouteEnvironmentInfo struct {
 	//
 	// itemcenter-pre
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The list of default second-level domain names of the environment.
+	// The list of default second-level domain names for the environment.
 	SubDomains []*HttpRouteEnvironmentInfoSubDomains `json:"subDomains,omitempty" xml:"subDomains,omitempty" type:"Repeated"`
+	// Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+	//
+	// example:
+	//
+	// true
+	SubDomainsPublished *bool `json:"subDomainsPublished,omitempty" xml:"subDomainsPublished,omitempty"`
 }
 
 func (s HttpRouteEnvironmentInfo) String() string {
@@ -413,6 +458,10 @@ func (s *HttpRouteEnvironmentInfo) GetSubDomains() []*HttpRouteEnvironmentInfoSu
 	return s.SubDomains
 }
 
+func (s *HttpRouteEnvironmentInfo) GetSubDomainsPublished() *bool {
+	return s.SubDomainsPublished
+}
+
 func (s *HttpRouteEnvironmentInfo) SetAlias(v string) *HttpRouteEnvironmentInfo {
 	s.Alias = &v
 	return s
@@ -435,6 +484,11 @@ func (s *HttpRouteEnvironmentInfo) SetName(v string) *HttpRouteEnvironmentInfo {
 
 func (s *HttpRouteEnvironmentInfo) SetSubDomains(v []*HttpRouteEnvironmentInfoSubDomains) *HttpRouteEnvironmentInfo {
 	s.SubDomains = v
+	return s
+}
+
+func (s *HttpRouteEnvironmentInfo) SetSubDomainsPublished(v bool) *HttpRouteEnvironmentInfo {
+	s.SubDomainsPublished = &v
 	return s
 }
 

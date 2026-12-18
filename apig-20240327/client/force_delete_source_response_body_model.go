@@ -34,7 +34,7 @@ type ForceDeleteSourceResponseBody struct {
 	//
 	// preview the current impact and confirm it before force deleting the ACK source.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//
@@ -96,31 +96,31 @@ func (s *ForceDeleteSourceResponseBody) Validate() error {
 }
 
 type ForceDeleteSourceResponseBodyData struct {
-	// The business reason that blocks a force delete. The confirmation token is not returned when a blocker exists.
+	// The business reason that prevents a force delete. The confirmation token is not returned when a blocker exists.
 	//
 	// example:
 	//
 	// LastMountedACKSource
 	Blocker *string `json:"blocker,omitempty" xml:"blocker,omitempty"`
-	// The short-term confirmation token for the user, source, and impact list.
+	// The short-lived confirmation token for the user, source, and impact list.
 	//
 	// example:
 	//
 	// Zm9yY2UgZGVsZXRlIGRvY3VtZW50YXRpb24gdG9rZW4
 	ConfirmationToken *string `json:"confirmationToken,omitempty" xml:"confirmationToken,omitempty"`
-	// The other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
+	// Other mounted ACK sources on the same gateway. A maximum of one item is returned for each cluster. You must verify whether these clusters can provide services with the same name, namespace, and port, and whether the backend instances are available.
 	//
 	// example:
 	//
 	// [{"sourceId":"src-dc000000000000000002","name":"ack-source-b","clusterId":"c00000000000000000000000000000002"}]
 	RemainingSources []*ForceDeleteSourceResponseBodyDataRemainingSources `json:"remainingSources,omitempty" xml:"remainingSources,omitempty" type:"Repeated"`
-	// The routes or HTTP API deployment environments that reference the affected services, including saved or deployed backend references. serviceIds lists the IDs of the associated affected services.
+	// The routes or HTTP API publishing environments that reference the affected services, including saved or published backend references. The serviceIds field lists the IDs of the associated affected services.
 	//
 	// example:
 	//
 	// [{"routeId":"gr-dc000000000000000001","name":"httpbin","kind":"GatewayRoute","serviceIds":["svc-dc000000000000000001"]}]
 	Routes []*ForceDeleteSourceResponseBodyDataRoutes `json:"routes,omitempty" xml:"routes,omitempty" type:"Repeated"`
-	// The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services in the same gateway that may be affected. referencesSource indicates whether a reference to the target source has been recorded.
+	// The gateway services to be verified, including services that have recorded references to the target source and Kubernetes services that may be affected in the same gateway. The referencesSource field indicates whether a reference to the target source is recorded.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type ForceDeleteSourceResponseBodyData struct {
 	Services []*ForceDeleteSourceResponseBodyDataServices `json:"services,omitempty" xml:"services,omitempty" type:"Repeated"`
 	// The target ACK source.
 	Source *ForceDeleteSourceResponseBodyDataSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
-	// The traffic interruption risks and items that you need to verify.
+	// The traffic interruption risks and the items to be verified by the user.
 	//
 	// example:
 	//
@@ -310,31 +310,31 @@ type ForceDeleteSourceResponseBodyDataRoutes struct {
 	//
 	// Deployed
 	DeployStatus *string `json:"deployStatus,omitempty" xml:"deployStatus,omitempty"`
-	// The ID of the environment where the route resides. This field is not returned when Kind is GatewayRoute.
+	// The ID of the environment where the route resides. This field is not returned when kind is GatewayRoute.
 	//
 	// example:
 	//
 	// env-xxx
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The ID of the HTTP API to which the route belongs. This field is not returned when Kind is GatewayRoute.
+	// The ID of the HTTP API to which the route belongs. This field is not returned when kind is GatewayRoute.
 	//
 	// example:
 	//
 	// api-xxx
 	HttpApiId *string `json:"httpApiId,omitempty" xml:"httpApiId,omitempty"`
-	// The type of the route. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
+	// The route type. Valid values: GatewayRoute, HttpApiRoute, HttpApiOperation, and HttpApiEnvironment.
 	//
 	// example:
 	//
 	// GatewayRoute
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The name of the route.
+	// The name of the affected route.
 	//
 	// example:
 	//
 	// httpbin
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the route.
+	// The ID of the affected route or HTTP API published route. The specific type is indicated by the kind field.
 	//
 	// example:
 	//
@@ -432,11 +432,11 @@ type ForceDeleteSourceResponseBodyDataServices struct {
 	//
 	// default
 	Namespace *string `json:"namespace,omitempty" xml:"namespace,omitempty"`
-	// The list of service ports.
+	// The list of ports listened to by the service.
 	Ports []*ForceDeleteSourceResponseBodyDataServicesPorts `json:"ports,omitempty" xml:"ports,omitempty" type:"Repeated"`
-	// Indicates whether a reference to the target source has been recorded. A value of false indicates that the service may be affected.
+	// Indicates whether a reference to the target source is recorded. A value of false indicates that the service may be affected.
 	ReferencesSource *bool `json:"referencesSource,omitempty" xml:"referencesSource,omitempty"`
-	// The ID of the gateway service.
+	// The ID of the gateway service, which corresponds to the affected service to be verified.
 	//
 	// example:
 	//
@@ -511,13 +511,13 @@ func (s *ForceDeleteSourceResponseBodyDataServices) Validate() error {
 }
 
 type ForceDeleteSourceResponseBodyDataServicesPorts struct {
-	// The name of the port.
+	// The name of the service port, such as http.
 	//
 	// example:
 	//
 	// http
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The service port.
+	// The port number listened to by the service.
 	//
 	// example:
 	//

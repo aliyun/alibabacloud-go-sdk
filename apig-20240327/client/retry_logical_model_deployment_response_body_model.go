@@ -20,7 +20,7 @@ type iRetryLogicalModelDeploymentResponseBody interface {
 }
 
 type RetryLogicalModelDeploymentResponseBody struct {
-	// The response status code. Returns Ok upon success and a specific business error code upon failure.
+	// The response status code. Returns Ok on success and a specific business error code on failure.
 	//
 	// example:
 	//
@@ -191,13 +191,13 @@ func (s *RetryLogicalModelDeploymentResponseBodyData) Validate() error {
 }
 
 type RetryLogicalModelDeploymentResponseBodyDataTargets struct {
-	// The semantic version of the target configuration. This version is used only for delivery recovery and does not record the API release time.
+	// The semantic version of the target configuration. It is used only for delivery recovery and does not record the API release time.
 	//
 	// example:
 	//
 	// 7e4f52a9b0c34d16a268e913f5c2087b
 	ConfigRevision *string `json:"configRevision,omitempty" xml:"configRevision,omitempty"`
-	// The associated configuration environment.
+	// The related configuration environment.
 	//
 	// example:
 	//
@@ -209,7 +209,7 @@ type RetryLogicalModelDeploymentResponseBodyDataTargets struct {
 	//
 	// The target model configuration is unavailable
 	Error *string `json:"error,omitempty" xml:"error,omitempty"`
-	// The associated API configuration target.
+	// The related API configuration target.
 	//
 	// example:
 	//
@@ -221,7 +221,7 @@ type RetryLogicalModelDeploymentResponseBodyDataTargets struct {
 	//
 	// {"binding":"Succeeded"}
 	Stages map[string]interface{} `json:"stages,omitempty" xml:"stages,omitempty"`
-	// The status of the configuration target.
+	// The configuration target status.
 	//
 	// example:
 	//

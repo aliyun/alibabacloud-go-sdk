@@ -20,21 +20,21 @@ type iListHttpApiOperationsResponseBody interface {
 }
 
 type ListHttpApiOperationsResponseBody struct {
-	// The response status code.
+	// The response status code. Ok is returned if the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The API list.
+	// The list of API operations, including pagination information and API operation entries.
 	Data *ListHttpApiOperationsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request ID, which is used to track the call.
 	//
 	// example:
 	//
@@ -96,21 +96,21 @@ func (s *ListHttpApiOperationsResponseBody) Validate() error {
 }
 
 type ListHttpApiOperationsResponseBodyData struct {
-	// The API list.
+	// The list of API operations on the current page.
 	Items []*HttpApiOperationInfo `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The page number.
+	// The current page number. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The page size.
+	// The number of API operations returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total count.
+	// The total number of API operations that meet the filter conditions.
 	//
 	// example:
 	//

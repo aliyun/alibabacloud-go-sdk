@@ -48,7 +48,7 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// api-xx
 	ApiNameLike *string `json:"apiNameLike,omitempty" xml:"apiNameLike,omitempty"`
-	// The consumer group ID. If you specify this parameter, the authorization rules of the consumer group are queried. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
+	// The consumer group ID. If specified, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// team
 	ConsumerGroupNameLike *string `json:"consumerGroupNameLike,omitempty" xml:"consumerGroupNameLike,omitempty"`
-	// The consumer ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
+	// The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// env-cpqnr6tlhtgubc***
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The gateway ID. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+	// The ID of the gateway. When provided, the server validates ownership and filters by the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
 	//
 	// example:
 	//
@@ -104,19 +104,19 @@ type QueryConsumerAuthorizationRulesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The parent resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
+	// The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
 	//
 	// example:
 	//
 	// ha-cn-li942gy8p01
 	ParentResourceId *string `json:"parentResourceId,omitempty" xml:"parentResourceId,omitempty"`
-	// The principal type. Valid values: Consumer and ConsumerGroup.
+	// The type of the authorized principal. Valid values: Consumer and ConsumerGroup.
 	//
 	// example:
 	//
 	// ConsumerGroup
 	PrincipalType *string `json:"principalType,omitempty" xml:"principalType,omitempty"`
-	// The resource ID. You must specify at least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters as a query condition.
+	// The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
 	//
 	// example:
 	//

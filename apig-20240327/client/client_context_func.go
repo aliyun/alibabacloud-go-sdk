@@ -754,11 +754,13 @@ func (client *Client) BatchUpdateHttpApiOperationWithContext(ctx context.Context
 
 // Summary:
 //
-// Modifies the specifications of a gateway.
+// Submits an upgrade or downgrade order for a dedicated API gateway.
 //
 // Description:
 //
-// Submits an order to upgrade or downgrade a running exclusive API gateway. Both pay-as-you-go and subscription billing methods are supported. Before calling this operation, ensure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to the subsequent unit price.\\n\\nEach call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order by gateway instance and submission time first. Retry only after confirming that no order was generated. Call GetGateway to query the gateway. The specification change takes effect when the target specification is returned and the gateway status is Running.
+// Submits an order to upgrade or downgrade a running dedicated API gateway. Both pay-as-you-go and subscription billing methods are supported. Before you call this operation, make sure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to subsequent unit prices.
+//
+// Each call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order in the Order Center by gateway instance and submission time first, and retry only after confirming that no order was generated. Call GetGateway until the target specification is returned and the gateway status is Running to confirm that the specification change has taken effect.
 //
 // @param request - ChangeGatewaySpecRequest
 //
@@ -1479,7 +1481,7 @@ func (client *Client) CreateConsumerAuthorizationRuleWithContext(ctx context.Con
 //
 // Description:
 //
-// Prerequisites: Before you create a consumer authorization rule, you must prepare resources based on the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
+// Prerequisites: Before creating a consumer authorization rule, you must prepare resources according to the following dependency chain (the parentheses indicate the corresponding creation API and ID passing relationship):
 //
 // Gateway instance (CreateGateway → gatewayId, gw- prefix)
 //
@@ -1487,7 +1489,7 @@ func (client *Client) CreateConsumerAuthorizationRuleWithContext(ctx context.Con
 //
 // HTTP API (CreateHttpApi → httpApiId, api- prefix)
 //
-// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3. Then, call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
+// Route and publish (CreateHttpApiRoute → routeId, hr- prefix, which belongs to the API from Step 3; then call DeployHttpApi to publish the route to the environment from Step 2. Unpublished routes cannot be authorized.)
 //
 // Consumer (CreateConsumer → consumerId, cs- prefix; or consumer group consumerGroupId, csg- prefix. Specify either consumerId or consumerGroupId.)
 //
@@ -1821,6 +1823,10 @@ func (client *Client) CreateEnvironmentWithContext(ctx context.Context, request 
 // Summary:
 //
 // Creates a cloud-native gateway.
+//
+// Description:
+//
+// Creates a cloud-native API gateway instance. You can specify the instance edition, gateway type, node specifications, network access configuration, zones, and log configuration.
 //
 // @param request - CreateGatewayRequest
 //
@@ -3556,7 +3562,7 @@ func (client *Client) CreateServiceVersionWithContext(ctx context.Context, servi
 //
 // Description:
 //
-// Before creating a source, you must prepare the dependent resources for the source. For the K8S type, an existing ACK container service cluster is required. You can invoke ListK8sClusterSources to query active clusters. For the MSE_NACOS type, an existing MSE Nacos instance is required. You can invoke ListMseNacosSources to query active instances.
+// Before you create a source, prepare the dependent resources for the source. For the K8S type, an existing Container Service for Kubernetes (ACK) cluster is required. You can call ListK8sClusterSources to query available clusters. For the MSE_NACOS type, an existing Microservices Engine (MSE) Nacos instance is required. You can call ListMseNacosSources to query available instances.
 //
 // @param request - CreateSourceRequest
 //
@@ -4102,6 +4108,10 @@ func (client *Client) DeleteGatewaySecurityGroupRuleWithContext(ctx context.Cont
 // Summary:
 //
 // Deletes a specified HTTP API.
+//
+// Description:
+//
+// Deletes a specified HTTP API. You can use the dryRun parameter to perform a dry run for deletion admission and use the clientToken parameter to ensure idempotence.
 //
 // @param request - DeleteHttpApiRequest
 //
@@ -5189,7 +5199,7 @@ func (client *Client) ExportHttpApiWithContext(ctx context.Context, httpApiId *s
 //
 // Description:
 //
-// First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. Calling this operation requires the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
+// First, set dryRun to true to view the affected services, routes, and traffic interruption risks, and then submit the request with the confirmation token. A force delete retains the original gateway services and routes. To invoke this operation, you must have the apig:ForceDeleteSource and apig:DeleteSource permissions on the target source. The preview also verifies the query permissions on the related sources, services, and routes.
 //
 // @param request - ForceDeleteSourceRequest
 //
@@ -5322,7 +5332,11 @@ func (client *Client) GetAiModelProviderWithContext(ctx context.Context, modelPr
 
 // Summary:
 //
-// Queries a standalone AI model source.
+// Queries an independent AI model source.
+//
+// Description:
+//
+// Queries the details of a specified AI model source, including the associated gateway, model provider, call name prefix, and number of models.
 //
 // @param request - GetAiModelSourceRequest
 //
@@ -5627,6 +5641,10 @@ func (client *Client) GetBatchImportTaskWithContext(ctx context.Context, taskId 
 //
 // Retrieves a consumer.
 //
+// Description:
+//
+// Queries the details of a specified consumer, including the name, description, enabled status, validity period, identity authentication configuration, and associated consumer groups.
+//
 // @param headers - map
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5658,7 +5676,11 @@ func (client *Client) GetConsumerWithContext(ctx context.Context, consumerId *st
 
 // Summary:
 //
-// Queries the consumer access overview.
+// Queries the access overview of a consumer.
+//
+// Description:
+//
+// Queries the access overview of a specified consumer, including access details across dimensions such as gateways, resources, models, and quotas.
 //
 // @param request - GetConsumerAccessOverviewRequest
 //
@@ -5715,7 +5737,7 @@ func (client *Client) GetConsumerAccessOverviewWithContext(ctx context.Context, 
 //
 // Summary:
 //
-// Retrieves a consumer authorization rule.
+// Retrieves consumer authorization rules.
 //
 // @param headers - map
 //
@@ -6078,7 +6100,7 @@ func (client *Client) GetEnvironmentWithContext(ctx context.Context, environment
 
 // Summary:
 //
-// Retrieves the basic information of a gateway, such as the associated VPC, vSwitch, and gateway ingress.
+// Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
 //
 // @param headers - map
 //
@@ -6439,11 +6461,11 @@ func (client *Client) GetGatewayResourceQuotaUsageWithContext(ctx context.Contex
 
 // Summary:
 //
-// Reads the current cycle usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if cycle metering is not configured, and does not pad with zeros when no cycle data is available.
+// Retrieves the current period usage of the configured metering policy for a dedicated Professional AI gateway. Returns a specific error if periodic metering is not configured, and does not pad with zeros when no period data is available.
 //
 // Description:
 //
-// Reads the current half-open cycle Redis summary of the configured metering policy for the dedicated Professional AI gateway of the current user. Supports only the total instance count and does not accept filtering by time range, model, connection, or SLS destination. A value of false for data_present indicates that no cycle data is available, and it is not padded with zero values.
+// Retrieves the Redis summary for the current half-open period of the configured metering policy for the dedicated Professional AI gateway of the current user. Only the total number of instances is supported. Time ranges, models, connections, or SLS destination filters are not accepted. A value of false for data_present indicates that no period data is available, and the value is not padded with zeros.
 //
 // @param request - GetGatewayWebsocketUsageRequest
 //
@@ -6566,7 +6588,11 @@ func (client *Client) GetHiMarketConsumerCredentialWithContext(ctx context.Conte
 
 // Summary:
 //
-// Retrieves HTTP API information.
+// Retrieves the HTTP API information.
+//
+// Description:
+//
+// Retrieves the details of a specified HTTP API, including basic information and configurations.
 //
 // @param request - GetHttpApiRequest
 //
@@ -6613,7 +6639,7 @@ func (client *Client) GetHttpApiWithContext(ctx context.Context, httpApiId *stri
 
 // Summary:
 //
-// Retrieves API operation information.
+// Retrieves the API operation information.
 //
 // @param headers - map
 //
@@ -6646,7 +6672,7 @@ func (client *Client) GetHttpApiOperationWithContext(ctx context.Context, httpAp
 
 // Summary:
 //
-// Retrieves the details of a route for an HTTP API.
+// Retrieves the route details of an HTTP API.
 //
 // @param headers - map
 //
@@ -7725,7 +7751,7 @@ func (client *Client) HandleOidcCallbackWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Imports an HTTP API and supports importing OpenAPI 2.0 and OpenAPI 3.0.x definition files as REST APIs.
+// Imports an HTTP API. This operation supports importing OpenAPI 2.0 and OpenAPI 3.0.x definition files as REST APIs.
 //
 // @param request - ImportHttpApiRequest
 //
@@ -8512,7 +8538,7 @@ func (client *Client) ListChatSessionsWithContext(ctx context.Context, request *
 //
 // Summary:
 //
-// Retrieves a list of consumer authorization rules.
+// Retrieves the list of consumer authorization rules.
 //
 // @param request - ListConsumerAuthorizationRulesRequest
 //
@@ -9453,7 +9479,11 @@ func (client *Client) ListGatewayErrorAccessLogsWithContext(ctx context.Context,
 
 // Summary:
 //
-// Queries the list of gateway attribute parameter settings.
+// Queries the attribute parameter settings of a gateway.
+//
+// Description:
+//
+// Queries the attribute parameter settings of a specified gateway and returns the configuration information of each parameter, such as the name, type, current value, and value range.
 //
 // @param headers - map
 //
@@ -10025,7 +10055,11 @@ func (client *Client) ListHiMarketConsumersWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves a list of APIs.
+// Retrieves a list of API operations.
+//
+// Description:
+//
+// Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
 //
 // @param request - ListHttpApiOperationsRequest
 //
@@ -10223,7 +10257,7 @@ func (client *Client) ListHttpApiRoutesWithContext(ctx context.Context, httpApiI
 
 // Summary:
 //
-// Retrieves the list of HTTP APIs.
+// Retrieves a list of HTTP APIs.
 //
 // @param request - ListHttpApisRequest
 //
@@ -10733,7 +10767,7 @@ func (client *Client) ListModelApisWithContext(ctx context.Context, request *Lis
 
 // Summary:
 //
-// Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with its features, pricing, metadata, available paths, and snapshots. The only request parameter is the provider identifier.
+// Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
 //
 // @param request - ListModelCardsRequest
 //
@@ -11050,7 +11084,11 @@ func (client *Client) ListPluginClassesWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Queries the list of repositories and organization information for custom plug-ins hosted on Codeup. Before calling this operation, enable code hosting, create an organization and a repository in Codeup, and authorize APIG to access your Codeup account.
+// Queries the repositories and organization information hosted on Yunxiao for custom plug-ins. Before calling this operation, you must enable code hosting on Yunxiao (Codeup), create an organization and a repository, and authorize APIG to access the Codeup account.
+//
+// Description:
+//
+// Queries the list of Codeup organizations and the repositories under each organization for the current user, allowing custom plug-ins to select a hosted repository.
 //
 // @param request - ListPluginRepositoriesRequest
 //
@@ -11221,7 +11259,11 @@ func (client *Client) ListPluginsWithContext(ctx context.Context, request *ListP
 
 // Summary:
 //
-// Queries the list of policies.
+// Queries a list of policies.
+//
+// Description:
+//
+// Queries a list of policies. You can filter policies by mount point, environment, gateway, and system policy. The response includes pagination information.
 //
 // @param request - ListPoliciesRequest
 //
@@ -12095,7 +12137,11 @@ func (client *Client) ListServicesWithContext(ctx context.Context, request *List
 
 // Summary:
 //
-// Retrieves a list of sources.
+// Retrieves the list of sources.
+//
+// Description:
+//
+// Queries the list of sources under a specified gateway. Supports filtering by source type and resource group, and returns pagination information and the association status of the sources.
 //
 // @param request - ListSourcesRequest
 //
@@ -13763,7 +13809,11 @@ func (client *Client) UpdateAiModelSourceModelWithContext(ctx context.Context, m
 
 // Summary:
 //
-// Updates and mounts a policy.
+// Updates and attaches a policy.
+//
+// Description:
+//
+// Updates the name, description, and configuration of a specified policy, and attaches the policy to specified resources.
 //
 // @param request - UpdateAndAttachPolicyRequest
 //
@@ -14871,7 +14921,11 @@ func (client *Client) UpdateHttpApiOperationWithContext(ctx context.Context, htt
 
 // Summary:
 //
-// Updates a route of an HTTP API.
+// Updates the route of an HTTP API.
+//
+// Description:
+//
+// Updates the configurations of a specified HTTP API route, such as matching rules, backend services, domain names, and route-level policies.
 //
 // @param request - UpdateHttpApiRouteRequest
 //
@@ -14906,6 +14960,10 @@ func (client *Client) UpdateHttpApiRouteWithContext(ctx context.Context, httpApi
 
 	if !dara.IsNil(request.EnvironmentId) {
 		body["environmentId"] = request.EnvironmentId
+	}
+
+	if !dara.IsNil(request.ExpectedPolicyRevision) {
+		body["expectedPolicyRevision"] = request.ExpectedPolicyRevision
 	}
 
 	if !dara.IsNil(request.GatewayId) {
@@ -15207,6 +15265,10 @@ func (client *Client) UpdateMigrationTaskWithContext(ctx context.Context, taskId
 //
 // Updates a model API.
 //
+// Description:
+//
+// Updates the configuration of a specified model API, including the name, description, access prefix, domain names, inline policies, and model selection.
+//
 // @param request - UpdateModelApiRequest
 //
 // @param headers - map
@@ -15482,6 +15544,14 @@ func (client *Client) UpdateNetworkAccessWithContext(ctx context.Context, gatewa
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.EndpointSecurityGroupId) {
+		query["endpointSecurityGroupId"] = request.EndpointSecurityGroupId
+	}
+
+	if !dara.IsNil(request.ExpectedOperationId) {
+		query["expectedOperationId"] = request.ExpectedOperationId
+	}
+
 	if !dara.IsNil(request.NetworkAccessType) {
 		query["networkAccessType"] = request.NetworkAccessType
 	}
@@ -15922,6 +15992,10 @@ func (client *Client) UpdateSecretWithContext(ctx context.Context, secretId *str
 // Summary:
 //
 // Updates a service. Supports updating the health check configuration, DNS domain names, and static address configurations of the service.
+//
+// Description:
+//
+// Updates the configuration of a specified service. Supports updating the service protocol, ports, health check configuration, AI service configuration, and upstream addresses.
 //
 // @param request - UpdateServiceRequest
 //

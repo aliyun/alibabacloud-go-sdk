@@ -22,7 +22,7 @@ type iListSourcesRequest interface {
 }
 
 type ListSourcesRequest struct {
-	// The gateway ID.
+	// The ID of the gateway used to query the list of sources under the gateway.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type ListSourcesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The ID of the resource group used for filtering and RAM authentication.
+	// The ID of the resource group used for filtering. This parameter is also used for RAM authentication.
 	//
 	// example:
 	//
-	// rg-xxxx
+	// rg-aekzq6bzz5uyg2q
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The source type.
+	// The source type used for querying.
 	//
 	// example:
 	//

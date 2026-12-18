@@ -20,21 +20,21 @@ type iListPluginRepositoriesResponseBody interface {
 }
 
 type ListPluginRepositoriesResponseBody struct {
-	// The response status code.
+	// The response status code. The value Ok is returned if the request succeeds.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The list of Codeup organizations and repositories.
 	Data []*ListPluginRepositoriesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The response message.
+	// The response message that describes the result of the request.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request ID used to track this API call.
 	//
 	// example:
 	//
@@ -106,13 +106,13 @@ type ListPluginRepositoriesResponseBodyData struct {
 	//
 	// 664f1e2xxxx
 	OrganizationId *string `json:"organizationId,omitempty" xml:"organizationId,omitempty"`
-	// The organization name.
+	// The Codeup organization name.
 	//
 	// example:
 	//
 	// my-org
 	OrganizationName *string `json:"organizationName,omitempty" xml:"organizationName,omitempty"`
-	// The list of repositories under the organization.
+	// The repositories under the organization.
 	Repositories []*ListPluginRepositoriesResponseBodyDataRepositories `json:"repositories,omitempty" xml:"repositories,omitempty" type:"Repeated"`
 }
 
@@ -165,13 +165,13 @@ func (s *ListPluginRepositoriesResponseBodyData) Validate() error {
 }
 
 type ListPluginRepositoriesResponseBodyDataRepositories struct {
-	// The Codeup repository ID, which is a numeric string.
+	// The Codeup repository ID, represented as a numeric string.
 	//
 	// example:
 	//
 	// 12345678
 	RepositoryId *string `json:"repositoryId,omitempty" xml:"repositoryId,omitempty"`
-	// The repository name.
+	// The Codeup repository name.
 	//
 	// example:
 	//

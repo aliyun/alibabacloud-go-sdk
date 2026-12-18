@@ -20,21 +20,21 @@ type iGetHttpApiResponseBody interface {
 }
 
 type GetHttpApiResponseBody struct {
-	// The response status code.
+	// The response status code. Ok is returned if the request succeeds.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The API information.
+	// The details of the HTTP API.
 	Data *HttpApiApiInfo `json:"data,omitempty" xml:"data,omitempty"`
-	// The response message.
+	// The response message that indicates the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request ID used to track the call.
 	//
 	// example:
 	//

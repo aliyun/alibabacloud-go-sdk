@@ -98,9 +98,9 @@ func (s *GetGatewayResponseBody) Validate() error {
 type GetGatewayResponseBodyData struct {
 	// The billing method. Valid values:
 	//
-	// - POSTPAY: Pay-as-you-go.
+	// - POSTPAY: pay-as-you-go.
 	//
-	// - PREPAY: Subscription.
+	// - PREPAY: subscription.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type GetGatewayResponseBodyData struct {
 	ChargeType *string `json:"chargeType,omitempty" xml:"chargeType,omitempty"`
 	// The source from which the gateway was created. Valid values:
 	//
-	// - Console: The console.
+	// - Console: Alibaba Cloud Management Console.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type GetGatewayResponseBodyData struct {
 	//
 	// 1719386834548
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.
+	// Specifies whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This field is for query and display purposes only.
 	//
 	// example:
 	//
@@ -128,13 +128,13 @@ type GetGatewayResponseBodyData struct {
 	ElasticEnabled *bool `json:"elasticEnabled,omitempty" xml:"elasticEnabled,omitempty"`
 	// The list of environments associated with the gateway.
 	Environments []*GetGatewayResponseBodyDataEnvironments `json:"environments,omitempty" xml:"environments,omitempty" type:"Repeated"`
-	// The expiration timestamp for subscription instances. Unit: milliseconds.
+	// The expiration timestamp for subscription resources. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1719386834548
 	ExpireTimestamp *int64 `json:"expireTimestamp,omitempty" xml:"expireTimestamp,omitempty"`
-	// The gateway edition. Valid values:
+	// The gateway instance edition. Valid values:
 	//
 	// - Professional: Professional instance.
 	//
@@ -144,13 +144,13 @@ type GetGatewayResponseBodyData struct {
 	//
 	// Serverless
 	GatewayEdition *string `json:"gatewayEdition,omitempty" xml:"gatewayEdition,omitempty"`
-	// The gateway ID.
+	// The ID of the gateway.
 	//
 	// example:
 	//
 	// gw-cq2vundlhtg***
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The AI multi-tenant V2 operation mode. The default value is ENTERPRISE. This parameter is allowed only for AI and MultiTenantServerless.
+	// The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is allowed only for AI + MultiTenantServerless.
 	//
 	// example:
 	//
@@ -172,18 +172,22 @@ type GetGatewayResponseBodyData struct {
 	//
 	// BGP
 	Isp *string `json:"isp,omitempty" xml:"isp,omitempty"`
-	// The list of ingress addresses for the gateway.
+	// The list of gateway ingress addresses.
 	LoadBalancers []*GetGatewayResponseBodyDataLoadBalancers `json:"loadBalancers,omitempty" xml:"loadBalancers,omitempty" type:"Repeated"`
 	// The O&M window.
 	MaintenancePeriod *GetGatewayResponseBodyDataMaintenancePeriod `json:"maintenancePeriod,omitempty" xml:"maintenancePeriod,omitempty" type:"Struct"`
-	// The gateway name.
+	// The name of the gateway.
 	//
 	// example:
 	//
 	// itemcenter-gateway
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The network access configuration of the gateway, including the access endpoint type and the security group used by the internal endpoint. This parameter is returned only when the gateway is configured with an internal endpoint.
+	// The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
 	NetworkAccessConfig *GetGatewayResponseBodyDataNetworkAccessConfig `json:"networkAccessConfig,omitempty" xml:"networkAccessConfig,omitempty" type:"Struct"`
+	// Specifies whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored by using the original identity.
+	NetworkAccessMutationEnabled *bool `json:"networkAccessMutationEnabled,omitempty" xml:"networkAccessMutationEnabled,omitempty"`
+	// The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+	NetworkAccessOperation *GatewayNetworkAccessOperation `json:"networkAccessOperation,omitempty" xml:"networkAccessOperation,omitempty"`
 	// The PrivateLink information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
 	PrivateLink *GetGatewayResponseBodyDataPrivateLink `json:"privateLink,omitempty" xml:"privateLink,omitempty" type:"Struct"`
 	// The number of nodes in the gateway instance.
@@ -208,7 +212,7 @@ type GetGatewayResponseBodyData struct {
 	//
 	// apigw.small.x1
 	Spec *string `json:"spec,omitempty" xml:"spec,omitempty"`
-	// The gateway status. Valid values:
+	// The status of the gateway. Valid values:
 	//
 	// - Running: The gateway is running.
 	//
@@ -236,7 +240,7 @@ type GetGatewayResponseBodyData struct {
 	SubDomainInfos []*SubDomainInfo `json:"subDomainInfos,omitempty" xml:"subDomainInfos,omitempty" type:"Repeated"`
 	// The resource tags.
 	Tags []*GetGatewayResponseBodyDataTags `json:"tags,omitempty" xml:"tags,omitempty" type:"Repeated"`
-	// The target version of the gateway. You can upgrade the gateway if this value is different from the current version.
+	// The target version of the gateway. If this value is different from the current version, you can upgrade the gateway.
 	//
 	// example:
 	//
@@ -334,6 +338,14 @@ func (s *GetGatewayResponseBodyData) GetName() *string {
 
 func (s *GetGatewayResponseBodyData) GetNetworkAccessConfig() *GetGatewayResponseBodyDataNetworkAccessConfig {
 	return s.NetworkAccessConfig
+}
+
+func (s *GetGatewayResponseBodyData) GetNetworkAccessMutationEnabled() *bool {
+	return s.NetworkAccessMutationEnabled
+}
+
+func (s *GetGatewayResponseBodyData) GetNetworkAccessOperation() *GatewayNetworkAccessOperation {
+	return s.NetworkAccessOperation
 }
 
 func (s *GetGatewayResponseBodyData) GetPrivateLink() *GetGatewayResponseBodyDataPrivateLink {
@@ -471,6 +483,16 @@ func (s *GetGatewayResponseBodyData) SetNetworkAccessConfig(v *GetGatewayRespons
 	return s
 }
 
+func (s *GetGatewayResponseBodyData) SetNetworkAccessMutationEnabled(v bool) *GetGatewayResponseBodyData {
+	s.NetworkAccessMutationEnabled = &v
+	return s
+}
+
+func (s *GetGatewayResponseBodyData) SetNetworkAccessOperation(v *GatewayNetworkAccessOperation) *GetGatewayResponseBodyData {
+	s.NetworkAccessOperation = v
+	return s
+}
+
 func (s *GetGatewayResponseBodyData) SetPrivateLink(v *GetGatewayResponseBodyDataPrivateLink) *GetGatewayResponseBodyData {
 	s.PrivateLink = v
 	return s
@@ -572,6 +594,11 @@ func (s *GetGatewayResponseBodyData) Validate() error {
 	}
 	if s.NetworkAccessConfig != nil {
 		if err := s.NetworkAccessConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.NetworkAccessOperation != nil {
+		if err := s.NetworkAccessOperation.Validate(); err != nil {
 			return err
 		}
 	}
@@ -712,7 +739,7 @@ type GetGatewayResponseBodyDataLoadBalancers struct {
 	//
 	// Internet
 	AddressType *string `json:"addressType,omitempty" xml:"addressType,omitempty"`
-	// Indicates whether the address is the default ingress address for the gateway.
+	// Indicates whether the ingress address is the default ingress address of the gateway.
 	//
 	// example:
 	//
@@ -728,7 +755,7 @@ type GetGatewayResponseBodyDataLoadBalancers struct {
 	//
 	// nlb-xoh3pghru7c***
 	LoadBalancerId *string `json:"loadBalancerId,omitempty" xml:"loadBalancerId,omitempty"`
-	// The load balancing provisioning pattern for the gateway. Valid values:
+	// The load balancing provision mode of the gateway. Valid values:
 	//
 	// - Managed: Managed by Cloud-native API Gateway.
 	//
@@ -736,9 +763,9 @@ type GetGatewayResponseBodyDataLoadBalancers struct {
 	//
 	// Managed
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The list of listened ports.
+	// The list of listener ports.
 	Ports []*GetGatewayResponseBodyDataLoadBalancersPorts `json:"ports,omitempty" xml:"ports,omitempty" type:"Repeated"`
-	// The status of the load balancing. Valid values:
+	// The load balancing status. Valid values:
 	//
 	// - Ready: Active.
 	//
@@ -750,9 +777,9 @@ type GetGatewayResponseBodyDataLoadBalancers struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The load balancing type. Valid values:
 	//
-	// - NLB: Network Load Balancer (NLB).
+	// - NLB: Network Load Balancing.
 	//
-	// - CLB: Classic Load Balancer.
+	// - CLB: Classic load balancing.
 	//
 	// example:
 	//
@@ -889,9 +916,9 @@ type GetGatewayResponseBodyDataLoadBalancersPorts struct {
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
 	// The protocol. Valid values:
 	//
-	// - TCP: TCP.
+	// - TCP
 	//
-	// - UDP: UDP.
+	// - UDP
 	//
 	// example:
 	//
@@ -930,13 +957,13 @@ func (s *GetGatewayResponseBodyDataLoadBalancersPorts) Validate() error {
 }
 
 type GetGatewayResponseBodyDataMaintenancePeriod struct {
-	// The O&M end time in HH:mm format.
+	// The O&M end time in the HH:mm format.
 	//
 	// example:
 	//
 	// 06:00
 	EndTime *string `json:"endTime,omitempty" xml:"endTime,omitempty"`
-	// The O&M start time in HH:mm format.
+	// The O&M start time in the HH:mm format.
 	//
 	// example:
 	//
@@ -975,7 +1002,7 @@ func (s *GetGatewayResponseBodyDataMaintenancePeriod) Validate() error {
 }
 
 type GetGatewayResponseBodyDataNetworkAccessConfig struct {
-	// The ID of the security group configured for the internal endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
+	// The ID of the security group configured for the private endpoint. The security group belongs to the VPC selected by the user and is an unmanaged security group.
 	//
 	// example:
 	//
@@ -983,9 +1010,9 @@ type GetGatewayResponseBodyDataNetworkAccessConfig struct {
 	EndpointSecurityGroupId *string `json:"endpointSecurityGroupId,omitempty" xml:"endpointSecurityGroupId,omitempty"`
 	// The access endpoint type of the gateway. Valid values:
 	//
-	// - Intranet: Internal endpoint only.
+	// - Intranet: Private endpoint only.
 	//
-	// - InternetAndIntranet: Internet and internal endpoints.
+	// - InternetAndIntranet: Public and private endpoints.
 	//
 	// example:
 	//
@@ -1024,55 +1051,55 @@ func (s *GetGatewayResponseBodyDataNetworkAccessConfig) Validate() error {
 }
 
 type GetGatewayResponseBodyDataPrivateLink struct {
-	// The connection status between the internal endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.
+	// The connection status between the private endpoint and the endpoint service. A value of Connected indicates that the endpoint is connected.
 	//
 	// example:
 	//
 	// Connected
 	ConnectionStatus *string `json:"connectionStatus,omitempty" xml:"connectionStatus,omitempty"`
-	// The access domain name of the internal endpoint, which can be used to access the gateway from the user VPC.
+	// The access domain name of the private endpoint, which can be used to access the gateway from within the user VPC.
 	//
 	// example:
 	//
 	// ep-bp1example123456789.epsrv-bp1example123456789.cn-hangzhou.privatelink.aliyuncs.com
 	EndpointDomain *string `json:"endpointDomain,omitempty" xml:"endpointDomain,omitempty"`
-	// The internal endpoint ID.
+	// The ID of the private endpoint.
 	//
 	// example:
 	//
 	// ep-bp1example123456789
 	EndpointId *string `json:"endpointId,omitempty" xml:"endpointId,omitempty"`
-	// The ID of the security group configured for the internal endpoint.
+	// The ID of the security group configured for the private endpoint.
 	//
 	// example:
 	//
 	// sg-bp1example123456789
 	EndpointSecurityGroupId *string `json:"endpointSecurityGroupId,omitempty" xml:"endpointSecurityGroupId,omitempty"`
-	// The status of the internal endpoint. A value of Active indicates that the endpoint is available.
+	// The status of the private endpoint. A value of Active indicates that the endpoint is available.
 	//
 	// example:
 	//
 	// Active
 	EndpointStatus *string `json:"endpointStatus,omitempty" xml:"endpointStatus,omitempty"`
-	// The error code of the most recent fault that occurred during the creation or delete procedure of the private network ingress. This parameter is not returned if no error message is available.
+	// The error code of the most recent error that occurred during the process to create or delete the private access. This field is not returned if no error message is available.
 	//
 	// example:
 	//
 	// Forbidden.RAM
 	LastErrorCode *string `json:"lastErrorCode,omitempty" xml:"lastErrorCode,omitempty"`
-	// The description of the most recent fault that occurred during the creation or delete procedure of the private network ingress. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
+	// The description of the most recent error that occurred during the process to create or delete the private access. You can use this description together with the error code to locate the issue. This field is not returned if no error message is available.
 	//
 	// example:
 	//
 	// private ingress CheckProductOpen failed (Forbidden.RAM)
 	LastErrorMessage *string `json:"lastErrorMessage,omitempty" xml:"lastErrorMessage,omitempty"`
-	// The time when the system last retrieved the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been retrieved.
+	// The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This field is not returned if the status has not been obtained.
 	//
 	// example:
 	//
 	// 2026-11-02T10:00:00Z
 	ObservedAt *string `json:"observedAt,omitempty" xml:"observedAt,omitempty"`
-	// Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint is created and its release is not confirmed. A value of false indicates that no charge prompt is available. Actual charges are subject to the bill.
+	// Specifies whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
 	//
 	// example:
 	//
@@ -1215,7 +1242,7 @@ type GetGatewayResponseBodyDataPrivateLinkZones struct {
 	//
 	// Connected
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The zone ID of the private endpoint.
+	// The ID of the zone where the private endpoint resides.
 	//
 	// example:
 	//
@@ -1254,13 +1281,13 @@ func (s *GetGatewayResponseBodyDataPrivateLinkZones) Validate() error {
 }
 
 type GetGatewayResponseBodyDataSecurityGroup struct {
-	// The name of the security group.
+	// The security group name.
 	//
 	// example:
 	//
 	// APIG-sg-gw-cq7ke5ll***
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the security group.
+	// The security group ID.
 	//
 	// example:
 	//
@@ -1344,13 +1371,13 @@ func (s *GetGatewayResponseBodyDataTags) Validate() error {
 }
 
 type GetGatewayResponseBodyDataVSwitch struct {
-	// The name of the vSwitch.
+	// The vSwitch name.
 	//
 	// example:
 	//
 	// Hangzhou VPC vSwitch
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//
@@ -1389,13 +1416,13 @@ func (s *GetGatewayResponseBodyDataVSwitch) Validate() error {
 }
 
 type GetGatewayResponseBodyDataVpc struct {
-	// The name of the VPC.
+	// The VPC name.
 	//
 	// example:
 	//
 	// Hangzhou VPC
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the VPC.
+	// The VPC ID.
 	//
 	// example:
 	//
@@ -1434,7 +1461,7 @@ func (s *GetGatewayResponseBodyDataVpc) Validate() error {
 }
 
 type GetGatewayResponseBodyDataZones struct {
-	// The name of the zone.
+	// The zone name.
 	//
 	// example:
 	//
@@ -1495,13 +1522,13 @@ func (s *GetGatewayResponseBodyDataZones) Validate() error {
 }
 
 type GetGatewayResponseBodyDataZonesVSwitch struct {
-	// The name of the vSwitch.
+	// The vSwitch name.
 	//
 	// example:
 	//
 	// Hangzhou VPC vSwitch
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//

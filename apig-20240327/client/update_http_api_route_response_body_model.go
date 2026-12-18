@@ -18,19 +18,19 @@ type iUpdateHttpApiRouteResponseBody interface {
 }
 
 type UpdateHttpApiRouteResponseBody struct {
-	// The response status code.
+	// The response status code. Ok is returned if the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response message.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The ID of the request, which is used to track the call.
 	//
 	// example:
 	//

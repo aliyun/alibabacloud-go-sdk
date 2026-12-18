@@ -100,15 +100,15 @@ func (s *ListModelCardsResponseBody) Validate() error {
 }
 
 type ListModelCardsResponseBodyData struct {
-	// The list of available paths for the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.
+	// The availablePaths list of the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.
 	AvailablePaths []*ListModelCardsResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The feature configuration of the model card as a key-value map. The set of keys is not declared in the API definition.
+	// The feature configuration (features) of the model card, which is a map (key-value pair) structure. The set of keys is not declared in the API definition.
 	//
 	// example:
 	//
 	// {"functionCall":true}
 	Features map[string]interface{} `json:"features,omitempty" xml:"features,omitempty"`
-	// The metadata container of the model card. Only the description member is declared in the API definition.
+	// The metadata container (meta) of the model card. Only the description member is declared in the API definition.
 	Meta *ListModelCardsResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
 	// The model name.
 	//
@@ -116,7 +116,7 @@ type ListModelCardsResponseBodyData struct {
 	//
 	// qwen-plus
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The pricing information of the model card as a key-value map. The set of keys and the billing criteria are not declared in the API definition.
+	// The pricing information (pricing) of the model card, which is a map (key-value pair) structure. The set of keys and billing criteria are not declared in the API definition.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type ListModelCardsResponseBodyData struct {
 	//
 	// provider-xxxxxxxx
 	Provider *string `json:"provider,omitempty" xml:"provider,omitempty"`
-	// The list of snapshots for the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.
+	// The snapshots list of the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.
 	Snapshots []map[string]interface{} `json:"snapshots,omitempty" xml:"snapshots,omitempty" type:"Repeated"`
 	// The source identifier of the model card. The set of valid values is not declared in the API definition.
 	//
@@ -243,7 +243,7 @@ type ListModelCardsResponseBodyDataAvailablePaths struct {
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The type identifier of the available path record. The set of valid values is not declared in the API definition.
+	// The type identifier of the availablePaths record. The set of valid values is not declared in the API definition.
 	//
 	// example:
 	//

@@ -28,15 +28,15 @@ type iListPoliciesRequest interface {
 }
 
 type ListPoliciesRequest struct {
-	// The ID of the mount point.
+	// The ID of the mount point. This parameter filters policies by the mounted resource.
 	//
 	// example:
 	//
 	// api-cq7l5s5lhtgi6qasrdc0
 	AttachResourceId *string `json:"attachResourceId,omitempty" xml:"attachResourceId,omitempty"`
-	// The type of mount points supported by the policy. Valid values:
+	// The type of the mount point supported by the policy. Valid values:
 	//
-	// - HttpApi: HTTP API.
+	// - HttpApi: HttpApi.
 	//
 	// - Operation: The operation of the HTTP API.
 	//
@@ -54,13 +54,13 @@ type ListPoliciesRequest struct {
 	//
 	// HttpApi
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
-	// The ID of the environment.
+	// The ID of the environment. This parameter filters policies by environment.
 	//
 	// example:
 	//
 	// env-cq7l5s5lhtgi6qasrdc0
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The ID of the gateway.
+	// The ID of the gateway. This parameter filters policies by gateway.
 	//
 	// example:
 	//

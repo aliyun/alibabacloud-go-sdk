@@ -20,21 +20,21 @@ type iCreateSourceResponseBody interface {
 }
 
 type CreateSourceResponseBody struct {
-	// The response status code.
+	// The response status code. A value of Ok is returned if the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The response data that contains the ID of the newly created source.
 	Data *CreateSourceResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message.
+	// The response message that describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request ID used to track the call.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *CreateSourceResponseBody) Validate() error {
 }
 
 type CreateSourceResponseBodyData struct {
-	// The source ID.
+	// The ID of the newly created source.
 	//
 	// example:
 	//

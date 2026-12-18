@@ -46,29 +46,29 @@ type UpdateServiceRequest struct {
 	Addresses []*string `json:"addresses,omitempty" xml:"addresses,omitempty" type:"Repeated"`
 	// The agent service configuration.
 	AgentServiceConfig *AgentServiceConfig `json:"agentServiceConfig,omitempty" xml:"agentServiceConfig,omitempty"`
-	// The AI service configuration.
+	// The configuration information of the AI service.
 	AiServiceConfig *AiServiceConfig `json:"aiServiceConfig,omitempty" xml:"aiServiceConfig,omitempty"`
-	// Removes a custom upstream API key from the current configuration. The index starts from 1. You must specify expectedConfigRevision. The order of the remaining keys is preserved, and at least one key must be retained.
+	// The index of the custom upstream API key to remove from the current configuration. The index starts from 1. You must pass expectedConfigRevision. The order of the remaining keys is retained, and at least one key must be retained.
 	//
 	// example:
 	//
 	// 2
 	ApiKeyIndexToRemove *int32 `json:"apiKeyIndexToRemove,omitempty" xml:"apiKeyIndexToRemove,omitempty"`
-	// The list of KMS reference names to append. This parameter is only available in Reference mode. KMS content is not read.
+	// The list of Key Management Service (KMS) reference names to append. This parameter is only available in Reference mode. The KMS content is not read.
 	//
 	// example:
 	//
 	// ["my-kms-ref"]
 	ApiKeyReferencesToAdd []*string `json:"apiKeyReferencesToAdd,omitempty" xml:"apiKeyReferencesToAdd,omitempty" type:"Repeated"`
-	// The list of API keys to append. This parameter is only available in Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.
+	// The list of API keys to append. This parameter is only available in the Custom API Key mode for AI services. It must be used with fully masked apiKeys or omitted apiKeys. Existing keys are not read or returned.
 	//
 	// example:
 	//
-	// ["sk-xxxxxxxx"]
+	// ["sk-example-for-documentation"]
 	ApiKeysToAdd []*string `json:"apiKeysToAdd,omitempty" xml:"apiKeysToAdd,omitempty" type:"Repeated"`
 	// The DNS server addresses.
 	DnsServers []*string `json:"dnsServers,omitempty" xml:"dnsServers,omitempty" type:"Repeated"`
-	// The conditional update version for the AI service. If not specified, the call is compatible with earlier versions. If the version changes, Conflict.ServiceConfigurationChanged is returned.
+	// The conditional update version for AI services. If this parameter is not passed, it is compatible with legacy calls. If the version changes, Conflict.ServiceConfigurationChanged is returned.
 	//
 	// example:
 	//
@@ -76,13 +76,13 @@ type UpdateServiceRequest struct {
 	ExpectedConfigRevision *string `json:"expectedConfigRevision,omitempty" xml:"expectedConfigRevision,omitempty"`
 	// The health check configuration of the service.
 	HealthCheckConfig *UpdateServiceRequestHealthCheckConfig `json:"healthCheckConfig,omitempty" xml:"healthCheckConfig,omitempty" type:"Struct"`
-	// The health check threshold.
+	// The panic threshold for health checks. When the proportion of healthy nodes is higher than this threshold, requests are sent only to healthy nodes. When the proportion is lower than or equal to this threshold, health checks are effectively disabled, and requests are sent to all nodes.
 	//
 	// example:
 	//
 	// 80
 	HealthyPanicThreshold *float32 `json:"healthyPanicThreshold,omitempty" xml:"healthyPanicThreshold,omitempty"`
-	// The model provider ID.
+	// The ID of the model provider.
 	//
 	// example:
 	//
@@ -90,9 +90,9 @@ type UpdateServiceRequest struct {
 	ModelProviderId *string `json:"modelProviderId,omitempty" xml:"modelProviderId,omitempty"`
 	// The parameter settings for passive health checks.
 	OutlierDetectionConfig *UpdateServiceRequestOutlierDetectionConfig `json:"outlierDetectionConfig,omitempty" xml:"outlierDetectionConfig,omitempty" type:"Struct"`
-	// The port information.
+	// The list of ports listened to by the service.
 	Ports []*UpdateServiceRequestPorts `json:"ports,omitempty" xml:"ports,omitempty" type:"Repeated"`
-	// The protocol of the service.
+	// The protocol type of the service, such as HTTP.
 	//
 	// example:
 	//
@@ -285,7 +285,7 @@ type UpdateServiceRequestHealthCheckConfig struct {
 	//
 	// true
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The list of normal HTTP status codes returned by requests. This parameter is required when the protocol is HTTP.
+	// The list of normal HTTP status codes returned in responses. This parameter is required when the protocol is HTTP.
 	ExpectedStatuses []*string `json:"expectedStatuses,omitempty" xml:"expectedStatuses,omitempty" type:"Repeated"`
 	// The healthy threshold for health checks.
 	//
@@ -311,7 +311,7 @@ type UpdateServiceRequestHealthCheckConfig struct {
 	//
 	// 2
 	Interval *int32 `json:"interval,omitempty" xml:"interval,omitempty"`
-	// The protocol for health checks.
+	// The protocol used for health checks.
 	//
 	// example:
 	//
@@ -425,7 +425,7 @@ func (s *UpdateServiceRequestHealthCheckConfig) Validate() error {
 }
 
 type UpdateServiceRequestOutlierDetectionConfig struct {
-	// The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k × base_ejection_time, where k starts at 1. The isolation time increases with each ejection (k increases by 1) and gradually decreases if consecutive health checks are normal (k decreases by 1).
+	// The initial isolation duration after a node is ejected, such as 30 seconds. The isolation time is calculated as k 	- base_ejection_time, where the initial value of k is 1. The isolation time is extended each time the node is ejected by incrementing k by 1. If consecutive health checks are normal, the isolation time is gradually reduced by decrementing k by 1.
 	//
 	// example:
 	//
@@ -439,21 +439,21 @@ type UpdateServiceRequestOutlierDetectionConfig struct {
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
 	// The panic threshold.
 	//
-	// When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally. Requests are sent only to healthy nodes and not to ejected nodes.
+	// When the proportion of healthy nodes in the service is greater than the panic threshold, health checks take effect normally, and requests are sent only to healthy nodes, not to ejected nodes.
 	//
-	// When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled. Requests are sent to all nodes, including ejected nodes.
+	// When the proportion of healthy nodes in the service is less than or equal to the panic threshold, health checks are effectively disabled, and requests are sent to all nodes, including ejected nodes.
 	//
 	// example:
 	//
 	// 1
 	FailurePercentageMinimumHosts *int32 `json:"failurePercentageMinimumHosts,omitempty" xml:"failurePercentageMinimumHosts,omitempty"`
-	// The failure rate threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
+	// The failure percentage threshold. When the proportion of failed requests for a node reaches this threshold, the system triggers the ejection mechanism for the node.
 	//
 	// example:
 	//
 	// 80
 	FailurePercentageThreshold *int32 `json:"failurePercentageThreshold,omitempty" xml:"failurePercentageThreshold,omitempty"`
-	// The detection interval.
+	// The interval for outlier detection. Unit: seconds.
 	//
 	// example:
 	//
@@ -519,19 +519,19 @@ func (s *UpdateServiceRequestOutlierDetectionConfig) Validate() error {
 }
 
 type UpdateServiceRequestPorts struct {
-	// The port name.
+	// The name of the service port.
 	//
 	// example:
 	//
 	// catalog
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The port number.
+	// The port number listened to by the service.
 	//
 	// example:
 	//
 	// 80
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The protocol.
+	// The protocol used by the port, such as TCP or UDP.
 	//
 	// example:
 	//

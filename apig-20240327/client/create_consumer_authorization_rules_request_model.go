@@ -49,17 +49,17 @@ func (s *CreateConsumerAuthorizationRulesRequest) Validate() error {
 }
 
 type CreateConsumerAuthorizationRulesRequestAuthorizationRules struct {
-	// The ID of the consumer group.
+	// The ID of the consumer group. The ID must have the csg- prefix. This parameter is required when principalType is set to ConsumerGroup.
 	//
 	// example:
 	//
 	// csg-8c13d2b4f8a1
 	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
-	// The ID of the consumer.
+	// The ID of the authorized consumer. The ID must have the cs- prefix. Specify either this parameter or consumerGroupId.
 	//
 	// example:
 	//
-	// cs-******
+	// cs-example01
 	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
 	// The expiration mode. Currently, only LongTerm is supported.
 	//
@@ -73,7 +73,7 @@ type CreateConsumerAuthorizationRulesRequestAuthorizationRules struct {
 	//
 	// 1741162221
 	ExpireTimestamp *int64 `json:"expireTimestamp,omitempty" xml:"expireTimestamp,omitempty"`
-	// The type of the authorized principal.
+	// The type of the authorization principal. Valid values: Consumer and ConsumerGroup. If this parameter is left empty, the default value Consumer is used for compatibility.
 	//
 	// example:
 	//
@@ -81,7 +81,7 @@ type CreateConsumerAuthorizationRulesRequestAuthorizationRules struct {
 	PrincipalType *string `json:"principalType,omitempty" xml:"principalType,omitempty"`
 	// The resource identifier, which is provided to non-standard code sources as a unique identifier for space reuse.
 	ResourceIdentifier *CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier `json:"resourceIdentifier,omitempty" xml:"resourceIdentifier,omitempty" type:"Struct"`
-	// The type of the resource.
+	// The type of the target resource to be authorized. This parameter determines the ID type of resourceId in resourceIdentifier.
 	//
 	// example:
 	//
@@ -172,23 +172,23 @@ func (s *CreateConsumerAuthorizationRulesRequestAuthorizationRules) Validate() e
 type CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier struct {
 	// Deprecated
 	//
-	// The ID of the environment.
+	// The ID of the environment to which the target resource belongs.
 	//
 	// example:
 	//
-	// env-******
+	// env-d00000000000000000000
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The gateway ID. When provided, the server validates ownership and resolves the unique active default environment of this gateway. When provided together with environmentId, both must belong to the same gateway.
+	// The ID of the gateway. If this field is provided, the server verifies the ownership and resolves the unique active default environment of the gateway. If this field and environmentId are provided at the same time, both must belong to the same gateway.
 	//
 	// example:
 	//
-	// gw-xxxxxxxx
+	// gw-example01
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The ID of the parent resource.
+	// The ID of the parent resource of the target resource. For example, if resourceType is set to HttpApiRoute, this parameter specifies the ID of the HTTP API to which the route belongs.
 	//
 	// example:
 	//
-	// api-******
+	// api-example01
 	ParentResourceId *string `json:"parentResourceId,omitempty" xml:"parentResourceId,omitempty"`
 	// The ID of the target resource to be authorized. The required ID type is determined by resourceType, and the prefix must match.
 	//
@@ -196,7 +196,7 @@ type CreateConsumerAuthorizationRulesRequestAuthorizationRulesResourceIdentifier
 	//
 	// ha-cn-li942gy8p03
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// The resource information.
+	// The list of resource information attached to the resource identifier.
 	Resources []*string `json:"resources,omitempty" xml:"resources,omitempty" type:"Repeated"`
 }
 

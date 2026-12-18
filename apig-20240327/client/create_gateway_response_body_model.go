@@ -20,21 +20,21 @@ type iCreateGatewayResponseBody interface {
 }
 
 type CreateGatewayResponseBody struct {
-	// The response status code.
+	// The response status code. Ok is returned when the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The response data, which contains the ID of the newly created gateway.
 	Data *CreateGatewayResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request ID, which is used to track the current call.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *CreateGatewayResponseBody) Validate() error {
 }
 
 type CreateGatewayResponseBodyData struct {
-	// The ID of the gateway.
+	// The ID of the newly created gateway.
 	//
 	// example:
 	//

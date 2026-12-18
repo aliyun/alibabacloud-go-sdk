@@ -26,13 +26,13 @@ type ChangeGatewaySpecResponseBody struct {
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// Returned when the order ID can be determined, and contains the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.
+	// Returned when the order ID can be determined, containing the string orderId. Omitted when the transaction is accepted but the order ID cannot be determined.
 	//
 	// example:
 	//
 	// {"orderId":"2000000000000001"}
 	Data *ChangeGatewaySpecResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The specific cause returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.
+	// The specific reason returned when the call fails. This field is omitted in a successful response. The example shows the error description returned when the specified gateway does not exist.
 	//
 	// example:
 	//

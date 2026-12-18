@@ -26,25 +26,25 @@ type iUpdateAndAttachPolicyRequest interface {
 }
 
 type UpdateAndAttachPolicyRequest struct {
-	// The list of mount point IDs.
+	// The IDs of the attachment points.
 	//
 	// This parameter is required.
 	AttachResourceIds []*string `json:"attachResourceIds,omitempty" xml:"attachResourceIds,omitempty" type:"Repeated"`
-	// The mount point types supported by the policy. Valid values:
+	// The types of attachment points supported by the policy. Valid values:
 	//
-	// - HttpApi: HTTP API
+	// - HttpApi: HTTP API.
 	//
-	// - Operation: operation of the HTTP API
+	// - Operation: Operation of an HTTP API.
 	//
-	// - GatewayRoute: gateway route
+	// - GatewayRoute: Gateway route.
 	//
-	// - GatewayService: gateway service
+	// - GatewayService: Gateway service.
 	//
-	// - GatewayServicePort: gateway service port
+	// - GatewayServicePort: Gateway service port.
 	//
-	// - Domain: gateway domain name
+	// - Domain: Gateway domain name.
 	//
-	// - Gateway: gateway
+	// - Gateway: Gateway.
 	//
 	// This parameter is required.
 	//
@@ -52,9 +52,7 @@ type UpdateAndAttachPolicyRequest struct {
 	//
 	// HttpApi
 	AttachResourceType *string `json:"attachResourceType,omitempty" xml:"attachResourceType,omitempty"`
-	// The configuration information.
-	//
-	// JSON string.
+	// The configuration information. The value is a JSON string.
 	//
 	// This parameter is required.
 	//
@@ -62,25 +60,25 @@ type UpdateAndAttachPolicyRequest struct {
 	//
 	// {\"enable\":false}
 	Config *string `json:"config,omitempty" xml:"config,omitempty"`
-	// The policy description.
+	// The description of the policy.
 	//
 	// example:
 	//
 	// This is a policy description
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The environment ID.
+	// The ID of the environment to which the attachment point belongs.
 	//
 	// example:
 	//
 	// env-cq2avtllhtgja4dk5djg
 	EnvironmentId *string `json:"environmentId,omitempty" xml:"environmentId,omitempty"`
-	// The gateway ID.
+	// The ID of the gateway to which the attachment point belongs.
 	//
 	// example:
 	//
 	// gw-cq2avtllhtgja4dk5djg
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The policy name.
+	// The name of the policy.
 	//
 	// example:
 	//

@@ -96,7 +96,7 @@ func (s *ImportHttpApiResponseBody) Validate() error {
 }
 
 type ImportHttpApiResponseBodyData struct {
-	// The dry run results.
+	// The dry run result.
 	DryRunInfo *ImportHttpApiResponseBodyDataDryRunInfo `json:"dryRunInfo,omitempty" xml:"dryRunInfo,omitempty" type:"Struct"`
 	// The unique ID of the HTTP API.
 	//
@@ -157,7 +157,7 @@ func (s *ImportHttpApiResponseBodyData) Validate() error {
 }
 
 type ImportHttpApiResponseBodyDataDryRunInfo struct {
-	// The error messages. If this field is not empty, the API cannot be imported successfully.
+	// The error messages. If the error messages are not empty, the API cannot be imported successfully.
 	ErrorMessages []*string `json:"errorMessages,omitempty" xml:"errorMessages,omitempty" type:"Repeated"`
 	// The existing API information. If this field is not empty, the import operation will update the API.
 	ExistHttpApiInfo *HttpApiApiInfo `json:"existHttpApiInfo,omitempty" xml:"existHttpApiInfo,omitempty"`
@@ -179,7 +179,7 @@ type ImportHttpApiResponseBodyDataDryRunInfo struct {
 	SuccessOperations []*ImportHttpApiResponseBodyDataDryRunInfoSuccessOperations `json:"successOperations,omitempty" xml:"successOperations,omitempty" type:"Repeated"`
 	// The list of successfully imported routes.
 	SuccessRoutes []*ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes `json:"successRoutes,omitempty" xml:"successRoutes,omitempty" type:"Repeated"`
-	// The warning messages. If this field is not empty, some operations or data structures may fail to import.
+	// The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.
 	WarningMessages []*string `json:"warningMessages,omitempty" xml:"warningMessages,omitempty" type:"Repeated"`
 }
 
@@ -349,7 +349,7 @@ type ImportHttpApiResponseBodyDataDryRunInfoFailureComponents struct {
 	//
 	// example:
 	//
-	// Incorrect data structure definition
+	// The data structure definition is incorrect
 	ErrorMessage *string `json:"errorMessage,omitempty" xml:"errorMessage,omitempty"`
 	// The data structure name.
 	//

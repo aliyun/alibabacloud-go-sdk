@@ -31,12 +31,14 @@ type iHttpApiPolicyConfigs interface {
 	GetPolicyReference() *HttpApiPolicyReference
 	SetSemanticRouterConfig(v *HttpApiPolicyConfigsSemanticRouterConfig) *HttpApiPolicyConfigs
 	GetSemanticRouterConfig() *HttpApiPolicyConfigsSemanticRouterConfig
+	SetSystemParametersConfig(v *HttpRouteSystemParameters) *HttpApiPolicyConfigs
+	GetSystemParametersConfig() *HttpRouteSystemParameters
 	SetType(v string) *HttpApiPolicyConfigs
 	GetType() *string
 }
 
 type HttpApiPolicyConfigs struct {
-	// The optional configuration object used exclusively for the AiBasicGuardrail policy, which is at the same level as the enable parameter of the policy item. The display field is a read-only display qualification. The responseEnabled field controls Detection and Response, and the responseMode field only processes async. If an update omits response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable parameter and retain other required API parameters. You do not need to resubmit this object.
+	// The optional configuration object used only for the AiBasicGuardrail policy. This object is at the same level as the enable field of the policy item. The display field indicates read-only display eligibility. The responseEnabled field controls response detection, and the responseMode field only processes asynchronous requests. If an update omits the response fields or the configuration object, the saved values are retained. If no saved values exist, Detection and Response is enabled by default and no response pattern is declared. To only enable or disable protection, modify the outer enable field and retain other required API parameters. You do not need to pass this object.
 	//
 	// if can be null:
 	// true
@@ -88,7 +90,7 @@ type HttpApiPolicyConfigs struct {
 	//
 	// false
 	Enable *bool `json:"enable,omitempty" xml:"enable,omitempty"`
-	// The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be stripped before persistence in the write path and is not used as a bind or unbind instruction.
+	// The read-only compatibility reference. GetHttpApi returns the policyId or policyAttachmentId for ModelAPI AiTokenRateLimit. This reference must be removed before the write path is persisted and must not be used as a bind or unbind instruction.
 	//
 	// if can be null:
 	// true
@@ -98,6 +100,11 @@ type HttpApiPolicyConfigs struct {
 	// if can be null:
 	// false
 	SemanticRouterConfig *HttpApiPolicyConfigsSemanticRouterConfig `json:"semanticRouterConfig,omitempty" xml:"semanticRouterConfig,omitempty" type:"Struct"`
+	// The SystemParameters policy used only for standard HTTP routes of the dedicated gateway in the Professional Edition. You must provide the configuration object when the policy is enabled and can omit it when the policy is disabled. The policy takes effect when the route is published.
+	//
+	// if can be null:
+	// true
+	SystemParametersConfig *HttpRouteSystemParameters `json:"systemParametersConfig,omitempty" xml:"systemParametersConfig,omitempty"`
 	// The policy templatetype.
 	//
 	// example:
@@ -156,6 +163,10 @@ func (s *HttpApiPolicyConfigs) GetPolicyReference() *HttpApiPolicyReference {
 
 func (s *HttpApiPolicyConfigs) GetSemanticRouterConfig() *HttpApiPolicyConfigsSemanticRouterConfig {
 	return s.SemanticRouterConfig
+}
+
+func (s *HttpApiPolicyConfigs) GetSystemParametersConfig() *HttpRouteSystemParameters {
+	return s.SystemParametersConfig
 }
 
 func (s *HttpApiPolicyConfigs) GetType() *string {
@@ -217,6 +228,11 @@ func (s *HttpApiPolicyConfigs) SetSemanticRouterConfig(v *HttpApiPolicyConfigsSe
 	return s
 }
 
+func (s *HttpApiPolicyConfigs) SetSystemParametersConfig(v *HttpRouteSystemParameters) *HttpApiPolicyConfigs {
+	s.SystemParametersConfig = v
+	return s
+}
+
 func (s *HttpApiPolicyConfigs) SetType(v string) *HttpApiPolicyConfigs {
 	s.Type = &v
 	return s
@@ -270,6 +286,11 @@ func (s *HttpApiPolicyConfigs) Validate() error {
 	}
 	if s.SemanticRouterConfig != nil {
 		if err := s.SemanticRouterConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SystemParametersConfig != nil {
+		if err := s.SystemParametersConfig.Validate(); err != nil {
 			return err
 		}
 	}

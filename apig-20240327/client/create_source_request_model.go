@@ -22,7 +22,7 @@ type iCreateSourceRequest interface {
 }
 
 type CreateSourceRequest struct {
-	// The gateway ID. Note: This parameter is required. If it is not provided, the API returns a 400 InvalidParameter.IsEmpty error.
+	// The gateway ID. Note: This parameter is required. If you do not provide this parameter, the API returns a 400 InvalidParameter.IsEmpty error.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type CreateSourceRequest struct {
 	K8sSourceConfig *CreateSourceRequestK8sSourceConfig `json:"k8sSourceConfig,omitempty" xml:"k8sSourceConfig,omitempty" type:"Struct"`
 	// The MSE Nacos source configuration.
 	NacosSourceConfig *CreateSourceRequestNacosSourceConfig `json:"nacosSourceConfig,omitempty" xml:"nacosSourceConfig,omitempty" type:"Struct"`
-	// The resource group ID.
+	// The ID of the resource group to which the source belongs.
 	//
 	// example:
 	//
@@ -168,13 +168,13 @@ func (s *CreateSourceRequestK8sSourceConfig) Validate() error {
 }
 
 type CreateSourceRequestK8sSourceConfigAuthorizeSecurityGroupRules struct {
-	// The rule description.
+	// The description of the security group authorization rule.
 	//
 	// example:
 	//
 	// Staging gateway access security group
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The list of port ranges.
+	// The list of port ranges for the security group rule.
 	PortRanges []*string `json:"portRanges,omitempty" xml:"portRanges,omitempty" type:"Repeated"`
 	// The security group ID.
 	//

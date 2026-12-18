@@ -64,7 +64,7 @@ type CreateHttpApiRouteRequest struct {
 	//
 	// gw-xxx
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The match rule of the route.
+	// The match rules of the route.
 	Match *HttpRouteMatch `json:"match,omitempty" xml:"match,omitempty"`
 	// The MCP route configuration.
 	McpRouteConfig *CreateHttpApiRouteRequestMcpRouteConfig `json:"mcpRouteConfig,omitempty" xml:"mcpRouteConfig,omitempty" type:"Struct"`
@@ -228,11 +228,11 @@ func (s *CreateHttpApiRouteRequest) Validate() error {
 }
 
 type CreateHttpApiRouteRequestBackendConfig struct {
-	// The backend service scenario. Valid values:
+	// The backend service scenario.
 	//
 	// - SingleService: Single service.
 	//
-	// - MultiServiceByRatio: Canary release of multiple services by ratio.
+	// - MultiServiceByRatio: Canary release for multiple services by ratio.
 	//
 	// - Mock: Mock service.
 	//
@@ -316,7 +316,7 @@ type CreateHttpApiRouteRequestBackendConfigServices struct {
 	//
 	// 8080
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
-	// The service protocol. Valid values:
+	// The Terms of Service. Valid values:
 	//
 	// - HTTP.
 	//
@@ -502,7 +502,7 @@ type CreateHttpApiRouteRequestMcpRouteConfig struct {
 	//
 	// false
 	McpStatisticsEnable *bool `json:"mcpStatisticsEnable,omitempty" xml:"mcpStatisticsEnable,omitempty"`
-	// The service protocol. Valid values:
+	// The Terms of Service. Valid values:
 	//
 	// - TCP.
 	//

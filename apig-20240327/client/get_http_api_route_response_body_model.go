@@ -26,7 +26,7 @@ type GetHttpApiRouteResponseBody struct {
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The route details.
+	// The route details data.
 	Data *HttpRoute `json:"data,omitempty" xml:"data,omitempty"`
 	// The response message.
 	//

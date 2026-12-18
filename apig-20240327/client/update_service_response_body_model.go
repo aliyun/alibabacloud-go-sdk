@@ -18,19 +18,19 @@ type iUpdateServiceResponseBody interface {
 }
 
 type UpdateServiceResponseBody struct {
-	// The response status code.
+	// The response status code. Ok is returned when the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response message.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The request ID, which is used to track the call.
 	//
 	// example:
 	//

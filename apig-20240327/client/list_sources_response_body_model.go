@@ -20,21 +20,21 @@ type iListSourcesResponseBody interface {
 }
 
 type ListSourcesResponseBody struct {
-	// The response status code.
+	// The response status code. Ok is returned when the request succeeds.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response data.
+	// The response data, which includes pagination information and the list of sources.
 	Data *ListSourcesResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The response message.
+	// The response message that describes the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The ID of the request used to track the call.
 	//
 	// example:
 	//
@@ -96,21 +96,21 @@ func (s *ListSourcesResponseBody) Validate() error {
 }
 
 type ListSourcesResponseBodyData struct {
-	// The list of sources.
+	// The list of sources on the current page.
 	Items []*ListSourcesResponseBodyDataItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The page number.
+	// The current page number. Pages start from 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"pageNumber,omitempty" xml:"pageNumber,omitempty"`
-	// The number of entries per page.
+	// The number of sources returned per page.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of entries.
+	// The total number of sources that meet the query conditions.
 	//
 	// example:
 	//
@@ -176,13 +176,13 @@ func (s *ListSourcesResponseBodyData) Validate() error {
 }
 
 type ListSourcesResponseBodyDataItems struct {
-	// The reason for the association status
+	// The reason for the association status of the source.
 	//
 	// example:
 	//
 	// Association completed
 	AssociationReason *string `json:"associationReason,omitempty" xml:"associationReason,omitempty"`
-	// The association status of the source
+	// The association status of the source.
 	//
 	// example:
 	//
@@ -196,9 +196,9 @@ type ListSourcesResponseBodyDataItems struct {
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
 	// Specifies whether a force delete preview is supported for the ACK source.
 	ForceDeleteSupported *bool `json:"forceDeleteSupported,omitempty" xml:"forceDeleteSupported,omitempty"`
-	// The Container Service source information.
+	// The information about the Container Service source.
 	K8sSourceInfo *ListSourcesResponseBodyDataItemsK8sSourceInfo `json:"k8sSourceInfo,omitempty" xml:"k8sSourceInfo,omitempty" type:"Struct"`
-	// The MSE Nacos source information.
+	// The information about the MSE Nacos source.
 	NacosSourceInfo *ListSourcesResponseBodyDataItemsNacosSourceInfo `json:"nacosSourceInfo,omitempty" xml:"nacosSourceInfo,omitempty" type:"Struct"`
 	// The name of the source. If the source type is Container Service, the name is the name of the Container Service cluster. If the source is MSE Nacos, the name is the name of the Nacos instance.
 	//
@@ -206,13 +206,13 @@ type ListSourcesResponseBodyDataItems struct {
 	//
 	// itemcenter-dev-cluster
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The ID of the resource group.
+	// The ID of the resource group to which the source belongs.
 	//
 	// example:
 	//
-	// rg-xxxx
+	// rg-aekzq6bzz5uyg2q
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The source ID.
+	// The ID of the source, which uniquely identifies the source in the gateway.
 	//
 	// example:
 	//

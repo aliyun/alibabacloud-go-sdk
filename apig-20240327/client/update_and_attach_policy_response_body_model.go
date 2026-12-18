@@ -18,13 +18,13 @@ type iUpdateAndAttachPolicyResponseBody interface {
 }
 
 type UpdateAndAttachPolicyResponseBody struct {
-	// The response code.
+	// The response code. Ok is returned if the request succeeds.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The response message.
+	// The response message, which describes the request processing result.
 	//
 	// example:
 	//

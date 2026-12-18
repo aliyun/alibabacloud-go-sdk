@@ -20,25 +20,25 @@ type iGetGatewayWebsocketUsageResponseBody interface {
 }
 
 type GetGatewayWebsocketUsageResponseBody struct {
-	// The business response code.
+	// The business response code. Ok is returned when the request is successful.
 	//
 	// example:
 	//
 	// Ok
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The query result.
+	// The query result that contains the WebSocket usage records for the current period.
 	//
 	// example:
 	//
 	// {}
 	Data *GetGatewayWebsocketUsageResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The error message.
+	// The error message. It can be omitted if the request is successful.
 	//
 	// example:
 	//
 	// The specified gateway does not exist.
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -100,19 +100,19 @@ func (s *GetGatewayWebsocketUsageResponseBody) Validate() error {
 }
 
 type GetGatewayWebsocketUsageResponseBodyData struct {
-	// The data basis.
+	// The statistical basis for the usage data, such as redis_period.
 	//
 	// example:
 	//
 	// redis_period
 	Basis *string `json:"basis,omitempty" xml:"basis,omitempty"`
-	// Indicates whether there is a next page.
+	// Indicates whether a next page of data exists.
 	//
 	// example:
 	//
 	// false
 	HasMore *bool `json:"hasMore,omitempty" xml:"hasMore,omitempty"`
-	// The cycle usage.
+	// The list of WebSocket usage records within the current metering period.
 	//
 	// example:
 	//

@@ -42,19 +42,19 @@ type iListHttpApiRoutesRequest interface {
 }
 
 type ListHttpApiRoutesRequest struct {
-	// The backend service name. You can use this service name to filter routing.
+	// The backend service name. You can filter routing based on this name.
 	//
 	// example:
 	//
 	// test-svc
 	BackendServiceName *string `json:"backendServiceName,omitempty" xml:"backendServiceName,omitempty"`
-	// The ID of the consumer authorization rule used to filter the API list. The API list in the response includes only authorized APIs.
+	// The ID of the consumer authorization rule used to filter the API list. The API list in the response contains only authorized APIs.
 	//
 	// example:
 	//
 	// cas-xxx
 	ConsumerAuthorizationRuleId *string `json:"consumerAuthorizationRuleId,omitempty" xml:"consumerAuthorizationRuleId,omitempty"`
-	// The deployment statuses of the routes.
+	// The deployment status of the route.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ListHttpApiRoutesRequest struct {
 	//
 	// itemcenter-gateway
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The keyword used to perform a fuzzy search by route name.
+	// The keyword used to perform a fuzzy match on the route name.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type ListHttpApiRoutesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The keyword used to perform a fuzzy search by route path.
+	// The keyword used to perform a fuzzy match on the route path.
 	//
 	// example:
 	//
@@ -122,13 +122,13 @@ type ListHttpApiRoutesRequest struct {
 	//
 	// true
 	WithAuthPolicyInfo *bool `json:"withAuthPolicyInfo,omitempty" xml:"withAuthPolicyInfo,omitempty"`
-	// Specifies whether to include the authorization rules of a specified consumer ID in each route entry in the response.
+	// Specifies whether to include the authorization rules for a specified consumer ID in the information of each route in the response.
 	//
 	// example:
 	//
 	// cs-xxx
 	WithConsumerInfoById *string `json:"withConsumerInfoById,omitempty" xml:"withConsumerInfoById,omitempty"`
-	// Specifies whether to include the mount information of a specified plug-in ID in each route entry in the response.
+	// Specifies whether to include the attachment information for a specified plugin ID in the information of each route in the response.
 	//
 	// example:
 	//

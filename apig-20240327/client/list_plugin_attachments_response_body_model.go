@@ -176,7 +176,7 @@ func (s *ListPluginAttachmentsResponseBodyData) Validate() error {
 }
 
 type ListPluginAttachmentsResponseBodyDataItems struct {
-	// The type of the plugin mount resource. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.
+	// The type of the resource to which the plugin is attached. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type ListPluginAttachmentsResponseBodyDataItems struct {
 	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty"`
 	// The parent resource information.
 	ParentResourceInfo *ParentResourceInfo `json:"parentResourceInfo,omitempty" xml:"parentResourceInfo,omitempty"`
-	// The plugin mount ID.
+	// The plugin attachment ID.
 	//
 	// example:
 	//
@@ -212,7 +212,7 @@ type ListPluginAttachmentsResponseBodyDataItems struct {
 	//
 	// pl-cvu6r4um1hko3b3ti0a0
 	PluginId *string `json:"pluginId,omitempty" xml:"pluginId,omitempty"`
-	// The mount resource information.
+	// The attached resource information.
 	ResourceInfos []*ResourceInfo `json:"resourceInfos,omitempty" xml:"resourceInfos,omitempty" type:"Repeated"`
 }
 
