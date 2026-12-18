@@ -33,6 +33,8 @@ type iDescribeNodeResponseBody interface {
 	GetImageName() *string
 	SetMachineType(v string) *DescribeNodeResponseBody
 	GetMachineType() *string
+	SetNetworkOptions(v *DescribeNodeResponseBodyNetworkOptions) *DescribeNodeResponseBody
+	GetNetworkOptions() *DescribeNodeResponseBodyNetworkOptions
 	SetNetworks(v []*DescribeNodeResponseBodyNetworks) *DescribeNodeResponseBody
 	GetNetworks() []*DescribeNodeResponseBodyNetworks
 	SetNodeGroupId(v string) *DescribeNodeResponseBody
@@ -72,15 +74,15 @@ type DescribeNodeResponseBody struct {
 	//
 	// Standard_Cluster
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The creation time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
+	// The creation time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
 	//
 	// example:
 	//
 	// 2022-09-30T03:35:53Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The disk information.
+	// The list of disk information.
 	Disks []*DescribeNodeResponseBodyDisks `json:"Disks,omitempty" xml:"Disks,omitempty" type:"Repeated"`
-	// The expiration time. The time is displayed in ISO 8601 format. Z in the example indicates UTC.
+	// The expiration time. The time follows the ISO 8601 standard. The Z in the example indicates UTC.
 	//
 	// example:
 	//
@@ -128,6 +130,8 @@ type DescribeNodeResponseBody struct {
 	//
 	// efg1.nvga1
 	MachineType *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
+	// The network property configuration.
+	NetworkOptions *DescribeNodeResponseBodyNetworkOptions `json:"NetworkOptions,omitempty" xml:"NetworkOptions,omitempty" type:"Struct"`
 	// The network information.
 	Networks []*DescribeNodeResponseBodyNetworks `json:"Networks,omitempty" xml:"Networks,omitempty" type:"Repeated"`
 	// The node group ID.
@@ -166,33 +170,7 @@ type DescribeNodeResponseBody struct {
 	//
 	// standard
 	NodeType *string `json:"NodeType,omitempty" xml:"NodeType,omitempty"`
-	// The operating state of the node. Valid values:
-	//
-	// - Extending: scaling out
-	//
-	// - UnusedNodeStopped: unused node stopped
-	//
-	// - UnusedNodeStopping: stopping unused node
-	//
-	// - Unused: unused
-	//
-	// - Using: in use
-	//
-	// - ReleaseLocking: pending release
-	//
-	// - Operating: operating
-	//
-	// - ClusterNodeStopped: cluster node stopped
-	//
-	// - Cutting: scaling in
-	//
-	// - UnusedNodeRecovering: recovering unused node
-	//
-	// - ClusterNodeStopping: stopping cluster node
-	//
-	// - ClusterNodeRecovering: recovering cluster node
-	//
-	// - Replacing: replacing
+	// The operating state of the node.
 	//
 	// example:
 	//
@@ -216,7 +194,7 @@ type DescribeNodeResponseBody struct {
 	//
 	// spn-25e985acAWbrwEBK
 	SavingsPlanId *string `json:"SavingsPlanId,omitempty" xml:"SavingsPlanId,omitempty"`
-	// The unique identifier of the machine.
+	// The unique machine identifier.
 	//
 	// example:
 	//
@@ -294,6 +272,10 @@ func (s *DescribeNodeResponseBody) GetImageName() *string {
 
 func (s *DescribeNodeResponseBody) GetMachineType() *string {
 	return s.MachineType
+}
+
+func (s *DescribeNodeResponseBody) GetNetworkOptions() *DescribeNodeResponseBodyNetworkOptions {
+	return s.NetworkOptions
 }
 
 func (s *DescribeNodeResponseBody) GetNetworks() []*DescribeNodeResponseBodyNetworks {
@@ -404,6 +386,11 @@ func (s *DescribeNodeResponseBody) SetMachineType(v string) *DescribeNodeRespons
 	return s
 }
 
+func (s *DescribeNodeResponseBody) SetNetworkOptions(v *DescribeNodeResponseBodyNetworkOptions) *DescribeNodeResponseBody {
+	s.NetworkOptions = v
+	return s
+}
+
 func (s *DescribeNodeResponseBody) SetNetworks(v []*DescribeNodeResponseBodyNetworks) *DescribeNodeResponseBody {
 	s.Networks = v
 	return s
@@ -474,6 +461,11 @@ func (s *DescribeNodeResponseBody) Validate() error {
 			}
 		}
 	}
+	if s.NetworkOptions != nil {
+		if err := s.NetworkOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Networks != nil {
 		for _, item := range s.Networks {
 			if item != nil {
@@ -489,7 +481,7 @@ func (s *DescribeNodeResponseBody) Validate() error {
 type DescribeNodeResponseBodyDisks struct {
 	// The disk category. Valid values:
 	//
-	// - cloud_essd: ESSD.
+	// - cloud_essd: ESSD cloud disk.
 	//
 	// example:
 	//
@@ -510,23 +502,23 @@ type DescribeNodeResponseBodyDisks struct {
 	// Default value: false.
 	//
 	//
-	// 	Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the request parameter Encrypted to true for the cloud disk to ensure that the created cloud disk uses the key of the sharer.</notice>
+	// 	Notice: When you create a cloud disk from an encrypted snapshot and use a shared encrypted image, you must specify the Encrypted request parameter as true for the cloud disk. This ensures that the created cloud disk uses the key of the user who receives the shared image.
 	//
-	// > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D or Singapore Zone A.
+	// > System cloud disk encryption during instance creation is not supported in active zones such as Hong Kong (China) Zone D and Singapore Zone A.
 	//
 	// example:
 	//
 	// false
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
-	// The KMS key ID of the system cloud disk.
+	// The KMS key ID for the system cloud disk.
 	//
-	// If Encrypted is specified as true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+	// If the Encrypted Settings parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
 	//
-	// - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used for the snapshot is used by default.
+	// - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used for the snapshot is used by default.
 	//
 	// - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
 	//
-	// - If the cloud disk is created in a region where account-level default encryption for Elastic Block Storage (EBS) is enabled, the specified account-level key is used by default.
+	// - If the cloud disk is created in a region where account-level default encryption for Block Storage is enabled, the specified account-level key is used by default.
 	//
 	// - In other cases, the service key is used by default.
 	//
@@ -534,7 +526,7 @@ type DescribeNodeResponseBodyDisks struct {
 	//
 	// d76693f2-32db-483c-ad4a-d3139f42ced4
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level of the ESSD when it is used as the system cloud disk. Valid values:
+	// When you create an ESSD (standard SSD) cloud disk as the system cloud disk, set the performance level of the cloud disk. Valid values:
 	//
 	// - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
 	//
@@ -637,14 +629,44 @@ func (s *DescribeNodeResponseBodyDisks) Validate() error {
 	return dara.Validate(s)
 }
 
+type DescribeNodeResponseBodyNetworkOptions struct {
+	// Indicates whether jumbo frames are enabled for the node. If the instance type supports jumbo frames, true or false is returned. If the instance type does not support jumbo frames, false is returned. You can call UpdateNodeAttribute to modify the jumbo frame settings of the node. When jumbo frames are enabled, the MTU of the node changes to 8500. When jumbo frames are disabled, the MTU reverts to 1500. Currently, only specific instance types support jumbo frames. You can call ListMachineNetworkInfo to query supported instance types.
+	//
+	// example:
+	//
+	// true
+	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
+}
+
+func (s DescribeNodeResponseBodyNetworkOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeNodeResponseBodyNetworkOptions) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeNodeResponseBodyNetworkOptions) GetEnableJumboFrame() *bool {
+	return s.EnableJumboFrame
+}
+
+func (s *DescribeNodeResponseBodyNetworkOptions) SetEnableJumboFrame(v bool) *DescribeNodeResponseBodyNetworkOptions {
+	s.EnableJumboFrame = &v
+	return s
+}
+
+func (s *DescribeNodeResponseBodyNetworkOptions) Validate() error {
+	return dara.Validate(s)
+}
+
 type DescribeNodeResponseBodyNetworks struct {
-	// The NIC port information.
+	// The network interface port information.
 	//
 	// example:
 	//
 	// Bond0
 	BondName *string `json:"BondName,omitempty" xml:"BondName,omitempty"`
-	// The machine IP address.
+	// The IP address of the machine.
 	//
 	// example:
 	//

@@ -31,6 +31,8 @@ type iDescribeNodeGroupResponseBody interface {
 	GetMachineType() *string
 	SetNetworkInterface(v []*DescribeNodeGroupResponseBodyNetworkInterface) *DescribeNodeGroupResponseBody
 	GetNetworkInterface() []*DescribeNodeGroupResponseBodyNetworkInterface
+	SetNetworkOptions(v *DescribeNodeGroupResponseBodyNetworkOptions) *DescribeNodeGroupResponseBody
+	GetNetworkOptions() *DescribeNodeGroupResponseBodyNetworkOptions
 	SetNodeCount(v string) *DescribeNodeGroupResponseBody
 	GetNodeCount() *string
 	SetNodeGroupDescription(v string) *DescribeNodeGroupResponseBody
@@ -60,19 +62,19 @@ type DescribeNodeGroupResponseBody struct {
 	//
 	// cn-wulanchabu-a
 	Az *string `json:"Az,omitempty" xml:"Az,omitempty"`
-	// The cluster ID.
+	// The ID of the cluster.
 	//
 	// example:
 	//
 	// i111987311754895199538
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The cluster name.
+	// The name of the cluster.
 	//
 	// example:
 	//
 	// aliyun-basic-cluster
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The creation time. The time is in ISO 8601 format.
+	// The creation time. The time follows the ISO 8601 standard.
 	//
 	// example:
 	//
@@ -84,13 +86,13 @@ type DescribeNodeGroupResponseBody struct {
 	//
 	// True
 	FileSystemMountEnabled *bool `json:"FileSystemMountEnabled,omitempty" xml:"FileSystemMountEnabled,omitempty"`
-	// The image ID.
+	// The ID of the image.
 	//
 	// example:
 	//
 	// i190720111752146430748
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
-	// The image name.
+	// The name of the image.
 	//
 	// example:
 	//
@@ -124,31 +126,33 @@ type DescribeNodeGroupResponseBody struct {
 	MachineType *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
 	// The network interface parameters.
 	NetworkInterface []*DescribeNodeGroupResponseBodyNetworkInterface `json:"NetworkInterface,omitempty" xml:"NetworkInterface,omitempty" type:"Repeated"`
+	// The network attribute configurations.
+	NetworkOptions *DescribeNodeGroupResponseBodyNetworkOptions `json:"NetworkOptions,omitempty" xml:"NetworkOptions,omitempty" type:"Struct"`
 	// The number of nodes.
 	//
 	// example:
 	//
 	// 1
 	NodeCount *string `json:"NodeCount,omitempty" xml:"NodeCount,omitempty"`
-	// The node group description.
+	// The description of the node group.
 	//
 	// example:
 	//
 	// lingjun alinux node group
 	NodeGroupDescription *string `json:"NodeGroupDescription,omitempty" xml:"NodeGroupDescription,omitempty"`
-	// The node group ID.
+	// The ID of the node group.
 	//
 	// example:
 	//
 	// i120982301752461697971
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The node group name.
+	// The name of the node group.
 	//
 	// example:
 	//
 	// test-ack
 	NodeGroupName *string `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
-	// The name of the RAM role for the node. You can call the ListRoles operation of the RAM API to query the RAM roles that you have created.
+	// The name of the node RAM role. You can call the ListRoles operation of Resource Access Management (RAM) to query the node RAM roles that you have created.
 	//
 	// example:
 	//
@@ -162,13 +166,13 @@ type DescribeNodeGroupResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The system cloud disk information.
 	SystemDisk *DescribeNodeGroupResponseBodySystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty" type:"Struct"`
-	// The update time. The time is in ISO 8601 format.
+	// The update time. The time follows the ISO 8601 standard.
 	//
 	// example:
 	//
 	// 2025-08-20T11:18:11.164000
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The user-defined script.
+	// The custom user data script.
 	//
 	// example:
 	//
@@ -178,7 +182,7 @@ type DescribeNodeGroupResponseBody struct {
 	//
 	// echo "aaaaaaa" >> /tmp/tttest.sh
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// Specifies whether GPU virtualization splitting is supported.
+	// Specifies whether GPU virtualization and splitting are supported.
 	//
 	// example:
 	//
@@ -236,6 +240,10 @@ func (s *DescribeNodeGroupResponseBody) GetMachineType() *string {
 
 func (s *DescribeNodeGroupResponseBody) GetNetworkInterface() []*DescribeNodeGroupResponseBodyNetworkInterface {
 	return s.NetworkInterface
+}
+
+func (s *DescribeNodeGroupResponseBody) GetNetworkOptions() *DescribeNodeGroupResponseBodyNetworkOptions {
+	return s.NetworkOptions
 }
 
 func (s *DescribeNodeGroupResponseBody) GetNodeCount() *string {
@@ -333,6 +341,11 @@ func (s *DescribeNodeGroupResponseBody) SetNetworkInterface(v []*DescribeNodeGro
 	return s
 }
 
+func (s *DescribeNodeGroupResponseBody) SetNetworkOptions(v *DescribeNodeGroupResponseBodyNetworkOptions) *DescribeNodeGroupResponseBody {
+	s.NetworkOptions = v
+	return s
+}
+
 func (s *DescribeNodeGroupResponseBody) SetNodeCount(v string) *DescribeNodeGroupResponseBody {
 	s.NodeCount = &v
 	return s
@@ -393,6 +406,11 @@ func (s *DescribeNodeGroupResponseBody) Validate() error {
 			}
 		}
 	}
+	if s.NetworkOptions != nil {
+		if err := s.NetworkOptions.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SystemDisk != nil {
 		if err := s.SystemDisk.Validate(); err != nil {
 			return err
@@ -402,19 +420,19 @@ func (s *DescribeNodeGroupResponseBody) Validate() error {
 }
 
 type DescribeNodeGroupResponseBodyNetworkInterface struct {
-	// The communication mode of the elastic network interface (ENI). Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
+	// The communication mode of the network interface. Valid values: Standard: uses the TCP communication mode. HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA communication mode.
 	//
 	// example:
 	//
 	// Standard
 	NetworkInterfaceTrafficMode *string `json:"NetworkInterfaceTrafficMode,omitempty" xml:"NetworkInterfaceTrafficMode,omitempty"`
-	// The type of elastic network interfaces (ENIs). Currently, only Primary is supported, which indicates the primary network interface controller (NIC).
+	// The type of the elastic network interface (ENI). Valid value: Primary: primary ENI.
 	//
 	// example:
 	//
 	// Primary
 	NetworkInterfaceType *string `json:"NetworkInterfaceType,omitempty" xml:"NetworkInterfaceType,omitempty"`
-	// The number of queues for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Make sure that the total QueuePairNumber of all network interfaces does not exceed the maximum value allowed by the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.
+	// The number of queue pairs for the RDMA network interface. If you want to attach multiple RDMA network interfaces to the instance, we recommend that you manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Ensure that the total number of queue pairs for all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit of the instance type.
 	//
 	// example:
 	//
@@ -461,8 +479,38 @@ func (s *DescribeNodeGroupResponseBodyNetworkInterface) Validate() error {
 	return dara.Validate(s)
 }
 
+type DescribeNodeGroupResponseBodyNetworkOptions struct {
+	// Specifies whether jumbo frames are enabled for the current group. If the machine type supports jumbo frames, the value is determined based on whether jumbo frames are enabled for the group. If jumbo frames are not configured for the group, the cluster configuration is returned. If the machine type does not support jumbo frames, false is returned.
+	//
+	// example:
+	//
+	// true
+	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
+}
+
+func (s DescribeNodeGroupResponseBodyNetworkOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeNodeGroupResponseBodyNetworkOptions) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeNodeGroupResponseBodyNetworkOptions) GetEnableJumboFrame() *bool {
+	return s.EnableJumboFrame
+}
+
+func (s *DescribeNodeGroupResponseBodyNetworkOptions) SetEnableJumboFrame(v bool) *DescribeNodeGroupResponseBodyNetworkOptions {
+	s.EnableJumboFrame = &v
+	return s
+}
+
+func (s *DescribeNodeGroupResponseBodyNetworkOptions) Validate() error {
+	return dara.Validate(s)
+}
+
 type DescribeNodeGroupResponseBodySystemDisk struct {
-	// The cloud disk category.
+	// The category of the cloud disk.
 	//
 	// example:
 	//
@@ -470,16 +518,16 @@ type DescribeNodeGroupResponseBodySystemDisk struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// Specifies whether the system cloud disk is encrypted. Valid values:
 	//
-	// - true: The disk is encrypted.
+	// - true: The system cloud disk is encrypted.
 	//
-	// - false: The disk is not encrypted.
+	// - false: The system cloud disk is not encrypted.
 	//
 	// Default value: false.
 	//
 	//
-	// 	Notice: When you use a shared encrypted image to create a cloud disk from an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk to ensure that the created cloud disk is encrypted by using the key of the account that receives the shared image.
+	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter to true for the cloud disk. This ensures that the created cloud disk uses the key of the recipient account.
 	//
-	// > System cloud disk encryption during instance creation is not supported in China (Hong Kong) Zone D and Singapore Zone A.
+	// > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
 	//
 	// example:
 	//
@@ -487,7 +535,7 @@ type DescribeNodeGroupResponseBodySystemDisk struct {
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
 	// The KMS key ID corresponding to the system cloud disk.
 	//
-	// If the Encrypted parameter is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+	// If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
 	//
 	// - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
 	//
@@ -501,11 +549,11 @@ type DescribeNodeGroupResponseBodySystemDisk struct {
 	//
 	// 2d504554-333a-47c8-8d98-de36a23a1a4f
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level of the ESSD used as the system cloud disk. Valid values:
+	// The performance level settings when an ESSD is used as the system cloud disk. Valid values:
 	//
-	// - PL0: A single disk can deliver up to 10,000 random read/write IOPS.
+	// - PL0: A single ESSD can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1: A single disk can deliver up to 50,000 random read/write IOPS.
+	// - PL1: A single ESSD can deliver up to 50,000 random read/write IOPS.
 	//
 	// example:
 	//
@@ -513,7 +561,7 @@ type DescribeNodeGroupResponseBodySystemDisk struct {
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
 	// The size of the system cloud disk. Unit: GiB. Valid values:
 	//
-	// - Basic cloud disk: 20 to 500.
+	// - Ultra disk: 20 to 500.
 	//
 	// - ESSD:
 	//
@@ -529,7 +577,7 @@ type DescribeNodeGroupResponseBodySystemDisk struct {
 	//
 	// - Other cloud disk types: 20 to 2048.
 	//
-	// Default value: the larger value between 20 and the size of the image specified by the ImageId parameter.
+	// Default value: the maximum value between 20 and the size of the image specified by the ImageId parameter.
 	//
 	// example:
 	//

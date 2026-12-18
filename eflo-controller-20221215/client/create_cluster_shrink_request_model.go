@@ -36,19 +36,19 @@ type iCreateClusterShrinkRequest interface {
 }
 
 type CreateClusterShrinkRequest struct {
-	// The cluster description.
+	// The description of the cluster.
 	//
 	// example:
 	//
 	// Standard cluster test
 	ClusterDescription *string `json:"ClusterDescription,omitempty" xml:"ClusterDescription,omitempty"`
-	// The cluster name.
+	// The name of the cluster.
 	//
 	// example:
 	//
 	// Standard_Cluster
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The cluster type.
+	// The type of the cluster.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CreateClusterShrinkRequest struct {
 	//
 	// A1
 	HpnZone *string `json:"HpnZone,omitempty" xml:"HpnZone,omitempty"`
-	// Specifies whether to skip failed nodes. Default value: false.
+	// Specifies whether to skip failed node tasks. Default value: false.
 	//
 	// example:
 	//

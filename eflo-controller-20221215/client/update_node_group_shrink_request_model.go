@@ -17,6 +17,8 @@ type iUpdateNodeGroupShrinkRequest interface {
 	GetKeyPairName() *string
 	SetLoginPassword(v string) *UpdateNodeGroupShrinkRequest
 	GetLoginPassword() *string
+	SetNetworkOptionsShrink(v string) *UpdateNodeGroupShrinkRequest
+	GetNetworkOptionsShrink() *string
 	SetNewNodeGroupName(v string) *UpdateNodeGroupShrinkRequest
 	GetNewNodeGroupName() *string
 	SetNodeGroupId(v string) *UpdateNodeGroupShrinkRequest
@@ -36,7 +38,7 @@ type UpdateNodeGroupShrinkRequest struct {
 	//
 	// True
 	FileSystemMountEnabled *bool `json:"FileSystemMountEnabled,omitempty" xml:"FileSystemMountEnabled,omitempty"`
-	// The ID of the default image for the node group. If you do not specify this parameter, the image remains unchanged.
+	// The default image ID of the node group. If you do not specify this parameter, the image ID remains unchanged.
 	//
 	// example:
 	//
@@ -54,6 +56,8 @@ type UpdateNodeGroupShrinkRequest struct {
 	//
 	// Password
 	LoginPassword *string `json:"LoginPassword,omitempty" xml:"LoginPassword,omitempty"`
+	// The network property settings.
+	NetworkOptionsShrink *string `json:"NetworkOptions,omitempty" xml:"NetworkOptions,omitempty"`
 	// The name of the node group.
 	//
 	// example:
@@ -66,7 +70,7 @@ type UpdateNodeGroupShrinkRequest struct {
 	//
 	// i120021051733814190732
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The name of the RAM role for the node. You can call the ListRoles operation of Resource Access Management (RAM) to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
+	// The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun Intelligent Computing.
 	//
 	// <warning>Submitting an empty string "" clears the RAM role of the node group.</warning>
 	//
@@ -74,7 +78,7 @@ type UpdateNodeGroupShrinkRequest struct {
 	//
 	// xianwen-test-ram-role
 	RamRoleName *string `json:"RamRoleName,omitempty" xml:"RamRoleName,omitempty"`
-	// The configuration of the system cloud disk.
+	// The system cloud disk configuration.
 	SystemDiskShrink *string `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty"`
 	// The custom executable shell script. The script must be Base64-encoded. The maximum size of the raw data is 16 KB.
 	//
@@ -106,6 +110,10 @@ func (s *UpdateNodeGroupShrinkRequest) GetKeyPairName() *string {
 
 func (s *UpdateNodeGroupShrinkRequest) GetLoginPassword() *string {
 	return s.LoginPassword
+}
+
+func (s *UpdateNodeGroupShrinkRequest) GetNetworkOptionsShrink() *string {
+	return s.NetworkOptionsShrink
 }
 
 func (s *UpdateNodeGroupShrinkRequest) GetNewNodeGroupName() *string {
@@ -145,6 +153,11 @@ func (s *UpdateNodeGroupShrinkRequest) SetKeyPairName(v string) *UpdateNodeGroup
 
 func (s *UpdateNodeGroupShrinkRequest) SetLoginPassword(v string) *UpdateNodeGroupShrinkRequest {
 	s.LoginPassword = &v
+	return s
+}
+
+func (s *UpdateNodeGroupShrinkRequest) SetNetworkOptionsShrink(v string) *UpdateNodeGroupShrinkRequest {
+	s.NetworkOptionsShrink = &v
 	return s
 }
 

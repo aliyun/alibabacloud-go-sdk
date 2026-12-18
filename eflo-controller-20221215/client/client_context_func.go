@@ -9,7 +9,7 @@ import (
 
 // Summary:
 //
-// Approves an O&M operation.
+// Approves O&M operations.
 //
 // @param request - ApproveOperationRequest
 //
@@ -1257,7 +1257,7 @@ func (client *Client) DescribeNetTestResultWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// Queries the details of a super node.
+// Queries the details of supernodes.
 //
 // @param request - DescribeNodeRequest
 //
@@ -3779,6 +3779,78 @@ func (client *Client) UntagResourcesWithContext(ctx context.Context, request *Un
 
 // Summary:
 //
+// Modifies the attributes of nodes.
+//
+// @param tmpReq - UpdateNodeAttributeRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateNodeAttributeResponse
+func (client *Client) UpdateNodeAttributeWithContext(ctx context.Context, tmpReq *UpdateNodeAttributeRequest, runtime *dara.RuntimeOptions) (_result *UpdateNodeAttributeResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateNodeAttributeShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.NetworkOptions) {
+		request.NetworkOptionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.NetworkOptions, dara.String("NetworkOptions"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.NodeIds) {
+		request.NodeIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.NodeIds, dara.String("NodeIds"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.IgnoreFailedNodeTasks) {
+		query["IgnoreFailedNodeTasks"] = request.IgnoreFailedNodeTasks
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.KeyPairName) {
+		body["KeyPairName"] = request.KeyPairName
+	}
+
+	if !dara.IsNil(request.LoginPassword) {
+		body["LoginPassword"] = request.LoginPassword
+	}
+
+	if !dara.IsNil(request.NetworkOptionsShrink) {
+		body["NetworkOptions"] = request.NetworkOptionsShrink
+	}
+
+	if !dara.IsNil(request.NodeIdsShrink) {
+		body["NodeIds"] = request.NodeIdsShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateNodeAttribute"),
+		Version:     dara.String("2022-12-15"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateNodeAttributeResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates a node group.
 //
 // Description:
@@ -3799,6 +3871,10 @@ func (client *Client) UpdateNodeGroupWithContext(ctx context.Context, tmpReq *Up
 	}
 	request := &UpdateNodeGroupShrinkRequest{}
 	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.NetworkOptions) {
+		request.NetworkOptionsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.NetworkOptions, dara.String("NetworkOptions"), dara.String("json"))
+	}
+
 	if !dara.IsNil(tmpReq.SystemDisk) {
 		request.SystemDiskShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SystemDisk, dara.String("SystemDisk"), dara.String("json"))
 	}
@@ -3818,6 +3894,10 @@ func (client *Client) UpdateNodeGroupWithContext(ctx context.Context, tmpReq *Up
 
 	if !dara.IsNil(request.LoginPassword) {
 		body["LoginPassword"] = request.LoginPassword
+	}
+
+	if !dara.IsNil(request.NetworkOptionsShrink) {
+		body["NetworkOptions"] = request.NetworkOptionsShrink
 	}
 
 	if !dara.IsNil(request.NewNodeGroupName) {

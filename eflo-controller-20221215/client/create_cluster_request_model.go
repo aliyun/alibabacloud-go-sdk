@@ -36,19 +36,19 @@ type iCreateClusterRequest interface {
 }
 
 type CreateClusterRequest struct {
-	// The cluster description.
+	// The description of the cluster.
 	//
 	// example:
 	//
 	// Standard cluster test
 	ClusterDescription *string `json:"ClusterDescription,omitempty" xml:"ClusterDescription,omitempty"`
-	// The cluster name.
+	// The name of the cluster.
 	//
 	// example:
 	//
 	// Standard_Cluster
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The cluster type.
+	// The type of the cluster.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CreateClusterRequest struct {
 	//
 	// A1
 	HpnZone *string `json:"HpnZone,omitempty" xml:"HpnZone,omitempty"`
-	// Specifies whether to skip failed nodes. Default value: false.
+	// Specifies whether to skip failed node tasks. Default value: false.
 	//
 	// example:
 	//
@@ -884,13 +884,13 @@ func (s *CreateClusterRequestNetworksIpAllocationPolicyNodePolicyBonds) Validate
 }
 
 type CreateClusterRequestNetworksNewVpdInfo struct {
-	// The CEN ID.
+	// The Cloud Enterprise Network (CEN) ID.
 	//
 	// example:
 	//
 	// cen-1gb1eftc5qp2ao75fo
 	CenId *string `json:"CenId,omitempty" xml:"CenId,omitempty"`
-	// The CIDR block of the cloud link.
+	// The cloud link CIDR block.
 	//
 	// example:
 	//
@@ -902,19 +902,19 @@ type CreateClusterRequestNetworksNewVpdInfo struct {
 	//
 	// vcc-cn-c4dtycm5i08
 	CloudLinkId *string `json:"CloudLinkId,omitempty" xml:"CloudLinkId,omitempty"`
-	// The VPC ID.
+	// The virtual private cloud (VPC).
 	//
 	// example:
 	//
 	// vpc-0jl2x45apm6odc2c10h25
 	MonitorVpcId *string `json:"MonitorVpcId,omitempty" xml:"MonitorVpcId,omitempty"`
-	// The vSwitch ID.
+	// The vSwitch.
 	//
 	// example:
 	//
 	// vsw-0jl2w3ffbghkss0x2foff
 	MonitorVswitchId *string `json:"MonitorVswitchId,omitempty" xml:"MonitorVswitchId,omitempty"`
-	// The CIDR block of the cluster.
+	// The cluster CIDR block.
 	//
 	// example:
 	//
@@ -1009,7 +1009,7 @@ func (s *CreateClusterRequestNetworksNewVpdInfo) Validate() error {
 }
 
 type CreateClusterRequestNetworksNewVpdInfoVpdSubnets struct {
-	// The CIDR block of the subnet.
+	// The subnet CIDR block.
 	//
 	// example:
 	//
@@ -1075,7 +1075,7 @@ type CreateClusterRequestNetworksVpdInfo struct {
 	//
 	// vpd-vfuz6ejv
 	VpdId *string `json:"VpdId,omitempty" xml:"VpdId,omitempty"`
-	// The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you specify only VpdId and omit this parameter, the API returns InvalidParameter.
+	// The list of cluster subnet IDs. This parameter is required when you use VpdInfo to reuse an existing VPD. If you provide only VpdId and omit this parameter, the API returns InvalidParameter.
 	VpdSubnets []*string `json:"VpdSubnets,omitempty" xml:"VpdSubnets,omitempty" type:"Repeated"`
 }
 
@@ -1144,6 +1144,8 @@ type CreateClusterRequestNodeGroups struct {
 	MachineType *string `json:"MachineType,omitempty" xml:"MachineType,omitempty"`
 	// The network interface parameters.
 	NetworkInterface []*CreateClusterRequestNodeGroupsNetworkInterface `json:"NetworkInterface,omitempty" xml:"NetworkInterface,omitempty" type:"Repeated"`
+	// The network property settings.
+	NetworkOptions *CreateClusterRequestNodeGroupsNetworkOptions `json:"NetworkOptions,omitempty" xml:"NetworkOptions,omitempty" type:"Struct"`
 	// The description of the node group.
 	//
 	// example:
@@ -1158,7 +1160,7 @@ type CreateClusterRequestNodeGroups struct {
 	NodeGroupName *string `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
 	// The list of nodes.
 	Nodes []*CreateClusterRequestNodeGroupsNodes `json:"Nodes,omitempty" xml:"Nodes,omitempty" type:"Repeated"`
-	// The name of the RAM role for the node. You can call the ListRoles operation of RAM to query the RAM roles that you have created. The trusted entity of the role must be Lingjun AI Computing Service.
+	// The name of the RAM role for the node. You can call the ListRoles API operation of RAM to query the RAM roles that you have created. The trusted entity of the specified role must be Lingjun AI Computing Service.
 	//
 	// Note: You cannot clear an existing role.
 	//
@@ -1174,7 +1176,7 @@ type CreateClusterRequestNodeGroups struct {
 	//
 	// ZWNobyBoZWxsbyBlY3Mh
 	UserData *string `json:"UserData,omitempty" xml:"UserData,omitempty"`
-	// Specifies whether to enable GPU virtualization and splitting.
+	// Specifies whether to enable GPU virtualization splitting.
 	//
 	// example:
 	//
@@ -1222,6 +1224,10 @@ func (s *CreateClusterRequestNodeGroups) GetMachineType() *string {
 
 func (s *CreateClusterRequestNodeGroups) GetNetworkInterface() []*CreateClusterRequestNodeGroupsNetworkInterface {
 	return s.NetworkInterface
+}
+
+func (s *CreateClusterRequestNodeGroups) GetNetworkOptions() *CreateClusterRequestNodeGroupsNetworkOptions {
+	return s.NetworkOptions
 }
 
 func (s *CreateClusterRequestNodeGroups) GetNodeGroupDescription() *string {
@@ -1291,6 +1297,11 @@ func (s *CreateClusterRequestNodeGroups) SetNetworkInterface(v []*CreateClusterR
 	return s
 }
 
+func (s *CreateClusterRequestNodeGroups) SetNetworkOptions(v *CreateClusterRequestNodeGroupsNetworkOptions) *CreateClusterRequestNodeGroups {
+	s.NetworkOptions = v
+	return s
+}
+
 func (s *CreateClusterRequestNodeGroups) SetNodeGroupDescription(v string) *CreateClusterRequestNodeGroups {
 	s.NodeGroupDescription = &v
 	return s
@@ -1348,6 +1359,11 @@ func (s *CreateClusterRequestNodeGroups) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.NetworkOptions != nil {
+		if err := s.NetworkOptions.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.Nodes != nil {
@@ -1478,15 +1494,15 @@ func (s *CreateClusterRequestNodeGroupsHyperNodes) Validate() error {
 }
 
 type CreateClusterRequestNodeGroupsHyperNodesDataDisk struct {
-	// Specifies whether to enable I/O performance burst.
+	// Specifies whether to enable the burst feature (performance burst).
 	//
 	// example:
 	//
 	// true
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The cloud disk type. Valid values:
+	// The category of the cloud disk. Valid values:
 	//
-	// - cloud_essd: ESSD.
+	//  - cloud_essd: ESSD.
 	//
 	// example:
 	//
@@ -1498,19 +1514,19 @@ type CreateClusterRequestNodeGroupsHyperNodesDataDisk struct {
 	//
 	// true
 	DeleteWithNode *bool `json:"DeleteWithNode,omitempty" xml:"DeleteWithNode,omitempty"`
-	// The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:
+	// The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:
 	//
-	// - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.
+	// - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.
 	//
 	// - If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
 	//
-	// - If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
+	// - If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
 	//
-	// - If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+	// - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
 	//
-	// - If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
+	// - If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
 	//
-	// - The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.
+	// - The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.
 	//
 	// example:
 	//
@@ -1518,14 +1534,14 @@ type CreateClusterRequestNodeGroupsHyperNodesDataDisk struct {
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
 	// Specifies whether to encrypt the data cloud disk. Valid values:
 	//
-	// - true: The data cloud disk is encrypted.
+	// - true: Encrypt the data cloud disk.
 	//
-	// - false: The data cloud disk is not encrypted.
+	// - false: Do not encrypt the data cloud disk.
 	//
 	// Default value: false.
 	//
 	//
-	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
 	//
 	// example:
 	//
@@ -1533,9 +1549,9 @@ type CreateClusterRequestNodeGroupsHyperNodesDataDisk struct {
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
 	// The KMS key ID corresponding to the data cloud disk.
 	//
-	// If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+	// If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
 	//
-	// - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+	// - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
 	//
 	// - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
 	//
@@ -1547,15 +1563,15 @@ type CreateClusterRequestNodeGroupsHyperNodesDataDisk struct {
 	//
 	// 57e27f4a-f60f-4e8f-bbae-6c042e9a5ed6
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level settings of the ESSD used as the data cloud disk. Valid values:
+	// When you create an ESSD as the data cloud disk, set the performance level of the cloud disk. Valid values:
 	//
-	// - PL0: The ESSD delivers up to 10,000 random read/write IOPS.
+	// - PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1: The ESSD delivers up to 50,000 random read/write IOPS.
+	// - PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.
 	//
-	// - PL2: The ESSD delivers up to 100,000 random read/write IOPS.
+	// - PL2: The cloud disk can deliver up to 100,000 random read/write IOPS.
 	//
-	// - PL3: The ESSD delivers up to 1,000,000 random read/write IOPS.
+	// - PL3: The cloud disk can deliver up to 1,000,000 random read/write IOPS.
 	//
 	// Default value: PL1.
 	//
@@ -1563,7 +1579,7 @@ type CreateClusterRequestNodeGroupsHyperNodesDataDisk struct {
 	//
 	// PL0
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// The read and write IOPS of the provisioned performance for the ESSD AutoPL cloud disk.
+	// The read/write IOPS of the provisioned performance for a single ESSD AutoPL cloud disk.
 	//
 	// example:
 	//
@@ -1671,19 +1687,23 @@ func (s *CreateClusterRequestNodeGroupsHyperNodesDataDisk) Validate() error {
 }
 
 type CreateClusterRequestNodeGroupsNetworkInterface struct {
-	// The traffic mode of the network interface. Valid values: Standard: uses the TCP traffic mode (default). HighPerformance: enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.
+	// The network interface traffic mode. Valid values:
+	//
+	// - Standard: Uses the TCP traffic mode (default).
+	//
+	// - HighPerformance: Enables the Elastic RDMA Interface (ERI) and uses the RDMA traffic mode.
 	//
 	// example:
 	//
 	// Standard
 	NetworkInterfaceTrafficMode *string `json:"NetworkInterfaceTrafficMode,omitempty" xml:"NetworkInterfaceTrafficMode,omitempty"`
-	// The type of elastic network interfaces (ENIs). Valid values: Primary: primary network interface controller (NIC).
+	// The type of elastic network interface (ENI). Valid values: Primary: primary network interface controller (NIC).
 	//
 	// example:
 	//
 	// Primary
 	NetworkInterfaceType *string `json:"NetworkInterfaceType,omitempty" xml:"NetworkInterfaceType,omitempty"`
-	// The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the number of network interfaces you plan to use. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call the DescribeNodeType operation to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If you do not specify this parameter, the primary network interface uses the maximum number of queue pairs allowed for the instance type, which is 120.
+	// The number of queue pairs for the RDMA network interface at the node level. To attach multiple RDMA network interfaces to an instance, manually specify the QueuePairNumber for each network interface based on the maximum QueuePairNumber supported by the instance type and the planned number of network interfaces. Ensure that the total number of queue pairs across all network interfaces does not exceed the maximum value allowed for the instance type. Call DescribeNodeType to view the upper limit for the instance type. Note: This parameter takes effect only when NetworkInterfaceTrafficMode is set to HighPerformance. If this parameter is not specified, the primary network interface occupies the maximum number of queue pairs allowed for the instance type, which is 120.
 	//
 	// example:
 	//
@@ -1727,6 +1747,36 @@ func (s *CreateClusterRequestNodeGroupsNetworkInterface) SetQueuePairNumber(v in
 }
 
 func (s *CreateClusterRequestNodeGroupsNetworkInterface) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateClusterRequestNodeGroupsNetworkOptions struct {
+	// The group-level jumbo frame settings. When the instance type supports jumbo frames, you can choose to enable or disable them. Nodes are scaled out according to the group-level jumbo frame settings. If not set for the group, the cluster-level jumbo frame configuration is used for scale-out. When the instance type does not support jumbo frames, explicitly passing true or false is rejected and a 400 InvalidParameter error is returned. You can call ListMachineNetworkInfo to check whether the instance type supports jumbo frames.
+	//
+	// example:
+	//
+	// true
+	EnableJumboFrame *bool `json:"EnableJumboFrame,omitempty" xml:"EnableJumboFrame,omitempty"`
+}
+
+func (s CreateClusterRequestNodeGroupsNetworkOptions) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateClusterRequestNodeGroupsNetworkOptions) GoString() string {
+	return s.String()
+}
+
+func (s *CreateClusterRequestNodeGroupsNetworkOptions) GetEnableJumboFrame() *bool {
+	return s.EnableJumboFrame
+}
+
+func (s *CreateClusterRequestNodeGroupsNetworkOptions) SetEnableJumboFrame(v bool) *CreateClusterRequestNodeGroupsNetworkOptions {
+	s.EnableJumboFrame = &v
+	return s
+}
+
+func (s *CreateClusterRequestNodeGroupsNetworkOptions) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -1841,13 +1891,13 @@ func (s *CreateClusterRequestNodeGroupsNodes) Validate() error {
 }
 
 type CreateClusterRequestNodeGroupsNodesDataDisk struct {
-	// Specifies whether to enable I/O performance burst.
+	// Specifies whether to enable the burst feature (performance burst).
 	//
 	// example:
 	//
 	// false
 	BurstingEnabled *bool `json:"BurstingEnabled,omitempty" xml:"BurstingEnabled,omitempty"`
-	// The cloud disk type.
+	// The category of the data cloud disk.
 	//
 	// example:
 	//
@@ -1859,19 +1909,19 @@ type CreateClusterRequestNodeGroupsNodesDataDisk struct {
 	//
 	// true
 	DeleteWithNode *bool `json:"DeleteWithNode,omitempty" xml:"DeleteWithNode,omitempty"`
-	// The device name of the data cloud disk. This parameter is used only in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For non-full image scaling, the Device parameter is set by the system by default. When you use a full image for scaling:
+	// The device name of the data cloud disk. This parameter is only used in full image scenarios. You can use this parameter to set the device name of the data cloud disk to match the source data cloud disk in the full image, and modify the properties of the corresponding data cloud disk. For scale-out without a full image, Device is set by the system by default. When you use a full image for scale-out:
 	//
-	// - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user. The content is consistent with the data cloud disks in the source image.
+	// - Regardless of whether the data cloud disk parameters are explicitly set, the system restores the data cloud disks from the source image for the user, and the content is consistent with the source image data cloud disks.
 	//
 	// - If data cloud disks are explicitly specified but the Device parameter is not set, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
 	//
-	// - If the Device parameter of the explicitly specified data cloud disk does not match the Device parameter of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
+	// - If the Device of the explicitly specified data cloud disk does not match the Device of the source image data cloud disk, additional empty data cloud disks are created. The quantity and properties are specified by the user data cloud disk parameters.
 	//
-	// - If multiple data cloud disks and their Device parameters are explicitly specified, but all Device parameters point to the same device of a single data cloud disk in the source image, only one of the specified data cloud disks matches and overwrites the source image data cloud disk by device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
+	// - If multiple data cloud disks and their Devices are explicitly specified, but all Devices point to the device of a single data cloud disk in the source image, only one of the user-specified data cloud disks matches and overwrites the source image data cloud disk via the device. The other specified data cloud disks are silently discarded, and no additional empty data cloud disks are created.
 	//
-	// - If the Device parameter of the explicitly specified data cloud disk matches the Device parameter of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks by device. If the size of the user-specified data cloud disk is smaller than the size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
+	// - If the Device of the explicitly specified data cloud disk matches the Device of the source image data cloud disk, no additional empty data cloud disks are created. The user-specified data cloud disks correspond one-to-one with the source image data cloud disks via the device. If the Size of the data cloud disk set by the user is less than the Size of the source image data cloud disk, the system returns HTTP status code 417 and the error message: Data disk Size can not be less than the image data disk snapshot size for Device \"/dev/xvdb\".
 	//
-	// - The total number of data cloud disks mounted to the node (specified data cloud disks + data cloud disks restored from the image) cannot exceed 16 for standard cloud disk groups, and cannot exceed 4 when Cloud Parallel File Storage (CPFS) is enabled.
+	// - The number of data cloud disks explicitly mounted to the node plus the number of data cloud disks restored from the image: for common cloud disk groups, the total cannot exceed 16; if CPFS is enabled, the total cannot exceed 4.
 	//
 	// example:
 	//
@@ -1879,14 +1929,14 @@ type CreateClusterRequestNodeGroupsNodesDataDisk struct {
 	Device *string `json:"Device,omitempty" xml:"Device,omitempty"`
 	// Specifies whether to encrypt the data cloud disk. Valid values:
 	//
-	// - true: The data cloud disk is encrypted.
+	// - true: Encrypt the data cloud disk.
 	//
-	// - false: The data cloud disk is not encrypted.
+	// - false: Do not encrypt the data cloud disk.
 	//
 	// Default value: false.
 	//
 	//
-	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
 	//
 	// example:
 	//
@@ -1894,9 +1944,9 @@ type CreateClusterRequestNodeGroupsNodesDataDisk struct {
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
 	// The KMS key ID corresponding to the data cloud disk.
 	//
-	// If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+	// If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
 	//
-	// - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+	// - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
 	//
 	// - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
 	//
@@ -1908,7 +1958,7 @@ type CreateClusterRequestNodeGroupsNodesDataDisk struct {
 	//
 	// 3c0655ca-59c8-4878-ac02-e7fb93656504
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance parameter of the data cloud disk.
+	// The performance metric of the data cloud disk.
 	//
 	// example:
 	//
@@ -2022,9 +2072,9 @@ func (s *CreateClusterRequestNodeGroupsNodesDataDisk) Validate() error {
 }
 
 type CreateClusterRequestNodeGroupsSystemDisk struct {
-	// The cloud disk type. Valid values:
+	// The category of the cloud disk. Valid values:
 	//
-	// - cloud_essd: ESSD.
+	//  - cloud_essd: ESSD.
 	//
 	// example:
 	//
@@ -2032,14 +2082,14 @@ type CreateClusterRequestNodeGroupsSystemDisk struct {
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
 	// Specifies whether to encrypt the system cloud disk. Valid values:
 	//
-	// - true: The system cloud disk is encrypted.
+	// - true: Encrypt the system cloud disk.
 	//
-	// - false: The system cloud disk is not encrypted.
+	// - false: Do not encrypt the system cloud disk.
 	//
 	// Default value: false.
 	//
 	//
-	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared image recipient.</notice>
+	// 	Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must specify the request parameter Encrypted=true for the cloud disk. This ensures that the created cloud disk uses the key of the shared party.
 	//
 	// > System cloud disk encryption during instance creation is not supported in Hong Kong (China) Zone D and Singapore Zone A.
 	//
@@ -2049,9 +2099,9 @@ type CreateClusterRequestNodeGroupsSystemDisk struct {
 	Encrypted *bool `json:"Encrypted,omitempty" xml:"Encrypted,omitempty"`
 	// The KMS key ID corresponding to the system cloud disk.
 	//
-	// If the Encrypted Settings is true but you do not specify KMSKeyId, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
+	// If Encrypted is set to true and KMSKeyId is not specified, the default key is used for encryption, and the KMSKeyId value is returned after the instance is created.
 	//
-	// - If the cloud disk is created from a non-shared encrypted snapshot, the encryption key used by the snapshot is used by default.
+	// - If the cloud disk is created from an unshared encrypted snapshot, the encryption key used by the snapshot is used by default.
 	//
 	// - If the cloud disk is created from a shared encrypted snapshot, the service key is used by default.
 	//
@@ -2063,17 +2113,17 @@ type CreateClusterRequestNodeGroupsSystemDisk struct {
 	//
 	// 3b424bd2-b120-4185-9665-84e9a312d91a
 	KMSKeyId *string `json:"KMSKeyId,omitempty" xml:"KMSKeyId,omitempty"`
-	// The performance level settings of the ESSD used as the system cloud disk. Valid values:
+	// When you create an ESSD as the system cloud disk, set the performance level of the cloud disk. Valid values:
 	//
-	// - PL0: The ESSD delivers up to 10,000 random read/write IOPS.
+	// - PL0: The cloud disk can deliver up to 10,000 random read/write IOPS.
 	//
-	// - PL1: The ESSD delivers up to 50,000 random read/write IOPS.
+	// - PL1: The cloud disk can deliver up to 50,000 random read/write IOPS.
 	//
 	// example:
 	//
 	// PL1
 	PerformanceLevel *string `json:"PerformanceLevel,omitempty" xml:"PerformanceLevel,omitempty"`
-	// The size of the cloud disk. Unit: GB.
+	// The size of the system cloud disk. Unit: GB.
 	//
 	// example:
 	//
