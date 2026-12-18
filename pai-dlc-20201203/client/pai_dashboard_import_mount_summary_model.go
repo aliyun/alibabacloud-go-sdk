@@ -18,7 +18,7 @@ type iPaiDashboardImportMountSummary interface {
 }
 
 type PaiDashboardImportMountSummary struct {
-	// The number of read-only mounts.
+	// The read-only mount count.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type PaiDashboardImportMountSummary struct {
 	//
 	// Published
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The types of mounted datasets.
+	// The mounted storage types.
 	//
 	// example:
 	//

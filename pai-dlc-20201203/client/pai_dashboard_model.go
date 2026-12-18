@@ -31,6 +31,8 @@ type iPaiDashboard interface {
 	GetNasDataSourceId() *string
 	SetNasPath(v string) *PaiDashboard
 	GetNasPath() *string
+	SetNasUri(v string) *PaiDashboard
+	GetNasUri() *string
 	SetPodResources(v *PaiDashboardPodResources) *PaiDashboard
 	GetPodResources() *PaiDashboardPodResources
 	SetPriority(v int32) *PaiDashboard
@@ -96,41 +98,41 @@ type PaiDashboard struct {
 	//
 	// training-dashboard
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// Specifies whether to request to enable public network write access. This does not mean that the public network ingress is ready.
+	// Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.
 	//
 	// example:
 	//
 	// false
 	EnablePublicIngest *bool `json:"EnablePublicIngest,omitempty" xml:"EnablePublicIngest,omitempty"`
-	// The reason for the failure of the instance operation or resource preparation. This parameter is returned only when a failure occurs.
+	// The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.
 	//
 	// example:
 	//
 	// Insufficient quota
 	FailureReason *string `json:"FailureReason,omitempty" xml:"FailureReason,omitempty"`
-	// The server-side import path whitelist. Only the GetPaiDashboard operation returns the whitelist details. An empty array disables path import.
+	// The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.
 	//
 	// example:
 	//
-	// ["experiments/2026"]
+	// ["/mnt/imports/a1b2c3d4e5f6/experiments/2026"]
 	ImportAllowlist []*string `json:"ImportAllowlist,omitempty" xml:"ImportAllowlist,omitempty" type:"Repeated"`
-	// The reason why the import configuration is not completed or has been rolled back.
+	// The reason why the import configuration is incomplete or rolled back.
 	//
 	// example:
 	//
 	// The imported dataset version is not published yet.
 	ImportFailureReason *string `json:"ImportFailureReason,omitempty" xml:"ImportFailureReason,omitempty"`
-	// The summary of import mounts, including the count, dataset type, and publish status.
+	// The import mount summary, including the count, storage type, and publish status.
 	ImportMountSummary *PaiDashboardImportMountSummary `json:"ImportMountSummary,omitempty" xml:"ImportMountSummary,omitempty"`
-	// The read-only mounts and container paths. Only the GetPaiDashboard operation returns the mount details.
+	// The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.
 	ImportMounts []*PaiDashboardImportMount `json:"ImportMounts,omitempty" xml:"ImportMounts,omitempty" type:"Repeated"`
-	// The status of the import configuration. A value of Published indicates that the configuration has been published to the workload.
+	// The import configuration status. A value of Published indicates that the configuration has been published to the workload.
 	//
 	// example:
 	//
 	// Published
 	ImportStatus *string `json:"ImportStatus,omitempty" xml:"ImportStatus,omitempty"`
-	// The ID of the Network Attached Storage (NAS) data source used for persistence within the workspace.
+	// The ID of the NAS data source used for persistence in the workspace.
 	//
 	// example:
 	//
@@ -142,19 +144,25 @@ type PaiDashboard struct {
 	//
 	// /dashboards/training-dashboard
 	NasPath *string `json:"NasPath,omitempty" xml:"NasPath,omitempty"`
+	// The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.
+	//
+	// example:
+	//
+	// nas://0b7974854d.cn-hangzhou/training/
+	NasUri *string `json:"NasUri,omitempty" xml:"NasUri,omitempty"`
 	// The resource configuration for a single pod.
 	//
 	// example:
 	//
 	// {"Cpu":2,"MemoryGiB":4,"Gpu":0}
 	PodResources *PaiDashboardPodResources `json:"PodResources,omitempty" xml:"PodResources,omitempty"`
-	// The priority of the quota queue for the Dashboard. Valid values: 1 to 9. If not specified, the default value is 9.
+	// The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.
 	//
 	// example:
 	//
 	// 9
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The private IP address of the network interface for the current instance in the user VPC. This IP address may change when the pod is rebuilt.
+	// The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.
 	//
 	// example:
 	//
@@ -166,7 +174,7 @@ type PaiDashboard struct {
 	//
 	// eip-bp1example
 	PublicEipId *string `json:"PublicEipId,omitempty" xml:"PublicEipId,omitempty"`
-	// The ID of the configured NAT gateway or public Network Load Balancer (NLB).
+	// The ID of the configured NAT gateway or public NLB.
 	//
 	// example:
 	//
@@ -178,19 +186,19 @@ type PaiDashboard struct {
 	//
 	// NAT
 	PublicGatewayType *string `json:"PublicGatewayType,omitempty" xml:"PublicGatewayType,omitempty"`
-	// The verified public network forwarding endpoint, which can be a NAT public IP address or an NLB domain name. This parameter is used for troubleshooting.
+	// The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.
 	//
 	// example:
 	//
 	// sdk.example.com
 	PublicIngestEndpoint *string `json:"PublicIngestEndpoint,omitempty" xml:"PublicIngestEndpoint,omitempty"`
-	// The effective public network access port, including the result of automatic allocation.
+	// The effective public network access port, including the automatically allocated port.
 	//
 	// example:
 	//
 	// 32097
 	PublicIngestPort *int32 `json:"PublicIngestPort,omitempty" xml:"PublicIngestPort,omitempty"`
-	// The supplementary description of the public network write status, which can be used to troubleshoot the cause of the unready state.
+	// The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.
 	//
 	// example:
 	//
@@ -202,13 +210,13 @@ type PaiDashboard struct {
 	//
 	// Ready
 	PublicIngestStatus *string `json:"PublicIngestStatus,omitempty" xml:"PublicIngestStatus,omitempty"`
-	// The full HTTPS URL for public network access. This parameter is returned only when the public network listener, certificate, source restriction, and routing are all ready.
+	// The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.
 	//
 	// example:
 	//
 	// https://sdk.example.com:32097/
 	PublicIngestUrl *string `json:"PublicIngestUrl,omitempty" xml:"PublicIngestUrl,omitempty"`
-	// The public port requested in the configuration. A value of 0 indicates automatic allocation.
+	// The requested public port in the configuration. A value of 0 indicates automatic allocation.
 	//
 	// example:
 	//
@@ -256,7 +264,7 @@ type PaiDashboard struct {
 	//
 	// vsw-bp1example
 	VSwitchId *string `json:"VSwitchId,omitempty" xml:"VSwitchId,omitempty"`
-	// The private DNS write URL for the Dashboard SDK. This parameter is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
+	// The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.
 	//
 	// example:
 	//
@@ -268,19 +276,19 @@ type PaiDashboard struct {
 	//
 	// vpc-bp1example
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The full HTTPS URL for VPC SDK write operations.
+	// The full HTTPS URL for VPC SDK write access.
 	//
 	// example:
 	//
 	// https://sdk-internal.example.com/
 	VpcIngestUrl *string `json:"VpcIngestUrl,omitempty" xml:"VpcIngestUrl,omitempty"`
-	// The backend port of the Platform for AI (PAI) web proxy, which is not exposed to the training client.
+	// The backend port of the PAI web proxy, which is not exposed to training clients.
 	//
 	// example:
 	//
 	// 8196
 	WebPort *int32 `json:"WebPort,omitempty" xml:"WebPort,omitempty"`
-	// The web URL that requires Platform for AI (PAI) logon and workspace authorization.
+	// The web URL that requires PAI logon and workspace authorization.
 	//
 	// example:
 	//
@@ -344,6 +352,10 @@ func (s *PaiDashboard) GetNasDataSourceId() *string {
 
 func (s *PaiDashboard) GetNasPath() *string {
 	return s.NasPath
+}
+
+func (s *PaiDashboard) GetNasUri() *string {
+	return s.NasUri
 }
 
 func (s *PaiDashboard) GetPodResources() *PaiDashboardPodResources {
@@ -498,6 +510,11 @@ func (s *PaiDashboard) SetNasDataSourceId(v string) *PaiDashboard {
 
 func (s *PaiDashboard) SetNasPath(v string) *PaiDashboard {
 	s.NasPath = &v
+	return s
+}
+
+func (s *PaiDashboard) SetNasUri(v string) *PaiDashboard {
+	s.NasUri = &v
 	return s
 }
 

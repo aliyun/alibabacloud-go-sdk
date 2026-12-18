@@ -19,8 +19,12 @@ type iPaiDashboardImportMount interface {
 	GetId() *string
 	SetMountPath(v string) *PaiDashboardImportMount
 	GetMountPath() *string
+	SetRoleArn(v string) *PaiDashboardImportMount
+	GetRoleArn() *string
 	SetSourceSubPath(v string) *PaiDashboardImportMount
 	GetSourceSubPath() *string
+	SetUri(v string) *PaiDashboardImportMount
+	GetUri() *string
 }
 
 type PaiDashboardImportMount struct {
@@ -30,7 +34,7 @@ type PaiDashboardImportMount struct {
 	//
 	// d-example
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The dataset type.
+	// The storage type.
 	//
 	// example:
 	//
@@ -42,24 +46,36 @@ type PaiDashboardImportMount struct {
 	//
 	// v2
 	DataSourceVersion *string `json:"DataSourceVersion,omitempty" xml:"DataSourceVersion,omitempty"`
-	// The container mount ID.
+	// The container mount identifier.
 	//
 	// example:
 	//
 	// a1b2c3d4e5f6
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The platform-assigned read-only container path.
+	// The read-only container path assigned by the platform.
 	//
 	// example:
 	//
 	// /mnt/imports/a1b2c3d4e5f6
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
+	// The RAM role ARN used for OSS mounting.
+	//
+	// example:
+	//
+	// acs:ram::1234567890123456:role/oss-readonly
+	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
 	// The subdirectory relative to the dataset root directory.
 	//
 	// example:
 	//
 	// experiments/2026
 	SourceSubPath *string `json:"SourceSubPath,omitempty" xml:"SourceSubPath,omitempty"`
+	// The direct mount URI of the read-only import directory.
+	//
+	// example:
+	//
+	// oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/
+	Uri *string `json:"Uri,omitempty" xml:"Uri,omitempty"`
 }
 
 func (s PaiDashboardImportMount) String() string {
@@ -90,8 +106,16 @@ func (s *PaiDashboardImportMount) GetMountPath() *string {
 	return s.MountPath
 }
 
+func (s *PaiDashboardImportMount) GetRoleArn() *string {
+	return s.RoleArn
+}
+
 func (s *PaiDashboardImportMount) GetSourceSubPath() *string {
 	return s.SourceSubPath
+}
+
+func (s *PaiDashboardImportMount) GetUri() *string {
+	return s.Uri
 }
 
 func (s *PaiDashboardImportMount) SetDataSourceId(v string) *PaiDashboardImportMount {
@@ -119,8 +143,18 @@ func (s *PaiDashboardImportMount) SetMountPath(v string) *PaiDashboardImportMoun
 	return s
 }
 
+func (s *PaiDashboardImportMount) SetRoleArn(v string) *PaiDashboardImportMount {
+	s.RoleArn = &v
+	return s
+}
+
 func (s *PaiDashboardImportMount) SetSourceSubPath(v string) *PaiDashboardImportMount {
 	s.SourceSubPath = &v
+	return s
+}
+
+func (s *PaiDashboardImportMount) SetUri(v string) *PaiDashboardImportMount {
+	s.Uri = &v
 	return s
 }
 

@@ -111,13 +111,13 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
-// Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
+// Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.
 //
 // Description:
 //
 // Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
-//	Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+//	Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - CreateJobRequest
 //
@@ -198,6 +198,10 @@ func (client *Client) CreateJobWithOptions(request *CreateJobRequest, headers ma
 		body["Priority"] = request.Priority
 	}
 
+	if !dara.IsNil(request.ProfileSpec) {
+		body["ProfileSpec"] = request.ProfileSpec
+	}
+
 	if !dara.IsNil(request.ResourceId) {
 		body["ResourceId"] = request.ResourceId
 	}
@@ -268,13 +272,13 @@ func (client *Client) CreateJobWithOptions(request *CreateJobRequest, headers ma
 
 // Summary:
 //
-// Creates a job to run in a cluster. You can specify configurations such as the datasource config, code source config, startup commands, and compute resource for each node where the job runs.
+// Creates a job to run in a cluster. You can specify configurations such as data source configurations, code sources, startup commands, and compute resources for each node where the job runs.
 //
 // Description:
 //
 // Make sure that you fully understand the billing methods and [pricing](https://help.aliyun.com/document_detail/171758.html) of PAI-DLC before you call this operation.
 //
-//	Notice: The total length of the parameters for the CreateJob operation (including system-generated parameters) cannot exceed 65,536 bytes.
+//	Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.
 //
 // @param request - CreateJobRequest
 //
@@ -3981,7 +3985,7 @@ func (client *Client) ListRayHistoryServers(request *ListRayHistoryServersReques
 
 // Summary:
 //
-// Queries all signal records of a specified job.
+// Queries all signal records for a specified job.
 //
 // Description:
 //
@@ -4054,7 +4058,7 @@ func (client *Client) ListSignalsWithOptions(JobId *string, request *ListSignals
 
 // Summary:
 //
-// Queries all signal records of a specified job.
+// Queries all signal records for a specified job.
 //
 // Description:
 //

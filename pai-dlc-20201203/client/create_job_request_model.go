@@ -41,6 +41,8 @@ type iCreateJobRequest interface {
 	GetOptions() *string
 	SetPriority(v int32) *CreateJobRequest
 	GetPriority() *int32
+	SetProfileSpec(v *CreateJobRequestProfileSpec) *CreateJobRequest
+	GetProfileSpec() *CreateJobRequestProfileSpec
 	SetResourceId(v string) *CreateJobRequest
 	GetResourceId() *string
 	SetSchedulingStrategy(v string) *CreateJobRequest
@@ -68,15 +70,15 @@ type iCreateJobRequest interface {
 type CreateJobRequest struct {
 	// The visibility of the job. Valid values:
 	//
-	// - PUBLIC: Visible to all users in the workspace.
+	// - PUBLIC: The job is visible to all users in the workspace.
 	//
-	// - PRIVATE: Visible only to you and administrators in the workspace.
+	// - PRIVATE: The job is visible only to you and administrators in the workspace.
 	//
 	// example:
 	//
 	// PRIVATE
 	Accessibility *string `json:"Accessibility,omitempty" xml:"Accessibility,omitempty"`
-	// The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to the local directory of the container.
+	// The code source used by this job. Before the nodes of the job start, DLC automatically downloads the code configured in the code source and mounts it to a local directory in the container.
 	CodeSource *CreateJobRequestCodeSource `json:"CodeSource,omitempty" xml:"CodeSource,omitempty" type:"Struct"`
 	// The access credential configuration.
 	CredentialConfig *CredentialConfig `json:"CredentialConfig,omitempty" xml:"CredentialConfig,omitempty"`
@@ -84,19 +86,19 @@ type CreateJobRequest struct {
 	CustomEnvs []*CreateJobRequestCustomEnvs `json:"CustomEnvs,omitempty" xml:"CustomEnvs,omitempty" type:"Repeated"`
 	// The list of data sources used for job execution.
 	DataSources []*CreateJobRequestDataSources `json:"DataSources,omitempty" xml:"DataSources,omitempty" type:"Repeated"`
-	// This parameter is not supported. Ignore this parameter.
+	// This parameter is not supported and can be ignored.
 	//
 	// example:
 	//
 	// “”
 	DebuggerConfigContent *string `json:"DebuggerConfigContent,omitempty" xml:"DebuggerConfigContent,omitempty"`
-	// The description of the task.
+	// The description of the job.
 	//
 	// example:
 	//
 	// This is a training job
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the job. The naming conventions are as follows:
+	// The name of the job. The name must meet the following requirements:
 	//
 	// - The name can be up to 256 characters in length.
 	//
@@ -110,7 +112,7 @@ type CreateJobRequest struct {
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// Specifies whether to enable dry run mode.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// This parameter is not supported. Ignore this parameter.
+	// This parameter is not supported and can be ignored.
 	ElasticSpec *JobElasticSpec `json:"ElasticSpec,omitempty" xml:"ElasticSpec,omitempty"`
 	// The environment variable configuration.
 	Envs map[string]*string `json:"Envs,omitempty" xml:"Envs,omitempty"`
@@ -152,7 +154,7 @@ type CreateJobRequest struct {
 	//
 	// TFJob
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The additional configuration for this node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default parameter settings of JindoFS.
+	// The additional parameter settings for the node. You can use this parameter to adjust the behavior of mounted data sources. For example, if the node mounts an OSS data source, you can set this parameter to `fs.oss.download.thread.concurrency=4,fs.oss.download.queue.size=16` to overwrite the default JindoFS parameters.
 	//
 	// example:
 	//
@@ -160,19 +162,21 @@ type CreateJobRequest struct {
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
 	// The priority of the job. This parameter is optional. Default value: 1. Valid values: 1 to 9.
 	//
-	// - 1: the lowest priority.
+	// - 1: The lowest priority.
 	//
-	// - 9: the highest priority.
+	// - 9: The highest priority.
 	//
 	// example:
 	//
 	// 8
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
+	// Enables GPU profiling. If an empty object is passed, the default continuous collection configuration is used.
+	ProfileSpec *CreateJobRequestProfileSpec `json:"ProfileSpec,omitempty" xml:"ProfileSpec,omitempty" type:"Struct"`
 	// The ID of the resource group. This parameter is optional.
 	//
 	// - If this parameter is left empty, the job is submitted to the public resource group.
 	//
-	// - If the current workspace is attached to a resource quota, you can specify the corresponding resource quota ID here. For details on how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
+	// - If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see [Manage resource quotas](https://help.aliyun.com/document_detail/2651299.html).
 	//
 	// example:
 	//
@@ -188,21 +192,21 @@ type CreateJobRequest struct {
 	Settings *JobSettings `json:"Settings,omitempty" xml:"Settings,omitempty"`
 	// The success policy for distributed multi-node jobs. Currently, only multi-node TensorFlow jobs are supported. Valid values:
 	//
-	// - ChiefWorker: the entire job is considered successful as long as the chief pod ends successfully.
+	// - ChiefWorker: The job is considered successful when the chief pod finishes successfully.
 	//
-	// - AllWorkers (default): the entire job is considered successful only when all worker pods succeed.
+	// - AllWorkers: The job is considered successful only when all worker pods finish successfully. This is the default value.
 	//
 	// example:
 	//
 	// AllWorkers
 	SuccessPolicy *string `json:"SuccessPolicy,omitempty" xml:"SuccessPolicy,omitempty"`
-	// The ID of the task template.
+	// The ID of the job template.
 	//
 	// example:
 	//
 	// tplabc1234567
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The version of the task template.
+	// The version of the job template.
 	//
 	// example:
 	//
@@ -224,7 +228,7 @@ type CreateJobRequest struct {
 	//
 	// python /root/code/mnist.py
 	UserCommand *string `json:"UserCommand,omitempty" xml:"UserCommand,omitempty"`
-	// The user VPC configuration.
+	// The VPC configuration of the user.
 	UserVpc *CreateJobRequestUserVpc `json:"UserVpc,omitempty" xml:"UserVpc,omitempty" type:"Struct"`
 	// The ID of the workspace. <props="china">For more information about how to obtain the workspace ID, see [ListWorkspaces](https://help.aliyun.com/document_detail/449124.html).
 	//
@@ -304,6 +308,10 @@ func (s *CreateJobRequest) GetOptions() *string {
 
 func (s *CreateJobRequest) GetPriority() *int32 {
 	return s.Priority
+}
+
+func (s *CreateJobRequest) GetProfileSpec() *CreateJobRequestProfileSpec {
+	return s.ProfileSpec
 }
 
 func (s *CreateJobRequest) GetResourceId() *string {
@@ -430,6 +438,11 @@ func (s *CreateJobRequest) SetPriority(v int32) *CreateJobRequest {
 	return s
 }
 
+func (s *CreateJobRequest) SetProfileSpec(v *CreateJobRequestProfileSpec) *CreateJobRequest {
+	s.ProfileSpec = v
+	return s
+}
+
 func (s *CreateJobRequest) SetResourceId(v string) *CreateJobRequest {
 	s.ResourceId = &v
 	return s
@@ -528,6 +541,11 @@ func (s *CreateJobRequest) Validate() error {
 			}
 		}
 	}
+	if s.ProfileSpec != nil {
+		if err := s.ProfileSpec.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Settings != nil {
 		if err := s.Settings.Validate(); err != nil {
 			return err
@@ -560,7 +578,7 @@ type CreateJobRequestCodeSource struct {
 	//
 	// 44da109b5******
 	Commit *string `json:"Commit,omitempty" xml:"Commit,omitempty"`
-	// Specifies whether the MountPath configured in access code source is a shared cloud storage path. If this parameter is set to true, the system enables code clone optimization. In multi-node job scenarios, the clone operation is performed on only one node, and other nodes can directly access access code through the shared cloud storage path.
+	// Specifies whether the MountPath configured in CodeSource is a shared cloud storage path. If the value is true, the backend enables code clone optimization. In multi-node job scenarios, the clone operation is executed on only one node, and other nodes can directly access the code through the shared cloud storage path.
 	IsSharedMountPath *bool `json:"IsSharedMountPath,omitempty" xml:"IsSharedMountPath,omitempty"`
 	// The path to be mounted for this job. This parameter is optional. By default, the mount path configured in the code source is used.
 	//
@@ -640,7 +658,7 @@ type CreateJobRequestCustomEnvs struct {
 	//
 	// keep
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
-	// The visibility of the environment variable. A value of public indicates that the variable is public, and a value of private indicates that the variable is private.
+	// The visibility of the environment variable. Valid values: public and private.
 	//
 	// example:
 	//
@@ -700,31 +718,31 @@ type CreateJobRequestDataSources struct {
 	//
 	// d-cn9dl*******
 	DataSourceId *string `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
-	// The dataset version.
+	// The version of the dataset.
 	//
 	// example:
 	//
 	// v1
 	DataSourceVersion *string `json:"DataSourceVersion,omitempty" xml:"DataSourceVersion,omitempty"`
-	// Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports it and a resource group is configured.
+	// Specifies whether to enable the cache service for this data source. This parameter takes effect only when the cluster supports the cache service and a resource group is configured.
 	EnableCache *bool `json:"EnableCache,omitempty" xml:"EnableCache,omitempty"`
-	// The permissions when the dataset is mounted. Valid values:
+	// The access permissions when the dataset is mounted. Valid values:
 	//
-	// - RO: read-only mount.
+	// - RO: Read-only.
 	//
-	// - RW: read/write mount.
+	// - RW: Read and write.
 	//
 	// example:
 	//
 	// RO
 	MountAccess *string `json:"MountAccess,omitempty" xml:"MountAccess,omitempty"`
-	// The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source is used.
+	// The path to be mounted for this job. This parameter is optional. By default, the mount path in the data source configuration is used.
 	//
 	// example:
 	//
 	// /root/data
 	MountPath *string `json:"MountPath,omitempty" xml:"MountPath,omitempty"`
-	// The custom dataset mount property. Currently, only OSS is supported.
+	// The mount property of the custom dataset. Currently, only OSS is supported.
 	//
 	// example:
 	//
@@ -738,19 +756,19 @@ type CreateJobRequestDataSources struct {
 	//
 	// }
 	Options *string `json:"Options,omitempty" xml:"Options,omitempty"`
-	// The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication is enabled.
+	// The ARN of the data source role. This parameter is required when OSS and CPFS access point authentication are enabled.
 	//
 	// example:
 	//
 	// acs:ram::1872xxxxxxxxx:role/account-pai-prod
 	RoleArn *string `json:"RoleArn,omitempty" xml:"RoleArn,omitempty"`
-	// The role chain, which is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::cloud product resource account UID:role/xxxtodlcrole","assumeRoleFor":"cloud product resource account UID"},{"roleType":"user","roleArn":"acs:ram::cloud product service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::end user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"end user UID"}]
+	// The role chain. The value is a JSON-formatted string. Example: [{"roleType":"service","roleArn":"acs:ram::Cloud service resource account UID:role/xxxtodlcrole","assumeRoleFor":"Cloud service resource account UID"},{"roleType":"user","roleArn":"acs:ram::Cloud service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::End user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"End user UID"}]
 	//
 	// example:
 	//
-	// [{"roleType":"service","roleArn":"acs:ram::cloud product resource account UID:role/xxxtodlcrole","assumeRoleFor":"cloud product resource account UID"},{"roleType":"user","roleArn":"acs:ram::cloud product service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::end user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"end user UID"}]
+	// [{"roleType":"service","roleArn":"acs:ram::Cloud service resource account UID:role/xxxtodlcrole","assumeRoleFor":"Cloud service resource account UID"},{"roleType":"user","roleArn":"acs:ram::Cloud service account UID:role/roletoassumecustomerrole"},{"roleType":"service","roleArn":"acs:ram::End user UID:role/use-bmcpfs-access-ap-role","assumeRoleFor":"End user UID"}]
 	RoleChain *string `json:"RoleChain,omitempty" xml:"RoleChain,omitempty"`
-	// The path of the data source.
+	// The URI of the data source.
 	//
 	// example:
 	//
@@ -860,12 +878,157 @@ func (s *CreateJobRequestDataSources) Validate() error {
 	return dara.Validate(s)
 }
 
+type CreateJobRequestProfileSpec struct {
+	// The list of collection modules. If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide Name. When specifying parameters, you must provide both Key and Value.
+	Modules []*CreateJobRequestProfileSpecModules `json:"Modules,omitempty" xml:"Modules,omitempty" type:"Repeated"`
+	// The capture window for Continuous, in seconds. Valid values: 5 to 300. Default value: 30.
+	//
+	// example:
+	//
+	// 30
+	WindowSeconds *int32 `json:"WindowSeconds,omitempty" xml:"WindowSeconds,omitempty"`
+}
+
+func (s CreateJobRequestProfileSpec) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateJobRequestProfileSpec) GoString() string {
+	return s.String()
+}
+
+func (s *CreateJobRequestProfileSpec) GetModules() []*CreateJobRequestProfileSpecModules {
+	return s.Modules
+}
+
+func (s *CreateJobRequestProfileSpec) GetWindowSeconds() *int32 {
+	return s.WindowSeconds
+}
+
+func (s *CreateJobRequestProfileSpec) SetModules(v []*CreateJobRequestProfileSpecModules) *CreateJobRequestProfileSpec {
+	s.Modules = v
+	return s
+}
+
+func (s *CreateJobRequestProfileSpec) SetWindowSeconds(v int32) *CreateJobRequestProfileSpec {
+	s.WindowSeconds = &v
+	return s
+}
+
+func (s *CreateJobRequestProfileSpec) Validate() error {
+	if s.Modules != nil {
+		for _, item := range s.Modules {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type CreateJobRequestProfileSpecModules struct {
+	// The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+	//
+	// example:
+	//
+	// gpu-kernel
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The list of module parameters. You can configure module parameters for gpu-kernel.
+	Params []*CreateJobRequestProfileSpecModulesParams `json:"Params,omitempty" xml:"Params,omitempty" type:"Repeated"`
+}
+
+func (s CreateJobRequestProfileSpecModules) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateJobRequestProfileSpecModules) GoString() string {
+	return s.String()
+}
+
+func (s *CreateJobRequestProfileSpecModules) GetName() *string {
+	return s.Name
+}
+
+func (s *CreateJobRequestProfileSpecModules) GetParams() []*CreateJobRequestProfileSpecModulesParams {
+	return s.Params
+}
+
+func (s *CreateJobRequestProfileSpecModules) SetName(v string) *CreateJobRequestProfileSpecModules {
+	s.Name = &v
+	return s
+}
+
+func (s *CreateJobRequestProfileSpecModules) SetParams(v []*CreateJobRequestProfileSpecModulesParams) *CreateJobRequestProfileSpecModules {
+	s.Params = v
+	return s
+}
+
+func (s *CreateJobRequestProfileSpecModules) Validate() error {
+	if s.Params != nil {
+		for _, item := range s.Params {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type CreateJobRequestProfileSpecModulesParams struct {
+	// The name of the module parameter. The name must be unique within the same module.
+	//
+	// example:
+	//
+	// backend
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The value of the module parameter that corresponds to the key. The value constraints for the collection configuration are validated by DLC Service.
+	//
+	// example:
+	//
+	// NonCupti
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s CreateJobRequestProfileSpecModulesParams) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateJobRequestProfileSpecModulesParams) GoString() string {
+	return s.String()
+}
+
+func (s *CreateJobRequestProfileSpecModulesParams) GetKey() *string {
+	return s.Key
+}
+
+func (s *CreateJobRequestProfileSpecModulesParams) GetValue() *string {
+	return s.Value
+}
+
+func (s *CreateJobRequestProfileSpecModulesParams) SetKey(v string) *CreateJobRequestProfileSpecModulesParams {
+	s.Key = &v
+	return s
+}
+
+func (s *CreateJobRequestProfileSpecModulesParams) SetValue(v string) *CreateJobRequestProfileSpecModulesParams {
+	s.Value = &v
+	return s
+}
+
+func (s *CreateJobRequestProfileSpecModulesParams) Validate() error {
+	return dara.Validate(s)
+}
+
 type CreateJobRequestUserVpc struct {
 	// The default routing. Valid values:
 	//
-	// - eth0: uses the default network interface controller (NIC) to access external networks through the public gateway.
+	// - eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
 	//
-	// - eth1: uses elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
+	// - eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway. For more information about the configuration method, see [Configure a DSW instance to access the Internet through a dedicated public gateway](https://help.aliyun.com/document_detail/2525343.html).
 	//
 	// example:
 	//
@@ -875,7 +1038,7 @@ type CreateJobRequestUserVpc struct {
 	//
 	// - If the vSwitch ID is empty, this parameter is optional and the system automatically retrieves all CIDR blocks under the VPC.
 	//
-	// - If the vSwitch ID is not empty, this parameter is required. Specify all CIDR blocks under the VPC.
+	// - If the vSwitch ID is not empty, this parameter is required. We recommend that you specify all CIDR blocks under the VPC.
 	ExtendedCIDRs []*string `json:"ExtendedCIDRs,omitempty" xml:"ExtendedCIDRs,omitempty" type:"Repeated"`
 	// The ID of the user security group.
 	//

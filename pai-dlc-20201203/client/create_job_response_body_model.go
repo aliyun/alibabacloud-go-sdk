@@ -16,13 +16,13 @@ type iCreateJobResponseBody interface {
 }
 
 type CreateJobResponseBody struct {
-	// The ID of the job created by this request.
+	// The ID of the job created by this call.
 	//
 	// example:
 	//
 	// dlc7*******
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The ID of the request, which is used for diagnostics and troubleshooting.
+	// The ID of the request, which can be used for troubleshooting and support.
 	//
 	// example:
 	//
