@@ -68,7 +68,7 @@ type AskLumaResult struct {
 	//
 	// example:
 	//
-	// Agent with name \\"xxx\\" not found for account 1186xxx
+	// Agent with name \"xxx\" not found for account 1186xxx
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// Indicates whether an error occurred. A value of false indicates that the query succeeded or a clarification is needed (including empty result sets). A value of true indicates that the execution failed due to a timeout, throttling, or internal error.
 	//

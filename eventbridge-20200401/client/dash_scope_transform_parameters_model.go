@@ -31,6 +31,10 @@ type DashScopeTransformParameters struct {
 	// Q37sQ****
 	ApiKey *string `json:"ApiKey,omitempty" xml:"ApiKey,omitempty"`
 	// The prompts.
+	//
+	// example:
+	//
+	// [{"Role":"user","Form":"CONSTANT","Value":"请总结以下事件内容"}]
 	Messages []*DashScopeTransformParametersMessages `json:"Messages,omitempty" xml:"Messages,omitempty" type:"Repeated"`
 	// The model name.
 	//

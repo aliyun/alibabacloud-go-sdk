@@ -35,6 +35,10 @@ type BaiLianAgentTransformParameters struct {
 	// 0123456789abcdef0123456789abcdef
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
 	// The prompt.
+	//
+	// example:
+	//
+	// {"Form":"CONSTANT","Value":"请提取以下事件的关键词"}
 	Prompt *BaiLianAgentTransformParametersPrompt `json:"Prompt,omitempty" xml:"Prompt,omitempty" type:"Struct"`
 	// The throttling limit in requests per minute.
 	//

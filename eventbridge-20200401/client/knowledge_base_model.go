@@ -293,7 +293,7 @@ type KnowledgeBaseChunkConfiguration struct {
 	//
 	// example:
 	//
-	// \\\\n\\\\n
+	// \\n\\n
 	Separator *string `json:"Separator,omitempty" xml:"Separator,omitempty"`
 	// The chunking strategy. Valid values:
 	//

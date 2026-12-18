@@ -24,7 +24,7 @@ type iListEventStreamingsRequest interface {
 }
 
 type ListEventStreamingsRequest struct {
-	// Specifies the maximum number of entries to return per request. You can use this parameter with NextToken to paginate results. <notice>The maximum number of entries returned per request cannot exceed 100.</notice>
+	// Specifies the maximum number of items to return per request. You can use this parameter together with NextToken to implement pagination. <notice>The maximum number of items returned per request cannot exceed 100.</notice>
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListEventStreamingsRequest struct {
 	//
 	// name
 	NamePrefix *string `json:"NamePrefix,omitempty" xml:"NamePrefix,omitempty"`
-	// The pagination token. If you specify Limit and more results are available, this token is returned.
+	// The token returned when you specify Limit and more results are available.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListEventStreamingsRequest struct {
 	SinkArn *string `json:"SinkArn,omitempty" xml:"SinkArn,omitempty"`
 	// The ARN of the event source.
 	SourceArn *string `json:"SourceArn,omitempty" xml:"SourceArn,omitempty"`
-	// The tags used to filter results.
+	// The tags used for filtering.
 	Tags []*ListEventStreamingsRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

@@ -22,7 +22,7 @@ type iGetEventStreamingResponseBody interface {
 }
 
 type GetEventStreamingResponseBody struct {
-	// The return code. A value of Success indicates success. Any other value indicates an error code. For more information, see Error codes.
+	// The API return code. A value of Success indicates that the call is successful. Other values indicate error codes. For more information, see Error codes.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetEventStreamingResponseBody struct {
 	//
 	// 7892F480-58C9-5067-AB35-8A7BEF****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. A value of true indicates success.
+	// Indicates whether the operation is successful.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type GetEventStreamingResponseBodyData struct {
 	//
 	// rocketmq-sync
 	EventStreamingName *string `json:"EventStreamingName,omitempty" xml:"EventStreamingName,omitempty"`
-	// The event filtering rules. If you do not specify this parameter, all events are matched.
+	// The event filtering rule. If you do not specify this parameter, all events are matched.
 	//
 	// example:
 	//
@@ -165,13 +165,13 @@ type GetEventStreamingResponseBodyData struct {
 	//
 	// }
 	FilterPattern *string `json:"FilterPattern,omitempty" xml:"FilterPattern,omitempty"`
-	// The common JSON configurations for the event provider. This parameter and Source are mutually exclusive.
+	// The common JSON Configurations for the event provider. Specify either this parameter or Source.
 	//
 	// example:
 	//
 	// {"key":"value"}
 	Metadata *string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
@@ -183,13 +183,13 @@ type GetEventStreamingResponseBodyData struct {
 	Sink *GetEventStreamingResponseBodyDataSink `json:"Sink,omitempty" xml:"Sink,omitempty" type:"Struct"`
 	// The event source.
 	Source *GetEventStreamingResponseBodyDataSource `json:"Source,omitempty" xml:"Source,omitempty" type:"Struct"`
-	// The status of the retrieved event stream.
+	// The status of the event stream.
 	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The transform configurations.
+	// The configurations for transforms.
 	Transforms []*GetEventStreamingResponseBodyDataTransforms `json:"Transforms,omitempty" xml:"Transforms,omitempty" type:"Repeated"`
 }
 
@@ -334,7 +334,7 @@ func (s *GetEventStreamingResponseBodyData) Validate() error {
 }
 
 type GetEventStreamingResponseBodyDataDetailedStatus struct {
-	// The delay time.
+	// The latency.
 	//
 	// example:
 	//
@@ -435,7 +435,7 @@ type GetEventStreamingResponseBodyDataRunOptions struct {
 	MaximumTasks *int32 `json:"MaximumTasks,omitempty" xml:"MaximumTasks,omitempty"`
 	// The retry strategy for failed event pushes.
 	RetryStrategy *GetEventStreamingResponseBodyDataRunOptionsRetryStrategy `json:"RetryStrategy,omitempty" xml:"RetryStrategy,omitempty" type:"Struct"`
-	// The throttling value.
+	// The throttling limit.
 	//
 	// example:
 	//
@@ -539,13 +539,13 @@ func (s *GetEventStreamingResponseBodyDataRunOptions) Validate() error {
 }
 
 type GetEventStreamingResponseBodyDataRunOptionsBatchWindow struct {
-	// The maximum number of events that the window can accommodate. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when the condition of any window is met.
+	// The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
 	//
 	// example:
 	//
 	// 100
 	CountBasedWindow *int32 `json:"CountBasedWindow,omitempty" xml:"CountBasedWindow,omitempty"`
-	// The maximum time range in seconds for events that the window can accommodate. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when the condition of any window is met.
+	// The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
 	//
 	// example:
 	//
@@ -656,13 +656,13 @@ type GetEventStreamingResponseBodyDataRunOptionsDeadLetterQueue struct {
 	//
 	// PrivateNetwork
 	Network *string `json:"Network,omitempty" xml:"Network,omitempty"`
-	// The ID of the security group to which the dead-letter queue instance belongs.
+	// The ID of the security group of the instance where the dead-letter queue resides.
 	//
 	// example:
 	//
 	// sg-2vcgdxz7o1n9zapp****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The ID of the vSwitch where the dead-letter queue resides.
+	// The IDs of the vSwitches where the dead-letter queue resides.
 	//
 	// example:
 	//
@@ -800,6 +800,12 @@ type GetEventStreamingResponseBodyDataSink struct {
 	//
 	// {"WorkspaceId":"workspace-demo","KnowledgeBaseId":"kb-demo","RoleName":"eventbridge-role"}
 	SinkAgentCoreKnowledgeBaseParameters *SinkAgentCoreKnowledgeBaseParameters `json:"SinkAgentCoreKnowledgeBaseParameters,omitempty" xml:"SinkAgentCoreKnowledgeBaseParameters,omitempty"`
+	// The destination parameters for delivering event streams to an AgentMQ knowledge base. If you select this destination, you must specify Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.
+	//
+	// example:
+	//
+	// {"Catalog":"my_catalog","Namespace":"my_namespace","KnowledgeBaseName":"my-knowledge-base","KnowledgeBaseId":"kb-0123456789abcdef","RoleName":"EventBridgeInvokeAgentMQRole"}
+	SinkAgentMQKnowledgeBaseParameters *SinkAgentMQKnowledgeBaseParameters `json:"SinkAgentMQKnowledgeBaseParameters,omitempty" xml:"SinkAgentMQKnowledgeBaseParameters,omitempty"`
 	// The agent runtime delivery parameters.
 	SinkAgentRunParameters *SinkAgentRunParameters `json:"SinkAgentRunParameters,omitempty" xml:"SinkAgentRunParameters,omitempty"`
 	// The description.
@@ -808,47 +814,53 @@ type GetEventStreamingResponseBodyDataSink struct {
 	SinkApacheRocketMQCheckpointParameters *GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParameters `json:"SinkApacheRocketMQCheckpointParameters,omitempty" xml:"SinkApacheRocketMQCheckpointParameters,omitempty" type:"Struct"`
 	// The API destination sink parameters.
 	SinkApiDestinationParameters *SinkApiDestinationParameters `json:"SinkApiDestinationParameters,omitempty" xml:"SinkApiDestinationParameters,omitempty"`
-	// The Model Studio sink parameters.
+	// The Model Studio delivery parameters.
 	SinkBaiLianParameters *SinkBaiLianParameters `json:"SinkBaiLianParameters,omitempty" xml:"SinkBaiLianParameters,omitempty"`
-	// The custom Kafka sink connector parameters.
+	// The Kafka sink connector parameters.
 	SinkCustomizedKafkaConnectorParameters *GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorParameters `json:"SinkCustomizedKafkaConnectorParameters,omitempty" xml:"SinkCustomizedKafkaConnectorParameters,omitempty" type:"Struct"`
 	// The custom Kafka sink parameters.
 	SinkCustomizedKafkaParameters *GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaParameters `json:"SinkCustomizedKafkaParameters,omitempty" xml:"SinkCustomizedKafkaParameters,omitempty" type:"Struct"`
 	// The DashVector sink parameters.
 	SinkDashVectorParameters *GetEventStreamingResponseBodyDataSinkSinkDashVectorParameters `json:"SinkDashVectorParameters,omitempty" xml:"SinkDashVectorParameters,omitempty" type:"Struct"`
-	// The DataHub sink parameters.
+	// The DataHub parameters.
 	SinkDataHubParameters *GetEventStreamingResponseBodyDataSinkSinkDataHubParameters `json:"SinkDataHubParameters,omitempty" xml:"SinkDataHubParameters,omitempty" type:"Struct"`
-	// The DataWorks trigger sink parameters.
+	// The DataWorks trigger delivery parameters.
 	SinkDataWorksTriggerParameters *SinkDataWorksTriggerParameters `json:"SinkDataWorksTriggerParameters,omitempty" xml:"SinkDataWorksTriggerParameters,omitempty"`
 	// The event source type.
 	SinkDorisParameters *GetEventStreamingResponseBodyDataSinkSinkDorisParameters `json:"SinkDorisParameters,omitempty" xml:"SinkDorisParameters,omitempty" type:"Struct"`
-	// The Function Compute sink.
+	// The function target.
 	SinkFcParameters *GetEventStreamingResponseBodyDataSinkSinkFcParameters `json:"SinkFcParameters,omitempty" xml:"SinkFcParameters,omitempty" type:"Struct"`
-	// The FnF sink parameters.
+	// The FnF parameters.
 	SinkFnfParameters *GetEventStreamingResponseBodyDataSinkSinkFnfParameters `json:"SinkFnfParameters,omitempty" xml:"SinkFnfParameters,omitempty" type:"Struct"`
 	// The HTTPS sink parameters.
 	SinkHttpsParameters *SinkHttpsParameters `json:"SinkHttpsParameters,omitempty" xml:"SinkHttpsParameters,omitempty"`
-	// The Kafka sink parameters.
+	// The sink parameters for ApsaraMQ for Kafka.
 	SinkKafkaParameters *GetEventStreamingResponseBodyDataSinkSinkKafkaParameters `json:"SinkKafkaParameters,omitempty" xml:"SinkKafkaParameters,omitempty" type:"Struct"`
 	// The knowledge base delivery parameters.
 	SinkKnowledgeBaseParameters *SinkKnowledgeBaseParameters `json:"SinkKnowledgeBaseParameters,omitempty" xml:"SinkKnowledgeBaseParameters,omitempty"`
+	// The destination parameters for delivering event streams to a Lingque knowledge base. Specify these parameters only when the sink type is Lingque knowledge base.
+	//
+	// example:
+	//
+	// {"AgentKey":"xxxxxxxxxxxxxxxx","CategoryId":1234567,"RoleName":"AliyunEventBridgeDefaultRole"}
+	SinkLingqueKnowledgeBaseParameters *SinkLingqueKnowledgeBaseParameters `json:"SinkLingqueKnowledgeBaseParameters,omitempty" xml:"SinkLingqueKnowledgeBaseParameters,omitempty"`
 	// The Simple Message Queue (formerly MNS) event target.
 	SinkMNSParameters *GetEventStreamingResponseBodyDataSinkSinkMNSParameters `json:"SinkMNSParameters,omitempty" xml:"SinkMNSParameters,omitempty" type:"Struct"`
 	// The MQTT delivery parameters.
 	SinkMQTTParameters *SinkMQTTParameters `json:"SinkMQTTParameters,omitempty" xml:"SinkMQTTParameters,omitempty"`
-	// The Object Storage Service (OSS) sink parameters.
+	// The OSS delivery parameters.
 	SinkOSSParameters *SinkOSSParameters `json:"SinkOSSParameters,omitempty" xml:"SinkOSSParameters,omitempty"`
 	// The self-managed RabbitMQ sink parameters.
 	SinkOpenSourceRabbitMQParameters *GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParameters `json:"SinkOpenSourceRabbitMQParameters,omitempty" xml:"SinkOpenSourceRabbitMQParameters,omitempty" type:"Struct"`
-	// The metadata sink parameters for messages in the MSMQ RabbitMQ edition.
+	// The Message Queue for RabbitMQ metadata delivery parameters.
 	SinkRabbitMQMetaParameters *SinkRabbitMQMetaParameters `json:"SinkRabbitMQMetaParameters,omitempty" xml:"SinkRabbitMQMetaParameters,omitempty"`
-	// The message synchronization sink parameters for the MSMQ RabbitMQ edition.
+	// The Message Queue for RabbitMQ message synchronization delivery parameters.
 	SinkRabbitMQMsgSyncParameters *SinkRabbitMQMsgSyncParameters `json:"SinkRabbitMQMsgSyncParameters,omitempty" xml:"SinkRabbitMQMsgSyncParameters,omitempty"`
 	// The ApsaraMQ for RabbitMQ sink parameters.
 	SinkRabbitMQParameters *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParameters `json:"SinkRabbitMQParameters,omitempty" xml:"SinkRabbitMQParameters,omitempty" type:"Struct"`
 	// The Sink RocketMQ Checkpoint parameters.
 	SinkRocketMQCheckpointParameters *GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParameters `json:"SinkRocketMQCheckpointParameters,omitempty" xml:"SinkRocketMQCheckpointParameters,omitempty" type:"Struct"`
-	// The sink parameters for Message Queue for Apache RocketMQ.
+	// The destination parameters for ApsaraMQ for RocketMQ.
 	SinkRocketMQParameters *GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters `json:"SinkRocketMQParameters,omitempty" xml:"SinkRocketMQParameters,omitempty" type:"Struct"`
 	// The Simple Log Service sink parameters.
 	SinkSLSParameters *GetEventStreamingResponseBodyDataSinkSinkSLSParameters `json:"SinkSLSParameters,omitempty" xml:"SinkSLSParameters,omitempty" type:"Struct"`
@@ -864,6 +876,10 @@ func (s GetEventStreamingResponseBodyDataSink) GoString() string {
 
 func (s *GetEventStreamingResponseBodyDataSink) GetSinkAgentCoreKnowledgeBaseParameters() *SinkAgentCoreKnowledgeBaseParameters {
 	return s.SinkAgentCoreKnowledgeBaseParameters
+}
+
+func (s *GetEventStreamingResponseBodyDataSink) GetSinkAgentMQKnowledgeBaseParameters() *SinkAgentMQKnowledgeBaseParameters {
+	return s.SinkAgentMQKnowledgeBaseParameters
 }
 
 func (s *GetEventStreamingResponseBodyDataSink) GetSinkAgentRunParameters() *SinkAgentRunParameters {
@@ -930,6 +946,10 @@ func (s *GetEventStreamingResponseBodyDataSink) GetSinkKnowledgeBaseParameters()
 	return s.SinkKnowledgeBaseParameters
 }
 
+func (s *GetEventStreamingResponseBodyDataSink) GetSinkLingqueKnowledgeBaseParameters() *SinkLingqueKnowledgeBaseParameters {
+	return s.SinkLingqueKnowledgeBaseParameters
+}
+
 func (s *GetEventStreamingResponseBodyDataSink) GetSinkMNSParameters() *GetEventStreamingResponseBodyDataSinkSinkMNSParameters {
 	return s.SinkMNSParameters
 }
@@ -972,6 +992,11 @@ func (s *GetEventStreamingResponseBodyDataSink) GetSinkSLSParameters() *GetEvent
 
 func (s *GetEventStreamingResponseBodyDataSink) SetSinkAgentCoreKnowledgeBaseParameters(v *SinkAgentCoreKnowledgeBaseParameters) *GetEventStreamingResponseBodyDataSink {
 	s.SinkAgentCoreKnowledgeBaseParameters = v
+	return s
+}
+
+func (s *GetEventStreamingResponseBodyDataSink) SetSinkAgentMQKnowledgeBaseParameters(v *SinkAgentMQKnowledgeBaseParameters) *GetEventStreamingResponseBodyDataSink {
+	s.SinkAgentMQKnowledgeBaseParameters = v
 	return s
 }
 
@@ -1055,6 +1080,11 @@ func (s *GetEventStreamingResponseBodyDataSink) SetSinkKnowledgeBaseParameters(v
 	return s
 }
 
+func (s *GetEventStreamingResponseBodyDataSink) SetSinkLingqueKnowledgeBaseParameters(v *SinkLingqueKnowledgeBaseParameters) *GetEventStreamingResponseBodyDataSink {
+	s.SinkLingqueKnowledgeBaseParameters = v
+	return s
+}
+
 func (s *GetEventStreamingResponseBodyDataSink) SetSinkMNSParameters(v *GetEventStreamingResponseBodyDataSinkSinkMNSParameters) *GetEventStreamingResponseBodyDataSink {
 	s.SinkMNSParameters = v
 	return s
@@ -1108,6 +1138,11 @@ func (s *GetEventStreamingResponseBodyDataSink) SetSinkSLSParameters(v *GetEvent
 func (s *GetEventStreamingResponseBodyDataSink) Validate() error {
 	if s.SinkAgentCoreKnowledgeBaseParameters != nil {
 		if err := s.SinkAgentCoreKnowledgeBaseParameters.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SinkAgentMQKnowledgeBaseParameters != nil {
+		if err := s.SinkAgentMQKnowledgeBaseParameters.Validate(); err != nil {
 			return err
 		}
 	}
@@ -1191,6 +1226,11 @@ func (s *GetEventStreamingResponseBodyDataSink) Validate() error {
 			return err
 		}
 	}
+	if s.SinkLingqueKnowledgeBaseParameters != nil {
+		if err := s.SinkLingqueKnowledgeBaseParameters.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SinkMNSParameters != nil {
 		if err := s.SinkMNSParameters.Validate(); err != nil {
 			return err
@@ -1245,13 +1285,13 @@ func (s *GetEventStreamingResponseBodyDataSink) Validate() error {
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters struct {
-	// The Kafka acknowledgment mode for writes. Valid values:
+	// The Kafka write acknowledgment mode. Valid values:
 	//
-	// - acks=0: No response from the server is required. This mode provides high performance but carries a high risk of data loss.
+	// - acks=0: No response from the server is required. This provides high performance but carries a high risk of data loss.
 	//
-	// - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and carries a medium risk of data loss. Data loss may occur if the primary node goes down.
+	// - acks=1: A response is returned after the primary node successfully writes the data. This provides moderate performance and carries a moderate risk of data loss. Data may be lost if the primary node fails.
 	//
-	// - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data loss occurs only if both the primary and secondary nodes go down.
+	// - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes fail.
 	//
 	// example:
 	//
@@ -1269,11 +1309,11 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters struct {
 	//
 	// "CompressionType"
 	CompressionType *string `json:"CompressionType,omitempty" xml:"CompressionType,omitempty"`
-	// The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. Two configuration modes are supported:
+	// The policy for the target topic to which messages are routed. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
 	//
-	// 1. **Static constant mode**: Specify a fixed topic name string (example: "order_created"). All messages are routed to this topic.
+	// 1. **Static constant mode**: Enter a fixed topic name string (for example, "order_created"). All messages are sent to this topic.
 	//
-	// 2. **Dynamic extraction mode**: Specify a standard JSONPath expression (example: "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matched field as the target topic name.
+	// 2. **Dynamic extraction mode**: Enter a standard JSONPath expression (for example, "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matching field as the target topic name.
 	DynamicTopic *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersDynamicTopic `json:"DynamicTopic,omitempty" xml:"DynamicTopic,omitempty" type:"Struct"`
 	// The message headers.
 	Headers *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersHeaders `json:"Headers,omitempty" xml:"Headers,omitempty" type:"Struct"`
@@ -1281,27 +1321,27 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters struct {
 	Key *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersKey `json:"Key,omitempty" xml:"Key,omitempty" type:"Struct"`
 	// The network type.
 	NetworkType *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersNetworkType `json:"NetworkType,omitempty" xml:"NetworkType,omitempty" type:"Struct"`
-	// The SASL authentication mechanism of Kafka.
+	// The SASL authentication mechanism of the Kafka event source.
 	//
 	// example:
 	//
 	// "SaslMechanism"
 	SaslMechanism *string `json:"SaslMechanism,omitempty" xml:"SaslMechanism,omitempty"`
-	// The password for Kafka SASL authentication.
+	// The SASL authentication password of the Kafka event source.
 	//
 	// example:
 	//
 	// yourPassword
 	SaslPassword *string `json:"SaslPassword,omitempty" xml:"SaslPassword,omitempty"`
-	// The username for Kafka SASL authentication.
+	// The SASL authentication username of the Kafka event source.
 	//
 	// example:
 	//
 	// "SaslUser"
 	SaslUser *string `json:"SaslUser,omitempty" xml:"SaslUser,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	SecurityGroupId *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSecurityGroupId `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty" type:"Struct"`
-	// The security protocol type of Kafka. Valid values:
+	// The security protocol type of the Kafka event source. Valid values:
 	//
 	// - SASL_SSL
 	//
@@ -1313,21 +1353,21 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters struct {
 	//
 	// SASL_SSL
 	SecurityProtocol *string `json:"SecurityProtocol,omitempty" xml:"SecurityProtocol,omitempty"`
-	// [Required for encrypted private keys] The Kafka client private key password required when the client private key is encrypted and protected (that is, the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave it empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+	// [Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected with a password (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.
 	//
 	// example:
 	//
 	// yourPassword
 	SslKeyPassword *string `json:"SslKeyPassword,omitempty" xml:"SslKeyPassword,omitempty"`
-	// [Required for mutual authentication] The Kafka client certificate chain required when the Kafka server enables mutual SSL authentication (ssl.client.auth=required). Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificate second, and root CA certificate optional). Note: Ensure that each PEM file content starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\", and Base64-encode the concatenated content.
+	// [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (the client certificate first, followed by the intermediate CA certificate, and the root CA certificate is optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and Base64-encode the concatenated content.
 	//
 	// example:
 	//
 	// "SslKeystoreCertificateChain"
 	SslKeystoreCertificateChain *string `json:"SslKeystoreCertificateChain,omitempty" xml:"SslKeystoreCertificateChain,omitempty"`
-	// [Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service (KMS) resource that stores the private key through KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}
+	// [Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS pattern: specify the EPS resource that stores the private key through KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
 	SslKeystoreKey *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSslKeystoreKey `json:"SslKeystoreKey,omitempty" xml:"SslKeystoreKey,omitempty" type:"Struct"`
-	// [Required for SSL scenarios] The Kafka server trust certificate. Used to authenticate the validity of the SSL certificate of the Kafka broker to prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which usually contains the CA certificate of the Kafka server or the server certificate itself. Example: Perform Base64 encoding on the content of the PEM file of the CA certificate (ensure that it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
+	// [Required for SSL scenarios] The Kafka server trust certificate. Used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure that the beginning and end are \"-----BEGIN CERTIFICATE-----\" and \"-----END CERTIFICATE-----\" respectively). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued it.
 	//
 	// example:
 	//
@@ -1339,7 +1379,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters struct {
 	//
 	// LTC_CACHE_PRD
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The vSwitch IDs of the Kafka source.
+	// The vSwitch IDs of the Kafka event source.
 	VSwitchIds *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersVSwitchIds `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Struct"`
 	// The message body.
 	Value *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersValue `json:"Value,omitempty" xml:"Value,omitempty" type:"Struct"`
@@ -1587,7 +1627,7 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParameters) Validat
 type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersDynamicTopic struct {
 	// The transformation type. Valid values:
 	//
-	// - CONSTANT: Fixed value.
+	// - CONSTANT: The fixed value.
 	//
 	// - JSONPATH: Extracted from the upstream based on the path.
 	//
@@ -1599,7 +1639,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersDynamicTopic 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The value.
 	//
@@ -1659,7 +1699,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersHeaders struc
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The message headers.
 	//
@@ -1719,7 +1759,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersKey struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The message key.
 	//
@@ -1779,7 +1819,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersNetworkType s
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The network type.
 	//
@@ -1839,9 +1879,9 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSecurityGroup
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -1889,13 +1929,13 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSecurityG
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersSslKeystoreKey struct {
-	// [Required] The ARN of the KMS resource that stores the SSL private key, used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". You can view the ARN information of the corresponding key in the KMS console.
+	// [Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
 	//
 	// example:
 	//
 	// "KmsArn"
 	KmsArn *string `json:"KmsArn,omitempty" xml:"KmsArn,omitempty"`
-	// [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+	// [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", set this parameter to \"ssl_keystore_key\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
 	//
 	// example:
 	//
@@ -1944,9 +1984,9 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersVSwitchIds st
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The vSwitch IDs of the Kafka source.
+	// The vSwitch IDs of the Kafka event source.
 	//
 	// example:
 	//
@@ -2004,7 +2044,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersValue struct 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The message body.
 	//
@@ -2064,7 +2104,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheKafkaParametersVpcId struct 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The ID of the VPC.
 	//
@@ -2142,15 +2182,15 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParameters
 	//
 	// PrivateNetwork
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
 	// sg-2ze5bmpw6adn0q******
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The topic of the ApsaraMQ for RocketMQ instance.
+	// The topic of the RocketMQ instance.
 	Topic *GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -2292,7 +2332,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParameters
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The timestamp.
 	//
@@ -2352,7 +2392,7 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParameters
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The consumer group.
 	//
@@ -2412,9 +2452,9 @@ type GetEventStreamingResponseBodyDataSinkSinkApacheRocketMQCheckpointParameters
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the topic in the ApsaraMQ for RabbitMQ instance.
+	// The name of the topic in the RabbitMQ instance.
 	//
 	// example:
 	//
@@ -2468,7 +2508,7 @@ type GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorParameters
 	//
 	// "https://examplebucket.oss-cn-hangzhou.aliyuncs.com/testDoc/Old_Homebrew/2024-06-26%2022%3A34%3A08/opt/homebrew/homebrew/Library/Homebrew/test/support/fixtures/cask/AppWithBinary.zip?OSSAccessKeyId=ri&Expires=1725539627&Signature=rb8q3OpV******"
 	ConnectorPackageUrl *string `json:"ConnectorPackageUrl,omitempty" xml:"ConnectorPackageUrl,omitempty"`
-	// The properties file parsed from the current ZIP package.
+	// Parses the properties file in the current ZIP package.
 	ConnectorParameters *GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorParametersConnectorParameters `json:"ConnectorParameters,omitempty" xml:"ConnectorParameters,omitempty" type:"Struct"`
 	// The instance configuration.
 	//
@@ -2551,7 +2591,7 @@ type GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorParameters
 	//
 	//         }
 	Config map[string]interface{} `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The connector name.
+	// The name of the connector.
 	//
 	// example:
 	//
@@ -2590,7 +2630,7 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaConnectorParame
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkCustomizedKafkaParameters struct {
-	// The instance ID of the Message Queue for Apache Kafka (MSMQ) instance for messages.
+	// The instance ID of the MSMQ for Apache Kafka.
 	//
 	// example:
 	//
@@ -2632,7 +2672,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParameters struct {
 	//
 	// collection1
 	Collection *string `json:"Collection,omitempty" xml:"Collection,omitempty"`
-	// The schema field definitions for the table entries when inserting data into DashVector. The result of the event content transformation must be in JSON format.
+	// The schema field definitions for the table entries when inserting data into DashVector. The result after event content transformation must be in JSON format.
 	DashVectorSchemaParameters []*GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParameters `json:"DashVectorSchemaParameters,omitempty" xml:"DashVectorSchemaParameters,omitempty" type:"Repeated"`
 	// The instance ID.
 	//
@@ -2654,7 +2694,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParameters struct {
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
 	// The partition. Default value: default.
 	Partition *GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPartition `json:"Partition,omitempty" xml:"Partition,omitempty" type:"Struct"`
-	// The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.
+	// The primary key ID used when inserting or deleting records. If this field is not specified, a random primary key ID is used.
 	PrimaryKeyId *GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPrimaryKeyId `json:"PrimaryKeyId,omitempty" xml:"PrimaryKeyId,omitempty" type:"Struct"`
 	// The vector of the record to be inserted into DashVector.
 	Vector *GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersVector `json:"Vector,omitempty" xml:"Vector,omitempty" type:"Struct"`
@@ -2778,11 +2818,11 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkDashVectorParameters) Validate
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParameters struct {
-	// The name of the property.
+	// The property name.
 	Name *GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParametersName `json:"Name,omitempty" xml:"Name,omitempty" type:"Struct"`
-	// The type of the DashVector property.
+	// The DashVector property type.
 	Type *GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParametersType `json:"Type,omitempty" xml:"Type,omitempty" type:"Struct"`
-	// The value of the property.
+	// The property value.
 	Value *GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSchemaParametersValue `json:"Value,omitempty" xml:"Value,omitempty" type:"Struct"`
 }
 
@@ -2851,9 +2891,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSche
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the property.
+	// The property name.
 	//
 	// example:
 	//
@@ -2911,9 +2951,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSche
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The type of the DashVector property.
+	// The DashVector property type.
 	//
 	// example:
 	//
@@ -2973,7 +3013,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersDashVectorSche
 	//
 	// ${content}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The value of the property.
+	// The property value.
 	//
 	// example:
 	//
@@ -3033,9 +3073,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPartition stru
 	//
 	// ${partition}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// - If Form is set to CONSTANT: the constant value.
+	// - If Form is CONSTANT: the constant value.
 	//
-	// - If Form is set to JSONPATH: the content extracted by using JSONPath.
+	// - If Form is JSONPATH: the content extracted by JSONPath.
 	//
 	// Note: The Value field cannot exceed 10,240 characters.
 	//
@@ -3097,9 +3137,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersPrimaryKeyId s
 	//
 	// ${ID}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// - If Form is set to JSONPATH: the content extracted by using JSONPath.
+	// - If Form is JSONPATH: the content extracted by JSONPath.
 	//
-	// - If Form is set to TEMPLATE: the template variable.
+	// - If Form is TEMPLATE: the template variable.
 	//
 	// Note: The Value field cannot exceed 10,240 characters.
 	//
@@ -3161,7 +3201,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersVector struct 
 	//
 	// ${vector}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The content extracted by using JSONPath.
+	// The content extracted by JSONPath.
 	//
 	// Note: The Value field cannot exceed 10,240 characters.
 	//
@@ -3211,7 +3251,7 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkDashVectorParametersVector) Va
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkDataHubParameters struct {
-	// The content template of the record for the BLOB type.
+	// The template of the record content. This parameter takes effect when the topic type is BLOB.
 	Body *GetEventStreamingResponseBodyDataSinkSinkDataHubParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
 	// The name of the DataHub project.
 	Project *GetEventStreamingResponseBodyDataSinkSinkDataHubParametersProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
@@ -3219,7 +3259,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDataHubParameters struct {
 	RoleName *GetEventStreamingResponseBodyDataSinkSinkDataHubParametersRoleName `json:"RoleName,omitempty" xml:"RoleName,omitempty" type:"Struct"`
 	// The name of the DataHub topic.
 	Topic *GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
-	// The content schema of the topic for the TUPLE type.
+	// The schema of the topic content. This parameter takes effect when the topic type is TUPLE.
 	TopicSchema *GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicSchema `json:"TopicSchema,omitempty" xml:"TopicSchema,omitempty" type:"Struct"`
 	// The topic type. Valid values:
 	//
@@ -3336,9 +3376,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDataHubParametersBody struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The content template of the record for the BLOB type.
+	// The template of the record content. This parameter takes effect when the topic type is BLOB.
 	//
 	// example:
 	//
@@ -3400,7 +3440,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDataHubParametersProject struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The name of the DataHub project.
 	//
@@ -3460,7 +3500,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDataHubParametersRoleName struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The name of the task role.
 	//
@@ -3520,7 +3560,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopic struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The name of the DataHub topic.
 	//
@@ -3582,7 +3622,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicSchema struc
 	//
 	// {"k1":"${k1}","k2":"${k2}"}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The content schema of the topic for the TUPLE type.
+	// The schema of the topic content. This parameter takes effect when the topic type is TUPLE.
 	//
 	// example:
 	//
@@ -3640,7 +3680,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicType struct 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The topic type. Valid values:
 	//
@@ -3694,7 +3734,7 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkDataHubParametersTopicType) Va
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkDorisParameters struct {
-	// The BE public HTTP endpoint.
+	// The BE public HTTP protocol endpoint.
 	BeHttpEndpoint *GetEventStreamingResponseBodyDataSinkSinkDorisParametersBeHttpEndpoint `json:"BeHttpEndpoint,omitempty" xml:"BeHttpEndpoint,omitempty" type:"Struct"`
 	// The message content.
 	Body *GetEventStreamingResponseBodyDataSinkSinkDorisParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
@@ -3702,7 +3742,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParameters struct {
 	Database *GetEventStreamingResponseBodyDataSinkSinkDorisParametersDatabase `json:"Database,omitempty" xml:"Database,omitempty" type:"Struct"`
 	// The FE HTTP protocol endpoint.
 	FeHttpEndpoint *GetEventStreamingResponseBodyDataSinkSinkDorisParametersFeHttpEndpoint `json:"FeHttpEndpoint,omitempty" xml:"FeHttpEndpoint,omitempty" type:"Struct"`
-	// The network.
+	// The network type.
 	NetworkType *GetEventStreamingResponseBodyDataSinkSinkDorisParametersNetworkType `json:"NetworkType,omitempty" xml:"NetworkType,omitempty" type:"Struct"`
 	// The password.
 	Password *GetEventStreamingResponseBodyDataSinkSinkDorisParametersPassword `json:"Password,omitempty" xml:"Password,omitempty" type:"Struct"`
@@ -3714,7 +3754,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParameters struct {
 	Table *GetEventStreamingResponseBodyDataSinkSinkDorisParametersTable `json:"Table,omitempty" xml:"Table,omitempty" type:"Struct"`
 	// The username.
 	UserName *GetEventStreamingResponseBodyDataSinkSinkDorisParametersUserName `json:"UserName,omitempty" xml:"UserName,omitempty" type:"Struct"`
-	// The vSwitches.
+	// The vSwitch IDs.
 	VSwitchIds *GetEventStreamingResponseBodyDataSinkSinkDorisParametersVSwitchIds `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Struct"`
 	// The ID of the VPC.
 	VpcId *GetEventStreamingResponseBodyDataSinkSinkDorisParametersVpcId `json:"VpcId,omitempty" xml:"VpcId,omitempty" type:"Struct"`
@@ -3911,9 +3951,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersBeHttpEndpoint stru
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The BE public HTTP endpoint.
+	// The BE public HTTP protocol endpoint.
 	//
 	// example:
 	//
@@ -3971,7 +4011,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersBody struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The message content.
 	//
@@ -4035,7 +4075,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersDatabase struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The database.
 	//
@@ -4095,7 +4135,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersFeHttpEndpoint stru
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The FE HTTP protocol endpoint.
 	//
@@ -4155,9 +4195,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersNetworkType struct 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The network.
+	// The network type.
 	//
 	// example:
 	//
@@ -4215,7 +4255,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersPassword struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The password.
 	//
@@ -4275,7 +4315,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersQueryEndpoint struc
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The MySQL protocol endpoint.
 	//
@@ -4335,7 +4375,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersSecurityGroupId str
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The security group.
 	//
@@ -4395,7 +4435,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersTable struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The destination table.
 	//
@@ -4455,7 +4495,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersUserName struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The username.
 	//
@@ -4515,9 +4555,9 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersVSwitchIds struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The vSwitches.
+	// The vSwitch IDs.
 	//
 	// example:
 	//
@@ -4575,7 +4615,7 @@ type GetEventStreamingResponseBodyDataSinkSinkDorisParametersVpcId struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The ID of the VPC.
 	//
@@ -4625,11 +4665,11 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkDorisParametersVpcId) Validate
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkFcParameters struct {
-	// The body sent to the function.
+	// The body content sent to the function.
 	Body *GetEventStreamingResponseBodyDataSinkSinkFcParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The concurrency for event delivery. The minimum value is 1.
+	// The delivery concurrency. Minimum value: 1.
 	Concurrency *GetEventStreamingResponseBodyDataSinkSinkFcParametersConcurrency `json:"Concurrency,omitempty" xml:"Concurrency,omitempty" type:"Struct"`
-	// The transformation rule for the event content format.
+	// The format transformation rule for the event content.
 	DataFormat *GetEventStreamingResponseBodyDataSinkSinkFcParametersDataFormat `json:"DataFormat,omitempty" xml:"DataFormat,omitempty" type:"Struct"`
 	// The name of the function.
 	FunctionName *GetEventStreamingResponseBodyDataSinkSinkFcParametersFunctionName `json:"FunctionName,omitempty" xml:"FunctionName,omitempty" type:"Struct"`
@@ -4758,13 +4798,13 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkFcParameters) Validate() error
 type GetEventStreamingResponseBodyDataSinkSinkFcParametersBody struct {
 	// The transformation format. Valid values:
 	//
-	// - ORIGINAL: Complete event.
+	// - ORIGINAL: The complete event.
 	//
-	// - JSONPATH: Partial event.
+	// - JSONPATH: The partial event.
 	//
-	// - CONSTANT: Constant.
+	// - CONSTANT: The constant.
 	//
-	// - TEMPLATE: Template.
+	// - TEMPLATE: The template.
 	//
 	// For more information, see [https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation).
 	//
@@ -4842,7 +4882,7 @@ type GetEventStreamingResponseBodyDataSinkSinkFcParametersConcurrency struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The concurrency for event delivery. The minimum value is 1.
+	// The delivery concurrency. Minimum value: 1.
 	//
 	// example:
 	//
@@ -4892,13 +4932,13 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkFcParametersConcurrency) Valid
 type GetEventStreamingResponseBodyDataSinkSinkFcParametersDataFormat struct {
 	// The transformation format. Valid values:
 	//
-	// - ORIGINAL: Complete event.
+	// - ORIGINAL: The complete event.
 	//
-	// - JSONPATH: Partial event.
+	// - JSONPATH: The partial event.
 	//
-	// - CONSTANT: Constant.
+	// - CONSTANT: The constant.
 	//
-	// - TEMPLATE: Template.
+	// - TEMPLATE: The template.
 	//
 	// example:
 	//
@@ -5293,7 +5333,7 @@ type GetEventStreamingResponseBodyDataSinkSinkFnfParametersExecutionName struct 
 	//
 	// - TEMPLATE: template.
 	//
-	// For more information, see [https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation).
+	// For more information, see [Event transformation](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-transformation).
 	//
 	// example:
 	//
@@ -5303,7 +5343,7 @@ type GetEventStreamingResponseBodyDataSinkSinkFnfParametersExecutionName struct 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The name of the execution.
 	//
@@ -5363,7 +5403,7 @@ type GetEventStreamingResponseBodyDataSinkSinkFnfParametersFlowName struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The name of the flow.
 	//
@@ -5423,7 +5463,7 @@ type GetEventStreamingResponseBodyDataSinkSinkFnfParametersInput struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The input of the execution.
 	//
@@ -5483,7 +5523,7 @@ type GetEventStreamingResponseBodyDataSinkSinkFnfParametersRoleName struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The role configuration.
 	//
@@ -5533,13 +5573,13 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkFnfParametersRoleName) Validat
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkKafkaParameters struct {
-	// The Kafka write acknowledgment mode. Valid values:
+	// The acknowledgment mode for writing to Kafka. Valid values:
 	//
 	// - acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.
 	//
-	// - acks=1: A response is returned after the primary node writes the data. Performance is medium, and the risk of data loss is medium. Data may be lost if the primary node goes down.
+	// - acks=1: A response is returned after the leader node writes the data successfully. Performance is medium, and the risk of data loss is medium. Data may be lost if the leader node goes down.
 	//
-	// - acks=all: A response is returned after the primary node writes the data and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.
+	// - acks=all: A response is returned only after the leader node writes the data successfully and the follower nodes synchronize the data. Performance is low, but data security is high. Data is lost only if both the leader and follower nodes go down.
 	Acks *GetEventStreamingResponseBodyDataSinkSinkKafkaParametersAcks `json:"Acks,omitempty" xml:"Acks,omitempty" type:"Struct"`
 	// The compression type.
 	//
@@ -5547,11 +5587,11 @@ type GetEventStreamingResponseBodyDataSinkSinkKafkaParameters struct {
 	//
 	// "CompressionType"
 	CompressionType *string `json:"CompressionType,omitempty" xml:"CompressionType,omitempty"`
-	// The target topic policy for message routing. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. Two configuration modes are supported:
+	// The policy for the target topic to which messages are routed. If both the Topic and DynamicTopic parameters are specified, the value of the DynamicTopic parameter takes precedence. The following two configuration modes are supported:
 	//
-	// 1. **Static constant mode**: Specify a fixed topic name string (example: "order_created"). All messages are routed to this topic.
+	// 1. **Static constant mode**: Enter a fixed topic name string (for example, "order_created"). All messages are sent to this topic.
 	//
-	// 2. **Dynamic extraction mode**: Specify a standard JSONPath expression (example: "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matched field as the target topic name.
+	// 2. **Dynamic extraction mode**: Enter a standard JSONPath expression (for example, "$.user.id" or "$.metadata.category"). The system parses the upstream message body and extracts the value of the matching field as the target topic name.
 	DynamicTopic *GetEventStreamingResponseBodyDataSinkSinkKafkaParametersDynamicTopic `json:"DynamicTopic,omitempty" xml:"DynamicTopic,omitempty" type:"Struct"`
 	// The additional metadata of the Kafka message.
 	Headers *GetEventStreamingResponseBodyDataSinkSinkKafkaParametersHeaders `json:"Headers,omitempty" xml:"Headers,omitempty" type:"Struct"`
@@ -5697,13 +5737,13 @@ type GetEventStreamingResponseBodyDataSinkSinkKafkaParametersAcks struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The Kafka write acknowledgment mode. Valid values:
+	// The acknowledgment mode for writing to Kafka. Valid values:
 	//
 	// - acks=0: No response from the server is required. Performance is high, but the risk of data loss is high.
 	//
-	// - acks=1: A response is returned after the primary node writes the data. Performance is medium, and the risk of data loss is medium. Data may be lost if the primary node goes down.
+	// - acks=1: A response is returned after the leader node writes the data successfully. Performance is medium, and the risk of data loss is medium. Data may be lost if the leader node goes down.
 	//
-	// - acks=all: A response is returned after the primary node writes the data and the secondary nodes synchronize the data. Performance is low, but data is secure. Data is lost only when both the primary and secondary nodes go down.
+	// - acks=all: A response is returned only after the leader node writes the data successfully and the follower nodes synchronize the data. Performance is low, but data security is high. Data is lost only if both the leader and follower nodes go down.
 	//
 	// example:
 	//
@@ -5753,7 +5793,7 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkKafkaParametersAcks) Validate(
 type GetEventStreamingResponseBodyDataSinkSinkKafkaParametersDynamicTopic struct {
 	// The transformation type. Valid values:
 	//
-	// - CONSTANT: Fixed value.
+	// - CONSTANT: The fixed value.
 	//
 	// - JSONPATH: Extracted from the upstream based on the path.
 	//
@@ -5765,7 +5805,7 @@ type GetEventStreamingResponseBodyDataSinkSinkKafkaParametersDynamicTopic struct
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The value.
 	//
@@ -5817,13 +5857,13 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkKafkaParametersDynamicTopic) V
 type GetEventStreamingResponseBodyDataSinkSinkKafkaParametersHeaders struct {
 	// The transformation format. Valid values:
 	//
-	// - ORIGINAL: Complete event.
+	// - ORIGINAL: The complete event.
 	//
-	// - JSONPATH: Partial event.
+	// - JSONPATH: The partial event.
 	//
-	// - CONSTANT: Constant.
+	// - CONSTANT: The constant.
 	//
-	// - TEMPLATE: Template.
+	// - TEMPLATE: The template.
 	//
 	// example:
 	//
@@ -6392,7 +6432,7 @@ type GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParameters struc
 	//
 	// 192.168.1.1:9876
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The name of the exchange in RabbitMQ.
+	// The exchange name in RabbitMQ.
 	//
 	// example:
 	//
@@ -6414,15 +6454,15 @@ type GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParameters struc
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The additional properties of the message.
 	Properties *GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Struct"`
-	// The name of the queue in RabbitMQ. This parameter takes effect only when TargetType is set to Queue.
+	// The queue name in RabbitMQ. This parameter takes effect only when TargetType is set to Queue.
 	//
 	// example:
 	//
 	// my-queue
 	QueueName *string `json:"QueueName,omitempty" xml:"QueueName,omitempty"`
-	// The routing key of the message.
+	// The message routing key.
 	RoutingKey *GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersRoutingKey `json:"RoutingKey,omitempty" xml:"RoutingKey,omitempty" type:"Struct"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -6440,19 +6480,19 @@ type GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParameters struc
 	//
 	// admin
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-uf6of9452b2pba82c ****
 	VSwitchIds *string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty"`
-	// The name of the RabbitMQ virtual host.
+	// The RabbitMQ virtual host name.
 	//
 	// example:
 	//
 	// vhost1
 	VirtualHostName *string `json:"VirtualHostName,omitempty" xml:"VirtualHostName,omitempty"`
-	// The ID of the virtual private cloud (VPC).
+	// The VPC ID.
 	//
 	// example:
 	//
@@ -6707,9 +6747,9 @@ type GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersMessag
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The value of the message ID.
+	// The message ID value.
 	//
 	// example:
 	//
@@ -6769,7 +6809,7 @@ type GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersProper
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The content of the properties.
+	// The property content.
 	//
 	// example:
 	//
@@ -6829,7 +6869,7 @@ type GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersRoutin
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The value of the routing key.
+	// The routing key value.
 	//
 	// example:
 	//
@@ -6879,17 +6919,23 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkOpenSourceRabbitMQParametersRo
 type GetEventStreamingResponseBodyDataSinkSinkRabbitMQParameters struct {
 	// The message content.
 	Body *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
+	// The Exchange mode.
+	//
+	// This parameter is required only when the TargetType parameter is set to Exchange.
 	Exchange *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersExchange `json:"Exchange,omitempty" xml:"Exchange,omitempty" type:"Struct"`
 	// The target service type is ApsaraMQ for RabbitMQ.
 	InstanceId *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersInstanceId `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Struct"`
 	// The message ID.
 	MessageId *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersMessageId `json:"MessageId,omitempty" xml:"MessageId,omitempty" type:"Struct"`
-	// The filter properties.
+	// The filtering properties.
 	Properties *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Struct"`
-	// The queue mode. This parameter is required only when the TargetType parameter is set to Queue.
+	// The Queue mode.
+	//
+	// This parameter is required only when the TargetType parameter is set to Queue.
 	QueueName *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersQueueName `json:"QueueName,omitempty" xml:"QueueName,omitempty" type:"Struct"`
-	// The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.
+	// The routing rule for the message.
+	//
+	// This parameter is required only when the TargetType parameter is set to Exchange.
 	RoutingKey *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersRoutingKey `json:"RoutingKey,omitempty" xml:"RoutingKey,omitempty" type:"Struct"`
 	// The target type.
 	TargetType *GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersTargetType `json:"TargetType,omitempty" xml:"TargetType,omitempty" type:"Struct"`
@@ -7172,7 +7218,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersInstanceId struc
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The instance ID of ApsaraMQ for RabbitMQ.
+	// The instance ID of the ApsaraMQ for RabbitMQ instance.
 	//
 	// example:
 	//
@@ -7420,7 +7466,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersRoutingKey struc
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The routing rule of the message.
+	// The routing rule for the message.
 	//
 	// example:
 	//
@@ -7542,7 +7588,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRabbitMQParametersVirtualHostName 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The name of the vhost in the ApsaraMQ for RabbitMQ instance.
 	//
@@ -7604,15 +7650,15 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParameters struc
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.
+	// - Cloud_4: Alibaba Cloud RocketMQ 4.0 instance.
 	//
-	// - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
+	// - Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.
 	//
 	// example:
 	//
 	// Cloud_4
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The topic of the MSMQ message queue for RocketMQ instance.
+	// The topic of the Message Queue for Apache RocketMQ instance.
 	Topic *GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
 }
 
@@ -7699,7 +7745,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParametersConsum
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The timestamp.
 	//
@@ -7759,7 +7805,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParametersGroup 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The consumer group.
 	//
@@ -7819,9 +7865,9 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParametersTopic 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the topic in the MSMQ message queue for RocketMQ instance.
+	// The name of the topic in the Message Queue for Apache RocketMQ instance.
 	//
 	// example:
 	//
@@ -7871,11 +7917,11 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkRocketMQCheckpointParametersTo
 type GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters struct {
 	// The message content.
 	Body *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The message delivery order type. This parameter is optional. Default value: Concurrently.
+	// The delivery order type of the message. This parameter is optional. Default value: Concurrently.
 	DeliveryOrderType *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersDeliveryOrderType `json:"DeliveryOrderType,omitempty" xml:"DeliveryOrderType,omitempty" type:"Struct"`
 	// The endpoint of the instance.
 	InstanceEndpoint *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceEndpoint `json:"InstanceEndpoint,omitempty" xml:"InstanceEndpoint,omitempty" type:"Struct"`
-	// The target service type is Message Queue for Apache RocketMQ.
+	// The destination service type is ApsaraMQ for RocketMQ.
 	InstanceId *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceId `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Struct"`
 	// The password of the instance.
 	InstancePassword *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstancePassword `json:"InstancePassword,omitempty" xml:"InstancePassword,omitempty" type:"Struct"`
@@ -7889,7 +7935,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters struct {
 	InstanceType *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceType `json:"InstanceType,omitempty" xml:"InstanceType,omitempty" type:"Struct"`
 	// The username of the instance.
 	InstanceUsername *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceUsername `json:"InstanceUsername,omitempty" xml:"InstanceUsername,omitempty" type:"Struct"`
-	// The filter properties.
+	// The filtering properties.
 	Keys *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersKeys `json:"Keys,omitempty" xml:"Keys,omitempty" type:"Struct"`
 	// The network type. Valid values:
 	//
@@ -7897,9 +7943,9 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters struct {
 	//
 	// - PrivateNetwork
 	Network *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersNetwork `json:"Network,omitempty" xml:"Network,omitempty" type:"Struct"`
-	// The filter properties.
+	// The filtering properties.
 	Properties *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Struct"`
-	// The security group ID.
+	// The ID of the security group.
 	SecurityGroupId *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersSecurityGroupId `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty" type:"Struct"`
 	// The sharding key of the message.
 	//
@@ -7909,11 +7955,11 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParameters struct {
 	//
 	// > - If Source is set to RocketMQ, ShardingKey can be left empty. In this case, the sharding key of the message is generated by concatenating the upstream BrokerName and QueueId.
 	ShardingKey *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersShardingKey `json:"ShardingKey,omitempty" xml:"ShardingKey,omitempty" type:"Struct"`
-	// The filter properties.
+	// The filtering properties.
 	Tags *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The topic of the Message Queue for Apache RocketMQ instance.
+	// The topic of the ApsaraMQ for RocketMQ instance.
 	Topic *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	VSwitchIds *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVSwitchIds `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Struct"`
 	// The ID of the VPC.
 	VpcId *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVpcId `json:"VpcId,omitempty" xml:"VpcId,omitempty" type:"Struct"`
@@ -8230,13 +8276,13 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersDeliveryOrderTyp
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The delivery order type. Valid values:
 	//
-	// - **Orderly**: Orderly delivery.
+	// - **Orderly:*	- Orderly delivery.
 	//
-	// - **Concurrently**: Concurrent delivery.
+	// - **Concurrently:*	- Concurrent delivery.
 	//
 	// example:
 	//
@@ -8294,7 +8340,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceEndpoint
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The endpoint of the instance.
 	//
@@ -8356,7 +8402,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceId struc
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The instance ID of the Message Queue for Apache RocketMQ instance.
+	// The instance ID of ApsaraMQ for RocketMQ.
 	//
 	// example:
 	//
@@ -8414,7 +8460,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstancePassword
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The password of the instance.
 	//
@@ -8474,7 +8520,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceType str
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The instance type. Valid values:
 	//
@@ -8540,7 +8586,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersInstanceUsername
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The username of the instance.
 	//
@@ -8664,7 +8710,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersNetwork struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The network type. Valid values:
 	//
@@ -8792,9 +8838,9 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersSecurityGroupId 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -8852,7 +8898,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersShardingKey stru
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The sharding key value.
 	//
@@ -8978,7 +9024,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersTopic struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The topic name of the Message Queue for Apache RocketMQ instance.
+	// The topic name of the ApsaraMQ for RocketMQ instance.
 	//
 	// example:
 	//
@@ -9036,9 +9082,9 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVSwitchIds struc
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -9096,7 +9142,7 @@ type GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVpcId struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The ID of the VPC.
 	//
@@ -9146,11 +9192,11 @@ func (s *GetEventStreamingResponseBodyDataSinkSinkRocketMQParametersVpcId) Valid
 }
 
 type GetEventStreamingResponseBodyDataSinkSinkSLSParameters struct {
-	// The content sent to SLS.
+	// The content sent to Simple Log Service.
 	Body *GetEventStreamingResponseBodyDataSinkSinkSLSParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The custom key-value pairs of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+	// The custom key-values of the log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
 	ContentSchema *GetEventStreamingResponseBodyDataSinkSinkSLSParametersContentSchema `json:"ContentSchema,omitempty" xml:"ContentSchema,omitempty" type:"Struct"`
-	// The data format for SLS. You can use the default format or specify key-value pairs. Valid values:
+	// The data format for Simple Log Service. You can use the default format or specify a key-value format. Valid values:
 	//
 	// - JSON
 	//
@@ -9160,9 +9206,9 @@ type GetEventStreamingResponseBodyDataSinkSinkSLSParameters struct {
 	LogStore *GetEventStreamingResponseBodyDataSinkSinkSLSParametersLogStore `json:"LogStore,omitempty" xml:"LogStore,omitempty" type:"Struct"`
 	// The Simple Log Service project.
 	Project *GetEventStreamingResponseBodyDataSinkSinkSLSParametersProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
-	// The name of the role. To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when creating the role for the service in the Resource Access Management (RAM) console, select Alibaba Cloud Service and set the trusted service to event bus.
+	// The name of the role. When you grant authorization to the EventBridge event bus to use this role to read Simple Log Service logs, make sure that you select Alibaba Cloud Service as the trusted entity and the event bus as the trusted service when you create the role in the Resource Access Management (RAM) console.
 	RoleName *GetEventStreamingResponseBodyDataSinkSinkSLSParametersRoleName `json:"RoleName,omitempty" xml:"RoleName,omitempty" type:"Struct"`
-	// The topic of the log, which corresponds to the reserved SLS field "topic".
+	// The topic of the log. This corresponds to the reserved Simple Log Service (SLS) field "topic".
 	Topic *GetEventStreamingResponseBodyDataSinkSinkSLSParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
 }
 
@@ -9351,7 +9397,7 @@ type GetEventStreamingResponseBodyDataSinkSinkSLSParametersContentSchema struct 
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The value before transformation.
 	//
@@ -9411,7 +9457,7 @@ type GetEventStreamingResponseBodyDataSinkSinkSLSParametersContentType struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The value before transformation.
 	//
@@ -9471,7 +9517,7 @@ type GetEventStreamingResponseBodyDataSinkSinkSLSParametersLogStore struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The Simple Log Service Logstore.
 	//
@@ -9531,7 +9577,7 @@ type GetEventStreamingResponseBodyDataSinkSinkSLSParametersProject struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The Simple Log Service project.
 	//
@@ -9591,9 +9637,9 @@ type GetEventStreamingResponseBodyDataSinkSinkSLSParametersRoleName struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the role. To grant authorization to the event bus EventBridge to use this role to read SLS log content, you must meet the following conditions: when creating the role for the service in the Resource Access Management (RAM) console, select Alibaba Cloud Service and set the trusted service to event bus.
+	// The name of the role. When you grant authorization to the EventBridge event bus to use this role to read Simple Log Service logs, make sure that you select Alibaba Cloud Service as the trusted entity and the event bus as the trusted service when you create the role in the Resource Access Management (RAM) console.
 	//
 	// example:
 	//
@@ -9651,9 +9697,9 @@ type GetEventStreamingResponseBodyDataSinkSinkSLSParametersTopic struct {
 	//
 	// example:
 	//
-	// The template string, if any
+	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The topic of the log, which corresponds to the reserved SLS field "topic".
+	// The topic of the log. This corresponds to the reserved Simple Log Service (SLS) field "topic".
 	//
 	// example:
 	//
@@ -9705,13 +9751,19 @@ type GetEventStreamingResponseBodyDataSource struct {
 	SourceApacheKafkaParameters *GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters `json:"SourceApacheKafkaParameters,omitempty" xml:"SourceApacheKafkaParameters,omitempty" type:"Struct"`
 	// The ApsaraMQ for RocketMQ checkpoint source.
 	SourceApacheRocketMQCheckpointParameters *GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpointParameters `json:"SourceApacheRocketMQCheckpointParameters,omitempty" xml:"SourceApacheRocketMQCheckpointParameters,omitempty" type:"Struct"`
-	// The custom Apache Kafka connector event source parameters.
+	// The custom Apache Kafka connector event source.
 	SourceCustomizedKafkaConnectorParameters *GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnectorParameters `json:"SourceCustomizedKafkaConnectorParameters,omitempty" xml:"SourceCustomizedKafkaConnectorParameters,omitempty" type:"Struct"`
-	// The custom Kafka event source parameters.
+	// The custom Kafka event source.
 	SourceCustomizedKafkaParameters *GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaParameters `json:"SourceCustomizedKafkaParameters,omitempty" xml:"SourceCustomizedKafkaParameters,omitempty" type:"Struct"`
-	// The source DTS parameters.
+	// The DTS event source.
 	SourceDTSParameters *GetEventStreamingResponseBodyDataSourceSourceDTSParameters `json:"SourceDTSParameters,omitempty" xml:"SourceDTSParameters,omitempty" type:"Struct"`
-	// The source event bus parameters.
+	// The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is required only when the Source type is DingTalk knowledge base.
+	//
+	// example:
+	//
+	// {"AppKey":"dingxxxxxxxxxxxx","WorkspaceName":"产品文档中心","LoadMode":"single"}
+	SourceDingTalkDocsParameters *SourceDingTalkDocsParameters `json:"SourceDingTalkDocsParameters,omitempty" xml:"SourceDingTalkDocsParameters,omitempty"`
+	// The event bus event source.
 	SourceEventBusParameters *GetEventStreamingResponseBodyDataSourceSourceEventBusParameters `json:"SourceEventBusParameters,omitempty" xml:"SourceEventBusParameters,omitempty" type:"Struct"`
 	// The Lark document source parameters.
 	SourceFeiShuDocsParameters *SourceFeiShuDocsParameters `json:"SourceFeiShuDocsParameters,omitempty" xml:"SourceFeiShuDocsParameters,omitempty"`
@@ -9723,15 +9775,15 @@ type GetEventStreamingResponseBodyDataSource struct {
 	SourceMNSParameters *GetEventStreamingResponseBodyDataSourceSourceMNSParameters `json:"SourceMNSParameters,omitempty" xml:"SourceMNSParameters,omitempty" type:"Struct"`
 	// The ApsaraMQ for MQTT source.
 	SourceMQTTParameters *GetEventStreamingResponseBodyDataSourceSourceMQTTParameters `json:"SourceMQTTParameters,omitempty" xml:"SourceMQTTParameters,omitempty" type:"Struct"`
-	// The source MySQL parameters.
+	// The MySQL event source.
 	SourceMySQLParameters *SourceMySQLParameters `json:"SourceMySQLParameters,omitempty" xml:"SourceMySQLParameters,omitempty"`
-	// The source OSS event source parameters.
+	// The Object Storage Service event source.
 	SourceOSSParameters *GetEventStreamingResponseBodyDataSourceSourceOSSParameters `json:"SourceOSSParameters,omitempty" xml:"SourceOSSParameters,omitempty" type:"Struct"`
-	// The source open-source RabbitMQ parameters.
+	// The open-source RabbitMQ event source.
 	SourceOpenSourceRabbitMQParameters *GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQParameters `json:"SourceOpenSourceRabbitMQParameters,omitempty" xml:"SourceOpenSourceRabbitMQParameters,omitempty" type:"Struct"`
 	// The PostgreSQL data source parameters.
 	SourcePostgreSQLParameters *SourcePostgreSQLParameters `json:"SourcePostgreSQLParameters,omitempty" xml:"SourcePostgreSQLParameters,omitempty"`
-	// The source Prometheus event source parameters.
+	// The Prometheus event source.
 	SourcePrometheusParameters *GetEventStreamingResponseBodyDataSourceSourcePrometheusParameters `json:"SourcePrometheusParameters,omitempty" xml:"SourcePrometheusParameters,omitempty" type:"Struct"`
 	// The ApsaraMQ for RabbitMQ metadata source parameters.
 	SourceRabbitMQMetaParameters *SourceRabbitMQMetaParameters `json:"SourceRabbitMQMetaParameters,omitempty" xml:"SourceRabbitMQMetaParameters,omitempty"`
@@ -9743,7 +9795,7 @@ type GetEventStreamingResponseBodyDataSource struct {
 	SourceRocketMQCheckpointParameters *GetEventStreamingResponseBodyDataSourceSourceRocketMQCheckpointParameters `json:"SourceRocketMQCheckpointParameters,omitempty" xml:"SourceRocketMQCheckpointParameters,omitempty" type:"Struct"`
 	// The ApsaraMQ for RocketMQ source.
 	SourceRocketMQParameters *GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters `json:"SourceRocketMQParameters,omitempty" xml:"SourceRocketMQParameters,omitempty" type:"Struct"`
-	// The source Simple Log Service (SLS) parameters.
+	// The Simple Log Service event source.
 	SourceSLSParameters *GetEventStreamingResponseBodyDataSourceSourceSLSParameters `json:"SourceSLSParameters,omitempty" xml:"SourceSLSParameters,omitempty" type:"Struct"`
 }
 
@@ -9773,6 +9825,10 @@ func (s *GetEventStreamingResponseBodyDataSource) GetSourceCustomizedKafkaParame
 
 func (s *GetEventStreamingResponseBodyDataSource) GetSourceDTSParameters() *GetEventStreamingResponseBodyDataSourceSourceDTSParameters {
 	return s.SourceDTSParameters
+}
+
+func (s *GetEventStreamingResponseBodyDataSource) GetSourceDingTalkDocsParameters() *SourceDingTalkDocsParameters {
+	return s.SourceDingTalkDocsParameters
 }
 
 func (s *GetEventStreamingResponseBodyDataSource) GetSourceEventBusParameters() *GetEventStreamingResponseBodyDataSourceSourceEventBusParameters {
@@ -9865,6 +9921,11 @@ func (s *GetEventStreamingResponseBodyDataSource) SetSourceCustomizedKafkaParame
 
 func (s *GetEventStreamingResponseBodyDataSource) SetSourceDTSParameters(v *GetEventStreamingResponseBodyDataSourceSourceDTSParameters) *GetEventStreamingResponseBodyDataSource {
 	s.SourceDTSParameters = v
+	return s
+}
+
+func (s *GetEventStreamingResponseBodyDataSource) SetSourceDingTalkDocsParameters(v *SourceDingTalkDocsParameters) *GetEventStreamingResponseBodyDataSource {
+	s.SourceDingTalkDocsParameters = v
 	return s
 }
 
@@ -9979,6 +10040,11 @@ func (s *GetEventStreamingResponseBodyDataSource) Validate() error {
 			return err
 		}
 	}
+	if s.SourceDingTalkDocsParameters != nil {
+		if err := s.SourceDingTalkDocsParameters.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SourceEventBusParameters != nil {
 		if err := s.SourceEventBusParameters.Validate(); err != nil {
 			return err
@@ -10080,7 +10146,7 @@ type GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters struct {
 	//
 	// DEFAULT_GROUP
 	ConsumerGroup *string `json:"ConsumerGroup,omitempty" xml:"ConsumerGroup,omitempty"`
-	// The network type of the Kafka source.
+	// The network type of the Kafka event source.
 	//
 	// example:
 	//
@@ -10096,31 +10162,31 @@ type GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters struct {
 	//
 	// latest
 	OffsetReset *string `json:"OffsetReset,omitempty" xml:"OffsetReset,omitempty"`
-	// The SASL authentication mechanism of Kafka.
+	// The SASL authentication mechanism of the Kafka event source.
 	//
 	// example:
 	//
 	// "SaslMechanism"
 	SaslMechanism *string `json:"SaslMechanism,omitempty" xml:"SaslMechanism,omitempty"`
-	// The password for Kafka SASL authentication.
+	// The SASL authentication password of the Kafka event source.
 	//
 	// example:
 	//
 	// yourPassword
 	SaslPassword *string `json:"SaslPassword,omitempty" xml:"SaslPassword,omitempty"`
-	// The username for Kafka SASL authentication.
+	// The SASL authentication username of the Kafka event source.
 	//
 	// example:
 	//
 	// "SaslUser"
 	SaslUser *string `json:"SaslUser,omitempty" xml:"SaslUser,omitempty"`
-	// The security group ID of the Kafka source.
+	// The security group ID of the Kafka event source.
 	//
 	// example:
 	//
 	// sg-bp1iv19sp1msc7zot4****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The security protocol type of Kafka. Valid values:
+	// The security protocol type of the Kafka event source. Valid values:
 	//
 	// - SASL_SSL
 	//
@@ -10132,21 +10198,21 @@ type GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters struct {
 	//
 	// SASL_SSL
 	SecurityProtocol *string `json:"SecurityProtocol,omitempty" xml:"SecurityProtocol,omitempty"`
-	// [Required for encrypted private keys] The Kafka client private key password required when the client private key is encrypted and protected (that is, the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave it empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+	// [Required for encrypted private keys] The password for the Kafka client private key. This password is required when the client private key is encrypted and protected with a password (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is not related to Kafka authentication.
 	//
 	// example:
 	//
 	// yourPassword
 	SslKeyPassword *string `json:"SslKeyPassword,omitempty" xml:"SslKeyPassword,omitempty"`
-	// [Required for mutual authentication] The Kafka client certificate chain required when the Kafka server enables mutual SSL authentication (ssl.client.auth=required). Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (client certificate first, intermediate CA certificate second, and root CA certificate optional). Note: Ensure that each PEM file content starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\", and Base64-encode the concatenated content.
+	// [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirement: Base64-encoded PEM format, containing the client certificate and the complete certificate chain (the client certificate first, followed by the intermediate CA certificate, and the root CA certificate is optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and Base64-encode the concatenated content.
 	//
 	// example:
 	//
 	// "SslKeystoreCertificateChain"
 	SslKeystoreCertificateChain *string `json:"SslKeystoreCertificateChain,omitempty" xml:"SslKeystoreCertificateChain,omitempty"`
-	// [Required for bidirectional authentication] The SSL private key configuration object required when the Kafka server enables bidirectional SSL authentication. Only the KMS pattern is supported for keys: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system obtains the private key content from KMS only in memory, which provides higher security. Configuration example: {\\"KmsArn\\": \\"acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx\\", \\"KmsSecretValueKey\\": \\"keystore_private_key\\"}.
+	// [Required for bidirectional authentication] The SSL private key configuration object. The client private key is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS pattern is supported for keys: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
 	SslKeystoreKey *GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParametersSslKeystoreKey `json:"SslKeystoreKey,omitempty" xml:"SslKeystoreKey,omitempty" type:"Struct"`
-	// [Required for SSL scenarios] The Kafka server trust certificate used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirement: PEM format with Base64 encoding, which usually contains the CA certificate of the Kafka server or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate, ensuring that it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\". If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the signing certificate.
+	// [Required for SSL] The Kafka server trust certificate used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirement: Base64 encoding PEM format, which usually contains the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure that it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\"). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
 	//
 	// example:
 	//
@@ -10158,7 +10224,7 @@ type GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters struct {
 	//
 	// LTC_CACHE_PRD
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The vSwitch IDs of the Kafka source.
+	// The vSwitch IDs of the Kafka event source.
 	//
 	// example:
 	//
@@ -10176,7 +10242,7 @@ type GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters struct {
 	//
 	// JSON
 	ValueDataType *string `json:"ValueDataType,omitempty" xml:"ValueDataType,omitempty"`
-	// The VPC ID of the Kafka source.
+	// The VPC ID of the Kafka event source.
 	//
 	// example:
 	//
@@ -10355,13 +10421,13 @@ func (s *GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParameters) Val
 }
 
 type GetEventStreamingResponseBodyDataSourceSourceApacheKafkaParametersSslKeystoreKey struct {
-	// [Required] The ARN of the KMS resource that stores the SSL private key, used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". You can view the ARN information of the corresponding key in the KMS console.
+	// [Required] The Alibaba Cloud Resource Name (ARN) of the KMS resource that stores the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
 	//
 	// example:
 	//
 	// "KmsArn"
 	KmsArn *string `json:"KmsArn,omitempty" xml:"KmsArn,omitempty"`
-	// [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+	// [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS is a key-value pair structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", set this parameter to \"ssl_keystore_key\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
 	//
 	// example:
 	//
@@ -10406,7 +10472,7 @@ type GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpointParame
 	//
 	// registry-vpc.cn-hangzhou.aliyuncs.com
 	InstanceEndpoint *string `json:"InstanceEndpoint,omitempty" xml:"InstanceEndpoint,omitempty"`
-	// The instance ID of the RocketMQ instance.
+	// The RocketMQ instance ID.
 	//
 	// example:
 	//
@@ -10436,15 +10502,15 @@ type GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpointParame
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
 	// sg-mw43*****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The topic list.
+	// The list of topics.
 	Topics []*string `json:"Topics,omitempty" xml:"Topics,omitempty" type:"Repeated"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -10561,7 +10627,7 @@ func (s *GetEventStreamingResponseBodyDataSourceSourceApacheRocketMQCheckpointPa
 }
 
 type GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnectorParameters struct {
-	// The download URL of the OSS ZIP package.
+	// The download URL of the Object Storage Service ZIP package.
 	//
 	// example:
 	//
@@ -10650,7 +10716,7 @@ type GetEventStreamingResponseBodyDataSourceSourceCustomizedKafkaConnectorParame
 	//
 	//         }
 	Config map[string]interface{} `json:"Config,omitempty" xml:"Config,omitempty"`
-	// The connector name.
+	// The name of the connector.
 	//
 	// example:
 	//
@@ -10890,7 +10956,7 @@ type GetEventStreamingResponseBodyDataSourceSourceKafkaParameters struct {
 	//
 	// GID_TEST
 	ConsumerGroup *string `json:"ConsumerGroup,omitempty" xml:"ConsumerGroup,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
@@ -10914,31 +10980,31 @@ type GetEventStreamingResponseBodyDataSourceSourceKafkaParameters struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
 	// sg-2vcgdxz7o1n9zapp****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The topic name.
+	// The name of the topic.
 	//
 	// example:
 	//
 	// topic_empower_1642473600414
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
 	// vsw-wz9qqeovkwjxlu9uc****
 	VSwitchIds *string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty"`
-	// The encoding and decoding parameter. Valid values:
+	// The enumeration values for encoding and decoding parameters. There are three enumeration values, named as follows:
 	//
-	// - JSON: Decodes bytes into a UTF-8 character string and parses it as JSON.
+	// 1. JSON: Existing logic. Decodes bytes into character strings by using UTF-8 and parses them as JSON.
 	//
-	// - Text: Decodes bytes into a UTF-8 character string and directly places it into the payload.
+	// 2. Text: Decodes bytes into character strings by using UTF-8 and directly places them into the payload.
 	//
-	// - Binary: Encodes bytes into a string using Base64 encoding and places it into the payload.
+	// 3. Binary: Encodes bytes into character strings by using Base64 encoding and places them into the payload.
 	//
 	// example:
 	//
@@ -11127,7 +11193,7 @@ type GetEventStreamingResponseBodyDataSourceSourceMQTTParameters struct {
 	//
 	// JSON
 	BodyDataType *string `json:"BodyDataType,omitempty" xml:"BodyDataType,omitempty"`
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
@@ -11145,19 +11211,19 @@ type GetEventStreamingResponseBodyDataSourceSourceMQTTParameters struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
 	// sg-bp1iv19sp1msc7zot4****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The topic name.
+	// The name of the topic.
 	//
 	// example:
 	//
 	// TOPIC-cainiao-pcs-wms-instock-noPrealertPrintLabel
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -11256,25 +11322,21 @@ func (s *GetEventStreamingResponseBodyDataSourceSourceMQTTParameters) Validate()
 }
 
 type GetEventStreamingResponseBodyDataSourceSourceOSSParameters struct {
-	// The name of the OSS bucket.
+	// The name of the Object Storage Service bucket.
 	//
 	// example:
 	//
 	// bucket_abc
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. The default value is the line break
+	// The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. By default, the newline character
 	//
-	// .
+	//  is used as the delimiter.
 	//
 	// example:
 	//
-	// \\n
+	// \n
 	Delimiter *string `json:"Delimiter,omitempty" xml:"Delimiter,omitempty"`
-	// The whitelist of file extensions.
-	//
-	// example:
-	//
-	// [\\"txt\\", \\"md\\"]
+	// The whitelist of file name extensions.
 	FileExtensions []*string `json:"FileExtensions,omitempty" xml:"FileExtensions,omitempty" type:"Repeated"`
 	// The document loader.
 	//
@@ -11284,9 +11346,9 @@ type GetEventStreamingResponseBodyDataSourceSourceOSSParameters struct {
 	LoadFormat *string `json:"LoadFormat,omitempty" xml:"LoadFormat,omitempty"`
 	// The data loading mode. Valid values:
 	//
-	// - single: Single document loading.
+	// - single: loads a single document.
 	//
-	// - element: Chunk loading.
+	// - element: loads data in chunks.
 	//
 	// Default value: single.
 	//
@@ -11300,7 +11362,7 @@ type GetEventStreamingResponseBodyDataSourceSourceOSSParameters struct {
 	//
 	// fun/document/
 	Prefix *string `json:"Prefix,omitempty" xml:"Prefix,omitempty"`
-	// The name of the role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
+	// The name of the role used to grant the event bus EventBridge the authorization to read Object Storage Service files. The role must have at least read-only permissions on Object Storage Service.
 	//
 	// example:
 	//
@@ -11412,7 +11474,7 @@ type GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQParameters s
 	//
 	// - PublicNetwork: Internet.
 	//
-	// - PrivateNetwork: VPC.
+	// - PrivateNetwork: virtual private cloud.
 	//
 	// example:
 	//
@@ -11430,7 +11492,7 @@ type GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQParameters s
 	//
 	// demo
 	QueueName *string `json:"QueueName,omitempty" xml:"QueueName,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -11442,7 +11504,7 @@ type GetEventStreamingResponseBodyDataSourceSourceOpenSourceRabbitMQParameters s
 	//
 	// admin
 	Username *string `json:"Username,omitempty" xml:"Username,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -11679,7 +11741,7 @@ func (s *GetEventStreamingResponseBodyDataSourceSourcePrometheusParameters) Vali
 }
 
 type GetEventStreamingResponseBodyDataSourceSourceRabbitMQParameters struct {
-	// The instance ID of the ApsaraMQ for RabbitMQ instance.
+	// The instance ID of the ApsaraMQ for RabbitMQ.
 	//
 	// example:
 	//
@@ -11855,13 +11917,13 @@ type GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters struct {
 	//
 	// index > 10
 	FilterSql *string `json:"FilterSql,omitempty" xml:"FilterSql,omitempty"`
-	// The message filtering type.
+	// The message filter type.
 	//
 	// example:
 	//
 	// Tag
 	FilterType *string `json:"FilterType,omitempty" xml:"FilterType,omitempty"`
-	// The group ID of the ApsaraMQ for RocketMQ instance.
+	// The group ID of the ApsaraMQ for RocketMQ.
 	//
 	// example:
 	//
@@ -11873,7 +11935,7 @@ type GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters struct {
 	//
 	// reg****-vpc.cn-zhangjiakou.aliyuncs.com
 	InstanceEndpoint *string `json:"InstanceEndpoint,omitempty" xml:"InstanceEndpoint,omitempty"`
-	// The instance ID of the ApsaraMQ for RocketMQ instance.
+	// The instance ID of the ApsaraMQ for RocketMQ.
 	//
 	// example:
 	//
@@ -11943,23 +12005,23 @@ type GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters struct {
 	Network *string `json:"Network,omitempty" xml:"Network,omitempty"`
 	// The consumption offset of the message. Valid values:
 	//
-	// - CONSUME_FROM_LAST_OFFSET: Starts consumption from the latest offset.
+	// - CONSUME_FROM_LAST_OFFSET: Consumes messages from the latest offset.
 	//
-	// - CONSUME_FROM_FIRST_OFFSET: Starts consumption from the earliest offset.
+	// - CONSUME_FROM_FIRST_OFFSET: Consumes messages from the earliest offset.
 	//
-	// - CONSUME_FROM_TIMESTAMP: Starts consumption from the offset at a specified point in time.
+	// - CONSUME_FROM_TIMESTAMP: Consumes messages from the offset at a specified point in time.
 	//
 	// example:
 	//
 	// CONSUMEFROMLASTOFFSET
 	Offset *string `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// The region ID of ApsaraMQ for RocketMQ.
+	// The region ID of the ApsaraMQ for RocketMQ.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The security group ID.
+	// The ID of the security group.
 	//
 	// example:
 	//
@@ -11983,7 +12045,7 @@ type GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters struct {
 	//
 	// topic_add_anima
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The vSwitch ID.
+	// The ID of the vSwitch.
 	//
 	// example:
 	//
@@ -12217,7 +12279,7 @@ func (s *GetEventStreamingResponseBodyDataSourceSourceRocketMQParameters) Valida
 }
 
 type GetEventStreamingResponseBodyDataSourceSourceSLSParameters struct {
-	// The start consumption checkpoint. You can select the earliest or latest checkpoint, which corresponds to begin or end. You can also specify a time to start consumption in seconds.
+	// The initial consumption checkpoint. You can set this parameter to begin to consume from the earliest checkpoint, end to consume from the latest checkpoint, or a specific timestamp in seconds to consume from the specified time.
 	//
 	// example:
 	//
@@ -12241,7 +12303,7 @@ type GetEventStreamingResponseBodyDataSourceSourceSLSParameters struct {
 	//
 	// dmmzk
 	Project *string `json:"Project,omitempty" xml:"Project,omitempty"`
-	// The name of the role. When granting authorization to EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and for the trusted service, you must select event bus.
+	// The name of the role. When you grant the event bus EventBridge the authorization to use this role to read Simple Log Service logs, the following conditions must be met: when you create the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
 	//
 	// example:
 	//

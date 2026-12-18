@@ -84,13 +84,13 @@ type CreateEventStreamingShrinkRequest struct {
 	//
 	// }
 	FilterPattern *string `json:"FilterPattern,omitempty" xml:"FilterPattern,omitempty"`
-	// The common JSON Configurations for event providers. This parameter is mutually exclusive with Source.
+	// The common JSON Configurations for the event provider. This parameter is mutually exclusive with Source.
 	//
 	// example:
 	//
 	// {"key":"value"}
 	Metadata *string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
-	// The ID of the resource group. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.
+	// The resource group ID. If you do not specify this parameter, the created event stream belongs to the default resource group of the account.
 	//
 	// example:
 	//
@@ -98,11 +98,11 @@ type CreateEventStreamingShrinkRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The runtime environment parameters.
 	RunOptionsShrink *string `json:"RunOptions,omitempty" xml:"RunOptions,omitempty"`
-	// The event target. You must select one and only one sink.
+	// The event target. You must select one and only one Sink type to configure.
 	SinkShrink *string `json:"Sink,omitempty" xml:"Sink,omitempty"`
-	// The event provider. You must specify exactly one source.
+	// The event provider. You must select exactly one source type and configure its parameters.
 	SourceShrink *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The list of tags. Up to 20 tags are supported.
+	// The list of tags. You can specify up to 20 tags.
 	Tags []*CreateEventStreamingShrinkRequestTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 	// The transform configurations.
 	TransformsShrink *string `json:"Transforms,omitempty" xml:"Transforms,omitempty"`

@@ -42,7 +42,7 @@ type PollAskResultResponseBody struct {
 	//
 	// example:
 	//
-	// Agent with name \\"xxx\\" not found for account 1186xxx
+	// Agent with name \"xxx\" not found for account 1186xxx
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The unique identifier that Alibaba Cloud generates for the request.
 	//

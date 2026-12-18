@@ -22,9 +22,9 @@ type iCreateEventStreamingResponseBody interface {
 }
 
 type CreateEventStreamingResponseBody struct {
-	// The response code. Valid values:
+	// The API return code. Valid values:
 	//
-	// - Success: The request is successful.
+	// - Success: The operation is successful.
 	//
 	// - Other values: An error code. For more information, see Error codes.
 	//

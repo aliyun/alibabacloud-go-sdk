@@ -33,6 +33,10 @@ type QueryEventResponseBody struct {
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The content of the event.
+	//
+	// example:
+	//
+	// {"aliyunaccountid":"1000000000000000","aliyunoriginalaccountid":"1000000000000000","aliyunpublishtime":"2026-11-30T09:24:46.774Z","aliyunregionid":"cn-hangzhou","data":{"test":true},"datacontenttype":"application/json","id":"my-event-evidence-1130","source":"my.test","specversion":"1.0","type":"my.test"}
 	Data map[string]interface{} `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The error message that is returned if the request failed.
 	//

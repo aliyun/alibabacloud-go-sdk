@@ -38,7 +38,7 @@ type CreateAgentResponseBody struct {
 	//
 	// example:
 	//
-	// Agent with name \\"XXX\\" already exists for account 12345
+	// Agent with name \"XXX\" already exists for account 12345
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID.
 	//

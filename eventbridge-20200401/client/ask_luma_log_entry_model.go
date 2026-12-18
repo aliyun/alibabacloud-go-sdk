@@ -88,7 +88,7 @@ type AskLumaLogEntry struct {
 	//
 	// example:
 	//
-	// Agent with name \\"xxx\\" not found for account 1186xxx
+	// Agent with name \"xxx\" not found for account 1186xxx
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// Whether it is an error
 	//

@@ -22,7 +22,7 @@ type iAiRedactTransformParameters interface {
 }
 
 type AiRedactTransformParameters struct {
-	// The entity types to identify and mask in the text, such as phone numbers, ID card numbers, and email addresses.
+	// The entity types to identify and mask from the text, such as phone numbers, ID card numbers, and email addresses.
 	//
 	// example:
 	//
@@ -30,11 +30,11 @@ type AiRedactTransformParameters struct {
 	Entities []*string `json:"Entities,omitempty" xml:"Entities,omitempty" type:"Repeated"`
 	// The input text field.
 	InputField *AiTransformField `json:"InputField,omitempty" xml:"InputField,omitempty"`
-	// The mask character used in mask mode. Default value: *.
+	// The mask character in mask mode. Default value: *.
 	//
 	// example:
 	//
-	// *
+	// #
 	MaskChar *string `json:"MaskChar,omitempty" xml:"MaskChar,omitempty"`
 	// The masking mode. Valid values: mask, replace, and remove.
 	//
@@ -42,7 +42,7 @@ type AiRedactTransformParameters struct {
 	//
 	// mask
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The field name appended to the CloudEvent for output. Default value: transform0.
+	// The name of the output field attached to the CloudEvent. Default value: transform0.
 	//
 	// example:
 	//

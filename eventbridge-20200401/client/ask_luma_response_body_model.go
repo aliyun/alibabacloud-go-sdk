@@ -34,7 +34,7 @@ type AskLumaResponseBody struct {
 	//
 	// example:
 	//
-	// Agent with name \\"xxx\\" not found for account 1186xxx
+	// Agent with name \"xxx\" not found for account 1186xxx
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The ID of the request.
 	//

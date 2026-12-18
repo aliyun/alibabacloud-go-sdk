@@ -3037,7 +3037,7 @@ func (client *Client) GetNamespaceWithContext(ctx context.Context, request *GetN
 
 // Summary:
 //
-// Queries the details of an event rule.
+// Retrieves the details of an event rule.
 //
 // Description:
 //
@@ -4199,7 +4199,7 @@ func (client *Client) ListNamespacesWithContext(ctx context.Context, request *Li
 //
 // Description:
 //
-// You can call this API operation to query all rules of an event bus.
+// Queries all rules of an event bus.
 //
 // @param request - ListRulesRequest
 //
@@ -6025,11 +6025,11 @@ func (client *Client) UpdateEventSourceWithContext(ctx context.Context, tmpReq *
 
 // Summary:
 //
-// Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+// Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
 //
 // Description:
 //
-// Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+// Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
 //
 // @param tmpReq - UpdateEventStreamingRequest
 //

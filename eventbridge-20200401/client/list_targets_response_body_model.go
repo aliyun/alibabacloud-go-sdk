@@ -383,7 +383,7 @@ type ListTargetsResponseBodyDataTargetsParamList struct {
 	//
 	// example:
 	//
-	// {\\"key\\"=\\"value\\"}
+	// {\"key\"=\"value\"}
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

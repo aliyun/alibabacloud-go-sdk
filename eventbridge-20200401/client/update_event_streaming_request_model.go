@@ -42,7 +42,7 @@ type UpdateEventStreamingRequest struct {
 	//
 	// myeventstreaming
 	EventStreamingName *string `json:"EventStreamingName,omitempty" xml:"EventStreamingName,omitempty"`
-	// The event filter pattern. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
+	// The event filtering rule. If you do not specify this parameter, all events are matched. For more information, see [Event patterns](https://www.alibabacloud.com/help/en/eventbridge/user-guide/event-patterns).
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type UpdateEventStreamingRequest struct {
 	//
 	// }
 	FilterPattern *string `json:"FilterPattern,omitempty" xml:"FilterPattern,omitempty"`
-	// The common JSON configurations for the event provider. This parameter is mutually exclusive with Source.
+	// The common JSON Configurations for the event provider (mutually exclusive with Source).
 	//
 	// example:
 	//
@@ -88,11 +88,11 @@ type UpdateEventStreamingRequest struct {
 	Metadata *string `json:"Metadata,omitempty" xml:"Metadata,omitempty"`
 	// The runtime environment parameters.
 	RunOptions *UpdateEventStreamingRequestRunOptions `json:"RunOptions,omitempty" xml:"RunOptions,omitempty" type:"Struct"`
-	// The event target. You must select exactly one sink.
+	// The event target. You must select exactly one sink type.
 	Sink *UpdateEventStreamingRequestSink `json:"Sink,omitempty" xml:"Sink,omitempty" type:"Struct"`
-	// The event provider. You must specify one and only one source type.
+	// The event provider. You must select exactly one source type and configure its parameters.
 	Source *UpdateEventStreamingRequestSource `json:"Source,omitempty" xml:"Source,omitempty" type:"Struct"`
-	// The transform configurations.
+	// The transform-related configurations.
 	Transforms []*UpdateEventStreamingRequestTransforms `json:"Transforms,omitempty" xml:"Transforms,omitempty" type:"Repeated"`
 }
 
@@ -205,19 +205,19 @@ func (s *UpdateEventStreamingRequest) Validate() error {
 }
 
 type UpdateEventStreamingRequestRunOptions struct {
-	// The batching window.
+	// The batch window.
 	BatchWindow *UpdateEventStreamingRequestRunOptionsBatchWindow `json:"BatchWindow,omitempty" xml:"BatchWindow,omitempty" type:"Struct"`
 	// The business options.
 	BusinessOption *UpdateEventStreamingRequestRunOptionsBusinessOption `json:"BusinessOption,omitempty" xml:"BusinessOption,omitempty" type:"Struct"`
 	// Specifies whether to enable the dead-letter queue. By default, the dead-letter queue is disabled, and messages that exceed the retry policy are discarded.
 	DeadLetterQueue *UpdateEventStreamingRequestRunOptionsDeadLetterQueue `json:"DeadLetterQueue,omitempty" xml:"DeadLetterQueue,omitempty" type:"Struct"`
-	// The error tolerance policy. Valid values: NONE (no error tolerance) and ALL (tolerates all errors).
+	// The error tolerance policy. Valid values: NONE (does not tolerate errors) and ALL (tolerates all errors).
 	//
 	// example:
 	//
 	// ALL
 	ErrorsTolerance *string `json:"ErrorsTolerance,omitempty" xml:"ErrorsTolerance,omitempty"`
-	// The maximum number of concurrent tasks.
+	// The concurrency.
 	//
 	// example:
 	//
@@ -225,7 +225,7 @@ type UpdateEventStreamingRequestRunOptions struct {
 	MaximumTasks *int64 `json:"MaximumTasks,omitempty" xml:"MaximumTasks,omitempty"`
 	// The retry strategy used when event delivery fails.
 	RetryStrategy *UpdateEventStreamingRequestRunOptionsRetryStrategy `json:"RetryStrategy,omitempty" xml:"RetryStrategy,omitempty" type:"Struct"`
-	// The throttling limit.
+	// The throttling value.
 	//
 	// example:
 	//
@@ -329,13 +329,13 @@ func (s *UpdateEventStreamingRequestRunOptions) Validate() error {
 }
 
 type UpdateEventStreamingRequestRunOptionsBatchWindow struct {
-	// The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
+	// The maximum number of events that the window can hold. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.
 	//
 	// example:
 	//
 	// 100
 	CountBasedWindow *int32 `json:"CountBasedWindow,omitempty" xml:"CountBasedWindow,omitempty"`
-	// The maximum time window in seconds for batching events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches its threshold.
+	// The maximum time window in seconds for holding events. When this threshold is reached, data in the window is pushed downstream. If multiple windows exist, the push is triggered when any window reaches the threshold.
 	//
 	// example:
 	//
@@ -450,7 +450,7 @@ type UpdateEventStreamingRequestRunOptionsDeadLetterQueue struct {
 	//
 	// PrivateNetwork
 	Network *string `json:"Network,omitempty" xml:"Network,omitempty"`
-	// The ID of the security group for the dead-letter queue instance.
+	// The ID of the security group to which the instance of the dead-letter queue belongs.
 	//
 	// example:
 	//
@@ -590,6 +590,12 @@ func (s *UpdateEventStreamingRequestRunOptionsRetryStrategy) Validate() error {
 type UpdateEventStreamingRequestSink struct {
 	// The parameters for the AgentCore knowledge base.
 	SinkAgentCoreKnowledgeBaseParameters *SinkAgentCoreKnowledgeBaseParameters `json:"SinkAgentCoreKnowledgeBaseParameters,omitempty" xml:"SinkAgentCoreKnowledgeBaseParameters,omitempty"`
+	// The sink parameters for delivering event streams to an AgentMQ knowledge base. When you select this sink, you must provide Catalog, Namespace, KnowledgeBaseName, KnowledgeBaseId, and RoleName.
+	//
+	// example:
+	//
+	// {"Catalog":"my_catalog","Namespace":"my_namespace","KnowledgeBaseName":"my-knowledge-base","KnowledgeBaseId":"kb-0123456789abcdef","RoleName":"EventBridgeInvokeAgentMQRole"}
+	SinkAgentMQKnowledgeBaseParameters *SinkAgentMQKnowledgeBaseParameters `json:"SinkAgentMQKnowledgeBaseParameters,omitempty" xml:"SinkAgentMQKnowledgeBaseParameters,omitempty"`
 	// The delivery parameters for the agent runtime.
 	SinkAgentRunParameters *SinkAgentRunParameters `json:"SinkAgentRunParameters,omitempty" xml:"SinkAgentRunParameters,omitempty"`
 	// The description.
@@ -604,7 +610,7 @@ type UpdateEventStreamingRequestSink struct {
 	SinkCustomizedKafkaConnectorParameters *UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParameters `json:"SinkCustomizedKafkaConnectorParameters,omitempty" xml:"SinkCustomizedKafkaConnectorParameters,omitempty" type:"Struct"`
 	// The Kafka sink parameters.
 	SinkCustomizedKafkaParameters *UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters `json:"SinkCustomizedKafkaParameters,omitempty" xml:"SinkCustomizedKafkaParameters,omitempty" type:"Struct"`
-	// The DashVector sink parameters.
+	// The Sink DashVector parameters.
 	SinkDashVectorParameters *UpdateEventStreamingRequestSinkSinkDashVectorParameters `json:"SinkDashVectorParameters,omitempty" xml:"SinkDashVectorParameters,omitempty" type:"Struct"`
 	// The DataHub sink parameters.
 	SinkDataHubParameters *UpdateEventStreamingRequestSinkSinkDataHubParameters `json:"SinkDataHubParameters,omitempty" xml:"SinkDataHubParameters,omitempty" type:"Struct"`
@@ -616,14 +622,20 @@ type UpdateEventStreamingRequestSink struct {
 	SinkEventHouseParameters *UpdateEventStreamingRequestSinkSinkEventHouseParameters `json:"SinkEventHouseParameters,omitempty" xml:"SinkEventHouseParameters,omitempty" type:"Struct"`
 	// The function target.
 	SinkFcParameters *UpdateEventStreamingRequestSinkSinkFcParameters `json:"SinkFcParameters,omitempty" xml:"SinkFcParameters,omitempty" type:"Struct"`
-	// The Sink FNF parameters.
+	// The FnF parameters for the sink.
 	SinkFnfParameters *UpdateEventStreamingRequestSinkSinkFnfParameters `json:"SinkFnfParameters,omitempty" xml:"SinkFnfParameters,omitempty" type:"Struct"`
 	// The parameters for the HTTPS sink.
 	SinkHttpsParameters *SinkHttpsParameters `json:"SinkHttpsParameters,omitempty" xml:"SinkHttpsParameters,omitempty"`
-	// The Sink Kafka parameters.
+	// The sink Kafka parameters.
 	SinkKafkaParameters *UpdateEventStreamingRequestSinkSinkKafkaParameters `json:"SinkKafkaParameters,omitempty" xml:"SinkKafkaParameters,omitempty" type:"Struct"`
 	// The delivery parameters for the knowledge base.
 	SinkKnowledgeBaseParameters *SinkKnowledgeBaseParameters `json:"SinkKnowledgeBaseParameters,omitempty" xml:"SinkKnowledgeBaseParameters,omitempty"`
+	// The sink parameters for delivering event streams to a Lingque knowledge base. This parameter is required only when the sink type is Lingque knowledge base.
+	//
+	// example:
+	//
+	// {"AgentKey":"xxxxxxxxxxxxxxxx","CategoryId":1234567,"RoleName":"AliyunEventBridgeDefaultRole"}
+	SinkLingqueKnowledgeBaseParameters *SinkLingqueKnowledgeBaseParameters `json:"SinkLingqueKnowledgeBaseParameters,omitempty" xml:"SinkLingqueKnowledgeBaseParameters,omitempty"`
 	// The Simple Message Queue (formerly MNS) event target.
 	SinkMNSParameters *UpdateEventStreamingRequestSinkSinkMNSParameters `json:"SinkMNSParameters,omitempty" xml:"SinkMNSParameters,omitempty" type:"Struct"`
 	// The delivery parameters for MQTT.
@@ -634,17 +646,17 @@ type UpdateEventStreamingRequestSink struct {
 	SinkOpenSourceRabbitMQParameters *UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters `json:"SinkOpenSourceRabbitMQParameters,omitempty" xml:"SinkOpenSourceRabbitMQParameters,omitempty" type:"Struct"`
 	// The Sink Prometheus parameters.
 	SinkPrometheusParameters *UpdateEventStreamingRequestSinkSinkPrometheusParameters `json:"SinkPrometheusParameters,omitempty" xml:"SinkPrometheusParameters,omitempty" type:"Struct"`
-	// The metadata delivery parameters for the MSMQ RabbitMQ message queue.
+	// The metadata message delivery parameters for the MSMQ RabbitMQ edition.
 	SinkRabbitMQMetaParameters *SinkRabbitMQMetaParameters `json:"SinkRabbitMQMetaParameters,omitempty" xml:"SinkRabbitMQMetaParameters,omitempty"`
-	// The message synchronization delivery parameters for MSMQ RabbitMQ.
+	// The message synchronization delivery parameters for the MSMQ RabbitMQ edition.
 	SinkRabbitMQMsgSyncParameters *SinkRabbitMQMsgSyncParameters `json:"SinkRabbitMQMsgSyncParameters,omitempty" xml:"SinkRabbitMQMsgSyncParameters,omitempty"`
-	// The parameters for the ApsaraMQ for RabbitMQ sink.
+	// The Sink RabbitMQ parameters.
 	SinkRabbitMQParameters *UpdateEventStreamingRequestSinkSinkRabbitMQParameters `json:"SinkRabbitMQParameters,omitempty" xml:"SinkRabbitMQParameters,omitempty" type:"Struct"`
 	// The event source type.
 	SinkRocketMQCheckpointParameters *UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParameters `json:"SinkRocketMQCheckpointParameters,omitempty" xml:"SinkRocketMQCheckpointParameters,omitempty" type:"Struct"`
-	// The sink parameters for Message Queue for RocketMQ.
+	// The parameters for the ApsaraMQ for RocketMQ event target.
 	SinkRocketMQParameters *UpdateEventStreamingRequestSinkSinkRocketMQParameters `json:"SinkRocketMQParameters,omitempty" xml:"SinkRocketMQParameters,omitempty" type:"Struct"`
-	// The Simple Log Service sink parameters.
+	// The Simple Log Service (SLS) event target parameters.
 	SinkSLSParameters *UpdateEventStreamingRequestSinkSinkSLSParameters `json:"SinkSLSParameters,omitempty" xml:"SinkSLSParameters,omitempty" type:"Struct"`
 }
 
@@ -658,6 +670,10 @@ func (s UpdateEventStreamingRequestSink) GoString() string {
 
 func (s *UpdateEventStreamingRequestSink) GetSinkAgentCoreKnowledgeBaseParameters() *SinkAgentCoreKnowledgeBaseParameters {
 	return s.SinkAgentCoreKnowledgeBaseParameters
+}
+
+func (s *UpdateEventStreamingRequestSink) GetSinkAgentMQKnowledgeBaseParameters() *SinkAgentMQKnowledgeBaseParameters {
+	return s.SinkAgentMQKnowledgeBaseParameters
 }
 
 func (s *UpdateEventStreamingRequestSink) GetSinkAgentRunParameters() *SinkAgentRunParameters {
@@ -728,6 +744,10 @@ func (s *UpdateEventStreamingRequestSink) GetSinkKnowledgeBaseParameters() *Sink
 	return s.SinkKnowledgeBaseParameters
 }
 
+func (s *UpdateEventStreamingRequestSink) GetSinkLingqueKnowledgeBaseParameters() *SinkLingqueKnowledgeBaseParameters {
+	return s.SinkLingqueKnowledgeBaseParameters
+}
+
 func (s *UpdateEventStreamingRequestSink) GetSinkMNSParameters() *UpdateEventStreamingRequestSinkSinkMNSParameters {
 	return s.SinkMNSParameters
 }
@@ -774,6 +794,11 @@ func (s *UpdateEventStreamingRequestSink) GetSinkSLSParameters() *UpdateEventStr
 
 func (s *UpdateEventStreamingRequestSink) SetSinkAgentCoreKnowledgeBaseParameters(v *SinkAgentCoreKnowledgeBaseParameters) *UpdateEventStreamingRequestSink {
 	s.SinkAgentCoreKnowledgeBaseParameters = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSink) SetSinkAgentMQKnowledgeBaseParameters(v *SinkAgentMQKnowledgeBaseParameters) *UpdateEventStreamingRequestSink {
+	s.SinkAgentMQKnowledgeBaseParameters = v
 	return s
 }
 
@@ -862,6 +887,11 @@ func (s *UpdateEventStreamingRequestSink) SetSinkKnowledgeBaseParameters(v *Sink
 	return s
 }
 
+func (s *UpdateEventStreamingRequestSink) SetSinkLingqueKnowledgeBaseParameters(v *SinkLingqueKnowledgeBaseParameters) *UpdateEventStreamingRequestSink {
+	s.SinkLingqueKnowledgeBaseParameters = v
+	return s
+}
+
 func (s *UpdateEventStreamingRequestSink) SetSinkMNSParameters(v *UpdateEventStreamingRequestSinkSinkMNSParameters) *UpdateEventStreamingRequestSink {
 	s.SinkMNSParameters = v
 	return s
@@ -920,6 +950,11 @@ func (s *UpdateEventStreamingRequestSink) SetSinkSLSParameters(v *UpdateEventStr
 func (s *UpdateEventStreamingRequestSink) Validate() error {
 	if s.SinkAgentCoreKnowledgeBaseParameters != nil {
 		if err := s.SinkAgentCoreKnowledgeBaseParameters.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SinkAgentMQKnowledgeBaseParameters != nil {
+		if err := s.SinkAgentMQKnowledgeBaseParameters.Validate(); err != nil {
 			return err
 		}
 	}
@@ -1008,6 +1043,11 @@ func (s *UpdateEventStreamingRequestSink) Validate() error {
 			return err
 		}
 	}
+	if s.SinkLingqueKnowledgeBaseParameters != nil {
+		if err := s.SinkLingqueKnowledgeBaseParameters.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SinkMNSParameters != nil {
 		if err := s.SinkMNSParameters.Validate(); err != nil {
 			return err
@@ -1073,13 +1113,13 @@ type UpdateEventStreamingRequestSinkSinkApacheKafkaParameters struct {
 	//
 	// - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
 	//
-	// - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+	// - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
 	//
 	// example:
 	//
 	// all
 	Acks *string `json:"Acks,omitempty" xml:"Acks,omitempty"`
-	// The initial endpoints of the Kafka cluster.
+	// The initial endpoint of the Kafka cluster.
 	//
 	// example:
 	//
@@ -1109,13 +1149,13 @@ type UpdateEventStreamingRequestSinkSinkApacheKafkaParameters struct {
 	//
 	// "SaslMechanism"
 	SaslMechanism *string `json:"SaslMechanism,omitempty" xml:"SaslMechanism,omitempty"`
-	// The Kafka SASL authentication password.
+	// The password for Kafka SASL authentication.
 	//
 	// example:
 	//
 	// yourPassword
 	SaslPassword *string `json:"SaslPassword,omitempty" xml:"SaslPassword,omitempty"`
-	// The Kafka SASL authentication username.
+	// The username for Kafka SASL authentication.
 	//
 	// example:
 	//
@@ -1135,21 +1175,21 @@ type UpdateEventStreamingRequestSinkSinkApacheKafkaParameters struct {
 	//
 	// SASL_SSL
 	SecurityProtocol *string `json:"SecurityProtocol,omitempty" xml:"SecurityProtocol,omitempty"`
-	// [Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+	// [Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.
 	//
 	// example:
 	//
 	// yourPassword
 	SslKeyPassword *string `json:"SslKeyPassword,omitempty" xml:"SslKeyPassword,omitempty"`
-	// [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\" before concatenation and Base64 encoding.
+	// [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and encode the concatenated content in Base64.
 	//
 	// example:
 	//
 	// "SslKeystoreCertificateChain"
 	SslKeystoreCertificateChain *string `json:"SslKeystoreCertificateChain,omitempty" xml:"SslKeystoreCertificateChain,omitempty"`
-	// [Required for mutual authentication] The SSL private key configuration object. When mutual SSL authentication is enabled on the Kafka server, the client private key must be provided. The key only supports the KMS mode: specify the Key Management Service resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
+	// [Required for bidirectional authentication] The SSL private key configuration object. You must provide the client private key when bidirectional SSL authentication is enabled on the Kafka server. The key only supports the KMS pattern. Specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory to ensure higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
 	SslKeystoreKey *UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey `json:"SslKeystoreKey,omitempty" xml:"SslKeystoreKey,omitempty" type:"Struct"`
-	// [Required for SSL] The Kafka server trust certificate. It is used to verify the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: Base64-encoded PEM format, typically containing the Kafka server CA certificate or the server certificate itself. Example: Base64-encode the PEM file content of the CA certificate (ensure it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.
+	// [Required for SSL scenarios] The trust certificates for the Kafka server. They are used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, which typically includes the CA certificate or the server certificate of the Kafka server. Example: Perform Base64 encoding on the content of the CA certificate PEM file, ensuring that it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\". If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
 	//
 	// example:
 	//
@@ -1161,7 +1201,7 @@ type UpdateEventStreamingRequestSinkSinkApacheKafkaParameters struct {
 	//
 	// LTC_CACHE_PRD
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The vSwitch IDs of the Kafka event source.
+	// The vSwitch IDs of the Kafka source.
 	VSwitchIds *UpdateEventStreamingRequestSinkSinkApacheKafkaParametersVSwitchIds `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Struct"`
 	// The message body.
 	Value *UpdateEventStreamingRequestSinkSinkApacheKafkaParametersValue `json:"Value,omitempty" xml:"Value,omitempty" type:"Struct"`
@@ -1411,7 +1451,7 @@ type UpdateEventStreamingRequestSinkSinkApacheKafkaParametersDynamicTopic struct
 	//
 	// - CONSTANT: a fixed value.
 	//
-	// - JSONPATH: extracted from the upstream message based on the path.
+	// - JSONPATH: extracted from the upstream based on the path.
 	//
 	// example:
 	//
@@ -1711,13 +1751,13 @@ func (s *UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSecurityGroupId
 }
 
 type UpdateEventStreamingRequestSinkSinkApacheKafkaParametersSslKeystoreKey struct {
-	// [Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
+	// [Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". How to obtain: View the ARN information of the corresponding key in the KMS console.
 	//
 	// example:
 	//
 	// "KmsArn"
 	KmsArn *string `json:"KmsArn,omitempty" xml:"KmsArn,omitempty"`
-	// [KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+	// [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", enter \"ssl_keystore_key\". If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
 	//
 	// example:
 	//
@@ -1768,7 +1808,7 @@ type UpdateEventStreamingRequestSinkSinkApacheKafkaParametersVSwitchIds struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The vSwitch IDs of the Kafka event source.
+	// The vSwitch IDs of the Kafka source.
 	//
 	// example:
 	//
@@ -1946,7 +1986,7 @@ type UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParameters struc
 	//
 	// 192.168.1.1:9876
 	InstanceEndpoint *string `json:"InstanceEndpoint,omitempty" xml:"InstanceEndpoint,omitempty"`
-	// The password of the user.
+	// The password for the username.
 	//
 	// example:
 	//
@@ -1974,7 +2014,7 @@ type UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParameters struc
 	//
 	// sg-2ze5bmpw6adn0q******
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The topic of the RocketMQ instance.
+	// The topic of the Apache RocketMQ instance.
 	Topic *UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
 	// The vSwitch ID.
 	//
@@ -2240,7 +2280,7 @@ type UpdateEventStreamingRequestSinkSinkApacheRocketMQCheckpointParametersTopic 
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the topic in the RocketMQ instance.
+	// The name of the topic in the Apache RocketMQ instance.
 	//
 	// example:
 	//
@@ -2294,7 +2334,7 @@ type UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParameters struc
 	//
 	// "https://examplebucket.oss-cn-hangzhou.aliyuncs.com/testDoc/Old_Homebrew/2024-06-26%2022%3A34%3A08/opt/homebrew/homebrew/Library/Homebrew/test/support/fixtures/cask/AppWithBinary.zip?OSSAccessKeyId=ri&Expires=1725539627&Signature=rb8q3OpV2i3gZJ"
 	ConnectorPackageUrl *string `json:"ConnectorPackageUrl,omitempty" xml:"ConnectorPackageUrl,omitempty"`
-	// Parses the properties file in the current ZIP package.
+	// The properties file in the current ZIP package.
 	ConnectorParameters *UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParametersConnectorParameters `json:"ConnectorParameters,omitempty" xml:"ConnectorParameters,omitempty" type:"Struct"`
 	// The instance configuration.
 	//
@@ -2416,7 +2456,7 @@ func (s *UpdateEventStreamingRequestSinkSinkCustomizedKafkaConnectorParametersCo
 }
 
 type UpdateEventStreamingRequestSinkSinkCustomizedKafkaParameters struct {
-	// The instance ID of the MSMQ for Apache Kafka.
+	// The instance ID of MSMQ for Apache Kafka.
 	//
 	// example:
 	//
@@ -2458,7 +2498,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParameters struct {
 	//
 	// collection1
 	Collection *string `json:"Collection,omitempty" xml:"Collection,omitempty"`
-	// The schema field definitions for the table entry when inserting data into DashVector. The transformed event content must be in JSON format.
+	// The schema field definitions for the table entries when inserting data into DashVector. The transformed event content must be in JSON format.
 	DashVectorSchemaParameters []*UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParameters `json:"DashVectorSchemaParameters,omitempty" xml:"DashVectorSchemaParameters,omitempty" type:"Repeated"`
 	// The instance ID.
 	//
@@ -2476,7 +2516,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParameters struct {
 	//
 	// PublicNetwork
 	Network *string `json:"Network,omitempty" xml:"Network,omitempty"`
-	// The type of DashVector database operation. Valid values:
+	// The DashVector database operation type. Valid values:
 	//
 	// - Delete
 	//
@@ -2488,7 +2528,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParameters struct {
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
 	// The partition. Default value: default.
 	Partition *UpdateEventStreamingRequestSinkSinkDashVectorParametersPartition `json:"Partition,omitempty" xml:"Partition,omitempty" type:"Struct"`
-	// The primary key ID used when inserting or deleting a record. If this field is not specified, a random primary key ID is used.
+	// The primary key ID used when inserting or deleting a record. If you do not specify this field, a random primary key ID is used.
 	PrimaryKeyId *UpdateEventStreamingRequestSinkSinkDashVectorParametersPrimaryKeyId `json:"PrimaryKeyId,omitempty" xml:"PrimaryKeyId,omitempty" type:"Struct"`
 	// The vector to be inserted into the DashVector record.
 	Vector *UpdateEventStreamingRequestSinkSinkDashVectorParametersVector `json:"Vector,omitempty" xml:"Vector,omitempty" type:"Struct"`
@@ -2616,7 +2656,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaPara
 	Name *UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParametersName `json:"Name,omitempty" xml:"Name,omitempty" type:"Struct"`
 	// The DashVector property type.
 	Type *UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParametersType `json:"Type,omitempty" xml:"Type,omitempty" type:"Struct"`
-	// The value of the property.
+	// The property value.
 	Value *UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaParametersValue `json:"Value,omitempty" xml:"Value,omitempty" type:"Struct"`
 }
 
@@ -2807,7 +2847,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParametersDashVectorSchemaPara
 	//
 	// ${content}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The value of the property.
+	// The property value.
 	//
 	// example:
 	//
@@ -2871,11 +2911,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParametersPartition struct {
 	//
 	// ${partition}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// - If Form is set to CONSTANT, this field specifies the constant value.
-	//
-	// - If Form is set to JSONPATH, this field specifies the content extracted by JSONPath.
-	//
-	// > The Value field cannot exceed 10,240 characters.
+	// If Form is set to CONSTANT, this parameter specifies a constant value. If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.
 	//
 	// example:
 	//
@@ -2939,9 +2975,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParametersPrimaryKeyId struct 
 	//
 	// ${ID}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// If Form is set to JSONPATH, this field specifies the content extracted by JSONPath. If Form is set to TEMPLATE, this field specifies the template variable.
-	//
-	// > The Value field cannot exceed 10,240 characters.
+	// If Form is set to JSONPATH, this parameter specifies the content extracted by using JSONPath. If Form is set to TEMPLATE, this parameter specifies the template variable. The Value field cannot exceed 10,240 characters.
 	//
 	// example:
 	//
@@ -3001,9 +3035,7 @@ type UpdateEventStreamingRequestSinkSinkDashVectorParametersVector struct {
 	//
 	// ${vector}
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The content extracted by JSONPath.
-	//
-	// > The Value field cannot exceed 10,240 characters.
+	// The content extracted by using JSONPath. The Value field cannot exceed 10,240 characters.
 	//
 	// example:
 	//
@@ -3053,19 +3085,19 @@ func (s *UpdateEventStreamingRequestSinkSinkDashVectorParametersVector) Validate
 type UpdateEventStreamingRequestSinkSinkDataHubParameters struct {
 	// The record content template for the BLOB type.
 	Body *UpdateEventStreamingRequestSinkSinkDataHubParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The key-value pairs of the custom log. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+	// The key-value pairs of custom logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
 	ContentSchema *UpdateEventStreamingRequestSinkSinkDataHubParametersContentSchema `json:"ContentSchema,omitempty" xml:"ContentSchema,omitempty" type:"Struct"`
-	// The data format. You can select the default value or specify a key-value format. Valid values:
+	// The data format. You can use the default format or configure specific key-value pairs. Valid values:
 	//
 	// - JSON
 	//
 	// - KeyValue
 	ContentType *UpdateEventStreamingRequestSinkSinkDataHubParametersContentType `json:"ContentType,omitempty" xml:"ContentType,omitempty" type:"Struct"`
-	// The DataHub project name.
+	// The name of the DataHub project.
 	Project *UpdateEventStreamingRequestSinkSinkDataHubParametersProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
 	// The name of the task role.
 	RoleName *UpdateEventStreamingRequestSinkSinkDataHubParametersRoleName `json:"RoleName,omitempty" xml:"RoleName,omitempty" type:"Struct"`
-	// The DataHub topic name.
+	// The name of the DataHub topic.
 	Topic *UpdateEventStreamingRequestSinkSinkDataHubParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
 	// The topic content schema for the TUPLE type.
 	TopicSchema *UpdateEventStreamingRequestSinkSinkDataHubParametersTopicSchema `json:"TopicSchema,omitempty" xml:"TopicSchema,omitempty" type:"Struct"`
@@ -3398,7 +3430,7 @@ type UpdateEventStreamingRequestSinkSinkDataHubParametersProject struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The DataHub project name.
+	// The name of the DataHub project.
 	//
 	// example:
 	//
@@ -3518,7 +3550,7 @@ type UpdateEventStreamingRequestSinkSinkDataHubParametersTopic struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The DataHub topic name.
+	// The name of the DataHub topic.
 	//
 	// example:
 	//
@@ -3690,7 +3722,7 @@ func (s *UpdateEventStreamingRequestSinkSinkDataHubParametersTopicType) Validate
 }
 
 type UpdateEventStreamingRequestSinkSinkDorisParameters struct {
-	// The BE public HTTP endpoint.
+	// The BE public HTTP protocol endpoint.
 	BeHttpEndpoint *UpdateEventStreamingRequestSinkSinkDorisParametersBeHttpEndpoint `json:"BeHttpEndpoint,omitempty" xml:"BeHttpEndpoint,omitempty" type:"Struct"`
 	// The message content.
 	Body *UpdateEventStreamingRequestSinkSinkDorisParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
@@ -3710,7 +3742,7 @@ type UpdateEventStreamingRequestSinkSinkDorisParameters struct {
 	Table *UpdateEventStreamingRequestSinkSinkDorisParametersTable `json:"Table,omitempty" xml:"Table,omitempty" type:"Struct"`
 	// The username.
 	UserName *UpdateEventStreamingRequestSinkSinkDorisParametersUserName `json:"UserName,omitempty" xml:"UserName,omitempty" type:"Struct"`
-	// The vSwitch IDs.
+	// The vSwitch.
 	VSwitchIds *UpdateEventStreamingRequestSinkSinkDorisParametersVSwitchIds `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Struct"`
 	// The ID of the VPC.
 	VpcId *UpdateEventStreamingRequestSinkSinkDorisParametersVpcId `json:"VpcId,omitempty" xml:"VpcId,omitempty" type:"Struct"`
@@ -3909,7 +3941,7 @@ type UpdateEventStreamingRequestSinkSinkDorisParametersBeHttpEndpoint struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The BE public HTTP endpoint.
+	// The BE public HTTP protocol endpoint.
 	//
 	// example:
 	//
@@ -4513,7 +4545,7 @@ type UpdateEventStreamingRequestSinkSinkDorisParametersVSwitchIds struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The vSwitch IDs.
+	// The vSwitch.
 	//
 	// example:
 	//
@@ -4713,7 +4745,7 @@ type UpdateEventStreamingRequestSinkSinkEventHouseParametersMappingRules struct 
 	//
 	// text
 	ColumnType *string `json:"ColumnType,omitempty" xml:"ColumnType,omitempty"`
-	// The extraction rule for the column value.
+	// The extraction rule for column values.
 	ColumnValue *UpdateEventStreamingRequestSinkSinkEventHouseParametersMappingRulesColumnValue `json:"ColumnValue,omitempty" xml:"ColumnValue,omitempty" type:"Struct"`
 }
 
@@ -4822,7 +4854,7 @@ func (s *UpdateEventStreamingRequestSinkSinkEventHouseParametersMappingRulesColu
 }
 
 type UpdateEventStreamingRequestSinkSinkFcParameters struct {
-	// The body sent to the function.
+	// The request body sent to the function.
 	Body *UpdateEventStreamingRequestSinkSinkFcParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
 	// The delivery concurrency. Minimum value: 1.
 	Concurrency *UpdateEventStreamingRequestSinkSinkFcParametersConcurrency `json:"Concurrency,omitempty" xml:"Concurrency,omitempty" type:"Struct"`
@@ -5714,7 +5746,7 @@ type UpdateEventStreamingRequestSinkSinkKafkaParameters struct {
 	//
 	// - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
 	//
-	// - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+	// - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
 	Acks *UpdateEventStreamingRequestSinkSinkKafkaParametersAcks `json:"Acks,omitempty" xml:"Acks,omitempty" type:"Struct"`
 	// The compression type.
 	//
@@ -5732,11 +5764,11 @@ type UpdateEventStreamingRequestSinkSinkKafkaParameters struct {
 	Headers *UpdateEventStreamingRequestSinkSinkKafkaParametersHeaders `json:"Headers,omitempty" xml:"Headers,omitempty" type:"Struct"`
 	// The target service type is MSMQ for Apache Kafka.
 	InstanceId *UpdateEventStreamingRequestSinkSinkKafkaParametersInstanceId `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Struct"`
-	// The message identifier.
+	// The identifier of the message.
 	Key *UpdateEventStreamingRequestSinkSinkKafkaParametersKey `json:"Key,omitempty" xml:"Key,omitempty" type:"Struct"`
 	// The topic name.
 	Topic *UpdateEventStreamingRequestSinkSinkKafkaParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
-	// The message body.
+	// The content of the message body.
 	Value *UpdateEventStreamingRequestSinkSinkKafkaParametersValue `json:"Value,omitempty" xml:"Value,omitempty" type:"Struct"`
 }
 
@@ -5878,7 +5910,7 @@ type UpdateEventStreamingRequestSinkSinkKafkaParametersAcks struct {
 	//
 	// - acks=1: A response is returned after the primary node successfully writes the data. This mode provides medium performance and has a medium risk of data loss. Data may be lost if the primary node goes down.
 	//
-	// - acks=all: A response is returned only after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides lower performance but higher data security. Data is lost only if both the primary and secondary nodes go down.
+	// - acks=all: A response is returned after the primary node successfully writes the data and the secondary nodes successfully synchronize the data. This mode provides low performance but high data security. Data is lost only if both the primary and secondary nodes go down.
 	//
 	// example:
 	//
@@ -5930,7 +5962,7 @@ type UpdateEventStreamingRequestSinkSinkKafkaParametersDynamicTopic struct {
 	//
 	// - CONSTANT: a fixed value.
 	//
-	// - JSONPATH: extracted from the upstream message based on the path.
+	// - JSONPATH: extracted from the upstream based on the path.
 	//
 	// example:
 	//
@@ -6134,7 +6166,7 @@ type UpdateEventStreamingRequestSinkSinkKafkaParametersKey struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The message identifier.
+	// The identifier of the message.
 	//
 	// example:
 	//
@@ -6310,7 +6342,7 @@ type UpdateEventStreamingRequestSinkSinkMNSParameters struct {
 	Body *UpdateEventStreamingRequestSinkSinkMNSParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
 	// Specifies whether to enable Base64 encoding.
 	IsBase64Encode *UpdateEventStreamingRequestSinkSinkMNSParametersIsBase64Encode `json:"IsBase64Encode,omitempty" xml:"IsBase64Encode,omitempty" type:"Struct"`
-	// The target service type is Simple Message Queue (formerly MNS).
+	// The target service type, which is Simple Message Queue (formerly MNS).
 	QueueName *UpdateEventStreamingRequestSinkSinkMNSParametersQueueName `json:"QueueName,omitempty" xml:"QueueName,omitempty" type:"Struct"`
 }
 
@@ -6505,7 +6537,7 @@ type UpdateEventStreamingRequestSinkSinkMNSParametersQueueName struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the queue in Simple Message Queue (formerly MNS).
+	// The name of the Simple Message Queue (formerly MNS) queue.
 	//
 	// example:
 	//
@@ -6557,13 +6589,13 @@ type UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters struct {
 	//
 	// - ACL
 	//
-	// - None
+	// - No configuration required
 	//
 	// example:
 	//
 	// ACL
 	AuthType *string `json:"AuthType,omitempty" xml:"AuthType,omitempty"`
-	// The message body.
+	// The content of the message body.
 	Body *UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
 	// The endpoint.
 	//
@@ -6603,7 +6635,7 @@ type UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters struct {
 	//
 	// my-queue
 	QueueName *string `json:"QueueName,omitempty" xml:"QueueName,omitempty"`
-	// The message routing key.
+	// The routing key of the message.
 	RoutingKey *UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersRoutingKey `json:"RoutingKey,omitempty" xml:"RoutingKey,omitempty" type:"Struct"`
 	// The security group ID.
 	//
@@ -6611,11 +6643,11 @@ type UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParameters struct {
 	//
 	// sg-uf6of9452b2pba82c ****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The target type for message delivery. Valid values:
+	// The target type for message delivery.
 	//
-	// - **Exchange**: Messages are routed through an exchange.
+	// - **Exchange**: Routes messages through an exchange.
 	//
-	// - **Queue**: Messages are delivered directly to a specified queue.
+	// - **Queue**: Delivers messages directly to a specified queue.
 	//
 	// example:
 	//
@@ -6956,7 +6988,7 @@ type UpdateEventStreamingRequestSinkSinkOpenSourceRabbitMQParametersProperties s
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The content of the property.
+	// The property content.
 	//
 	// example:
 	//
@@ -7076,6 +7108,42 @@ type UpdateEventStreamingRequestSinkSinkPrometheusParameters struct {
 	Password *UpdateEventStreamingRequestSinkSinkPrometheusParametersPassword `json:"Password,omitempty" xml:"Password,omitempty" type:"Struct"`
 	// The security group ID.
 	SecurityGroupId *UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty" type:"Struct"`
+	// [Required when TLS is enabled] The ID of the trusted CA certificate, which is the ID of the CA certificate uploaded in Certificate Management Service (CAS). This ID is used to verify the validity of the Prometheus server certificate and prevent man-in-the-middle attacks.
+	//
+	// example:
+	//
+	// {"Value":"1234567-cn-hangzhou","Form":"CONSTANT"}
+	TlsCaCertId *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId `json:"TlsCaCertId,omitempty" xml:"TlsCaCertId,omitempty" type:"Struct"`
+	// [Required for two-way authentication] The ID of the client certificate, which is the ID of the client certificate uploaded in CAS. After you configure this parameter, two-way (mTLS) authentication is enabled, and the Prometheus server verifies the client identity.
+	//
+	// example:
+	//
+	// {"Value":"7654321-cn-hangzhou","Form":"CONSTANT"}
+	TlsClientCertId *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId `json:"TlsClientCertId,omitempty" xml:"TlsClientCertId,omitempty" type:"Struct"`
+	// Specifies whether to enable custom TLS configuration. Valid values: true (enable) and false (disable). After you enable this feature, you can configure one-way or two-way (mTLS) authentication by using TlsCaCertId and TlsClientCertId.
+	//
+	// example:
+	//
+	// {"Value":"true","Form":"CONSTANT"}
+	TlsEnabled *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled `json:"TlsEnabled,omitempty" xml:"TlsEnabled,omitempty" type:"Struct"`
+	// The allowed TLS TLS versions. Separate multiple versions with commas (,). If this parameter is not specified, the default TLS version of the server is used.
+	//
+	// example:
+	//
+	// {"Value":"TLSv1.2,TLSv1.3","Form":"CONSTANT"}
+	TlsProtocols *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols `json:"TlsProtocols,omitempty" xml:"TlsProtocols,omitempty" type:"Struct"`
+	// The name of the Resource Access Management (RAM) role that authorizes EventBridge to read certificate content in Certificate Management Service (CAS). You must create a role in the RAM console and set the trusted service to EventBridge.
+	//
+	// example:
+	//
+	// {"Value":"AliyunEventBridgeAccessingCASRole","Form":"CONSTANT"}
+	TlsRoleName *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName `json:"TlsRoleName,omitempty" xml:"TlsRoleName,omitempty" type:"Struct"`
+	// Specifies whether to verify the hostname in the server certificate. Valid values: true (verify) and false (do not verify). Default value: true.
+	//
+	// example:
+	//
+	// {"Value":"true","Form":"CONSTANT"}
+	TlsVerifyHostname *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname `json:"TlsVerifyHostname,omitempty" xml:"TlsVerifyHostname,omitempty" type:"Struct"`
 	// The Prometheus Remote Write URL.
 	URL *UpdateEventStreamingRequestSinkSinkPrometheusParametersURL `json:"URL,omitempty" xml:"URL,omitempty" type:"Struct"`
 	// The username.
@@ -7116,6 +7184,30 @@ func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetPassword() 
 
 func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetSecurityGroupId() *UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId {
 	return s.SecurityGroupId
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetTlsCaCertId() *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId {
+	return s.TlsCaCertId
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetTlsClientCertId() *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId {
+	return s.TlsClientCertId
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetTlsEnabled() *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled {
+	return s.TlsEnabled
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetTlsProtocols() *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols {
+	return s.TlsProtocols
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetTlsRoleName() *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName {
+	return s.TlsRoleName
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetTlsVerifyHostname() *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname {
+	return s.TlsVerifyHostname
 }
 
 func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) GetURL() *UpdateEventStreamingRequestSinkSinkPrometheusParametersURL {
@@ -7161,6 +7253,36 @@ func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetPassword(v 
 
 func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetSecurityGroupId(v *UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId) *UpdateEventStreamingRequestSinkSinkPrometheusParameters {
 	s.SecurityGroupId = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetTlsCaCertId(v *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) *UpdateEventStreamingRequestSinkSinkPrometheusParameters {
+	s.TlsCaCertId = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetTlsClientCertId(v *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) *UpdateEventStreamingRequestSinkSinkPrometheusParameters {
+	s.TlsClientCertId = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetTlsEnabled(v *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) *UpdateEventStreamingRequestSinkSinkPrometheusParameters {
+	s.TlsEnabled = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetTlsProtocols(v *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) *UpdateEventStreamingRequestSinkSinkPrometheusParameters {
+	s.TlsProtocols = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetTlsRoleName(v *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) *UpdateEventStreamingRequestSinkSinkPrometheusParameters {
+	s.TlsRoleName = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) SetTlsVerifyHostname(v *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) *UpdateEventStreamingRequestSinkSinkPrometheusParameters {
+	s.TlsVerifyHostname = v
 	return s
 }
 
@@ -7212,6 +7334,36 @@ func (s *UpdateEventStreamingRequestSinkSinkPrometheusParameters) Validate() err
 	}
 	if s.SecurityGroupId != nil {
 		if err := s.SecurityGroupId.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.TlsCaCertId != nil {
+		if err := s.TlsCaCertId.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.TlsClientCertId != nil {
+		if err := s.TlsClientCertId.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.TlsEnabled != nil {
+		if err := s.TlsEnabled.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.TlsProtocols != nil {
+		if err := s.TlsProtocols.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.TlsRoleName != nil {
+		if err := s.TlsRoleName.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.TlsVerifyHostname != nil {
+		if err := s.TlsVerifyHostname.Validate(); err != nil {
 			return err
 		}
 	}
@@ -7361,17 +7513,17 @@ func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersData) Validate()
 type UpdateEventStreamingRequestSinkSinkPrometheusParametersHeaderParameters struct {
 	// The transformation format. Valid values:
 	//
-	// - JSONPATH: The JSONPath format.
+	// - JSONPATH: JSONPath.
 	//
-	// - CONSTANT: The constant format.
+	// - CONSTANT: constant.
 	//
-	// - TEMPLATE: The template format.
+	// - TEMPLATE: template.
 	//
 	// example:
 	//
 	// TEMPLATE
 	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
-	// The HTTP request header template style. This parameter is required when Form is set to TEMPLATE. The transformed event content must be in JSON format.
+	// The HTTP request header template style. Specify this parameter when Form is set to TEMPLATE. The transformed event content must be in JSON format.
 	//
 	// example:
 	//
@@ -7381,13 +7533,11 @@ type UpdateEventStreamingRequestSinkSinkPrometheusParametersHeaderParameters str
 	//
 	// }
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The value.
+	// - If Form is set to CONSTANT: the constant value.
 	//
-	// - If Form is CONSTANT: the constant value.
+	// - If Form is set to JSONPATH: the content extracted by using JSONPath.
 	//
-	// - If Form is JSONPATH: the content extracted by JSONPath.
-	//
-	// - If Form is TEMPLATE: the template variable.
+	// - If Form is set to TEMPLATE: the template variable.
 	//
 	// Note: The Value field cannot exceed 10,240 characters.
 	//
@@ -7617,6 +7767,366 @@ func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId)
 }
 
 func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersSecurityGroupId) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId struct {
+	// The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+	//
+	// example:
+	//
+	// CONSTANT
+	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
+	// The template content. Specify this parameter when Form is set to TEMPLATE.
+	//
+	// example:
+	//
+	// ${tlsCaCertId}
+	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
+	// The parameter value. Specify the ID of the CA certificate in CAS.
+	//
+	// example:
+	//
+	// 1234567-cn-hangzhou
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) GetForm() *string {
+	return s.Form
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) GetTemplate() *string {
+	return s.Template
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) GetValue() *string {
+	return s.Value
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) SetForm(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId {
+	s.Form = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) SetTemplate(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId {
+	s.Template = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) SetValue(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId {
+	s.Value = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsCaCertId) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId struct {
+	// The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+	//
+	// example:
+	//
+	// CONSTANT
+	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
+	// The template content. Specify this parameter when Form is set to TEMPLATE.
+	//
+	// example:
+	//
+	// ${tlsClientCertId}
+	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
+	// The parameter value. Enter the ID of the client certificate in Certificate Management Service (CAS).
+	//
+	// example:
+	//
+	// 7654321-cn-hangzhou
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) GetForm() *string {
+	return s.Form
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) GetTemplate() *string {
+	return s.Template
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) GetValue() *string {
+	return s.Value
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) SetForm(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId {
+	s.Form = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) SetTemplate(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId {
+	s.Template = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) SetValue(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId {
+	s.Value = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsClientCertId) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled struct {
+	// The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+	//
+	// example:
+	//
+	// CONSTANT
+	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
+	// The template content. Specify this parameter when Form is set to TEMPLATE.
+	//
+	// example:
+	//
+	// ${tlsEnabled}
+	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
+	// The parameter value. Specify whether to enable TLS. Valid values: true and false.
+	//
+	// example:
+	//
+	// true
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) GetForm() *string {
+	return s.Form
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) GetTemplate() *string {
+	return s.Template
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) GetValue() *string {
+	return s.Value
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) SetForm(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled {
+	s.Form = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) SetTemplate(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled {
+	s.Template = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) SetValue(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled {
+	s.Value = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsEnabled) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols struct {
+	// The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+	//
+	// example:
+	//
+	// CONSTANT
+	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
+	// The template content. Specify this parameter when Form is set to TEMPLATE.
+	//
+	// example:
+	//
+	// ${tlsProtocols}
+	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
+	// The parameter value. Enter the allowed TLS protocol versions and separate multiple versions with commas (,).
+	//
+	// example:
+	//
+	// TLSv1.2,TLSv1.3
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) GetForm() *string {
+	return s.Form
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) GetTemplate() *string {
+	return s.Template
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) GetValue() *string {
+	return s.Value
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) SetForm(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols {
+	s.Form = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) SetTemplate(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols {
+	s.Template = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) SetValue(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols {
+	s.Value = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsProtocols) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName struct {
+	// The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+	//
+	// example:
+	//
+	// CONSTANT
+	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
+	// The template content. Specify this parameter when Form is set to TEMPLATE.
+	//
+	// example:
+	//
+	// ${tlsRoleName}
+	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
+	// The parameter value. Enter the name of the RAM role.
+	//
+	// example:
+	//
+	// AliyunEventBridgeAccessingCASRole
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) GetForm() *string {
+	return s.Form
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) GetTemplate() *string {
+	return s.Template
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) GetValue() *string {
+	return s.Value
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) SetForm(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName {
+	s.Form = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) SetTemplate(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName {
+	s.Template = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) SetValue(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName {
+	s.Value = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsRoleName) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname struct {
+	// The method used to generate the parameter value. Valid values: CONSTANT (constant), JSONPATH (extracted from the event content), and TEMPLATE (template). Default value: CONSTANT.
+	//
+	// example:
+	//
+	// CONSTANT
+	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
+	// The template content. Specify this parameter when Form is set to TEMPLATE.
+	//
+	// example:
+	//
+	// ${tlsVerifyHostname}
+	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
+	// The parameter value. Specify whether to verify the hostname in the server certificate. Valid values: true and false.
+	//
+	// example:
+	//
+	// true
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) GetForm() *string {
+	return s.Form
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) GetTemplate() *string {
+	return s.Template
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) GetValue() *string {
+	return s.Value
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) SetForm(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname {
+	s.Form = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) SetTemplate(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname {
+	s.Template = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) SetValue(v string) *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname {
+	s.Value = &v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersTlsVerifyHostname) Validate() error {
 	return dara.Validate(s)
 }
 
@@ -7859,29 +8369,29 @@ func (s *UpdateEventStreamingRequestSinkSinkPrometheusParametersVpcId) Validate(
 type UpdateEventStreamingRequestSinkSinkRabbitMQParameters struct {
 	// The message content.
 	Body *UpdateEventStreamingRequestSinkSinkRabbitMQParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
+	// The Exchange mode. This parameter is required only when the TargetType parameter is set to Exchange.
 	Exchange *UpdateEventStreamingRequestSinkSinkRabbitMQParametersExchange `json:"Exchange,omitempty" xml:"Exchange,omitempty" type:"Struct"`
-	// The target service type is ApsaraMQ for RabbitMQ.
+	// The target service type is MSMQ for RabbitMQ.
 	InstanceId *UpdateEventStreamingRequestSinkSinkRabbitMQParametersInstanceId `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Struct"`
 	// The message ID.
 	MessageId *UpdateEventStreamingRequestSinkSinkRabbitMQParametersMessageId `json:"MessageId,omitempty" xml:"MessageId,omitempty" type:"Struct"`
-	// The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original private network configuration, you must specify these network parameters together.
+	// The network type configuration used to connect to the target ApsaraMQ for RabbitMQ instance. When PrivateNetwork is used, VpcId, VSwitchIds, and SecurityGroupId must be configured at the same time. When updating an event stream, if you want to retain the original private network configuration, you must specify these network parameters at the same time.
 	NetworkType *UpdateEventStreamingRequestSinkSinkRabbitMQParametersNetworkType `json:"NetworkType,omitempty" xml:"NetworkType,omitempty" type:"Struct"`
 	// The filter properties.
 	Properties *UpdateEventStreamingRequestSinkSinkRabbitMQParametersProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Struct"`
-	// Queue mode. This parameter is required only when the TargetType parameter is set to Queue.
+	// The Queue mode. This parameter is required only when the TargetType parameter is set to Queue.
 	QueueName *UpdateEventStreamingRequestSinkSinkRabbitMQParametersQueueName `json:"QueueName,omitempty" xml:"QueueName,omitempty" type:"Struct"`
-	// The routing rule for messages. This parameter is required only when the TargetType parameter is set to Exchange.
+	// The routing rule of the message. This parameter is required only when the TargetType parameter is set to Exchange.
 	RoutingKey *UpdateEventStreamingRequestSinkSinkRabbitMQParametersRoutingKey `json:"RoutingKey,omitempty" xml:"RoutingKey,omitempty" type:"Struct"`
-	// The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+	// The security group configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
 	SecurityGroupId *UpdateEventStreamingRequestSinkSinkRabbitMQParametersSecurityGroupId `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty" type:"Struct"`
 	// The target type.
 	TargetType *UpdateEventStreamingRequestSinkSinkRabbitMQParametersTargetType `json:"TargetType,omitempty" xml:"TargetType,omitempty" type:"Struct"`
-	// The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+	// The vSwitch configuration used to connect to the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
 	VSwitchIds *UpdateEventStreamingRequestSinkSinkRabbitMQParametersVSwitchIds `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Struct"`
-	// The name of the vhost in the ApsaraMQ for RabbitMQ instance.
+	// The name of the vhost for the MSMQ for RabbitMQ instance.
 	VirtualHostName *UpdateEventStreamingRequestSinkSinkRabbitMQParametersVirtualHostName `json:"VirtualHostName,omitempty" xml:"VirtualHostName,omitempty" type:"Struct"`
-	// The VPC configuration for the target ApsaraMQ for RabbitMQ instance. This parameter is required when the value of NetworkType is set to PrivateNetwork.
+	// The VPC configuration of the target ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType.Value is set to PrivateNetwork.
 	VpcId *UpdateEventStreamingRequestSinkSinkRabbitMQParametersVpcId `json:"VpcId,omitempty" xml:"VpcId,omitempty" type:"Struct"`
 }
 
@@ -8156,7 +8666,7 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersExchange struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the exchange in the ApsaraMQ for RabbitMQ instance.
+	// The name of the exchange for the MSMQ for RabbitMQ instance.
 	//
 	// example:
 	//
@@ -8216,7 +8726,7 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersInstanceId struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The instance ID of the ApsaraMQ for RabbitMQ instance.
+	// The instance ID of the MSMQ for RabbitMQ instance.
 	//
 	// example:
 	//
@@ -8334,13 +8844,13 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersNetworkType struct {
 	//
 	// CONSTANT
 	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
-	// The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+	// The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
 	//
 	// example:
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet, and PrivateNetwork, which indicates a VPC.
+	// The network type used to connect to the target ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork, which indicates the Internet. PrivateNetwork, which indicates a VPC.
 	//
 	// example:
 	//
@@ -8464,7 +8974,7 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersQueueName struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the queue in the instance.
+	// The name of the queue for the instance.
 	//
 	// example:
 	//
@@ -8524,7 +9034,7 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersRoutingKey struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The routing rule for messages.
+	// The routing rule of the message.
 	//
 	// example:
 	//
@@ -8578,7 +9088,7 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersSecurityGroupId struct
 	//
 	// CONSTANT
 	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
-	// The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+	// The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
 	//
 	// example:
 	//
@@ -8702,13 +9212,13 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersVSwitchIds struct {
 	//
 	// CONSTANT
 	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
-	// The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+	// The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
 	//
 	// example:
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas.
+	// The vSwitch IDs used to connect to the target ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,).
 	//
 	// example:
 	//
@@ -8768,7 +9278,7 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersVirtualHostName struct
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the vhost in the ApsaraMQ for RabbitMQ instance.
+	// The name of the vhost for the MSMQ for RabbitMQ instance.
 	//
 	// example:
 	//
@@ -8822,7 +9332,7 @@ type UpdateEventStreamingRequestSinkSinkRabbitMQParametersVpcId struct {
 	//
 	// CONSTANT
 	Form *string `json:"Form,omitempty" xml:"Form,omitempty"`
-	// The template content. This network parameter uses a fixed value and does not require template conversion. You do not need to specify this field.
+	// The template content. This network parameter uses a fixed value configuration and does not perform template conversion. You do not need to specify this field.
 	//
 	// example:
 	//
@@ -8888,15 +9398,15 @@ type UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParameters struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance.
+	// - Cloud_4: Alibaba Cloud Message Queue for Apache RocketMQ 4.0 instance.
 	//
-	// - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
+	// - Cloud_5: Alibaba Cloud Message Queue for Apache RocketMQ 5.0 instance.
 	//
 	// example:
 	//
 	// Cloud_4
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The topic of the ApsaraMQ for RocketMQ instance.
+	// The topic of the Message Queue for Apache RocketMQ instance.
 	Topic *UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
 }
 
@@ -9105,7 +9615,7 @@ type UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParametersTopic struct
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The name of the topic in the ApsaraMQ for RocketMQ instance.
+	// The name of the topic in the Message Queue for Apache RocketMQ instance.
 	//
 	// example:
 	//
@@ -9155,11 +9665,11 @@ func (s *UpdateEventStreamingRequestSinkSinkRocketMQCheckpointParametersTopic) V
 type UpdateEventStreamingRequestSinkSinkRocketMQParameters struct {
 	// The message content.
 	Body *UpdateEventStreamingRequestSinkSinkRocketMQParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The message delivery order type. This parameter is optional. Default value: Concurrent delivery.
+	// The delivery order type of messages. This parameter is optional. Default value: Concurrent delivery.
 	DeliveryOrderType *UpdateEventStreamingRequestSinkSinkRocketMQParametersDeliveryOrderType `json:"DeliveryOrderType,omitempty" xml:"DeliveryOrderType,omitempty" type:"Struct"`
 	// The endpoint of the instance.
 	InstanceEndpoint *UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceEndpoint `json:"InstanceEndpoint,omitempty" xml:"InstanceEndpoint,omitempty" type:"Struct"`
-	// The destination service type is Message Queue for RocketMQ.
+	// The target service type is ApsaraMQ for RocketMQ.
 	InstanceId *UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceId `json:"InstanceId,omitempty" xml:"InstanceId,omitempty" type:"Struct"`
 	// The password of the instance.
 	InstancePassword *UpdateEventStreamingRequestSinkSinkRocketMQParametersInstancePassword `json:"InstancePassword,omitempty" xml:"InstancePassword,omitempty" type:"Struct"`
@@ -9181,11 +9691,11 @@ type UpdateEventStreamingRequestSinkSinkRocketMQParameters struct {
 	SecurityGroupId *UpdateEventStreamingRequestSinkSinkRocketMQParametersSecurityGroupId `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty" type:"Struct"`
 	// The sharding key of the message.
 	//
-	// > When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when messages are written to the downstream service. When Source is set to RocketMQ, ShardingKey can be left empty. In this case, the message sharding key is generated by concatenating the upstream BrokerName and QueueId.
+	// > When DeliveryOrderType is set to Orderly, this parameter specifies the event content transformation rule for the ShardingKey attribute when writing messages downstream. When the source is RocketMQ, ShardingKey can be left empty. In this case, the message ShardingKey is generated by concatenating the upstream BrokerName and QueueId.
 	ShardingKey *UpdateEventStreamingRequestSinkSinkRocketMQParametersShardingKey `json:"ShardingKey,omitempty" xml:"ShardingKey,omitempty" type:"Struct"`
 	// The filter properties.
 	Tags *UpdateEventStreamingRequestSinkSinkRocketMQParametersTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Struct"`
-	// The topic of the Message Queue for RocketMQ instance.
+	// The topic of the ApsaraMQ for RocketMQ instance.
 	Topic *UpdateEventStreamingRequestSinkSinkRocketMQParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
 	// The vSwitch ID.
 	VSwitchIds *UpdateEventStreamingRequestSinkSinkRocketMQParametersVSwitchIds `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty" type:"Struct"`
@@ -9630,7 +10140,7 @@ type UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceId struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The instance ID of the Message Queue for RocketMQ.
+	// The instance ID of the ApsaraMQ for RocketMQ instance.
 	//
 	// example:
 	//
@@ -9752,11 +10262,11 @@ type UpdateEventStreamingRequestSinkSinkRocketMQParametersInstanceType struct {
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default).
+	// - Cloud_4: ApsaraMQ for RocketMQ 4.0 instance (default)
 	//
-	// - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance.
+	// - Cloud_5: ApsaraMQ for RocketMQ 5.0 instance
 	//
-	// - SelfBuilt: Self-managed Apache RocketMQ cluster.
+	// - SelfBuilt: Self-managed Apache RocketMQ cluster
 	//
 	// example:
 	//
@@ -10252,7 +10762,7 @@ type UpdateEventStreamingRequestSinkSinkRocketMQParametersTopic struct {
 	//
 	// The value of ${key} is ${value}!
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The topic of the Message Queue for RocketMQ instance.
+	// The topic of the ApsaraMQ for RocketMQ instance.
 	//
 	// example:
 	//
@@ -10420,23 +10930,23 @@ func (s *UpdateEventStreamingRequestSinkSinkRocketMQParametersVpcId) Validate() 
 }
 
 type UpdateEventStreamingRequestSinkSinkSLSParameters struct {
-	// The content sent to Simple Log Service.
+	// The content sent to SLS.
 	Body *UpdateEventStreamingRequestSinkSinkSLSParametersBody `json:"Body,omitempty" xml:"Body,omitempty" type:"Struct"`
-	// The custom key-value pairs for logs. This parameter takes effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
+	// The custom key-value pairs for logs, which take effect only when ContentType is set to KeyValue. Each key-value pair is represented by Key_n and Value_n.
 	ContentSchema *UpdateEventStreamingRequestSinkSinkSLSParametersContentSchema `json:"ContentSchema,omitempty" xml:"ContentSchema,omitempty" type:"Struct"`
-	// The Simple Log Service data format. Valid values:
+	// The SLS data format. You can select the default value or configure specified key-value pairs:
 	//
 	// - JSON
 	//
 	// - KeyValue
 	ContentType *UpdateEventStreamingRequestSinkSinkSLSParametersContentType `json:"ContentType,omitempty" xml:"ContentType,omitempty" type:"Struct"`
-	// The Simple Log Service Logstore.
+	// The Simple Log Service (SLS) Logstore.
 	LogStore *UpdateEventStreamingRequestSinkSinkSLSParametersLogStore `json:"LogStore,omitempty" xml:"LogStore,omitempty" type:"Struct"`
-	// The Simple Log Service project.
+	// The Simple Log Service (SLS) project.
 	Project *UpdateEventStreamingRequestSinkSinkSLSParametersProject `json:"Project,omitempty" xml:"Project,omitempty" type:"Struct"`
-	// To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.
+	// When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.
 	RoleName *UpdateEventStreamingRequestSinkSinkSLSParametersRoleName `json:"RoleName,omitempty" xml:"RoleName,omitempty" type:"Struct"`
-	// The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.
+	// The topic where the log is located, corresponding to the SLS reserved field "topic".
 	Topic *UpdateEventStreamingRequestSinkSinkSLSParametersTopic `json:"Topic,omitempty" xml:"Topic,omitempty" type:"Struct"`
 }
 
@@ -10687,7 +11197,7 @@ type UpdateEventStreamingRequestSinkSinkSLSParametersContentType struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The Simple Log Service data format.
+	// The SLS data format.
 	//
 	// example:
 	//
@@ -10747,7 +11257,7 @@ type UpdateEventStreamingRequestSinkSinkSLSParametersLogStore struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The Simple Log Service Logstore.
+	// The Simple Log Service (SLS) Logstore.
 	//
 	// example:
 	//
@@ -10807,7 +11317,7 @@ type UpdateEventStreamingRequestSinkSinkSLSParametersProject struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The Simple Log Service project.
+	// The Simple Log Service (SLS) project.
 	//
 	// example:
 	//
@@ -10867,7 +11377,7 @@ type UpdateEventStreamingRequestSinkSinkSLSParametersRoleName struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// To authorize EventBridge to use this role to read Simple Log Service logs, the following condition must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and set the trusted service to the event bus.
+	// When granting authorization for the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service, and select event bus for Trusted Service.
 	//
 	// example:
 	//
@@ -10927,7 +11437,7 @@ type UpdateEventStreamingRequestSinkSinkSLSParametersTopic struct {
 	//
 	// Template string (if any)
 	Template *string `json:"Template,omitempty" xml:"Template,omitempty"`
-	// The topic to which the logs belong, which corresponds to the reserved Simple Log Service field topic.
+	// The topic where the log is located, corresponding to the SLS reserved field "topic".
 	//
 	// example:
 	//
@@ -10975,9 +11485,9 @@ func (s *UpdateEventStreamingRequestSinkSinkSLSParametersTopic) Validate() error
 }
 
 type UpdateEventStreamingRequestSource struct {
-	// The open-source Kafka parameter settings.
+	// The parameter settings for open-source Kafka.
 	SourceApacheKafkaParameters *UpdateEventStreamingRequestSourceSourceApacheKafkaParameters `json:"SourceApacheKafkaParameters,omitempty" xml:"SourceApacheKafkaParameters,omitempty" type:"Struct"`
-	// The RocketMQ Checkpoint source.
+	// The parameters for ApsaraMQ for RocketMQ checkpoint as the source.
 	SourceApacheRocketMQCheckpointParameters *UpdateEventStreamingRequestSourceSourceApacheRocketMQCheckpointParameters `json:"SourceApacheRocketMQCheckpointParameters,omitempty" xml:"SourceApacheRocketMQCheckpointParameters,omitempty" type:"Struct"`
 	// The custom Apache Kafka connector event source.
 	SourceCustomizedKafkaConnectorParameters *UpdateEventStreamingRequestSourceSourceCustomizedKafkaConnectorParameters `json:"SourceCustomizedKafkaConnectorParameters,omitempty" xml:"SourceCustomizedKafkaConnectorParameters,omitempty" type:"Struct"`
@@ -10985,37 +11495,47 @@ type UpdateEventStreamingRequestSource struct {
 	SourceCustomizedKafkaParameters *UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters `json:"SourceCustomizedKafkaParameters,omitempty" xml:"SourceCustomizedKafkaParameters,omitempty" type:"Struct"`
 	// The DTS event source.
 	SourceDTSParameters *UpdateEventStreamingRequestSourceSourceDTSParameters `json:"SourceDTSParameters,omitempty" xml:"SourceDTSParameters,omitempty" type:"Struct"`
+	// The configuration parameters when the event stream source is a DingTalk knowledge base. This parameter is passed only when the Source type is DingTalk knowledge base.
+	//
+	// example:
+	//
+	// {"AppKey":"dingxxxxxxxxxxxx","WorkspaceName":"产品文档中心","LoadMode":"single"}
+	SourceDingTalkDocsParameters *SourceDingTalkDocsParameters `json:"SourceDingTalkDocsParameters,omitempty" xml:"SourceDingTalkDocsParameters,omitempty"`
 	// The event bus source.
 	SourceEventBusParameters *UpdateEventStreamingRequestSourceSourceEventBusParameters `json:"SourceEventBusParameters,omitempty" xml:"SourceEventBusParameters,omitempty" type:"Struct"`
 	// The Lark document source parameters.
 	SourceFeiShuDocsParameters *SourceFeiShuDocsParameters `json:"SourceFeiShuDocsParameters,omitempty" xml:"SourceFeiShuDocsParameters,omitempty"`
 	// The JDBC data source parameters.
 	SourceJDBCParameters *SourceJDBCParameters `json:"SourceJDBCParameters,omitempty" xml:"SourceJDBCParameters,omitempty"`
-	// The Kafka source.
+	// The parameters for ApsaraMQ for Kafka as the source.
 	SourceKafkaParameters *UpdateEventStreamingRequestSourceSourceKafkaParameters `json:"SourceKafkaParameters,omitempty" xml:"SourceKafkaParameters,omitempty" type:"Struct"`
 	// The parameters for Simple Message Queue (formerly MNS) as the source.
 	SourceMNSParameters *UpdateEventStreamingRequestSourceSourceMNSParameters `json:"SourceMNSParameters,omitempty" xml:"SourceMNSParameters,omitempty" type:"Struct"`
 	// The MQTT event source.
 	SourceMQTTParameters *UpdateEventStreamingRequestSourceSourceMQTTParameters `json:"SourceMQTTParameters,omitempty" xml:"SourceMQTTParameters,omitempty" type:"Struct"`
-	// The MySQL event source.
+	// The MySQL source.
+	//
+	// example:
+	//
+	// {\"User\":\"qianwenai\",\"NetworkType\":\"PublicNetwork\",\"Port\":3306,\"HostName\":\"47.98.116.37\",\"Password\":\"***\"}
 	SourceMySQLParameters *SourceMySQLParameters `json:"SourceMySQLParameters,omitempty" xml:"SourceMySQLParameters,omitempty"`
 	// The OSS event source.
 	SourceOSSParameters *UpdateEventStreamingRequestSourceSourceOSSParameters `json:"SourceOSSParameters,omitempty" xml:"SourceOSSParameters,omitempty" type:"Struct"`
-	// The open source RabbitMQ event source.
+	// The open-source RabbitMQ source.
 	SourceOpenSourceRabbitMQParameters *UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters `json:"SourceOpenSourceRabbitMQParameters,omitempty" xml:"SourceOpenSourceRabbitMQParameters,omitempty" type:"Struct"`
 	// The PostgreSQL data source parameters.
 	SourcePostgreSQLParameters *SourcePostgreSQLParameters `json:"SourcePostgreSQLParameters,omitempty" xml:"SourcePostgreSQLParameters,omitempty"`
 	// The Prometheus event source.
 	SourcePrometheusParameters *UpdateEventStreamingRequestSourceSourcePrometheusParameters `json:"SourcePrometheusParameters,omitempty" xml:"SourcePrometheusParameters,omitempty" type:"Struct"`
-	// The ApsaraMQ for RabbitMQ metadata source parameters.
+	// The metadata source parameters for the message queue MSMQ for RabbitMQ.
 	SourceRabbitMQMetaParameters *SourceRabbitMQMetaParameters `json:"SourceRabbitMQMetaParameters,omitempty" xml:"SourceRabbitMQMetaParameters,omitempty"`
-	// The ApsaraMQ for RabbitMQ message synchronization source parameters.
+	// The message synchronization source parameters for the message queue MSMQ for RabbitMQ.
 	SourceRabbitMQMsgSyncParameters *SourceRabbitMQMsgSyncParameters `json:"SourceRabbitMQMsgSyncParameters,omitempty" xml:"SourceRabbitMQMsgSyncParameters,omitempty"`
-	// The RabbitMQ source.
+	// The parameters for ApsaraMQ for RabbitMQ as the source.
 	SourceRabbitMQParameters *UpdateEventStreamingRequestSourceSourceRabbitMQParameters `json:"SourceRabbitMQParameters,omitempty" xml:"SourceRabbitMQParameters,omitempty" type:"Struct"`
-	// The RocketMQ Checkpoint source.
+	// The parameters for ApsaraMQ for RocketMQ checkpoint as the source.
 	SourceRocketMQCheckpointParameters *UpdateEventStreamingRequestSourceSourceRocketMQCheckpointParameters `json:"SourceRocketMQCheckpointParameters,omitempty" xml:"SourceRocketMQCheckpointParameters,omitempty" type:"Struct"`
-	// The RocketMQ source.
+	// The parameters for ApsaraMQ for RocketMQ as the source.
 	SourceRocketMQParameters *UpdateEventStreamingRequestSourceSourceRocketMQParameters `json:"SourceRocketMQParameters,omitempty" xml:"SourceRocketMQParameters,omitempty" type:"Struct"`
 	// The SLS event source.
 	SourceSLSParameters *UpdateEventStreamingRequestSourceSourceSLSParameters `json:"SourceSLSParameters,omitempty" xml:"SourceSLSParameters,omitempty" type:"Struct"`
@@ -11047,6 +11567,10 @@ func (s *UpdateEventStreamingRequestSource) GetSourceCustomizedKafkaParameters()
 
 func (s *UpdateEventStreamingRequestSource) GetSourceDTSParameters() *UpdateEventStreamingRequestSourceSourceDTSParameters {
 	return s.SourceDTSParameters
+}
+
+func (s *UpdateEventStreamingRequestSource) GetSourceDingTalkDocsParameters() *SourceDingTalkDocsParameters {
+	return s.SourceDingTalkDocsParameters
 }
 
 func (s *UpdateEventStreamingRequestSource) GetSourceEventBusParameters() *UpdateEventStreamingRequestSourceSourceEventBusParameters {
@@ -11139,6 +11663,11 @@ func (s *UpdateEventStreamingRequestSource) SetSourceCustomizedKafkaParameters(v
 
 func (s *UpdateEventStreamingRequestSource) SetSourceDTSParameters(v *UpdateEventStreamingRequestSourceSourceDTSParameters) *UpdateEventStreamingRequestSource {
 	s.SourceDTSParameters = v
+	return s
+}
+
+func (s *UpdateEventStreamingRequestSource) SetSourceDingTalkDocsParameters(v *SourceDingTalkDocsParameters) *UpdateEventStreamingRequestSource {
+	s.SourceDingTalkDocsParameters = v
 	return s
 }
 
@@ -11253,6 +11782,11 @@ func (s *UpdateEventStreamingRequestSource) Validate() error {
 			return err
 		}
 	}
+	if s.SourceDingTalkDocsParameters != nil {
+		if err := s.SourceDingTalkDocsParameters.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.SourceEventBusParameters != nil {
 		if err := s.SourceEventBusParameters.Validate(); err != nil {
 			return err
@@ -11342,7 +11876,7 @@ func (s *UpdateEventStreamingRequestSource) Validate() error {
 }
 
 type UpdateEventStreamingRequestSourceSourceApacheKafkaParameters struct {
-	// The endpoints.
+	// The endpoint.
 	//
 	// example:
 	//
@@ -11354,17 +11888,17 @@ type UpdateEventStreamingRequestSourceSourceApacheKafkaParameters struct {
 	//
 	// DEFAULT_GROUP
 	ConsumerGroup *string `json:"ConsumerGroup,omitempty" xml:"ConsumerGroup,omitempty"`
-	// The Kafka network type.
+	// The network type of Kafka.
 	//
 	// example:
 	//
 	// PrivateNetwork
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The consumption checkpoint. Valid values:
+	// The consumption offset. Valid values:
 	//
-	// - latest: The system reads data from the latest checkpoint.
+	// - latest: The system reads data from the latest offset.
 	//
-	// - earliest: The system reads data from the earliest checkpoint. This value is only supported for the first initialization of an unused consumer group.
+	// - earliest: The system reads data from the earliest offset. This value is supported only for the initial initialization of an unused consumer group.
 	//
 	// example:
 	//
@@ -11376,19 +11910,19 @@ type UpdateEventStreamingRequestSourceSourceApacheKafkaParameters struct {
 	//
 	// "SaslMechanism"
 	SaslMechanism *string `json:"SaslMechanism,omitempty" xml:"SaslMechanism,omitempty"`
-	// The Kafka SASL authentication password.
+	// The password for Kafka SASL authentication.
 	//
 	// example:
 	//
 	// yourPassword
 	SaslPassword *string `json:"SaslPassword,omitempty" xml:"SaslPassword,omitempty"`
-	// The Kafka SASL authentication username.
+	// The username for Kafka SASL authentication.
 	//
 	// example:
 	//
 	// "SaslUser"
 	SaslUser *string `json:"SaslUser,omitempty" xml:"SaslUser,omitempty"`
-	// The security group ID of the Kafka event source.
+	// The security group ID of the Kafka source.
 	//
 	// example:
 	//
@@ -11406,21 +11940,21 @@ type UpdateEventStreamingRequestSourceSourceApacheKafkaParameters struct {
 	//
 	// SASL_SSL
 	SecurityProtocol *string `json:"SecurityProtocol,omitempty" xml:"SecurityProtocol,omitempty"`
-	// [Required for encrypted private keys] The Kafka client private key password. This parameter is required when the client private key is encrypted (the PEM file contains the \\"Proc-Type: 4,ENCRYPTED\\" or \\"ENCRYPTED\\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is only used to decrypt the private key and is unrelated to Kafka authentication.
+	// [Required for encrypted private keys] The Kafka client private key password. This password is required when the client private key is encrypted (that is, the PEM file contains the \"Proc-Type: 4,ENCRYPTED\" or \"ENCRYPTED\" tag). Leave this parameter empty if the private key is not encrypted. Note: This password is used only to decrypt the private key and is unrelated to Kafka authentication.
 	//
 	// example:
 	//
 	// yourPassword
 	SslKeyPassword *string `json:"SslKeyPassword,omitempty" xml:"SslKeyPassword,omitempty"`
-	// [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication is enabled on the Kafka server (ssl.client.auth=required). Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\" before concatenation and Base64 encoding.
+	// [Required for mutual authentication] The Kafka client certificate chain. This parameter is required when mutual SSL authentication (ssl.client.auth=required) is enabled on the Kafka server. Format requirements: Base64-encoded PEM format, including the client certificate and the complete certificate chain (client certificate first, followed by intermediate CA certificates, and root CA certificate optional). Note: Ensure that each PEM file content starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\", and encode the concatenated content in Base64.
 	//
 	// example:
 	//
 	// "SslKeystoreCertificateChain"
 	SslKeystoreCertificateChain *string `json:"SslKeystoreCertificateChain,omitempty" xml:"SslKeystoreCertificateChain,omitempty"`
-	// [Required for bidirectional authentication] The SSL private key configuration object. This parameter is required when bidirectional SSL authentication is enabled on the Kafka server. Only the KMS mode is supported for keys: specify the Key Management Service (KMS) resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory for higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
+	// [Required for bidirectional authentication] The SSL private key configuration object. When bidirectional SSL authentication is enabled on the Kafka server, the client private key is required. The key supports only the KMS pattern: specify the Key Management Service (KMS) EPS resource that stores the private key by using KmsArn. The system retrieves the private key content from KMS only in memory, which provides higher security. Configuration example: {"KmsArn": "acs:kms:cn-hangzhou:123456789:secret/ssl-key-xxxx", "KmsSecretValueKey": "keystore_private_key"}.
 	SslKeystoreKey *UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey `json:"SslKeystoreKey,omitempty" xml:"SslKeystoreKey,omitempty" type:"Struct"`
-	// [Required for SSL] The Kafka server trusted certificate. This parameter is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \\"-----BEGIN CERTIFICATE-----\\" and ends with \\"-----END CERTIFICATE-----\\"). If Kafka uses a self-signed certificate, provide the CA certificate that issued it.
+	// [Required for SSL] The Kafka server trusted certificate. This certificate is used to authenticate the validity of the Kafka broker SSL certificate and prevent man-in-the-middle attacks. Format requirements: PEM format with Base64 encoding, typically containing the Kafka server CA certificate or the server certificate itself. Example: Perform Base64 encoding on the PEM file content of the CA certificate (ensure it starts with \"-----BEGIN CERTIFICATE-----\" and ends with \"-----END CERTIFICATE-----\"). If Kafka uses a self-signed certificate, you must provide the CA certificate that issued the certificate.
 	//
 	// example:
 	//
@@ -11432,7 +11966,7 @@ type UpdateEventStreamingRequestSourceSourceApacheKafkaParameters struct {
 	//
 	// LTC_CACHE_PRD
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The vSwitch IDs of the Kafka event source.
+	// The vSwitch IDs of the Kafka source.
 	//
 	// example:
 	//
@@ -11450,7 +11984,7 @@ type UpdateEventStreamingRequestSourceSourceApacheKafkaParameters struct {
 	//
 	// JSON
 	ValueDataType *string `json:"ValueDataType,omitempty" xml:"ValueDataType,omitempty"`
-	// The VPC ID of the Kafka event source.
+	// The VPC ID of the Kafka source.
 	//
 	// example:
 	//
@@ -11629,13 +12163,13 @@ func (s *UpdateEventStreamingRequestSourceSourceApacheKafkaParameters) Validate(
 }
 
 type UpdateEventStreamingRequestSourceSourceApacheKafkaParametersSslKeystoreKey struct {
-	// [Required] The KMS resource ARN for storing the SSL private key. This parameter is used to locate the KMS instance that stores the client private key. Format example: \\"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\\". To obtain the ARN, view the ARN information of the corresponding key in the KMS console.
+	// [Required] The ARN of the KMS resource that stores the SSL private key. This ARN is used to locate the KMS instance that stores the client private key. Format example: \"acs:kms:cn-hangzhou:123456789:secret/ssl-keystore-key-xxxx\". How to obtain: View the ARN information of the corresponding key in the KMS console.
 	//
 	// example:
 	//
 	// "KmsArn"
 	KmsArn *string `json:"KmsArn,omitempty" xml:"KmsArn,omitempty"`
-	// [KMS KV mode] The key name in the KMS secret. When the KMS secret is a key-value (KV) pair, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \\"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\\", enter \\"ssl_keystore_key\\". If the KMS secret is in plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
+	// [KMS KV mode] The key name in the KMS secret. When the secret stored in KMS uses a key-value (KV) structure, specify this parameter to indicate the key corresponding to the SSL private key. Example: If the KMS secret is \"{"ssl_keystore_key":"-----BEGIN PRIVATE KEY-----...","ssl_truststore_key":"..."}\", enter \"ssl_keystore_key\". If the KMS secret uses the plaintext mode (directly storing the PEM content of the private key), leave this parameter empty.
 	//
 	// example:
 	//
@@ -11952,7 +12486,7 @@ func (s *UpdateEventStreamingRequestSourceSourceCustomizedKafkaConnectorParamete
 }
 
 type UpdateEventStreamingRequestSourceSourceCustomizedKafkaParameters struct {
-	// The instance ID of MSMQ for Apache Kafka.
+	// The instance ID of Message Queue for Apache Kafka.
 	//
 	// example:
 	//
@@ -11988,13 +12522,13 @@ type UpdateEventStreamingRequestSourceSourceDTSParameters struct {
 	//
 	// "BrokerUrl"
 	BrokerUrl *string `json:"BrokerUrl,omitempty" xml:"BrokerUrl,omitempty"`
-	// The consumption checkpoint, which is the timestamp when the SDK client consumes the first piece of data. The value is a UNIX timestamp.
+	// The consumption checkpoint, which is the timestamp when the SDK client consumes the first data record. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1620962769
 	InitCheckPoint *int64 `json:"InitCheckPoint,omitempty" xml:"InitCheckPoint,omitempty"`
-	// The password of the consumer group.
+	// The password of the consumer group account.
 	//
 	// example:
 	//
@@ -12147,7 +12681,7 @@ func (s *UpdateEventStreamingRequestSourceSourceEventBusParameters) Validate() e
 }
 
 type UpdateEventStreamingRequestSourceSourceKafkaParameters struct {
-	// The ID of the consumer group that subscribes to the topic.
+	// The group ID of the consumer that subscribes to the topic.
 	//
 	// example:
 	//
@@ -12159,7 +12693,7 @@ type UpdateEventStreamingRequestSourceSourceKafkaParameters struct {
 	//
 	// i-8vbh4a5b9yfhgkkzm****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The network configuration. Default value: Default. The value for a VPC is PublicNetwork.
+	// The network configuration. Default value: Default. For a VPC network, the value is PublicNetwork.
 	//
 	// example:
 	//
@@ -12183,7 +12717,7 @@ type UpdateEventStreamingRequestSourceSourceKafkaParameters struct {
 	//
 	// sg-uf6jcm3y5hcs7hkl****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The name of the topic.
+	// The topic name.
 	//
 	// example:
 	//
@@ -12197,17 +12731,17 @@ type UpdateEventStreamingRequestSourceSourceKafkaParameters struct {
 	VSwitchIds *string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty"`
 	// The encoding and decoding parameter. Valid values:
 	//
-	// - Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
+	//   a. Json: The existing logic. Bytes are decoded into character strings by using UTF-8 and parsed as JSON.
 	//
-	// - Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
+	//   b. Text: Bytes are decoded into character strings by using UTF-8 and directly placed in the payload.
 	//
-	// - Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.
+	//   c. Binary: Bytes are encoded into character strings by using Base64 encoding and placed in the payload.
 	//
 	// example:
 	//
 	// Text
 	ValueDataType *string `json:"ValueDataType,omitempty" xml:"ValueDataType,omitempty"`
-	// The ID of the VPC.
+	// The VPC ID.
 	//
 	// example:
 	//
@@ -12324,7 +12858,7 @@ type UpdateEventStreamingRequestSourceSourceMNSParameters struct {
 	//
 	// true
 	IsBase64Decode *bool `json:"IsBase64Decode,omitempty" xml:"IsBase64Decode,omitempty"`
-	// The name of the queue.
+	// The queue name.
 	//
 	// example:
 	//
@@ -12414,13 +12948,13 @@ type UpdateEventStreamingRequestSourceSourceMQTTParameters struct {
 	//
 	// sg-bp1iv19sp1msc7zot4****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The name of the topic.
+	// The topic name.
 	//
 	// example:
 	//
 	// topic_empower_1642400400779
 	Topic *string `json:"Topic,omitempty" xml:"Topic,omitempty"`
-	// The IDs of the vSwitches.
+	// The vSwitch IDs.
 	//
 	// example:
 	//
@@ -12525,13 +13059,13 @@ type UpdateEventStreamingRequestSourceSourceOSSParameters struct {
 	//
 	// bucket_abc
 	BucketName *string `json:"BucketName,omitempty" xml:"BucketName,omitempty"`
-	// The delimiter used as the chunk identifier for text in chunk loading mode. Default value:
+	// The delimiter. In chunk loading mode, this delimiter is used as the chunk identifier for text. Default value:
 	//
-	// .
+	//  (line break).
 	//
 	// example:
 	//
-	// \\n
+	// \n
 	Delimiter *string `json:"Delimiter,omitempty" xml:"Delimiter,omitempty"`
 	// The file extension whitelist.
 	//
@@ -12545,13 +13079,7 @@ type UpdateEventStreamingRequestSourceSourceOSSParameters struct {
 	//
 	// TextLoader
 	LoadFormat *string `json:"LoadFormat,omitempty" xml:"LoadFormat,omitempty"`
-	// The data loading mode. Valid values:
-	//
-	// - single: Loads a single document.
-	//
-	// - element: Loads data in chunks.
-	//
-	// Default value: single.
+	// The data loading mode. Valid values: single and element. A value of single indicates single-document loading, and a value of element indicates chunk loading. Default value: single.
 	//
 	// example:
 	//
@@ -12563,7 +13091,7 @@ type UpdateEventStreamingRequestSourceSourceOSSParameters struct {
 	//
 	// fun/document/
 	Prefix *string `json:"Prefix,omitempty" xml:"Prefix,omitempty"`
-	// The name of the role that authorizes EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
+	// The name of the RAM role that grants authorization to the event bus EventBridge to read OSS files. The role must have at least read-only permissions on OSS.
 	//
 	// example:
 	//
@@ -12675,13 +13203,13 @@ type UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters struct 
 	//
 	// PrivateNetwork
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The password used to connect to the open source RabbitMQ instance.
+	// The password used to connect to the open-source RabbitMQ instance.
 	//
 	// example:
 	//
 	// yourPassword
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The name of the queue for the open source RabbitMQ instance.
+	// The queue name of the open-source RabbitMQ instance.
 	//
 	// example:
 	//
@@ -12693,7 +13221,7 @@ type UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters struct 
 	//
 	// sg-m5edtu24f12345****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The username used to connect to the open source RabbitMQ instance.
+	// The username used to connect to the open-source RabbitMQ instance.
 	//
 	// example:
 	//
@@ -12705,7 +13233,7 @@ type UpdateEventStreamingRequestSourceSourceOpenSourceRabbitMQParameters struct 
 	//
 	// vsw-m5ev8asdc6h12345****
 	VSwitchIds *string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty"`
-	// The name of the virtual host for the open source RabbitMQ instance.
+	// The vhost name of the open-source RabbitMQ instance.
 	//
 	// example:
 	//
@@ -12936,19 +13464,13 @@ func (s *UpdateEventStreamingRequestSourceSourcePrometheusParameters) Validate()
 }
 
 type UpdateEventStreamingRequestSourceSourceRabbitMQParameters struct {
-	// The instance ID of ApsaraMQ for RabbitMQ.
+	// The instance ID of the ApsaraMQ for RabbitMQ instance.
 	//
 	// example:
 	//
 	// i-f8z9lqkldlb4oxsxwwub
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The network type used to connect to the source RabbitMQ instance. Valid values:
-	//
-	// - PublicNetwork: Internet.
-	//
-	// - PrivateNetwork: VPC.
-	//
-	// If you set this parameter to PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When you update an event stream and want to retain the original VPC configurations, you must pass these network parameters at the same time.
+	// The network type used to connect to the source ApsaraMQ for RabbitMQ instance. Valid values: PublicNetwork (Internet) and PrivateNetwork (VPC). If you use PrivateNetwork, you must also configure VpcId, VSwitchIds, and SecurityGroupId. When updating the event stream, if you want to retain the original private network configuration, you must pass these network parameters at the same time.
 	//
 	// example:
 	//
@@ -12966,13 +13488,13 @@ type UpdateEventStreamingRequestSourceSourceRabbitMQParameters struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the security group used to connect to the source RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
+	// The security group ID used to connect to the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
 	//
 	// example:
 	//
 	// sg-bp1xxxxxxxxxxxx
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The IDs of the vSwitches used to connect to the source RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.
+	// The vSwitch IDs used to connect to the source ApsaraMQ for RabbitMQ instance. Separate multiple vSwitch IDs with commas (,). This parameter is required when NetworkType is set to PrivateNetwork.
 	//
 	// example:
 	//
@@ -12984,7 +13506,7 @@ type UpdateEventStreamingRequestSourceSourceRabbitMQParameters struct {
 	//
 	// eb-connect
 	VirtualHostName *string `json:"VirtualHostName,omitempty" xml:"VirtualHostName,omitempty"`
-	// The ID of the VPC where the source RabbitMQ instance resides. This parameter is required when NetworkType is set to PrivateNetwork.
+	// The VPC ID of the source ApsaraMQ for RabbitMQ instance. This parameter is required when NetworkType is set to PrivateNetwork.
 	//
 	// example:
 	//
@@ -13095,7 +13617,7 @@ type UpdateEventStreamingRequestSourceSourceRocketMQCheckpointParameters struct 
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The topic of the ApsaraMQ for RocketMQ instance.
+	// The topics of the ApsaraMQ for RocketMQ instance.
 	Topics []*string `json:"Topics,omitempty" xml:"Topics,omitempty" type:"Repeated"`
 }
 
@@ -13172,13 +13694,13 @@ type UpdateEventStreamingRequestSourceSourceRocketMQParameters struct {
 	//
 	// index > 10
 	FilterSql *string `json:"FilterSql,omitempty" xml:"FilterSql,omitempty"`
-	// The message filter type.
+	// The message filtering type.
 	//
 	// example:
 	//
 	// Tag
 	FilterType *string `json:"FilterType,omitempty" xml:"FilterType,omitempty"`
-	// The group ID of ApsaraMQ for RocketMQ.
+	// The group ID of the ApsaraMQ for RocketMQ instance.
 	//
 	// example:
 	//
@@ -13190,7 +13712,7 @@ type UpdateEventStreamingRequestSourceSourceRocketMQParameters struct {
 	//
 	// reg****-vpc.cn-zhangjiakou.aliyuncs.com
 	InstanceEndpoint *string `json:"InstanceEndpoint,omitempty" xml:"InstanceEndpoint,omitempty"`
-	// The instance ID of ApsaraMQ for RocketMQ.
+	// The instance ID of the ApsaraMQ for RocketMQ instance.
 	//
 	// example:
 	//
@@ -13198,9 +13720,9 @@ type UpdateEventStreamingRequestSourceSourceRocketMQParameters struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The network information of the instance. Valid values:
 	//
-	// - PublicNetwork
+	// PublicNetwork
 	//
-	// - PrivateNetwork
+	// PrivateNetwork.
 	//
 	// example:
 	//
@@ -13220,11 +13742,11 @@ type UpdateEventStreamingRequestSourceSourceRocketMQParameters struct {
 	InstanceSecurityGroupId *string `json:"InstanceSecurityGroupId,omitempty" xml:"InstanceSecurityGroupId,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - Cloud_4 (default): Alibaba Cloud RocketMQ 4.0 instance.
+	// - Cloud_4 (default): Alibaba Cloud ApsaraMQ for RocketMQ 4.0 instance
 	//
-	// - Cloud_5: Alibaba Cloud RocketMQ 5.0 instance.
+	// - Cloud_5: Alibaba Cloud ApsaraMQ for RocketMQ 5.0 instance
 	//
-	// - SelfBuilt: Self-managed Apache RocketMQ instance.
+	// - SelfBuilt: Self-managed Apache RocketMQ instance
 	//
 	// example:
 	//
@@ -13260,11 +13782,11 @@ type UpdateEventStreamingRequestSourceSourceRocketMQParameters struct {
 	Network *string `json:"Network,omitempty" xml:"Network,omitempty"`
 	// The consumption offset of the message. Valid values:
 	//
-	// - CONSUMEFROMLASTOFFSET: Consumes from the latest offset.
+	// - CONSUMEFROMLASTOFFSET: Consumes messages from the latest offset.
 	//
-	// - CONSUMEFROMFIRSTOFFSET: Consumes from the earliest offset.
+	// - CONSUMEFROMFIRSTOFFSET: Consumes messages from the earliest offset.
 	//
-	// - CONSUMEFROMTIMESTAMP: Consumes from the offset at a specified point in time.
+	// - CONSUMEFROMTIMESTAMP: Consumes messages from the offset at a specified point in time.
 	//
 	// Default value: CONSUMEFROMLAST_OFFSET.
 	//
@@ -13272,7 +13794,7 @@ type UpdateEventStreamingRequestSourceSourceRocketMQParameters struct {
 	//
 	// CONSUMEFROMLASTOFFSET
 	Offset *string `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	// The region ID of ApsaraMQ for RocketMQ.
+	// The region ID of the ApsaraMQ for RocketMQ instance.
 	//
 	// example:
 	//
@@ -13296,7 +13818,7 @@ type UpdateEventStreamingRequestSourceSourceRocketMQParameters struct {
 	//
 	// 1670656652009
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
-	// The name of the topic.
+	// The topic name.
 	//
 	// example:
 	//
@@ -13536,7 +14058,7 @@ func (s *UpdateEventStreamingRequestSourceSourceRocketMQParameters) Validate() e
 }
 
 type UpdateEventStreamingRequestSourceSourceSLSParameters struct {
-	// When granting authorization to the event bus EventBridge to use this role to read SLS log content, the following conditions must be met: when creating the role used by the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to the event bus.
+	// When authorizing EventBridge to use this role to read SLS log content, the following conditions must be met: When creating the role for the service in the Resource Access Management (RAM) console, you must select Alibaba Cloud Service and set the trusted service to EventBridge.
 	//
 	// example:
 	//
@@ -13570,7 +14092,7 @@ type UpdateEventStreamingRequestTransforms struct {
 	AiChunkTransformParameters *AiChunkTransformParameters `json:"AiChunkTransformParameters,omitempty" xml:"AiChunkTransformParameters,omitempty"`
 	// The AI text classification parameters.
 	AiClassifyTransformParameters *AiClassifyTransformParameters `json:"AiClassifyTransformParameters,omitempty" xml:"AiClassifyTransformParameters,omitempty"`
-	// The AI embedding parameters.
+	// The AI vectorization parameters.
 	AiEmbedTransformParameters *AiEmbedTransformParameters `json:"AiEmbedTransformParameters,omitempty" xml:"AiEmbedTransformParameters,omitempty"`
 	// The AI information extraction parameters.
 	AiExtractTransformParameters *AiExtractTransformParameters `json:"AiExtractTransformParameters,omitempty" xml:"AiExtractTransformParameters,omitempty"`

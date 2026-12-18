@@ -60,11 +60,11 @@ type UpdateAgentShrinkRequest struct {
 	//
 	// my-agent
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The prompt content, such as \\"You are an IoT data analytics assistant...\\".
+	// The prompt content, such as \"You are an IoT data analytics assistant...\".
 	//
 	// example:
 	//
-	// Switzerland freezes Maduro\\"s assets in Switzerland
+	// Switzerland freezes Maduro\"s assets in Switzerland
 	Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
 }
 

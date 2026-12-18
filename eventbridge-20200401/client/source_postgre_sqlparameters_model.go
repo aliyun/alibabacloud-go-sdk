@@ -50,13 +50,13 @@ type SourcePostgreSQLParameters struct {
 	//
 	// pgm-bp1xxxxx.pg.rds.aliyuncs.com
 	HostName *string `json:"HostName,omitempty" xml:"HostName,omitempty"`
-	// The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (public network) and PrivateNetwork (VPC).
+	// The network type used to connect to the PostgreSQL data source. Valid values: PublicNetwork (Internet) or PrivateNetwork (VPC).
 	//
 	// example:
 	//
 	// PrivateNetwork
 	NetworkType *string `json:"NetworkType,omitempty" xml:"NetworkType,omitempty"`
-	// The password of the database connection user.
+	// The password of the user for the database connection.
 	//
 	// example:
 	//
@@ -68,7 +68,7 @@ type SourcePostgreSQLParameters struct {
 	//
 	// 5432
 	Port *int32 `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The ID of the region where the PostgreSQL data source resides.
+	// The ID of the region where the PostgreSQL data source is located.
 	//
 	// example:
 	//
@@ -104,13 +104,13 @@ type SourcePostgreSQLParameters struct {
 	//
 	// readonly_user
 	User *string `json:"User,omitempty" xml:"User,omitempty"`
-	// The ID of the vSwitch in the VPC.
+	// The IDs of the vSwitches in the VPC.
 	//
 	// example:
 	//
 	// [vsw-a1b2c3d4e5f6g7h8i9j0k]
 	VSwitchIds *string `json:"VSwitchIds,omitempty" xml:"VSwitchIds,omitempty"`
-	// The ID of the VPC where the PostgreSQL instance resides.
+	// The ID of the VPC where the PostgreSQL instance is located.
 	//
 	// example:
 	//

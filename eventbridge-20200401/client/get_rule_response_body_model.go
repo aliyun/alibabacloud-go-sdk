@@ -26,13 +26,13 @@ type GetRuleResponseBody struct {
 	//
 	// - **Success**: The request is successful.
 	//
-	// - **Other values**: The error code. For more information, see Error codes.
+	// - **Other values**: error codes. For more information, see Error codes.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The returned result.
+	// The returned data.
 	Data *GetRuleResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The error message.
 	//
@@ -46,7 +46,7 @@ type GetRuleResponseBody struct {
 	//
 	// 2BC1857D-E633-5E79-B2C2-43EF5F7730D8
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the operation is successful.
 	//
 	// example:
 	//
@@ -135,15 +135,15 @@ type GetRuleResponseBodyData struct {
 	//
 	// Housekeeping-Bus
 	EventBusName *string `json:"EventBusName,omitempty" xml:"EventBusName,omitempty"`
-	// The event pattern in JSON format. The following rules apply:
+	// The event pattern in JSON format. The following modes are supported:
 	//
-	// - **stringEqual mode**: A maximum of five expressions are allowed for each field (map structure).
+	// - **stringEqual mode**: Each field supports up to 5 expressions (map structure).
 	//
-	// - **stringExpression mode**: A maximum of five expressions are allowed for each field (map structure).
+	// - **stringExpression mode**: Each field supports up to 5 expressions (map structure).
 	//
 	// example:
 	//
-	// {\\"source\\":[\\"acs.oss\\"],\\"type\\":[\\"oss:BucketQueried:GetBucketStat\\"]}
+	// {\"source\":[\"acs.oss\"],\"type\":[\"oss:BucketQueried:GetBucketStat\"]}
 	FilterPattern *string `json:"FilterPattern,omitempty" xml:"FilterPattern,omitempty"`
 	// The ARN of the rule.
 	//
@@ -270,6 +270,14 @@ type GetRuleResponseBodyDataTargets struct {
 	// The dead-letter queue.
 	DeadLetterQueue *GetRuleResponseBodyDataTargetsDeadLetterQueue `json:"DeadLetterQueue,omitempty" xml:"DeadLetterQueue,omitempty" type:"Struct"`
 	// The detailed information.
+	//
+	// example:
+	//
+	// {
+	//
+	//   "Error": "create vpc resource failed: "
+	//
+	// }
 	DetailMap map[string]interface{} `json:"DetailMap,omitempty" xml:"DetailMap,omitempty"`
 	// The endpoint URL for delivery.
 	//
@@ -277,11 +285,11 @@ type GetRuleResponseBodyDataTargets struct {
 	//
 	// acs:mns:cn-hangzhou:123456789098****:queues/myqueue
 	Endpoint *string `json:"Endpoint,omitempty" xml:"Endpoint,omitempty"`
-	// The fault tolerance strategy. Valid values:
+	// The fault tolerance policy. Valid values:
 	//
-	// - **ALL**: Allows fault tolerance. When an exception occurs, the execution is not blocked. If the retry strategy is exhausted, the message is delivered to the dead-letter queue or discarded based on the configuration.
+	// - **ALL**: allows fault tolerance. Exceptions are tolerated and do not block execution. If the retry limit is exceeded, the message is delivered to the dead-letter queue or discarded based on the configuration.
 	//
-	// - **NONE**: Disables fault tolerance. When an exception occurs and the retry strategy is exhausted, the execution is blocked.
+	// - **NONE**: disables fault tolerance. Exceptions are not tolerated. If an exception occurs and the retry limit is exceeded, the execution is blocked.
 	//
 	// example:
 	//
@@ -295,17 +303,17 @@ type GetRuleResponseBodyDataTargets struct {
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The list of parameters for the event target.
 	ParamList []*GetRuleResponseBodyDataTargetsParamList `json:"ParamList,omitempty" xml:"ParamList,omitempty" type:"Repeated"`
-	// The push retry policy. Valid values:
+	// The push retry strategy. Valid values:
 	//
-	// - **BACKOFF_RETRY**: The backoff retry policy. The system retries three times. The interval between two consecutive retries is a random value between 10 seconds and 20 seconds.
+	// - **BACKOFF_RETRY**: backoff retry. The system retries three times, and the retry interval is a random value between 10 and 20 seconds.
 	//
-	// - **EXPONENTIAL_DECAY_RETRY**: The exponential decay retry. The system retries 176 times. The interval between two consecutive retries exponentially increments up to 512 seconds. The total retry time is one day. The specific intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, and 512 seconds (167 intervals of 512 seconds).
+	// - **EXPONENTIAL_DECAY_RETRY**: exponential decay retry. The system retries 176 times. The retry interval exponentially increases to 512 seconds, and the total retry time is one day. The specific retry intervals are 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 512...512 seconds (167 times of 512 seconds).
 	//
 	// example:
 	//
 	// BACKOFF_RETRY
 	PushRetryStrategy *string `json:"PushRetryStrategy,omitempty" xml:"PushRetryStrategy,omitempty"`
-	// The push selector.
+	// The publish selector.
 	//
 	// example:
 	//
@@ -489,7 +497,7 @@ type GetRuleResponseBodyDataTargetsDeadLetterQueue struct {
 	//
 	// sg-2v****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// The vSwitch IDs.
+	// The vSwitch ID.
 	//
 	// example:
 	//
@@ -583,7 +591,7 @@ type GetRuleResponseBodyDataTargetsParamList struct {
 	//
 	// example:
 	//
-	// {\\"key\\"=\\"value\\"}
+	// {\"key\"=\"value\"}
 	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

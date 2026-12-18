@@ -161,7 +161,7 @@ type UpdateKnowledgeBaseRequestChunkConfiguration struct {
 	//
 	// example:
 	//
-	// \\\\n\\\\n
+	// \\n\\n
 	Separator *string `json:"Separator,omitempty" xml:"Separator,omitempty"`
 	// The chunking strategy. Valid values: AUTO: Automatic chunking. LINE_BREAK: Chunking by paragraph identifier.
 	//

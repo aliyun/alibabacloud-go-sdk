@@ -46,7 +46,7 @@ type DiscoverEventSourceResponseBody struct {
 	//
 	// C7043799-F4DA-5290-9249-97C35987****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful. A \\`true\\` value means the operation succeeded.
+	// Indicates whether the operation was successful. A \`true\` value means the operation succeeded.
 	//
 	// example:
 	//
@@ -166,7 +166,7 @@ type DiscoverEventSourceResponseBodyDataSourceMySQLDiscovery struct {
 	//
 	// example:
 	//
-	// [{\\"is_active\\":\\"1\\",\\"name\\":\\"0c0c5d1a-e844-44a8-902d-4f62cbcb0479\\",\\"id\\":\\"21\\"},{\\"is_active\\":\\"1\\",\\"name\\":\\"18ef033e-70bb-4795-8222-6cfb54f38f26\\",\\"id\\":\\"22\\"}]
+	// [{\"is_active\":\"1\",\"name\":\"0c0c5d1a-e844-44a8-902d-4f62cbcb0479\",\"id\":\"21\"},{\"is_active\":\"1\",\"name\":\"18ef033e-70bb-4795-8222-6cfb54f38f26\",\"id\":\"22\"}]
 	SimpleData *string `json:"SimpleData,omitempty" xml:"SimpleData,omitempty"`
 	// The database table names.
 	TableNames []*string `json:"TableNames,omitempty" xml:"TableNames,omitempty" type:"Repeated"`

@@ -4178,7 +4178,7 @@ func (client *Client) GetNamespace(request *GetNamespaceRequest) (_result *GetNa
 
 // Summary:
 //
-// Queries the details of an event rule.
+// Retrieves the details of an event rule.
 //
 // Description:
 //
@@ -4230,7 +4230,7 @@ func (client *Client) GetRuleWithOptions(request *GetRuleRequest, runtime *dara.
 
 // Summary:
 //
-// Queries the details of an event rule.
+// Retrieves the details of an event rule.
 //
 // Description:
 //
@@ -5779,7 +5779,7 @@ func (client *Client) ListNamespaces(request *ListNamespacesRequest) (_result *L
 //
 // Description:
 //
-// You can call this API operation to query all rules of an event bus.
+// Queries all rules of an event bus.
 //
 // @param request - ListRulesRequest
 //
@@ -5839,7 +5839,7 @@ func (client *Client) ListRulesWithOptions(request *ListRulesRequest, runtime *d
 //
 // Description:
 //
-// You can call this API operation to query all rules of an event bus.
+// Queries all rules of an event bus.
 //
 // @param request - ListRulesRequest
 //
@@ -8207,11 +8207,11 @@ func (client *Client) UpdateEventSource(request *UpdateEventSourceRequest) (_res
 
 // Summary:
 //
-// Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+// Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
 //
 // Description:
 //
-// Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+// Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
 //
 // @param tmpReq - UpdateEventStreamingRequest
 //
@@ -8301,11 +8301,11 @@ func (client *Client) UpdateEventStreamingWithOptions(tmpReq *UpdateEventStreami
 
 // Summary:
 //
-// Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+// Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
 //
 // Description:
 //
-// Modifies the basic information, event source, event filter pattern, or event target of an event stream.
+// Modifies the basic information, event source information, event filtering pattern, or event target information of an event stream.
 //
 // @param request - UpdateEventStreamingRequest
 //
