@@ -65,7 +65,7 @@ type DescribeSubscriptionInstancesResponseBody struct {
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of change tracking instances that meet the query conditions under the Alibaba Cloud account.
+	// The total number of change tracking instances that meet the specified conditions under the Alibaba Cloud account.
 	//
 	// example:
 	//

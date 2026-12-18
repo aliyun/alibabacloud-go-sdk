@@ -24,7 +24,7 @@ type iDeleteConsumerGroupRequest interface {
 }
 
 type DeleteConsumerGroupRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because this parameter is about to be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will soon be deprecated.
 	//
 	// example:
 	//
@@ -39,13 +39,13 @@ type DeleteConsumerGroupRequest struct {
 	// dtssb911ydd192****
 	ConsumerGroupID *string `json:"ConsumerGroupID,omitempty" xml:"ConsumerGroupID,omitempty"`
 	OwnerId         *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. Specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region ID. You can set this parameter to specify the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

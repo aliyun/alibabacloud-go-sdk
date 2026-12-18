@@ -64,7 +64,7 @@ type DescribeSynchronizationJobStatusListResponseBody struct {
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The list of synchronization job statuses.
+	// The status list of synchronization jobs.
 	SynchronizationJobListStatusList []*DescribeSynchronizationJobStatusListResponseBodySynchronizationJobListStatusList `json:"SynchronizationJobListStatusList,omitempty" xml:"SynchronizationJobListStatusList,omitempty" type:"Repeated"`
 	// The total number of queried synchronization instances.
 	//
@@ -220,33 +220,33 @@ func (s *DescribeSynchronizationJobStatusListResponseBodySynchronizationJobListS
 type DescribeSynchronizationJobStatusListResponseBodySynchronizationJobListStatusListSynchronizationDirectionInfoList struct {
 	// The timestamp when the latest data record is synchronized. The value is a UNIX timestamp.
 	//
-	// > You can use a search engine to find a UNIX timestamp conversion tool.
+	// > You can use a search engine to obtain a UNIX timestamp converter.
 	//
 	// example:
 	//
 	// 1610524452
 	Checkpoint *string `json:"Checkpoint,omitempty" xml:"Checkpoint,omitempty"`
-	// The synchronization status of the synchronization instance in the specified direction. Valid values:
+	// The synchronization status of the instance in the specified direction. Valid values:
 	//
-	// - **NotStarted**: Not started.
+	// - **NotStarted**: not started
 	//
-	// - **Prechecking**: Prechecking.
+	// - **Prechecking**: prechecking
 	//
-	// - **PrecheckFailed**: Precheck failed.
+	// - **PrecheckFailed**: precheck failed
 	//
-	// - **Initializing**: Initial synchronization.
+	// - **Initializing**: initial synchronization
 	//
-	// - **InitializeFailed**: Initial synchronization failed.
+	// - **InitializeFailed**: initial synchronization failed
 	//
-	// - **Synchronizing**: Synchronizing.
+	// - **Synchronizing**: synchronizing
 	//
-	// - **Failed**: Failed.
+	// - **Failed**: failed
 	//
-	// - **Suspending**: Suspending.
+	// - **Suspending**: paused
 	//
-	// - **Modifying**: Modifying synchronization objects.
+	// - **Modifying**: modifying synchronization objects
 	//
-	// - **Finished**: Finished.
+	// - **Finished**: completed
 	//
 	// example:
 	//
@@ -254,9 +254,9 @@ type DescribeSynchronizationJobStatusListResponseBodySynchronizationJobListStatu
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: Forward.
+	// - **Forward**: forward
 	//
-	// - **Reverse**: Reverse.
+	// - **Reverse**: reverse
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type iCreateConsumerGroupRequest interface {
 }
 
 type CreateConsumerGroupRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type CreateConsumerGroupRequest struct {
 	//
 	// example:
 	//
-	// Test consumer group
+	// Test subscription group
 	ConsumerGroupName *string `json:"ConsumerGroupName,omitempty" xml:"ConsumerGroupName,omitempty"`
 	// The password of the consumer group account.
 	//
@@ -56,7 +56,7 @@ type CreateConsumerGroupRequest struct {
 	ConsumerGroupPassword *string `json:"ConsumerGroupPassword,omitempty" xml:"ConsumerGroupPassword,omitempty"`
 	// The username of the consumer group.
 	//
-	// The username can contain uppercase letters, lowercase letters, digits, and underscores (_).
+	// The username can contain uppercase letters, lowercase letters, digits, and underscores.
 	//
 	// The username can be up to 16 characters in length.
 	//

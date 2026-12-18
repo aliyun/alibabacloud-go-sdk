@@ -184,9 +184,9 @@ type CreateGadOrderRequest struct {
 	Amount *int32 `json:"Amount,omitempty" xml:"Amount,omitempty"`
 	// Specifies whether to automatically create a proxy. Valid values:
 	//
-	// - **true**: enables automatic creation. By default, a general-purpose proxy is created.
+	// - **true**: Enables automatic creation. By default, a general-purpose proxy is created.
 	//
-	// - **false**: disables automatic creation.
+	// - **false**: Disables automatic creation.
 	//
 	// example:
 	//
@@ -220,7 +220,7 @@ type CreateGadOrderRequest struct {
 	//
 	// Parameter descriptions:
 	//
-	// - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true*	- to enable Babelfish. By default, Babelfish is disabled if this parameter is not configured.
+	// - **babelfishEnabled**: specifies whether to enable Babelfish. Set the value to **true*	- to enable Babelfish. By default, Babelfish is disabled.
 	//
 	// - **migrationMode**: the database mode. Set the value to **single-db*	- for the single-database mode or **multi-db*	- for the multi-database mode.
 	//
@@ -232,14 +232,14 @@ type CreateGadOrderRequest struct {
 	//
 	// example:
 	//
-	// {\\"isAnalyticReadOnlyIns\\":\\"true\\"}
+	// {\"isAnalyticReadOnlyIns\":\"true\"}
 	BabelfishConfig *string `json:"BabelfishConfig,omitempty" xml:"BabelfishConfig,omitempty"`
 	BpeEnabled      *string `json:"BpeEnabled,omitempty" xml:"BpeEnabled,omitempty"`
-	// Specifies whether to enable the I/O performance burst feature for ESSD AutoPL cloud disks. Valid values:
+	// Specifies whether to enable I/O performance burst for the ESSD AutoPL cloud disk. Valid values:
 	//
-	// - **true**: enables the feature.
+	// - **true**: enables I/O performance burst.
 	//
-	// - **false**: disables the feature. This is the default value.
+	// - **false**: disables I/O performance burst. This is the default value.
 	//
 	// > This parameter is supported only when StorageType is set to ESSDAUTOPL.
 	//
@@ -251,13 +251,13 @@ type CreateGadOrderRequest struct {
 	//
 	// example:
 	//
-	// ***
+	// 121436975448952
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
-	// The instance edition. Valid values:
+	// The edition of the instance. Valid values:
 	//
-	// General instances:
+	// Regular instances:
 	//
-	// Basic: Basic Edition.
+	// Basic: Instance edition.
 	//
 	// HighAvailability: high-availability series.
 	//
@@ -265,17 +265,17 @@ type CreateGadOrderRequest struct {
 	//
 	// AlwaysOn: Cluster Edition for SQL Server.
 	//
-	// Finance: RDS Enterprise Edition.
+	// Finance: Enterprise Edition (three-node).
 	//
-	// Note: This parameter is required when you create an ApsaraDB RDS for SQL Server instance of the RDS Enterprise Edition, Basic Edition Standard, or Basic Edition Enterprise. For example, when you create a Basic Edition instance of the 2022 RDS Enterprise Edition (2022_ent), you must set this parameter to Basic.
+	// Note: This parameter is required when you create an instance of the SQL Server RDS Enterprise Edition, Instance edition Standard, or Instance edition Enterprise. For example, when you create an instance of the Instance edition 2022 RDS Enterprise Edition (2022_ent), you must set this parameter to Basic.
 	//
 	// Serverless instances:
 	//
-	// serverless_basic: Serverless Basic Edition. This edition is active only for MySQL and PostgreSQL.
+	// serverless_basic: Serverless Instance edition. This edition is available only for MySQL and PostgreSQL.
 	//
 	// serverless_standard: Serverless high availability series. This edition is active only for MySQL and PostgreSQL.
 	//
-	// serverless_ha: SQL Server Serverless high availability series.
+	// serverless_ha: Serverless High-availability Edition for SQL Server.
 	//
 	// Note: This parameter is required when PayType is set to Serverless.
 	//
@@ -283,7 +283,7 @@ type CreateGadOrderRequest struct {
 	//
 	// AlwaysOn
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. The portal rewrites this parameter as a random UUID.
+	// The client token that is used to ensure idempotence. The portal rewrites the token as a random UUID.
 	//
 	// example:
 	//
@@ -295,7 +295,7 @@ type CreateGadOrderRequest struct {
 	//
 	// gad-x32115vv105f427
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for premium performance disks. Valid values:
+	// Specifies whether to enable the [data archiving](https://help.aliyun.com/document_detail/2701832.html) feature for the premium performance disk. Valid values:
 	//
 	// - **true**: enables the feature.
 	//
@@ -319,7 +319,7 @@ type CreateGadOrderRequest struct {
 	//
 	// Standard
 	ConnectionMode *string `json:"ConnectionMode,omitempty" xml:"ConnectionMode,omitempty"`
-	// The database connection address.
+	// The database endpoint.
 	//
 	// example:
 	//
@@ -337,19 +337,19 @@ type CreateGadOrderRequest struct {
 	CreateStrategy *string `json:"CreateStrategy,omitempty" xml:"CreateStrategy,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - **selectdb.xlarge**: 4 cores, 32 GB.
+	// - **selectdb.xlarge**: 4 cores and 32 GB of memory.
 	//
-	// - **selectdb.2xlarge**: 8 cores, 64 GB.
+	// - **selectdb.2xlarge**: 8 cores and 64 GB of memory.
 	//
-	// - **selectdb.4xlarge**: 16 cores, 128 GB.
+	// - **selectdb.4xlarge**: 16 cores and 128 GB of memory.
 	//
-	// - **selectdb.8xlarge**: 32 cores, 256 GB.
+	// - **selectdb.8xlarge**: 32 cores and 256 GB of memory.
 	//
-	// - **selectdb.16xlarge**: 64 cores, 512 GB.
+	// - **selectdb.16xlarge**: 64 cores and 512 GB of memory.
 	//
-	// - **selectdb.24xlarge**: 96 cores, 768 GB.
+	// - **selectdb.24xlarge**: 96 cores and 768 GB of memory.
 	//
-	// - **selectdb.32xlarge**: 128 cores, 1024 GB.
+	// - **selectdb.32xlarge**: 128 cores and 1,024 GB of memory.
 	//
 	// example:
 	//
@@ -367,7 +367,7 @@ type CreateGadOrderRequest struct {
 	//
 	// Intranet
 	DBInstanceNetType *string `json:"DBInstanceNetType,omitempty" xml:"DBInstanceNetType,omitempty"`
-	// Instance storage capacity of the instance. Instance storage capacity of a read-only instance must be greater than or equal to that of the primary instance. Valid values: See the **Storage Capacity*	- column in [Read-only instance types](https://help.aliyun.com/document_detail/145759.html). The value must be a multiple of 5. Unit: GB.
+	// Instance storage capacity of the instance. Instance storage capacity of a read-only instance must be greater than or equal to that of the primary instance. Valid values: See the **Storage capacity*	- column in [Read-only instance types](https://help.aliyun.com/document_detail/145759.html). The value must be a multiple of 5 GB. Unit: GB.
 	//
 	// example:
 	//
@@ -390,7 +390,7 @@ type CreateGadOrderRequest struct {
 	//
 	// > 	- If the primary ApsaraDB RDS for MySQL instance uses premium local SSDs, you can set this parameter only to **local_ssd**. If the primary instance uses cloud disks, you can set this parameter only to a cloud disk storage type.
 	//
-	// > 	- ApsaraDB RDS for SQL Server supports only cloud disk storage types.
+	// > 	- SQL Server supports only cloud disk storage types.
 	//
 	// example:
 	//
@@ -418,37 +418,37 @@ type CreateGadOrderRequest struct {
 	//
 	// - When **Engine*	- is set to **MySQL**:
 	//
-	//     - The parameter settings configure the UTC time zone. Valid values: **-12:59*	- to **+13:00**.
+	//     - This parameter specifies the UTC time zone. Valid values: **-12:59*	- to **+13:00**.
 	//
-	//     - An instance with Premium Local SSDs can use a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
+	//     - For an instance with Premium Local SSDs, you can specify a named time zone, such as Asia/Hong_Kong. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
 	//
 	// - When **Engine*	- is set to **PostgreSQL**:
 	//
-	//     - The parameter settings configure a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
+	//     - This parameter specifies a named time zone. UTC time zones are not supported. For more information about named time zones, see [Named time zones](https://help.aliyun.com/document_detail/297356.html).
 	//
 	//     - This parameter can be configured only for PostgreSQL instances that use cloud disks.
 	//
-	// > - You can make parameter settings for the time zone when you purchase a primary instance. Read-only instances do not support time zone Settings and inherit the time zone of the primary instance.
+	// > - You can set the time zone when you purchase a primary instance. Read-only instances do not support time zone parameter settings and inherit the time zone of the primary instance.
 	//
-	// > - If you do not make parameter settings for this parameter, the system selects the default time zone based on the region where the instance is created.
+	// > - If you do not specify this parameter, the system selects the default time zone based on the region where the instance is created.
 	//
 	// example:
 	//
 	// +08:00
 	DBTimeZone *string `json:"DBTimeZone,omitempty" xml:"DBTimeZone,omitempty"`
-	// The objects to be migrated or synchronized, in JSON format. For more information, see [Description of migration, synchronization, or change tracking objects](https://help.aliyun.com/document_detail/209545.html).
+	// The objects to be migrated or synchronized, in JSON format. For more information, see [Objects to migrate, synchronize, or track](https://help.aliyun.com/document_detail/209545.html).
 	//
-	// - The DbList parameter supports up to 1 MB of data.
+	// - The maximum size of the DbList parameter is 1 MB.
 	//
-	// - If DbList contains filter conditions, the total length of DbList, including the filter conditions, cannot exceed 1 MB.
+	// - If the DbList parameter contains filter conditions, the total size of the DbList parameter, including the filter conditions, cannot exceed 1 MB.
 	//
-	// - For distributed tasks (such as migration or synchronization tasks with PolarDB-X 1.0 as the source), DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.
+	// - For distributed tasks, such as migration or synchronization tasks with PolarDB-X 1.0 as the source, the DbList parameter is split based on physical table shards to generate multiple subtasks. The maximum size of the DbList parameter for each subtask is 1 MB.
 	//
 	// example:
 	//
-	// {\\"dtstest\\":{\\"name\\":\\"dtstest\\",\\"all\\":true,\\"conflict\\":\\"overwrite\\"}}
+	// {\"dtstest\":{\"name\":\"dtstest\",\"all\":true,\"conflict\":\"overwrite\"}}
 	DbList *string `json:"DbList,omitempty" xml:"DbList,omitempty"`
-	// The DbList mode for SQL Server disaster recovery. Set this parameter to 0. Valid values are 0, 1, and 2, and the value must be consistent within the same group.
+	// The DbList mode for SQL Server disaster recovery. Set this parameter to 0. Valid values: 0, 1, and 2. The value must be the same for all instances in the same group.
 	//
 	// example:
 	//
@@ -460,13 +460,13 @@ type CreateGadOrderRequest struct {
 	//
 	// dhg-4kv98863455z***
 	DedicatedHostGroupId *string `json:"DedicatedHostGroupId,omitempty" xml:"DedicatedHostGroupId,omitempty"`
-	// Specifies whether to enable deletion protection for the resource stack. Valid values:
+	// Specifies whether to enable deletion protection for the stack. Valid values:
 	//
-	// - Enabled: enables deletion protection for the resource stack.
+	// - Enabled: enables deletion protection for the stack.
 	//
-	// - Disabled (default): disables deletion protection for the resource stack. In this case, you can release the resource stack by using the console or calling the DeleteStack operation.
+	// - Disabled (default): disables deletion protection for the stack. In this case, you can release the stack by using the console or calling the DeleteStack operation.
 	//
-	// > The deletion protection settings for a nested resource stack are the same as those for the root resource stack.
+	// > The deletion protection settings for a nested stack are the same as those for the root stack.
 	//
 	// example:
 	//
@@ -482,7 +482,7 @@ type CreateGadOrderRequest struct {
 	//
 	// true
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
-	// The ID of the encryption key. If encryption is disabled, this parameter is empty.
+	// The ID of the encryption key. If encryption is disabled, this parameter is left empty.
 	//
 	// > After disk encryption is enabled for a cloud disk instance, it cannot be disabled.
 	//
@@ -498,7 +498,7 @@ type CreateGadOrderRequest struct {
 	//
 	// SQLServer
 	Engine *string `json:"Engine,omitempty" xml:"Engine,omitempty"`
-	// The database engine version of the instance. The valid values vary based on the database engine type.
+	// The database engine version of the instance. The valid values vary based on the DPI engine type.
 	//
 	// example:
 	//
@@ -506,7 +506,7 @@ type CreateGadOrderRequest struct {
 	EngineVersion *string `json:"EngineVersion,omitempty" xml:"EngineVersion,omitempty"`
 	// The network type of the instance. Set the value to **VPC**.
 	//
-	// > - Only VPCs are supported in Alibaba Cloud.
+	// > - Only VPCs are supported in Alibaba Cloud public cloud.
 	//
 	// > - If you do not specify this parameter, the default value VPC is used.
 	//
@@ -514,13 +514,13 @@ type CreateGadOrderRequest struct {
 	//
 	// VPC
 	InstanceNetworkType *string `json:"InstanceNetworkType,omitempty" xml:"InstanceNetworkType,omitempty"`
-	// Specifies whether to enable the Buffer Pool Extension (BPE) feature for premium performance disks. Valid values:
+	// Specifies whether to enable the Buffer Pool Extension (BPE) feature for the premium performance disk. Valid values:
 	//
 	//  - **1**: enables the feature.
 	//
 	//  - **0**: disables the feature.
 	//
-	// > For more information about the Buffer Pool Extension (BPE) feature, see [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html).
+	// > For more information about the BPE feature, see [Buffer Pool Extension (BPE)](https://help.aliyun.com/document_detail/2527067.html).
 	//
 	// example:
 	//
@@ -544,21 +544,21 @@ type CreateGadOrderRequest struct {
 	//
 	// <password>
 	MasterAccountPassword *string `json:"MasterAccountPassword,omitempty" xml:"MasterAccountPassword,omitempty"`
-	// This parameter is specific to MongoDB. The architecture type of the primary database. Valid values:
+	// The architecture type of the primary database in MongoDB. This parameter is specific to MongoDB. Valid values:
 	//
-	// - 1: replica set.
+	// - Replica set: masterEngineArchType = 1
 	//
-	// - 2: sharded cluster.
+	// - Sharded cluster: masterEngineArchType = 2
 	//
 	// example:
 	//
 	// 1
 	MasterDatabaseName *string `json:"MasterDatabaseName,omitempty" xml:"MasterDatabaseName,omitempty"`
-	// This parameter is specific to MongoDB. The architecture type of the primary database. Valid values:
+	// The architecture type of the primary database in MongoDB. This parameter is specific to MongoDB. Valid values:
 	//
-	// - 1: replica set.
+	// - Replica set: masterEngineArchType = 1
 	//
-	// - 2: sharded cluster.
+	// - Sharded cluster: masterEngineArchType = 2
 	//
 	// example:
 	//
@@ -570,7 +570,7 @@ type CreateGadOrderRequest struct {
 	//
 	// rm-j6c685vh0j0y1k***
 	MasterInstanceId *string `json:"MasterInstanceId,omitempty" xml:"MasterInstanceId,omitempty"`
-	// The region where the primary instance resides.
+	// The region of the primary instance.
 	//
 	// example:
 	//
@@ -601,19 +601,19 @@ type CreateGadOrderRequest struct {
 	//
 	// - **PostPaid**: pay-as-you-go.
 	//
-	// > This parameter is required.
+	// > Note: This parameter is required.
 	//
 	// example:
 	//
 	// Prepaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The billing method for subscription instances. Valid values:
+	// The billing method of the subscription instance. Valid values:
 	//
 	// - **Year**: yearly.
 	//
 	// - **Month**: monthly.
 	//
-	// > This parameter is valid and required only when the billing method is **PrePaid*	- (subscription).
+	// > This parameter is valid and required only when **PayType*	- is set to **PrePaid*	- (subscription).
 	//
 	// example:
 	//
@@ -625,7 +625,7 @@ type CreateGadOrderRequest struct {
 	//
 	// 5432
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// Settings for the internal network IP address of the instance. The IP address must be within the IP address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the VpcId and VSwitchId parameters.
+	// Settings for the internal network IP address of the instance. The IP address must be within the address range of the specified vSwitch. By default, the system automatically allocates an IP address based on the VpcId and VSwitchId parameters.
 	//
 	// example:
 	//
@@ -643,7 +643,7 @@ type CreateGadOrderRequest struct {
 	//
 	// rg-acfmx4gs2dcym***
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The global resource descriptor (ARN) for the authorization of the RDS cloud service account by the primary account to access KMS. You can call the CheckCloudResourceAuthorized operation to query the ARN.
+	// The global resource descriptor (ARN) used for the authorization of the ApsaraDB RDS service account to access Key Management Service (KMS) by the Alibaba Cloud account. You can call the CheckCloudResourceAuthorized operation to query the descriptor.
 	//
 	// 	Notice: When you enable cloud disk encryption, you must specify **RoleARN**.</notice>
 	//
@@ -651,13 +651,13 @@ type CreateGadOrderRequest struct {
 	//
 	// acs:ram::1929332604914597:role/aliyunr***tanceencryptiondefaultrole
 	RoleARN *string `json:"RoleARN,omitempty" xml:"RoleARN,omitempty"`
-	// The IP addresses that are added to the whitelist of the instance. Separate multiple IP addresses with commas (,). Note: If you set this parameter to 127.0.0.1, access from all IP addresses is denied. If you set this parameter to 192.168.0.0/24, access from all IP addresses in the 192.168.0.XX format is allowed.
+	// The IP addresses in the whitelist of the instance. Separate multiple IP addresses with commas (,). Note: If you set this parameter to 127.0.0.1, access from all IP addresses is denied. For example, if you set this parameter to 192.168.0.0/24, access from all IP addresses in the 192.168.0.XX CIDR block is allowed.
 	//
 	// example:
 	//
 	// 172.16.0.0/12
 	SecurityIPList *string `json:"SecurityIPList,omitempty" xml:"SecurityIPList,omitempty"`
-	// The settings of the Serverless instance. This parameter is required when you create a Serverless instance.
+	// The settings of the serverless instance. This parameter is required when you create a serverless instance.
 	ServerlessConfig *CreateGadOrderRequestServerlessConfig `json:"ServerlessConfig,omitempty" xml:"ServerlessConfig,omitempty" type:"Struct"`
 	// Specifies whether the secondary instance account exists.
 	//
@@ -683,11 +683,11 @@ type CreateGadOrderRequest struct {
 	//
 	// slave_database
 	SlaveDatabaseName *string `json:"SlaveDatabaseName,omitempty" xml:"SlaveDatabaseName,omitempty"`
-	// This parameter is specific to MongoDB. The architecture type of the secondary database. Valid values:
+	// The architecture type of the secondary database in MongoDB. This parameter is specific to MongoDB. Valid values:
 	//
-	// - 1: replica set.
+	// - Replica set: masterEngineArchType = 1
 	//
-	// - 2: sharded cluster.
+	// - Sharded cluster: masterEngineArchType = 2
 	//
 	// example:
 	//
@@ -705,7 +705,7 @@ type CreateGadOrderRequest struct {
 	//
 	// true
 	SlaveReadOnly *bool `json:"SlaveReadOnly,omitempty" xml:"SlaveReadOnly,omitempty"`
-	// The region where the secondary instance resides.
+	// The region of the secondary instance.
 	//
 	// example:
 	//
@@ -721,7 +721,7 @@ type CreateGadOrderRequest struct {
 	//
 	// Disable
 	StorageAutoScale *string `json:"StorageAutoScale,omitempty" xml:"StorageAutoScale,omitempty"`
-	// The threshold (in percentage) that triggers automatic storage expansion. Valid values:
+	// The threshold percentage that triggers automatic storage expansion. Valid values:
 	//
 	// 	- **10**
 	//
@@ -737,9 +737,9 @@ type CreateGadOrderRequest struct {
 	//
 	// example:
 	//
-	// 60
+	// 50
 	StorageThreshold *int32 `json:"StorageThreshold,omitempty" xml:"StorageThreshold,omitempty"`
-	// The Settings for the upper limit of Automatic storage scaling for the Standard Edition cluster. Unit: GB.
+	// Settings for the upper limit of Automatic storage scaling for the Standard Edition cluster. Unit: GB.
 	//
 	// > The maximum value is 32000.
 	//
@@ -779,11 +779,11 @@ type CreateGadOrderRequest struct {
 	Tag []*CreateGadOrderRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The ID of the host on which the logger instance is created in the dedicated cluster.
 	//
-	// This parameter is required when you create an RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.
+	// This parameter is required when you create an ApsaraDB RDS instance of the RDS Enterprise Edition in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
 	//
-	// - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
+	// - You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.
 	//
-	// - If no hosts are active, you can invoke the CreateDedicatedHost operation to create a host.
+	// - If no hosts are available, you can call the CreateDedicatedHost operation to add a host.
 	//
 	// example:
 	//
@@ -791,11 +791,11 @@ type CreateGadOrderRequest struct {
 	TargetDedicatedHostIdForLog *string `json:"TargetDedicatedHostIdForLog,omitempty" xml:"TargetDedicatedHostIdForLog,omitempty"`
 	// The ID of the host on which the primary instance is created in the dedicated cluster.
 	//
-	// This parameter is required when you create an instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
+	// This parameter is required when you create an ApsaraDB RDS instance in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
 	//
-	// You can call the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
+	// You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.
 	//
-	// If no hosts are available, you can call the CreateDedicatedHost operation to create a host.
+	// If no hosts are available, you can call the CreateDedicatedHost operation to add a host.
 	//
 	// example:
 	//
@@ -803,31 +803,31 @@ type CreateGadOrderRequest struct {
 	TargetDedicatedHostIdForMaster *string `json:"TargetDedicatedHostIdForMaster,omitempty" xml:"TargetDedicatedHostIdForMaster,omitempty"`
 	// The ID of the host on which the secondary instance is created in the dedicated cluster.
 	//
-	// This parameter is required when you create a high availability series or RDS Enterprise Edition instance in a dedicated cluster. If you do not specify this parameter, the system automatically allocates a host by default.
+	// This parameter is required when you create an ApsaraDB RDS instance of the high availability series or RDS Enterprise Edition in a dedicated cluster. If you do not specify this parameter, the system automatically assigns a host.
 	//
-	// - You can invoke the DescribeDedicatedHosts operation to query the host information in the dedicated cluster.
+	// - You can call the DescribeDedicatedHosts operation to query the host information in the ApsaraDB RDS dedicated cluster.
 	//
-	// - If no hosts are active, you can invoke the CreateDedicatedHost operation to create a host.
+	// - If no hosts are available, you can call the CreateDedicatedHost operation to add a host.
 	//
 	// example:
 	//
 	// i-bp****
 	TargetDedicatedHostIdForSlave *string `json:"TargetDedicatedHostIdForSlave,omitempty" xml:"TargetDedicatedHostIdForSlave,omitempty"`
-	// The minor engine version of the ApsaraDB RDS instance. This parameter is required only when you create a MySQL or PostgreSQL instance.
+	// The minor engine version of the ApsaraDB RDS instance to be created. This parameter is required only when you create a MySQL or PostgreSQL instance.
 	//
 	// example:
 	//
 	// rds_postgres_1700_20260***
 	TargetMinorVersion *string `json:"TargetMinorVersion,omitempty" xml:"TargetMinorVersion,omitempty"`
-	// The purchase duration for subscription instances.
+	// The purchase duration of the subscription instance.
 	//
 	// - When **Period*	- is set to **Month**, valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	//
 	// - When **Period*	- is set to **Year**, valid values are 1, 2, 3, and 5.
 	//
-	// > - This parameter is valid and required only when **PayType*	- is set to **PrePaid**.
+	// > - This parameter is valid and required only when **PayType*	- is set to **PrePaid*	- (subscription).
 	//
-	// - For the billing method of subscription instances, you can specify it in the **Period*	- parameter.
+	// - You can configure the billing method of the subscription instance by using the **Period*	- parameter.
 	//
 	// example:
 	//
@@ -835,7 +835,7 @@ type CreateGadOrderRequest struct {
 	UsedTime *string `json:"UsedTime,omitempty" xml:"UsedTime,omitempty"`
 	// The ID of the user backup. You can call the ListUserBackupFiles operation to query the ID. If you specify this parameter, the instance is created based on the user backup.
 	//
-	// If you specify this parameter, the following limits apply:
+	// To specify this parameter, the following limits apply:
 	//
 	// - The PayType parameter must be set to Postpaid.
 	//
@@ -861,7 +861,7 @@ type CreateGadOrderRequest struct {
 	//
 	// vpc-m5ehjekt8mzvyyx5a1***
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The whitelist. To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas (,) without spaces before or after the commas. Example: `192.168.0.1,172.16.213.9`.
+	// The whitelist. To configure multiple IP addresses, separate the IP addresses or CIDR blocks with commas. Do not include spaces before or after the commas. Example: `192.168.0.1,172.16.213.9`.
 	//
 	// example:
 	//
@@ -1651,19 +1651,19 @@ func (s *CreateGadOrderRequest) Validate() error {
 }
 
 type CreateGadOrderRequestServerlessConfig struct {
-	// Specifies whether to enable the smart pause and start feature for the Serverless instance. Valid values:
+	// Specifies whether to enable the smart pause and start feature for the serverless instance. Valid values:
 	//
 	// 	- **true**: enables the feature.
 	//
 	// 	- **false**: disables the feature. This is the default value.
 	//
-	// > This parameter is required only for MySQL and PostgreSQL Serverless instances. If no connections are established within 10 minutes, the instance enters the paused state. When a connection is established, the instance is automatically woken up.
+	// > This parameter needs to be configured only for MySQL and PostgreSQL serverless instances. If no connections are established within 10 minutes, the instance enters the paused state. When a connection is established, the instance is automatically woken up.
 	//
 	// example:
 	//
 	// false
 	AutoPause *bool `json:"AutoPause,omitempty" xml:"AutoPause,omitempty"`
-	// The maximum number of RDS capacity units (RCUs) for automatic scaling of the instance. Valid values:
+	// The maximum number of ApsaraDB RDS capacity units (RCUs) for automatic scaling of the instance. Valid values:
 	//
 	// - MySQL: **1 to 32**
 	//
@@ -1691,15 +1691,15 @@ type CreateGadOrderRequestServerlessConfig struct {
 	//
 	// 1
 	MinCapacity *float64 `json:"MinCapacity,omitempty" xml:"MinCapacity,omitempty"`
-	// Specifies whether to enable forced elastic scaling for the Serverless instance. Valid values:
+	// Specifies whether to enable forced elastic scaling for the serverless instance. Valid values:
 	//
 	// 	- **true**: enables forced elastic scaling.
 	//
 	// 	- **false**: disables forced elastic scaling. This is the default value.
 	//
-	// > 	- This parameter is required only for MySQL and PostgreSQL Serverless instances. After this parameter is enabled, the instance will be unavailable for 30 to 120 seconds during forced scaling. Use this feature with caution based on your business requirements.
+	// > 	- This parameter needs to be configured only for MySQL and PostgreSQL serverless instances. After this parameter is enabled, the instance will be unavailable for 30 to 120 seconds during forced scaling. Use this feature with caution based on your actual business requirements.
 	//
-	// > 	- Elastic scaling of instance RCUs usually takes effect immediately. However, in some special cases (such as during the execution of large transactions), scaling cannot be completed immediately. In this case, you can enable this parameter to perform forced scaling.
+	// > 	- Elastic scaling of RCUs usually takes effect immediately. However, in some special cases (such as during the execution of large transactions), scaling cannot be completed immediately. In this case, you can enable this parameter to perform forced scaling.
 	//
 	// example:
 	//
@@ -1758,7 +1758,7 @@ func (s *CreateGadOrderRequestServerlessConfig) Validate() error {
 type CreateGadOrderRequestTag struct {
 	// The tag key. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag key.
 	//
-	// > - N indicates the sequence number of the tag key. For example, Tag.1.Key indicates the key of the first tag, and Tag.2.Key indicates the key of the second tag. You can specify 1 to 20 tag keys at a time.
+	// > - N specifies the Nth tag key. For example, Tag.1.Key specifies the first tag key, and Tag.2.Key specifies the second tag key. You can specify 1 to 20 tag keys at a time.
 	//
 	// - This parameter cannot be set to an empty string.
 	//
@@ -1768,7 +1768,7 @@ type CreateGadOrderRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag value.
 	//
-	// > - N indicates the sequence number of the tag value. For example, Tag.1.Value indicates the value of the first tag, and Tag.2.Value indicates the value of the second tag. You can specify 1 to 20 tag values at a time.
+	// > - N specifies the Nth tag value. For example, Tag.1.Value specifies the first tag value, and Tag.2.Value specifies the second tag value. You can specify 1 to 20 tag values at a time.
 	//
 	// - This parameter can be set to an empty string.
 	//

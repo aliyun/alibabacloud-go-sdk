@@ -27,7 +27,7 @@ type iCreateDocParserJobAdvanceRequest interface {
 type CreateDocParserJobAdvanceRequest struct {
 	// The name of the document to be parsed.
 	//
-	// > The name must include the file name extension. Only .pdf is supported.
+	// > The name must include the file name extension. Only the .pdf extension is supported.
 	//
 	// example:
 	//
@@ -35,20 +35,25 @@ type CreateDocParserJobAdvanceRequest struct {
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	// The OSS URL of the document to be parsed.
 	//
-	// > This parameter is automatically populated when you use an SDK to call this operation.
+	// > This parameter is automatically populated when you use an SDK to call the operation.
 	//
 	// example:
 	//
 	// https://oss-cn-hangzhou.aliyuncs.com/storage/pdf/40184458-fbb0-44cf-a391-350628ceccdd17375122****
 	FileUrlObject io.Reader `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
-	RagInstanceId *string   `json:"RagInstanceId,omitempty" xml:"RagInstanceId,omitempty"`
-	// The region ID of the document parsing task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The instance ID of DTS RagFlow.
+	//
+	// example:
+	//
+	// dts-example-rag
+	RagInstanceId *string `json:"RagInstanceId,omitempty" xml:"RagInstanceId,omitempty"`
+	// The ID of the region where the document parsing task resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

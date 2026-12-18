@@ -25,7 +25,12 @@ type DescribeDocParserJobStatusRequest struct {
 	// example:
 	//
 	// dts-20250729-l3m1213ye7l****
-	DtsJobId      *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
+	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
+	// The ID of the RAGFlow instance used to process the document.
+	//
+	// example:
+	//
+	// dts-example-rag
 	RagInstanceId *string `json:"RagInstanceId,omitempty" xml:"RagInstanceId,omitempty"`
 	// The region ID of the task. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//

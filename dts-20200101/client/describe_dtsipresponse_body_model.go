@@ -24,25 +24,25 @@ type iDescribeDTSIPResponseBody interface {
 }
 
 type DescribeDTSIPResponseBody struct {
-	// The internal error code of the service. This parameter will be deprecated.
+	// The internal error code of the service. This parameter will be deprecated soon.
 	//
 	// example:
 	//
 	// 500
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The IP address of the DTS service.
+	// The IP addresses of the DTS service.
 	//
 	// example:
 	//
 	// 10.151.12.0/24,47.102.181.0/24,47.101.109.0/24,120.55.129.0/24,11.115.103.0/24,47.102.234.0/24
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The error code returned if the call fails.
+	// The error code returned if the request fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned if the call fails.
+	// The error message returned if the request fails.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type DescribeDTSIPResponseBody struct {
 	//
 	// 0C99C0BE-F312-40FA-ADFA-4DC1166B****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

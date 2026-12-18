@@ -32,7 +32,7 @@ type iWhiteIpListResponseBody interface {
 }
 
 type WhiteIpListResponseBody struct {
-	// The IP address whitelist adapted for the destination VPC NAT gateway.
+	// The IP whitelist for the destination VPC NAT gateway.
 	//
 	// example:
 	//
@@ -80,17 +80,17 @@ type WhiteIpListResponseBody struct {
 	//
 	// AD823BD3-1BA6-4117-A536-165CB280****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The IP address whitelist adapted for the source VPC NAT gateway.
+	// The IP whitelist for the source VPC NAT gateway.
 	//
 	// example:
 	//
 	// 127.0.0.1
 	SrcIpList *string `json:"SrcIpList,omitempty" xml:"SrcIpList,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
-	// - **true**: The request was successful.
+	// - **true**: The request is successful.
 	//
-	// - **false**: The request failed.
+	// - **false**: The request fails.
 	//
 	// example:
 	//

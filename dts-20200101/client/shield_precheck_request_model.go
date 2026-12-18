@@ -38,7 +38,7 @@ type ShieldPrecheckRequest struct {
 	//
 	// - **CHECK_TOPOLOGY**: Checks the topology version.
 	//
-	// > For more information about the topology versions supported by DTS, see [Topology overview](https://help.aliyun.com/document_detail/124115.html).
+	// > For more information about the topology versions supported by Data Transmission Service (DTS), see [Topology overview](https://help.aliyun.com/document_detail/124115.html).
 	//
 	// - **CHECK_SERVER_ID**: Checks the server_id of the source database.
 	//

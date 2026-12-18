@@ -36,33 +36,33 @@ type iModifyGadInstanceNameResponseBody interface {
 }
 
 type ModifyGadInstanceNameResponseBody struct {
-	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
-	// 2021-06-28 17:34:53.0
+	// 1609459200000
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The dynamic error code. This parameter will be deprecated.
+	// The dynamic error code. This parameter is deprecated and will be removed in a future release.
 	//
 	// example:
 	//
 	// 403
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace **%s*	- in the **ErrMessage*	- parameter.
+	// The dynamic error message, which is used to replace **%s*	- in the error message of the **ErrMessage*	- parameter.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified request parameter **DtsJobId*	- is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
 	// present environment is not support,so skip.
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The error code returned if the call fails.
+	// The error code returned if the request fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned if the call fails.
+	// The error message returned if the request fails.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type ModifyGadInstanceNameResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The ID of the active-active instance group.
+	// The ID of the active geo-redundancy instance group.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type ModifyGadInstanceNameResponseBody struct {
 	//
 	// rm-2zehh163694qs5c3v
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The ID of the region where the instance resides. For more information, see the supported regions.
+	// The ID of the region where the instance resides. For more information, see the list of supported regions.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type ModifyGadInstanceNameResponseBody struct {
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

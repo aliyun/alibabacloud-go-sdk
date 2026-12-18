@@ -28,7 +28,7 @@ type ListJobStepRequest struct {
 	//
 	// k2gm967v16f****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The region ID of the DTS instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListJobStepRequest struct {
 	//
 	// rg-aek3dcgyq7p****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
+	// Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
 	//
 	// - **true**: Yes.
 	//

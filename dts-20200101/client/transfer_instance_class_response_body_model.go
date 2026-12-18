@@ -50,15 +50,15 @@ type TransferInstanceClassResponseBody struct {
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The ID of the data migration or data synchronization task.
+	// The ID of the data migration or synchronization task.
 	//
 	// example:
 	//
 	// r4yr723m199****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The dynamic error message, which is used to replace the %**s*	- variable in the **ErrMessage*	- parameter.
+	// The dynamic error message, which is used to replace **%s*	- in the error message returned in the **ErrMessage*	- parameter.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the value of the request parameter **DtsJobId*	- is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
@@ -66,19 +66,19 @@ type TransferInstanceClassResponseBody struct {
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The time when the instance expires.
 	//
-	// > This parameter is returned only when ChargeType is set to **PREPAY**.
+	// > This parameter is returned only when the ChargeType parameter is set to **PREPAY**.
 	//
 	// example:
 	//
 	// 2021-08-04T16:00:00.000+00:00
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The error code returned if the call failed.
+	// The error code returned if the request fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned if the call failed.
+	// The error message returned if the request fails.
 	//
 	// example:
 	//

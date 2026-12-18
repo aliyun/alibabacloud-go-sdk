@@ -41,7 +41,7 @@ type DetachGadInstanceDbMemberRequest struct {
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The instance ID of the secondary role.
+	// The instance ID of the secondary instance.
 	//
 	// example:
 	//

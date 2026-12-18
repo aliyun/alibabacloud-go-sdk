@@ -24,7 +24,7 @@ type iModifySubscriptionObjectRequest interface {
 }
 
 type ModifySubscriptionObjectRequest struct {
-	// The Alibaba Cloud account ID. You do not need to specify this parameter. This parameter will be deprecated soon.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
 	//
 	// example:
 	//
@@ -51,7 +51,7 @@ type ModifySubscriptionObjectRequest struct {
 	//
 	// dtsl8zl9ek6292****
 	SubscriptionInstanceId *string `json:"SubscriptionInstanceId,omitempty" xml:"SubscriptionInstanceId,omitempty"`
-	// The subscription objects. The value is a JSON string and supports specific regular expressions. For more information, see [Subscription object configuration](https://help.aliyun.com/document_detail/141902.html).
+	// The change tracking objects. The value must be a JSON string and supports specific regular expressions. For more information, see [Configure change tracking objects](https://help.aliyun.com/document_detail/141902.html).
 	//
 	// This parameter is required.
 	//

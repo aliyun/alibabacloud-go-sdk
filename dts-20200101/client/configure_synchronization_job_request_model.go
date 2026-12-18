@@ -45,7 +45,7 @@ type ConfigureSynchronizationJobRequest struct {
 	DestinationEndpoint *ConfigureSynchronizationJobRequestDestinationEndpoint `json:"DestinationEndpoint,omitempty" xml:"DestinationEndpoint,omitempty" type:"Struct"`
 	PartitionKey        *ConfigureSynchronizationJobRequestPartitionKey        `json:"PartitionKey,omitempty" xml:"PartitionKey,omitempty" type:"Struct"`
 	SourceEndpoint      *ConfigureSynchronizationJobRequestSourceEndpoint      `json:"SourceEndpoint,omitempty" xml:"SourceEndpoint,omitempty" type:"Struct"`
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is deprecated and will be removed.
 	//
 	// example:
 	//
@@ -59,9 +59,9 @@ type ConfigureSynchronizationJobRequest struct {
 	Checkpoint *string `json:"Checkpoint,omitempty" xml:"Checkpoint,omitempty"`
 	// Specifies whether to perform initial full data synchronization. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes
 	//
-	// - **false**: No.
+	// - **false**: no
 	//
 	// > Default value: **true**.
 	//
@@ -71,9 +71,9 @@ type ConfigureSynchronizationJobRequest struct {
 	//
 	// true
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
-	// The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+	// The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
 	//
-	// > For example, you can use this parameter for data synchronization between Redis Enterprise instances. For more information, see [Call OpenAPI operations to configure one-way or two-way data synchronization between Redis Enterprise instances](https://help.aliyun.com/document_detail/155967.html).
+	// > For example, you can use this parameter for data synchronization between ApsaraDB for Redis Enterprise instances. For more information, see [Invoke OpenAPI operations to configure one-way or bidirectional data synchronization between ApsaraDB for Redis Enterprise instances](https://help.aliyun.com/document_detail/155967.html).
 	//
 	// example:
 	//
@@ -94,9 +94,9 @@ type ConfigureSynchronizationJobRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// Specifies whether to perform initial schema synchronization. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes
 	//
-	// - **false**: No.
+	// - **false**: no
 	//
 	// > Default value: **true**.
 	//
@@ -108,9 +108,9 @@ type ConfigureSynchronizationJobRequest struct {
 	StructureInitialization *bool `json:"StructureInitialization,omitempty" xml:"StructureInitialization,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: Forward synchronization.
+	// - **Forward**: forward
 	//
-	// - **Reverse**: Reverse synchronization.
+	// - **Reverse**: reverse
 	//
 	// > - Default value: **Forward**.
 	//
@@ -120,7 +120,7 @@ type ConfigureSynchronizationJobRequest struct {
 	//
 	// Forward
 	SynchronizationDirection *string `json:"SynchronizationDirection,omitempty" xml:"SynchronizationDirection,omitempty"`
-	// The ID of the data synchronization instance. You can call the [DescribeSynchronizationJobs](https://help.aliyun.com/document_detail/49454.html) operation to query the instance ID.
+	// Instance ID of the data synchronization instance. You can call the [DescribeSynchronizationJobs](https://help.aliyun.com/document_detail/49454.html) operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -130,7 +130,7 @@ type ConfigureSynchronizationJobRequest struct {
 	SynchronizationJobId *string `json:"SynchronizationJobId,omitempty" xml:"SynchronizationJobId,omitempty"`
 	// The name of the synchronization task.
 	//
-	// > Specify a descriptive name that is easy to identify. The name does not need to be unique.
+	// > Specify a name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.
 	//
 	// example:
 	//
@@ -317,17 +317,17 @@ type ConfigureSynchronizationJobRequestDestinationEndpoint struct {
 	DataBaseName *string `json:"DataBaseName,omitempty" xml:"DataBaseName,omitempty"`
 	// The IP address of the destination database.
 	//
-	// > This parameter is available and required only when the **DestinationEndpoint.InstanceType*	- parameter is set to **Express**, **dg**, or **cen**.
+	// > This parameter is available and required only when **DestinationEndpoint.InstanceType*	- is set to **Express**, **dg**, or **cen**.
 	//
 	// example:
 	//
 	// 172.16.88.***
 	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
-	// The instance ID of the destination instance for synchronization.
+	// The instance ID of the destination instance.
 	//
-	// > When the **DestinationEndpoint.InstanceType*	- parameter is set to **MaxCompute*	- or **DataHub**, set this parameter to the name of the MaxCompute project or DataHub project.
+	// > When **DestinationEndpoint.InstanceType*	- is set to **MaxCompute*	- or **DataHub**, set this parameter to the name of the MaxCompute project or DataHub project.
 	//
-	// If the destination instance is an Alibaba Cloud AnalyticDB for MySQL database, set this parameter to the cluster ID of the AnalyticDB for MySQL database.
+	// When the destination instance is an AnalyticDB for MySQL database, set this parameter to the cluster ID of the AnalyticDB for MySQL database.
 	//
 	// example:
 	//
@@ -335,23 +335,23 @@ type ConfigureSynchronizationJobRequestDestinationEndpoint struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The destination instance type. Valid values:
 	//
-	// - **Redis**: Alibaba Cloud Redis instance.
+	// - **Redis**: ApsaraDB for Redis instance
 	//
-	// - **RDS**: ApsaraDB RDS instance.
+	// - **RDS**: ApsaraDB RDS instance
 	//
-	// - **PolarDB**: PolarDB cluster (only MySQL or Oracle-compatible engines are supported).
+	// - **PolarDB**: PolarDB cluster. Only PolarDB for MySQL and PolarDB for PostgreSQL (Oracle-Compatible) are supported.
 	//
-	// - **ECS**: Self-managed database hosted on ECS.
+	// - **ECS**: self-managed database hosted on ECS
 	//
-	// - **Express**: Self-managed database connected over Express Connect.
+	// - **Express**: self-managed local database connected over Express Connect
 	//
-	// - **DataHub**: DataHub instance.
+	// - **DataHub**: DataHub instance
 	//
-	// - **MaxCompute**: MaxCompute instance.
+	// - **MaxCompute**: MaxCompute instance
 	//
-	// - **AnalyticDB**: AnalyticDB for MySQL 3.0 and 2.0.
+	// - **AnalyticDB**: AnalyticDB for MySQL 3.0 and 2.0
 	//
-	// - **Greenplum**: AnalyticDB for PostgreSQL.
+	// - **Greenplum**: AnalyticDB for PostgreSQL
 	//
 	// > Default value: **RDS**.
 	//
@@ -361,7 +361,7 @@ type ConfigureSynchronizationJobRequestDestinationEndpoint struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The password of the database account for the destination database.
 	//
-	// > - This parameter is required when the **DestinationEndpoint.InstanceType*	- parameter is set to **ECS**, **Express**, **dg**, or **cen**.
+	// > - This parameter is required when **DestinationEndpoint.InstanceType*	- is set to **ECS**, **Express**, **dg**, or **cen**.
 	//
 	// example:
 	//
@@ -369,7 +369,7 @@ type ConfigureSynchronizationJobRequestDestinationEndpoint struct {
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The service port number of the destination database.
 	//
-	// > This parameter is available and required only when the **DestinationEndpoint.InstanceType*	- parameter is set to **ECS**, **Express**, **dg**, or **cen**.
+	// > This parameter is available and required only when **DestinationEndpoint.InstanceType*	- is set to **ECS**, **Express**, **dg**, or **cen**.
 	//
 	// example:
 	//
@@ -377,13 +377,13 @@ type ConfigureSynchronizationJobRequestDestinationEndpoint struct {
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
 	// The database account of the destination database.
 	//
-	// > - The permissions required for synchronizing different databases vary. For more information, see the corresponding configuration examples in [Overview of DTS data synchronization solutions](https://help.aliyun.com/document_detail/140954.html).
+	// > - The required permissions vary based on the databases to be synchronized. For more information, see the corresponding configuration cases in [Overview of DTS data synchronization scenarios](https://help.aliyun.com/document_detail/140954.html).
 	//
-	// - This parameter is required when the **DestinationEndpoint.InstanceType*	- parameter is set to **ECS**, **Express**, **dg**, or **cen**.
+	// - This parameter is required when **DestinationEndpoint.InstanceType*	- is set to **ECS**, **Express**, **dg**, or **cen**.
 	//
-	// - This parameter and the **DestinationEndpoint.Password*	- parameter are not required when the **DestinationEndpoint.InstanceType*	- parameter is set to **RDS*	- and the database engine version is MySQL 5.5 or MySQL 5.6.
+	// - You do not need to specify this parameter or the **DestinationEndpoint.Password*	- parameter when **DestinationEndpoint.InstanceType*	- is set to **RDS*	- and the database engine version is MySQL 5.5 or MySQL 5.6.
 	//
-	// - This parameter is not required when the **DestinationEndpoint.InstanceType*	- parameter is set to **Redis**.
+	// - You do not need to specify this parameter when **DestinationEndpoint.InstanceType*	- is set to **Redis**.
 	//
 	// example:
 	//
@@ -469,7 +469,7 @@ func (s *ConfigureSynchronizationJobRequestDestinationEndpoint) Validate() error
 type ConfigureSynchronizationJobRequestPartitionKey struct {
 	// Specifies whether the incremental log table contains partitions defined by the day of the incremental update time. Valid values: **true*	- and **false**.
 	//
-	// > This parameter is available only when the **DestinationEndpoint.InstanceType*	- parameter is set to **MaxCompute**.
+	// > This parameter is available only when **DestinationEndpoint.InstanceType*	- is set to **MaxCompute**.
 	//
 	// example:
 	//
@@ -477,7 +477,7 @@ type ConfigureSynchronizationJobRequestPartitionKey struct {
 	ModifyTimeDay *bool `json:"ModifyTime_Day,omitempty" xml:"ModifyTime_Day,omitempty"`
 	// Specifies whether the incremental log table contains partitions defined by the hour of the incremental update time. Valid values: **true*	- and **false**.
 	//
-	// > This parameter is available only when the **DestinationEndpoint.InstanceType*	- parameter is set to **MaxCompute**.
+	// > This parameter is available only when **DestinationEndpoint.InstanceType*	- is set to **MaxCompute**.
 	//
 	// example:
 	//
@@ -485,7 +485,7 @@ type ConfigureSynchronizationJobRequestPartitionKey struct {
 	ModifyTimeHour *bool `json:"ModifyTime_Hour,omitempty" xml:"ModifyTime_Hour,omitempty"`
 	// Specifies whether the incremental log table contains partitions defined by the minute of the incremental update time. Valid values: **true*	- and **false**.
 	//
-	// > This parameter is available only when the **DestinationEndpoint.InstanceType*	- parameter is set to **MaxCompute**.
+	// > This parameter is available only when **DestinationEndpoint.InstanceType*	- is set to **MaxCompute**.
 	//
 	// example:
 	//
@@ -493,7 +493,7 @@ type ConfigureSynchronizationJobRequestPartitionKey struct {
 	ModifyTimeMinute *bool `json:"ModifyTime_Minute,omitempty" xml:"ModifyTime_Minute,omitempty"`
 	// Specifies whether the incremental log table contains partitions defined by the month of the incremental update time. Valid values: **true*	- and **false**.
 	//
-	// > This parameter is available only when the **DestinationEndpoint.InstanceType*	- parameter is set to **MaxCompute**.
+	// > This parameter is available only when **DestinationEndpoint.InstanceType*	- is set to **MaxCompute**.
 	//
 	// example:
 	//
@@ -501,7 +501,7 @@ type ConfigureSynchronizationJobRequestPartitionKey struct {
 	ModifyTimeMonth *bool `json:"ModifyTime_Month,omitempty" xml:"ModifyTime_Month,omitempty"`
 	// Specifies whether the incremental log table contains partitions defined by the year of the incremental update time. Valid values: **true*	- and **false**.
 	//
-	// > This parameter is available only when the **DestinationEndpoint.InstanceType*	- parameter is set to **MaxCompute**.
+	// > This parameter is available only when **DestinationEndpoint.InstanceType*	- is set to **MaxCompute**.
 	//
 	// example:
 	//
@@ -575,7 +575,7 @@ type ConfigureSynchronizationJobRequestSourceEndpoint struct {
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
 	// The IP address of the source database.
 	//
-	// > This parameter is available and required only when the **SourceEndpoint.InstanceType*	- parameter is set to **ECS**, **Express**, **dg**, or **cen**.
+	// > This parameter is available and required only when **SourceEndpoint.InstanceType*	- is set to **ECS**, **Express**, **dg**, or **cen**.
 	//
 	// example:
 	//
@@ -589,19 +589,19 @@ type ConfigureSynchronizationJobRequestSourceEndpoint struct {
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	// The type of the source instance. Valid values:
 	//
-	// - **RDS**: ApsaraDB RDS instance.
+	// - **RDS**: ApsaraDB RDS instance
 	//
-	// - **Redis**: Alibaba Cloud Redis instance.
+	// - **Redis**: ApsaraDB for Redis instance
 	//
-	// - **PolarDB**: PolarDB cluster (only MySQL or Oracle-compatible engines are supported).
+	// - **PolarDB**: PolarDB cluster. Only PolarDB for MySQL and PolarDB for PostgreSQL (Oracle-Compatible) are supported.
 	//
-	// - **ECS**: Self-managed database hosted on Elastic Compute Service (ECS).
+	// - **ECS**: self-managed database hosted on ECS
 	//
-	// - **Express**: Self-managed database connected over Express Connect.
+	// - **Express**: self-managed database connected over Express Connect
 	//
-	// - **dg**: Self-managed database connected over Database Gateway.
+	// - **dg**: self-managed database connected over Database Gateway
 	//
-	// - **cen**: Self-managed database connected over Cloud Enterprise Network (CEN).
+	// - **cen**: self-managed database connected over Cloud Enterprise Network (CEN)
 	//
 	// > Default value: **RDS**.
 	//
@@ -609,9 +609,9 @@ type ConfigureSynchronizationJobRequestSourceEndpoint struct {
 	//
 	// RDS
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The Alibaba Cloud account ID to which the source ApsaraDB RDS instance belongs.
+	// The Alibaba Cloud account ID of the source ApsaraDB RDS instance.
 	//
-	// > Specifying this parameter indicates that cross-Alibaba Cloud account data synchronization is executed. You must also specify the **SourceEndpoint.Role*	- parameter.
+	// > Specifying this parameter indicates that you execute cross-account data synchronization. You must also specify the **SourceEndpoint.Role*	- parameter.
 	//
 	// example:
 	//
@@ -619,7 +619,7 @@ type ConfigureSynchronizationJobRequestSourceEndpoint struct {
 	OwnerID *string `json:"OwnerID,omitempty" xml:"OwnerID,omitempty"`
 	// The password of the database account for the source database.
 	//
-	// > This parameter is required only when the **SourceEndpoint.InstanceType*	- parameter is set to **ECS**, **Express**, **dg**, or **cen**.
+	// > This parameter is required only when **SourceEndpoint.InstanceType*	- is set to **ECS**, **Express**, **dg**, or **cen**.
 	//
 	// example:
 	//
@@ -627,7 +627,7 @@ type ConfigureSynchronizationJobRequestSourceEndpoint struct {
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
 	// The service port number of the source database.
 	//
-	// > This parameter is available and required only when the **SourceEndpoint.InstanceType*	- parameter is set to **ECS**, **Express**, **dg**, or **cen**.
+	// > This parameter is available and required only when **SourceEndpoint.InstanceType*	- is set to **ECS**, **Express**, **dg**, or **cen**.
 	//
 	// example:
 	//
@@ -635,7 +635,7 @@ type ConfigureSynchronizationJobRequestSourceEndpoint struct {
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
 	// The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
 	//
-	// > This parameter is required for cross-account data synchronization. For more information about the permissions required for the role and how to grant the permissions, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
+	// > This parameter is required for cross-account data synchronization. For more information about the required permissions and authorization methods for this role, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
 	//
 	// example:
 	//
@@ -643,11 +643,11 @@ type ConfigureSynchronizationJobRequestSourceEndpoint struct {
 	Role *string `json:"Role,omitempty" xml:"Role,omitempty"`
 	// The database account of the source database.
 	//
-	// > - This parameter is available and required only when the **SourceEndpoint.InstanceType*	- parameter is set to **ECS**, **Express**, **dg**, or **cen**.
+	// > - This parameter is available and required only when **SourceEndpoint.InstanceType*	- is set to **ECS**, **Express**, **dg**, or **cen**.
 	//
-	// - This parameter is not required when the **SourceEndpoint.InstanceType*	- parameter is set to **Redis**.
+	// - You do not need to specify this parameter when **SourceEndpoint.InstanceType*	- is set to **Redis**.
 	//
-	// - The permissions required for synchronizing different databases vary. For more information, see the corresponding configuration examples in [Overview of DTS data synchronization solutions](https://help.aliyun.com/document_detail/140954.html).
+	// - The required permissions vary based on the databases to be synchronized. For more information, see the corresponding configuration cases in [Overview of DTS data synchronization scenarios](https://help.aliyun.com/document_detail/140954.html).
 	//
 	// example:
 	//

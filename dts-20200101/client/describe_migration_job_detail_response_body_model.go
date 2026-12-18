@@ -65,7 +65,7 @@ type DescribeMigrationJobDetailResponseBody struct {
 	// 0AE3CD0B-4148-426F-A90E-952467CC****
 	RequestId                         *string                                                                  `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	StructureInitializationDetailList *DescribeMigrationJobDetailResponseBodyStructureInitializationDetailList `json:"StructureInitializationDetailList,omitempty" xml:"StructureInitializationDetailList,omitempty" type:"Struct"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

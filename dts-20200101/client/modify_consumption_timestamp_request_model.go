@@ -24,13 +24,13 @@ type iModifyConsumptionTimestampRequest interface {
 }
 
 type ModifyConsumptionTimestampRequest struct {
-	// The ID of the Alibaba Cloud account. This parameter is not required and will be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to set this parameter. This parameter will be deprecated soon.
 	//
 	// example:
 	//
 	// 12323344****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The consumption checkpoint. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC time).
+	// The consumption checkpoint. The format is <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z (UTC time).
 	//
 	// This parameter is required.
 	//
@@ -39,7 +39,7 @@ type ModifyConsumptionTimestampRequest struct {
 	// 2019-10-15T17:20:03Z
 	ConsumptionTimestamp *string `json:"ConsumptionTimestamp,omitempty" xml:"ConsumptionTimestamp,omitempty"`
 	OwnerId              *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region ID. Set this parameter to specify the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//

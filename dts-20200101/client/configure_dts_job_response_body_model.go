@@ -32,7 +32,7 @@ type ConfigureDtsJobResponseBody struct {
 	//
 	// dtsk2gm967v16f****
 	DtsInstanceId *string `json:"DtsInstanceId,omitempty" xml:"DtsInstanceId,omitempty"`
-	// The ID of the data migration or synchronization task.
+	// The ID of the migration or synchronization task.
 	//
 	// example:
 	//

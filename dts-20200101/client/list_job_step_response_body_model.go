@@ -134,7 +134,7 @@ func (s *ListJobStepResponseBody) Validate() error {
 }
 
 type ListJobStepResponseBodyJobSteps struct {
-	// The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the task was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
@@ -146,12 +146,14 @@ type ListJobStepResponseBodyJobSteps struct {
 	//
 	// 01
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
 	// 2023-11-28T17:13:51Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The destination connection information.
+	DestConnForUser []*ListJobStepResponseBodyJobStepsDestConnForUser `json:"DestConnForUser,omitempty" xml:"DestConnForUser,omitempty" type:"Repeated"`
 	// The error message.
 	//
 	// example:
@@ -160,19 +162,19 @@ type ListJobStepResponseBodyJobSteps struct {
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
 	// The fault information.
 	ErrorDetails []*ListJobStepResponseBodyJobStepsErrorDetails `json:"ErrorDetails,omitempty" xml:"ErrorDetails,omitempty" type:"Repeated"`
-	// The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the task was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
 	// 2024-03-15T02:15:14Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The incremental data latency, in milliseconds.
+	// The latency of incremental data, in milliseconds.
 	//
 	// example:
 	//
 	// 1
 	IncLatencyMilliseconds *int64 `json:"IncLatencyMilliseconds,omitempty" xml:"IncLatencyMilliseconds,omitempty"`
-	// The incremental data latency, in seconds.
+	// The latency of incremental data, in seconds.
 	//
 	// example:
 	//
@@ -184,27 +186,27 @@ type ListJobStepResponseBodyJobSteps struct {
 	//
 	// l02c1f7h179****
 	JobStepId *string `json:"JobStepId,omitempty" xml:"JobStepId,omitempty"`
-	// The task step information. Valid values:
+	// The name of the task step. Valid values:
 	//
-	// - Precheck: The precheck phase.
+	// - Precheck: the precheck phase.
 	//
-	// - Incremental data service: The incremental data collection phase.
+	// - Incremental data service: the incremental data collection phase.
 	//
-	// - dts.step.struct.load: The schema migration phase.
+	// - dts.step.struct.load: the schema migration phase.
 	//
-	// - dts.step.data.load: The full data migration phase.
+	// - dts.step.data.load: the full data migration phase.
 	//
-	// - etl-check: The ETL phase.
+	// - etl-check: the ETL phase.
 	//
-	// - Consistency check: The data validation phase.
+	// - Consistency check: the data validation phase.
 	//
-	// - Synchronization: The incremental synchronization phase.
+	// - Synchronization: the incremental data synchronization phase.
 	//
 	// example:
 	//
 	// Precheck
 	JobStepName *string `json:"JobStepName,omitempty" xml:"JobStepName,omitempty"`
-	// The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the task was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
@@ -228,6 +230,8 @@ type ListJobStepResponseBodyJobSteps struct {
 	//
 	// 1
 	Serial *int32 `json:"Serial,omitempty" xml:"Serial,omitempty"`
+	// The source connection information.
+	SrcConnForUser []*ListJobStepResponseBodyJobStepsSrcConnForUser `json:"SrcConnForUser,omitempty" xml:"SrcConnForUser,omitempty" type:"Repeated"`
 	// The status of the task step.
 	//
 	// example:
@@ -244,9 +248,9 @@ type ListJobStepResponseBodyJobSteps struct {
 	SubJobSteps []*ListJobStepResponseBodyJobStepsSubJobSteps `json:"SubJobSteps,omitempty" xml:"SubJobSteps,omitempty" type:"Repeated"`
 	// The phase type used to distinguish between the full data and incremental data phases for Redis. Valid values:
 	//
-	// - full: The full data phase.
+	// - full: the full data phase.
 	//
-	// - inc: The incremental data phase.
+	// - inc: the incremental data phase.
 	//
 	// example:
 	//
@@ -272,6 +276,10 @@ func (s *ListJobStepResponseBodyJobSteps) GetCode() *string {
 
 func (s *ListJobStepResponseBodyJobSteps) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *ListJobStepResponseBodyJobSteps) GetDestConnForUser() []*ListJobStepResponseBodyJobStepsDestConnForUser {
+	return s.DestConnForUser
 }
 
 func (s *ListJobStepResponseBodyJobSteps) GetErrMsg() *string {
@@ -318,6 +326,10 @@ func (s *ListJobStepResponseBodyJobSteps) GetSerial() *int32 {
 	return s.Serial
 }
 
+func (s *ListJobStepResponseBodyJobSteps) GetSrcConnForUser() []*ListJobStepResponseBodyJobStepsSrcConnForUser {
+	return s.SrcConnForUser
+}
+
 func (s *ListJobStepResponseBodyJobSteps) GetState() *string {
 	return s.State
 }
@@ -346,6 +358,11 @@ func (s *ListJobStepResponseBodyJobSteps) SetCode(v string) *ListJobStepResponse
 
 func (s *ListJobStepResponseBodyJobSteps) SetCreateTime(v string) *ListJobStepResponseBodyJobSteps {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *ListJobStepResponseBodyJobSteps) SetDestConnForUser(v []*ListJobStepResponseBodyJobStepsDestConnForUser) *ListJobStepResponseBodyJobSteps {
+	s.DestConnForUser = v
 	return s
 }
 
@@ -404,6 +421,11 @@ func (s *ListJobStepResponseBodyJobSteps) SetSerial(v int32) *ListJobStepRespons
 	return s
 }
 
+func (s *ListJobStepResponseBodyJobSteps) SetSrcConnForUser(v []*ListJobStepResponseBodyJobStepsSrcConnForUser) *ListJobStepResponseBodyJobSteps {
+	s.SrcConnForUser = v
+	return s
+}
+
 func (s *ListJobStepResponseBodyJobSteps) SetState(v string) *ListJobStepResponseBodyJobSteps {
 	s.State = &v
 	return s
@@ -425,8 +447,26 @@ func (s *ListJobStepResponseBodyJobSteps) SetRedisPhaseType(v string) *ListJobSt
 }
 
 func (s *ListJobStepResponseBodyJobSteps) Validate() error {
+	if s.DestConnForUser != nil {
+		for _, item := range s.DestConnForUser {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	if s.ErrorDetails != nil {
 		for _, item := range s.ErrorDetails {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.SrcConnForUser != nil {
+		for _, item := range s.SrcConnForUser {
 			if item != nil {
 				if err := item.Validate(); err != nil {
 					return err
@@ -446,6 +486,36 @@ func (s *ListJobStepResponseBodyJobSteps) Validate() error {
 	return nil
 }
 
+type ListJobStepResponseBodyJobStepsDestConnForUser struct {
+	// The IP address of the elastic network interface controller (NIC) used for the destination connection.
+	//
+	// example:
+	//
+	// 192.168.5.20
+	EniIp *string `json:"EniIp,omitempty" xml:"EniIp,omitempty"`
+}
+
+func (s ListJobStepResponseBodyJobStepsDestConnForUser) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListJobStepResponseBodyJobStepsDestConnForUser) GoString() string {
+	return s.String()
+}
+
+func (s *ListJobStepResponseBodyJobStepsDestConnForUser) GetEniIp() *string {
+	return s.EniIp
+}
+
+func (s *ListJobStepResponseBodyJobStepsDestConnForUser) SetEniIp(v string) *ListJobStepResponseBodyJobStepsDestConnForUser {
+	s.EniIp = &v
+	return s
+}
+
+func (s *ListJobStepResponseBodyJobStepsDestConnForUser) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListJobStepResponseBodyJobStepsErrorDetails struct {
 	// The error code.
 	//
@@ -457,7 +527,7 @@ type ListJobStepResponseBodyJobStepsErrorDetails struct {
 	//
 	// example:
 	//
-	// ****
+	// https://www.alibabacloud.com/help/en/dts/
 	HelpUrl *string `json:"HelpUrl,omitempty" xml:"HelpUrl,omitempty"`
 }
 
@@ -491,8 +561,38 @@ func (s *ListJobStepResponseBodyJobStepsErrorDetails) Validate() error {
 	return dara.Validate(s)
 }
 
+type ListJobStepResponseBodyJobStepsSrcConnForUser struct {
+	// The IP address of the elastic network interface controller (NIC) used for the source connection.
+	//
+	// example:
+	//
+	// 192.168.5.10
+	EniIp *string `json:"EniIp,omitempty" xml:"EniIp,omitempty"`
+}
+
+func (s ListJobStepResponseBodyJobStepsSrcConnForUser) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListJobStepResponseBodyJobStepsSrcConnForUser) GoString() string {
+	return s.String()
+}
+
+func (s *ListJobStepResponseBodyJobStepsSrcConnForUser) GetEniIp() *string {
+	return s.EniIp
+}
+
+func (s *ListJobStepResponseBodyJobStepsSrcConnForUser) SetEniIp(v string) *ListJobStepResponseBodyJobStepsSrcConnForUser {
+	s.EniIp = &v
+	return s
+}
+
+func (s *ListJobStepResponseBodyJobStepsSrcConnForUser) Validate() error {
+	return dara.Validate(s)
+}
+
 type ListJobStepResponseBodyJobStepsSubJobSteps struct {
-	// The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the subtask was started. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
@@ -504,7 +604,7 @@ type ListJobStepResponseBodyJobStepsSubJobSteps struct {
 	//
 	// 03
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the subtask was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
@@ -518,51 +618,51 @@ type ListJobStepResponseBodyJobStepsSubJobSteps struct {
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
 	// The fault information.
 	ErrorDetails []*ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails `json:"ErrorDetails,omitempty" xml:"ErrorDetails,omitempty" type:"Repeated"`
-	// The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the subtask was finished. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
 	// 2024-03-15T02:15:14Z
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The incremental data latency, in milliseconds.
+	// The latency of incremental data, in milliseconds.
 	//
 	// example:
 	//
 	// 1
 	IncLatencyMilliseconds *string `json:"IncLatencyMilliseconds,omitempty" xml:"IncLatencyMilliseconds,omitempty"`
-	// The incremental data latency, in seconds.
+	// The latency of incremental data, in seconds.
 	//
 	// example:
 	//
 	// 1
 	IncLatencySeconds *int64 `json:"IncLatencySeconds,omitempty" xml:"IncLatencySeconds,omitempty"`
-	// The ID of the job step.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// mj3z9w9s10am68o_0004_0000
 	JobStepId *string `json:"JobStepId,omitempty" xml:"JobStepId,omitempty"`
-	// The subtask step information. Valid values:
+	// The name of the subtask step. Valid values:
 	//
-	// - Precheck: The precheck phase.
+	// - Precheck: the precheck phase.
 	//
-	// - Incremental data service: The incremental data collection phase.
+	// - Incremental data service: the incremental data collection phase.
 	//
-	// - dts.step.struct.load: The schema migration phase.
+	// - dts.step.struct.load: the schema migration phase.
 	//
-	// - dts.step.data.load: The full data migration phase.
+	// - dts.step.data.load: the full data migration phase.
 	//
-	// - etl-check: The ETL phase.
+	// - etl-check: the ETL phase.
 	//
-	// - Consistency check: The data validation phase.
+	// - Consistency check: the data validation phase.
 	//
-	// - Synchronization: The incremental synchronization phase.
+	// - Synchronization: the incremental data synchronization phase.
 	//
 	// example:
 	//
 	// test
 	JobStepName *string `json:"JobStepName,omitempty" xml:"JobStepName,omitempty"`
-	// The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The time when the subtask was modified. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
 	//
 	// example:
 	//
@@ -588,19 +688,19 @@ type ListJobStepResponseBodyJobStepsSubJobSteps struct {
 	Serial *int32 `json:"Serial,omitempty" xml:"Serial,omitempty"`
 	// The status of the subtask step. Valid values:
 	//
-	// - Failed: Failed.
+	// - Failed: The subtask failed.
 	//
-	// - Pause: Paused.
+	// - Pause: The subtask is paused.
 	//
-	// - Schedule: Scheduled.
+	// - Schedule: The subtask is scheduled.
 	//
-	// - Init: Initialized.
+	// - Init: The subtask is initialized.
 	//
-	// - Running: Synchronizing.
+	// - Running: The subtask is running.
 	//
-	// - Catched: Waiting for synchronization.
+	// - Catched: The subtask is waiting for synchronization.
 	//
-	// - Finished: Finished.
+	// - Finished: The subtask is finished.
 	//
 	// example:
 	//
@@ -775,7 +875,7 @@ type ListJobStepResponseBodyJobStepsSubJobStepsErrorDetails struct {
 	//
 	// example:
 	//
-	// ****
+	// https://www.alibabacloud.com/help/en/dts/
 	HelpUrl *string `json:"HelpUrl,omitempty" xml:"HelpUrl,omitempty"`
 }
 

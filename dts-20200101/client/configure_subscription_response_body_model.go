@@ -38,13 +38,13 @@ type ConfigureSubscriptionResponseBody struct {
 	//
 	// y0zz3t13h7d****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The error code returned when the call fails.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned when the call fails.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ConfigureSubscriptionResponseBody struct {
 	//
 	// 1D6ECADF-C5E9-4C96-8811-77602B31****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

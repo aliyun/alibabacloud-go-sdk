@@ -32,7 +32,7 @@ type iConfigureSubscriptionInstanceAlertRequest interface {
 }
 
 type ConfigureSubscriptionInstanceAlertRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
 	//
 	// example:
 	//
@@ -40,15 +40,15 @@ type ConfigureSubscriptionInstanceAlertRequest struct {
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
 	// The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
 	//
-	// > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+	// > - This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
 	//
-	// - The Alibaba Cloud International site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+	// - The international site does not support mobile phone alerts. You can only [set alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
 	//
 	// example:
 	//
 	// 1361234****,1371234****
 	DelayAlertPhone *string `json:"DelayAlertPhone,omitempty" xml:"DelayAlertPhone,omitempty"`
-	// Specifies whether to monitor the latency status. Valid values:
+	// Specifies whether to monitor latency. Valid values:
 	//
 	// - **enable**: Yes.
 	//
@@ -56,31 +56,31 @@ type ConfigureSubscriptionInstanceAlertRequest struct {
 	//
 	// > - Default value: **enable**.
 	//
-	// - You must specify at least one of the **DelayAlertStatus*	- and **ErrorAlertStatus*	- parameters.
+	// - You must specify at least one of this parameter and the **ErrorAlertStatus*	- parameter.
 	//
 	// example:
 	//
 	// enable
 	DelayAlertStatus *string `json:"DelayAlertStatus,omitempty" xml:"DelayAlertStatus,omitempty"`
-	// The threshold for triggering a latency alert. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.
+	// The threshold that triggers a latency alert. The value must be an integer and is measured in seconds. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network issues or database loads.
 	//
-	// > This parameter is required when the **DelayAlertStatus*	- parameter is set to **enable**.
+	// > This parameter is required when **DelayAlertStatus*	- is set to **enable**.
 	//
 	// example:
 	//
 	// 10
 	DelayOverSeconds *string `json:"DelayOverSeconds,omitempty" xml:"DelayOverSeconds,omitempty"`
-	// The mobile phone numbers of the contacts to receive abnormal status alerts. Separate multiple mobile phone numbers with commas (,).
+	// The mobile phone numbers of the contacts to receive abnormal state alerts. Separate multiple mobile phone numbers with commas (,).
 	//
-	// > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+	// > - This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
 	//
-	// - The Alibaba Cloud International site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+	// - The international site does not support mobile phone alerts. You can only [set alert rules for DTS tasks through CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
 	//
 	// example:
 	//
 	// 1361234****,1371234****
 	ErrorAlertPhone *string `json:"ErrorAlertPhone,omitempty" xml:"ErrorAlertPhone,omitempty"`
-	// Specifies whether to monitor the abnormal status. Valid values:
+	// Specifies whether to monitor abnormal states. Valid values:
 	//
 	// - **enable**: Yes.
 	//
@@ -88,16 +88,16 @@ type ConfigureSubscriptionInstanceAlertRequest struct {
 	//
 	// > - Default value: **enable**.
 	//
-	// - You must specify at least one of the **ErrorAlertStatus*	- and **DelayAlertStatus*	- parameters.
+	// - You must specify at least one of this parameter and the **DelayAlertStatus*	- parameter.
 	//
-	// - After the abnormal status monitoring feature is enabled, an alert is triggered if an exception is detected.
+	// - After the abnormal state monitoring feature is enabled, an alert is triggered if an abnormal state is detected.
 	//
 	// example:
 	//
 	// enable
 	ErrorAlertStatus *string `json:"ErrorAlertStatus,omitempty" xml:"ErrorAlertStatus,omitempty"`
 	OwnerId          *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID of the change tracking instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The ID of the region where the change tracking instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//

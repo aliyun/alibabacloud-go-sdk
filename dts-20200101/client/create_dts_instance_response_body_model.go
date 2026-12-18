@@ -24,13 +24,13 @@ type iCreateDtsInstanceResponseBody interface {
 }
 
 type CreateDtsInstanceResponseBody struct {
-	// The error code returned if the call fails.
+	// The error code returned when the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned if the call fails.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
@@ -42,19 +42,19 @@ type CreateDtsInstanceResponseBody struct {
 	//
 	// dtsbi6e22ay243****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// bi6e22ay243****
 	JobId *string `json:"JobId,omitempty" xml:"JobId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// C166D79D-436B-45F0-B5A5-25E1****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

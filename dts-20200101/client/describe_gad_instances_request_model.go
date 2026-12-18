@@ -30,7 +30,7 @@ type iDescribeGadInstancesRequest interface {
 }
 
 type DescribeGadInstancesRequest struct {
-	// The list of database engine types. Separate multiple types with commas (,).
+	// The database engine types. Separate multiple types with commas (,).
 	//
 	// example:
 	//
@@ -41,7 +41,12 @@ type DescribeGadInstancesRequest struct {
 	// example:
 	//
 	// test
-	InstanceName       *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	// The ID of the primary database instance. This parameter is used to filter global active instances by the primary instance.
+	//
+	// example:
+	//
+	// rm-example1234567890
 	MasterDbInstanceId *string `json:"MasterDbInstanceId,omitempty" xml:"MasterDbInstanceId,omitempty"`
 	OwnerId            *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The page number.

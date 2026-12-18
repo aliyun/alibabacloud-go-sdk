@@ -28,7 +28,7 @@ type iDescribeDocParserJobStatusResponseBody interface {
 }
 
 type DescribeDocParserJobStatusResponseBody struct {
-	// The dynamic error code. This parameter will be deprecated.
+	// The dynamic error code. This parameter will be deprecated soon.
 	//
 	// example:
 	//
@@ -36,19 +36,19 @@ type DescribeDocParserJobStatusResponseBody struct {
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
 	// The dynamic error message, which is used to replace **%s*	- in the **ErrMessage*	- error message.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the **DtsJobId*	- request parameter is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified request parameter **DtsJobId*	- is invalid.
 	//
 	// example:
 	//
 	// DtsJobId
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The error code returned when an error occurs.
+	// The error code returned when an error occurs during the call.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned when an error occurs.
+	// The error message returned when an error occurs during the call.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type DescribeDocParserJobStatusResponseBody struct {
 	//
 	// - **NotStarted**: Not started.
 	//
-	// - **Running**: Parsing documents.
+	// - **Running**: The document is being parsed.
 	//
-	// - **Suspending**: Suspending.
+	// - **Suspending**: The task is being suspended.
 	//
-	// - **Failed**: Document parsing failed.
+	// - **Failed**: The document parsing failed.
 	//
-	// - **Finished**: Document parsing completed.
+	// - **Finished**: The document parsing is complete.
 	//
 	// example:
 	//

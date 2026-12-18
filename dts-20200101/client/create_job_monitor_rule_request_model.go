@@ -32,13 +32,13 @@ type iCreateJobMonitorRuleRequest interface {
 }
 
 type CreateJobMonitorRuleRequest struct {
-	// The threshold that triggers an alert.
+	// The threshold that triggers the alert.
 	//
-	// - If **Type*	- is set to **delay**, the unit is seconds and the value must be an integer. You can set the threshold based on your business requirements. We recommend that you set the threshold to 10 seconds or more to prevent alerts triggered by latency fluctuations caused by network conditions or database loads.
+	// - If **Type*	- is set to **delay**, the unit is seconds and the value must be an integer. You can set the threshold based on your business requirements. We recommend that you set the value to 10 or greater to avoid alerts triggered by latency fluctuations caused by network issues or database loads.
 	//
 	// - If **Type*	- is set to **full_timeout**, the unit is hours and the value must be an integer.
 	//
-	// > You must specify this parameter when **Type*	- is set to **delay*	- or **full_timeout*	- and **State*	- is set to **Y**.
+	// > This parameter is required when **Type*	- is set to **delay*	- or **full_timeout*	- and **State*	- is set to **Y**.
 	//
 	// example:
 	//
@@ -66,11 +66,11 @@ type CreateJobMonitorRuleRequest struct {
 	//
 	// 5
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The mobile phone numbers of the contacts to receive alert notifications. Separate multiple mobile phone numbers with commas (,).
+	// The mobile phone numbers of the alert contacts. Separate multiple mobile phone numbers with commas (,).
 	//
 	// > - This parameter is supported only on the Alibaba Cloud China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
 	//
-	// > - The Alibaba Cloud International site does not support mobile phone alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
+	// - The Alibaba Cloud International site does not support SMS alerts. You can only [configure alert rules for DTS tasks by using CloudMonitor](https://help.aliyun.com/document_detail/175876.html).
 	//
 	// example:
 	//
@@ -90,9 +90,9 @@ type CreateJobMonitorRuleRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// Specifies whether to enable the alert rule. Valid values:
 	//
-	// - **Y**: Enables the alert rule.
+	// - **Y**: Enabled.
 	//
-	// - **N**: Disables the alert rule.
+	// - **N**: Disabled.
 	//
 	// Default value: **Y**.
 	//
@@ -108,13 +108,13 @@ type CreateJobMonitorRuleRequest struct {
 	Times *int32 `json:"Times,omitempty" xml:"Times,omitempty"`
 	// The type of the monitoring metric. Valid values:
 	//
-	// - **delay**: **Latency**.
+	// - **delay**: the **latency*	- metric.
 	//
-	// - **error**: **Migration status**.
+	// - **error**: the **migration status*	- metric.
 	//
-	// - **full_timeout**: **Full run duration**.
+	// - **full_timeout**: the **full migration duration*	- metric.
 	//
-	// Default value: **error**. You must manually specify this parameter.
+	// Default value: **error**. You must manually specify this value.
 	//
 	// example:
 	//

@@ -38,7 +38,7 @@ type ModifySubscriptionObjectResponseBody struct {
 	//
 	// ABBACEFC-CBA9-4F80-A337-42F202F5****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

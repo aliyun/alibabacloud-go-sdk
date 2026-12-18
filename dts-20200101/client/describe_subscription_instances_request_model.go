@@ -36,7 +36,7 @@ type DescribeSubscriptionInstancesRequest struct {
 	//
 	// 12323344****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. **ClientToken*	- supports only ASCII characters and can be up to 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can generate the value from your client. Make sure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
@@ -69,13 +69,13 @@ type DescribeSubscriptionInstancesRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The name of the change tracking instance.
 	//
-	// > If you specify this parameter, DTS returns the change tracking instances whose names contain the specified value.
+	// > If you specify this parameter, DTS returns the change tracking instances whose names contain the specified value in the response.
 	//
 	// example:
 	//
 	// MySQL change tracking
 	SubscriptionInstanceName *string `json:"SubscriptionInstanceName,omitempty" xml:"SubscriptionInstanceName,omitempty"`
-	// The tags of the data migration instances. This parameter is used as a filter. If this parameter is specified, only instances that have the specified tags are returned.
+	// The tags of the data migration instance. These tags are used as filter conditions. If you specify this parameter, only instances that have the specified tags are returned.
 	Tag []*DescribeSubscriptionInstancesRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 

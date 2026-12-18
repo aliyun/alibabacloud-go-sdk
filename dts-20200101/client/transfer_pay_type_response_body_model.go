@@ -44,31 +44,31 @@ type TransferPayTypeResponseBody struct {
 	//
 	// PostPaid
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The error code. This parameter will be deprecated.
+	// The error code. This parameter is about to be deprecated.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The task ID.
+	// The ID of the task.
 	//
 	// example:
 	//
 	// o4nh3g7jg56****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The dynamic error message, which is used to replace **%s*	- in the error message returned in the **ErrMessage*	- parameter.
+	// The dynamic error message. This parameter is used to replace **%s*	- in the **ErrMessage*	- parameter.
 	//
-	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified request parameter **DtsJobId*	- is invalid.
+	// > If **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
 	// DtsJobId
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The time when the subscription instance expires. The value is a UNIX timestamp.
+	// The expiration time of the subscription instance. The value is a UNIX timestamp.
 	//
-	// > - If the modified instance is a pay-as-you-go instance, this value is null.
+	// > - If the modified instance is a pay-as-you-go instance, this value is empty.
 	//
-	// - You can obtain a UNIX timestamp conversion tool by using a search engine.
+	// - You can use a search engine to obtain a UNIX timestamp conversion tool.
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type TransferPayTypeResponseBody struct {
 	//
 	// dtso4nh3g7jg56****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

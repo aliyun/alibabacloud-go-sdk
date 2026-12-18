@@ -32,8 +32,13 @@ type iTransferPayTypeRequest interface {
 }
 
 type TransferPayTypeRequest struct {
+	// Specifies whether to enable auto-renewal upon expiration. Valid values:
+	//
+	// - **false**: no. This is the default value.
+	//
+	// - **true**: yes.
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// The subscription duration.
+	// The subscription duration of the instance.
 	//
 	// - If **Period*	- is set to **Year**, valid values are **1*	- to **5**.
 	//
@@ -68,7 +73,14 @@ type TransferPayTypeRequest struct {
 	// example:
 	//
 	// o4nh3g7jg56****
-	DtsJobId      *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
+	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
+	// The instance type. Valid values: **large**, **medium**, **micro**, and **small**.
+	//
+	// > For more information about the performance of different instance types, see [Specifications of data synchronization links](https://help.aliyun.com/document_detail/26605.html).
+	//
+	// example:
+	//
+	// large
 	InstanceClass *string `json:"InstanceClass,omitempty" xml:"InstanceClass,omitempty"`
 	// The maximum number of DUs for the Serverless instance. Valid values: 2, 4, 8, and 16.
 	//
@@ -110,7 +122,7 @@ type TransferPayTypeRequest struct {
 	//
 	// Year
 	Period *string `json:"Period,omitempty" xml:"Period,omitempty"`
-	// The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//

@@ -32,7 +32,7 @@ type iConfigureMigrationJobAlertRequest interface {
 }
 
 type ConfigureMigrationJobAlertRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is about to be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type ConfigureMigrationJobAlertRequest struct {
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
 	// The mobile phone numbers of the contacts to receive latency alerts. Separate multiple mobile phone numbers with commas (,).
 	//
-	// This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+	// This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
 	//
-	// The international site does not support mobile phone alerts. You can only configure alert rules for DTS tasks by using CloudMonitor.
+	// The international site does not support SMS alerts. You can only set alert rules for DTS tasks through CloudMonitor.
 	//
 	// example:
 	//
@@ -56,13 +56,13 @@ type ConfigureMigrationJobAlertRequest struct {
 	//
 	// > - Default value: **enable**.
 	//
-	// - You must specify at least one of this parameter and the **ErrorAlertStatus*	- parameter.
+	// - You must specify at least one of the **DelayAlertStatus*	- and **ErrorAlertStatus*	- parameters.
 	//
 	// example:
 	//
 	// enable
 	DelayAlertStatus *string `json:"DelayAlertStatus,omitempty" xml:"DelayAlertStatus,omitempty"`
-	// The threshold for triggering a latency alert. The value must be an integer in seconds. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid alert fluctuations caused by network issues or database loads.
+	// The threshold that triggers a latency alert. Unit: seconds. The value must be an integer. You can set the threshold based on your business requirements. Set the threshold to 10 seconds or more to avoid latency fluctuations caused by network or database loads.
 	//
 	// > This parameter is required when the **DelayAlertStatus*	- parameter is set to **enable**.
 	//
@@ -72,9 +72,9 @@ type ConfigureMigrationJobAlertRequest struct {
 	DelayOverSeconds *string `json:"DelayOverSeconds,omitempty" xml:"DelayOverSeconds,omitempty"`
 	// The mobile phone numbers of the contacts to receive abnormal status alerts. Separate multiple mobile phone numbers with commas (,).
 	//
-	// This parameter is supported only on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
+	// This parameter is only supported on the China site. Only mobile phone numbers in the Chinese mainland are supported, and you can specify up to 10 mobile phone numbers.
 	//
-	// The international site does not support mobile phone alerts. You can only configure alert rules for DTS tasks by using CloudMonitor.
+	// The international site does not support SMS alerts. You can only set alert rules for DTS tasks through CloudMonitor.
 	//
 	// example:
 	//
@@ -88,9 +88,9 @@ type ConfigureMigrationJobAlertRequest struct {
 	//
 	// > - Default value: **enable**.
 	//
-	// - You must specify at least one of this parameter and the **DelayAlertStatus*	- parameter.
+	// - You must specify at least one of the **ErrorAlertStatus*	- and **DelayAlertStatus*	- parameters.
 	//
-	// - After the abnormal status monitoring feature is enabled, an alert is triggered if an exception is detected.
+	// - After you enable the abnormal status monitoring feature, an alert is triggered if an exception is detected.
 	//
 	// example:
 	//

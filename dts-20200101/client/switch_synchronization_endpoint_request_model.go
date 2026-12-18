@@ -166,19 +166,19 @@ func (s *SwitchSynchronizationEndpointRequest) Validate() error {
 }
 
 type SwitchSynchronizationEndpointRequestEndpoint struct {
-	// 新数据库的IP地址。
+	// The IP address of the new database.
 	//
-	// > 当**Endpoint.InstanceType**取值为**Express**时，本参数才可用且必须传入。
+	// > This parameter is required and available only when **Endpoint.InstanceType*	- is set to **Express**.
 	//
 	// example:
 	//
 	// 172.15.185.***
 	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
-	// ECS或专有网络的实例ID。
+	// The ID of the ECS instance or virtual private cloud (VPC).
 	//
-	// > - 当**Endpoint.InstanceType**取值为**ECS**时，本参数需传入ECS实例的ID。
+	// > - If **Endpoint.InstanceType*	- is set to **ECS**, specify the ID of the ECS instance.
 	//
-	// - 当**Endpoint.InstanceType**取值为**Express**时，本参数需传入专有网络ID。
+	// - If **Endpoint.InstanceType*	- is set to **Express**, specify the ID of the VPC.
 	//
 	// This parameter is required.
 	//
@@ -186,13 +186,13 @@ type SwitchSynchronizationEndpointRequestEndpoint struct {
 	//
 	// i-bp11haem1kpkhoup****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// 新数据库所属的实例类型，取值：
+	// The type of the instance on which the new database is deployed. Valid values:
 	//
-	// - **LocalInstance**：有公网IP的自建数据库；
+	// - **LocalInstance**: a self-managed database with a public IP address.
 	//
-	// - **ECS**：ECS上的自建数据库。
+	// - **ECS**: a self-managed database hosted on an ECS instance.
 	//
-	// - **Express**：通过专线接入的自建数据库。
+	// - **Express**: a self-managed database connected over an Express Connect circuit.
 	//
 	// This parameter is required.
 	//
@@ -200,7 +200,7 @@ type SwitchSynchronizationEndpointRequestEndpoint struct {
 	//
 	// ECS
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// 新的数据库服务端口。
+	// The port that is used to access the new database.
 	//
 	// This parameter is required.
 	//
@@ -208,11 +208,11 @@ type SwitchSynchronizationEndpointRequestEndpoint struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// 待调整连接信息的实例，取值：
+	// The instance whose connection information is to be changed. Valid values:
 	//
-	// - **Source**：源实例。
+	// - **Source**: the source instance.
 	//
-	// - **Destination**：目标实例。
+	// - **Destination**: the destination instance.
 	//
 	// This parameter is required.
 	//
@@ -280,15 +280,15 @@ func (s *SwitchSynchronizationEndpointRequestEndpoint) Validate() error {
 }
 
 type SwitchSynchronizationEndpointRequestSourceEndpoint struct {
-	// 当源实例与目标实例所属阿里云账号不同时，您需要传入该参数指定源实例的所属阿里云账号的ID。
+	// If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to indicate the ID of the Alibaba Cloud account to which the source instance belongs.
 	//
 	// example:
 	//
 	// 14069264****
 	OwnerID *string `json:"OwnerID,omitempty" xml:"OwnerID,omitempty"`
-	// 当源实例与目标实例所属阿里云账号不同时，需传入该参数，来指定源实例的授权角色，以允许目标实例阿里云账号访问源实例的实例信息。
+	// If the source and destination instances belong to different Alibaba Cloud accounts, you must specify this parameter to specify the authorization role of the source instance. This way, the Alibaba Cloud account to which the destination instance belongs can access the information about the source instance.
 	//
-	// > 角色所需的权限及授权方式，请参见[跨阿里云账号数据迁移或同步时如何配置RAM授权](https://help.aliyun.com/document_detail/48468.html)。
+	// > For more information about the permissions required by the role and how to grant the permissions, see [How to configure RAM authorization for data migration or synchronization across Alibaba Cloud accounts](https://help.aliyun.com/document_detail/48468.html).
 	//
 	// example:
 	//

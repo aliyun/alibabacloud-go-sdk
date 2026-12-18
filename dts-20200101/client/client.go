@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("Dts")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"cn-qingdao":                  dara.String("dts.aliyuncs.com"),
@@ -200,9 +208,9 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 //
 // Description:
 //
-// - You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+// - You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
 //
-// - Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.
+// - Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.
 //
 // @param request - ConfigureDtsJobRequest
 //
@@ -508,9 +516,9 @@ func (client *Client) ConfigureDtsJobWithOptions(request *ConfigureDtsJobRequest
 //
 // Description:
 //
-// - You can preconfigure the task in the console based on your requirements and then preview the OpenAPI parameters for the configuration to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+// - You can preconfigure settings in the console based on your requirements and then preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
 //
-// - Tasks in dedicated clusters only support the configure-then-purchase mode and do not support cross-region tasks.
+// - Tasks in dedicated clusters only support the configure-before-purchase mode and do not support cross-region tasks.
 //
 // @param request - ConfigureDtsJobRequest
 //
@@ -609,7 +617,7 @@ func (client *Client) ConfigureDtsJobAdvance(request *ConfigureDtsJobAdvanceRequ
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -617,7 +625,7 @@ func (client *Client) ConfigureDtsJobAdvance(request *ConfigureDtsJobAdvanceRequ
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -743,7 +751,7 @@ func (client *Client) ConfigureMigrationJob(request *ConfigureMigrationJobReques
 
 // Summary:
 //
-// Configures monitoring alerts for the latency and abnormal status of a migration task.
+// Configures alert rules to monitor the latency and abnormal status of a data migration task.
 //
 // @param request - ConfigureMigrationJobAlertRequest
 //
@@ -823,7 +831,7 @@ func (client *Client) ConfigureMigrationJobAlertWithOptions(request *ConfigureMi
 
 // Summary:
 //
-// Configures monitoring alerts for the latency and abnormal status of a migration task.
+// Configures alert rules to monitor the latency and abnormal status of a data migration task.
 //
 // @param request - ConfigureMigrationJobAlertRequest
 //
@@ -841,11 +849,11 @@ func (client *Client) ConfigureMigrationJobAlert(request *ConfigureMigrationJobA
 
 // Summary:
 //
-// Configures a DTS change tracking task.
+// Configures a Data Transmission Service (DTS) change tracking task.
 //
 // Description:
 //
-// > You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+// > You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
 //
 // @param request - ConfigureSubscriptionRequest
 //
@@ -1041,11 +1049,11 @@ func (client *Client) ConfigureSubscriptionWithOptions(request *ConfigureSubscri
 
 // Summary:
 //
-// Configures a DTS change tracking task.
+// Configures a Data Transmission Service (DTS) change tracking task.
 //
 // Description:
 //
-// > You can preconfigure settings in the console as needed and then preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+// > You can preconfigure settings in the console as needed and preview the corresponding OpenAPI parameters to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
 //
 // @param request - ConfigureSubscriptionRequest
 //
@@ -1179,7 +1187,7 @@ func (client *Client) ConfigureSubscriptionInstance(request *ConfigureSubscripti
 
 // Summary:
 //
-// Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+// Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
 //
 // @param request - ConfigureSubscriptionInstanceAlertRequest
 //
@@ -1259,7 +1267,7 @@ func (client *Client) ConfigureSubscriptionInstanceAlertWithOptions(request *Con
 
 // Summary:
 //
-// Configures monitoring alerts to monitor the latency and abnormal status of a change tracking channel.
+// Configures alert rules to monitor the latency and abnormal states of a change tracking channel.
 //
 // @param request - ConfigureSubscriptionInstanceAlertRequest
 //
@@ -1283,7 +1291,7 @@ func (client *Client) ConfigureSubscriptionInstanceAlert(request *ConfigureSubsc
 //
 // Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
 //
-// > - After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+// > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
 //
 // - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
 //
@@ -1393,7 +1401,7 @@ func (client *Client) ConfigureSynchronizationJobWithOptions(request *ConfigureS
 //
 // Before you call this operation, you must call the [CreateSynchronizationJob](https://help.aliyun.com/document_detail/49446.html) operation to create a data synchronization instance.
 //
-// > - After this operation is called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
+// > - After this operation is successfully called, the data synchronization instance automatically starts and runs a precheck. You do not need to call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to start the instance.
 //
 // - If the data synchronization instance fails to start, the precheck may have failed. You can call the [DescribeSynchronizationJobStatus](https://help.aliyun.com/document_detail/49453.html) operation to query the status of the data synchronization instance, obtain the error message for the precheck failure, and adjust the parameters. After the adjustment, you can call the [StartSynchronizationJob](https://help.aliyun.com/document_detail/49448.html) operation to restart the data synchronization instance.
 //
@@ -1413,7 +1421,7 @@ func (client *Client) ConfigureSynchronizationJob(request *ConfigureSynchronizat
 
 // Summary:
 //
-// Configures alert rules to monitor the latency and abnormal status of a data synchronization task.
+// Configures monitoring alerts for the latency and abnormal status of a synchronization task.
 //
 // @param request - ConfigureSynchronizationJobAlertRequest
 //
@@ -1497,7 +1505,7 @@ func (client *Client) ConfigureSynchronizationJobAlertWithOptions(request *Confi
 
 // Summary:
 //
-// Configures alert rules to monitor the latency and abnormal status of a data synchronization task.
+// Configures monitoring alerts for the latency and abnormal status of a synchronization task.
 //
 // @param request - ConfigureSynchronizationJobAlertRequest
 //
@@ -2067,7 +2075,7 @@ func (client *Client) CreateDedicatedClusterMonitorRule(request *CreateDedicated
 //
 // Description:
 //
-// Creates a document parsing task and returns a task ID (DtsJobId).
+// Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
 //
 // > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
 //
@@ -2139,7 +2147,7 @@ func (client *Client) CreateDocParserJobWithOptions(request *CreateDocParserJobR
 //
 // Description:
 //
-// Creates a document parsing task and returns a task ID (DtsJobId).
+// Calling this operation creates a document parsing task and returns a task ID (DtsJobId).
 //
 // > - This operation relies on Object Storage Service (OSS) for file transfer. Use an SDK to call this operation. Calling the CreateDocParserJobAdvance operation automatically encapsulates the file transfer process.
 //
@@ -2242,7 +2250,7 @@ func (client *Client) CreateDocParserJobAdvance(request *CreateDocParserJobAdvan
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -2250,7 +2258,7 @@ func (client *Client) CreateDocParserJobAdvance(request *CreateDocParserJobAdvan
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -2274,11 +2282,11 @@ func (client *Client) CreateDocParserJobAdvance(request *CreateDocParserJobAdvan
 //
 // <props="china">
 //
-// - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the cloud database DTS product.
+// - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the Data Transmission Service (DTS) database.
 //
 // <props="intl">
 //
-// - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the cloud database DTS product.
+// - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the Data Transmission Service (DTS) database.
 //
 // - For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to configure the node.
 //
@@ -2422,11 +2430,11 @@ func (client *Client) CreateDtsInstanceWithOptions(request *CreateDtsInstanceReq
 //
 // <props="china">
 //
-// - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the cloud database DTS product.
+// - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of the Data Transmission Service (DTS) database.
 //
 // <props="intl">
 //
-// - Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the cloud database DTS product.
+// - Before you invoke this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/product/data-transmission-service/pricing) of the Data Transmission Service (DTS) database.
 //
 // - For nodes in a dedicated cluster, you must configure the node before you purchase the instance. You can invoke the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to configure the node.
 //
@@ -2540,7 +2548,7 @@ func (client *Client) CreateGadInstance(request *CreateGadInstanceRequest) (_res
 
 // Summary:
 //
-// Creates a globally active database (GAD) instance group for ApsaraDB RDS.
+// Creates an ApsaraDB RDS globally active database (GAD) instance group.
 //
 // Description:
 //
@@ -2914,7 +2922,7 @@ func (client *Client) CreateGadOrderWithOptions(tmpReq *CreateGadOrderRequest, r
 
 // Summary:
 //
-// Creates a globally active database (GAD) instance group for ApsaraDB RDS.
+// Creates an ApsaraDB RDS globally active database (GAD) instance group.
 //
 // Description:
 //
@@ -2936,17 +2944,17 @@ func (client *Client) CreateGadOrder(request *CreateGadOrderRequest) (_result *C
 
 // Summary:
 //
-// Creates or modifies an alert rule for a task.
+// Creates or modifies an alert rule for a DTS task.
 //
 // Description:
 //
-// Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
+// DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
 //
-// - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
+// - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
 //
-// - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal*	- or **Recovered**.
+// - **Migration status**: Monitors the status of the task. If the task status is **Abnormal*	- or **Recovered**, the alert rule is triggered.
 //
-// - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+// - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
 //
 // @param request - CreateJobMonitorRuleRequest
 //
@@ -3026,17 +3034,17 @@ func (client *Client) CreateJobMonitorRuleWithOptions(request *CreateJobMonitorR
 
 // Summary:
 //
-// Creates or modifies an alert rule for a task.
+// Creates or modifies an alert rule for a DTS task.
 //
 // Description:
 //
-// Data Transmission Service (DTS) currently supports the following monitoring metrics: **latency**, **migration status**, and **full run duration**:
+// DTS currently supports the following monitoring metrics: **latency**, **migration status**, and **full migration duration**:
 //
-// - **Latency**: Monitors the latency of incremental data migration. An alert is triggered when the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds.
+// - **Latency**: Monitors the latency of incremental data migration. If the migration latency, synchronization latency, or change tracking latency exceeds the specified threshold in seconds, the alert rule is triggered.
 //
-// - **Migration status**: Monitors the status of the task. An alert is triggered when the task status is **Abnormal*	- or **Recovered**.
+// - **Migration status**: Monitors the status of the task. If the task status is **Abnormal*	- or **Recovered**, the alert rule is triggered.
 //
-// - **Full run duration**: Monitors the duration of the full run. An alert is triggered when the duration exceeds the specified threshold in hours.
+// - **Full migration duration**: Monitors the duration of full data migration. If the duration exceeds the specified threshold in hours, the alert rule is triggered.
 //
 // @param request - CreateJobMonitorRuleRequest
 //
@@ -3524,7 +3532,7 @@ func (client *Client) DeleteConsumerChannel(request *DeleteConsumerChannelReques
 
 // Summary:
 //
-// Deletes a consumer group from a change tracking channel.
+// Deletes a consumer group in a change tracking channel.
 //
 // @param request - DeleteConsumerGroupRequest
 //
@@ -3588,7 +3596,7 @@ func (client *Client) DeleteConsumerGroupWithOptions(request *DeleteConsumerGrou
 
 // Summary:
 //
-// Deletes a consumer group from a change tracking channel.
+// Deletes a consumer group in a change tracking channel.
 //
 // @param request - DeleteConsumerGroupRequest
 //
@@ -4176,7 +4184,7 @@ func (client *Client) DescribeChannelAccount(request *DescribeChannelAccountRequ
 
 // Summary:
 //
-// Queries the verification tasks associated with data migration tasks and data synchronization tasks.
+// Queries the verification tasks associated with migration tasks and synchronization tasks.
 //
 // @param request - DescribeCheckJobsRequest
 //
@@ -4244,7 +4252,7 @@ func (client *Client) DescribeCheckJobsWithOptions(request *DescribeCheckJobsReq
 
 // Summary:
 //
-// Queries the verification tasks associated with data migration tasks and data synchronization tasks.
+// Queries the verification tasks associated with migration tasks and synchronization tasks.
 //
 // @param request - DescribeCheckJobsRequest
 //
@@ -4788,7 +4796,7 @@ func (client *Client) DescribeConsumerGroup(request *DescribeConsumerGroupReques
 
 // Summary:
 //
-// Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+// Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
 //
 // @param request - DescribeDTSIPRequest
 //
@@ -4844,7 +4852,7 @@ func (client *Client) DescribeDTSIPWithOptions(request *DescribeDTSIPRequest, ru
 
 // Summary:
 //
-// Queries the DTS IP addresses that must be added to the whitelists of both the source and destination databases.
+// Retrieves the DTS IP addresses that must be added to the whitelists of the source and destination databases.
 //
 // @param request - DescribeDTSIPRequest
 //
@@ -5358,7 +5366,7 @@ func (client *Client) DescribeDocParserJobResult(request *DescribeDocParserJobRe
 //
 // Description:
 //
-// This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+// This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.
 //
 // - The cumulative call threshold for a single region is 200 calls per second.
 //
@@ -5422,7 +5430,7 @@ func (client *Client) DescribeDocParserJobStatusWithOptions(request *DescribeDoc
 //
 // Description:
 //
-// This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
+// This API operation has a limit on the number of calls. Calls that exceed the limit are rejected.
 //
 // - The cumulative call threshold for a single region is 200 calls per second.
 //
@@ -5612,11 +5620,11 @@ func (client *Client) DescribeDtsJobConfig(request *DescribeDtsJobConfigRequest)
 //
 // Description:
 //
-// This operation has limits on the number of calls. Calls that exceed the limits are rejected.
+// This operation is subject to rate limits. Calls that exceed the limits are rejected.
 //
-// - The cumulative threshold for calls allowed in a single region is 160 calls per second.
+// - The overall rate limit for a single region is 160 calls per second.
 //
-// - The threshold for calls allowed per account in a single region is 40 calls per second.
+// - The rate limit for a single account in a single region is 40 calls per second.
 //
 // @param request - DescribeDtsJobDetailRequest
 //
@@ -5692,11 +5700,11 @@ func (client *Client) DescribeDtsJobDetailWithOptions(request *DescribeDtsJobDet
 //
 // Description:
 //
-// This operation has limits on the number of calls. Calls that exceed the limits are rejected.
+// This operation is subject to rate limits. Calls that exceed the limits are rejected.
 //
-// - The cumulative threshold for calls allowed in a single region is 160 calls per second.
+// - The overall rate limit for a single region is 160 calls per second.
 //
-// - The threshold for calls allowed per account in a single region is 40 calls per second.
+// - The rate limit for a single account in a single region is 40 calls per second.
 //
 // @param request - DescribeDtsJobDetailRequest
 //
@@ -5718,11 +5726,11 @@ func (client *Client) DescribeDtsJobDetail(request *DescribeDtsJobDetailRequest)
 //
 // Description:
 //
-// This operation has rate limits. Calls that exceed the limits are rejected.
+// This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
 //
-// - The cumulative threshold for calls in a single region is 200 calls per second.
+// - The cumulative threshold for a single region is 200 calls per second.
 //
-// - The threshold for calls by a single account in a single region is 20 calls per second.
+// - The threshold for a single account in a single region is 20 calls per second.
 //
 // @param request - DescribeDtsJobsRequest
 //
@@ -5862,11 +5870,11 @@ func (client *Client) DescribeDtsJobsWithOptions(request *DescribeDtsJobsRequest
 //
 // Description:
 //
-// This operation has rate limits. Calls that exceed the limits are rejected.
+// This operation has a limit on the number of calls. Calls that exceed the limit are rejected.
 //
-// - The cumulative threshold for calls in a single region is 200 calls per second.
+// - The cumulative threshold for a single region is 200 calls per second.
 //
-// - The threshold for calls by a single account in a single region is 20 calls per second.
+// - The threshold for a single account in a single region is 20 calls per second.
 //
 // @param request - DescribeDtsJobsRequest
 //
@@ -6212,7 +6220,7 @@ func (client *Client) DescribeFullProcessList(request *DescribeFullProcessListRe
 
 // Summary:
 //
-// Queries the database instances of a GAD instance.
+// Queries the list of database instances in a GAD instance.
 //
 // @param request - DescribeGadInstanceDbMembersRequest
 //
@@ -6268,7 +6276,7 @@ func (client *Client) DescribeGadInstanceDbMembersWithOptions(request *DescribeG
 
 // Summary:
 //
-// Queries the database instances of a GAD instance.
+// Queries the list of database instances in a GAD instance.
 //
 // @param request - DescribeGadInstanceDbMembersRequest
 //
@@ -6360,7 +6368,7 @@ func (client *Client) DescribeGadInstanceDetail(request *DescribeGadInstanceDeta
 
 // Summary:
 //
-// Queries the list of DTS tasks for a GAD instance.
+// Queries the DTS tasks for a GAD instance.
 //
 // @param request - DescribeGadInstanceDtsMembersRequest
 //
@@ -6416,7 +6424,7 @@ func (client *Client) DescribeGadInstanceDtsMembersWithOptions(request *Describe
 
 // Summary:
 //
-// Queries the list of DTS tasks for a GAD instance.
+// Queries the DTS tasks for a GAD instance.
 //
 // @param request - DescribeGadInstanceDtsMembersRequest
 //
@@ -6434,7 +6442,7 @@ func (client *Client) DescribeGadInstanceDtsMembers(request *DescribeGadInstance
 
 // Summary:
 //
-// Queries a list of GAD instances.
+// Queries GAD instances.
 //
 // @param request - DescribeGadInstancesRequest
 //
@@ -6510,7 +6518,7 @@ func (client *Client) DescribeGadInstancesWithOptions(request *DescribeGadInstan
 
 // Summary:
 //
-// Queries a list of GAD instances.
+// Queries GAD instances.
 //
 // @param request - DescribeGadInstancesRequest
 //
@@ -6528,7 +6536,7 @@ func (client *Client) DescribeGadInstances(request *DescribeGadInstancesRequest)
 
 // Summary:
 //
-// Queries the initialization status of the legacy version.
+// Retrieves the initialization status of the legacy version.
 //
 // @param request - DescribeInitializationStatusRequest
 //
@@ -6596,7 +6604,7 @@ func (client *Client) DescribeInitializationStatusWithOptions(request *DescribeI
 
 // Summary:
 //
-// Queries the initialization status of the legacy version.
+// Retrieves the initialization status of the legacy version.
 //
 // @param request - DescribeInitializationStatusRequest
 //
@@ -6675,6 +6683,96 @@ func (client *Client) DescribeJobMonitorRule(request *DescribeJobMonitorRuleRequ
 	runtime := &dara.RuntimeOptions{}
 	_result = &DescribeJobMonitorRuleResponse{}
 	_body, _err := client.DescribeJobMonitorRuleWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the performance charts for full and incremental data.
+//
+// @param request - DescribeJobPerformanceRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeJobPerformanceResponse
+func (client *Client) DescribeJobPerformanceWithOptions(request *DescribeJobPerformanceRequest, runtime *dara.RuntimeOptions) (_result *DescribeJobPerformanceResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DtsJobId) {
+		query["DtsJobId"] = request.DtsJobId
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.Fields) {
+		query["Fields"] = request.Fields
+	}
+
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResourceGroupId) {
+		query["ResourceGroupId"] = request.ResourceGroupId
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.ZeroEtlJob) {
+		query["ZeroEtlJob"] = request.ZeroEtlJob
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeJobPerformance"),
+		Version:     dara.String("2020-01-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeJobPerformanceResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the performance charts for full and incremental data.
+//
+// @param request - DescribeJobPerformanceRequest
+//
+// @return DescribeJobPerformanceResponse
+func (client *Client) DescribeJobPerformance(request *DescribeJobPerformanceRequest) (_result *DescribeJobPerformanceResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeJobPerformanceResponse{}
+	_body, _err := client.DescribeJobPerformanceWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -6792,7 +6890,7 @@ func (client *Client) DescribeMetricList(request *DescribeMetricListRequest) (_r
 
 // Summary:
 //
-// Queries the monitoring and alert settings of a data migration task.
+// Queries the monitoring and alerting settings of a data migration task.
 //
 // @param request - DescribeMigrationJobAlertRequest
 //
@@ -6856,7 +6954,7 @@ func (client *Client) DescribeMigrationJobAlertWithOptions(request *DescribeMigr
 
 // Summary:
 //
-// Queries the monitoring and alert settings of a data migration task.
+// Queries the monitoring and alerting settings of a data migration task.
 //
 // @param request - DescribeMigrationJobAlertRequest
 //
@@ -6874,7 +6972,7 @@ func (client *Client) DescribeMigrationJobAlert(request *DescribeMigrationJobAle
 
 // Summary:
 //
-// Queries the execution details of a legacy data migration task.
+// Retrieves the execution details of a legacy data migration task.
 //
 // @param request - DescribeMigrationJobDetailRequest
 //
@@ -6950,7 +7048,7 @@ func (client *Client) DescribeMigrationJobDetailWithOptions(request *DescribeMig
 
 // Summary:
 //
-// Queries the execution details of a legacy data migration task.
+// Retrieves the execution details of a legacy data migration task.
 //
 // @param request - DescribeMigrationJobDetailRequest
 //
@@ -7218,7 +7316,7 @@ func (client *Client) DescribePreCheckCreateGadOrderResult(request *DescribePreC
 
 // Summary:
 //
-// Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+// Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
 //
 // @param request - DescribePreCheckStatusRequest
 //
@@ -7298,7 +7396,7 @@ func (client *Client) DescribePreCheckStatusWithOptions(request *DescribePreChec
 
 // Summary:
 //
-// Queries the execution details of subtasks for a DTS task, including the precheck, schema migration or initial schema synchronization, full data migration or initial full data synchronization, and incremental data migration or synchronization.
+// Queries the execution details of subtasks in a DTS task, including precheck, schema migration or initialization, full data migration or initialization, and incremental data migration or synchronization.
 //
 // @param request - DescribePreCheckStatusRequest
 //
@@ -7768,7 +7866,7 @@ func (client *Client) DescribeSyncStatus(request *DescribeSyncStatusRequest) (_r
 
 // Summary:
 //
-// Queries the details of the monitoring and alerting settings for a synchronization task.
+// Queries the details of the monitoring and alerting settings for a data synchronization task.
 //
 // @param request - DescribeSynchronizationJobAlertRequest
 //
@@ -7836,7 +7934,7 @@ func (client *Client) DescribeSynchronizationJobAlertWithOptions(request *Descri
 
 // Summary:
 //
-// Queries the details of the monitoring and alerting settings for a synchronization task.
+// Queries the details of the monitoring and alerting settings for a data synchronization task.
 //
 // @param request - DescribeSynchronizationJobAlertRequest
 //
@@ -7854,7 +7952,7 @@ func (client *Client) DescribeSynchronizationJobAlert(request *DescribeSynchroni
 
 // Summary:
 //
-// Retrieves the current image matching switch configuration. This is a legacy operation.
+// Retrieves the current image matching switch configuration in the legacy version.
 //
 // @param request - DescribeSynchronizationJobReplicatorCompareRequest
 //
@@ -7922,7 +8020,7 @@ func (client *Client) DescribeSynchronizationJobReplicatorCompareWithOptions(req
 
 // Summary:
 //
-// Retrieves the current image matching switch configuration. This is a legacy operation.
+// Retrieves the current image matching switch configuration in the legacy version.
 //
 // @param request - DescribeSynchronizationJobReplicatorCompareRequest
 //
@@ -8202,7 +8300,7 @@ func (client *Client) DescribeSynchronizationJobs(request *DescribeSynchronizati
 
 // Summary:
 //
-// Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.
+// Queries the execution status of a legacy task that modifies synchronization objects.
 //
 // @param request - DescribeSynchronizationObjectModifyStatusRequest
 //
@@ -8266,7 +8364,7 @@ func (client *Client) DescribeSynchronizationObjectModifyStatusWithOptions(reque
 
 // Summary:
 //
-// Queries the execution status of a task that modifies synchronization objects. This is a legacy operation.
+// Queries the execution status of a legacy task that modifies synchronization objects.
 //
 // @param request - DescribeSynchronizationObjectModifyStatusRequest
 //
@@ -8460,7 +8558,7 @@ func (client *Client) DescribeTagValues(request *DescribeTagValuesRequest) (_res
 
 // Summary:
 //
-// Removes a secondary role.
+// Removes the secondary role.
 //
 // @param request - DetachGadInstanceDbMemberRequest
 //
@@ -8520,7 +8618,7 @@ func (client *Client) DetachGadInstanceDbMemberWithOptions(request *DetachGadIns
 
 // Summary:
 //
-// Removes a secondary role.
+// Removes the secondary role.
 //
 // @param request - DetachGadInstanceDbMemberRequest
 //
@@ -8636,7 +8734,7 @@ func (client *Client) InitDtsRdsInstance(request *InitDtsRdsInstanceRequest) (_r
 
 // Summary:
 //
-// Queries all clusters created by the current user, or filters specific clusters based on specified conditions.
+// Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.
 //
 // @param request - ListDedicatedClusterRequest
 //
@@ -8716,7 +8814,7 @@ func (client *Client) ListDedicatedClusterWithOptions(request *ListDedicatedClus
 
 // Summary:
 //
-// Queries all clusters created by the current user, or filters specific clusters based on specified conditions.
+// Queries all dedicated clusters created by the current user, or filters specific clusters based on specified conditions.
 //
 // @param request - ListDedicatedClusterRequest
 //
@@ -8734,7 +8832,7 @@ func (client *Client) ListDedicatedCluster(request *ListDedicatedClusterRequest)
 
 // Summary:
 //
-// Queries the list of job steps.
+// Queries the list of task steps for a DTS migration or synchronization node.
 //
 // @param request - ListJobStepRequest
 //
@@ -8790,7 +8888,7 @@ func (client *Client) ListJobStepWithOptions(request *ListJobStepRequest, runtim
 
 // Summary:
 //
-// Queries the list of job steps.
+// Queries the list of task steps for a DTS migration or synchronization node.
 //
 // @param request - ListJobStepRequest
 //
@@ -9086,7 +9184,7 @@ func (client *Client) ModifyConsumerGroupPassword(request *ModifyConsumerGroupPa
 
 // Summary:
 //
-// Modifies the consumption checkpoint of a change tracking instance channel.
+// Modifies the consumption checkpoint of a channel for a change tracking instance.
 //
 // @param request - ModifyConsumptionTimestampRequest
 //
@@ -9150,7 +9248,7 @@ func (client *Client) ModifyConsumptionTimestampWithOptions(request *ModifyConsu
 
 // Summary:
 //
-// Modifies the consumption checkpoint of a change tracking instance channel.
+// Modifies the consumption checkpoint of a channel for a change tracking instance.
 //
 // @param request - ModifyConsumptionTimestampRequest
 //
@@ -9311,6 +9409,18 @@ func (client *Client) ModifyDtsJobWithOptions(tmpReq *ModifyDtsJobRequest, runti
 		query["FileOssUrl"] = request.FileOssUrl
 	}
 
+	if !dara.IsNil(request.NeedRestart) {
+		query["NeedRestart"] = request.NeedRestart
+	}
+
+	if !dara.IsNil(request.OnlineDdlShadowTableRule) {
+		query["OnlineDdlShadowTableRule"] = request.OnlineDdlShadowTableRule
+	}
+
+	if !dara.IsNil(request.OnlineDdlTrashTableRule) {
+		query["OnlineDdlTrashTableRule"] = request.OnlineDdlTrashTableRule
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
 	}
@@ -9319,12 +9429,28 @@ func (client *Client) ModifyDtsJobWithOptions(tmpReq *ModifyDtsJobRequest, runti
 		query["ResourceGroupId"] = request.ResourceGroupId
 	}
 
+	if !dara.IsNil(request.SqlparserDmsOriginalDdl) {
+		query["SqlparserDmsOriginalDdl"] = request.SqlparserDmsOriginalDdl
+	}
+
+	if !dara.IsNil(request.SqlparserGhostOriginalDdl) {
+		query["SqlparserGhostOriginalDdl"] = request.SqlparserGhostOriginalDdl
+	}
+
 	if !dara.IsNil(request.StructureInitialization) {
 		query["StructureInitialization"] = request.StructureInitialization
 	}
 
 	if !dara.IsNil(request.SynchronizationDirection) {
 		query["SynchronizationDirection"] = request.SynchronizationDirection
+	}
+
+	if !dara.IsNil(request.WhitelistDmsOnlineDdlEnable) {
+		query["WhitelistDmsOnlineDdlEnable"] = request.WhitelistDmsOnlineDdlEnable
+	}
+
+	if !dara.IsNil(request.WhitelistGhostOnlineDdlEnable) {
+		query["WhitelistGhostOnlineDdlEnable"] = request.WhitelistGhostOnlineDdlEnable
 	}
 
 	if !dara.IsNil(request.ZeroEtlJob) {
@@ -9481,7 +9607,7 @@ func (client *Client) ModifyDtsJobAdvance(request *ModifyDtsJobAdvanceRequest, r
 			ContentType: dara.String(""),
 		}
 		ossHeader = map[string]interface{}{
-			"host":                  dara.StringValue(openapiutil.GetEndpoint(authResponseBody["Endpoint"], dara.Bool(useAccelerate), client.EndpointType)),
+			"host":                  dara.StringValue(authResponseBody["Endpoint"]),
 			"OSSAccessKeyId":        dara.StringValue(authResponseBody["AccessKeyId"]),
 			"policy":                dara.StringValue(authResponseBody["EncodedPolicy"]),
 			"Signature":             dara.StringValue(authResponseBody["Signature"]),
@@ -9489,7 +9615,7 @@ func (client *Client) ModifyDtsJobAdvance(request *ModifyDtsJobAdvanceRequest, r
 			"file":                  fileObj,
 			"success_action_status": "201",
 		}
-		_, _err = client._postOSSObject(authResponseBody["Bucket"], ossHeader, runtime)
+		_, _err = client._uploadOSSObject(authResponseBody["Bucket"], ossHeader, dara.Bool(useAccelerate), runtime)
 		if _err != nil {
 			return _result, _err
 		}
@@ -10333,11 +10459,11 @@ func (client *Client) ModifyJobStepCheckpoint(request *ModifyJobStepCheckpointRe
 
 // Summary:
 //
-// Modifies a change tracking task.
+// Modifies the subscription objects and data types of a DTS change tracking task.
 //
 // Description:
 //
-// > You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+// > You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
 //
 // @param request - ModifySubscriptionRequest
 //
@@ -10413,11 +10539,11 @@ func (client *Client) ModifySubscriptionWithOptions(request *ModifySubscriptionR
 
 // Summary:
 //
-// Modifies a change tracking task.
+// Modifies the subscription objects and data types of a DTS change tracking task.
 //
 // Description:
 //
-// > You can preconfigure settings in the console as needed and preview the OpenAPI parameters for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
+// > You can preconfigure settings in the console based on your requirements and then preview the OpenAPI parameter information for the configurations to help you fill in the request parameters. For more information, see [Preview OpenAPI request parameters](https://help.aliyun.com/document_detail/2851612.html).
 //
 // @param request - ModifySubscriptionRequest
 //
@@ -10435,7 +10561,7 @@ func (client *Client) ModifySubscription(request *ModifySubscriptionRequest) (_r
 
 // Summary:
 //
-// Modifies the subscription objects of a legacy change tracking instance.
+// Modifies the change tracking objects of a legacy change tracking task.
 //
 // @param request - ModifySubscriptionObjectRequest
 //
@@ -10499,7 +10625,7 @@ func (client *Client) ModifySubscriptionObjectWithOptions(request *ModifySubscri
 
 // Summary:
 //
-// Modifies the subscription objects of a legacy change tracking instance.
+// Modifies the change tracking objects of a legacy change tracking task.
 //
 // @param request - ModifySubscriptionObjectRequest
 //
@@ -10957,11 +11083,11 @@ func (client *Client) ResetDtsJob(request *ResetDtsJobRequest) (_result *ResetDt
 
 // Summary:
 //
-// Clears the configuration of a data synchronization task.
+// Clears the configurations of a data synchronization task.
 //
 // Description:
 //
-// > After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob*	- operation to reconfigure the synchronization task.
+// > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob*	- operation to reconfigure the synchronization task.
 //
 // @param request - ResetSynchronizationJobRequest
 //
@@ -11025,11 +11151,11 @@ func (client *Client) ResetSynchronizationJobWithOptions(request *ResetSynchroni
 
 // Summary:
 //
-// Clears the configuration of a data synchronization task.
+// Clears the configurations of a data synchronization task.
 //
 // Description:
 //
-// > After you clear the configuration of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob*	- operation to reconfigure the synchronization task.
+// > After you clear the configurations of a data synchronization task, the original synchronization task is released. To start the task again, you must call the **ConfigureSynchronizationJob*	- operation to reconfigure the synchronization task.
 //
 // @param request - ResetSynchronizationJobRequest
 //
@@ -11121,7 +11247,7 @@ func (client *Client) ReverseTwoWayDirection(request *ReverseTwoWayDirectionRequ
 
 // Summary:
 //
-// Masks precheck items.
+// Skips precheck items in the legacy version.
 //
 // @param request - ShieldPrecheckRequest
 //
@@ -11177,7 +11303,7 @@ func (client *Client) ShieldPrecheckWithOptions(request *ShieldPrecheckRequest, 
 
 // Summary:
 //
-// Masks precheck items.
+// Skips precheck items in the legacy version.
 //
 // @param request - ShieldPrecheckRequest
 //
@@ -12405,7 +12531,7 @@ func (client *Client) SuspendDtsJobs(request *SuspendDtsJobsRequest) (_result *S
 
 // Summary:
 //
-// Suspends a data migration task that is in progress.
+// Pauses a data migration task that is in the migrating state.
 //
 // @param request - SuspendMigrationJobRequest
 //
@@ -12469,7 +12595,7 @@ func (client *Client) SuspendMigrationJobWithOptions(request *SuspendMigrationJo
 
 // Summary:
 //
-// Suspends a data migration task that is in progress.
+// Pauses a data migration task that is in the migrating state.
 //
 // @param request - SuspendMigrationJobRequest
 //
@@ -12859,13 +12985,13 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Upgrades or downgrades the specifications of a DTS instance.
+// Upgrades the specifications of a DTS instance.
 //
 // Description:
 //
 // > - Downgrading DTS instance specifications is no longer supported.
 //
-// - If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.
+// - If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.
 //
 // @param request - TransferInstanceClassRequest
 //
@@ -12929,13 +13055,13 @@ func (client *Client) TransferInstanceClassWithOptions(request *TransferInstance
 
 // Summary:
 //
-// Upgrades or downgrades the specifications of a DTS instance.
+// Upgrades the specifications of a DTS instance.
 //
 // Description:
 //
 // > - Downgrading DTS instance specifications is no longer supported.
 //
-// - If the source of a DTS instance is Redis 6.0 and incremental data updates exist, do not perform an upgrade. Otherwise, the DTS instance may fail and cannot be recovered. You must reconfigure the instance after a failure.
+// - If the source of the DTS instance is Redis 6.0 and incremental data updates exist, do not perform the upgrade operation. Otherwise, the DTS instance may fail and cannot be recovered. If the instance fails, you must reconfigure it.
 //
 // @param request - TransferInstanceClassRequest
 //
@@ -12953,21 +13079,21 @@ func (client *Client) TransferInstanceClass(request *TransferInstanceClassReques
 
 // Summary:
 //
-// Changes the billing method.
+// Modifies the billing method of a Data Transmission Service (DTS) instance.
 //
 // Description:
 //
-// <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS).
+// <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS) before you call this operation.
 //
-// <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS).
+// <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS) before you call this operation.
 //
-// - To prevent resource waste, confirm the billing method change before you proceed.
+// - To avoid resource waste, confirm the operation before you change the billing method of an instance.
 //
-// - Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+// - Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
 //
 // <props="china">
 //
-// - Serverless instances do not support billing method changes.
+// - You cannot change the billing method of serverless instances.
 //
 // @param request - TransferPayTypeRequest
 //
@@ -13047,21 +13173,21 @@ func (client *Client) TransferPayTypeWithOptions(request *TransferPayTypeRequest
 
 // Summary:
 //
-// Changes the billing method.
+// Modifies the billing method of a Data Transmission Service (DTS) instance.
 //
 // Description:
 //
-// <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS).
+// <props="china">Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/dts/detail) of Data Transmission Service (DTS) before you call this operation.
 //
-// <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS).
+// <props="intl">Make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/product/data-transmission-service/pricing) of Data Transmission Service (DTS) before you call this operation.
 //
-// - To prevent resource waste, confirm the billing method change before you proceed.
+// - To avoid resource waste, confirm the operation before you change the billing method of an instance.
 //
-// - Data migration instances support only the pay-as-you-go billing method and do not require billing method changes.
+// - Data migration instances support only the pay-as-you-go billing method and do not require a billing method change.
 //
 // <props="china">
 //
-// - Serverless instances do not support billing method changes.
+// - You cannot change the billing method of serverless instances.
 //
 // @param request - TransferPayTypeRequest
 //
@@ -13279,9 +13405,9 @@ func (client *Client) UpgradeTwoWay(request *UpgradeTwoWayRequest) (_result *Upg
 //
 // Description:
 //
-// <props="china">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [IP address whitelist required when you migrate, synchronize, or subscribe to a local database](https://help.aliyun.com/document_detail/84900.html).
+// <props="china">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database](https://help.aliyun.com/document_detail/84900.html).
 //
-// <props="intl">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
+// <props="intl">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
 //
 // > If the **source or destination database*	- is an **Alibaba Cloud database instance*	- (such as ApsaraDB RDS or MongoDB) or a **self-managed database on an ECS instance**, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click **Authorize Whitelist and Proceed to Next Step**. You do not need to manually add the IP addresses.
 //
@@ -13391,9 +13517,9 @@ func (client *Client) WhiteIpListWithOptions(request *WhiteIpListRequest, runtim
 //
 // Description:
 //
-// <props="china">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [IP address whitelist required when you migrate, synchronize, or subscribe to a local database](https://help.aliyun.com/document_detail/84900.html).
+// <props="china">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [IP whitelists to add for migration, synchronization, or to subscribe to a self-managed database](https://help.aliyun.com/document_detail/84900.html).
 //
-// <props="intl">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party cloud database**, you must call this operation to query the IP addresses of DTS servers, and then add the queried IP addresses to the security settings of the source or destination instance, such as the firewall of the database. For more information, see [Add the CIDR blocks of DTS servers to the IP address whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
+// <props="intl">If the **source or destination instance*	- is a **self-managed database*	- or a **third-party ApsaraDB**, you must invoke this operation to query the IP addresses of DTS servers. Then, add the queried IP addresses to the security settings of the source or destination instance, which is typically the firewall of the database. For more information about how to add the IP addresses, see [Add the CIDR blocks of DTS servers to the IP whitelist of a self-managed database](https://help.aliyun.com/document_detail/176627.html).
 //
 // > If the **source or destination database*	- is an **Alibaba Cloud database instance*	- (such as ApsaraDB RDS or MongoDB) or a **self-managed database on an ECS instance**, the system automatically adds the IP addresses of DTS servers to the security settings of the instance when you configure the source or destination instance information and click **Authorize Whitelist and Proceed to Next Step**. You do not need to manually add the IP addresses.
 //
@@ -13404,6 +13530,28 @@ func (client *Client) WhiteIpList(request *WhiteIpListRequest) (_result *WhiteIp
 	runtime := &dara.RuntimeOptions{}
 	_result = &WhiteIpListResponse{}
 	_body, _err := client.WhiteIpListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+func (client *Client) _uploadOSSObject(bucketName *string, form map[string]interface{}, useAccelerate *bool, runtime *dara.RuntimeOptions) (_result map[string]interface{}, _err error) {
+	ossPrivateUrl := dara.StringValue(client.GetOSSPrivateUrl(runtime))
+	if !dara.IsNil(dara.String(ossPrivateUrl)) && ossPrivateUrl != "" {
+		_result = make(map[string]interface{})
+		_body, _err := client.PostOSSObjectWithURL(dara.String(ossPrivateUrl), bucketName, form, runtime)
+		if _err != nil {
+			return _result, _err
+		}
+		_result = _body
+		return _result, _err
+	}
+
+	form["host"] = openapiutil.GetEndpoint(dara.String(dara.ToString(form["host"])), useAccelerate, client.EndpointType)
+	_result = make(map[string]interface{})
+	_body, _err := client._postOSSObject(bucketName, form, runtime)
 	if _err != nil {
 		return _result, _err
 	}

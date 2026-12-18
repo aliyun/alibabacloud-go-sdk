@@ -140,9 +140,9 @@ type iDescribeDtsJobDetailResponseBody interface {
 }
 
 type DescribeDtsJobDetailResponseBody struct {
-	// Specifies whether the change tracking instance is of the new version. A value of new indicates a new version.
+	// Specifies whether the change tracking task is of the new version. A value of new indicates a new version change tracking task.
 	//
-	// > This parameter is returned only for change tracking instances of the new version.
+	// > This parameter is returned only for new version change tracking instances.
 	//
 	// example:
 	//
@@ -160,37 +160,37 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// https://example.com/approval/detail?orderId=1000
 	ApprovalProcessUrl *string `json:"ApprovalProcessUrl,omitempty" xml:"ApprovalProcessUrl,omitempty"`
-	// The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-15T08:25:34Z
 	BeginTimestamp *string `json:"BeginTimestamp,omitempty" xml:"BeginTimestamp,omitempty"`
-	// The binlog information.
+	// The binary log information.
 	//
 	// example:
 	//
-	// ****
+	// binlog.17806
 	Binlog *string `json:"Binlog,omitempty" xml:"Binlog,omitempty"`
 	// The current checkpoint.
 	//
 	// example:
 	//
-	// 156629109****
+	// cn-hangzhou
 	BinlogSite *string `json:"BinlogSite,omitempty" xml:"BinlogSite,omitempty"`
 	// The checkpoint range.
 	//
 	// example:
 	//
-	// ****
+	// 2026-12-01 10:30:00
 	BinlogTime *string `json:"BinlogTime,omitempty" xml:"BinlogTime,omitempty"`
-	// The start time of the project, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The start time of the specific project. The time is in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC time).
 	//
 	// example:
 	//
 	// 2022-03-30T03:36:11.000
 	BootTime *string `json:"BootTime,omitempty" xml:"BootTime,omitempty"`
-	// The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+	// The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -202,7 +202,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// 200
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -214,7 +214,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// 114.***.***.**:dts********
 	ConsumptionClient *string `json:"ConsumptionClient,omitempty" xml:"ConsumptionClient,omitempty"`
-	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -222,7 +222,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The data delivery channel information.
 	DataDeliveryChannelInfo *DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo `json:"DataDeliveryChannelInfo,omitempty" xml:"DataDeliveryChannelInfo,omitempty" type:"Struct"`
-	// The incremental data migration or incremental data synchronization status.
+	// The status of incremental data migration or incremental data synchronization.
 	DataSynchronizationStatus *DescribeDtsJobDetailResponseBodyDataSynchronizationStatus `json:"DataSynchronizationStatus,omitempty" xml:"DataSynchronizationStatus,omitempty" type:"Struct"`
 	// The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.
 	//
@@ -230,14 +230,26 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// 2
 	DatabaseCount *int32 `json:"DatabaseCount,omitempty" xml:"DatabaseCount,omitempty"`
-	// The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+	// The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
 	//
 	// example:
 	//
-	// {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
-	DbObject                 *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
-	DbObjectOssUrl           *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
+	DbObject *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
+	// The short-term signed download URL of the database object configuration file in a private OSS bucket.
+	//
+	// example:
+	//
+	// https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+	DbObjectOssUrl *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+	//
+	// example:
+	//
+	// 2026-01-01T01:00:00Z
 	DbObjectOssUrlExpireTime *string `json:"DbObjectOssUrlExpireTime,omitempty" xml:"DbObjectOssUrlExpireTime,omitempty"`
+	// The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+	//
 	// example:
 	//
 	// 505
@@ -256,17 +268,17 @@ type DescribeDtsJobDetailResponseBody struct {
 	Delay *int64 `json:"Delay,omitempty" xml:"Delay,omitempty"`
 	// Indicates whether the task is a subtask. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	DemoJob *bool `json:"DemoJob,omitempty" xml:"DemoJob,omitempty"`
-	// The network type of the downstream consumer client. Valid values:
+	// The network type of the consumer client. Valid values:
 	//
-	// - **CLASSIC**: classic network.
+	// - **CLASSIC**: Classic network.
 	//
 	// - **VPC**: VPC.
 	//
@@ -278,23 +290,23 @@ type DescribeDtsJobDetailResponseBody struct {
 	DestinationEndpoint *DescribeDtsJobDetailResponseBodyDestinationEndpoint `json:"DestinationEndpoint,omitempty" xml:"DestinationEndpoint,omitempty" type:"Struct"`
 	// The environment label of the DTS instance. Valid values:
 	//
-	// - **normal**: **normal**
+	// - **normal**: **Normal**
 	//
-	// - **online**: **online**
+	// - **online**: **Online**
 	//
 	// example:
 	//
 	// normal
 	DtsBisLabel *string `json:"DtsBisLabel,omitempty" xml:"DtsBisLabel,omitempty"`
-	// The instance ID of the data migration, synchronization, or subscribe instance.
+	// The migration, synchronization, or subscribe instance ID.
 	//
 	// example:
 	//
 	// dtsi03e3zty16i****
 	DtsInstanceID *string `json:"DtsInstanceID,omitempty" xml:"DtsInstanceID,omitempty"`
-	// The specifications of the DTS instance.
+	// The link specification.
 	//
-	// > For more information about the specifications and performance test results of data migration and synchronization instances, see [Specifications of data migration instances](https://help.aliyun.com/document_detail/26606.html) and [Specifications of data synchronization instances](https://help.aliyun.com/document_detail/26605.html).
+	// > For more information about link specifications and performance test results, see [Data migration link specifications](https://help.aliyun.com/document_detail/26606.html) and [Data synchronization link specifications](https://help.aliyun.com/document_detail/26605.html).
 	//
 	// example:
 	//
@@ -302,59 +314,59 @@ type DescribeDtsJobDetailResponseBody struct {
 	DtsJobClass *string `json:"DtsJobClass,omitempty" xml:"DtsJobClass,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: forward synchronization.
+	// - **Forward**: Forward.
 	//
-	// - **Reverse**: reverse synchronization.
+	// - **Reverse**: Reverse.
 	//
-	// > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+	// > This parameter is returned only when the topology of the data synchronization instance is two-way.
 	//
 	// example:
 	//
 	// Forward
 	DtsJobDirection *string `json:"DtsJobDirection,omitempty" xml:"DtsJobDirection,omitempty"`
-	// The ID of the data migration, data synchronization, or change tracking task.
+	// The ID of the migration, synchronization, or change tracking task.
 	//
 	// example:
 	//
 	// i03e3zty16i****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The name of the data migration, synchronization, or change tracking task.
+	// The name of the migration, synchronization, or change tracking task.
 	//
 	// example:
 	//
 	// api_test
 	DtsJobName *string `json:"DtsJobName,omitempty" xml:"DtsJobName,omitempty"`
-	// The dynamic error message. This parameter is used to replace the **%s*	- variable in the **ErrMessage*	- parameter.
+	// The dynamic error message, which is used to replace the **%s*	- placeholder in the **ErrMessage*	- parameter.
 	//
-	// > If the **ErrMessage*	- parameter returns **The Value of Input Parameter %s is not valid*	- and the **DynamicMessage*	- parameter returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
+	// > For example, if **ErrMessage*	- returns **The Value of Input Parameter %s is not valid*	- and **DynamicMessage*	- returns **DtsJobId**, the specified **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
 	// DtsJobId
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-26T14:03:21Z
 	EndTimestamp *string `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The error code returned if the call fails.
+	// The error code returned when the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned if the call fails.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
 	// The Value of Input Parameter %s is not valid.
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
-	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The operator information of the ETL task.
 	//
@@ -362,9 +374,9 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// example:
 	//
-	// { 	"cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 	}] }
+	// { 	"cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 	}] }
 	EtlCalculator *string `json:"EtlCalculator,omitempty" xml:"EtlCalculator,omitempty"`
-	// The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// > This parameter is returned only when the **PayType*	- parameter is set to **PrePaid**.
 	//
@@ -372,7 +384,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// 2023-06-16T08:01:19Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -390,18 +402,21 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
+	// The initial checkpoint of the task.
+	//
 	// example:
 	//
 	// 1761955200
 	InitCheckpoint *string `json:"InitCheckpoint,omitempty" xml:"InitCheckpoint,omitempty"`
-	InsightModule  *bool   `json:"InsightModule,omitempty" xml:"InsightModule,omitempty"`
+	// Indicates whether the Insight feature is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled.
+	InsightModule *bool `json:"InsightModule,omitempty" xml:"InsightModule,omitempty"`
 	// Indicates the type of the task. Valid values:
 	//
-	// - **sync**: synchronization task.
+	// - **sync**: Synchronization task.
 	//
-	// - **subSync**: subtask generated when synchronization objects are modified.
+	// - **subSync**: Subtask generated by modifying synchronization objects.
 	//
-	// > This parameter is typically used together with **TaskType**.
+	// > Typically used in combination with **TaskType**.
 	//
 	// example:
 	//
@@ -415,7 +430,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	LastUpdateTime *string `json:"LastUpdateTime,omitempty" xml:"LastUpdateTime,omitempty"`
 	// The maximum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -425,7 +440,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	MigrationMode *DescribeDtsJobDetailResponseBodyMigrationMode `json:"MigrationMode,omitempty" xml:"MigrationMode,omitempty" type:"Struct"`
 	// The minimum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -433,9 +448,9 @@ type DescribeDtsJobDetailResponseBody struct {
 	MinDu *float64 `json:"MinDu,omitempty" xml:"MinDu,omitempty"`
 	// The billing method of the instance. Valid values:
 	//
-	// - **PrePaid**: subscription.
+	// - **PrePaid**: Subscription.
 	//
-	// - **PostPaid**: pay-as-you-go.
+	// - **PostPaid**: Pay-as-you-go.
 	//
 	// example:
 	//
@@ -447,13 +462,13 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// 29207299-7C41-493A-BA4F-2FAC5DE4****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+	// The reserved parameter of DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as specifying whether to automatically start the precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
 	//
 	// example:
 	//
-	// {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+	// {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
 	Reserved *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The name of the resource group.
+	// The display name of the resource group.
 	//
 	// example:
 	//
@@ -465,59 +480,59 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The retry state when DTS is retrying due to a task exception.
+	// The retry state of DTS due to a task exception.
 	RetryState *DescribeDtsJobDetailResponseBodyRetryState `json:"RetryState,omitempty" xml:"RetryState,omitempty" type:"Struct"`
 	// The connection information of the source instance.
 	SourceEndpoint *DescribeDtsJobDetailResponseBodySourceEndpoint `json:"SourceEndpoint,omitempty" xml:"SourceEndpoint,omitempty" type:"Struct"`
-	// The status of the data migration or synchronization task. Valid values:
+	// The status of the migration or synchronization task. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **NotConfigured**: The task is not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **Prechecking**: The task is being prechecked.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: The precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: The precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **Initializing**: Initial synchronization is in progress.
+	// - **Initializing**: Initial synchronization in progress.
 	//
 	// - **InitializeFailed**: Initial synchronization failed.
 	//
-	// - **synchronizing**: Synchronization is in progress.
+	// - **synchronizing**: Synchronizing.
 	//
-	// - **Migrating**: Migration is in progress.
+	// - **Migrating**: Migrating.
 	//
 	// - **Failed**: Synchronization failed.
 	//
 	// - **MigrationFailed**: Migration failed.
 	//
-	// - **Suspending**: The task is being suspended.
+	// - **Suspending**: Suspending.
 	//
-	// - **Modifying**: The synchronization objects are being modified.
+	// - **Modifying**: Modifying synchronization objects.
 	//
-	// - **Retrying**: The task is being retried.
+	// - **Retrying**: Retrying.
 	//
-	// - **Upgrade**: The task is being upgraded.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Downgrade**: The task is being downgraded.
+	// - **Downgrade**: Downgrading.
 	//
-	// - **Locked**: The task is locked.
+	// - **Locked**: Locked.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: Completed.
 	//
 	// example:
 	//
 	// Migrating
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The information about the distributed subtasks. If the main task is not a distributed task, this parameter is null.
+	// The information about the distributed subtasks. If the main task is not a distributed task, this value is null.
 	//
-	// > This parameter is returned only when the main task is a synchronization task. Other task types are not supported.
+	// > This parameter is returned only when the main task is a synchronization task. Other tasks are not supported.
 	SubDistributedJob []*DescribeDtsJobDetailResponseBodySubDistributedJob `json:"SubDistributedJob,omitempty" xml:"SubDistributedJob,omitempty" type:"Repeated"`
 	// The information about the synchronization subtask.
 	SubSyncJob []*DescribeDtsJobDetailResponseBodySubSyncJob `json:"SubSyncJob,omitempty" xml:"SubSyncJob,omitempty" type:"Repeated"`
-	// The topic for change tracking.
+	// The change tracking topic.
 	//
 	// > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
 	//
@@ -525,11 +540,11 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// cn_hangzhou_rm_bp1162kryivb8****_dtstest_version2
 	SubscribeTopic *string `json:"SubscribeTopic,omitempty" xml:"SubscribeTopic,omitempty"`
-	// The type of the tracked data.
+	// The type of the change tracking data.
 	SubscriptionDataType *DescribeDtsJobDetailResponseBodySubscriptionDataType `json:"SubscriptionDataType,omitempty" xml:"SubscriptionDataType,omitempty" type:"Struct"`
 	// The endpoint of the change tracking task.
 	SubscriptionHost *DescribeDtsJobDetailResponseBodySubscriptionHost `json:"SubscriptionHost,omitempty" xml:"SubscriptionHost,omitempty" type:"Struct"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -543,7 +558,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	//
 	// > - Default value: **Forward**.
 	//
-	// - This parameter takes effect only when you set it to **Reverse*	- and the synchronization topology of the data synchronization instance is two-way synchronization.
+	// - The value **Reverse*	- takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
 	//
 	// example:
 	//
@@ -551,7 +566,7 @@ type DescribeDtsJobDetailResponseBody struct {
 	SynchronizationDirection *string `json:"SynchronizationDirection,omitempty" xml:"SynchronizationDirection,omitempty"`
 	// Indicates the business type of the task.
 	//
-	// > This parameter is typically used together with **JobType**.
+	// > Typically used in combination with **JobType**.
 	//
 	// example:
 	//
@@ -1206,7 +1221,7 @@ func (s *DescribeDtsJobDetailResponseBody) Validate() error {
 }
 
 type DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo struct {
-	// The number of partitions in the destination topic.
+	// The number of partitions in the delivery topic.
 	//
 	// example:
 	//
@@ -1224,7 +1239,7 @@ type DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The destination topic.
+	// The destination topic for delivery.
 	//
 	// example:
 	//
@@ -1296,17 +1311,17 @@ func (s *DescribeDtsJobDetailResponseBodyDataDeliveryChannelInfo) Validate() err
 }
 
 type DescribeDtsJobDetailResponseBodyDataSynchronizationStatus struct {
-	// The error message for incremental data migration or synchronization failures.
+	// The error message returned when incremental data migration or synchronization fails.
 	//
 	// example:
 	//
-	// The task failed too long ago to be recovered
+	// The task has failed for too long to be recovered
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Indicates whether the instance specifications need to be upgraded. Valid values:
+	// Indicates whether an instance type upgrade is required. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: Required.
 	//
-	// - **false**: No.
+	// - **false**: Not required.
 	//
 	// example:
 	//
@@ -1318,13 +1333,13 @@ type DescribeDtsJobDetailResponseBodyDataSynchronizationStatus struct {
 	//
 	// 95
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+	// The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
 	//
 	// example:
 	//
 	// 0.00RPS/(0.000MB/s)
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The incremental data migration or incremental data synchronization status. Valid values:
+	// The status of incremental data migration or incremental data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -1410,11 +1425,11 @@ type DescribeDtsJobDetailResponseBodyDestinationEndpoint struct {
 	//
 	// 1234567890123456
 	AliyunUid *string `json:"AliyunUid,omitempty" xml:"AliyunUid,omitempty"`
-	// Indicates whether the password can be modified. Valid values:
+	// Specifies whether the password can be modified. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -1432,7 +1447,7 @@ type DescribeDtsJobDetailResponseBodyDestinationEndpoint struct {
 	//
 	// MySQL
 	EngineName *string `json:"EngineName,omitempty" xml:"EngineName,omitempty"`
-	// The instance ID of the destination instance.
+	// The destination instance ID.
 	//
 	// example:
 	//
@@ -1470,21 +1485,21 @@ type DescribeDtsJobDetailResponseBodyDestinationEndpoint struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
 	//
 	// example:
 	//
 	// dts-ram-role
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -1628,41 +1643,41 @@ func (s *DescribeDtsJobDetailResponseBodyDestinationEndpoint) Validate() error {
 }
 
 type DescribeDtsJobDetailResponseBodyMigrationMode struct {
-	// Indicates whether data transformation is performed. Valid values:
+	// Specifies whether to perform data transformation. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	DataExtractTransformLoad *bool `json:"DataExtractTransformLoad,omitempty" xml:"DataExtractTransformLoad,omitempty"`
-	// Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+	// Specifies whether to perform full data migration or initial full data synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
-	// Indicates whether incremental data migration or synchronization is performed. Valid values:
+	// Specifies whether to perform incremental data migration or synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataSynchronization *bool `json:"DataSynchronization,omitempty" xml:"DataSynchronization,omitempty"`
-	// Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+	// Specifies whether to perform schema migration or initial schema synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -1719,7 +1734,7 @@ func (s *DescribeDtsJobDetailResponseBodyMigrationMode) Validate() error {
 }
 
 type DescribeDtsJobDetailResponseBodyRetryState struct {
-	// The error message for retry failures.
+	// The error message returned when a retry fails.
 	//
 	// example:
 	//
@@ -1737,7 +1752,7 @@ type DescribeDtsJobDetailResponseBodyRetryState struct {
 	//
 	// 7200
 	MaxRetryTime *int32 `json:"MaxRetryTime,omitempty" xml:"MaxRetryTime,omitempty"`
-	// The progress of the instance.
+	// The instance progress.
 	//
 	// example:
 	//
@@ -1755,7 +1770,7 @@ type DescribeDtsJobDetailResponseBodyRetryState struct {
 	//
 	// - **destDB**: The destination database.
 	//
-	// - **inner_module**: The internal module of DTS.
+	// - **inner_module**: The internal DTS module.
 	//
 	// example:
 	//
@@ -1769,9 +1784,9 @@ type DescribeDtsJobDetailResponseBodyRetryState struct {
 	RetryTime *int32 `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
 	// Indicates whether the task is being retried. Valid values:
 	//
-	// - **true**: yes
+	// - **true**: Yes.
 	//
-	// - **false**: no
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -1870,11 +1885,11 @@ type DescribeDtsJobDetailResponseBodySourceEndpoint struct {
 	//
 	// 140692647406****
 	AliyunUid *string `json:"AliyunUid,omitempty" xml:"AliyunUid,omitempty"`
-	// Indicates whether the password can be modified. Valid values:
+	// Specifies whether the password can be modified. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -1892,7 +1907,7 @@ type DescribeDtsJobDetailResponseBodySourceEndpoint struct {
 	//
 	// MySQL
 	EngineName *string `json:"EngineName,omitempty" xml:"EngineName,omitempty"`
-	// The instance ID of the source instance.
+	// The source instance ID.
 	//
 	// example:
 	//
@@ -1930,21 +1945,21 @@ type DescribeDtsJobDetailResponseBodySourceEndpoint struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -2088,27 +2103,27 @@ func (s *DescribeDtsJobDetailResponseBodySourceEndpoint) Validate() error {
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
-	// Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+	// Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
 	//
-	// > This parameter is returned only for change tracking instances of the new version.
+	// > This parameter is returned only for new-version change tracking instances.
 	//
 	// example:
 	//
 	// new
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-15T08:25:34Z
 	BeginTimestamp *string `json:"BeginTimestamp,omitempty" xml:"BeginTimestamp,omitempty"`
-	// The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+	// The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1616405159
 	Checkpoint *string `json:"Checkpoint,omitempty" xml:"Checkpoint,omitempty"`
-	// The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -2120,7 +2135,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// 114.***.***.**:dts********
 	ConsumptionClient *string `json:"ConsumptionClient,omitempty" xml:"ConsumptionClient,omitempty"`
-	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -2130,9 +2145,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// > This parameter is returned only after an ETL task is configured.
 	DataEtlStatus *DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus `json:"DataEtlStatus,omitempty" xml:"DataEtlStatus,omitempty" type:"Struct"`
-	// The full data migration or initial full data synchronization status.
+	// The status of full data migration or initial full data synchronization.
 	DataInitializationStatus *DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStatus `json:"DataInitializationStatus,omitempty" xml:"DataInitializationStatus,omitempty" type:"Struct"`
-	// The incremental data migration or incremental data synchronization status.
+	// The status of incremental data migration or incremental data synchronization.
 	DataSynchronizationStatus *DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizationStatus `json:"DataSynchronizationStatus,omitempty" xml:"DataSynchronizationStatus,omitempty" type:"Struct"`
 	// The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.
 	//
@@ -2140,14 +2155,26 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// 2
 	DatabaseCount *int32 `json:"DatabaseCount,omitempty" xml:"DatabaseCount,omitempty"`
-	// The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+	// The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
 	//
 	// example:
 	//
-	// {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
-	DbObject                 *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
-	DbObjectOssUrl           *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
+	DbObject *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
+	// The short-term signed download URL of the database object configuration file in a private OSS bucket.
+	//
+	// example:
+	//
+	// https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+	DbObjectOssUrl *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+	//
+	// example:
+	//
+	// 2026-01-01T01:00:00Z
 	DbObjectOssUrlExpireTime *string `json:"DbObjectOssUrlExpireTime,omitempty" xml:"DbObjectOssUrlExpireTime,omitempty"`
+	// The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+	//
 	// example:
 	//
 	// 190
@@ -2158,9 +2185,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// 0
 	Delay *int64 `json:"Delay,omitempty" xml:"Delay,omitempty"`
-	// The network type of the downstream consumer client. Valid values:
+	// The network type of the consumer client. Valid values:
 	//
-	// - **CLASSIC**: classic network.
+	// - **CLASSIC**: Classic network.
 	//
 	// - **VPC**: VPC.
 	//
@@ -2184,35 +2211,35 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	DtsJobClass *string `json:"DtsJobClass,omitempty" xml:"DtsJobClass,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: forward synchronization.
+	// - **Forward**: Forward.
 	//
-	// - **Reverse**: reverse synchronization.
+	// - **Reverse**: Reverse.
 	//
-	// > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+	// > This parameter is returned only when the topology of the data synchronization instance is two-way.
 	//
 	// example:
 	//
 	// Forward
 	DtsJobDirection *string `json:"DtsJobDirection,omitempty" xml:"DtsJobDirection,omitempty"`
-	// The ID of the DTS task.
+	// The DTS task ID.
 	//
 	// example:
 	//
 	// m06j1g92124****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The name of the DTS instance.
+	// The DTS instance name.
 	//
 	// example:
 	//
 	// dtstest****
 	DtsJobName *string `json:"DtsJobName,omitempty" xml:"DtsJobName,omitempty"`
-	// The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-26T14:03:21Z
 	EndTimestamp *string `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -2224,9 +2251,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// example:
 	//
-	// { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+	// { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
 	EtlCalculator *string `json:"EtlCalculator,omitempty" xml:"EtlCalculator,omitempty"`
-	// The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// > This parameter is returned only when the **PayType*	- parameter is set to **PrePaid**.
 	//
@@ -2234,7 +2261,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// 2023-06-16T08:01:19Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -2248,9 +2275,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// Indicates whether the task is a subtask. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -2258,11 +2285,11 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	IsDemoJob *bool `json:"IsDemoJob,omitempty" xml:"IsDemoJob,omitempty"`
 	// The task type of the DTS instance. Valid values:
 	//
-	// - **online**: Migration.
+	// - **online**: migration.
 	//
-	// - **SYNC**: Synchronization.
+	// - **SYNC**: synchronization.
 	//
-	// - **SUBSCRIBE**: Change tracking.
+	// - **SUBSCRIBE**: change tracking.
 	//
 	// example:
 	//
@@ -2270,7 +2297,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
 	// The maximum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -2280,7 +2307,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	MigrationMode *DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode `json:"MigrationMode,omitempty" xml:"MigrationMode,omitempty" type:"Struct"`
 	// The minimum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -2308,61 +2335,61 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// PrePaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The performance information of the migration or synchronization task.
+	// The performance metrics of the data migration or synchronization task.
 	Performance *DescribeDtsJobDetailResponseBodySubDistributedJobPerformance `json:"Performance,omitempty" xml:"Performance,omitempty" type:"Struct"`
 	// The precheck status.
 	PrecheckStatus *DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus `json:"PrecheckStatus,omitempty" xml:"PrecheckStatus,omitempty" type:"Struct"`
-	// The reserved parameter for DTS, in JSON format. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+	// The reserved parameter for DTS, in JSON string format. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
 	//
 	// example:
 	//
-	// {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+	// {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
 	Reserved *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The retry state when DTS is retrying due to a task exception.
+	// The retry state of DTS due to a task exception.
 	RetryState *DescribeDtsJobDetailResponseBodySubDistributedJobRetryState `json:"RetryState,omitempty" xml:"RetryState,omitempty" type:"Struct"`
 	// The execution details of the reverse synchronization task.
 	//
-	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
 	ReverseJob *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob `json:"ReverseJob,omitempty" xml:"ReverseJob,omitempty" type:"Struct"`
 	// The connection information of the source instance.
 	SourceEndpoint *DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint `json:"SourceEndpoint,omitempty" xml:"SourceEndpoint,omitempty" type:"Struct"`
-	// The status of the data migration or synchronization task. Valid values:
+	// The status of the migration or synchronization task. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **NotConfigured**: The task is not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **Prechecking**: The task is being prechecked.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: The precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: The precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **Initializing**: Initial synchronization is in progress.
+	// - **Initializing**: Initial synchronization in progress.
 	//
 	// - **InitializeFailed**: Initial synchronization failed.
 	//
-	// - **synchronizing**: Synchronization is in progress.
+	// - **synchronizing**: Synchronizing.
 	//
-	// - **Migrating**: Migration is in progress.
+	// - **Migrating**: Migrating.
 	//
 	// - **Failed**: Synchronization failed.
 	//
 	// - **MigrationFailed**: Migration failed.
 	//
-	// - **Suspending**: The task is being suspended.
+	// - **Suspending**: Suspending.
 	//
-	// - **Modifying**: The synchronization objects are being modified.
+	// - **Modifying**: Modifying synchronization objects.
 	//
-	// - **Retrying**: The task is being retried.
+	// - **Retrying**: Retrying.
 	//
-	// - **Upgrade**: The task is being upgraded.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Downgrade**: The task is being downgraded.
+	// - **Downgrade**: Downgrading.
 	//
-	// - **Locked**: The task is locked.
+	// - **Locked**: Locked.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: Completed.
 	//
 	// example:
 	//
@@ -2372,7 +2399,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	StructureInitializationStatus *DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializationStatus `json:"StructureInitializationStatus,omitempty" xml:"StructureInitializationStatus,omitempty" type:"Struct"`
 	// The information about the synchronization subtask.
 	SubSyncJob []interface{} `json:"SubSyncJob,omitempty" xml:"SubSyncJob,omitempty" type:"Repeated"`
-	// The topic for change tracking.
+	// The change tracking topic.
 	//
 	// > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
 	//
@@ -2380,7 +2407,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// cn_hangzhou_rm_bp1162kryivb8****_dtstest_version2
 	SubscribeTopic *string `json:"SubscribeTopic,omitempty" xml:"SubscribeTopic,omitempty"`
-	// The type of the tracked data.
+	// The type of the change tracking data.
 	SubscriptionDataType *DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataType `json:"SubscriptionDataType,omitempty" xml:"SubscriptionDataType,omitempty" type:"Struct"`
 	// The endpoint of the change tracking task.
 	SubscriptionHost *DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionHost `json:"SubscriptionHost,omitempty" xml:"SubscriptionHost,omitempty" type:"Struct"`
@@ -2392,7 +2419,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJob struct {
 	//
 	// > - Default value: **Forward**.
 	//
-	// - This parameter takes effect only when you set it to **Reverse*	- and the synchronization topology of the data synchronization instance is two-way synchronization.
+	// - The value **Reverse*	- takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
 	//
 	// example:
 	//
@@ -2945,13 +2972,13 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJob) Validate() error {
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -2961,7 +2988,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobDataEtlStatus struct {
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -3055,7 +3082,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStatus s
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -3065,7 +3092,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStatus s
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -3077,7 +3104,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStatus s
 	//
 	// 16
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The full data migration or initial full data synchronization status. Valid values:
+	// The status of full data migration or initial full data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -3151,13 +3178,13 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobDataInitializationStat
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -3167,19 +3194,19 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobDataSynchronizationStatus 
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The incremental data migration or incremental data synchronization progress.
+	// The progress of incremental data migration or incremental data synchronization.
 	//
 	// example:
 	//
 	// 95
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+	// The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
 	//
 	// example:
 	//
 	// 0.00RPS/(0.000MB/s)
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The incremental data migration or incremental data synchronization status. Valid values:
+	// The status of incremental data migration or incremental data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -3277,13 +3304,13 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoint struct
 	//
 	// MySQL
 	EngineName *string `json:"EngineName,omitempty" xml:"EngineName,omitempty"`
-	// The instance ID of the destination instance.
+	// The destination instance ID.
 	//
 	// example:
 	//
 	// rm-bp1f9guj5rhzq****
 	InstanceID *string `json:"InstanceID,omitempty" xml:"InstanceID,omitempty"`
-	// The type of the destination instance.
+	// The destination instance type.
 	//
 	// example:
 	//
@@ -3315,21 +3342,21 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoint struct
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -3464,41 +3491,41 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobDestinationEndpoint) V
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobMigrationMode struct {
-	// Indicates whether data transformation is performed. Valid values:
+	// Specifies whether to perform data transformation. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	DataExtractTransformLoad *bool `json:"DataExtractTransformLoad,omitempty" xml:"DataExtractTransformLoad,omitempty"`
-	// Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+	// Specifies whether to perform full data migration or initial full data synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
-	// Indicates whether incremental data migration or synchronization is performed. Valid values:
+	// Specifies whether to perform incremental data migration or synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataSynchronization *bool `json:"DataSynchronization,omitempty" xml:"DataSynchronization,omitempty"`
-	// Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+	// Specifies whether to perform schema migration or initial schema synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -3602,7 +3629,7 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobPerformance) Validate(
 type DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus struct {
 	// The execution status of each precheck item.
 	Detail []*DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatusDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -3616,13 +3643,13 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatus struct {
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
 	// The precheck status. Valid values:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: The precheck is not started.
 	//
-	// - **Prechecking**: prechecking.
+	// - **Prechecking**: The precheck is in progress.
 	//
-	// - **PrecheckFailed**: precheck failed.
+	// - **PrecheckFailed**: The precheck failed.
 	//
-	// - **Finished**: finished.
+	// - **Finished**: The precheck is completed.
 	//
 	// example:
 	//
@@ -3716,9 +3743,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobPrecheckStatusDetail struc
 	//
 	// example:
 	//
-	// Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+	// Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
 	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
-	// The troubleshooting method for a failed precheck.
+	// The solution provided when the precheck fails.
 	//
 	// > This parameter is returned only when the **CheckResult*	- parameter is set to **Failed**.
 	//
@@ -3804,7 +3831,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobRetryState struct {
 	//
 	// 7200
 	MaxRetryTime *int32 `json:"MaxRetryTime,omitempty" xml:"MaxRetryTime,omitempty"`
-	// The progress of the instance.
+	// The instance progress.
 	//
 	// example:
 	//
@@ -3822,7 +3849,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobRetryState struct {
 	//
 	// - **destDB**: The destination database.
 	//
-	// - **inner_module**: The internal module of DTS.
+	// - **inner_module**: The internal DTS module.
 	//
 	// example:
 	//
@@ -3836,9 +3863,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobRetryState struct {
 	RetryTime *int32 `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
 	// Indicates whether the task is being retried. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: The task is being retried.
 	//
-	// - **false**: No.
+	// - **false**: The task is not being retried.
 	//
 	// example:
 	//
@@ -3931,27 +3958,27 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobRetryState) Validate()
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
-	// Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+	// Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
 	//
-	// > This parameter is returned only for change tracking instances of the new version.
+	// > This parameter is returned only for new-version change tracking instances.
 	//
 	// example:
 	//
 	// new
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-15T08:25:34Z
 	BeginTimestamp *string `json:"BeginTimestamp,omitempty" xml:"BeginTimestamp,omitempty"`
-	// The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+	// The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1616405159
 	Checkpoint *string `json:"Checkpoint,omitempty" xml:"Checkpoint,omitempty"`
-	// The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -3963,7 +3990,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// 114.***.***.**:dts********
 	ConsumptionClient *string `json:"ConsumptionClient,omitempty" xml:"ConsumptionClient,omitempty"`
-	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -3973,9 +4000,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// > This parameter is returned only after an ETL task is configured.
 	DataEtlStatus *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlStatus `json:"DataEtlStatus,omitempty" xml:"DataEtlStatus,omitempty" type:"Struct"`
-	// The full data migration or initial full data synchronization status.
+	// The status of full data migration or initial full data synchronization.
 	DataInitializationStatus *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitializationStatus `json:"DataInitializationStatus,omitempty" xml:"DataInitializationStatus,omitempty" type:"Struct"`
-	// The incremental data migration or incremental data synchronization status.
+	// The status of incremental data migration or incremental data synchronization.
 	DataSynchronizationStatus *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSynchronizationStatus `json:"DataSynchronizationStatus,omitempty" xml:"DataSynchronizationStatus,omitempty" type:"Struct"`
 	// The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.
 	//
@@ -3983,24 +4010,39 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// 2
 	DatabaseCount *int32 `json:"DatabaseCount,omitempty" xml:"DatabaseCount,omitempty"`
-	// The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+	// The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
 	//
 	// example:
 	//
-	// {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
-	DbObject                 *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
-	DbObjectOssUrl           *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
+	DbObject *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
+	// The short-term signed download URL of the database object configuration file in a private OSS bucket.
+	//
+	// example:
+	//
+	// https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+	DbObjectOssUrl *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+	//
+	// example:
+	//
+	// 2026-01-01T01:00:00Z
 	DbObjectOssUrlExpireTime *string `json:"DbObjectOssUrlExpireTime,omitempty" xml:"DbObjectOssUrlExpireTime,omitempty"`
-	DbObjectSize             *int64  `json:"DbObjectSize,omitempty" xml:"DbObjectSize,omitempty"`
+	// The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+	//
+	// example:
+	//
+	// 190
+	DbObjectSize *int64 `json:"DbObjectSize,omitempty" xml:"DbObjectSize,omitempty"`
 	// The latency of incremental data migration or synchronization. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	Delay *int64 `json:"Delay,omitempty" xml:"Delay,omitempty"`
-	// The network type of the downstream consumer client. Valid values:
+	// The network type of the consumer client. Valid values:
 	//
-	// - **CLASSIC**: classic network.
+	// - **CLASSIC**: Classic network.
 	//
 	// - **VPC**: VPC.
 	//
@@ -4024,35 +4066,35 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	DtsJobClass *string `json:"DtsJobClass,omitempty" xml:"DtsJobClass,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: forward synchronization.
+	// - **Forward**: Forward.
 	//
-	// - **Reverse**: reverse synchronization.
+	// - **Reverse**: Reverse.
 	//
-	// > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+	// > This parameter is returned only when the topology of the data synchronization instance is two-way.
 	//
 	// example:
 	//
 	// Forward
 	DtsJobDirection *string `json:"DtsJobDirection,omitempty" xml:"DtsJobDirection,omitempty"`
-	// The ID of the DTS task.
+	// The DTS task ID.
 	//
 	// example:
 	//
 	// m06j1g92124****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The name of the DTS instance.
+	// The DTS instance name.
 	//
 	// example:
 	//
 	// dtstest****
 	DtsJobName *string `json:"DtsJobName,omitempty" xml:"DtsJobName,omitempty"`
-	// The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-26T14:03:21Z
 	EndTimestamp *string `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -4064,9 +4106,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// example:
 	//
-	// { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+	// { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
 	EtlCalculator *string `json:"EtlCalculator,omitempty" xml:"EtlCalculator,omitempty"`
-	// The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// > This parameter is returned only when the **PayType*	- parameter is set to **PrePaid**.
 	//
@@ -4074,7 +4116,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// 2023-06-16T08:01:19Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -4088,9 +4130,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// Indicates whether the task is a subtask. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -4098,11 +4140,11 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	IsDemoJob *bool `json:"IsDemoJob,omitempty" xml:"IsDemoJob,omitempty"`
 	// The task type of the DTS instance. Valid values:
 	//
-	// - **online**: Migration.
+	// - **online**: migration.
 	//
-	// - **SYNC**: Synchronization.
+	// - **SYNC**: synchronization.
 	//
-	// - **SUBSCRIBE**: Change tracking.
+	// - **SUBSCRIBE**: change tracking.
 	//
 	// example:
 	//
@@ -4110,7 +4152,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
 	// The maximum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -4120,7 +4162,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	MigrationMode *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigrationMode `json:"MigrationMode,omitempty" xml:"MigrationMode,omitempty" type:"Struct"`
 	// The minimum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -4148,21 +4190,21 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// PrePaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The performance information of the migration or synchronization task.
+	// The performance metrics of the data migration or synchronization task.
 	Performance *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPerformance `json:"Performance,omitempty" xml:"Performance,omitempty" type:"Struct"`
 	// The precheck status.
 	PrecheckStatus *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatus `json:"PrecheckStatus,omitempty" xml:"PrecheckStatus,omitempty" type:"Struct"`
-	// The reserved parameter for DTS, in JSON format. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+	// The reserved parameter for DTS, in JSON format. You can specify this parameter to meet special requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
 	//
 	// example:
 	//
-	// {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+	// {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
 	Reserved *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The retry state when DTS is retrying due to a task exception.
+	// The retry state of DTS due to a task exception.
 	RetryState *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetryState `json:"RetryState,omitempty" xml:"RetryState,omitempty" type:"Struct"`
 	// The execution details of the reverse synchronization task.
 	//
-	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
 	//
 	// example:
 	//
@@ -4170,43 +4212,43 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	ReverseJob interface{} `json:"ReverseJob,omitempty" xml:"ReverseJob,omitempty"`
 	// The connection information of the source instance.
 	SourceEndpoint *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSourceEndpoint `json:"SourceEndpoint,omitempty" xml:"SourceEndpoint,omitempty" type:"Struct"`
-	// The status of the data migration or synchronization task. Valid values:
+	// The status of the migration or synchronization task. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **NotConfigured**: The task is not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **Prechecking**: The task is being prechecked.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: The precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: The precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **Initializing**: Initial synchronization is in progress.
+	// - **Initializing**: Initial synchronization in progress.
 	//
 	// - **InitializeFailed**: Initial synchronization failed.
 	//
-	// - **synchronizing**: Synchronization is in progress.
+	// - **synchronizing**: Synchronizing.
 	//
-	// - **Migrating**: Migration is in progress.
+	// - **Migrating**: Migrating.
 	//
 	// - **Failed**: Synchronization failed.
 	//
 	// - **MigrationFailed**: Migration failed.
 	//
-	// - **Suspending**: The task is being suspended.
+	// - **Suspending**: Suspending.
 	//
-	// - **Modifying**: The synchronization objects are being modified.
+	// - **Modifying**: Modifying synchronization objects.
 	//
-	// - **Retrying**: The task is being retried.
+	// - **Retrying**: Retrying.
 	//
-	// - **Upgrade**: The task is being upgraded.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Downgrade**: The task is being downgraded.
+	// - **Downgrade**: Downgrading.
 	//
-	// - **Locked**: The task is locked.
+	// - **Locked**: Locked.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: Completed.
 	//
 	// example:
 	//
@@ -4214,7 +4256,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The initial schema synchronization status.
 	StructureInitializationStatus *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitializationStatus `json:"StructureInitializationStatus,omitempty" xml:"StructureInitializationStatus,omitempty" type:"Struct"`
-	// The topic for change tracking.
+	// The change tracking topic.
 	//
 	// > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
 	//
@@ -4222,7 +4264,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// cn_hangzhou_rm_bp1162kryivb8****_dtstest_version2
 	SubscribeTopic *string `json:"SubscribeTopic,omitempty" xml:"SubscribeTopic,omitempty"`
-	// The type of the tracked data.
+	// The type of the change tracking data.
 	SubscriptionDataType *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionDataType `json:"SubscriptionDataType,omitempty" xml:"SubscriptionDataType,omitempty" type:"Struct"`
 	// The endpoint of the change tracking task.
 	SubscriptionHost *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionHost `json:"SubscriptionHost,omitempty" xml:"SubscriptionHost,omitempty" type:"Struct"`
@@ -4234,7 +4276,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob struct {
 	//
 	// > - Default value: **Forward**.
 	//
-	// - This parameter takes effect only when you set it to **Reverse*	- and the synchronization topology of the data synchronization instance is two-way synchronization.
+	// - The value **Reverse*	- takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
 	//
 	// example:
 	//
@@ -4773,13 +4815,13 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJob) Validate()
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -4789,7 +4831,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataEtlStatus st
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -4883,7 +4925,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitializati
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -4893,7 +4935,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitializati
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -4905,7 +4947,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitializati
 	//
 	// 16
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The full data migration or initial full data synchronization status. Valid values:
+	// The status of full data migration or initial full data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -4979,13 +5021,13 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataInitiali
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSynchronizationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -4995,19 +5037,19 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDataSynchronizat
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The incremental data migration or incremental data synchronization progress.
+	// The progress of incremental data migration or incremental data synchronization.
 	//
 	// example:
 	//
 	// 95
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+	// The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
 	//
 	// example:
 	//
 	// 0.00RPS/(0.000MB/s)
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The incremental data migration or incremental data synchronization status. Valid values:
+	// The status of incremental data migration or incremental data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -5149,15 +5191,15 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDestinationEndpo
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -5292,41 +5334,41 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobDestinationE
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobMigrationMode struct {
-	// Indicates whether data transformation is performed. Valid values:
+	// Specifies whether to perform data transformation. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	DataExtractTransformLoad *bool `json:"DataExtractTransformLoad,omitempty" xml:"DataExtractTransformLoad,omitempty"`
-	// Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+	// Specifies whether to perform full data migration or initial full data synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
-	// Indicates whether incremental data migration or synchronization is performed. Valid values:
+	// Specifies whether to perform incremental data migration or synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataSynchronization *bool `json:"DataSynchronization,omitempty" xml:"DataSynchronization,omitempty"`
-	// Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+	// Specifies whether to perform schema migration or initial schema synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -5430,7 +5472,7 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPerformance)
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatus struct {
 	// The execution status of each precheck item.
 	Detail []*DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatusDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -5444,13 +5486,13 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatus s
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
 	// The precheck status. Valid values:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: The precheck is not started.
 	//
-	// - **Prechecking**: prechecking.
+	// - **Prechecking**: The precheck is in progress.
 	//
-	// - **PrecheckFailed**: precheck failed.
+	// - **PrecheckFailed**: The precheck failed.
 	//
-	// - **Finished**: finished.
+	// - **Finished**: The precheck is completed.
 	//
 	// example:
 	//
@@ -5530,9 +5572,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatusDe
 	CheckItemDescription *string `json:"CheckItemDescription,omitempty" xml:"CheckItemDescription,omitempty"`
 	// The check result. Valid values:
 	//
-	// - **Success**: The check passed.
+	// - **Success**: The item passed the check.
 	//
-	// - **Failed**: The check failed.
+	// - **Failed**: The item failed the check.
 	//
 	// example:
 	//
@@ -5544,9 +5586,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobPrecheckStatusDe
 	//
 	// example:
 	//
-	// Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+	// Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
 	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
-	// The troubleshooting method for a failed precheck.
+	// The solution provided when the precheck fails.
 	//
 	// > This parameter is returned only when the **CheckResult*	- parameter is set to **Failed**.
 	//
@@ -5632,7 +5674,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetryState struc
 	//
 	// 7200
 	MaxRetryTime *int32 `json:"MaxRetryTime,omitempty" xml:"MaxRetryTime,omitempty"`
-	// The progress of the instance.
+	// The instance progress.
 	//
 	// example:
 	//
@@ -5650,7 +5692,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetryState struc
 	//
 	// - **destDB**: The destination database.
 	//
-	// - **inner_module**: The internal module of DTS.
+	// - **inner_module**: The internal DTS module.
 	//
 	// example:
 	//
@@ -5664,9 +5706,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobRetryState struc
 	RetryTime *int32 `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
 	// Indicates whether the task is being retried. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: The task is being retried.
 	//
-	// - **false**: No.
+	// - **false**: The task is not being retried.
 	//
 	// example:
 	//
@@ -5815,21 +5857,21 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSourceEndpoint s
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -5964,13 +6006,13 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSourceEndpoi
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitializationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -5980,13 +6022,13 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitial
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The initial schema synchronization progress, in percentage.
+	// The progress of the initial schema synchronization, in percentage.
 	//
 	// example:
 	//
 	// 100
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of tables for which initial schema synchronization is completed.
+	// The number of tables for which the initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -5994,13 +6036,13 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureInitial
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
 	// The initial schema synchronization status. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: The initial schema synchronization is not started.
 	//
-	// - **Migrating**: The task is in progress.
+	// - **Migrating**: The initial schema synchronization is in progress.
 	//
-	// - **Failed**: The task failed.
+	// - **Failed**: The initial schema synchronization failed.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: The initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -6066,21 +6108,21 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobStructureIni
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionDataType struct {
-	// Indicates whether the tracked data includes DDL statements. Valid values:
+	// Specifies whether the change tracking data includes DDL statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Ddl *bool `json:"Ddl,omitempty" xml:"Ddl,omitempty"`
-	// Indicates whether the tracked data includes DML statements. Valid values:
+	// Specifies whether the change tracking data includes DML statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -6119,19 +6161,19 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscription
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobSubscriptionHost struct {
-	// The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****-internal.aliyuncs.com:18002
 	PrivateHost *string `json:"PrivateHost,omitempty" xml:"PrivateHost,omitempty"`
-	// The public network connection information of the subscribe node, in the format of `Address:Port number`.
+	// The public network connection information of the change tracking task, in the format of `Address:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****.aliyuncs.com:18001
 	PublicHost *string `json:"PublicHost,omitempty" xml:"PublicHost,omitempty"`
-	// The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
@@ -6215,7 +6257,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobTagList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The instance ID of the data migration, data synchronization, or change tracking task.
+	// The instance ID for data migration, data synchronization, or change tracking.
 	//
 	// example:
 	//
@@ -6229,9 +6271,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobReverseJobTagList struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The visibility of the tag. Valid values:
 	//
-	// - **0**: public.
+	// - **0**: public
 	//
-	// - **1**: private.
+	// - **1**: private
 	//
 	// example:
 	//
@@ -6419,7 +6461,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint struct {
 	//
 	// MySQL
 	EngineName *string `json:"EngineName,omitempty" xml:"EngineName,omitempty"`
-	// The instance ID of the source instance.
+	// The source instance ID.
 	//
 	// example:
 	//
@@ -6457,21 +6499,21 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -6606,13 +6648,13 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobSourceEndpoint) Valida
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -6622,13 +6664,13 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializationSta
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The initial schema synchronization progress, in percentage.
+	// The progress of the initial schema synchronization, in percentage.
 	//
 	// example:
 	//
 	// 100
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of tables for which initial schema synchronization is completed.
+	// The number of tables for which the initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -6636,13 +6678,13 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializationSta
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
 	// The initial schema synchronization status. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: The initial schema synchronization is not started.
 	//
-	// - **Migrating**: The task is in progress.
+	// - **Migrating**: The initial schema synchronization is in progress.
 	//
-	// - **Failed**: The task failed.
+	// - **Failed**: The initial schema synchronization failed.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: The initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -6708,21 +6750,21 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobStructureInitializatio
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataType struct {
-	// Indicates whether the tracked data includes DDL statements. Valid values:
+	// Specifies whether the change tracking data includes DDL statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Ddl *bool `json:"Ddl,omitempty" xml:"Ddl,omitempty"`
-	// Indicates whether the tracked data includes DML statements. Valid values:
+	// Specifies whether the change tracking data includes DML statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -6761,19 +6803,19 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionDataType) 
 }
 
 type DescribeDtsJobDetailResponseBodySubDistributedJobSubscriptionHost struct {
-	// The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****-internal.aliyuncs.com:18002
 	PrivateHost *string `json:"PrivateHost,omitempty" xml:"PrivateHost,omitempty"`
-	// The public network connection information of the subscribe node, in the format of `Address:Port number`.
+	// The public network connection information of the change tracking task, in the format of `Address:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****.aliyuncs.com:18001
 	PublicHost *string `json:"PublicHost,omitempty" xml:"PublicHost,omitempty"`
-	// The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
@@ -6857,7 +6899,7 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobTagList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The instance ID of the data migration, synchronization, or subscribe.
+	// The instance ID of the data migration, data synchronization, or subscribe.
 	//
 	// example:
 	//
@@ -6871,9 +6913,9 @@ type DescribeDtsJobDetailResponseBodySubDistributedJobTagList struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The visibility of the tag. Valid values:
 	//
-	// - **0**: public.
+	// - **0**: public
 	//
-	// - **1**: private.
+	// - **1**: private
 	//
 	// example:
 	//
@@ -7043,27 +7085,27 @@ func (s *DescribeDtsJobDetailResponseBodySubDistributedJobTagList) Validate() er
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJob struct {
-	// Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+	// Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
 	//
-	// > This parameter is returned only for change tracking instances of the new version.
+	// > This parameter is returned only for new-version change tracking instances.
 	//
 	// example:
 	//
 	// new
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-15T08:25:34Z
 	BeginTimestamp *string `json:"BeginTimestamp,omitempty" xml:"BeginTimestamp,omitempty"`
-	// The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+	// The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1616405159
 	Checkpoint *string `json:"Checkpoint,omitempty" xml:"Checkpoint,omitempty"`
-	// The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -7075,7 +7117,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// 114.***.***.**:dts********
 	ConsumptionClient *string `json:"ConsumptionClient,omitempty" xml:"ConsumptionClient,omitempty"`
-	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -7085,9 +7127,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// > This parameter is returned only after an ETL task is configured.
 	DataEtlStatus *DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus `json:"DataEtlStatus,omitempty" xml:"DataEtlStatus,omitempty" type:"Struct"`
-	// The full data migration or initial full data synchronization status.
+	// The status of full data migration or initial full data synchronization.
 	DataInitializationStatus *DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus `json:"DataInitializationStatus,omitempty" xml:"DataInitializationStatus,omitempty" type:"Struct"`
-	// The incremental data migration or incremental data synchronization status.
+	// The status of incremental data migration or incremental data synchronization.
 	DataSynchronizationStatus *DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus `json:"DataSynchronizationStatus,omitempty" xml:"DataSynchronizationStatus,omitempty" type:"Struct"`
 	// The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.
 	//
@@ -7095,24 +7137,39 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// 2
 	DatabaseCount *int32 `json:"DatabaseCount,omitempty" xml:"DatabaseCount,omitempty"`
-	// The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+	// The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
 	//
 	// example:
 	//
-	// {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
-	DbObject                 *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
-	DbObjectOssUrl           *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
+	DbObject *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
+	// The short-term signed download URL of the database object configuration file in a private OSS bucket.
+	//
+	// example:
+	//
+	// https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+	DbObjectOssUrl *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+	//
+	// example:
+	//
+	// 2026-01-01T01:00:00Z
 	DbObjectOssUrlExpireTime *string `json:"DbObjectOssUrlExpireTime,omitempty" xml:"DbObjectOssUrlExpireTime,omitempty"`
-	DbObjectSize             *int64  `json:"DbObjectSize,omitempty" xml:"DbObjectSize,omitempty"`
+	// The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+	//
+	// example:
+	//
+	// 190
+	DbObjectSize *int64 `json:"DbObjectSize,omitempty" xml:"DbObjectSize,omitempty"`
 	// The latency of incremental data migration or synchronization. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	Delay *int64 `json:"Delay,omitempty" xml:"Delay,omitempty"`
-	// The network type of the downstream consumer client. Valid values:
+	// The network type of the consumer client. Valid values:
 	//
-	// - **CLASSIC**: classic network.
+	// - **CLASSIC**: Classic network.
 	//
 	// - **VPC**: VPC.
 	//
@@ -7136,35 +7193,35 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	DtsJobClass *string `json:"DtsJobClass,omitempty" xml:"DtsJobClass,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: forward synchronization.
+	// - **Forward**: Forward.
 	//
-	// - **Reverse**: reverse synchronization.
+	// - **Reverse**: Reverse.
 	//
-	// > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+	// > This parameter is returned only when the topology of the data synchronization instance is two-way.
 	//
 	// example:
 	//
 	// Forward
 	DtsJobDirection *string `json:"DtsJobDirection,omitempty" xml:"DtsJobDirection,omitempty"`
-	// The ID of the DTS task.
+	// The DTS task ID.
 	//
 	// example:
 	//
 	// m06j1g92124****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The name of the DTS instance.
+	// The DTS instance name.
 	//
 	// example:
 	//
 	// dtstest****
 	DtsJobName *string `json:"DtsJobName,omitempty" xml:"DtsJobName,omitempty"`
-	// The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-26T14:03:21Z
 	EndTimestamp *string `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -7176,9 +7233,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// example:
 	//
-	// { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+	// { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
 	EtlCalculator *string `json:"EtlCalculator,omitempty" xml:"EtlCalculator,omitempty"`
-	// The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// > This parameter is returned only when the **PayType*	- parameter is set to **PrePaid**.
 	//
@@ -7186,7 +7243,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// 2023-06-16T08:01:19Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -7200,9 +7257,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// Indicates whether the task is a subtask. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -7210,11 +7267,11 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	IsDemoJob *bool `json:"IsDemoJob,omitempty" xml:"IsDemoJob,omitempty"`
 	// The task type of the DTS instance. Valid values:
 	//
-	// - **online**: Migration.
+	// - **online**: migration.
 	//
-	// - **SYNC**: Synchronization.
+	// - **SYNC**: synchronization.
 	//
-	// - **SUBSCRIBE**: Change tracking.
+	// - **SUBSCRIBE**: change tracking.
 	//
 	// example:
 	//
@@ -7222,7 +7279,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
 	// The maximum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -7232,7 +7289,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	MigrationMode *DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode `json:"MigrationMode,omitempty" xml:"MigrationMode,omitempty" type:"Struct"`
 	// The minimum number of DUs.
 	//
-	// > This parameter is supported only for serverless instances.
+	// > Supported only for serverless instances.
 	//
 	// example:
 	//
@@ -7260,61 +7317,61 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// PrePaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The performance information of the migration or synchronization task.
+	// The performance metrics of the data migration or synchronization task.
 	Performance *DescribeDtsJobDetailResponseBodySubSyncJobPerformance `json:"Performance,omitempty" xml:"Performance,omitempty" type:"Struct"`
 	// The precheck status.
 	PrecheckStatus *DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus `json:"PrecheckStatus,omitempty" xml:"PrecheckStatus,omitempty" type:"Struct"`
-	// The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet special requirements, such as whether to automatically start the precheck. For more information, see [MigrationReserved metric description](https://help.aliyun.com/document_detail/176470.html).
+	// The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
 	//
 	// example:
 	//
-	// {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+	// {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
 	Reserved *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The retry state when DTS is retrying due to a task exception.
+	// The retry state of DTS due to a task exception.
 	RetryState *DescribeDtsJobDetailResponseBodySubSyncJobRetryState `json:"RetryState,omitempty" xml:"RetryState,omitempty" type:"Struct"`
 	// The execution details of the reverse synchronization task.
 	//
-	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
 	ReverseJob *DescribeDtsJobDetailResponseBodySubSyncJobReverseJob `json:"ReverseJob,omitempty" xml:"ReverseJob,omitempty" type:"Struct"`
 	// The connection information of the source instance.
 	SourceEndpoint *DescribeDtsJobDetailResponseBodySubSyncJobSourceEndpoint `json:"SourceEndpoint,omitempty" xml:"SourceEndpoint,omitempty" type:"Struct"`
-	// The status of the data migration or synchronization task. Valid values:
+	// The status of the migration or synchronization task. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **NotConfigured**: The task is not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **Prechecking**: The task is being prechecked.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: The precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: The precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **Initializing**: Initial synchronization is in progress.
+	// - **Initializing**: Initial synchronization in progress.
 	//
 	// - **InitializeFailed**: Initial synchronization failed.
 	//
-	// - **synchronizing**: Synchronization is in progress.
+	// - **synchronizing**: Synchronizing.
 	//
-	// - **Migrating**: Migration is in progress.
+	// - **Migrating**: Migrating.
 	//
 	// - **Failed**: Synchronization failed.
 	//
 	// - **MigrationFailed**: Migration failed.
 	//
-	// - **Suspending**: The task is being suspended.
+	// - **Suspending**: Suspending.
 	//
-	// - **Modifying**: The synchronization objects are being modified.
+	// - **Modifying**: Modifying synchronization objects.
 	//
-	// - **Retrying**: The task is being retried.
+	// - **Retrying**: Retrying.
 	//
-	// - **Upgrade**: The task is being upgraded.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Downgrade**: The task is being downgraded.
+	// - **Downgrade**: Downgrading.
 	//
-	// - **Locked**: The task is locked.
+	// - **Locked**: Locked.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: Completed.
 	//
 	// example:
 	//
@@ -7324,7 +7381,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	StructureInitializationStatus *DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus `json:"StructureInitializationStatus,omitempty" xml:"StructureInitializationStatus,omitempty" type:"Struct"`
 	// The information about the synchronization subtask.
 	SubSyncJob []interface{} `json:"SubSyncJob,omitempty" xml:"SubSyncJob,omitempty" type:"Repeated"`
-	// The topic for change tracking.
+	// The change tracking topic.
 	//
 	// > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
 	//
@@ -7332,7 +7389,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// cn_hangzhou_rm_bp1162kryivb8****_dtstest_version2
 	SubscribeTopic *string `json:"SubscribeTopic,omitempty" xml:"SubscribeTopic,omitempty"`
-	// The type of the tracked data.
+	// The type of the change tracking data.
 	SubscriptionDataType *DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType `json:"SubscriptionDataType,omitempty" xml:"SubscriptionDataType,omitempty" type:"Struct"`
 	// The endpoint of the change tracking task.
 	SubscriptionHost *DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionHost `json:"SubscriptionHost,omitempty" xml:"SubscriptionHost,omitempty" type:"Struct"`
@@ -7344,7 +7401,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJob struct {
 	//
 	// > - Default value: **Forward**.
 	//
-	// - This parameter takes effect only when you set it to **Reverse*	- and the synchronization topology of the data synchronization instance is two-way synchronization.
+	// - The value **Reverse*	- takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
 	//
 	// example:
 	//
@@ -7897,13 +7954,13 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJob) Validate() error {
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -7913,7 +7970,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobDataEtlStatus struct {
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -8007,7 +8064,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus struct {
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -8017,7 +8074,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus struct {
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -8029,7 +8086,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus struct {
 	//
 	// 16
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The full data migration or initial full data synchronization status. Valid values:
+	// The status of full data migration or initial full data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -8103,13 +8160,13 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobDataInitializationStatus) Val
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -8119,19 +8176,19 @@ type DescribeDtsJobDetailResponseBodySubSyncJobDataSynchronizationStatus struct 
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The incremental data migration or incremental data synchronization progress.
+	// The progress of incremental data migration or incremental data synchronization.
 	//
 	// example:
 	//
 	// 95
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+	// The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
 	//
 	// example:
 	//
 	// 0.00RPS/(0.000MB/s)
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The incremental data migration or incremental data synchronization status. Valid values:
+	// The status of incremental data migration or incremental data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -8267,21 +8324,21 @@ type DescribeDtsJobDetailResponseBodySubSyncJobDestinationEndpoint struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -8416,41 +8473,41 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobDestinationEndpoint) Validate
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobMigrationMode struct {
-	// Indicates whether data transformation is performed. Valid values:
+	// Specifies whether to perform data transformation. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	DataExtractTransformLoad *bool `json:"DataExtractTransformLoad,omitempty" xml:"DataExtractTransformLoad,omitempty"`
-	// Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+	// Specifies whether to perform full data migration or initial full data synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
-	// Indicates whether incremental data migration or synchronization is performed. Valid values:
+	// Specifies whether to perform incremental data migration or synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataSynchronization *bool `json:"DataSynchronization,omitempty" xml:"DataSynchronization,omitempty"`
-	// Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+	// Specifies whether to perform schema migration or initial schema synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -8554,7 +8611,7 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobPerformance) Validate() error
 type DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus struct {
 	// The execution status of each precheck item.
 	Detail []*DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatusDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -8568,13 +8625,13 @@ type DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatus struct {
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
 	// The precheck status. Valid values:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: The precheck is not started.
 	//
-	// - **Prechecking**: prechecking.
+	// - **Prechecking**: The precheck is in progress.
 	//
-	// - **PrecheckFailed**: precheck failed.
+	// - **PrecheckFailed**: The precheck failed.
 	//
-	// - **Finished**: finished.
+	// - **Finished**: The precheck is completed.
 	//
 	// example:
 	//
@@ -8654,9 +8711,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatusDetail struct {
 	CheckItemDescription *string `json:"CheckItemDescription,omitempty" xml:"CheckItemDescription,omitempty"`
 	// The check result. Valid values:
 	//
-	// - **Success**: The check passed.
+	// - **Success**: The item passed the check.
 	//
-	// - **Failed**: The check failed.
+	// - **Failed**: The item failed the check.
 	//
 	// example:
 	//
@@ -8668,9 +8725,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobPrecheckStatusDetail struct {
 	//
 	// example:
 	//
-	// Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+	// Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
 	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
-	// The troubleshooting method for a failed precheck.
+	// The solution provided when the precheck fails.
 	//
 	// > This parameter is returned only when the **CheckResult*	- parameter is set to **Failed**.
 	//
@@ -8756,7 +8813,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobRetryState struct {
 	//
 	// 7200
 	MaxRetryTime *int32 `json:"MaxRetryTime,omitempty" xml:"MaxRetryTime,omitempty"`
-	// The progress of the instance.
+	// The instance progress.
 	//
 	// example:
 	//
@@ -8774,7 +8831,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobRetryState struct {
 	//
 	// - **destDB**: The destination database.
 	//
-	// - **inner_module**: The internal module of DTS.
+	// - **inner_module**: The internal DTS module.
 	//
 	// example:
 	//
@@ -8788,9 +8845,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobRetryState struct {
 	RetryTime *int32 `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
 	// Indicates whether the task is being retried. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: The task is being retried.
 	//
-	// - **false**: No.
+	// - **false**: The task is not being retried.
 	//
 	// example:
 	//
@@ -8883,27 +8940,27 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobRetryState) Validate() error 
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
-	// Indicates whether the change tracking task is of the new version. Valid value: new (new version).
+	// Indicates whether the change tracking task uses the new version. A value of new indicates the new version.
 	//
-	// > This parameter is returned only for change tracking instances of the new version.
+	// > This parameter is returned only for new-version change tracking instances.
 	//
 	// example:
 	//
 	// new
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The start of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The start time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-15T08:25:34Z
 	BeginTimestamp *string `json:"BeginTimestamp,omitempty" xml:"BeginTimestamp,omitempty"`
-	// The start offset of incremental data migration or the synchronization offset. The value is a UNIX timestamp in seconds.
+	// The start offset or synchronization offset for incremental data migration. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
 	// 1616405159
 	Checkpoint *string `json:"Checkpoint,omitempty" xml:"Checkpoint,omitempty"`
-	// The consumption checkpoint of the downstream consumer for the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The downstream consumption checkpoint of the change tracking task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -8915,7 +8972,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// 114.***.***.**:dts********
 	ConsumptionClient *string `json:"ConsumptionClient,omitempty" xml:"ConsumptionClient,omitempty"`
-	// The time when the task was created. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The creation time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -8925,9 +8982,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// > This parameter is returned only after an ETL task is configured.
 	DataEtlStatus *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus `json:"DataEtlStatus,omitempty" xml:"DataEtlStatus,omitempty" type:"Struct"`
-	// The full data migration or initial full data synchronization status.
+	// The status of full data migration or initial full data synchronization.
 	DataInitializationStatus *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationStatus `json:"DataInitializationStatus,omitempty" xml:"DataInitializationStatus,omitempty" type:"Struct"`
-	// The incremental data migration or incremental data synchronization status.
+	// The status of incremental data migration or incremental data synchronization.
 	DataSynchronizationStatus *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronizationStatus `json:"DataSynchronizationStatus,omitempty" xml:"DataSynchronizationStatus,omitempty" type:"Struct"`
 	// The number of ApsaraDB RDS for MySQL instances attached to the source instance if the source instance is a PolarDB-X 1.0 instance.
 	//
@@ -8935,24 +8992,39 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// 2
 	DatabaseCount *int32 `json:"DatabaseCount,omitempty" xml:"DatabaseCount,omitempty"`
-	// The objects for data migration, synchronization, or change tracking. For more information about the definition, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+	// The migration, synchronization, or change tracking objects. For more information, see [Objects for migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
 	//
 	// example:
 	//
-	// {\\"dtstestdata\\":{\\"all\\":true,\\"name\\":\\"dtstestdata\\",\\"state\\":\\"normal\\"}}
-	DbObject                 *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
-	DbObjectOssUrl           *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// {\"dtstestdata\":{\"all\":true,\"name\":\"dtstestdata\",\"state\":\"normal\"}}
+	DbObject *string `json:"DbObject,omitempty" xml:"DbObject,omitempty"`
+	// The short-term signed download URL of the database object configuration file in a private OSS bucket.
+	//
+	// example:
+	//
+	// https://dts-example.oss-cn-hangzhou.aliyuncs.com/dblist/response/example-owner/dts-example/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.json?OSSAccessKeyId=LTAIExampLeA****00000001&Expires=1767229200&Signature=AAECAwQFBgcI****DA0ODxAREhM%3D&response-content-disposition=attachment%3B%20filename%3D%22dblist-dts-example.json%22
+	DbObjectOssUrl *string `json:"DbObjectOssUrl,omitempty" xml:"DbObjectOssUrl,omitempty"`
+	// The expiration time of the signed download URL for the database object configuration file in OSS. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
+	//
+	// example:
+	//
+	// 2026-01-01T01:00:00Z
 	DbObjectOssUrlExpireTime *string `json:"DbObjectOssUrlExpireTime,omitempty" xml:"DbObjectOssUrlExpireTime,omitempty"`
-	DbObjectSize             *int64  `json:"DbObjectSize,omitempty" xml:"DbObjectSize,omitempty"`
+	// The size of the database object configuration (DbObject) encoded in UTF-8. Unit: bytes.
+	//
+	// example:
+	//
+	// 190
+	DbObjectSize *int64 `json:"DbObjectSize,omitempty" xml:"DbObjectSize,omitempty"`
 	// The latency of incremental data migration or synchronization. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 0
 	Delay *int64 `json:"Delay,omitempty" xml:"Delay,omitempty"`
-	// The network type of the downstream consumer client. Valid values:
+	// The network type of the consumer client. Valid values:
 	//
-	// - **CLASSIC**: classic network.
+	// - **CLASSIC**: Classic network.
 	//
 	// - **VPC**: VPC.
 	//
@@ -8976,35 +9048,35 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	DtsJobClass *string `json:"DtsJobClass,omitempty" xml:"DtsJobClass,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: forward synchronization.
+	// - **Forward**: Forward.
 	//
-	// - **Reverse**: reverse synchronization.
+	// - **Reverse**: Reverse.
 	//
-	// > This parameter is returned only when the synchronization topology of the data synchronization instance is two-way.
+	// > This parameter is returned only when the topology of the data synchronization instance is two-way.
 	//
 	// example:
 	//
 	// Forward
 	DtsJobDirection *string `json:"DtsJobDirection,omitempty" xml:"DtsJobDirection,omitempty"`
-	// The ID of the DTS task.
+	// The DTS task ID.
 	//
 	// example:
 	//
 	// m06j1g92124****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The name of the DTS instance.
+	// The DTS instance name.
 	//
 	// example:
 	//
 	// dtstest****
 	DtsJobName *string `json:"DtsJobName,omitempty" xml:"DtsJobName,omitempty"`
-	// The end of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the timestamp range for the data stored in the change tracking instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-26T14:03:21Z
 	EndTimestamp *string `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -9016,9 +9088,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// example:
 	//
-	// { "cells ": [{\\"shape\\":\\"edge\\",\\"attrs\\":{\\"line\\":{\\"stroke\\":\\"#b1b1b1\\",\\"strokeWidth\\":1,\\"targetMarker\\":{\\"name\\":\\"block\\",\\"args\\":{\\"size\\":\\"8\\"}},\\"strokeDasharray\\":\\"\\"}},\\"id\\":\\"cd1ec473-f9b9-4e9b-a742-ac23f442****\\",\\"source\\":{\\"cell\\":\\"8b261182-bfab-4803-ad8e-6bb08e3e****\\",\\"port\\":\\"out1\\"},\\"target\\":{\\"cell\\":\\"b36770df-f48c-4d6b-9644-54c5e924****\\",\\"port\\":\\"in1\\"},\\"zIndex\\":7 }] }
+	// { "cells ": [{\"shape\":\"edge\",\"attrs\":{\"line\":{\"stroke\":\"#b1b1b1\",\"strokeWidth\":1,\"targetMarker\":{\"name\":\"block\",\"args\":{\"size\":\"8\"}},\"strokeDasharray\":\"\"}},\"id\":\"cd1ec473-f9b9-4e9b-a742-ac23f442****\",\"source\":{\"cell\":\"8b261182-bfab-4803-ad8e-6bb08e3e****\",\"port\":\"out1\"},\"target\":{\"cell\":\"b36770df-f48c-4d6b-9644-54c5e924****\",\"port\":\"in1\"},\"zIndex\":7 }] }
 	EtlCalculator *string `json:"EtlCalculator,omitempty" xml:"EtlCalculator,omitempty"`
-	// The time when the instance expires. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The expiration time of the instance. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// > This parameter is returned only when the **PayType*	- parameter is set to **PrePaid**.
 	//
@@ -9026,7 +9098,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// 2023-06-16T08:01:19Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The time when the task ended. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
+	// The end time of the task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -9040,9 +9112,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// Indicates whether the task is a subtask. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -9050,11 +9122,11 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	IsDemoJob *bool `json:"IsDemoJob,omitempty" xml:"IsDemoJob,omitempty"`
 	// The task type of the DTS instance. Valid values:
 	//
-	// - **online**: Migration.
+	// - **online**: migration.
 	//
-	// - **SYNC**: Synchronization.
+	// - **SYNC**: synchronization.
 	//
-	// - **SUBSCRIBE**: Change tracking.
+	// - **SUBSCRIBE**: change tracking.
 	//
 	// example:
 	//
@@ -9084,21 +9156,21 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// PrePaid
 	PayType *string `json:"PayType,omitempty" xml:"PayType,omitempty"`
-	// The performance information of the migration or synchronization task.
+	// The performance metrics of the data migration or synchronization task.
 	Performance *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPerformance `json:"Performance,omitempty" xml:"Performance,omitempty" type:"Struct"`
 	// The precheck status.
 	PrecheckStatus *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus `json:"PrecheckStatus,omitempty" xml:"PrecheckStatus,omitempty" type:"Struct"`
-	// The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
+	// The reserved parameter for DTS. The value is a JSON string. You can specify this parameter to meet specific requirements, such as specifying whether to automatically start a precheck. For more information, see [MigrationReserved parameter description](https://help.aliyun.com/document_detail/176470.html).
 	//
 	// example:
 	//
-	// {\\"srcHostPorts\\":\\"\\",\\"whitelist.dms.online.ddl.enable\\":false,\\"filterDDL\\":false,\\"sqlparser.dms.original.ddl\\":true,\\"srcOracleType\\":\\"sid\\",\\"maxRetryTime\\":43200,\\"destSSL\\":\\"0\\",\\"destOracleType\\":\\"sid\\",\\"srcSSL\\":\\"0\\",\\"dbListCaseChangeMode\\":\\"default\\",\\"SourceEngineVersion\\":\\"8.0.18\\",\\"srcNetType\\":\\"VPC\\",\\"destNetType\\":\\"VPC\\",\\"srcVpcNetMappingInst\\":\\"172.16.1**.**:10803\\",\\"destVpcNetMappingInst\\":\\"172.16.1**.**:11077\\",\\"useJobTask\\":\\"1\\"}
+	// {\"srcHostPorts\":\"\",\"whitelist.dms.online.ddl.enable\":false,\"filterDDL\":false,\"sqlparser.dms.original.ddl\":true,\"srcOracleType\":\"sid\",\"maxRetryTime\":43200,\"destSSL\":\"0\",\"destOracleType\":\"sid\",\"srcSSL\":\"0\",\"dbListCaseChangeMode\":\"default\",\"SourceEngineVersion\":\"8.0.18\",\"srcNetType\":\"VPC\",\"destNetType\":\"VPC\",\"srcVpcNetMappingInst\":\"172.16.1**.**:10803\",\"destVpcNetMappingInst\":\"172.16.1**.**:11077\",\"useJobTask\":\"1\"}
 	Reserved *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The retry state when DTS is retrying due to a task exception.
+	// The retry state of DTS due to a task exception.
 	RetryState *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState `json:"RetryState,omitempty" xml:"RetryState,omitempty" type:"Struct"`
 	// The execution details of the reverse synchronization task.
 	//
-	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way synchronization.
+	// > This parameter is returned only when the task is a data synchronization task and the synchronization topology is two-way.
 	//
 	// example:
 	//
@@ -9106,43 +9178,43 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	ReverseJob interface{} `json:"ReverseJob,omitempty" xml:"ReverseJob,omitempty"`
 	// The connection information of the source instance.
 	SourceEndpoint *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSourceEndpoint `json:"SourceEndpoint,omitempty" xml:"SourceEndpoint,omitempty" type:"Struct"`
-	// The status of the data migration or synchronization task. Valid values:
+	// The status of the migration or synchronization task. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **NotConfigured**: The task is not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **Prechecking**: The task is being prechecked.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: The precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: The precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **Initializing**: Initial synchronization is in progress.
+	// - **Initializing**: Initial synchronization in progress.
 	//
 	// - **InitializeFailed**: Initial synchronization failed.
 	//
-	// - **synchronizing**: Synchronization is in progress.
+	// - **synchronizing**: Synchronizing.
 	//
-	// - **Migrating**: Migration is in progress.
+	// - **Migrating**: Migrating.
 	//
 	// - **Failed**: Synchronization failed.
 	//
 	// - **MigrationFailed**: Migration failed.
 	//
-	// - **Suspending**: The task is being suspended.
+	// - **Suspending**: Suspending.
 	//
-	// - **Modifying**: The synchronization objects are being modified.
+	// - **Modifying**: Modifying synchronization objects.
 	//
-	// - **Retrying**: The task is being retried.
+	// - **Retrying**: Retrying.
 	//
-	// - **Upgrade**: The task is being upgraded.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Downgrade**: The task is being downgraded.
+	// - **Downgrade**: Downgrading.
 	//
-	// - **Locked**: The task is locked.
+	// - **Locked**: Locked.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: Completed.
 	//
 	// example:
 	//
@@ -9150,7 +9222,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The initial schema synchronization status.
 	StructureInitializationStatus *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitializationStatus `json:"StructureInitializationStatus,omitempty" xml:"StructureInitializationStatus,omitempty" type:"Struct"`
-	// The topic for change tracking.
+	// The change tracking topic.
 	//
 	// > This parameter is returned only when the change tracking instance is of the new version and a consumer group is created by calling the [CreateConsumerGroup](https://help.aliyun.com/document_detail/122863.html) operation.
 	//
@@ -9158,7 +9230,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// cn_hangzhou_rm_bp1162kryivb8****_dtstest_version2
 	SubscribeTopic *string `json:"SubscribeTopic,omitempty" xml:"SubscribeTopic,omitempty"`
-	// The type of the tracked data.
+	// The type of the change tracking data.
 	SubscriptionDataType *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDataType `json:"SubscriptionDataType,omitempty" xml:"SubscriptionDataType,omitempty" type:"Struct"`
 	// The endpoint of the change tracking task.
 	SubscriptionHost *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionHost `json:"SubscriptionHost,omitempty" xml:"SubscriptionHost,omitempty" type:"Struct"`
@@ -9170,7 +9242,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJob struct {
 	//
 	// > - Default value: **Forward**.
 	//
-	// - This parameter takes effect only when you set it to **Reverse*	- and the synchronization topology of the data synchronization instance is two-way synchronization.
+	// - The value **Reverse*	- takes effect only when the synchronization topology of the data synchronization instance is two-way synchronization.
 	//
 	// example:
 	//
@@ -9691,23 +9763,23 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJob) Validate() error 
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataEtlStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Indicates whether the instance specifications need to be upgraded. Valid values:
+	// Indicates whether an instance type upgrade is required. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: Required.
 	//
-	// - **false**: No.
+	// - **false**: Not required.
 	//
 	// example:
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -9801,7 +9873,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationStatu
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -9811,7 +9883,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationStatu
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The full data migration or initial full data synchronization progress, in percentage.
+	// The progress of full data migration or initial full data synchronization, in percentage.
 	//
 	// example:
 	//
@@ -9823,7 +9895,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationStatu
 	//
 	// 16
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The full data migration or initial full data synchronization status. Valid values:
+	// The status of full data migration or initial full data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -9897,13 +9969,13 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataInitializationS
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronizationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -9913,19 +9985,19 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronizationStat
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The incremental data migration or incremental data synchronization progress.
+	// The progress of incremental data migration or incremental data synchronization.
 	//
 	// example:
 	//
 	// 95
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of rows and the volume of data that are incrementally migrated or synchronized to the destination table per second.
+	// The number of rows and the volume of data that are incrementally synchronized or migrated to the destination table per second.
 	//
 	// example:
 	//
 	// 0.00RPS/(0.000MB/s)
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The incremental data migration or incremental data synchronization status. Valid values:
+	// The status of incremental data migration or incremental data synchronization. Valid values:
 	//
 	// - **NotStarted**: The task is not started.
 	//
@@ -10005,7 +10077,7 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDataSynchronization
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndpoint struct {
-	// The Alibaba Cloud account ID to which the destination instance belongs.
+	// The Alibaba Cloud account ID of the destination instance.
 	//
 	// example:
 	//
@@ -10023,7 +10095,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndpoint str
 	//
 	// MySQL
 	EngineName *string `json:"EngineName,omitempty" xml:"EngineName,omitempty"`
-	// The instance ID of the destination instance.
+	// The destination instance ID.
 	//
 	// example:
 	//
@@ -10061,21 +10133,21 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndpoint str
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the destination instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the destination instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -10210,41 +10282,41 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobDestinationEndpoint
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobMigrationMode struct {
-	// Indicates whether data transformation is performed. Valid values:
+	// Specifies whether to perform data transformation. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// false
 	DataExtractTransformLoad *bool `json:"DataExtractTransformLoad,omitempty" xml:"DataExtractTransformLoad,omitempty"`
-	// Indicates whether full data migration or initial full data synchronization is performed. Valid values:
+	// Specifies whether to perform full data migration or initial full data synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
-	// Indicates whether incremental data migration or synchronization is performed. Valid values:
+	// Specifies whether to perform incremental data migration or synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataSynchronization *bool `json:"DataSynchronization,omitempty" xml:"DataSynchronization,omitempty"`
-	// Indicates whether schema migration or initial schema synchronization is performed. Valid values:
+	// Specifies whether to perform schema migration or initial schema synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -10348,7 +10420,7 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPerformance) Valida
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus struct {
 	// The execution status of each precheck item.
 	Detail []*DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatusDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
@@ -10362,13 +10434,13 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatus struct {
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
 	// The precheck status. Valid values:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: The precheck is not started.
 	//
-	// - **Prechecking**: prechecking.
+	// - **Prechecking**: The precheck is in progress.
 	//
-	// - **PrecheckFailed**: precheck failed.
+	// - **PrecheckFailed**: The precheck failed.
 	//
-	// - **Finished**: finished.
+	// - **Finished**: The precheck is completed.
 	//
 	// example:
 	//
@@ -10448,9 +10520,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatusDetail st
 	CheckItemDescription *string `json:"CheckItemDescription,omitempty" xml:"CheckItemDescription,omitempty"`
 	// The check result. Valid values:
 	//
-	// - **Success**: The check passed.
+	// - **Success**: The item passed the check.
 	//
-	// - **Failed**: The check failed.
+	// - **Failed**: The item failed the check.
 	//
 	// example:
 	//
@@ -10462,9 +10534,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobPrecheckStatusDetail st
 	//
 	// example:
 	//
-	// Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password: YES)
+	// Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password: YES)
 	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
-	// The troubleshooting method for a failed precheck.
+	// The solution provided when the precheck fails.
 	//
 	// > This parameter is returned only when the **CheckResult*	- parameter is set to **Failed**.
 	//
@@ -10550,7 +10622,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState struct {
 	//
 	// 7200
 	MaxRetryTime *int32 `json:"MaxRetryTime,omitempty" xml:"MaxRetryTime,omitempty"`
-	// The progress of the instance.
+	// The instance progress.
 	//
 	// example:
 	//
@@ -10568,7 +10640,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState struct {
 	//
 	// - **destDB**: The destination database.
 	//
-	// - **inner_module**: The internal module of DTS.
+	// - **inner_module**: The internal DTS module.
 	//
 	// example:
 	//
@@ -10582,9 +10654,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobRetryState struct {
 	RetryTime *int32 `json:"RetryTime,omitempty" xml:"RetryTime,omitempty"`
 	// Indicates whether the task is being retried. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: The task is being retried.
 	//
-	// - **false**: No.
+	// - **false**: The task is not being retried.
 	//
 	// example:
 	//
@@ -10733,21 +10805,21 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSourceEndpoint struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -10882,13 +10954,13 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSourceEndpoint) Val
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitializationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -10898,13 +10970,13 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitialization
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The initial schema synchronization progress, in percentage.
+	// The progress of the initial schema synchronization, in percentage.
 	//
 	// example:
 	//
 	// 100
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of tables for which initial schema synchronization is completed.
+	// The number of tables for which the initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -10912,13 +10984,13 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitialization
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
 	// The initial schema synchronization status. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: The initial schema synchronization is not started.
 	//
-	// - **Migrating**: The task is in progress.
+	// - **Migrating**: The initial schema synchronization is in progress.
 	//
-	// - **Failed**: The task failed.
+	// - **Failed**: The initial schema synchronization failed.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: The initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -10984,21 +11056,21 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobStructureInitializa
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDataType struct {
-	// Indicates whether the tracked data includes DDL statements. Valid values:
+	// Specifies whether the change tracking data includes DDL statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Ddl *bool `json:"Ddl,omitempty" xml:"Ddl,omitempty"`
-	// Indicates whether the tracked data includes DML statements. Valid values:
+	// Specifies whether the change tracking data includes DML statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -11037,19 +11109,19 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionDataTyp
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobSubscriptionHost struct {
-	// The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****-internal.aliyuncs.com:18002
 	PrivateHost *string `json:"PrivateHost,omitempty" xml:"PrivateHost,omitempty"`
-	// The public network connection information of the change tracking task, in the format of `Address:Port`.
+	// The public network connection information of the change tracking task, in the format of `Address:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****.aliyuncs.com:18001
 	PublicHost *string `json:"PublicHost,omitempty" xml:"PublicHost,omitempty"`
-	// The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
@@ -11133,7 +11205,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobTagList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The instance ID for data migration, synchronization, and change tracking.
+	// The instance ID of the data migration, data synchronization, or subscribe.
 	//
 	// example:
 	//
@@ -11147,9 +11219,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobReverseJobTagList struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The visibility of the tag. Valid values:
 	//
-	// - **0**: public.
+	// - **0**: public
 	//
-	// - **1**: private.
+	// - **1**: private
 	//
 	// example:
 	//
@@ -11375,21 +11447,21 @@ type DescribeDtsJobDetailResponseBodySubSyncJobSourceEndpoint struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the RAM role configured for the Alibaba Cloud account to which the source instance belongs.
+	// The name of the role configured for the Alibaba Cloud account to which the source instance belongs.
 	//
 	// example:
 	//
 	// ram-for-dts
 	RoleName *string `json:"RoleName,omitempty" xml:"RoleName,omitempty"`
-	// Specifies whether to use an SSL-encrypted connection. Valid values:
+	// Specifies whether to use an SSL secure connection. Valid values:
 	//
-	// - **DISABLE**: SSL encryption is disabled.
+	// - **DISABLE**: Does not use an SSL secure connection.
 	//
-	// - **ENABLE_WITH_CERTIFICATE**: SSL encryption is enabled, and a CA certificate is uploaded.
+	// - **ENABLE_WITH_CERTIFICATE**: Uses an SSL secure connection and uploads a CA certificate.
 	//
-	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: SSL encryption is enabled for AWS MongoDB Atlas.
+	// - **ENABLE_ONLY_4_MONGODB_ALTAS**: Uses an SSL secure connection for AWS MongoDB Atlas.
 	//
-	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: SCRAM-SHA-256 is used to connect to Kafka.
+	// - **ENABLE_ONLY_4_KAFKA_SCRAM_SHA_256**: Uses SCRAM-SHA-256 to connect to Kafka.
 	//
 	// example:
 	//
@@ -11524,13 +11596,13 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobSourceEndpoint) Validate() er
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus struct {
-	// The error message returned if the task failed.
+	// The error message returned when the task fails.
 	//
 	// example:
 	//
 	// DTS-070211: Connect Source DB failed. cause by ****
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// Specifies whether to display the upgrade prompt. Valid values:
+	// Specifies whether to prompt for a specification upgrade. Valid values:
 	//
 	// - **true**: Yes.
 	//
@@ -11540,13 +11612,13 @@ type DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus str
 	//
 	// true
 	NeedUpgrade *bool `json:"NeedUpgrade,omitempty" xml:"NeedUpgrade,omitempty"`
-	// The initial schema synchronization progress, in percentage.
+	// The progress of the initial schema synchronization, in percentage.
 	//
 	// example:
 	//
 	// 100
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of tables for which initial schema synchronization is completed.
+	// The number of tables for which the initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -11554,13 +11626,13 @@ type DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus str
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
 	// The initial schema synchronization status. Valid values:
 	//
-	// - **NotStarted**: The task is not started.
+	// - **NotStarted**: The initial schema synchronization is not started.
 	//
-	// - **Migrating**: The task is in progress.
+	// - **Migrating**: The initial schema synchronization is in progress.
 	//
-	// - **Failed**: The task failed.
+	// - **Failed**: The initial schema synchronization failed.
 	//
-	// - **Finished**: The task is completed.
+	// - **Finished**: The initial schema synchronization is completed.
 	//
 	// example:
 	//
@@ -11626,21 +11698,21 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobStructureInitializationStatus
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType struct {
-	// Indicates whether the tracked data includes DDL statements. Valid values:
+	// Specifies whether the change tracking data includes DDL statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Ddl *bool `json:"Ddl,omitempty" xml:"Ddl,omitempty"`
-	// Indicates whether the tracked data includes DML statements. Valid values:
+	// Specifies whether the change tracking data includes DML statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -11679,19 +11751,19 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionDataType) Validat
 }
 
 type DescribeDtsJobDetailResponseBodySubSyncJobSubscriptionHost struct {
-	// The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****-internal.aliyuncs.com:18002
 	PrivateHost *string `json:"PrivateHost,omitempty" xml:"PrivateHost,omitempty"`
-	// The public network connection information of the change tracking task, in the format of `Address:Port`.
+	// The public network connection information of the change tracking task, in the format of `Address:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****.aliyuncs.com:18001
 	PublicHost *string `json:"PublicHost,omitempty" xml:"PublicHost,omitempty"`
-	// The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
@@ -11775,7 +11847,7 @@ type DescribeDtsJobDetailResponseBodySubSyncJobTagList struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The instance ID for data migration, synchronization, and change tracking.
+	// The instance ID of the data migration, data synchronization, or subscribe.
 	//
 	// example:
 	//
@@ -11789,9 +11861,9 @@ type DescribeDtsJobDetailResponseBodySubSyncJobTagList struct {
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The visibility of the tag. Valid values:
 	//
-	// - **0**: public.
+	// - **0**: public
 	//
-	// - **1**: private.
+	// - **1**: private
 	//
 	// example:
 	//
@@ -11961,21 +12033,21 @@ func (s *DescribeDtsJobDetailResponseBodySubSyncJobTagList) Validate() error {
 }
 
 type DescribeDtsJobDetailResponseBodySubscriptionDataType struct {
-	// Indicates whether the tracked data includes DDL statements. Valid values:
+	// Specifies whether the change tracking data includes DDL statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	Ddl *bool `json:"Ddl,omitempty" xml:"Ddl,omitempty"`
-	// Indicates whether the tracked data includes DML statements. Valid values:
+	// Specifies whether the change tracking data includes DML statements. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -12014,19 +12086,19 @@ func (s *DescribeDtsJobDetailResponseBodySubscriptionDataType) Validate() error 
 }
 
 type DescribeDtsJobDetailResponseBodySubscriptionHost struct {
-	// The private endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The private endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****-internal.aliyuncs.com:18002
 	PrivateHost *string `json:"PrivateHost,omitempty" xml:"PrivateHost,omitempty"`
-	// The public network connection information of the subscribe node. The value is in the `Address:Port number` format.
+	// The public network connection information of the subscribe node, in the format of `Address:Port number`.
 	//
 	// example:
 	//
 	// dts-cn-****.aliyuncs.com:18001
 	PublicHost *string `json:"PublicHost,omitempty" xml:"PublicHost,omitempty"`
-	// The VPC endpoint of the change tracking task. The value is in the `Endpoint:Port number` format.
+	// The VPC endpoint of the change tracking task, in the format of `Endpoint:Port number`.
 	//
 	// example:
 	//

@@ -34,11 +34,13 @@ type DescribeMigrationJobsRequest struct {
 	//
 	// 12323344****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The name of the data migration instance. Fuzzy match is supported.
+	// The name of the data migration instance.
+	//
+	// > Fuzzy match is supported.
 	//
 	// example:
 	//
-	// MySQL Migration
+	// MySQL migration
 	MigrationJobName *string `json:"MigrationJobName,omitempty" xml:"MigrationJobName,omitempty"`
 	OwnerId          *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The page number. Valid values: an integer greater than **0*	- and up to the maximum value of the Integer data type. Default value: **1**.
@@ -47,13 +49,13 @@ type DescribeMigrationJobsRequest struct {
 	//
 	// 1
 	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	// The number of data migration instance records to return on each page. Valid values: **10**, **20**, and **30**. Default value: **30**. Maximum value: **30**.
+	// The number of data migration instances to return on each page. Valid values: **30**, **50**, and **100**. Default value: **30**.
 	//
 	// example:
 	//
 	// 30
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID of the data migration instances. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The ID of the region where the data migration instances reside. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//
@@ -65,7 +67,7 @@ type DescribeMigrationJobsRequest struct {
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The tags of the data migration instances used as a filter. If this parameter is specified, only instances with the specified tags are returned.
+	// The tags of the data migration instances. This parameter is used as a filter. If this parameter is specified, only instances that have the specified tags are returned.
 	Tag []*DescribeMigrationJobsRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 }
 
@@ -165,9 +167,9 @@ func (s *DescribeMigrationJobsRequest) Validate() error {
 type DescribeMigrationJobsRequestTag struct {
 	// The tag key. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag key.
 	//
-	// > - N specifies the sequence number of the tag key. For example, Tag.1.Key specifies the key of the first tag, and Tag.2.Key specifies the key of the second tag. You can specify 1 to 20 tag keys at a time.
+	// > - N indicates the sequence number of the tag key. For example, Tag.1.Key indicates the key of the first tag, and Tag.2.Key indicates the key of the second tag. You can specify 1 to 20 tag keys at a time.
 	//
-	// - You cannot specify an empty string for this parameter.
+	// - You cannot specify an empty string as the value of this parameter.
 	//
 	// This parameter is required.
 	//
@@ -177,9 +179,9 @@ type DescribeMigrationJobsRequestTag struct {
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
 	// The tag value. You can call the [ListTagResources](https://help.aliyun.com/document_detail/191187.html) operation to query the tag value.
 	//
-	// > - N specifies the sequence number of the tag value. For example, Tag.1.Value specifies the value of the first tag, and Tag.2.Value specifies the value of the second tag. You can specify 1 to 20 tag values at a time.
+	// > - N indicates the sequence number of the tag value. For example, Tag.1.Value indicates the value of the first tag, and Tag.2.Value indicates the value of the second tag. You can specify 1 to 20 tag values at a time.
 	//
-	// - You can specify an empty string for this parameter.
+	// - You can specify an empty string as the value of this parameter.
 	//
 	// example:
 	//

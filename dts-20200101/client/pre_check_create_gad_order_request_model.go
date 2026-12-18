@@ -47,9 +47,28 @@ type PreCheckCreateGadOrderRequest struct {
 	// example:
 	//
 	// demo1
-	MasterDatabaseName         *string `json:"MasterDatabaseName,omitempty" xml:"MasterDatabaseName,omitempty"`
-	MasterEngineArchType       *string `json:"MasterEngineArchType,omitempty" xml:"MasterEngineArchType,omitempty"`
-	MasterShardAccountName     *string `json:"MasterShardAccountName,omitempty" xml:"MasterShardAccountName,omitempty"`
+	MasterDatabaseName *string `json:"MasterDatabaseName,omitempty" xml:"MasterDatabaseName,omitempty"`
+	// The architecture type of the primary database. Valid values:
+	//
+	// - 1: replica set
+	//
+	// - 2: sharded cluster
+	//
+	// example:
+	//
+	// 1
+	MasterEngineArchType *string `json:"MasterEngineArchType,omitempty" xml:"MasterEngineArchType,omitempty"`
+	// The shard account of the primary database.
+	//
+	// example:
+	//
+	// dts_shard_user
+	MasterShardAccountName *string `json:"MasterShardAccountName,omitempty" xml:"MasterShardAccountName,omitempty"`
+	// The password of the shard account for the primary database.
+	//
+	// example:
+	//
+	// DtsShard****2026
 	MasterShardAccountPassword *string `json:"MasterShardAccountPassword,omitempty" xml:"MasterShardAccountPassword,omitempty"`
 	OwnerId                    *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
@@ -58,7 +77,7 @@ type PreCheckCreateGadOrderRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type iCreateJobMonitorRuleResponseBody interface {
 }
 
 type CreateJobMonitorRuleResponseBody struct {
-	// The error code. This parameter is scheduled for deprecation.
+	// The error code. This parameter will be deprecated.
 	//
 	// example:
 	//
@@ -72,11 +72,11 @@ type CreateJobMonitorRuleResponseBody struct {
 	//
 	// 8C498360-7892-433C-847A-BA71A850****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
+	// Indicates whether the request was successful. Valid values:
 	//
-	// - **true**: The request is successful.
+	// - **true**: The request was successful.
 	//
-	// - **false**: The request fails.
+	// - **false**: The request failed.
 	//
 	// example:
 	//

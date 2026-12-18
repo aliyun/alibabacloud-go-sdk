@@ -38,7 +38,7 @@ type ConfigureSynchronizationJobResponseBody struct {
 	//
 	// 2690E467-7773-43BC-A009-370EE2E7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request was successful.
 	//
 	// example:
 	//

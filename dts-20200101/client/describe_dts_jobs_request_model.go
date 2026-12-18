@@ -66,17 +66,17 @@ type DescribeDtsJobsRequest struct {
 	//
 	// dtscluster_atyl3b5214uk***
 	DedicatedClusterId *string `json:"DedicatedClusterId,omitempty" xml:"DedicatedClusterId,omitempty"`
-	// The type of the source database instance.
+	// The type of the destination database instance.
 	//
 	// example:
 	//
 	// RDS
 	DestProductType *string `json:"DestProductType,omitempty" xml:"DestProductType,omitempty"`
-	// The environment label of the DTS instance. Valid values:
+	// The environment tag of the DTS instance. Valid values:
 	//
-	// - **normal**: normal
+	// - **normal**: Normal.
 	//
-	// - **online**: online
+	// - **online**: Online.
 	//
 	// example:
 	//
@@ -92,21 +92,23 @@ type DescribeDtsJobsRequest struct {
 	DtsInstanceId *string `json:"DtsInstanceId,omitempty" xml:"DtsInstanceId,omitempty"`
 	// The ID of the data migration, data synchronization, or change tracking task.
 	//
-	// > Separate multiple task IDs with commas (,). Make sure that the **JobType*	- parameter is set as expected.
+	// >  - Separate multiple task IDs with commas (,). Make sure that the **JobType*	- parameter is set as expected.
+	//
+	// - This parameter does not fully support exact filtering by DtsJobId. To query the details of a single task by DtsJobId, call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation.
 	//
 	// example:
 	//
 	// qa110wq5r93hb49
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The DTS task ID.
+	// The ID of the DTS task.
 	//
-	// > In most cases, you do not need to set this parameter.
+	// > Generally, you do not need to specify this parameter.
 	//
 	// example:
 	//
 	// pk13r731m****
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The ID of the source or destination database instance that corresponds to the **InstanceType*	- request parameter.
+	// The ID of the source or destination database instance corresponding to the **InstanceType*	- request parameter.
 	//
 	// example:
 	//
@@ -120,48 +122,48 @@ type DescribeDtsJobsRequest struct {
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
 	// The task type of the DTS instance. Valid values:
 	//
-	// - **MIGRATION**: data migration (default).
+	// - **MIGRATION**: Data migration (default).
 	//
-	// - **SYNC**: data synchronization.
+	// - **SYNC**: Data synchronization.
 	//
-	// - **SUBSCRIBE**: change tracking.
+	// - **SUBSCRIBE**: Change tracking.
 	//
 	// example:
 	//
 	// MIGRATION
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The sort criterion when the response contains multiple DTS instances. Valid values:
+	// Specifies the sorting basis for the instances when the response contains multiple DTS instances. Valid values:
 	//
-	// - **CreateTime**: sorts by task creation time.
+	// - **CreateTime**: Sorts by the creation time of the tasks.
 	//
-	// - **FinishTime**: sorts by task completion time.
+	// - **FinishTime**: Sorts by the completion time of the tasks.
 	//
-	// - **duLimit*	- (dedicated cluster tasks): sorts by the upper limit of DU usage for DTS tasks. This value is supported only for dedicated clusters.
+	// - **duLimit*	- (dedicated cluster tasks): Sorts by the upper limit of DUs used by the DTS tasks. This value is supported only for dedicated clusters.
 	//
-	// > You can also specify **OrderDirection*	- to set the sort order to ascending or descending.
+	// > You can also specify the **OrderDirection*	- parameter to set the sort order to ascending or descending.
 	//
 	// example:
 	//
 	// CreateTime
 	OrderColumn *string `json:"OrderColumn,omitempty" xml:"OrderColumn,omitempty"`
-	// The sort order of instances. Valid values:
+	// Specifies the sort order of the instances. Valid values:
 	//
-	// - **ASC**: ascending order. This is the default value.
+	// - **ASC**: Ascending order.
 	//
-	// - **DESC**: descending order.
+	// - **DESC**: Descending order (default).
 	//
 	// example:
 	//
 	// ASC
 	OrderDirection *string `json:"OrderDirection,omitempty" xml:"OrderDirection,omitempty"`
 	OwnerId        *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: **1**.
+	// The page number. The value must be greater than **0*	- and cannot exceed the maximum value of the Integer data type. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records per page. Valid values: **10**, **20**, and **30**. Default value: **20**. Maximum value: **30**.
+	// The number of entries per page. Valid values: **10**, **20**, and **30**. Default value: **20**. Maximum value: **30**.
 	//
 	// example:
 	//
@@ -169,165 +171,165 @@ type DescribeDtsJobsRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The specific content of the query condition.
 	//
-	// > Specify **Type*	- in advance to define the query condition.
+	// > You must specify the **Type*	- parameter in advance to define the query condition.
 	//
 	// example:
 	//
 	// dtspk3f13r731m****
 	Params *string `json:"Params,omitempty" xml:"Params,omitempty"`
-	// The region in which the DTS instance resides. For more information, see [List of supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region where the DTS instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// Deprecated parameter.
+	// **[Deprecated]*	- This parameter is deprecated.
 	//
 	// example:
 	//
-	// 无
+	// None
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The type of the destination database instance.
+	// The type of the source database instance.
 	//
 	// example:
 	//
 	// RDS
 	SrcProductType *string `json:"SrcProductType,omitempty" xml:"SrcProductType,omitempty"`
-	// The instance status of the DTS instance. Valid values:
+	// The status of the DTS instance. Valid values:
 	//
-	// Data migration task statuses:
+	// Status of a data migration task:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **Prechecking**: running a precheck.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **NotConfigured**: not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **Migrating**: migrating.
+	// - **Migrating**: Migrating.
 	//
-	// - **Suspending**: paused.
+	// - **Suspending**: Suspending.
 	//
-	// - **MigrationFailed**: migration failed.
+	// - **MigrationFailed**: Migration failed.
 	//
-	// - **Finished**: completed.
+	// - **Finished**: Completed.
 	//
-	// - **Retrying**: retrying.
+	// - **Retrying**: Retrying.
 	//
-	// - **Upgrade**: upgrading.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Locked**: locked.
+	// - **Locked**: Locked.
 	//
-	// - **Downgrade**: downgrading.
+	// - **Downgrade**: Downgrading.
 	//
-	// Data synchronization task statuses:
+	// Status of a data synchronization task:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **Prechecking**: running a precheck.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **NotConfigured**: not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **Initializing**: performing initial synchronization.
+	// - **Initializing**: Initial synchronization in progress.
 	//
-	// - **InitializeFailed**: initial synchronization failed.
+	// - **InitializeFailed**: Initial synchronization failed.
 	//
-	// - **Synchronizing**: synchronizing.
+	// - **Synchronizing**: Synchronizing.
 	//
-	// - **Failed**: synchronization failed.
+	// - **Failed**: Synchronization failed.
 	//
-	// - **Suspending**: paused.
+	// - **Suspending**: Suspending.
 	//
-	// - **Modifying**: modifying synchronization objects.
+	// - **Modifying**: Modifying synchronization objects.
 	//
-	// - **Finished**: completed.
+	// - **Finished**: Completed.
 	//
-	// - **Retrying**: retrying.
+	// - **Retrying**: Retrying.
 	//
-	// - **Upgrade**: upgrading.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Locked**: locked.
+	// - **Locked**: Locked.
 	//
-	// - **Downgrade**: downgrading.
+	// - **Downgrade**: Downgrading.
 	//
-	// Change tracking task statuses:
+	// Status of a change tracking task:
 	//
-	// - **NotConfigured**: not configured.
+	// - **NotConfigured**: Not configured.
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: Not started.
 	//
-	// - **Prechecking**: running a precheck.
+	// - **Prechecking**: Prechecking.
 	//
-	// - **PrecheckFailed**: precheck failed.
+	// - **PrecheckFailed**: Precheck failed.
 	//
-	// - **PreCheckPass**: precheck passed.
+	// - **PreCheckPass**: Precheck passed.
 	//
-	// - **Starting**: starting.
+	// - **Starting**: Starting.
 	//
-	// - **Normal**: normal.
+	// - **Normal**: Normal.
 	//
-	// - **Retrying**: retrying.
+	// - **Retrying**: Retrying.
 	//
-	// - **Abnormal**: abnormal.
+	// - **Abnormal**: Abnormal.
 	//
-	// - **Upgrade**: upgrading.
+	// - **Upgrade**: Upgrading.
 	//
-	// - **Locked**: locked.
+	// - **Locked**: Locked.
 	//
-	// - **Downgrade**: downgrading.
+	// - **Downgrade**: Downgrading.
 	//
 	// example:
 	//
 	// Migrating
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The tag-based search condition in JSON format.
+	// The tag search condition in JSON format.
 	//
-	// > You can call the **ListTagResources*	- operation to query tag keys and values.
+	// > You can call the **ListTagResources*	- operation to query the keys and values of tags.
 	//
 	// example:
 	//
-	// [     {         \\"key\\": \\"testK\\",         \\"value\\": \\"testV\\"     }  ]
+	// [     {         \"key\": \"testK\",         \"value\": \"testV\"     }  ]
 	Tags *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
-	// The conditional query parameter. Valid values:
+	// Specifies the query condition. Valid values:
 	//
 	// - **instance**: queries by DTS instance ID.
 	//
 	// - **name**: queries by DTS instance name. Fuzzy match is supported.
 	//
-	// - **srcRds**: queries by the ID of the source instance (ApsaraDB RDS).
+	// - **srcRds**: queries by the ID of the source RDS instance.
 	//
-	// - **rds**: queries by the ID of the destination instance (ApsaraDB RDS).
+	// - **rds**: queries by the ID of the destination RDS instance.
 	//
-	// > Specify the **Params*	- parameter to provide the specific content of the query condition.
+	// > You must specify the **Params*	- parameter to define the specific content of the query condition.
 	//
 	// example:
 	//
 	// instance
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// Specifies whether to exclude task objects from the response (not return the **DbObject*	- parameter). Valid values:
+	// Specifies whether to exclude task objects from the response parameters (the **DbObject*	- parameter is not returned). Valid values:
 	//
-	// - **true**: excludes **DbObject*	- from the response.
+	// - **true**: Yes. The **DbObject*	- parameter is not included in the response.
 	//
-	// - **false**: includes **DbObject*	- in the response, which can improve the response speed.
+	// - **false**: No. The **DbObject*	- parameter is included in the response, which can improve the response speed of the operation.
 	//
 	// example:
 	//
 	// true
 	WithoutDbList *bool `json:"WithoutDbList,omitempty" xml:"WithoutDbList,omitempty"`
-	// Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
+	// Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
 	//
 	// - **false**: No.
 	//

@@ -40,15 +40,15 @@ type DescribePreCheckStatusRequest struct {
 	//
 	// i03e3zty16i****
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The task code. Set this parameter to specify the type of the subtask for the DTS task to query. Valid values:
+	// The task code. Specify this parameter to filter the types of subtasks to query for a DTS task. Valid values:
 	//
-	// - **01**: Precheck.
+	// - **01**: precheck.
 	//
-	// - **02**: Database and table structure migration or initialization.
+	// - **02**: schema migration or initialization.
 	//
-	// - **03**: Full data migration or initialization.
+	// - **03**: full data migration or initialization.
 	//
-	// - **04**: Incremental data migration or synchronization.
+	// - **04**: incremental data migration or synchronization.
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type DescribePreCheckStatusRequest struct {
 	//
 	// 01
 	JobCode *string `json:"JobCode,omitempty" xml:"JobCode,omitempty"`
-	// The filter condition used to perform a fuzzy match on table names.
+	// The filter condition for fuzzy matching of table names.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type DescribePreCheckStatusRequest struct {
 	//
 	// rg-aekz4us4iruleja
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The filter condition for schema migration. Valid values: tables, views, and functions.
+	// The filter condition for schema migration, such as tables, views, and functions.
 	//
 	// example:
 	//
@@ -94,19 +94,19 @@ type DescribePreCheckStatusRequest struct {
 	StructPhase *string `json:"StructPhase,omitempty" xml:"StructPhase,omitempty"`
 	// The type of the schema definition. Valid values:
 	//
-	// - **before**: Schema migration or initial schema synchronization.
+	// - **before**: schema migration or initial schema synchronization.
 	//
-	// - **after**: DDL operations in incremental data migration or synchronization.
+	// - **after**: DDL operations during incremental data migration or synchronization.
 	//
 	// example:
 	//
 	// before
 	StructType *string `json:"StructType,omitempty" xml:"StructType,omitempty"`
-	// Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
+	// Specifies whether the task is a zero-ETL task. Valid values:
 	//
-	// - **false**: No.
+	// - **false**: no.
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
 	// example:
 	//

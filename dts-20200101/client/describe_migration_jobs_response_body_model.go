@@ -28,13 +28,13 @@ type iDescribeMigrationJobsResponseBody interface {
 }
 
 type DescribeMigrationJobsResponseBody struct {
-	// The error code returned if the request fails.
+	// The error code returned when an error occurs.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned if the request fails.
+	// The error message returned when an error occurs.
 	//
 	// example:
 	//
@@ -47,7 +47,7 @@ type DescribeMigrationJobsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The maximum number of entries that can be displayed on the current page.
+	// The maximum number of records that can be displayed on the current page.
 	//
 	// example:
 	//
@@ -59,7 +59,7 @@ type DescribeMigrationJobsResponseBody struct {
 	//
 	// 0ED4846D-ED60-435D-88C0-7EC0CE4D****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

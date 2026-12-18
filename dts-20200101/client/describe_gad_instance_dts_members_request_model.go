@@ -20,7 +20,7 @@ type iDescribeGadInstanceDtsMembersRequest interface {
 }
 
 type DescribeGadInstanceDtsMembersRequest struct {
-	// The instance ID of the active-active instance group.
+	// The instance ID of the GAD instance group.
 	//
 	// example:
 	//

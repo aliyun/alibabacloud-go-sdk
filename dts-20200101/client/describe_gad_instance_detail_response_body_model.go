@@ -72,7 +72,7 @@ type DescribeGadInstanceDetailResponseBody struct {
 	//
 	// 1
 	DbListMode *int32 `json:"DbListMode,omitempty" xml:"DbListMode,omitempty"`
-	// The dynamic error code. This parameter will be deprecated soon.
+	// The dynamic error code. This parameter will be deprecated.
 	//
 	// example:
 	//
@@ -84,13 +84,13 @@ type DescribeGadInstanceDetailResponseBody struct {
 	//
 	// DtsJobId
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The error code returned when an error occurs during the call.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned when an error occurs during the call.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
@@ -102,19 +102,19 @@ type DescribeGadInstanceDetailResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The ID of the global active instance group.
+	// The ID of the GAD instance group.
 	//
 	// example:
 	//
 	// rm-bp162d4tp0500****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the global active instance group.
+	// The name of the GAD instance group.
 	//
 	// example:
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The GAD instance type.
+	// The type of the GAD instance.
 	//
 	// example:
 	//
@@ -138,42 +138,42 @@ type DescribeGadInstanceDetailResponseBody struct {
 	//
 	// cn-hangzhou
 	MasterDblnstanceZoneld *string `json:"MasterDblnstanceZoneld,omitempty" xml:"MasterDblnstanceZoneld,omitempty"`
-	// The architecture type of the primary MongoDB instance. This parameter is specific to MongoDB. Valid values:
+	// The architecture type of the primary MongoDB database. This parameter is specific to MongoDB. Valid values:
 	//
-	// - 1: replica set
+	// - 1: Replica set.
 	//
-	// - 2: sharded cluster
+	// - 2: Sharded cluster.
 	//
 	// example:
 	//
 	// 1
 	MasterEngineArchType *int32 `json:"MasterEngineArchType,omitempty" xml:"MasterEngineArchType,omitempty"`
-	// The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region ID of the instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// C166D79D-436B-45F0-B5A5-25E1959F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId  *string                                                `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	SlaveDbInstances *DescribeGadInstanceDetailResponseBodySlaveDbInstances `json:"SlaveDbInstances,omitempty" xml:"SlaveDbInstances,omitempty" type:"Struct"`
-	// The status of the global active instance group.
+	// The status of the GAD instance group.
 	//
 	// example:
 	//
 	// Finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

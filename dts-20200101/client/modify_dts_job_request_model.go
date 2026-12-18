@@ -29,22 +29,36 @@ type iModifyDtsJobRequest interface {
 	GetFilterTableName() *string
 	SetModifyTypeEnum(v string) *ModifyDtsJobRequest
 	GetModifyTypeEnum() *string
+	SetNeedRestart(v bool) *ModifyDtsJobRequest
+	GetNeedRestart() *bool
+	SetOnlineDdlShadowTableRule(v string) *ModifyDtsJobRequest
+	GetOnlineDdlShadowTableRule() *string
+	SetOnlineDdlTrashTableRule(v string) *ModifyDtsJobRequest
+	GetOnlineDdlTrashTableRule() *string
 	SetRegionId(v string) *ModifyDtsJobRequest
 	GetRegionId() *string
 	SetReserved(v string) *ModifyDtsJobRequest
 	GetReserved() *string
 	SetResourceGroupId(v string) *ModifyDtsJobRequest
 	GetResourceGroupId() *string
+	SetSqlparserDmsOriginalDdl(v bool) *ModifyDtsJobRequest
+	GetSqlparserDmsOriginalDdl() *bool
+	SetSqlparserGhostOriginalDdl(v bool) *ModifyDtsJobRequest
+	GetSqlparserGhostOriginalDdl() *bool
 	SetStructureInitialization(v bool) *ModifyDtsJobRequest
 	GetStructureInitialization() *bool
 	SetSynchronizationDirection(v string) *ModifyDtsJobRequest
 	GetSynchronizationDirection() *string
+	SetWhitelistDmsOnlineDdlEnable(v bool) *ModifyDtsJobRequest
+	GetWhitelistDmsOnlineDdlEnable() *bool
+	SetWhitelistGhostOnlineDdlEnable(v bool) *ModifyDtsJobRequest
+	GetWhitelistGhostOnlineDdlEnable() *bool
 	SetZeroEtlJob(v bool) *ModifyDtsJobRequest
 	GetZeroEtlJob() *bool
 }
 
 type ModifyDtsJobRequest struct {
-	// Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. **ClientToken*	- supports only ASCII characters and cannot exceed 64 characters in length.
+	// Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. **ClientToken*	- supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
@@ -52,35 +66,35 @@ type ModifyDtsJobRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to perform full data migration or initial full data synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
 	// true
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
-	// Specifies whether to perform incremental data migration or incremental data synchronization. Valid values:
+	// Specifies whether to perform incremental data migration or synchronization. Valid values:
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
 	// example:
 	//
 	// true
 	DataSynchronization *bool `json:"DataSynchronization,omitempty" xml:"DataSynchronization,omitempty"`
-	// The modified synchronization objects, in the format of a JSON string. For detailed definitions, see [Objects for data migration, synchronization, or change tracking](https://help.aliyun.com/document_detail/209545.html).
+	// The modified synchronization objects. The value is a JSON string. For more information about the definition, see [Objects for data migration, synchronization, and change tracking](https://help.aliyun.com/document_detail/209545.html).
 	//
-	// - The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects to be synchronized. Otherwise, synchronization objects may be lost. Modify the objects with caution.
+	// - The original DbList is overwritten by the new DbList. Make sure that the new DbList contains all the objects to be synchronized. Otherwise, synchronization objects may be lost. Proceed with caution.
 	//
 	// - We recommend that you call the [DescribeDtsJobDetail](https://help.aliyun.com/document_detail/208925.html) operation to query the current synchronization objects in advance, and then specify the modified synchronization objects based on your business requirements. For example, if the current objects are Table A and Table B, and you want to add Table C, you must specify Table A, Table B, and Table C in this parameter.
 	//
-	// - The DbList parameter supports a maximum of 1 MB of data.
+	// - The DbList parameter supports up to 1 MB of data.
 	//
-	// - If the DbList contains filter conditions, the total length of the DbList (including the filter conditions) can be up to 1 MB.
+	// - If the DbList contains filter conditions, the total length of the DbList, including the filter conditions, can be up to 1 MB.
 	//
-	// - For distributed tasks (such as data migration or synchronization tasks whose source is PolarDB-X 1.0), the DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports a maximum of 1 MB of data.
+	// - For distributed tasks, such as data migration or synchronization tasks whose source is PolarDB-X 1.0, the DbList is split based on physical table shards to generate multiple subtasks. The DbList of each subtask supports up to 1 MB of data.
 	//
 	// example:
 	//
@@ -94,13 +108,13 @@ type ModifyDtsJobRequest struct {
 	//
 	// dtsbi6e22ay243****
 	DtsInstanceId *string `json:"DtsInstanceId,omitempty" xml:"DtsInstanceId,omitempty"`
-	// The ID of the synchronization task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the ID.
+	// The ID of the synchronization task. You can call the [DescribeDtsJobs](https://help.aliyun.com/document_detail/209702.html) operation to query the task ID.
 	//
 	// example:
 	//
 	// fpx1149rw7p***
 	DtsJobId *string `json:"DtsJobId,omitempty" xml:"DtsJobId,omitempty"`
-	// The dedicated field for T+1 business and ETL operators.
+	// The ETL operator column reference. This is a dedicated field for T+1 business scenarios.
 	//
 	// example:
 	//
@@ -200,6 +214,24 @@ type ModifyDtsJobRequest struct {
 	//
 	// UPDATE_RESERVED
 	ModifyTypeEnum *string `json:"ModifyTypeEnum,omitempty" xml:"ModifyTypeEnum,omitempty"`
+	// Specifies whether to restart the task immediately after the modification. Default value: false. A value of true indicates that the task is restarted immediately after the modification. This is allowed only when the task is in the running state.
+	//
+	// example:
+	//
+	// false
+	NeedRestart *bool `json:"NeedRestart,omitempty" xml:"NeedRestart,omitempty"`
+	// The regular expression used to identify shadow temporary tables. The value must be a valid Java regular expression, cannot be empty, and can be up to 256 characters in length.
+	//
+	// example:
+	//
+	// ^#[a-zA-Z0-9_]+$
+	OnlineDdlShadowTableRule *string `json:"OnlineDdlShadowTableRule,omitempty" xml:"OnlineDdlShadowTableRule,omitempty"`
+	// The regular expression used to identify trash temporary tables. The validation rules are the same as those for the OnlineDdlShadowTableRule parameter.
+	//
+	// example:
+	//
+	// ^#[a-zA-Z0-9_]+$
+	OnlineDdlTrashTableRule *string `json:"OnlineDdlTrashTableRule,omitempty" xml:"OnlineDdlTrashTableRule,omitempty"`
 	// The region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
@@ -218,11 +250,23 @@ type ModifyDtsJobRequest struct {
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// Specifies whether to enable the parsing of original DDL statements for DMS online DDL.
+	//
+	// example:
+	//
+	// false
+	SqlparserDmsOriginalDdl *bool `json:"SqlparserDmsOriginalDdl,omitempty" xml:"SqlparserDmsOriginalDdl,omitempty"`
+	// Specifies whether to enable the parsing of original DDL statements for gh-ost online DDL.
+	//
+	// example:
+	//
+	// false
+	SqlparserGhostOriginalDdl *bool `json:"SqlparserGhostOriginalDdl,omitempty" xml:"SqlparserGhostOriginalDdl,omitempty"`
 	// Specifies whether to perform schema migration or initial schema synchronization. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -230,9 +274,9 @@ type ModifyDtsJobRequest struct {
 	StructureInitialization *bool `json:"StructureInitialization,omitempty" xml:"StructureInitialization,omitempty"`
 	// Specifies the synchronization direction. Valid values:
 	//
-	// - **Forward**: forward synchronization.
+	// - **Forward**: Forward synchronization.
 	//
-	// - **Reverse**: reverse synchronization.
+	// - **Reverse**: Reverse synchronization.
 	//
 	// > - Default value: **Forward**.
 	//
@@ -242,11 +286,23 @@ type ModifyDtsJobRequest struct {
 	//
 	// Forward
 	SynchronizationDirection *string `json:"SynchronizationDirection,omitempty" xml:"SynchronizationDirection,omitempty"`
-	// Specifies whether the task is a zero-ETL task. Valid values:
+	// Specifies whether to enable the whitelist for DMS online DDL.
 	//
-	// - **true**: yes.
+	// example:
 	//
-	// - **false**: no.
+	// false
+	WhitelistDmsOnlineDdlEnable *bool `json:"WhitelistDmsOnlineDdlEnable,omitempty" xml:"WhitelistDmsOnlineDdlEnable,omitempty"`
+	// Specifies whether to enable the whitelist for gh-ost online DDL.
+	//
+	// example:
+	//
+	// false
+	WhitelistGhostOnlineDdlEnable *bool `json:"WhitelistGhostOnlineDdlEnable,omitempty" xml:"WhitelistGhostOnlineDdlEnable,omitempty"`
+	// Specifies whether the node is a seamless integration (Zero-ETL) node. Valid values:
+	//
+	// - **true**: Yes.
+	//
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -302,6 +358,18 @@ func (s *ModifyDtsJobRequest) GetModifyTypeEnum() *string {
 	return s.ModifyTypeEnum
 }
 
+func (s *ModifyDtsJobRequest) GetNeedRestart() *bool {
+	return s.NeedRestart
+}
+
+func (s *ModifyDtsJobRequest) GetOnlineDdlShadowTableRule() *string {
+	return s.OnlineDdlShadowTableRule
+}
+
+func (s *ModifyDtsJobRequest) GetOnlineDdlTrashTableRule() *string {
+	return s.OnlineDdlTrashTableRule
+}
+
 func (s *ModifyDtsJobRequest) GetRegionId() *string {
 	return s.RegionId
 }
@@ -314,12 +382,28 @@ func (s *ModifyDtsJobRequest) GetResourceGroupId() *string {
 	return s.ResourceGroupId
 }
 
+func (s *ModifyDtsJobRequest) GetSqlparserDmsOriginalDdl() *bool {
+	return s.SqlparserDmsOriginalDdl
+}
+
+func (s *ModifyDtsJobRequest) GetSqlparserGhostOriginalDdl() *bool {
+	return s.SqlparserGhostOriginalDdl
+}
+
 func (s *ModifyDtsJobRequest) GetStructureInitialization() *bool {
 	return s.StructureInitialization
 }
 
 func (s *ModifyDtsJobRequest) GetSynchronizationDirection() *string {
 	return s.SynchronizationDirection
+}
+
+func (s *ModifyDtsJobRequest) GetWhitelistDmsOnlineDdlEnable() *bool {
+	return s.WhitelistDmsOnlineDdlEnable
+}
+
+func (s *ModifyDtsJobRequest) GetWhitelistGhostOnlineDdlEnable() *bool {
+	return s.WhitelistGhostOnlineDdlEnable
 }
 
 func (s *ModifyDtsJobRequest) GetZeroEtlJob() *bool {
@@ -376,6 +460,21 @@ func (s *ModifyDtsJobRequest) SetModifyTypeEnum(v string) *ModifyDtsJobRequest {
 	return s
 }
 
+func (s *ModifyDtsJobRequest) SetNeedRestart(v bool) *ModifyDtsJobRequest {
+	s.NeedRestart = &v
+	return s
+}
+
+func (s *ModifyDtsJobRequest) SetOnlineDdlShadowTableRule(v string) *ModifyDtsJobRequest {
+	s.OnlineDdlShadowTableRule = &v
+	return s
+}
+
+func (s *ModifyDtsJobRequest) SetOnlineDdlTrashTableRule(v string) *ModifyDtsJobRequest {
+	s.OnlineDdlTrashTableRule = &v
+	return s
+}
+
 func (s *ModifyDtsJobRequest) SetRegionId(v string) *ModifyDtsJobRequest {
 	s.RegionId = &v
 	return s
@@ -391,6 +490,16 @@ func (s *ModifyDtsJobRequest) SetResourceGroupId(v string) *ModifyDtsJobRequest 
 	return s
 }
 
+func (s *ModifyDtsJobRequest) SetSqlparserDmsOriginalDdl(v bool) *ModifyDtsJobRequest {
+	s.SqlparserDmsOriginalDdl = &v
+	return s
+}
+
+func (s *ModifyDtsJobRequest) SetSqlparserGhostOriginalDdl(v bool) *ModifyDtsJobRequest {
+	s.SqlparserGhostOriginalDdl = &v
+	return s
+}
+
 func (s *ModifyDtsJobRequest) SetStructureInitialization(v bool) *ModifyDtsJobRequest {
 	s.StructureInitialization = &v
 	return s
@@ -398,6 +507,16 @@ func (s *ModifyDtsJobRequest) SetStructureInitialization(v bool) *ModifyDtsJobRe
 
 func (s *ModifyDtsJobRequest) SetSynchronizationDirection(v string) *ModifyDtsJobRequest {
 	s.SynchronizationDirection = &v
+	return s
+}
+
+func (s *ModifyDtsJobRequest) SetWhitelistDmsOnlineDdlEnable(v bool) *ModifyDtsJobRequest {
+	s.WhitelistDmsOnlineDdlEnable = &v
+	return s
+}
+
+func (s *ModifyDtsJobRequest) SetWhitelistGhostOnlineDdlEnable(v bool) *ModifyDtsJobRequest {
+	s.WhitelistGhostOnlineDdlEnable = &v
 	return s
 }
 

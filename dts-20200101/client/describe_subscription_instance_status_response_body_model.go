@@ -90,7 +90,7 @@ type DescribeSubscriptionInstanceStatusResponseBody struct {
 	//
 	// example:
 	//
-	// Original error: Access denied for user \\"dtstest\\"@\\"100.104.***.**\\" (using password:                              YES)
+	// Original error: Access denied for user \"dtstest\"@\"100.104.***.**\" (using password:                              YES)
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The billing method of the change tracking instance. Valid values:
 	//

@@ -110,7 +110,7 @@ type DescribeMigrationJobStatusResponseBody struct {
 	//
 	// example:
 	//
-	// [{\\"DBName\\":\\"dtstestdata\\",\\"TableIncludes\\":[{\\"TableName\\":\\"customer\\"}]}]
+	// [{\"DBName\":\"dtstestdata\",\"TableIncludes\":[{\"TableName\":\"customer\"}]}]
 	MigrationObject *string `json:"MigrationObject,omitempty" xml:"MigrationObject,omitempty"`
 	// The billing method of the data migration task. The value is fixed to **PostPaid*	- (pay-as-you-go).
 	//

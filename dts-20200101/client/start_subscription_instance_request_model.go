@@ -22,7 +22,7 @@ type iStartSubscriptionInstanceRequest interface {
 }
 
 type StartSubscriptionInstanceRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
 	//
 	// example:
 	//

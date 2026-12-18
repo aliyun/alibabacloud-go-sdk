@@ -20,13 +20,13 @@ type iConfigureMigrationJobResponseBody interface {
 }
 
 type ConfigureMigrationJobResponseBody struct {
-	// The error code returned when the call fails.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned when the call fails.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iStartSynchronizationJobRequest interface {
 }
 
 type StartSynchronizationJobRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
 	//
 	// example:
 	//

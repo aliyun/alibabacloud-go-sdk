@@ -37,7 +37,7 @@ type ConfigureSubscriptionInstanceRequest struct {
 	SourceEndpoint       *ConfigureSubscriptionInstanceRequestSourceEndpoint       `json:"SourceEndpoint,omitempty" xml:"SourceEndpoint,omitempty" type:"Struct"`
 	SubscriptionDataType *ConfigureSubscriptionInstanceRequestSubscriptionDataType `json:"SubscriptionDataType,omitempty" xml:"SubscriptionDataType,omitempty" type:"Struct"`
 	SubscriptionInstance *ConfigureSubscriptionInstanceRequestSubscriptionInstance `json:"SubscriptionInstance,omitempty" xml:"SubscriptionInstance,omitempty" type:"Struct"`
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter is about to be deprecated.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type ConfigureSubscriptionInstanceRequest struct {
 	OwnerId   *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
 	// The ID of the region where the change tracking instance resides. For more information, see
 	//
-	// [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// [Supported regions](https://help.aliyun.com/document_detail/141033.html)
 	//
 	// example:
 	//
@@ -68,13 +68,13 @@ type ConfigureSubscriptionInstanceRequest struct {
 	SubscriptionInstanceId *string `json:"SubscriptionInstanceId,omitempty" xml:"SubscriptionInstanceId,omitempty"`
 	// The name of the change tracking instance.
 	//
-	// > Specify a descriptive name for easy identification. The name does not need to be unique.
+	// > Specify a descriptive name that reflects the business purpose to facilitate subsequent identification. The name does not need to be unique.
 	//
 	// example:
 	//
 	// MySQL change tracking
 	SubscriptionInstanceName *string `json:"SubscriptionInstanceName,omitempty" xml:"SubscriptionInstanceName,omitempty"`
-	// The network type of the change tracking instance. Set the value to **vpc**, which specifies a virtual private cloud (VPC).
+	// The network type of the change tracking instance. Only **vpc*	- is supported, which indicates a virtual private cloud (VPC).
 	//
 	// > - If you specify this parameter, the change tracking instance is defined as a new version instance, and you must also correctly set the **SubscriptionInstance.VPCId*	- and **SubscriptionInstance.VSwitchID*	- parameters. If you do not specify this parameter, the change tracking instance is defined as a legacy instance.
 	//
@@ -235,9 +235,9 @@ type ConfigureSubscriptionInstanceRequestSourceEndpoint struct {
 	//
 	// 172.16.88.***
 	IP *string `json:"IP,omitempty" xml:"IP,omitempty"`
-	// The instance ID of the source instance.
+	// The source instance ID.
 	//
-	// > This parameter is available and required only when the source database is an ApsaraDB RDS for MySQL instance, a PolarDB-X 1.0 instance, or a PolarDB for MySQL cluster.
+	// > This parameter is available and required only when the instance type of the source database is RDS MySQL, PolarDB-X 1.0, or PolarDB for MySQL.
 	//
 	// example:
 	//
@@ -245,7 +245,7 @@ type ConfigureSubscriptionInstanceRequestSourceEndpoint struct {
 	InstanceID *string `json:"InstanceID,omitempty" xml:"InstanceID,omitempty"`
 	// The instance type of the source database. Valid values:
 	//
-	// - **RDS**: ApsaraDB RDS for MySQL.
+	// - **RDS**: RDS MySQL.
 	//
 	// - **PolarDB**: PolarDB for MySQL.
 	//
@@ -259,7 +259,7 @@ type ConfigureSubscriptionInstanceRequestSourceEndpoint struct {
 	//
 	// - **dg**: a self-managed database connected over a database gateway.
 	//
-	// > Self-managed MySQL and Oracle databases are supported. You must call the [CreateSubscriptionInstance](https://help.aliyun.com/document_detail/49436.html) operation to configure the database type in advance.
+	// > The supported database types for self-managed databases are MySQL and Oracle. You must specify the database type in advance by calling the [CreateSubscriptionInstance](https://help.aliyun.com/document_detail/49436.html) operation.
 	//
 	// example:
 	//
@@ -273,7 +273,7 @@ type ConfigureSubscriptionInstanceRequestSourceEndpoint struct {
 	//
 	// testsid
 	OracleSID *string `json:"OracleSID,omitempty" xml:"OracleSID,omitempty"`
-	// The Alibaba Cloud account ID of the source instance.
+	// The Alibaba Cloud account ID to which the source instance belongs.
 	//
 	// > This parameter is available and required only when you configure change tracking across Alibaba Cloud accounts.
 	//
@@ -287,7 +287,7 @@ type ConfigureSubscriptionInstanceRequestSourceEndpoint struct {
 	//
 	// Test123456
 	Password *string `json:"Password,omitempty" xml:"Password,omitempty"`
-	// The service port number of the source database.
+	// The service port of the source database.
 	//
 	// > This parameter is available and required only when the source database is a self-managed database.
 	//
@@ -295,9 +295,9 @@ type ConfigureSubscriptionInstanceRequestSourceEndpoint struct {
 	//
 	// 3306
 	Port *string `json:"Port,omitempty" xml:"Port,omitempty"`
-	// The RAM role that is authorized to access the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
+	// The authorized role of the source instance. If the source instance and the change tracking task belong to different Alibaba Cloud accounts, you must specify this parameter to authorize the Alibaba Cloud account that owns the change tracking task to access the source instance.
 	//
-	// > For more information about the required permissions and authorization methods for the RAM role, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
+	// > For more information about the required permissions and authorization methods, see [Configure RAM authorization for cross-account data migration or synchronization](https://help.aliyun.com/document_detail/48468.html).
 	//
 	// example:
 	//
@@ -416,7 +416,7 @@ func (s *ConfigureSubscriptionInstanceRequestSourceEndpoint) Validate() error {
 }
 
 type ConfigureSubscriptionInstanceRequestSubscriptionDataType struct {
-	// Specifies whether to track data definition language (DDL) operations. Valid values:
+	// Specifies whether to track data definition language (DDL) statements. Valid values:
 	//
 	// - **true**: yes. This is the default value.
 	//
@@ -428,7 +428,7 @@ type ConfigureSubscriptionInstanceRequestSubscriptionDataType struct {
 	//
 	// true
 	DDL *bool `json:"DDL,omitempty" xml:"DDL,omitempty"`
-	// Specifies whether to track data manipulation language (DML) operations. Valid values:
+	// Specifies whether to track data manipulation language (DML) statements. Valid values:
 	//
 	// - **true**: yes. This is the default value.
 	//

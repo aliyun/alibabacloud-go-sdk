@@ -53,7 +53,7 @@ type ListDedicatedClusterRequest struct {
 	// asc
 	OrderDirection *string `json:"OrderDirection,omitempty" xml:"OrderDirection,omitempty"`
 	OwnerId        *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: **1**.
+	// The page number. The value must be greater than 0 and not exceed the maximum value of the Integer data type. Default value: **1**.
 	//
 	// example:
 	//
@@ -67,7 +67,7 @@ type ListDedicatedClusterRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The specific content of the query condition.
 	//
-	// > You must specify **Type*	- to define the query key.
+	// > You must specify **Type*	- in advance to define the query condition.
 	//
 	// example:
 	//
@@ -115,7 +115,7 @@ type ListDedicatedClusterRequest struct {
 	//
 	// - **DEDICATEDCLUSTERID**: The dedicated cluster ID.
 	//
-	// > You must specify **Params*	- to define the query condition.
+	// > You must specify **Params*	- to define the specific content of the query condition.
 	//
 	// example:
 	//

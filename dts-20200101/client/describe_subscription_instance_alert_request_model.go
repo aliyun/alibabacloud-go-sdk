@@ -30,7 +30,7 @@ type DescribeSubscriptionInstanceAlertRequest struct {
 	//
 	// 12323344****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -49,7 +49,7 @@ type DescribeSubscriptionInstanceAlertRequest struct {
 	//
 	// rg-acfmzawhxxc****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The ID of the change tracking instance. You can call the DescribeSubscriptionInstances operation to query the instance ID.
+	// Instance ID of the change tracking instance. You can call the DescribeSubscriptionInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//

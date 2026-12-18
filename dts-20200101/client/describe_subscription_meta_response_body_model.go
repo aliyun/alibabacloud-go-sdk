@@ -146,7 +146,7 @@ type DescribeSubscriptionMetaResponseBodySubscriptionMetaList struct {
 	//
 	// example:
 	//
-	// {\\"dtstestdata\\":{\\"name\\":\\"dtstestdata\\",\\"all\\":false,\\"Table\\":{\\"order\\":{\\"name\\":\\"order\\",\\"all\\":true}}}}
+	// {\"dtstestdata\":{\"name\":\"dtstestdata\",\"all\":false,\"Table\":{\"order\":{\"name\":\"order\",\"all\":true}}}}
 	DBList *string `json:"DBList,omitempty" xml:"DBList,omitempty"`
 	// The network address and port number of the change tracking channel.
 	//

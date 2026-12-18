@@ -48,13 +48,13 @@ type WhiteIpListRequest struct {
 	//
 	// example:
 	//
-	// ****
+	// 1234567890123456
 	DestAliyunUid *string `json:"DestAliyunUid,omitempty" xml:"DestAliyunUid,omitempty"`
 	// The ID of the primary vSwitch for the destination VPC NAT gateway.
 	//
 	// example:
 	//
-	// ****
+	// vsw-example1234567890
 	DestPrimaryVswId *string `json:"DestPrimaryVswId,omitempty" xml:"DestPrimaryVswId,omitempty"`
 	// The name of the destination role.
 	//
@@ -66,27 +66,27 @@ type WhiteIpListRequest struct {
 	//
 	// example:
 	//
-	// ****
+	// vsw-example1234567890
 	DestSecondaryVswId *string `json:"DestSecondaryVswId,omitempty" xml:"DestSecondaryVswId,omitempty"`
 	// The ID of the destination VPC.
 	//
 	// example:
 	//
-	// ****
+	// vpc-example1234567890
 	DestVpcId *string `json:"DestVpcId,omitempty" xml:"DestVpcId,omitempty"`
-	// The region ID of the destination instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region ID of the destination instance. For more details, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
-	// > - If the destination instance is a self-managed database or a third-party cloud database that has a public IP address, you can specify **cn-hangzhou*	- or the ID of the region that is geographically closest to the database.
+	// > - If the destination instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to **cn-hangzhou*	- or the ID of the area that is geographically closest to the database.
 	//
-	// - This parameter is required when the DTS task is a data migration or data synchronization task.
+	// - This parameter is required when the DTS task is a migration or synchronization task.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	DestinationRegion *string `json:"DestinationRegion,omitempty" xml:"DestinationRegion,omitempty"`
-	// The region ID of the source instance. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region ID of the source instance. For more details, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
-	// > If the source instance is a self-managed database or a third-party cloud database that has a public IP address, you can specify **cn-hangzhou*	- or the ID of the region that is geographically closest to the database.
+	// > If the source instance is a self-managed database or a third-party ApsaraDB that has a public IP address, you can set this parameter to **cn-hangzhou*	- or the ID of the area that is geographically closest to the database.
 	//
 	// This parameter is required.
 	//
@@ -116,7 +116,7 @@ type WhiteIpListRequest struct {
 	//
 	// example:
 	//
-	// ****
+	// vsw-example1234567890
 	SrcPrimaryVswId *string `json:"SrcPrimaryVswId,omitempty" xml:"SrcPrimaryVswId,omitempty"`
 	// The name of the source role.
 	//
@@ -128,19 +128,19 @@ type WhiteIpListRequest struct {
 	//
 	// example:
 	//
-	// ****
+	// vsw-example1234567890
 	SrcSecondaryVswId *string `json:"SrcSecondaryVswId,omitempty" xml:"SrcSecondaryVswId,omitempty"`
 	// The ID of the source VPC.
 	//
 	// example:
 	//
-	// ****
+	// vpc-example1234567890
 	SrcVpcId *string `json:"SrcVpcId,omitempty" xml:"SrcVpcId,omitempty"`
-	// The connection method of the self-managed database or third-party cloud database. Valid values:
+	// The connection method of the self-managed database or third-party ApsaraDB. Valid values:
 	//
-	// - **internet**: connected over the Internet.
+	// - **internet**: Internet.
 	//
-	// - **vpc**: connected over an Express Connect circuit, a VPN gateway, or a Smart Access Gateway (SAG).
+	// - **vpc**: Express Connect, VPN gateway, or Smart Access Gateway.
 	//
 	// This parameter is required.
 	//
@@ -148,11 +148,11 @@ type WhiteIpListRequest struct {
 	//
 	// vpc
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// Specifies whether the task is a zero-ETL task. Valid values:
+	// Specifies whether the task is a seamless integration (Zero-ETL) task. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// example:
 	//

@@ -44,9 +44,9 @@ type DescribeSynchronizationJobAlertResponseBody struct {
 	DelayAlertPhone *string `json:"DelayAlertPhone,omitempty" xml:"DelayAlertPhone,omitempty"`
 	// Indicates whether the latency status is monitored. Valid values:
 	//
-	// - **enable**: Yes.
+	// - **enable**: yes.
 	//
-	// - **disable**: No.
+	// - **disable**: no.
 	//
 	// example:
 	//
@@ -78,9 +78,9 @@ type DescribeSynchronizationJobAlertResponseBody struct {
 	ErrorAlertPhone *string `json:"ErrorAlertPhone,omitempty" xml:"ErrorAlertPhone,omitempty"`
 	// Indicates whether the abnormal status is monitored. Valid values:
 	//
-	// - **enable**: Yes.
+	// - **enable**: yes.
 	//
-	// - **disable**: No.
+	// - **disable**: no.
 	//
 	// example:
 	//
@@ -100,9 +100,9 @@ type DescribeSynchronizationJobAlertResponseBody struct {
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: Forward.
+	// - **Forward**: forward.
 	//
-	// - **Reverse**: Reverse.
+	// - **Reverse**: reverse.
 	//
 	// > Default value: **Forward**.
 	//

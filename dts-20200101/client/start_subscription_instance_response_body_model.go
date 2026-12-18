@@ -34,19 +34,19 @@ type StartSubscriptionInstanceResponseBody struct {
 	//
 	// The request processing has failed due to some unknown error.
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// B083F9AB-BE9B-4716-8AD3-CFA04391****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
 	// true
 	Success *string `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the task. This parameter will be deprecated soon.
+	// The ID of the task. This parameter will be deprecated.
 	//
 	// example:
 	//

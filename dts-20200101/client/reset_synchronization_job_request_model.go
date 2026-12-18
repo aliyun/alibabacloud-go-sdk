@@ -24,20 +24,20 @@ type iResetSynchronizationJobRequest interface {
 }
 
 type ResetSynchronizationJobRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
+	// The Alibaba Cloud account ID. You do not need to specify this parameter. This parameter is scheduled for deprecation.
 	//
 	// example:
 	//
 	// 12323344****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
 	OwnerId   *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can specify this parameter to indicate the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
+	// The region ID. You can set this parameter to specify the region where the instance resides. For more information, see [Supported regions](https://help.aliyun.com/document_detail/141033.html).
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
@@ -45,9 +45,9 @@ type ResetSynchronizationJobRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: Forward.
+	// - **Forward**: Forward synchronization.
 	//
-	// - **Reverse**: Reverse.
+	// - **Reverse**: Reverse synchronization.
 	//
 	// > - Default value: **Forward**.
 	//

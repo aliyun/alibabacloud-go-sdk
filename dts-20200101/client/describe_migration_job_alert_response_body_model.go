@@ -40,29 +40,29 @@ type DescribeMigrationJobAlertResponseBody struct {
 	//
 	// 1361234****,1371234****
 	DelayAlertPhone *string `json:"DelayAlertPhone,omitempty" xml:"DelayAlertPhone,omitempty"`
-	// Indicates whether latency status monitoring is enabled. Valid values:
+	// Indicates whether the latency status is monitored. Valid values:
 	//
-	// - **enable**: Enabled.
+	// - **enable**: Yes.
 	//
-	// - **disable**: Disabled.
+	// - **disable**: No.
 	//
 	// example:
 	//
 	// enable
 	DelayAlertStatus *string `json:"DelayAlertStatus,omitempty" xml:"DelayAlertStatus,omitempty"`
-	// The threshold that triggers a latency alert. Unit: seconds.
+	// The threshold for triggering a latency alert. Unit: seconds.
 	//
 	// example:
 	//
 	// 0
 	DelayOverSeconds *string `json:"DelayOverSeconds,omitempty" xml:"DelayOverSeconds,omitempty"`
-	// The error code returned when the call fails.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned when the call fails.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
@@ -74,11 +74,11 @@ type DescribeMigrationJobAlertResponseBody struct {
 	//
 	// 1361234****,1371234****
 	ErrorAlertPhone *string `json:"ErrorAlertPhone,omitempty" xml:"ErrorAlertPhone,omitempty"`
-	// Indicates whether error status monitoring is enabled. Valid values:
+	// Indicates whether the abnormal status is monitored. Valid values:
 	//
-	// - **enable**: Enabled.
+	// - **enable**: Yes.
 	//
-	// - **disable**: Disabled.
+	// - **disable**: No.
 	//
 	// example:
 	//
@@ -96,13 +96,13 @@ type DescribeMigrationJobAlertResponseBody struct {
 	//
 	// zwy-test5
 	MigrationJobName *string `json:"MigrationJobName,omitempty" xml:"MigrationJobName,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// CFB89C51-6F03-519C-A921-AAE28D50AEFB
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//

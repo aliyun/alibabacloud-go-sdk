@@ -31,19 +31,19 @@ type iDescribeMigrationJobDetailRequest interface {
 
 type DescribeMigrationJobDetailRequest struct {
 	MigrationMode *DescribeMigrationJobDetailRequestMigrationMode `json:"MigrationMode,omitempty" xml:"MigrationMode,omitempty" type:"Struct"`
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
 	//
 	// example:
 	//
 	// 12323344****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The **ClientToken*	- parameter can only contain ASCII characters and cannot exceed 64 characters in length.
+	// Ensures the idempotence of the request. You can generate the value from your client to ensure that the value is unique across different requests. The **ClientToken*	- parameter supports only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 0c593ea1-3bea-11e9-b96b-88e9fe63****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the data migration instance. You can call the **DescribeMigrationJobs*	- operation to query the instance ID.
+	// Instance ID of the data migration instance. You can call the **DescribeMigrationJobs*	- operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -179,9 +179,9 @@ func (s *DescribeMigrationJobDetailRequest) Validate() error {
 type DescribeMigrationJobDetailRequestMigrationMode struct {
 	// Specifies whether to query the details of full data migration. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// > Default value: **false**.
 	//
@@ -191,9 +191,9 @@ type DescribeMigrationJobDetailRequestMigrationMode struct {
 	DataInitialization *bool `json:"DataInitialization,omitempty" xml:"DataInitialization,omitempty"`
 	// Specifies whether to query the details of incremental data migration. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// > Default value: **false**.
 	//
@@ -203,9 +203,9 @@ type DescribeMigrationJobDetailRequestMigrationMode struct {
 	DataSynchronization *bool `json:"DataSynchronization,omitempty" xml:"DataSynchronization,omitempty"`
 	// Specifies whether to query the details of schema migration. Valid values:
 	//
-	// - **true**: yes.
+	// - **true**: Yes.
 	//
-	// - **false**: no.
+	// - **false**: No.
 	//
 	// > Default value: **false**.
 	//

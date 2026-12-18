@@ -32,59 +32,59 @@ type iDescribeSynchronizationObjectModifyStatusResponseBody interface {
 }
 
 type DescribeSynchronizationObjectModifyStatusResponseBody struct {
-	// The initial full data synchronization status.
+	// The status of initial full data synchronization.
 	DataInitializationStatus *DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializationStatus `json:"DataInitializationStatus,omitempty" xml:"DataInitializationStatus,omitempty" type:"Struct"`
-	// The incremental data synchronization status.
+	// The status of incremental data synchronization.
 	//
-	// > This parameter set and its response parameters will be discontinued.
+	// > This parameter collection and its included response parameters will be deprecated soon.
 	DataSynchronizationStatus *DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchronizationStatus `json:"DataSynchronizationStatus,omitempty" xml:"DataSynchronizationStatus,omitempty" type:"Struct"`
-	// The error code returned when the call failed.
+	// The error code returned if the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned when the call failed.
+	// The error message returned if the call fails.
 	//
 	// example:
 	//
 	// The request processing has failed due to some unknown error.
 	ErrMessage *string `json:"ErrMessage,omitempty" xml:"ErrMessage,omitempty"`
-	// The error message returned when the task to modify synchronization objects failed.
+	// The error message returned if the task that modifies synchronization objects fails.
 	//
 	// example:
 	//
-	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The precheck status.
 	PrecheckStatus *DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus `json:"PrecheckStatus,omitempty" xml:"PrecheckStatus,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// B38C644B-4395-4F6F-86E3-592F26BE****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the synchronization object change. Valid values:
+	// The status of the synchronization object modification. Valid values:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: The task is not started.
 	//
-	// - **Prechecking**: running the precheck.
+	// - **Prechecking**: The precheck is in progress.
 	//
-	// - **PrecheckFailed**: the precheck failed.
+	// - **PrecheckFailed**: The precheck failed.
 	//
-	// - **Migrating**: synchronizing.
+	// - **Migrating**: The synchronization is in progress.
 	//
-	// - **Failed**: synchronization failed.
+	// - **Failed**: The synchronization failed.
 	//
-	// - **Finished**: synchronization completed.
+	// - **Finished**: The synchronization is completed.
 	//
 	// example:
 	//
 	// Finished
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The initial schema synchronization status.
+	// The status of initial schema synchronization.
 	StructureInitializationStatus *DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus `json:"StructureInitializationStatus,omitempty" xml:"StructureInitializationStatus,omitempty" type:"Struct"`
-	// Indicates whether the request was successful.
+	// Indicates whether the request is successful.
 	//
 	// example:
 	//
@@ -215,13 +215,13 @@ func (s *DescribeSynchronizationObjectModifyStatusResponseBody) Validate() error
 }
 
 type DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializationStatus struct {
-	// The error message returned when initial full data synchronization failed.
+	// The error message returned if initial full data synchronization fails.
 	//
 	// example:
 	//
-	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The progress of initial full data synchronization, in percentage.
+	// The progress of initial full data synchronization. Unit: %.
 	//
 	// example:
 	//
@@ -233,7 +233,15 @@ type DescribeSynchronizationObjectModifyStatusResponseBodyDataInitializationStat
 	//
 	// 39754
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The status of the synchronization object change. Valid values: -**notstarted**: not started. -**migrating**: synchronizing. -**failed**: synchronization failed. -**finaciallocked**: financial lock.
+	// The status of the synchronization object modification. Valid values:
+	//
+	// - **notstarted**: The task is not started.
+	//
+	// - **migrating**: The synchronization is in progress.
+	//
+	// - **failed**: The synchronization failed.
+	//
+	// - **finaciallocked**: Financial lock due to overdue payment.
 	//
 	// example:
 	//
@@ -290,37 +298,37 @@ func (s *DescribeSynchronizationObjectModifyStatusResponseBodyDataInitialization
 }
 
 type DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchronizationStatus struct {
-	// The synchronization latency of incremental data synchronization, in seconds.
+	// The latency of incremental data synchronization. Unit: seconds.
 	//
 	// example:
 	//
 	// 0
 	Delay *string `json:"Delay,omitempty" xml:"Delay,omitempty"`
-	// The error message returned when incremental data synchronization failed.
+	// The error message returned if incremental data synchronization fails.
 	//
 	// example:
 	//
-	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The progress of incremental data synchronization, in percentage.
+	// The progress of incremental data synchronization. Unit: %.
 	//
 	// example:
 	//
 	// 100
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The status of the synchronization object change. Valid values:
+	// The status of the synchronization object modification. Valid values:
 	//
-	// - **NotStarted**: not started.
+	// - **NotStarted**: The task is not started.
 	//
-	// - **Prechecking**: running the precheck.
+	// - **Prechecking**: The precheck is in progress.
 	//
-	// - **PrecheckFailed**: the precheck failed.
+	// - **PrecheckFailed**: The precheck failed.
 	//
-	// - **Migrating**: synchronizing.
+	// - **Migrating**: The synchronization is in progress.
 	//
-	// - **Failed**: synchronization failed.
+	// - **Failed**: The synchronization failed.
 	//
-	// - **Finished**: synchronization completed.
+	// - **Finished**: The synchronization is completed.
 	//
 	// example:
 	//
@@ -377,9 +385,9 @@ func (s *DescribeSynchronizationObjectModifyStatusResponseBodyDataSynchronizatio
 }
 
 type DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus struct {
-	// The execution details of each precheck item.
+	// The execution status of each precheck item.
 	Detail []*DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatusDetail `json:"Detail,omitempty" xml:"Detail,omitempty" type:"Repeated"`
-	// The precheck progress, in percentage.
+	// The precheck progress. Unit: %.
 	//
 	// example:
 	//
@@ -444,19 +452,19 @@ func (s *DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatus) Va
 type DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatusDetail struct {
 	// The check result. Valid values:
 	//
-	// - Success: The precheck item was passed.
+	// - Success: The item passed the check.
 	//
-	// - Failed: The precheck item was not passed.
+	// - Failed: The item failed the check.
 	//
 	// example:
 	//
 	// Success
 	CheckStatus *string `json:"CheckStatus,omitempty" xml:"CheckStatus,omitempty"`
-	// The error message returned when the precheck item was not passed.
+	// The error message returned if the precheck fails.
 	//
 	// example:
 	//
-	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The precheck item.
 	//
@@ -464,9 +472,9 @@ type DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatusDetail s
 	//
 	// CHECK_CONN_SRC
 	ItemName *string `json:"ItemName,omitempty" xml:"ItemName,omitempty"`
-	// The method to fix the precheck failure.
+	// The troubleshooting method for a failed precheck.
 	//
-	// > This parameter is returned only when the value of the **CheckStatus*	- parameter is Failed.
+	// > This parameter is returned only when the **CheckStatus*	- parameter is set to Failed.
 	//
 	// example:
 	//
@@ -523,25 +531,33 @@ func (s *DescribeSynchronizationObjectModifyStatusResponseBodyPrecheckStatusDeta
 }
 
 type DescribeSynchronizationObjectModifyStatusResponseBodyStructureInitializationStatus struct {
-	// The error message returned when initial schema synchronization failed.
+	// The error message returned if initial schema synchronization fails.
 	//
 	// example:
 	//
-	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\\n\\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
+	// DTS-070211: Connect Source DB failed. cause by [com.mysql.jdbc.exceptions.jdbc4.MySQLNonTransientConnectionException:Could not create connection to database server. Attempted reconnect 3 times. Giving up.][com.mysql.jdbc.exceptions.jdbc4.CommunicationsException:Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago. The driver has not received any packets from the server.][java.net.ConnectException:Connection timed out (Connection timed out)] About more information in [https://yq.aliyun.com/articles/499178].
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The progress of initial schema synchronization, in percentage.
+	// The progress of initial schema synchronization. Unit: %.
 	//
 	// example:
 	//
 	// 100
 	Percent *string `json:"Percent,omitempty" xml:"Percent,omitempty"`
-	// The number of tables for which initial schema synchronization has been completed.
+	// The number of tables for which initial schema synchronization is completed.
 	//
 	// example:
 	//
 	// 1
 	Progress *string `json:"Progress,omitempty" xml:"Progress,omitempty"`
-	// The initial schema synchronization status. Valid values: NotStarted: not started. Migrating: initializing. Failed: initialization failed. Finished: initialization completed.
+	// The status of initial schema synchronization. Valid values:
+	//
+	// - NotStarted: The task is not started.
+	//
+	// - Migrating: The initial schema synchronization is in progress.
+	//
+	// - Failed: The initial schema synchronization failed.
+	//
+	// - Finished: The initial schema synchronization is completed.
 	//
 	// example:
 	//

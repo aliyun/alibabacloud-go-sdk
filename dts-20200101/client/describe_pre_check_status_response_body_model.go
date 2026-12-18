@@ -48,17 +48,17 @@ type iDescribePreCheckStatusResponseBody interface {
 }
 
 type DescribePreCheckStatusResponseBody struct {
-	// The list of evaluation tasks.
+	// The display list of the evaluation task.
 	AnalysisJobProgress []*DescribePreCheckStatusResponseBodyAnalysisJobProgress `json:"AnalysisJobProgress,omitempty" xml:"AnalysisJobProgress,omitempty" type:"Repeated"`
-	// The task code, which represents the queried subtask. Valid values:
+	// The task code that represents the queried subtask. Valid values:
 	//
 	// - **01**: Precheck.
 	//
-	// - **02**: Schema migration or initialization.
+	// - **02**: Schema migration or initial schema synchronization.
 	//
-	// - **03**: Full data migration or initialization.
+	// - **03**: Full data migration or initial full data synchronization.
 	//
-	// - **04**: Incremental migration or synchronization.
+	// - **04**: Incremental data migration or synchronization.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type DescribePreCheckStatusResponseBody struct {
 	//
 	// - **Failed**: Failed.
 	//
-	// - **Catched**: Incremental migration or synchronization in progress.
+	// - **Catched**: Incremental data migration or synchronization in progress.
 	//
 	// - **Finished**: Finished.
 	//
@@ -376,13 +376,13 @@ func (s *DescribePreCheckStatusResponseBody) Validate() error {
 }
 
 type DescribePreCheckStatusResponseBodyAnalysisJobProgress struct {
-	// The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-16T08:01:31.000+00:00
 	BootTime *string `json:"BootTime,omitempty" xml:"BootTime,omitempty"`
-	// Indicates whether the sub-item can be skipped.
+	// Specifies whether skipping the sub-item is supported.
 	//
 	// example:
 	//
@@ -400,7 +400,7 @@ type DescribePreCheckStatusResponseBodyAnalysisJobProgress struct {
 	//
 	// CREATE TABLE ****
 	DdlSql *string `json:"DdlSql,omitempty" xml:"DdlSql,omitempty"`
-	// The task latency.
+	// The latency of the task.
 	//
 	// example:
 	//
@@ -412,7 +412,7 @@ type DescribePreCheckStatusResponseBodyAnalysisJobProgress struct {
 	//
 	// dest
 	DestSchema *string `json:"DestSchema,omitempty" xml:"DestSchema,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
@@ -430,7 +430,7 @@ type DescribePreCheckStatusResponseBodyAnalysisJobProgress struct {
 	//
 	// ANALYSIS_
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
-	// The end time of the evaluation task, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The end time of the evaluation task. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -442,7 +442,7 @@ type DescribePreCheckStatusResponseBodyAnalysisJobProgress struct {
 	//
 	// 123123
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+	// Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
 	//
 	// - **N**: No.
 	//
@@ -472,29 +472,29 @@ type DescribePreCheckStatusResponseBodyAnalysisJobProgress struct {
 	//
 	// ANALYSIS_MYSQL_4_DETAIL
 	Names *string `json:"Names,omitempty" xml:"Names,omitempty"`
-	// The number of the evaluation item.
+	// The serial number of the evaluation item.
 	//
 	// example:
 	//
 	// 10
 	OrderNum *int32 `json:"OrderNum,omitempty" xml:"OrderNum,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
 	// demo
 	ParentObj *string `json:"ParentObj,omitempty" xml:"ParentObj,omitempty"`
-	// The solution for the evaluation item.
+	// The repair method for the evaluation item.
 	//
 	// example:
 	//
 	// ANALYSIS_
 	RepairMethod *string `json:"RepairMethod,omitempty" xml:"RepairMethod,omitempty"`
-	// Indicates whether the evaluation item is configured to be skipped after it fails. Valid values:
+	// Specifies whether to skip the evaluation item after it fails. Valid values:
 	//
-	// - **true**: Yes.
+	// 	- **true**: Yes.
 	//
-	// - **false**: No.
+	// 	- **false**: No.
 	//
 	// example:
 	//
@@ -795,7 +795,7 @@ type DescribePreCheckStatusResponseBodyAnalysisJobProgressLogs struct {
 	//
 	// example:
 	//
-	// DTS-1020042 Execute sql error sql: Table \\"customer\\" already exists
+	// DTS-1020042 Execute sql error sql: Table \"customer\" already exists
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
 	// The error type.
 	//
@@ -878,13 +878,13 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatus struct {
 	//
 	// 100.104.XX.XXX/XX
 	DestRegionCidr *string `json:"DestRegionCidr,omitempty" xml:"DestRegionCidr,omitempty"`
-	// The connection method of the destination instance. Valid values:
+	// The connection type of the destination instance. Valid values:
 	//
 	// - **ALIYUN**: Alibaba Cloud instance.
 	//
-	// - **OTHER**: Public IP address.
+	// - **OTHER**: public IP address.
 	//
-	// - **ECS**: Self-managed database hosted on ECS.
+	// - **ECS**: self-managed database hosted on ECS.
 	//
 	// - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
 	//
@@ -922,13 +922,13 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatus struct {
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
 	// The list of specific items and the execution progress of each item for the task.
 	JobProgress []*DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress `json:"JobProgress,omitempty" xml:"JobProgress,omitempty" type:"Repeated"`
-	// The connection method of the source instance. Valid values:
+	// The connection type of the source instance. Valid values:
 	//
 	// - **ALIYUN**: Alibaba Cloud instance.
 	//
-	// - **OTHER**: Public IP address.
+	// - **OTHER**: public IP address.
 	//
-	// - **ECS**: Self-managed database hosted on ECS.
+	// - **ECS**: self-managed database hosted on ECS.
 	//
 	// - **EXPRESS**: Express Connect circuit, VPN gateway, or Smart Access Gateway.
 	//
@@ -954,9 +954,9 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatus struct {
 	SrcRegionCidr *string `json:"SrcRegionCidr,omitempty" xml:"SrcRegionCidr,omitempty"`
 	// The check result. Valid values:
 	//
-	// - **Failed**: The check failed.
+	// - **Failed**: failed.
 	//
-	// - **Success**: The check succeeded.
+	// - **Success**: succeeded.
 	//
 	// example:
 	//
@@ -1118,7 +1118,7 @@ func (s *DescribePreCheckStatusResponseBodyFullNetCheckJobStatus) Validate() err
 }
 
 type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
-	// The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -1126,9 +1126,9 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
 	BootTime *string `json:"BootTime,omitempty" xml:"BootTime,omitempty"`
 	// Indicates whether DTS supports skipping the item after it fails. Valid values:
 	//
-	// 	- **true**: Yes.
+	// 	- **true**: yes.
 	//
-	// 	- **false**: No.
+	// 	- **false**: no.
 	//
 	// example:
 	//
@@ -1146,7 +1146,7 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
 	//
 	// CREATE TABLE ****
 	DdlSql *string `json:"DdlSql,omitempty" xml:"DdlSql,omitempty"`
-	// The task latency.
+	// The latency of the task.
 	//
 	// example:
 	//
@@ -1158,7 +1158,7 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
 	//
 	// dest
 	DestSchema *string `json:"DestSchema,omitempty" xml:"DestSchema,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
@@ -1176,7 +1176,7 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
 	//
 	// ODPS project does not exist odps.`huijin
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
-	// The task completion time. The time follows the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// The completion time of the task. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in UTC.
 	//
 	// example:
 	//
@@ -1188,7 +1188,7 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
 	//
 	// 922305811766881****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+	// Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
 	//
 	// - **N**: No.
 	//
@@ -1218,29 +1218,29 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
 	//
 	// CHECK_CONN_SRC_DETAIL
 	Names *string `json:"Names,omitempty" xml:"Names,omitempty"`
-	// The item number.
+	// The serial number of the item.
 	//
 	// example:
 	//
 	// 1
 	OrderNum *int32 `json:"OrderNum,omitempty" xml:"OrderNum,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
 	// demo
 	ParentObj *string `json:"ParentObj,omitempty" xml:"ParentObj,omitempty"`
-	// The solution to a precheck failure.
+	// The repair method used when the precheck fails.
 	//
 	// example:
 	//
 	// CHECK__ERROR_SAME_OBJ_REPAIR
 	RepairMethod *string `json:"RepairMethod,omitempty" xml:"RepairMethod,omitempty"`
-	// Indicates whether the specific item is configured to be skipped after it fails. Valid values:
+	// Specifies whether to skip the specific item after it fails. Valid values:
 	//
-	// - **true**: Yes.
+	// 	- **true**: Yes.
 	//
-	// - **false**: No.
+	// 	- **false**: No.
 	//
 	// example:
 	//
@@ -1254,9 +1254,9 @@ type DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgress struct {
 	SourceSchema *string `json:"SourceSchema,omitempty" xml:"SourceSchema,omitempty"`
 	// The check result. Valid values:
 	//
-	// - **Failed**: The check failed.
+	// - **Failed**: failed.
 	//
-	// - **Success**: The check succeeded.
+	// - **Success**: succeeded.
 	//
 	// example:
 	//
@@ -1606,13 +1606,13 @@ func (s *DescribePreCheckStatusResponseBodyFullNetCheckJobStatusJobProgressLogs)
 }
 
 type DescribePreCheckStatusResponseBodyJobProgress struct {
-	// The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-16T08:01:31.000+00:00
 	BootTime *string `json:"BootTime,omitempty" xml:"BootTime,omitempty"`
-	// Indicates whether DTS supports skipping the specific item after it fails.
+	// Specifies whether DTS supports skipping the specific item after it fails.
 	//
 	// example:
 	//
@@ -1628,9 +1628,9 @@ type DescribePreCheckStatusResponseBodyJobProgress struct {
 	//
 	// example:
 	//
-	// CREATE TABLE `dtstestdata`.`order` (\\n`orderid`  int(11)     COMMENT \\"\\"   NOT NULL   , \\n`username`  char(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NULL   , \\n`ordertime`  datetime     COMMENT \\"\\"   NULL   , \\n`commodity`  varchar(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NULL   , \\n`phonenumber`  int(11)     COMMENT \\"\\"   NULL   , \\n`address`  text  CHARSET `utf8mb4` COLLATE `utf8mb4_general_ci`    COMMENT \\"\\"   NULL   \\n, PRIMARY KEY (`orderid`)) engine=InnoDB DEFAULT CHARSET=`gbk` DEFAULT COLLATE `gbk_chinese_ci` ROW_FORMAT= Dynamic comment = \\"\\" ;\\n
+	// CREATE TABLE `dtstestdata`.`order` (\n`orderid`  int(11)     COMMENT \"\"   NOT NULL   , \n`username`  char(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NULL   , \n`ordertime`  datetime     COMMENT \"\"   NULL   , \n`commodity`  varchar(32)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NULL   , \n`phonenumber`  int(11)     COMMENT \"\"   NULL   , \n`address`  text  CHARSET `utf8mb4` COLLATE `utf8mb4_general_ci`    COMMENT \"\"   NULL   \n, PRIMARY KEY (`orderid`)) engine=InnoDB DEFAULT CHARSET=`gbk` DEFAULT COLLATE `gbk_chinese_ci` ROW_FORMAT= Dynamic comment = \"\" ;\n
 	DdlSql *string `json:"DdlSql,omitempty" xml:"DdlSql,omitempty"`
-	// The incremental migration or synchronization latency.
+	// The incremental data migration or synchronization latency.
 	//
 	// example:
 	//
@@ -1642,7 +1642,7 @@ type DescribePreCheckStatusResponseBodyJobProgress struct {
 	//
 	// dtstestdata_new
 	DestSchema *string `json:"DestSchema,omitempty" xml:"DestSchema,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
@@ -1660,19 +1660,19 @@ type DescribePreCheckStatusResponseBodyJobProgress struct {
 	//
 	// CHECK__ERROR_SAME_OBJ
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
-	// The completion time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format (UTC).
+	// The time when the specific item was completed. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>ZZ format in UTC.
 	//
 	// example:
 	//
 	// 2022-03-16T08:01:34.000+00:00
 	FinishTime *string `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The ID recorded in the metadatabase.
+	// The ID of the record in the metadatabase.
 	//
 	// example:
 	//
 	// 5632
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+	// Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
 	//
 	// - **N**: No.
 	//
@@ -1702,29 +1702,29 @@ type DescribePreCheckStatusResponseBodyJobProgress struct {
 	//
 	// CHECK_CONN_DEST_DETAIL
 	Names *string `json:"Names,omitempty" xml:"Names,omitempty"`
-	// The item number.
+	// The serial number of the item.
 	//
 	// example:
 	//
 	// 10
 	OrderNum *int32 `json:"OrderNum,omitempty" xml:"OrderNum,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
 	// demo
 	ParentObj *string `json:"ParentObj,omitempty" xml:"ParentObj,omitempty"`
-	// The solution if the specific item fails.
+	// The repair method corresponding to the failure of the specific item.
 	//
 	// example:
 	//
 	// CHECK__ERROR_SAME_OBJ_REPAIR
 	RepairMethod *string `json:"RepairMethod,omitempty" xml:"RepairMethod,omitempty"`
-	// Indicates whether the specific item is configured to be skipped after it fails. Valid values:
+	// Specifies whether to skip the specific item after it fails. Valid values:
 	//
-	// - **true**: Yes.
+	// 	- **true**: Yes.
 	//
-	// - **false**: No.
+	// 	- **false**: No.
 	//
 	// example:
 	//
@@ -2027,13 +2027,13 @@ type DescribePreCheckStatusResponseBodyJobProgressLogs struct {
 	//
 	// example:
 	//
-	// CREATE TABLE `dtstestdata`.`customer` (\\n`runoob_id`  int(10) unsigned   auto_increment  COMMENT \\"\\"   NOT NULL   , \\n`runoob_title`  varchar(100)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NOT NULL   , \\n`runoob_author1216`  varchar(40)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \\"\\"   NOT NULL   , \\n`submission_date1216`  date     COMMENT \\"\\"   NULL   \\n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \\"\\" ;\\n
+	// CREATE TABLE `dtstestdata`.`customer` (\n`runoob_id`  int(10) unsigned   auto_increment  COMMENT \"\"   NOT NULL   , \n`runoob_title`  varchar(100)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NOT NULL   , \n`runoob_author1216`  varchar(40)  CHARSET `utf8` COLLATE `utf8_general_ci`    COMMENT \"\"   NOT NULL   , \n`submission_date1216`  date     COMMENT \"\"   NULL   \n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \"\" ;\n
 	ErrData *string `json:"ErrData,omitempty" xml:"ErrData,omitempty"`
 	// The DTS error message when the specific item fails.
 	//
 	// example:
 	//
-	// DTS-1020042 Execute sql error sql: Table \\"customer\\" already exists
+	// DTS-1020042 Execute sql error sql: Table \"customer\" already exists
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
 	// The error type.
 	//
@@ -2148,7 +2148,7 @@ func (s *DescribePreCheckStatusResponseBodyNetworkDiagnosisResult) Validate() er
 }
 
 type DescribePreCheckStatusResponseBodyNetworkDiagnosisResultDiagnosis struct {
-	// The documentation URL for the China site.
+	// The documentation URL for China.
 	//
 	// example:
 	//
@@ -2246,13 +2246,13 @@ func (s *DescribePreCheckStatusResponseBodyNetworkDiagnosisResultDiagnosis) Vali
 type DescribePreCheckStatusResponseBodySubDistributedJobStatus struct {
 	// The task code, which indicates the type of the queried subtask. Valid values:
 	//
-	// - **01**: Precheck.
+	// - **01**: precheck.
 	//
-	// - **02**: Schema migration or initial schema synchronization.
+	// - **02**: schema migration or initial schema synchronization.
 	//
-	// - **03**: Full data migration or initial full data synchronization.
+	// - **03**: full data migration or initial full data synchronization.
 	//
-	// - **04**: Incremental data migration or incremental data synchronization.
+	// - **04**: incremental data migration or incremental data synchronization.
 	//
 	// example:
 	//
@@ -2290,7 +2290,7 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatus struct {
 	//
 	// - **Failed**: Failed.
 	//
-	// - **Catched**: Incremental migration or synchronization in progress.
+	// - **Catched**: Incremental data migration or synchronization in progress.
 	//
 	// - **Finished**: Finished.
 	//
@@ -2391,7 +2391,7 @@ func (s *DescribePreCheckStatusResponseBodySubDistributedJobStatus) Validate() e
 }
 
 type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct {
-	// The start time of the specific item, in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format (UTC).
+	// The start time of the specific item. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -2399,9 +2399,9 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	BootTime *string `json:"BootTime,omitempty" xml:"BootTime,omitempty"`
 	// Indicates whether DTS supports skipping the item after it fails. Valid values:
 	//
-	// 	- **true**: Yes.
+	// 	- **true**: yes.
 	//
-	// 	- **false**: No.
+	// 	- **false**: no.
 	//
 	// example:
 	//
@@ -2419,7 +2419,7 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	//
 	// None
 	DdlSql *string `json:"DdlSql,omitempty" xml:"DdlSql,omitempty"`
-	// The incremental data migration or synchronization latency.
+	// The incremental data migration latency or synchronization latency.
 	//
 	// example:
 	//
@@ -2431,11 +2431,11 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	//
 	// databasetest
 	DestSchema *string `json:"DestSchema,omitempty" xml:"DestSchema,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
-	// None
+	// 1
 	DiffRow *int64 `json:"DiffRow,omitempty" xml:"DiffRow,omitempty"`
 	// The error details when the specific item fails.
 	//
@@ -2449,7 +2449,7 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	//
 	// ODPS project does not exist odps.`huijin
 	ErrMsg *string `json:"ErrMsg,omitempty" xml:"ErrMsg,omitempty"`
-	// The completion time. The time follows the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time is displayed in UTC.
+	// The completion time. The time is displayed in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format in UTC.
 	//
 	// example:
 	//
@@ -2461,7 +2461,7 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	//
 	// 3890****
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Indicates whether the specific item is directly ignored to proceed to the next specific item. Valid values:
+	// Specifies whether to directly ignore the specific item and skip to the next specific item. Valid values:
 	//
 	// - **N**: No.
 	//
@@ -2491,19 +2491,19 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	//
 	// metricRuleTargets-20180308houe
 	Names *string `json:"Names,omitempty" xml:"Names,omitempty"`
-	// The item number.
+	// The serial number of the item.
 	//
 	// example:
 	//
 	// 1
 	OrderNum *int32 `json:"OrderNum,omitempty" xml:"OrderNum,omitempty"`
-	// This parameter will be deprecated soon.
+	// **[Deprecated]*	- This parameter will be deprecated soon.
 	//
 	// example:
 	//
 	// None
 	ParentObj *string `json:"ParentObj,omitempty" xml:"ParentObj,omitempty"`
-	// The solution to a precheck failure.
+	// The repair method used when the precheck fails.
 	//
 	// example:
 	//
@@ -2511,9 +2511,9 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	RepairMethod *string `json:"RepairMethod,omitempty" xml:"RepairMethod,omitempty"`
 	// Indicates whether the task is skipped. Valid values:
 	//
-	// - **true**: Yes.
+	// - **true**: yes.
 	//
-	// - **false**: No.
+	// - **false**: no.
 	//
 	// example:
 	//
@@ -2537,7 +2537,7 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgress struct
 	//
 	// - **Failed**: Failed.
 	//
-	// - **Catched**: Incremental migration or synchronization in progress.
+	// - **Catched**: Incremental data migration or synchronization in progress.
 	//
 	// - **Finished**: Finished.
 	//
@@ -2818,7 +2818,7 @@ type DescribePreCheckStatusResponseBodySubDistributedJobStatusJobProgressLogs st
 	//
 	// example:
 	//
-	// CREATE TABLE `dtstestdata`.`customer` (\\n`runoob_id` int(10) unsigned auto_increment COMMENT \\"\\" NOT NULL , \\n`runoob_title` varchar(100) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \\"\\" NOT NULL , \\n`runoob_author1216` varchar(40) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \\"\\" NOT NULL , \\n`submission_date1216` date COMMENT \\"\\" NULL \\n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \\"\\" ;\\n
+	// CREATE TABLE `dtstestdata`.`customer` (\n`runoob_id` int(10) unsigned auto_increment COMMENT \"\" NOT NULL , \n`runoob_title` varchar(100) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \"\" NOT NULL , \n`runoob_author1216` varchar(40) CHARSET `utf8` COLLATE `utf8_general_ci` COMMENT \"\" NOT NULL , \n`submission_date1216` date COMMENT \"\" NULL \n, PRIMARY KEY (`runoob_id`)) engine=InnoDB AUTO_INCREMENT=200001 DEFAULT CHARSET=`utf8` DEFAULT COLLATE `utf8_general_ci` ROW_FORMAT= Dynamic comment = \"\" ;\n
 	ErrData *string `json:"ErrData,omitempty" xml:"ErrData,omitempty"`
 	// The specific error message.
 	//

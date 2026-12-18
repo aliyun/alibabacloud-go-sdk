@@ -32,23 +32,23 @@ type iPreCheckCreateGadOrderResponseBody interface {
 }
 
 type PreCheckCreateGadOrderResponseBody struct {
-	// The dynamic error code. This parameter is deprecated and will be phased out.
+	// The dynamic error code. This parameter is deprecated and will be removed.
 	//
 	// example:
 	//
 	// 403
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace %s in the error message returned by the ErrMessage parameter.
+	// The dynamic error message, which is used to replace the %s placeholder in the error message returned by the ErrMessage parameter.
 	//
-	// > If the ErrMessage parameter returns The Value of Input Parameter %s is not valid and the DynamicMessage parameter returns JobId, the JobId request parameter is invalid.
+	// > If the ErrMessage parameter returns "The Value of Input Parameter %s is not valid" and the DynamicMessage parameter returns "JobId", it indicates that the JobId request parameter is invalid.
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
-	// The error code returned if the call fails.
+	// The error code returned when the call fails.
 	//
 	// example:
 	//
 	// InternalError
 	ErrCode *string `json:"ErrCode,omitempty" xml:"ErrCode,omitempty"`
-	// The error message returned if the call fails.
+	// The error message returned when the call fails.
 	//
 	// example:
 	//
@@ -72,13 +72,17 @@ type PreCheckCreateGadOrderResponseBody struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// C166D79D-436B-45F0-B5A5-25E1959F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values: true: The call was successful. false: The call failed.
+	// Indicates whether the call was successful. Valid values:
+	//
+	// - true: successful
+	//
+	// - false: failed
 	//
 	// example:
 	//

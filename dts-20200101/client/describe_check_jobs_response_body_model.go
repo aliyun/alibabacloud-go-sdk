@@ -34,15 +34,15 @@ type iDescribeCheckJobsResponseBody interface {
 }
 
 type DescribeCheckJobsResponseBody struct {
-	// The information about the verification tasks.
+	// The verification task information.
 	CheckJobs []*DescribeCheckJobsResponseBodyCheckJobs `json:"CheckJobs,omitempty" xml:"CheckJobs,omitempty" type:"Repeated"`
-	// The dynamic error code. This parameter will be deprecated.
+	// The dynamic error code. This parameter will be deprecated soon.
 	//
 	// example:
 	//
 	// 403
 	DynamicCode *string `json:"DynamicCode,omitempty" xml:"DynamicCode,omitempty"`
-	// The dynamic error message, which is used to replace **%s*	- in the error message of the **ErrMessage*	- parameter. > If **ErrMessage*	- returns **The value of input parameter %s is not valid*	- and **DynamicMessage*	- returns **[1,2,3]**, it indicates that the **DtsJobId*	- request parameter is invalid.
+	// The dynamic error message, which is used to replace **%s*	- in the error message of the **ErrMessage*	- parameter. > If **ErrMessage*	- returns **thevalueofinputparameter%sisnotvalid*	- and **DynamicMessage*	- returns **[1,2,3]**, it indicates that the **DtsJobId*	- request parameter is invalid.
 	//
 	// example:
 	//
@@ -221,9 +221,9 @@ func (s *DescribeCheckJobsResponseBody) Validate() error {
 type DescribeCheckJobsResponseBodyCheckJobs struct {
 	// The billing method. Valid values:
 	//
-	// - **POSTPAY**: pay-as-you-go.
+	// - **POSTPAY**: pay-as-you-go
 	//
-	// - **PREPAY**: subscription.
+	// - **PREPAY**: subscription
 	//
 	// example:
 	//
@@ -237,9 +237,9 @@ type DescribeCheckJobsResponseBodyCheckJobs struct {
 	CheckPoint *int64 `json:"CheckPoint,omitempty" xml:"CheckPoint,omitempty"`
 	// The data validation method. Valid values:
 	//
-	// - **1**: Full data validation.
+	// - **1**: full validation
 	//
-	// - **2**: Incremental data validation.
+	// - **2**: incremental validation
 	//
 	// example:
 	//
@@ -257,13 +257,13 @@ type DescribeCheckJobsResponseBodyCheckJobs struct {
 	//
 	// 1
 	DiffSum *int64 `json:"DiffSum,omitempty" xml:"DiffSum,omitempty"`
-	// The ID of the data migration, synchronization, or change tracking instance.
+	// The ID of the migration, synchronization, or change tracking instance.
 	//
 	// example:
 	//
 	// dtsz8tc99sy2158b36
 	DtsInstanceID *string `json:"DtsInstanceID,omitempty" xml:"DtsInstanceID,omitempty"`
-	// The ID of the data migration, synchronization, or change tracking task.
+	// The ID of the migration, synchronization, or change tracking task.
 	//
 	// example:
 	//
@@ -283,7 +283,7 @@ type DescribeCheckJobsResponseBodyCheckJobs struct {
 	//
 	// c3d12dii27t632g
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The instance specifications.
+	// The instance type.
 	//
 	// example:
 	//
@@ -295,17 +295,17 @@ type DescribeCheckJobsResponseBodyCheckJobs struct {
 	//
 	// dtstest
 	JobName *string `json:"JobName,omitempty" xml:"JobName,omitempty"`
-	// The ID of the task.
+	// The ID of the task step.
 	//
 	// example:
 	//
 	// as0e1ks426bq3z0
 	JobStepId *string `json:"JobStepId,omitempty" xml:"JobStepId,omitempty"`
-	// This parameter will be deprecated.
+	// This parameter will be deprecated soon.
 	//
 	// example:
 	//
-	// ****
+	// migrate
 	ParentJobType *string `json:"ParentJobType,omitempty" xml:"ParentJobType,omitempty"`
 	// The region ID.
 	//
@@ -315,9 +315,9 @@ type DescribeCheckJobsResponseBodyCheckJobs struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The verification result. Valid values:
 	//
-	// - **0**: Passed.
+	// - **0**: The verification passed.
 	//
-	// - **1**: Failed.
+	// - **1**: The verification failed.
 	//
 	// example:
 	//

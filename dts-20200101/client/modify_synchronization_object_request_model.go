@@ -26,7 +26,7 @@ type iModifySynchronizationObjectRequest interface {
 }
 
 type ModifySynchronizationObjectRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will soon be deprecated.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated.
 	//
 	// example:
 	//
@@ -47,9 +47,9 @@ type ModifySynchronizationObjectRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The synchronization direction. Valid values:
 	//
-	// - **Forward**: Forward.
+	// - **Forward**: forward synchronization.
 	//
-	// - **Reverse**: Reverse.
+	// - **Reverse**: reverse synchronization.
 	//
 	// > - Default value: **Forward**.
 	//

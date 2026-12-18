@@ -26,14 +26,14 @@ type iDescribeInitializationStatusRequest interface {
 }
 
 type DescribeInitializationStatusRequest struct {
-	// The ID of the Alibaba Cloud account. You do not need to specify this parameter. This parameter will be deprecated soon.
+	// The ID of the Alibaba Cloud account. You do not need to specify this parameter because it will be deprecated soon.
 	//
 	// example:
 	//
 	// 12323344****
 	AccountId *string `json:"AccountId,omitempty" xml:"AccountId,omitempty"`
 	OwnerId   *string `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: any integer greater than **0*	- and less than or equal to the maximum value of the Integer data type. Default value: **1**.
+	// The page number. The value must be greater than **0*	- and cannot exceed the maximum value of the Integer data type. Default value: **1**.
 	//
 	// example:
 	//

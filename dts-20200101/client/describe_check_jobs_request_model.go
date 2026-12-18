@@ -34,17 +34,17 @@ type DescribeCheckJobsRequest struct {
 	CheckJobId *string `json:"CheckJobId,omitempty" xml:"CheckJobId,omitempty"`
 	// The data validation method. Valid values:
 	//
-	// - **1**: Full data validation.
+	// - **1**: full validation
 	//
-	// - **2**: Incremental data validation.
+	// - **2**: incremental validation
 	//
-	// - **3**: All.
+	// - **3**: all
 	//
 	// example:
 	//
 	// 1
 	CheckType *int32 `json:"CheckType,omitempty" xml:"CheckType,omitempty"`
-	// The ID of the data migration instance. You can call the **DescribeMigrationJobs*	- operation to query the instance ID.
+	// The ID of the data migration instance. You can call the **DescribeMigrationJobs*	- operation to query the ID.
 	//
 	// example:
 	//
