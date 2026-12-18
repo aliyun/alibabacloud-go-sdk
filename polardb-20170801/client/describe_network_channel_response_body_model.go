@@ -72,13 +72,29 @@ type DescribeNetworkChannelResponseBodyChannelInfos struct {
 	//
 	// ch4
 	ChannelName *string `json:"ChannelName,omitempty" xml:"ChannelName,omitempty"`
-	// The source instance name.
+	// The channel status. Valid values:
+	//
+	// - Active: Available.
+	//
+	// - NeedRebuild: The channel is currently unavailable and needs to be rebuilt. Solution: Call CreateNetworkChannel with the same name and set RebuildIfExists to true to rebuild the channel in place. If the channel cannot be rebuilt in place, delete the channel and recreate it with all parameters.
+	//
+	// example:
+	//
+	// Active
+	ChannelStatus *string `json:"ChannelStatus,omitempty" xml:"ChannelStatus,omitempty"`
+	// The name of the source instance.
 	//
 	// example:
 	//
 	// pc-*************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the elastic network interfaces (ENIs) used by the reverse access link of the network channel. The network interface controller (NIC) is used for the connection.
+	// The ID of the reverse endpoint anchored by the reverse access link of the network channel.
+	//
+	// example:
+	//
+	// ep-2z********
+	EndpointId *string `json:"EndpointId,omitempty" xml:"EndpointId,omitempty"`
+	// The ID of the elastic network interface controller (NIC) used by the reverse access link of the network channel.
 	//
 	// example:
 	//
@@ -96,7 +112,7 @@ type DescribeNetworkChannelResponseBodyChannelInfos struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The target instance name.
+	// The name of the target instance.
 	//
 	// example:
 	//
@@ -140,8 +156,16 @@ func (s *DescribeNetworkChannelResponseBodyChannelInfos) GetChannelName() *strin
 	return s.ChannelName
 }
 
+func (s *DescribeNetworkChannelResponseBodyChannelInfos) GetChannelStatus() *string {
+	return s.ChannelStatus
+}
+
 func (s *DescribeNetworkChannelResponseBodyChannelInfos) GetDBClusterId() *string {
 	return s.DBClusterId
+}
+
+func (s *DescribeNetworkChannelResponseBodyChannelInfos) GetEndpointId() *string {
+	return s.EndpointId
 }
 
 func (s *DescribeNetworkChannelResponseBodyChannelInfos) GetEniId() *string {
@@ -181,8 +205,18 @@ func (s *DescribeNetworkChannelResponseBodyChannelInfos) SetChannelName(v string
 	return s
 }
 
+func (s *DescribeNetworkChannelResponseBodyChannelInfos) SetChannelStatus(v string) *DescribeNetworkChannelResponseBodyChannelInfos {
+	s.ChannelStatus = &v
+	return s
+}
+
 func (s *DescribeNetworkChannelResponseBodyChannelInfos) SetDBClusterId(v string) *DescribeNetworkChannelResponseBodyChannelInfos {
 	s.DBClusterId = &v
+	return s
+}
+
+func (s *DescribeNetworkChannelResponseBodyChannelInfos) SetEndpointId(v string) *DescribeNetworkChannelResponseBodyChannelInfos {
+	s.EndpointId = &v
 	return s
 }
 

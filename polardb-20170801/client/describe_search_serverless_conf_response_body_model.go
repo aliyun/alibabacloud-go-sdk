@@ -38,7 +38,7 @@ type DescribeSearchServerlessConfResponseBody struct {
 	//
 	// pc-bp10gr51qasnl****
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the Search cluster queried through the associated PolarDB primary cluster.
+	// The ID of the Search cluster queried through the association with the PolarDB primary cluster.
 	//
 	// example:
 	//
@@ -50,31 +50,31 @@ type DescribeSearchServerlessConfResponseBody struct {
 	//
 	// 5E71541A-6007-4DCC-A38A-F872C31FEB45
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The unit is PCU, excluding defined specifications. When the feature is enabled, this value indicates the current saved upper limit of additional elastic PCUs. When the feature is disabled, this value indicates the maximum allowed additional elastic PCUs for the instance, which serves as a reference when you enable the feature. A non-zero value does not indicate that the feature is enabled. Use TraditionalScaleMaxThreshold to validate the maximum settings during modification.
+	// The upper limit of additional elastic PCUs per node, in PCUs. This value does not include defined specifications. If the feature is enabled, this value indicates the current saved upper limit of additional elastic PCUs. If the feature is disabled, this value indicates the maximum allowed additional elastic PCUs for the instance, which serves as a reference for enabling the feature. A non-zero value does not indicate that the feature is enabled. Use TraditionalScaleMaxThreshold to validate the upper limit setting during modification.
 	//
 	// example:
 	//
 	// 16
 	ScaleMax *string `json:"ScaleMax,omitempty" xml:"ScaleMax,omitempty"`
-	// The unit is PCU, excluding defined specifications. When the feature is enabled, this value indicates the current saved lower limit of additional elastic PCUs. When the feature is disabled, this value is 0. You cannot determine whether the feature is enabled based solely on this value.
+	// The lower limit of additional elastic PCUs per node, in PCUs. This value does not include defined specifications. If the feature is enabled, this value indicates the current saved lower limit of additional elastic PCUs. If the feature is disabled, this value is 0. You cannot determine whether the feature is enabled based solely on this value.
 	//
 	// example:
 	//
 	// 0
 	ScaleMin *string `json:"ScaleMin,omitempty" xml:"ScaleMin,omitempty"`
-	// The current saved CPU scale-up threshold for Search, in percentage. This field may not be returned when the feature is disabled.
+	// The current saved CPU scale-up threshold of Search, in percentage. This field may not be returned if the feature is disabled.
 	//
 	// example:
 	//
 	// 80
 	ServerlessRuleCpuEnlargeThreshold *int32 `json:"ServerlessRuleCpuEnlargeThreshold,omitempty" xml:"ServerlessRuleCpuEnlargeThreshold,omitempty"`
-	// The current saved CPU scale-down threshold for Search, in percentage. This field may not be returned when the feature is disabled.
+	// The current saved CPU scale-down threshold of Search, in percentage. This field may not be returned if the feature is disabled.
 	//
 	// example:
 	//
 	// 50
 	ServerlessRuleCpuShrinkThreshold *int32 `json:"ServerlessRuleCpuShrinkThreshold,omitempty" xml:"ServerlessRuleCpuShrinkThreshold,omitempty"`
-	// The current saved elastic sensitivity for Search. Valid values: normal: standard. flexible: sensitive. This field may not be returned when the feature is disabled.
+	// The current saved elastic sensitivity of Search. Valid values: normal: Standard. flexible: Sensitive. This field may not be returned if the feature is disabled.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type DescribeSearchServerlessConfResponseBody struct {
 	//
 	// 1
 	Switchs *string `json:"Switchs,omitempty" xml:"Switchs,omitempty"`
-	// The maximum allowed additional elastic PCUs for the current instance, in PCUs, excluding defined specifications. This value is returned regardless of whether the feature is enabled or disabled. It is used to validate ScaleMax and does not represent the current settings or actual usage. The value is dynamically determined by global configurations, customer UID policy, and instance configurations, with instance configurations having the highest priority.
+	// The maximum allowed additional elastic PCUs for the current instance, in PCUs. This value does not include defined specifications. This value is returned regardless of whether the feature is enabled or disabled. It is used to validate ScaleMax and does not represent the current configuration value or actual usage. The value is dynamically determined based on global configurations, customer UID policies, and instance configurations. Instance configurations have the highest priority.
 	//
 	// example:
 	//

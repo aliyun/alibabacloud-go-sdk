@@ -26,38 +26,38 @@ type iDescribeDBProxyPerformanceResponseBody interface {
 }
 
 type DescribeDBProxyPerformanceResponseBody struct {
-	// The ID of the cluster.
+	// The ID of the database cluster.
 	//
 	// example:
 	//
 	// pc-*****************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The type of the database engine.
+	// The compatible database type.
 	//
 	// example:
 	//
 	// MySQL
 	DBType *string `json:"DBType,omitempty" xml:"DBType,omitempty"`
-	// The version of the database engine.
+	// The compatible database version.
 	//
 	// example:
 	//
 	// 8.0
 	DBVersion *string `json:"DBVersion,omitempty" xml:"DBVersion,omitempty"`
-	// The end time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// The end time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
 	//
 	// example:
 	//
 	// 2020-09-23T01:01:00Z
 	EndTime         *string                                                `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	PerformanceKeys *DescribeDBProxyPerformanceResponseBodyPerformanceKeys `json:"PerformanceKeys,omitempty" xml:"PerformanceKeys,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// 35D3E3DA-4650-407A-BFF5-59BFF1******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The start time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// The start time of the query. The time is in the `yyyy-MM-ddTHH:mm:ssZ` format and displayed in UTC.
 	//
 	// example:
 	//

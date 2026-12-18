@@ -28,7 +28,7 @@ type iDescribeDBProxyPerformanceRequest interface {
 }
 
 type DescribeDBProxyPerformanceRequest struct {
-	// The ID of cluster.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -36,19 +36,19 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// pc-****************
 	DBClusterId *string `json:"DBClusterId,omitempty" xml:"DBClusterId,omitempty"`
-	// The ID of the endpoint.
+	// The ID of the PolarProxy endpoint. You can query cluster endpoints and custom endpoints, but not primary endpoints. If you do not specify this parameter, the cluster endpoint is queried by default.
 	//
 	// example:
 	//
 	// pe-****************
 	DBEndpointId *string `json:"DBEndpointId,omitempty" xml:"DBEndpointId,omitempty"`
-	// The ID of the node in the cluster. This parameter can be used to query the performance metrics of PolarProxy on different nodes. The following metrics are supported: PolarProxy_DBConns, PolarProxy_DBQps, and PolarProxy_DBActionOps.
+	// The ID of the database node. This parameter is used to query the metrics of PolarProxy on different database nodes. Supported metrics include PolarProxy_DBConns, PolarProxy_DBQps, and PolarProxy_DBActionOps.
 	//
 	// example:
 	//
 	// pi-****************
 	DBNodeId *string `json:"DBNodeId,omitempty" xml:"DBNodeId,omitempty"`
-	// The end of the time range to query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
+	// The end time of the query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//
@@ -56,13 +56,27 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// 2020-09-24T02:08Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The interval at which performance data is collected. Valid values: 5, 30, 60, 600, 1800, 3600, 86400, in seconds.
+	// The data granularity. Valid values:
+	//
+	// - 5
+	//
+	// - 30
+	//
+	// - 60
+	//
+	// - 600
+	//
+	// - 1800
+	//
+	// - 3600
+	//
+	// - 86400
 	//
 	// example:
 	//
 	// 60
 	Interval *string `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The performance metrics that you want to query. Separate multiple indicators with commas (,). For more information, see [Performance parameters](https://help.aliyun.com/document_detail/141787.html).
+	// The performance metrics to query. Separate multiple values with commas (,). For more information about the parameters, see [Performance metrics](https://help.aliyun.com/document_detail/141787.html).
 	//
 	// This parameter is required.
 	//
@@ -70,7 +84,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// PolarProxy_CpuUsage
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The beginning of the time range to query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
+	// The start time of the query. Specify the time in the `yyyy-MM-ddTHH:mmZ` format. The time must be in UTC.
 	//
 	// This parameter is required.
 	//
@@ -78,7 +92,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// 2020-09-23T01:01Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// Special metric. Set the value to tair, which indicates the PolarTair architecture.
+	// The special metric. Currently, only tair (PolarTair architecture) is supported.
 	//
 	// example:
 	//
