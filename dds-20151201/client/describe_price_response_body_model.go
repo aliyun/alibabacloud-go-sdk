@@ -24,11 +24,11 @@ type iDescribePriceResponseBody interface {
 }
 
 type DescribePriceResponseBody struct {
-	// The order information list.
+	// The list of order information.
 	Order *DescribePriceResponseBodyOrder `json:"Order,omitempty" xml:"Order,omitempty" type:"Struct"`
 	// The order parameters.
 	//
-	// > This parameter is returned only when the **OrderParamOut*	- parameter is set to **true**.
+	// >This parameter is returned only when the **OrderParamOut*	- parameter is set to **true**.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type DescribePriceResponseBodyOrder struct {
 	//
 	// ""
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// Indicates whether a contract discount is applied.
+	// Specifies whether a contract discount is applied.
 	//
 	// example:
 	//
@@ -159,13 +159,13 @@ type DescribePriceResponseBodyOrder struct {
 	//
 	// 322.4
 	DiscountAmount *string `json:"DiscountAmount,omitempty" xml:"DiscountAmount,omitempty"`
-	// Indicates whether a contract discount is applied.
+	// Specifies whether a contract discount is applied.
 	//
 	// example:
 	//
 	// false
 	IsContractActivity *bool `json:"IsContractActivity,omitempty" xml:"IsContractActivity,omitempty"`
-	// The order message.
+	// The order information.
 	//
 	// example:
 	//
@@ -175,7 +175,7 @@ type DescribePriceResponseBodyOrder struct {
 	//
 	// example:
 	//
-	// "[{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"noUseYouhuiquan\":\"true\",\"activityId\":\"191156098xxxx\",\"activityExtraAttr\":\"{\\\"forbiddenCpsProfit\\\":\\\"true\\\",\\\"forbiddenCouponsRestricted\\\":\\\"true\\\",\\\"forbiddenAmbassadorProfit\\\":\\\"true\\\"}\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":906130,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB replica set--first purchase--1-year 	- discount--FT first purchase benefit\",\"promotionOptionNo\":\"19115609882xxxx\",\"promotionRuleIdList\":[2091xxxx],\"selected\":true,\"targetArticleItemCodes\":[]},{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"activityId\":\"1018040010xxxxx\",\"wanHuaOrderExpireSec\":\"604800\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":339799,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB annual discount\",\"promotionOptionNo\":\"10180400107xxxxx\",\"promotionRuleIdList\":[xxxxx],\"selected\":false,\"targetArticleItemCodes\":[]}]"
+	// "[{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"noUseYouhuiquan\":\"true\",\"activityId\":\"191156098xxxx\",\"activityExtraAttr\":\"{\\\"forbiddenCpsProfit\\\":\\\"true\\\",\\\"forbiddenCouponsRestricted\\\":\\\"true\\\",\\\"forbiddenAmbassadorProfit\\\":\\\"true\\\"}\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":906130,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB Replica Set--First Purchase--1-Year 	- Discount--ft First Purchase Benefit\",\"promotionOptionNo\":\"19115609882xxxx\",\"promotionRuleIdList\":[2091xxxx],\"selected\":true,\"targetArticleItemCodes\":[]},{\"activityCategory\":\"discount\",\"activityExtInfo\":{\"activityId\":\"1018040010xxxxx\",\"wanHuaOrderExpireSec\":\"604800\",\"isActivityIdFromWanHuaTong\":\"true\",\"isContractActivity\":\"false\"},\"canPromFee\":339799,\"optionCode\":\"wanhua_activity\",\"promotionName\":\"FY24--MongoDB Annual Discount\",\"promotionOptionNo\":\"10180400107xxxxx\",\"promotionRuleIdList\":[xxxxx],\"selected\":false,\"targetArticleItemCodes\":[]}]"
 	OptionalPromotions *string `json:"OptionalPromotions,omitempty" xml:"OptionalPromotions,omitempty"`
 	// The original price of the order.
 	//
@@ -187,7 +187,7 @@ type DescribePriceResponseBodyOrder struct {
 	//
 	// example:
 	//
-	// [{\"finalPromFee\":90xxx,\"optionCode\":\"wanhua_activity\",\"promType\":\"discount\",\"promotionId\":2091xxxx,\"promotionName\":\"New users purchasing ApsaraDB for MongoDB replica set for 1 year enjoy 	- discount, limited to 1 instance\"}]"
+	// [{\"finalPromFee\":90xxx,\"optionCode\":\"wanhua_activity\",\"promType\":\"discount\",\"promotionId\":2091xxxx,\"promotionName\":\"New users purchasing ApsaraDB for MongoDB Replica Set for 1 year enjoy a 	- discount, limited to 1 instance\"}]"
 	PromDetailList *string                                `json:"PromDetailList,omitempty" xml:"PromDetailList,omitempty"`
 	RuleIds        *DescribePriceResponseBodyOrderRuleIds `json:"RuleIds,omitempty" xml:"RuleIds,omitempty" type:"Struct"`
 	// Specifies whether to display the discount information.
@@ -608,13 +608,13 @@ type DescribePriceResponseBodyOrderDepreciateInfo struct {
 	//
 	// Sample discount
 	DifferentialName *string `json:"DifferentialName,omitempty" xml:"DifferentialName,omitempty"`
-	// Indicates whether a contract discount is applied.
+	// Specifies whether a contract discount is applied.
 	//
 	// example:
 	//
 	// false
 	IsContractActivity *bool `json:"IsContractActivity,omitempty" xml:"IsContractActivity,omitempty"`
-	// Specifies whether to display the price reduction margin.
+	// Specifies whether to display the price reduction percentage.
 	//
 	// example:
 	//
@@ -758,9 +758,9 @@ type DescribePriceResponseBodyOrderDepreciateInfoContractActivity struct {
 	//
 	// example:
 	//
-	// Contract discount_entire order_xxx% off
+	// Contract discount_Entire order_xxx% off
 	ActivityName *string `json:"ActivityName,omitempty" xml:"ActivityName,omitempty"`
-	// The final price after the discount.
+	// The amount after discount.
 	//
 	// example:
 	//

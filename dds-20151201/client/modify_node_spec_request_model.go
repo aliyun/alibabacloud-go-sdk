@@ -58,25 +58,25 @@ type iModifyNodeSpecRequest interface {
 }
 
 type ModifyNodeSpecRequest struct {
-	// Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is avoided. Default value: true (aligned).
+	// Specifies whether to automatically align the primary node to the primary zone after operations such as configuration changes for multi-zone instances. If you choose not to align the node, one primary/secondary switchover (transient disconnection) is reduced. Default value: true (aligned).
 	AlignPrimaryZone *bool `json:"AlignPrimaryZone,omitempty" xml:"AlignPrimaryZone,omitempty"`
 	// Specifies whether to enable automatic payment. Valid values:
 	//
-	// - **true*	- (default): Enables automatic payment. Make sure that your account has sufficient balance.
+	// - **true**: enables automatic payment. Make sure that your account has sufficient balance. This is the default value.
 	//
-	// - **false**: Disables automatic payment and requires manual payment.
+	// - **false**: disables automatic payment. You must manually pay the order.
 	//
 	// example:
 	//
 	// true
 	AutoPay *bool `json:"AutoPay,omitempty" xml:"AutoPay,omitempty"`
-	// The additional parameter that contains business information.
+	// The additional parameter for business information.
 	//
 	// example:
 	//
 	// {“ActivityId":"000000000"}
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
-	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can generate the value of this parameter on the client side. Make sure that the value is unique across different requests and contains a maximum of 64 ASCII characters. The value cannot contain non-ASCII characters.
+	// The client token that is used to ensure the idempotence of the request and prevent duplicate submissions. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
@@ -84,9 +84,9 @@ type ModifyNodeSpecRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to use a coupon. Valid values:
 	//
-	// - **default*	- or **null*	- (default): Uses a coupon.
+	// - **default*	- or **null**: uses a coupon. This is the default value.
 	//
-	// - **youhuiquan_promotion_option_id_for_blank**: Does not use a coupon.
+	// - **youhuiquan_promotion_option_id_for_blank**: does not use a coupon.
 	//
 	// example:
 	//
@@ -102,13 +102,13 @@ type ModifyNodeSpecRequest struct {
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
 	// Specifies whether to perform a dry run on the request. Valid values:
 	//
-	// - true: Performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+	// - true: performs a dry run without calling the operation. The system checks the request parameters, request format, service limits, and inventory. If the request fails the dry run, the corresponding error is returned. If the request passes the dry run, the DryRunOperation error code is returned.
 	//
-	// - false (default): Sends the normal request and directly performs the operation after the request passes the check.
+	// - false: sends a normal request. If the request passes the check, the operation is directly performed. This is the default value.
 	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The effective period of the configuration change. Valid values:
 	//
-	// - **Immediately*	- (default): The configuration change takes effect immediately.
+	// - **Immediately**: The configuration change immediately takes effect. This is the default value.
 	//
 	// - **MaintainTime**: The configuration change takes effect within the maintenance window of the instance.
 	//
@@ -118,7 +118,7 @@ type ModifyNodeSpecRequest struct {
 	EffectiveTime *string `json:"EffectiveTime,omitempty" xml:"EffectiveTime,omitempty"`
 	// The source of the request. Valid values:
 	//
-	// - **OpenApi**: The request is sent from OpenAPI.
+	// - **OpenApi**: The request is sent from OpenAPI Explorer.
 	//
 	// - **mongo_buy**: The request is sent from the console.
 	//
@@ -126,7 +126,7 @@ type ModifyNodeSpecRequest struct {
 	//
 	// OpenApi
 	FromApp *string `json:"FromApp,omitempty" xml:"FromApp,omitempty"`
-	// The specifications of the shard or mongos node. For more information, see [Instance specifications](https://help.aliyun.com/document_detail/57141.html).
+	// The specifications of the shard or mongos node. For more information, see [Instance types](https://help.aliyun.com/document_detail/57141.html).
 	//
 	// example:
 	//
@@ -142,11 +142,11 @@ type ModifyNodeSpecRequest struct {
 	//
 	// s-bp143e1b1637****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The storage space of the shard node. The step size is 10. Unit: GB.
+	// The storage capacity of the shard node. The step size is 10 GB. Unit: GB.
 	//
-	// - Local SSD: **10*	- to **2000**.
+	// - For local SSDs, valid values are **10*	- to **2000**.
 	//
-	// - PL1 ESSD: **20*	- to **16000**.
+	// - For PL1 ESSDs, valid values are **20*	- to **16000**.
 	//
 	// example:
 	//
@@ -154,9 +154,9 @@ type ModifyNodeSpecRequest struct {
 	NodeStorage *int32 `json:"NodeStorage,omitempty" xml:"NodeStorage,omitempty"`
 	// The order type. Valid values:
 	//
-	// - **UPGRADE**: Upgrade.
+	// - **UPGRADE**: upgrade.
 	//
-	// - **DOWNGRADE**: Downgrade.
+	// - **DOWNGRADE**: downgrade.
 	//
 	// example:
 	//
@@ -184,7 +184,7 @@ type ModifyNodeSpecRequest struct {
 	SwitchTime *string `json:"SwitchTime,omitempty" xml:"SwitchTime,omitempty"`
 	// The destination hidden zone for zone migration.
 	//
-	// 	Notice: Only cloud disk instances are supported.</notice>
+	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
 	//
 	// example:
 	//
@@ -192,15 +192,15 @@ type ModifyNodeSpecRequest struct {
 	TargetHiddenZoneId *string `json:"TargetHiddenZoneId,omitempty" xml:"TargetHiddenZoneId,omitempty"`
 	// The destination secondary zone for zone migration.
 	//
-	// 	Notice: Only cloud disk instances are supported.</notice>
+	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
 	//
 	// example:
 	//
 	// cn-hangzhou-e
 	TargetSecondaryZoneId *string `json:"TargetSecondaryZoneId,omitempty" xml:"TargetSecondaryZoneId,omitempty"`
-	// The ID of the destination vSwitch for zone migration.
+	// The destination vSwitch ID for zone migration.
 	//
-	// 	Notice: Only cloud disk instances are supported.</notice>
+	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
 	//
 	// example:
 	//
@@ -208,7 +208,7 @@ type ModifyNodeSpecRequest struct {
 	TargetVswitchId *string `json:"TargetVswitchId,omitempty" xml:"TargetVswitchId,omitempty"`
 	// The destination primary zone for zone migration.
 	//
-	// 	Notice: Only cloud disk instances are supported.</notice>
+	// 	Notice: This parameter is supported only for cloud disk instances.</notice>
 	//
 	// example:
 	//

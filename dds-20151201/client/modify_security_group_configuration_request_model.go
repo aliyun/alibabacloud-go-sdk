@@ -24,7 +24,9 @@ type iModifySecurityGroupConfigurationRequest interface {
 }
 
 type ModifySecurityGroupConfigurationRequest struct {
-	// The ID of the instance.
+	// The ID of the instance. You can modify the security group configuration only when the instance is in the `Running` state. Before invoking this operation, you can invoke **DescribeDBInstanceAttribute*	- to query the instance status **DBInstanceStatus**.
+	//
+	// If the query result is `Running` but the modification still returns `OperationDenied.DBInstanceStatus`, check whether the instance is being migrated, restarted, or undergoing a configuration change. Wait for Related operations to complete, query the instance status again, and then retry.
 	//
 	// This parameter is required.
 	//
@@ -38,11 +40,9 @@ type ModifySecurityGroupConfigurationRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The ID of the ECS security group.
 	//
-	// > - You can bind up to 10 ECS security groups to an ApsaraDB for MongoDB instance.
+	// > - You can associate up to 10 ECS security groups with a single instance.
 	//
-	// >
-	//
-	// > - You can call the [DescribeSecurityGroup](https://help.aliyun.com/document_detail/25556.html) operation of ECS to query the security groups in the specified region.
+	// > - You can call the ECS [DescribeSecurityGroup](https://help.aliyun.com/document_detail/25556.html) operation to query the security group IDs in the target region.
 	//
 	// This parameter is required.
 	//

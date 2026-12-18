@@ -62,29 +62,29 @@ type iModifyBackupPolicyRequest interface {
 }
 
 type ModifyBackupPolicyRequest struct {
-	// The high-frequency backup frequency. Valid values:
+	// The backup frequency of high-frequency backups. Valid values:
 	//
-	// - **-1**: Disables high-frequency backups.
+	// - **-1**: disables high-frequency backup.
 	//
-	// - **30**: Every 30 minutes.
+	// - **30**: every 30 minutes.
 	//
-	// - **60**: Every 1 hour.
+	// - **60**: every 1 hour.
 	//
-	// - **120**: Every 2 hours.
+	// - **120**: every 2 hours.
 	//
-	// - **180**: Every 3 hours.
+	// - **180**: every 3 hours.
 	//
-	// - **240**: Every 4 hours.
+	// - **240**: every 4 hours.
 	//
-	// - **360**: Every 6 hours.
+	// - **360**: every 6 hours.
 	//
-	// - **480**: Every 8 hours.
+	// - **480**: every 8 hours.
 	//
-	// - **720**: Every 12 hours.
+	// - **720**: every 12 hours.
 	//
-	// > - If **SnapshotBackupType*	- is set to **Standard**, this parameter must be set to **-1**.
+	// >- If **SnapshotBackupType*	- is set to **Standard**, this parameter must be set to **-1**.
 	//
-	// > - If **SnapshotBackupType*	- is set to **Flash*	- and this parameter is set to a value greater than 0, high-frequency backups take effect.
+	// >- If **SnapshotBackupType*	- is set to **Flash*	- and this parameter is set to a value greater than 0, high-frequency backup takes effect.
 	//
 	// example:
 	//
@@ -92,29 +92,29 @@ type ModifyBackupPolicyRequest struct {
 	BackupInterval *string `json:"BackupInterval,omitempty" xml:"BackupInterval,omitempty"`
 	// The number of days for which full backups are retained.
 	//
-	// > - For users who created instances before September 10, 2021, the default retention period is 7 days.
+	// > - For users who registered before September 10, 2021, the default retention period is 7 days.
 	//
-	// > - For new users who created instances on or after September 10, 2021, the default retention period is 30 days.
+	// > - For users who registered on or after September 10, 2021, the default retention period is 30 days.
 	//
 	// example:
 	//
 	// 30
 	BackupRetentionPeriod *int64 `json:"BackupRetentionPeriod,omitempty" xml:"BackupRetentionPeriod,omitempty"`
-	// The backup data retention policy. Valid values:
+	// The data retention policy for backups. Valid values:
 	//
-	// - 0: Deletes all backup sets of the instance immediately when the instance is released.
+	// - **0**: deletes all backup sets of the instance immediately after the instance is released.
 	//
-	// - 1: An automatic backup is performed when the instance is released, and the backup set is retained for long-term retention (LTR).
+	// - **1**: automatically creates a backup when the instance is released and retains the backup set for long-term retention (LTR).
 	//
-	// - 2: An automatic backup is performed when the instance is released, and all backup sets of the cluster are retained for long-term retention (LTR).
+	// - **2**: automatically creates a backup when the instance is released and retains all backup sets of the cluster for long-term retention (LTR).
 	//
-	// For more information, see [Long-term retention backups](https://help.aliyun.com/document_detail/2779111.html).
+	// For more information, see [Long-term retention backup](https://help.aliyun.com/document_detail/2779111.html).
 	//
 	// example:
 	//
 	// 2
 	BackupRetentionPolicyOnClusterDeletion *int32 `json:"BackupRetentionPolicyOnClusterDeletion,omitempty" xml:"BackupRetentionPolicyOnClusterDeletion,omitempty"`
-	// The days of the week when cross-region backup is performed. Valid values:
+	// The backup cycle for cross-region backup. Valid values:
 	//
 	// 1. Monday: Monday.
 	//
@@ -132,9 +132,9 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// > This parameter is required for cross-region backup.
 	//
-	// > - If you specify multiple values, separate them with commas (,).
+	// > - Separate multiple values with commas (,).
 	//
-	// > - When the backup settings are set to standard backup, the value must be a subset of the PreferredBackupPeriod backup epoch.
+	// > - If the backup is set to standard backup, this value must be a subset of the backup cycle specified by PreferredBackupPeriod.
 	//
 	// example:
 	//
@@ -142,9 +142,9 @@ type ModifyBackupPolicyRequest struct {
 	CrossBackupPeriod *string `json:"CrossBackupPeriod,omitempty" xml:"CrossBackupPeriod,omitempty"`
 	// The operation policy for cross-region backup. Valid values:
 	//
-	// - update: Modifies the cross-region backup policy.
+	// - **update**: modifies the cross-region backup policy.
 	//
-	// - delete: Deletes the cross-region backup policy.
+	// - **delete**: deletes the cross-region backup policy.
 	//
 	// > This parameter is required for cross-region backup.
 	//
@@ -152,11 +152,11 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// update
 	CrossBackupType *string `json:"CrossBackupType,omitempty" xml:"CrossBackupType,omitempty"`
-	// The retention type for cross-region log backup. Valid values:
+	// The retention type for cross-region log backups. Valid values:
 	//
-	// - delay: Retains backups for a specified period.
+	// - **delay**: retains backups for a specified period.
 	//
-	// - never: Never expires.
+	// - **never**: never expires.
 	//
 	// > This parameter is required for cross-region backup.
 	//
@@ -164,7 +164,7 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// delay
 	CrossLogRetentionType *string `json:"CrossLogRetentionType,omitempty" xml:"CrossLogRetentionType,omitempty"`
-	// The retention period for cross-region log backup. Valid values: 3 to 1825 days. The value must be less than or equal to the value of CrossRetentionValue.
+	// The retention period for cross-region log backups. Valid values: 3 to 1825 days. The value must be less than or equal to the value of CrossRetentionValue.
 	//
 	//
 	// > This parameter is required for cross-region backup.
@@ -175,9 +175,9 @@ type ModifyBackupPolicyRequest struct {
 	CrossLogRetentionValue *int32 `json:"CrossLogRetentionValue,omitempty" xml:"CrossLogRetentionValue,omitempty"`
 	// The retention type for cross-region backup. Valid values:
 	//
-	// - delay: Retains backups for a specified period.
+	// - **delay**: retains backups for a specified period.
 	//
-	// - never: Never expires.
+	// - **never**: never expires.
 	//
 	// > This parameter is required for cross-region backup.
 	//
@@ -216,11 +216,11 @@ type ModifyBackupPolicyRequest struct {
 	DestRegion *string `json:"DestRegion,omitempty" xml:"DestRegion,omitempty"`
 	// Specifies whether to enable log backup. Valid values:
 	//
-	// - **0**: Disables log backup. This is the default value.
+	// - **0**: disables log backup. This is the default value.
 	//
-	// - **1**: Enables log backup.
+	// - **1**: enables log backup.
 	//
-	// 	Notice: Sharded cluster instances do not support disabling log backup.</notice>
+	// 	Notice: You cannot disable log backup for sharded cluster instances.
 	//
 	// example:
 	//
@@ -230,9 +230,9 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// > This parameter is required for cross-region backup.
 	//
-	// > - 1: Enables cross-region log backup. This value is required for sharded cluster instances. For replica set instances, this value is required if you want to support cross-region point-in-time recovery.
+	// > - 1: enables cross-region log backup. For sharded cluster instances, this parameter must be set to 1. For replica set instances, this parameter must be set to 1 if you want to support cross-region point-in-time recovery.
 	//
-	// > - 0: Disables cross-region log backup.
+	// > - 0: disables cross-region log backup.
 	//
 	// example:
 	//
@@ -246,13 +246,13 @@ type ModifyBackupPolicyRequest struct {
 	HighFrequencyBackupRetention *int64 `json:"HighFrequencyBackupRetention,omitempty" xml:"HighFrequencyBackupRetention,omitempty"`
 	// The instance type. Valid values:
 	//
-	// - replicate
+	// - **replicate**: replica set instance.
 	//
-	// - sharding
+	// - **sharding**: sharded cluster instance.
 	//
-	// > - This parameter is required when the backup recovery type is set to rebuilding a deleted instance.
+	// >- This parameter is required when the backup recovery type is set to rebuilding a deleted instance.
 	//
-	// > - This parameter is required when the backup recovery type is set to cloning an instance from cross-region backup.
+	// >- This parameter is required when the backup recovery type is set to cloning from a cross-region backup.
 	//
 	// example:
 	//
@@ -284,9 +284,10 @@ type ModifyBackupPolicyRequest struct {
 	//
 	// - **Sunday**: Sunday.
 	//
-	// 	Notice: To ensure data security, back up your MongoDB data at least twice a week.</notice>
+	// 	Notice: To ensure data security, back up your MongoDB instance at least twice a week.
 	//
-	// > If you specify multiple values, separate them with commas (,).
+	//
+	// > Separate multiple values with commas (,).
 	//
 	// example:
 	//
@@ -294,7 +295,7 @@ type ModifyBackupPolicyRequest struct {
 	PreferredBackupPeriod *string `json:"PreferredBackupPeriod,omitempty" xml:"PreferredBackupPeriod,omitempty"`
 	// The time period during which backups are performed. The format is <i>HH:mm</i>Z-<i>HH:mm</i>Z (UTC).
 	//
-	// > The time period is limited to 1 hour.
+	// > The time window is limited to 1 hour.
 	//
 	// example:
 	//
@@ -302,7 +303,7 @@ type ModifyBackupPolicyRequest struct {
 	PreferredBackupTime *string `json:"PreferredBackupTime,omitempty" xml:"PreferredBackupTime,omitempty"`
 	// Specifies whether to enable hourly sparse backup. Valid values:
 	//
-	// - true: If the backup frequency is set to minutes, all snapshots taken within 1 hour from the current time are retained. For snapshots taken more than 1 hour but within 24 hours from the current time, only the first snapshot taken after the hour is retained.
+	// - true: If the backup frequency is set to minutes, all snapshots taken within 1 hour before the current time are retained. For snapshots taken more than 1 hour but within 24 hours before the current time, only the first snapshot taken after each hour is retained.
 	//
 	// - false: All snapshots taken within the high-frequency backup retention period are retained.
 	//
@@ -314,19 +315,19 @@ type ModifyBackupPolicyRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The snapshot backup type. Valid values:
 	//
-	// - **Flash**: Backup within seconds.
+	// - **Flash**: backup within seconds.
 	//
-	// - **Standard**: Standard backup. This is the default value.
+	// - **Standard**: standard backup. This is the default value.
 	//
 	// example:
 	//
 	// Standard
 	SnapshotBackupType *string `json:"SnapshotBackupType,omitempty" xml:"SnapshotBackupType,omitempty"`
-	// The region where the instance is deployed.
+	// The region where the instance resides.
 	//
 	// >
 	//
-	// > - This parameter is required to recover deleted instances.
+	// > - This parameter is required to recover a deleted instance.
 	//
 	// > - This parameter is required for cross-region backup.
 	//

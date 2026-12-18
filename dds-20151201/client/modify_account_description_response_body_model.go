@@ -14,7 +14,7 @@ type iModifyAccountDescriptionResponseBody interface {
 }
 
 type ModifyAccountDescriptionResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

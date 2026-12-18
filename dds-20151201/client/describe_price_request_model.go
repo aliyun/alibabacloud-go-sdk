@@ -40,7 +40,7 @@ type iDescribePriceRequest interface {
 }
 
 type DescribePriceRequest struct {
-	// The additional business information.
+	// The additional parameter for business information.
 	//
 	// example:
 	//
@@ -48,23 +48,23 @@ type DescribePriceRequest struct {
 	BusinessInfo *string `json:"BusinessInfo,omitempty" xml:"BusinessInfo,omitempty"`
 	// The commodity code. Valid values:
 	//
-	// - **dds**: pay-as-you-go Replica Set Edition.
+	// - **dds**: Pay-as-you-go replica set instances.
 	//
-	// - **badds**: subscription Replica Set Edition.
+	// - **badds**: Subscription replica set instances.
 	//
-	// - **dds_sharding**: pay-as-you-go Sharded Cluster Edition.
+	// - **dds_sharding**: Pay-as-you-go sharded cluster instances.
 	//
-	// - **badds_sharding**: subscription Sharded Cluster Edition.
+	// - **badds_sharding**: Subscription sharded cluster instances.
 	//
-	// - **badds_sharding_intl**: subscription Sharded Cluster Edition (international site).
+	// - **badds_sharding_intl**: Subscription sharded cluster instances on the Alibaba Cloud International site.
 	//
-	// - **dds_sharding_intl**: pay-as-you-go Sharded Cluster Edition (international site).
+	// - **dds_sharding_intl**: Pay-as-you-go sharded cluster instances on the Alibaba Cloud International site.
 	//
-	// - **badds_sharding_jp**: subscription Sharded Cluster Edition (Japan site).
+	// - **badds_sharding_jp**: Subscription sharded cluster instances on the Alibaba Cloud Japan site.
 	//
-	// - **badds_intl**: subscription Replica Set Edition (international site).
+	// - **badds_intl**: Subscription replica set instances on the Alibaba Cloud International site.
 	//
-	// - **dds_intl**: pay-as-you-go Replica Set Edition (international site).
+	// - **dds_intl**: Pay-as-you-go replica set instances on the Alibaba Cloud International site.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type DescribePriceRequest struct {
 	//
 	// default
 	CouponNo *string `json:"CouponNo,omitempty" xml:"CouponNo,omitempty"`
-	// The JSON-formatted string that contains multiple pieces of instance information. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
+	// The JSON-formatted string that contains multiple pieces of information about the instance. For metric descriptions and more JSON format examples, see [DBInstances metric description for the DescribePrice operation](https://help.aliyun.com/document_detail/197291.html).
 	//
 	// This parameter is required.
 	//
@@ -88,7 +88,7 @@ type DescribePriceRequest struct {
 	//
 	// [ { "DBInstanceId":"dds-bp1b6e54e7cc****", "RegionId":"cn-hangzhou", "ZoneId":"cn-hangzhou-h", "Engine":"MongoDB", "EngineVersion":" 5.0", "DBInstanceClass":"mdb.shard.2x.xlarge.d", "DBInstanceStorage":30, "ChargeType":"PrePaid", "Period":1, "StorageType":"cloud_essd1" } ]
 	DBInstances *string `json:"DBInstances,omitempty" xml:"DBInstances,omitempty"`
-	// Specifies whether to ignore the existing nodes of the instance. If you set this parameter to true, the existing nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds for node deletion. If you set this parameter to false or do not specify this parameter, the default behavior is maintained, and unspecified nodes are supplemented based on the current configurations of the instance.
+	// Specifies whether to ignore the existing nodes of the instance. A value of true indicates that the original nodes of the instance are not automatically populated, and the price is queried only based on the nodes specified in DBInstances. This is used to calculate refunds in node deletion scenarios. A value of false or an unspecified value indicates that the original behavior is maintained, and the unspecified nodes are populated based on the current configurations of the instance.
 	IgnoreExistingNodes *bool `json:"IgnoreExistingNodes,omitempty" xml:"IgnoreExistingNodes,omitempty"`
 	// Specifies whether to return order parameters. Valid values:
 	//
@@ -106,7 +106,7 @@ type DescribePriceRequest struct {
 	//
 	// - **UPGRADE**: Modifies the configurations.
 	//
-	// - **RENEW**: Renews the instance.
+	// - **RENEW**: Renews an instance.
 	//
 	// This parameter is required.
 	//

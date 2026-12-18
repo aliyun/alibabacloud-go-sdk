@@ -30,7 +30,7 @@ type iResetAccountPasswordRequest interface {
 }
 
 type ResetAccountPasswordRequest struct {
-	// The name of the account whose password you want to reset. Set the value to **root**.
+	// The name of the account whose password you want to reset.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type ResetAccountPasswordRequest struct {
 	//
 	// - The password must be 8 to 32 characters in length.
 	//
-	// > For more information about how to handle special characters, see [What do I do if the connection fails because the username or password in the connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html)
+	// > For information about how to handle special characters, see [How do I resolve the issue where a connection fails because the username or password in the connection string contains special characters?](https://help.aliyun.com/document_detail/471568.html)
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type ResetAccountPasswordRequest struct {
 	//
 	// dds-bpxxxxxxxx
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The database to which the account belongs.
+	// The name of the database to which the account belongs.
 	//
 	// - The name cannot contain the following characters: \0, /, \, ., space, ", and $.
 	//

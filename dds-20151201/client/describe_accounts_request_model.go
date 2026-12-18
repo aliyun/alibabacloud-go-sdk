@@ -34,11 +34,11 @@ type DescribeAccountsRequest struct {
 	//
 	// root
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The account type.
+	// The account type. For replica set instances, the value is normal. For sharded cluster instances, the value is cs or db.
 	//
 	// example:
 	//
-	// normal
+	// normal、cs、db
 	CharacterType *string `json:"CharacterType,omitempty" xml:"CharacterType,omitempty"`
 	// The instance ID.
 	//
@@ -48,9 +48,9 @@ type DescribeAccountsRequest struct {
 	//
 	// dds-bp1fd530f271****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The filter condition for the database to which the account belongs. If this parameter is left empty, all accounts are returned. If this parameter is specified, only the accounts in the specified database are returned.
+	// The filter condition for the database to which the account belongs. If this parameter is left empty, all accounts are returned. If this parameter is specified, only accounts in the specified database are returned.
 	//
-	// > - Rule: When this parameter is not empty, the value must be 1 to 63 characters in length. It cannot contain `/`, `\`, `.`, spaces, `"`, or `$`, and the value cannot be `local`. Otherwise, the `InvalidParameter` error is reported.
+	// > - Rule: If this parameter is not empty, it must be 1 to 63 characters in length. It cannot contain `/`, `\`, `.`, spaces, `"`, or `$`, and the value cannot be `local`. Otherwise, the `InvalidParameter` error is returned.
 	//
 	// example:
 	//
