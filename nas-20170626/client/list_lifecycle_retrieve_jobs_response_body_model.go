@@ -22,7 +22,7 @@ type iListLifecycleRetrieveJobsResponseBody interface {
 }
 
 type ListLifecycleRetrieveJobsResponseBody struct {
-	// The collection of data retrieval task information.
+	// The collection of data retrieval tasks.
 	LifecycleRetrieveJobs []*ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs `json:"LifecycleRetrieveJobs,omitempty" xml:"LifecycleRetrieveJobs,omitempty" type:"Repeated"`
 	// The page number.
 	//
@@ -119,7 +119,7 @@ func (s *ListLifecycleRetrieveJobsResponseBody) Validate() error {
 type ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs struct {
 	// The time when the task was created.
 	//
-	// The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+	// The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
 	//
 	// example:
 	//
@@ -131,7 +131,7 @@ type ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs struct {
 	//
 	// 100
 	DiscoveredFileCount *int64 `json:"DiscoveredFileCount,omitempty" xml:"DiscoveredFileCount,omitempty"`
-	// The ID of the file system.
+	// The file system ID.
 	//
 	// example:
 	//
@@ -177,7 +177,7 @@ type ListLifecycleRetrieveJobsResponseBodyLifecycleRetrieveJobs struct {
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
 	// The time when the task was updated.
 	//
-	// The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
+	// The time is displayed in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format.
 	//
 	// example:
 	//

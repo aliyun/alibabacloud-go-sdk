@@ -22,7 +22,7 @@ type iListLifecycleRetrieveJobsRequest interface {
 }
 
 type ListLifecycleRetrieveJobsRequest struct {
-	// The ID of the file system.
+	// The file system ID.
 	//
 	// example:
 	//

@@ -1201,7 +1201,7 @@ func (client *Client) CancelFilesetQuota(request *CancelFilesetQuotaRequest) (_r
 //
 // Description:
 //
-// Only general-purpose NAS file systems support this feature.
+// Only General-purpose NAS file systems support this feature.
 //
 // @param request - CancelLifecycleRetrieveJobRequest
 //
@@ -1253,7 +1253,7 @@ func (client *Client) CancelLifecycleRetrieveJobWithOptions(request *CancelLifec
 //
 // Description:
 //
-// Only general-purpose NAS file systems support this feature.
+// Only General-purpose NAS file systems support this feature.
 //
 // @param request - CancelLifecycleRetrieveJobRequest
 //
@@ -5356,6 +5356,72 @@ func (client *Client) DeleteLifecyclePolicy(request *DeleteLifecyclePolicyReques
 	runtime := &dara.RuntimeOptions{}
 	_result = &DeleteLifecyclePolicyResponse{}
 	_body, _err := client.DeleteLifecyclePolicyWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a data retrieval task.
+//
+// @param request - DeleteLifecycleRetrieveJobRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteLifecycleRetrieveJobResponse
+func (client *Client) DeleteLifecycleRetrieveJobWithOptions(request *DeleteLifecycleRetrieveJobRequest, runtime *dara.RuntimeOptions) (_result *DeleteLifecycleRetrieveJobResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.FileSystemId) {
+		query["FileSystemId"] = request.FileSystemId
+	}
+
+	if !dara.IsNil(request.JobId) {
+		query["JobId"] = request.JobId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteLifecycleRetrieveJob"),
+		Version:     dara.String("2017-06-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteLifecycleRetrieveJobResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Deletes a data retrieval task.
+//
+// @param request - DeleteLifecycleRetrieveJobRequest
+//
+// @return DeleteLifecycleRetrieveJobResponse
+func (client *Client) DeleteLifecycleRetrieveJob(request *DeleteLifecycleRetrieveJobRequest) (_result *DeleteLifecycleRetrieveJobResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DeleteLifecycleRetrieveJobResponse{}
+	_body, _err := client.DeleteLifecycleRetrieveJobWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -10134,7 +10200,7 @@ func (client *Client) ListDirectoriesAndFiles(request *ListDirectoriesAndFilesRe
 
 // Summary:
 //
-// Retrieves a list of created data retrieval tasks.
+// Queries a list of created data retrieval tasks.
 //
 // Description:
 //
@@ -10198,7 +10264,7 @@ func (client *Client) ListLifecycleRetrieveJobsWithOptions(request *ListLifecycl
 
 // Summary:
 //
-// Retrieves a list of created data retrieval tasks.
+// Queries a list of created data retrieval tasks.
 //
 // Description:
 //
@@ -13199,7 +13265,7 @@ func (client *Client) TagResources(request *TagResourcesRequest) (_result *TagRe
 
 // Summary:
 //
-// Deletes the specified resource tags.
+// Deletes the tags of a specified resource.
 //
 // @param request - UntagResourcesRequest
 //
@@ -13255,7 +13321,7 @@ func (client *Client) UntagResourcesWithOptions(request *UntagResourcesRequest, 
 
 // Summary:
 //
-// Deletes the specified resource tags.
+// Deletes the tags of a specified resource.
 //
 // @param request - UntagResourcesRequest
 //

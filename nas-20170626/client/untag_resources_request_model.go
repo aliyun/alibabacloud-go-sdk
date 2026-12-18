@@ -20,25 +20,17 @@ type iUntagResourcesRequest interface {
 }
 
 type UntagResourcesRequest struct {
-	// Specifies whether to remove all tags from the target file system.
+	// Specifies whether to unbind all tags from the target file system. This parameter takes effect only when TagKey.N is empty. Valid values:
 	//
-	// This parameter takes effect only when TagKey.N is empty.
+	// - true: Unbinds all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.
 	//
-	// Valid values:
-	//
-	// - true: Removes all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.
-	//
-	// - false: Does not execute the operation and directly returns a success response.
-	//
-	// Default value: false.
+	// - false (default): Does not execute the operation and directly returns a success response.
 	//
 	// example:
 	//
 	// false
 	All *bool `json:"All,omitempty" xml:"All,omitempty"`
-	// The list of resource IDs.
-	//
-	// The ID of the target resource. Valid values of N: 1 to 50.
+	// The list of resource IDs. The value of N ranges from 1 to 50.
 	//
 	// This parameter is required.
 	//
@@ -46,9 +38,7 @@ type UntagResourcesRequest struct {
 	//
 	// ["03e08484f0"]
 	ResourceId []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
-	// The resource type.
-	//
-	// Valid values:
+	// The resource type. Valid values:
 	//
 	// - filesystem: file system.
 	//
@@ -64,7 +54,7 @@ type UntagResourcesRequest struct {
 	//
 	// example:
 	//
-	// nastest
+	// ["nastest"]
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 
