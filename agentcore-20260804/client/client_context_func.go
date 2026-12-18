@@ -1640,37 +1640,37 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithContext(ctx context.C
 
 // Summary:
 //
-// Integrates DingTalk, Lark, or a custom identity provider into a workspace for enterprise account logon and user synchronization.
+// Integrates DingTalk, Lark, or a custom identity source into a workspace for enterprise account logon and user synchronization.
 //
 // Description:
 //
-// Integrates an enterprise identity provider into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
+// Integrates an enterprise identity source into a workspace to allow application users to log on with enterprise accounts or synchronize users from the enterprise address book to the workspace.
 //
-// DingTalk, Lark, and custom identity providers (`CustomSSO`) are supported. A workspace can be bound to only one identity provider. To change the integration method, you must unbind the current identity provider first.
+// DingTalk, Lark, and custom identity sources (CustomSSO) are supported. A workspace can be bound to only one identity source. To change the integration method, you must unbind the current identity source first.
 //
 // ### Select an integration method
 //
-// | Integration method | Scenario | Work completed by this operation |
+// | Integration method | Scenario | Task completed by this operation |
 //
 // | --- | --- | --- |
 //
 // | DingTalk or Lark | The enterprise already uses DingTalk or Lark and wants to integrate enterprise accounts and the address book. | Saves the enterprise application credentials and establishes a binding for subsequent logon and address book synchronization configuration. |
 //
-// | Custom identity provider (`CustomSSO`) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
+// | Custom identity source (CustomSSO) | The enterprise wants to integrate its own identity authentication and user management system. | Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration. |
 //
-// The user pool is used to save application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
+// A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.
 //
 // ### Bind DingTalk or Lark
 //
-// Fill in the enterprise application credentials in `metadata`: DingTalk requires `appKey`, `appSecret`, and `corpId`, while Lark requires `appId` and `appSecret`.
+// Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
 //
-// Logon is enabled by default. A user synchronization is performed by default upon the first binding. If you want to select departments before synchronization, set `syncOnBind=false`.
+// Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
 //
-// Subsequent address book change synchronization is controlled by `syncEnabled` and is disabled by default. When enabled, `encryptKey` and `verificationToken` must also be provided.
+// Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.
 //
-// ### Bind a custom identity provider
+// ### Bind a custom identity source
 //
-// When creating a `CustomSSO` binding, you only need to specify the identity provider type:
+// When you create a CustomSSO binding, you only need to specify the identity source type:
 //
 // ```http
 //
@@ -1680,15 +1680,15 @@ func (client *Client) CreateExternalAgentBootstrapTokenWithContext(ctx context.C
 //
 // ```
 //
-// This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in `metadata` or enable `loginEnabled` and `syncEnabled` during creation.
+// This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
 //
-// After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of `WAITING_CONFIGURATION` indicates that the user pool has been created and you can continue to configure the integration:
+// After creation, query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:
 //
 // - **Integrate enterprise account logon**: Call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) to save the SAML configuration of the enterprise identity system and enable logon as needed.
 //
-// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
+// - **Integrate user synchronization**: Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM) to enable AgentCore user synchronization.
 //
-// The two processes are independent of each other. You can select one or integrate both based on your business needs.
+// The two processes are independent of each other. You can select one or both based on your business requirements.
 //
 // @param tmpReq - CreateIdentityProviderRequest
 //
@@ -1804,37 +1804,37 @@ func (client *Client) CreateIdentityProviderSCIMCredentialWithContext(ctx contex
 
 // Summary:
 //
-// Initiates a manual synchronization of an identity source.
+// Initiates manual synchronization for an identity provider.
 //
 // Description:
 //
-// Synchronizes users from an enterprise identity source to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.
+// Synchronizes users from an enterprise identity provider to a workspace based on the saved department scope. This is applicable for importing users for the first time or manually updating workspace users after adjusting the synchronization scope.
 //
 // ### Prerequisites
 //
-// - The identity source is configured and its status is `READY`. You can also re-initiate the synchronization if the status is `SYNC_FAILED` after a previous synchronization failure.
+// - The identity provider is configured and its status is `READY`. You can also re-initiate synchronization if the status is `SYNC_FAILED` after a previous synchronization failure.
 //
-// - The user pool is ready, and no identity source operations are in progress.
+// - The user pool is ready, and no identity provider operations are in progress.
 //
-// - Manual synchronization uses the saved `syncScope`. You do not need to enable `syncEnabled`, which is used for subsequent address book change synchronization.
+// - Manual synchronization uses the saved `syncScope`. You do not need to enable `syncEnabled`, which is used for subsequent directory change synchronization.
 //
 // ### Steps for synchronizing by department
 //
-// **Step 1:*	- Query departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) and select the scope to be synchronized.
+// **Step 1:*	- Query departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) and select the scope to synchronize.
 //
-// **Step 2:*	- Save the `syncScope` by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider).
+// **Step 2:*	- Save the `syncScope` by calling [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), and then call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to wait for the configuration processing to complete.
 //
-// **Step 3:*	- Call this operation to initiate the synchronization and save the returned `taskId`.
+// **Step 3:*	- Call this operation to initiate synchronization and save the returned `taskId`.
 //
 // **Step 4:*	- Query the progress by calling [GetIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSyncJob). After the synchronization is complete, view the workspace user list.
 //
-// If you want to select departments before the initial synchronization, set `syncOnBind=false` when creating the identity source, and then perform the preceding steps.
+// If you want to select departments before the initial synchronization, set `syncOnBind=false` when creating the identity provider, and then perform the preceding steps.
 //
 // ### Synchronization results and re-execution
 //
 // Synchronization is subject to the maximum number of users allowed in the workspace. Narrowing the synchronization scope does not automatically delete users that have already been synchronized.
 //
-// A new synchronization task is created for each successful initiation. If a request times out or the response is lost, check the identity source status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) before deciding whether to resubmit the request.
+// Each successful initiation creates a new synchronization task. If a request times out or the response is lost, check the identity provider status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) before deciding whether to resubmit the request.
 //
 // @param request - CreateIdentityProviderSyncJobRequest
 //
@@ -2217,11 +2217,11 @@ func (client *Client) CreateMcpWithContext(ctx context.Context, workspaceId *str
 
 // Summary:
 //
-// Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
+// Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
 //
 // Description:
 //
-// Creates an extraction rule for a memory store by specifying the rule name, enabled status, and extraction strategy. When the rule is enabled, extraction is triggered after 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
+// Creates an extraction rule for a memory store, specifying the rule name, enabling status, and extraction strategy. After the rule is enabled, extraction is triggered when 8 pending extraction events accumulate in a session or when no new pending extraction events are added for 60 consecutive seconds.
 //
 // @param tmpReq - CreateMemoryRuleRequest
 //
@@ -2278,7 +2278,9 @@ func (client *Client) CreateMemoryRuleWithContext(ctx context.Context, workspace
 //
 // Description:
 //
-// Creates a long-term memory store in a workspace to organize the long-term memories and source sessions of an agent. After the memory store is created, you can call [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) to write messages or text, and call [SearchMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories) to retrieve memories based on semantic search.
+// Creates a long-term memory store (MemoryStore) in a workspace to organize the long-term memories and source sessions of an agent.
+//
+// After creation, you can write messages or text by using [AddMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/AddMemories) and retrieve memories by semantics by using [SearchMemories](https://api.aliyun.com/document/AgentCore/2026-08-04/SearchMemories).
 //
 // @param tmpReq - CreateMemoryStoreRequest
 //
@@ -3535,25 +3537,25 @@ func (client *Client) DeleteExternalAgentWithContext(ctx context.Context, worksp
 
 // Summary:
 //
-// Disconnects the identity source integration of a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.
+// Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.
 //
 // Description:
 //
-// Disconnects a workspace from an enterprise identity source. This operation is used to terminate identity federation or clear the current attachment before connecting to another identity source.
+// Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
 //
-// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, it also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
+// Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
 //
 // ### Preparations before disconnecting
 //
-// Remove the reference relationships between the related users and collaboration teams first. If any teams still reference these users, the operation rejects the disconnection request.
+// First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
 //
 // If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) or disable SCIM synchronization by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
 //
 // ### Verify the disconnection result
 //
-// The disconnection is executed in the background. After the request is accepted, the status `DISCONNECTING` is returned. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
+// The disconnection is executed in the background. After the request is accepted, the system returns `DISCONNECTING`. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
 //
-// - If the query returns `IdentityProviderNotFound`, the binding has been removed and the disconnection is complete.
+// - If the query returns `IdentityProviderNotFound`, the binding is removed and the disconnection is complete.
 //
 // - If the query returns `DISCONNECT_FAILED`, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
 //
@@ -3918,11 +3920,11 @@ func (client *Client) DeleteMemoryWithContext(ctx context.Context, workspaceId *
 
 // Summary:
 //
-// Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.
+// Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.
 //
 // Description:
 //
-// Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeatedly deleting the same rule returns a success response.
+// Deletes a specified memory rule. Subsequent new content is no longer extracted by using this rule. Existing memories are retained. Repeated deletion of the same rule returns a success response.
 //
 // @param request - DeleteMemoryRuleRequest
 //
@@ -4022,11 +4024,11 @@ func (client *Client) DeleteMemorySessionWithContext(ctx context.Context, worksp
 
 // Summary:
 //
-// Asynchronously deletes a MemoryStore and all its long-term memory.
+// Asynchronously deletes a MemoryStore and all long-term memory within it.
 //
 // Description:
 //
-// Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories in it.
+// Asynchronously deletes a specified long-term memory store (MemoryStore) and all long-term memories within it.
 //
 // @param request - DeleteMemoryStoreRequest
 //
@@ -6067,37 +6069,37 @@ func (client *Client) GetExternalAgentBootstrapOptionsWithContext(ctx context.Co
 
 // Summary:
 //
-// Queries the binding and expected configuration of a specified identity provider. If SAML is configured for CustomSSO, this operation retrieves the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.
+// Queries the binding and expected configuration of a specified identity provider. When SAML is configured for CustomSSO, this operation reads back the actual upstream SSO configuration. The SCIM status is queried through a separate API operation.
 //
 // Description:
 //
-// Queries the enterprise identity providers bound to a workspace to view the access configuration, logon and user synchronization switches, and configuration processing progress.
+// Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
 //
 // For a custom identity provider (`CustomSSO`), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
 //
-// ### How to interpret the query results
+// ### Understand the query results
 //
 // | Information | Purpose |
 //
 // | --- | --- |
 //
-// | `identityProviderType` | The currently connected identity provider, such as DingTalk, Lark, or a custom identity provider. |
+// | `identityProviderType` | The currently connected identity provider: DingTalk, Lark, or a custom identity provider. |
 //
 // | `loginEnabled` | Indicates whether enterprise account logon is enabled. |
 //
-// | `saml` | The saved SAML configuration of the enterprise identity system, used to backfill fields when editing the configuration. |
+// | `saml` | The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration. |
 //
-// | `configuration` | The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect. |
+// | `configuration` | The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect. |
 //
 // | `status` | The processing progress of the identity provider attachment or logon configuration. |
 //
-// When `CustomSSO` returns `WAITING_CONFIGURATION`, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
+// When `CustomSSO` returns `WAITING_CONFIGURATION`, the user pool is ready and the SAML logon configuration is pending. You can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
 //
-// After saving the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration processing is complete. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
+// After you save the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration is processed. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
 //
-// ### Query user synchronization status
+// ### Query the user synchronization status
 //
-// SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the receiver configuration and synchronization task results.
+// SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
 //
 // @param request - GetIdentityProviderRequest
 //
@@ -6308,31 +6310,31 @@ func (client *Client) GetIdentityProviderServiceProviderWithContext(ctx context.
 
 // Summary:
 //
-// Queries an identity source synchronization task.
+// Queries an identity provider synchronization task.
 //
 // Description:
 //
-// Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is completed.
+// Queries the progress, number of processed users, and failure reasons of a user synchronization task to track whether manual synchronization is complete.
 //
-// Use the `taskId` returned by [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) and keep the same workspace and identity source.
+// Use the taskId returned by [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) and keep the same workspace and identity provider.
 //
 // ### Determine synchronization results
 //
-// | `status` | Meaning and What to do next |
+// | `status` | Meaning and what to do next |
 //
 // | --- | --- |
 //
-// | `PENDING`, `RUNNING` | The task is not completed. You can continue to query the task. |
+// | `PENDING`, `RUNNING` | The node is not yet complete. You can continue to query it. |
 //
-// | `PAUSED` | The task is paused and has not ended. |
+// | `PAUSED` | The node is paused and has not ended. |
 //
-// | `SUCCESS` | The synchronization is completed. You can view the workspace users. |
+// | `SUCCESS` | The synchronization is complete. You can view the workspace users. |
 //
 // | `FAILED` | The synchronization failed. Check `failureReason`. |
 //
-// | `CANCELED` | The task is canceled. |
+// | `CANCELED` | The node is canceled. |
 //
-// `syncedUserCount` is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as the completion percentage. If the count is not obtained, `null` is returned.
+// `syncedUserCount` is the number of processed users, including updated existing users. It is not the number of newly added users and cannot be directly used as a completion percentage. If the count is not yet available, `null` is returned.
 //
 // @param request - GetIdentityProviderSyncJobRequest
 //
@@ -8955,29 +8957,29 @@ func (client *Client) ListIdentityProviderSCIMCredentialsWithContext(ctx context
 
 // Summary:
 //
-// Queries the summary of existing identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.
+// Queries the summary of identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.
 //
 // Description:
 //
 // Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
 //
-// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (`CustomSSO`). If no identity provider is bound, the returned `items` array is empty.
+// A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (`CustomSSO`). If no identity provider is bound, the returned `items` is an empty array.
 //
 // ### What you can view in the list
 //
-// The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of `CustomSSO` is `WAITING_CONFIGURATION`, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
+// The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of `CustomSSO` is `WAITING_CONFIGURATION`, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
 //
 // This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:
 //
-// - [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider): Retrieves the identity provider details and SAML logon configuration.
+// - [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider): Views the identity provider details and SAML logon configurations.
 //
 // - [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider): Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.
 //
-// - [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM): Queries the SCIM receiver configuration and user synchronization status.
+// - [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM): Views the SCIM receiver configurations and user synchronization status.
 //
 // ### Pagination
 //
-// Currently, at most one binding is returned. The `nextToken` parameter should be omitted or set to an empty string. The default value of `maxResults` is 10, and valid values are 1 to 100.
+// Currently, at most one binding is returned. `nextToken` should be omitted or passed as an empty string. The default value of `maxResults` is 10, and valid values are 1 to 100.
 //
 // @param request - ListIdentityProvidersRequest
 //
@@ -9604,11 +9606,11 @@ func (client *Client) ListMemoriesWithContext(ctx context.Context, workspaceId *
 
 // Summary:
 //
-// Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.
+// Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.
 //
 // Description:
 //
-// Performs a paged query of extraction rules in a memory store. Supports paging and filtering by name and enabled status, and returns rule configurations.
+// Queries extraction rules in a memory store by using paging. Supports filtering by name and enabled status, and returns rule configurations.
 //
 // @param request - ListMemoryRulesRequest
 //
@@ -9803,11 +9805,11 @@ func (client *Client) ListMemorySessionsWithContext(ctx context.Context, workspa
 
 // Summary:
 //
-// Queries MemoryStores in a specified workspace by using paging.
+// Performs a paged query of MemoryStores in a specified workspace with paging support.
 //
 // Description:
 //
-// Queries long-term memory stores (MemoryStores) in a workspace by using paging for selection or management.
+// Performs a paged query of the long-term memory stores (MemoryStores) in a workspace for selection or management with paging support.
 //
 // @param request - ListMemoryStoresRequest
 //
@@ -12880,11 +12882,11 @@ func (client *Client) UpdateExternalAgentWithContext(ctx context.Context, worksp
 
 // Summary:
 //
-// Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Lark support the logon switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC logon configuration and the logon switch. SCIM-based user synchronization is configured independently. Updates take effect asynchronously. You can call GetIdentityProvider to query the status.
+// Modifies the configuration of a bound identity provider in a specified workspace. DingTalk and Feishu support the login switch, address book synchronization switch, application configuration, and synchronization scope. CustomSSO supports SAML or OIDC login configurations and the login switch. SCIM user synchronization is configured independently. Updates take effect asynchronously. You can query the status by calling GetIdentityProvider.
 //
 // Description:
 //
-// Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on.
+// Modifies the logon or address book configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).
 //
 // ### Select the configuration to modify
 //
@@ -12892,27 +12894,27 @@ func (client *Client) UpdateExternalAgentWithContext(ctx context.Context, worksp
 //
 // | --- | --- |
 //
-// | DingTalk (DingTalk), Lark (Feishu) | Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item. |
+// | DingTalk (`DingTalk`), Feishu (`Feishu`) | Enterprise application credentials `metadata`, login switch `loginEnabled`, address book change synchronization switch `syncEnabled`, and synchronization scope `syncScope`. You must submit at least one item. |
 //
-// | Custom identity provider (CustomSSO) | SAML protocol protocol, logon configuration saml, and logon switch loginEnabled. SCIM-based user synchronization is configured independently by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
+// | Custom identity provider (`CustomSSO`) | SAML protocol `protocol`, login configuration `saml`, and login switch `loginEnabled`. SCIM user synchronization is configured independently by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
 //
-// ### Update DingTalk or Lark
+// ### Update DingTalk or Feishu
 //
-// The metadata parameter is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+// `metadata` is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include `encryptKey` and `verificationToken`.
 //
 // To adjust synchronized departments:
 //
-// **Step 1:*	- Call [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments) to query and select departments.
+// **Step 1:*	- Query and select departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments).
 //
-// **Step 2:*	- Call this operation to save syncScope. If you omit this field or pass `null`, the current scope is retained.
+// **Step 2:*	- Save `syncScope` by using this operation. If you omit this field or pass `null`, the current scope is retained.
 //
-// **Step 3:*	- Call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to wait for the configuration processing to complete, and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
+// **Step 3:*	- Wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
 //
-// Saving the scope does not automatically trigger a full synchronization. The syncEnabled parameter controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
+// Saving the scope does not automatically trigger a full synchronization. `syncEnabled` controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
 //
 // ### Configure custom single sign-on
 //
-// CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and configure it in the enterprise identity system. Then, fill in the enterprise-side information in the saml parameter.
+// `CustomSSO` uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) and configure it in the enterprise identity system. Then, fill in the enterprise-side information in `saml`.
 //
 // Choose one of the following two methods:
 //
@@ -12920,19 +12922,19 @@ func (client *Client) UpdateExternalAgentWithContext(ctx context.Context, worksp
 //
 // | --- | --- |
 //
-// | Import metadata | metadataXml: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path. |
+// | Import metadata | `metadataXml`: a single IdP metadata XML text exported from the enterprise identity provider, with a maximum size of 1 MiB. Enter the XML content instead of a download URL or file path. |
 //
-// | Manual entry | Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates. |
+// | Manual entry | Provide `entityId`, `loginUrl`, `bindingType`, and `x509Certificates` at the same time. Use an HTTPS login URL and a valid signing certificate. Set `bindingType` to `HTTP-Redirect` or `HTTP-POST`. You can provide up to two certificates. |
 //
-// The entityId parameter cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL take precedence.
+// The `entityId` cannot be changed after it is saved. If the XML contains both binding methods at the same time, `HTTP-POST` and its corresponding URL take precedence.
 //
-// After saving the configuration, set loginEnabled to `true` to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to `false` disables logon and retains the existing configuration.
+// After saving the configuration, set `loginEnabled=true` to enable logon. You can also enable it when submitting a valid SAML configuration. Setting it to `false` disables logon and retains the existing configuration.
 //
 // ### Confirm that the configuration takes effect
 //
-// After the request is accepted, the UPDATING status is usually returned. Call [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) to query the progress. The READY status indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+// After the request is accepted, `UPDATING` is usually returned. Query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). `READY` indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
 //
-// If the request times out, query the current configuration and processing status first, and then decide whether to retry. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the processing result of SCIM.
+// If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
 //
 // @param tmpReq - UpdateIdentityProviderRequest
 //
@@ -13465,11 +13467,11 @@ func (client *Client) UpdateMemoryWithContext(ctx context.Context, workspaceId *
 
 // Summary:
 //
-// Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.
+// Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.
 //
 // Description:
 //
-// Updates the name, description, enabled status, or extraction strategy of a memory rule. At least one field to update must be provided. Fields that are not provided retain their original values.
+// Updates the name, description, enabled status, or extraction strategy of a memory rule. You must specify at least one field to update. Unspecified fields remain unchanged.
 //
 // @param tmpReq - UpdateMemoryRuleRequest
 //

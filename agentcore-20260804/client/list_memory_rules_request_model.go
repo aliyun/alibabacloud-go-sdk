@@ -20,21 +20,21 @@ type iListMemoryRulesRequest interface {
 }
 
 type ListMemoryRulesRequest struct {
-	// Filters the rules by enabled status.
+	// Specifies whether the rule is enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The maximum number of records per page.
+	// The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// nameLike
+	// The keyword used for fuzzy filtering by name.
 	//
 	// example:
 	//
 	// Preference
 	NameLike *string `json:"nameLike,omitempty" xml:"nameLike,omitempty"`
-	// The pagination token returned for the same resource and filter conditions.
+	// The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filter conditions unchanged.
 	//
 	// example:
 	//

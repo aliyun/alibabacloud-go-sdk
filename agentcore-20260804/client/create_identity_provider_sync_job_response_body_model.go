@@ -48,7 +48,7 @@ type CreateIdentityProviderSyncJobResponseBody struct {
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The unique identifier of the request. Provide this value when you troubleshoot issues.
+	// The unique identifier of the request. Provide this value when troubleshooting issues.
 	//
 	// example:
 	//
@@ -134,37 +134,37 @@ func (s *CreateIdentityProviderSyncJobResponseBody) Validate() error {
 }
 
 type CreateIdentityProviderSyncJobResponseBodyData struct {
-	// The current execution phase of the AgentCore asynchronous task. This may not be returned if the task has not started.
+	// The current execution stage of the AgentCore asynchronous task. This field may not be returned if the task has not started.
 	//
 	// example:
 	//
 	// SYNC
 	CurrentStep *string `json:"currentStep,omitempty" xml:"currentStep,omitempty"`
-	// The failure summary of the asynchronous task. This is not returned when no failure information is available. You can use this in combination with taskId and requestId for troubleshooting.
+	// The failure summary of the asynchronous task. This field is not returned if no failure information is available. You can use this field together with taskId and requestId for troubleshooting.
 	//
 	// example:
 	//
 	// The identity provider synchronization job failed.
 	FailureReason *string `json:"failureReason,omitempty" xml:"failureReason,omitempty"`
-	// The status of the synchronization task. Valid values: PENDING: to be executed; RUNNING: executing; PAUSED: paused; SUCCESS: successful; FAILED: failed; CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Poll the status until it reaches a terminal state to determine the result.
+	// The status of the synchronization task. Valid values: PENDING: To be executed. RUNNING: In progress. PAUSED: Paused. SUCCESS: Successful. FAILED: Failed. CANCELED: Canceled. The first three values represent non-terminal states, and the last three represent terminal states. Query the status until a terminal state is reached to determine the result.
 	//
 	// example:
 	//
 	// SUCCESS
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This is not returned when no statistics are available.
+	// The number of user entries that have been locally read and written or updated, including existing users. This does not represent the number of newly added users or the synchronization percentage. This field is not returned when no statistics are available.
 	//
 	// example:
 	//
 	// 12
 	SyncedUserCount *int32 `json:"syncedUserCount,omitempty" xml:"syncedUserCount,omitempty"`
-	// The downstream AgentIdentity synchronization task ID. This is not returned if the task has not been created. You cannot use this ID instead of taskId to call GetIdentityProviderSyncJob.
+	// The downstream AgentIdentity synchronization task ID. This field is not returned if the task has not been created. You cannot use this ID in place of taskId to call GetIdentityProviderSyncJob.
 	//
 	// example:
 	//
 	// syncjob_0123456789abcdef0123456789abcdef
 	SynchronizationJobId *string `json:"synchronizationJobId,omitempty" xml:"synchronizationJobId,omitempty"`
-	// The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity source when querying.
+	// The local AgentCore task ID returned by CreateIdentityProviderSyncJob. This is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity provider when querying.
 	//
 	// example:
 	//

@@ -132,7 +132,7 @@ type GetMemoryStoreResponseBodyData struct {
 	//
 	// 2026-09-23T10:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The description of the MemoryStore.
+	// The MemoryStore description.
 	//
 	// example:
 	//
@@ -152,6 +152,8 @@ type GetMemoryStoreResponseBodyData struct {
 	//
 	// Extract only long-term preferences explicitly expressed by the user
 	ExtractInstructions *string `json:"extractInstructions,omitempty" xml:"extractInstructions,omitempty"`
+	// The historical backfill and incremental consumption progress returned when an SLS source is bound.
+	ImportProgress *GetMemoryStoreResponseBodyDataImportProgress `json:"importProgress,omitempty" xml:"importProgress,omitempty" type:"Struct"`
 	// The number of valid memories. You can query this by calling GetMemoryStore.
 	//
 	// example:
@@ -164,12 +166,14 @@ type GetMemoryStoreResponseBodyData struct {
 	//
 	// ms-2f5f9c5a8d0e4c3b
 	MemoryStoreId *string `json:"memoryStoreId,omitempty" xml:"memoryStoreId,omitempty"`
-	// The name of the MemoryStore. It cannot be modified after creation.
+	// The MemoryStore name. It cannot be modified after creation.
 	//
 	// example:
 	//
 	// customer-memory
 	MemoryStoreName *string `json:"memoryStoreName,omitempty" xml:"memoryStoreName,omitempty"`
+	// The automatic import source bound during creation. This field is returned only for memory spaces configured with external imports.
+	Source *GetMemoryStoreResponseBodyDataSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
 	// The lifecycle status of the MemoryStore.
 	//
 	// example:
@@ -182,7 +186,7 @@ type GetMemoryStoreResponseBodyData struct {
 	//
 	// 2026-09-23T10:05:00Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The AgentCore workspace ID.
+	// The ID of the AgentCore workspace.
 	//
 	// example:
 	//
@@ -218,6 +222,10 @@ func (s *GetMemoryStoreResponseBodyData) GetExtractInstructions() *string {
 	return s.ExtractInstructions
 }
 
+func (s *GetMemoryStoreResponseBodyData) GetImportProgress() *GetMemoryStoreResponseBodyDataImportProgress {
+	return s.ImportProgress
+}
+
 func (s *GetMemoryStoreResponseBodyData) GetMemoryCount() *int64 {
 	return s.MemoryCount
 }
@@ -228,6 +236,10 @@ func (s *GetMemoryStoreResponseBodyData) GetMemoryStoreId() *string {
 
 func (s *GetMemoryStoreResponseBodyData) GetMemoryStoreName() *string {
 	return s.MemoryStoreName
+}
+
+func (s *GetMemoryStoreResponseBodyData) GetSource() *GetMemoryStoreResponseBodyDataSource {
+	return s.Source
 }
 
 func (s *GetMemoryStoreResponseBodyData) GetStatus() *string {
@@ -267,6 +279,11 @@ func (s *GetMemoryStoreResponseBodyData) SetExtractInstructions(v string) *GetMe
 	return s
 }
 
+func (s *GetMemoryStoreResponseBodyData) SetImportProgress(v *GetMemoryStoreResponseBodyDataImportProgress) *GetMemoryStoreResponseBodyData {
+	s.ImportProgress = v
+	return s
+}
+
 func (s *GetMemoryStoreResponseBodyData) SetMemoryCount(v int64) *GetMemoryStoreResponseBodyData {
 	s.MemoryCount = &v
 	return s
@@ -279,6 +296,11 @@ func (s *GetMemoryStoreResponseBodyData) SetMemoryStoreId(v string) *GetMemorySt
 
 func (s *GetMemoryStoreResponseBodyData) SetMemoryStoreName(v string) *GetMemoryStoreResponseBodyData {
 	s.MemoryStoreName = &v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyData) SetSource(v *GetMemoryStoreResponseBodyDataSource) *GetMemoryStoreResponseBodyData {
+	s.Source = v
 	return s
 }
 
@@ -300,6 +322,16 @@ func (s *GetMemoryStoreResponseBodyData) SetWorkspaceId(v string) *GetMemoryStor
 func (s *GetMemoryStoreResponseBodyData) Validate() error {
 	if s.Encryption != nil {
 		if err := s.Encryption.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.ImportProgress != nil {
+		if err := s.ImportProgress.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Source != nil {
+		if err := s.Source.Validate(); err != nil {
 			return err
 		}
 	}
@@ -325,13 +357,13 @@ type GetMemoryStoreResponseBodyDataEncryption struct {
 	//
 	// ****abcdef
 	MaskedKeyId *string `json:"maskedKeyId,omitempty" xml:"maskedKeyId,omitempty"`
-	// The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+	// The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed encryption), and CUSTOMER_MANAGED (customer-managed encryption).
 	//
 	// example:
 	//
 	// NONE
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).
+	// The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables are verified) and UNVERIFIED (coverage is pending verification).
 	//
 	// example:
 	//
@@ -393,5 +425,174 @@ func (s *GetMemoryStoreResponseBodyDataEncryption) SetScope(v string) *GetMemory
 }
 
 func (s *GetMemoryStoreResponseBodyDataEncryption) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetMemoryStoreResponseBodyDataImportProgress struct {
+	// The import phase. Valid values: PENDING (waiting for initialization), BACKFILLING (backfilling in progress), FOLLOWING (historical data has transitioned to incremental consumption), and RETRYING (retrying due to dependency errors).
+	//
+	// example:
+	//
+	// FOLLOWING
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s GetMemoryStoreResponseBodyDataImportProgress) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetMemoryStoreResponseBodyDataImportProgress) GoString() string {
+	return s.String()
+}
+
+func (s *GetMemoryStoreResponseBodyDataImportProgress) GetStatus() *string {
+	return s.Status
+}
+
+func (s *GetMemoryStoreResponseBodyDataImportProgress) SetStatus(v string) *GetMemoryStoreResponseBodyDataImportProgress {
+	s.Status = &v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataImportProgress) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetMemoryStoreResponseBodyDataSource struct {
+	// Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+	Resource *GetMemoryStoreResponseBodyDataSourceResource `json:"resource,omitempty" xml:"resource,omitempty" type:"Struct"`
+	// Required when source is specified. Valid values: TRAJECTORY (imports AgentLoop trajectories).
+	//
+	// example:
+	//
+	// TRAJECTORY
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s GetMemoryStoreResponseBodyDataSource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetMemoryStoreResponseBodyDataSource) GoString() string {
+	return s.String()
+}
+
+func (s *GetMemoryStoreResponseBodyDataSource) GetResource() *GetMemoryStoreResponseBodyDataSourceResource {
+	return s.Resource
+}
+
+func (s *GetMemoryStoreResponseBodyDataSource) GetType() *string {
+	return s.Type
+}
+
+func (s *GetMemoryStoreResponseBodyDataSource) SetResource(v *GetMemoryStoreResponseBodyDataSourceResource) *GetMemoryStoreResponseBodyDataSource {
+	s.Resource = v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSource) SetType(v string) *GetMemoryStoreResponseBodyDataSource {
+	s.Type = &v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSource) Validate() error {
+	if s.Resource != nil {
+		if err := s.Resource.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type GetMemoryStoreResponseBodyDataSourceResource struct {
+	// Exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+	AgentIds []*string `json:"agentIds,omitempty" xml:"agentIds,omitempty" type:"Repeated"`
+	// Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+	AgentNames []*string `json:"agentNames,omitempty" xml:"agentNames,omitempty" type:"Repeated"`
+	// Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory space belongs. The backend parses the trajectory storage location.
+	//
+	// example:
+	//
+	// support-demo
+	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
+	// Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory space.
+	//
+	// example:
+	//
+	// 2026-12-02T06:00:00Z
+	BeginTime *string `json:"beginTime,omitempty" xml:"beginTime,omitempty"`
+	// A non-negative integer. If this parameter is omitted, no limit is applied.
+	//
+	// example:
+	//
+	// 3
+	MinStepCount *int32 `json:"minStepCount,omitempty" xml:"minStepCount,omitempty"`
+	// Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+	ServiceNames []*string `json:"serviceNames,omitempty" xml:"serviceNames,omitempty" type:"Repeated"`
+}
+
+func (s GetMemoryStoreResponseBodyDataSourceResource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetMemoryStoreResponseBodyDataSourceResource) GoString() string {
+	return s.String()
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) GetAgentIds() []*string {
+	return s.AgentIds
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) GetAgentNames() []*string {
+	return s.AgentNames
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) GetAgentSpace() *string {
+	return s.AgentSpace
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) GetBeginTime() *string {
+	return s.BeginTime
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) GetMinStepCount() *int32 {
+	return s.MinStepCount
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) GetServiceNames() []*string {
+	return s.ServiceNames
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) SetAgentIds(v []*string) *GetMemoryStoreResponseBodyDataSourceResource {
+	s.AgentIds = v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) SetAgentNames(v []*string) *GetMemoryStoreResponseBodyDataSourceResource {
+	s.AgentNames = v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) SetAgentSpace(v string) *GetMemoryStoreResponseBodyDataSourceResource {
+	s.AgentSpace = &v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) SetBeginTime(v string) *GetMemoryStoreResponseBodyDataSourceResource {
+	s.BeginTime = &v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) SetMinStepCount(v int32) *GetMemoryStoreResponseBodyDataSourceResource {
+	s.MinStepCount = &v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) SetServiceNames(v []*string) *GetMemoryStoreResponseBodyDataSourceResource {
+	s.ServiceNames = v
+	return s
+}
+
+func (s *GetMemoryStoreResponseBodyDataSourceResource) Validate() error {
 	return dara.Validate(s)
 }

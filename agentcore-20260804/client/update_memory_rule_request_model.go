@@ -14,7 +14,7 @@ type iUpdateMemoryRuleRequest interface {
 }
 
 type UpdateMemoryRuleRequest struct {
-	// The JSON request body.
+	// The request body for this operation.
 	//
 	// This parameter is required.
 	Body *UpdateMemoryRuleRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
@@ -47,22 +47,27 @@ func (s *UpdateMemoryRuleRequest) Validate() error {
 }
 
 type UpdateMemoryRuleRequestBody struct {
-	// description
+	// The description of the memory rule. The description can be up to 1,024 characters in length.
 	//
 	// example:
 	//
 	// Extract long-term preferences explicitly expressed by the user
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// enabled
+	// Specifies whether the rule is enabled.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// name
+	// The name of the memory rule. The name must be 1 to 128 characters in length.
 	//
 	// example:
 	//
 	// Long-term preferences
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Performs a partial merge. Omitted fields retain their original values.
+	// The memory extraction strategy, including the strategy type and custom extraction requirements.
 	Strategy *UpdateMemoryRuleRequestBodyStrategy `json:"strategy,omitempty" xml:"strategy,omitempty" type:"Struct"`
+	// If omitted, the original configuration is retained. If an object is passed, the original configuration is completely replaced. Missing conditions are filled with the default values of 6 messages, 5,000 tokens, and 20 seconds. Extraction is triggered when any condition is met. If an empty object {} is passed, the system default strategy is restored.
+	//
+	// if can be null:
+	// false
+	Trigger *UpdateMemoryRuleRequestBodyTrigger `json:"trigger,omitempty" xml:"trigger,omitempty" type:"Struct"`
 }
 
 func (s UpdateMemoryRuleRequestBody) String() string {
@@ -89,6 +94,10 @@ func (s *UpdateMemoryRuleRequestBody) GetStrategy() *UpdateMemoryRuleRequestBody
 	return s.Strategy
 }
 
+func (s *UpdateMemoryRuleRequestBody) GetTrigger() *UpdateMemoryRuleRequestBodyTrigger {
+	return s.Trigger
+}
+
 func (s *UpdateMemoryRuleRequestBody) SetDescription(v string) *UpdateMemoryRuleRequestBody {
 	s.Description = &v
 	return s
@@ -109,9 +118,19 @@ func (s *UpdateMemoryRuleRequestBody) SetStrategy(v *UpdateMemoryRuleRequestBody
 	return s
 }
 
+func (s *UpdateMemoryRuleRequestBody) SetTrigger(v *UpdateMemoryRuleRequestBodyTrigger) *UpdateMemoryRuleRequestBody {
+	s.Trigger = v
+	return s
+}
+
 func (s *UpdateMemoryRuleRequestBody) Validate() error {
 	if s.Strategy != nil {
 		if err := s.Strategy.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Trigger != nil {
+		if err := s.Trigger.Validate(); err != nil {
 			return err
 		}
 	}
@@ -119,13 +138,13 @@ func (s *UpdateMemoryRuleRequestBody) Validate() error {
 }
 
 type UpdateMemoryRuleRequestBodyStrategy struct {
-	// If omitted, the original value is retained. An empty string clears the value.
+	// The extraction requirements to update. If omitted, the original value is retained. If an empty string is provided, the value is cleared. The auto type does not support non-empty instructions. When switching to auto, you must clear existing instructions.
 	//
 	// example:
 	//
 	// Retain only long-term preferences explicitly expressed by the user
 	Instruction *string `json:"instruction,omitempty" xml:"instruction,omitempty"`
-	// type
+	// The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).
 	//
 	// example:
 	//
@@ -160,5 +179,74 @@ func (s *UpdateMemoryRuleRequestBodyStrategy) SetType(v string) *UpdateMemoryRul
 }
 
 func (s *UpdateMemoryRuleRequestBodyStrategy) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateMemoryRuleRequestBodyTrigger struct {
+	// The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 60
+	IntervalSeconds *int32 `json:"intervalSeconds,omitempty" xml:"intervalSeconds,omitempty"`
+	// The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 5
+	MessageCount *int32 `json:"messageCount,omitempty" xml:"messageCount,omitempty"`
+	// The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 1024
+	TokenCount *int32 `json:"tokenCount,omitempty" xml:"tokenCount,omitempty"`
+}
+
+func (s UpdateMemoryRuleRequestBodyTrigger) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateMemoryRuleRequestBodyTrigger) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateMemoryRuleRequestBodyTrigger) GetIntervalSeconds() *int32 {
+	return s.IntervalSeconds
+}
+
+func (s *UpdateMemoryRuleRequestBodyTrigger) GetMessageCount() *int32 {
+	return s.MessageCount
+}
+
+func (s *UpdateMemoryRuleRequestBodyTrigger) GetTokenCount() *int32 {
+	return s.TokenCount
+}
+
+func (s *UpdateMemoryRuleRequestBodyTrigger) SetIntervalSeconds(v int32) *UpdateMemoryRuleRequestBodyTrigger {
+	s.IntervalSeconds = &v
+	return s
+}
+
+func (s *UpdateMemoryRuleRequestBodyTrigger) SetMessageCount(v int32) *UpdateMemoryRuleRequestBodyTrigger {
+	s.MessageCount = &v
+	return s
+}
+
+func (s *UpdateMemoryRuleRequestBodyTrigger) SetTokenCount(v int32) *UpdateMemoryRuleRequestBodyTrigger {
+	s.TokenCount = &v
+	return s
+}
+
+func (s *UpdateMemoryRuleRequestBodyTrigger) Validate() error {
 	return dara.Validate(s)
 }

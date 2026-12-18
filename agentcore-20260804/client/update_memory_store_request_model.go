@@ -16,7 +16,7 @@ type iUpdateMemoryStoreRequest interface {
 }
 
 type UpdateMemoryStoreRequest struct {
-	// The update memory store request.
+	// The request to update a memory store.
 	//
 	// This parameter is required.
 	Body *UpdateMemoryStoreRequestBody `json:"body,omitempty" xml:"body,omitempty" type:"Struct"`
@@ -68,7 +68,7 @@ type UpdateMemoryStoreRequestBody struct {
 	//
 	// example:
 	//
-	// A memory store used to save long-term customer preferences
+	// Memory store used to save long-term customer preferences
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// Custom memory extraction instructions. Maximum length: 4096 characters.
 	//

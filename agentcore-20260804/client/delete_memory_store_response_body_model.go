@@ -132,15 +132,15 @@ type DeleteMemoryStoreResponseBodyData struct {
 	//
 	// 2026-09-23T10:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The description of the MemoryStore.
+	// The MemoryStore description.
 	//
 	// example:
 	//
-	// Used to store long-term user preferences
+	// Used to save long-term user preferences
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The encryption mode and verified coverage of the current memory store.
 	Encryption *DeleteMemoryStoreResponseBodyDataEncryption `json:"encryption,omitempty" xml:"encryption,omitempty" type:"Struct"`
-	// The number of events, which can be queried by calling GetMemoryStore.
+	// The number of events. You can query this by calling GetMemoryStore.
 	//
 	// example:
 	//
@@ -152,37 +152,41 @@ type DeleteMemoryStoreResponseBodyData struct {
 	//
 	// Extract only long-term preferences explicitly expressed by the user
 	ExtractInstructions *string `json:"extractInstructions,omitempty" xml:"extractInstructions,omitempty"`
-	// The number of valid memories, which can be queried by calling GetMemoryStore.
+	// The progress of historical backfill and incremental consumption returned when an SLS source is bound.
+	ImportProgress *DeleteMemoryStoreResponseBodyDataImportProgress `json:"importProgress,omitempty" xml:"importProgress,omitempty" type:"Struct"`
+	// The number of valid memories. You can query this by calling GetMemoryStore.
 	//
 	// example:
 	//
 	// 10
 	MemoryCount *int64 `json:"memoryCount,omitempty" xml:"memoryCount,omitempty"`
-	// The ID of the MemoryStore.
+	// The MemoryStore ID.
 	//
 	// example:
 	//
 	// ms-2f5f9c5a8d0e4c3b
 	MemoryStoreId *string `json:"memoryStoreId,omitempty" xml:"memoryStoreId,omitempty"`
-	// The name of the MemoryStore. It cannot be modified after creation.
+	// The MemoryStore name. It cannot be modified after creation.
 	//
 	// example:
 	//
 	// customer-memory
 	MemoryStoreName *string `json:"memoryStoreName,omitempty" xml:"memoryStoreName,omitempty"`
+	// The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+	Source *DeleteMemoryStoreResponseBodyDataSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
 	// The lifecycle status of the MemoryStore.
 	//
 	// example:
 	//
 	// Ready
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
 	// 2026-09-23T10:05:00Z
 	UpdatedAt *string `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The ID of the AgentCore workspace.
+	// The AgentCore workspace ID.
 	//
 	// example:
 	//
@@ -218,6 +222,10 @@ func (s *DeleteMemoryStoreResponseBodyData) GetExtractInstructions() *string {
 	return s.ExtractInstructions
 }
 
+func (s *DeleteMemoryStoreResponseBodyData) GetImportProgress() *DeleteMemoryStoreResponseBodyDataImportProgress {
+	return s.ImportProgress
+}
+
 func (s *DeleteMemoryStoreResponseBodyData) GetMemoryCount() *int64 {
 	return s.MemoryCount
 }
@@ -228,6 +236,10 @@ func (s *DeleteMemoryStoreResponseBodyData) GetMemoryStoreId() *string {
 
 func (s *DeleteMemoryStoreResponseBodyData) GetMemoryStoreName() *string {
 	return s.MemoryStoreName
+}
+
+func (s *DeleteMemoryStoreResponseBodyData) GetSource() *DeleteMemoryStoreResponseBodyDataSource {
+	return s.Source
 }
 
 func (s *DeleteMemoryStoreResponseBodyData) GetStatus() *string {
@@ -267,6 +279,11 @@ func (s *DeleteMemoryStoreResponseBodyData) SetExtractInstructions(v string) *De
 	return s
 }
 
+func (s *DeleteMemoryStoreResponseBodyData) SetImportProgress(v *DeleteMemoryStoreResponseBodyDataImportProgress) *DeleteMemoryStoreResponseBodyData {
+	s.ImportProgress = v
+	return s
+}
+
 func (s *DeleteMemoryStoreResponseBodyData) SetMemoryCount(v int64) *DeleteMemoryStoreResponseBodyData {
 	s.MemoryCount = &v
 	return s
@@ -279,6 +296,11 @@ func (s *DeleteMemoryStoreResponseBodyData) SetMemoryStoreId(v string) *DeleteMe
 
 func (s *DeleteMemoryStoreResponseBodyData) SetMemoryStoreName(v string) *DeleteMemoryStoreResponseBodyData {
 	s.MemoryStoreName = &v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyData) SetSource(v *DeleteMemoryStoreResponseBodyDataSource) *DeleteMemoryStoreResponseBodyData {
+	s.Source = v
 	return s
 }
 
@@ -300,6 +322,16 @@ func (s *DeleteMemoryStoreResponseBodyData) SetWorkspaceId(v string) *DeleteMemo
 func (s *DeleteMemoryStoreResponseBodyData) Validate() error {
 	if s.Encryption != nil {
 		if err := s.Encryption.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.ImportProgress != nil {
+		if err := s.ImportProgress.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Source != nil {
+		if err := s.Source.Validate(); err != nil {
 			return err
 		}
 	}
@@ -325,13 +357,23 @@ type DeleteMemoryStoreResponseBodyDataEncryption struct {
 	//
 	// ****abcdef
 	MaskedKeyId *string `json:"maskedKeyId,omitempty" xml:"maskedKeyId,omitempty"`
-	// The encryption mode. Valid values: NONE (resource-level KMS encryption is disabled), PLATFORM_MANAGED (platform-managed), and CUSTOMER_MANAGED (customer-managed).
+	// The encryption mode. Valid values:
+	//
+	// - NONE: Resource-level KMS encryption is disabled.
+	//
+	// - PLATFORM_MANAGED: Platform-managed.
+	//
+	// - CUSTOMER_MANAGED: Customer-managed.
 	//
 	// example:
 	//
 	// NONE
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The verified coverage. This field is omitted in NONE mode. Valid values: OTS_BASE_TABLES (independent base tables have passed verification) and UNVERIFIED (coverage is pending verification).
+	// The verified coverage. This field is omitted in NONE mode. Valid values:
+	//
+	// - OTS_BASE_TABLES: Independent base tables are verified.
+	//
+	// - UNVERIFIED: Coverage is pending verification.
 	//
 	// example:
 	//
@@ -393,5 +435,182 @@ func (s *DeleteMemoryStoreResponseBodyDataEncryption) SetScope(v string) *Delete
 }
 
 func (s *DeleteMemoryStoreResponseBodyDataEncryption) Validate() error {
+	return dara.Validate(s)
+}
+
+type DeleteMemoryStoreResponseBodyDataImportProgress struct {
+	// The import phase. Valid values:
+	//
+	// - PENDING: Waiting for initialization.
+	//
+	// - BACKFILLING: Backfilling in progress.
+	//
+	// - FOLLOWING: Historical data has been transferred to incremental consumption.
+	//
+	// - RETRYING: Retrying due to dependency errors.
+	//
+	// example:
+	//
+	// FOLLOWING
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s DeleteMemoryStoreResponseBodyDataImportProgress) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteMemoryStoreResponseBodyDataImportProgress) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataImportProgress) GetStatus() *string {
+	return s.Status
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataImportProgress) SetStatus(v string) *DeleteMemoryStoreResponseBodyDataImportProgress {
+	s.Status = &v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataImportProgress) Validate() error {
+	return dara.Validate(s)
+}
+
+type DeleteMemoryStoreResponseBodyDataSource struct {
+	// Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+	Resource *DeleteMemoryStoreResponseBodyDataSourceResource `json:"resource,omitempty" xml:"resource,omitempty" type:"Struct"`
+	// Required when source is specified. Valid values: TRAJECTORY (imports AgentLoop trajectories).
+	//
+	// example:
+	//
+	// TRAJECTORY
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s DeleteMemoryStoreResponseBodyDataSource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteMemoryStoreResponseBodyDataSource) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSource) GetResource() *DeleteMemoryStoreResponseBodyDataSourceResource {
+	return s.Resource
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSource) GetType() *string {
+	return s.Type
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSource) SetResource(v *DeleteMemoryStoreResponseBodyDataSourceResource) *DeleteMemoryStoreResponseBodyDataSource {
+	s.Resource = v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSource) SetType(v string) *DeleteMemoryStoreResponseBodyDataSource {
+	s.Type = &v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSource) Validate() error {
+	if s.Resource != nil {
+		if err := s.Resource.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type DeleteMemoryStoreResponseBodyDataSourceResource struct {
+	// Specifies an exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+	AgentIds []*string `json:"agentIds,omitempty" xml:"agentIds,omitempty" type:"Repeated"`
+	// Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+	AgentNames []*string `json:"agentNames,omitempty" xml:"agentNames,omitempty" type:"Repeated"`
+	// Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.
+	//
+	// example:
+	//
+	// support-demo
+	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
+	// Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+	//
+	// example:
+	//
+	// 2026-12-02T06:00:00Z
+	BeginTime *string `json:"beginTime,omitempty" xml:"beginTime,omitempty"`
+	// A non-negative integer. If this parameter is omitted, no limit is applied.
+	//
+	// example:
+	//
+	// 3
+	MinStepCount *int32 `json:"minStepCount,omitempty" xml:"minStepCount,omitempty"`
+	// Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+	ServiceNames []*string `json:"serviceNames,omitempty" xml:"serviceNames,omitempty" type:"Repeated"`
+}
+
+func (s DeleteMemoryStoreResponseBodyDataSourceResource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DeleteMemoryStoreResponseBodyDataSourceResource) GoString() string {
+	return s.String()
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) GetAgentIds() []*string {
+	return s.AgentIds
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) GetAgentNames() []*string {
+	return s.AgentNames
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) GetAgentSpace() *string {
+	return s.AgentSpace
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) GetBeginTime() *string {
+	return s.BeginTime
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) GetMinStepCount() *int32 {
+	return s.MinStepCount
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) GetServiceNames() []*string {
+	return s.ServiceNames
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) SetAgentIds(v []*string) *DeleteMemoryStoreResponseBodyDataSourceResource {
+	s.AgentIds = v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) SetAgentNames(v []*string) *DeleteMemoryStoreResponseBodyDataSourceResource {
+	s.AgentNames = v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) SetAgentSpace(v string) *DeleteMemoryStoreResponseBodyDataSourceResource {
+	s.AgentSpace = &v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) SetBeginTime(v string) *DeleteMemoryStoreResponseBodyDataSourceResource {
+	s.BeginTime = &v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) SetMinStepCount(v int32) *DeleteMemoryStoreResponseBodyDataSourceResource {
+	s.MinStepCount = &v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) SetServiceNames(v []*string) *DeleteMemoryStoreResponseBodyDataSourceResource {
+	s.ServiceNames = v
+	return s
+}
+
+func (s *DeleteMemoryStoreResponseBodyDataSourceResource) Validate() error {
 	return dara.Validate(s)
 }

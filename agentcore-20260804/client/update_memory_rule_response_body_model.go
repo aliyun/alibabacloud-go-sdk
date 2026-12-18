@@ -24,33 +24,33 @@ type iUpdateMemoryRuleResponseBody interface {
 }
 
 type UpdateMemoryRuleResponseBody struct {
-	// code
+	// The code returned for the request.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// data
+	// The processing result of the request.
 	Data *UpdateMemoryRuleResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// httpStatusCode
+	// The HTTP status code returned for the request.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// message
+	// The description of the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// requestId
+	// The unique identifier of the request. Provide this value when troubleshooting API call issues.
 	//
 	// example:
 	//
 	// 01A00000-0000-0000-0000-000000000001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// success
+	// Indicates whether the request was successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
 
@@ -126,7 +126,7 @@ func (s *UpdateMemoryRuleResponseBody) Validate() error {
 }
 
 type UpdateMemoryRuleResponseBodyData struct {
-	// createdAt
+	// The creation time in RFC 3339 format with a time zone.
 	//
 	// This parameter is required.
 	//
@@ -134,17 +134,17 @@ type UpdateMemoryRuleResponseBodyData struct {
 	//
 	// 2026-09-23T10:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// description
+	// The description of the memory rule. The description can be up to 1,024 characters in length.
 	//
 	// example:
 	//
 	// Extract long-term preferences explicitly expressed by the user
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// enabled
+	// Specifies whether the rule is enabled.
 	//
 	// This parameter is required.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// memoryStoreId
+	// The unique identifier of the memory store.
 	//
 	// This parameter is required.
 	//
@@ -152,7 +152,7 @@ type UpdateMemoryRuleResponseBodyData struct {
 	//
 	// ms-2f5f9c5a8d0e4c3b
 	MemoryStoreId *string `json:"memoryStoreId,omitempty" xml:"memoryStoreId,omitempty"`
-	// name
+	// The name of the memory rule. The name must be 1 to 128 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -160,7 +160,7 @@ type UpdateMemoryRuleResponseBodyData struct {
 	//
 	// Long-term preferences
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// ruleId
+	// The unique ID of the memory rule.
 	//
 	// This parameter is required.
 	//
@@ -168,11 +168,13 @@ type UpdateMemoryRuleResponseBodyData struct {
 	//
 	// rule-2f5f9c5a8d0e4c3b
 	RuleId *string `json:"ruleId,omitempty" xml:"ruleId,omitempty"`
-	// strategy
+	// The memory extraction strategy, including the strategy type and custom extraction requirements.
 	//
 	// This parameter is required.
 	Strategy *UpdateMemoryRuleResponseBodyDataStrategy `json:"strategy,omitempty" xml:"strategy,omitempty" type:"Struct"`
-	// updatedAt
+	// The custom conditions returned after default values are populated. Extraction is triggered when any condition is met. This field is not returned when the system default policy is used.
+	Trigger *UpdateMemoryRuleResponseBodyDataTrigger `json:"trigger,omitempty" xml:"trigger,omitempty" type:"Struct"`
+	// The last update time in RFC 3339 format with a time zone.
 	//
 	// This parameter is required.
 	//
@@ -218,6 +220,10 @@ func (s *UpdateMemoryRuleResponseBodyData) GetStrategy() *UpdateMemoryRuleRespon
 	return s.Strategy
 }
 
+func (s *UpdateMemoryRuleResponseBodyData) GetTrigger() *UpdateMemoryRuleResponseBodyDataTrigger {
+	return s.Trigger
+}
+
 func (s *UpdateMemoryRuleResponseBodyData) GetUpdatedAt() *string {
 	return s.UpdatedAt
 }
@@ -257,6 +263,11 @@ func (s *UpdateMemoryRuleResponseBodyData) SetStrategy(v *UpdateMemoryRuleRespon
 	return s
 }
 
+func (s *UpdateMemoryRuleResponseBodyData) SetTrigger(v *UpdateMemoryRuleResponseBodyDataTrigger) *UpdateMemoryRuleResponseBodyData {
+	s.Trigger = v
+	return s
+}
+
 func (s *UpdateMemoryRuleResponseBodyData) SetUpdatedAt(v string) *UpdateMemoryRuleResponseBodyData {
 	s.UpdatedAt = &v
 	return s
@@ -268,17 +279,22 @@ func (s *UpdateMemoryRuleResponseBodyData) Validate() error {
 			return err
 		}
 	}
+	if s.Trigger != nil {
+		if err := s.Trigger.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type UpdateMemoryRuleResponseBodyDataStrategy struct {
-	// The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+	// The custom extraction requirements used to limit the content to be retained. If a conflict occurs with the memory store extraction instruction, this rule takes precedence. Non-empty instructions are not supported for the auto type.
 	//
 	// example:
 	//
 	// Retain only long-term preferences explicitly expressed by the user
 	Instruction *string `json:"instruction,omitempty" xml:"instruction,omitempty"`
-	// type
+	// The type of the memory extraction strategy. Valid values: auto (automatic extraction, which currently generates semantic memories), semantic (semantic memory), skill (skill memory), user_profile (user preference), and session_summary (session summary).
 	//
 	// This parameter is required.
 	//
@@ -315,5 +331,74 @@ func (s *UpdateMemoryRuleResponseBodyDataStrategy) SetType(v string) *UpdateMemo
 }
 
 func (s *UpdateMemoryRuleResponseBodyDataStrategy) Validate() error {
+	return dara.Validate(s)
+}
+
+type UpdateMemoryRuleResponseBodyDataTrigger struct {
+	// The time interval after which extraction is triggered. Timing starts when the server receives the earliest message to be extracted in the same session. Subsequent messages do not reset the timer. Extraction is not triggered if there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value: 20.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 60
+	IntervalSeconds *int32 `json:"intervalSeconds,omitempty" xml:"intervalSeconds,omitempty"`
+	// The threshold for the cumulative number of messages to be extracted in the same session. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value: 6.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 5
+	MessageCount *int32 `json:"messageCount,omitempty" xml:"messageCount,omitempty"`
+	// The threshold for the cumulative number of tokens in the text of messages to be extracted in the same session. Valid values: 100 to 500,000. Default value: 5,000.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 1024
+	TokenCount *int32 `json:"tokenCount,omitempty" xml:"tokenCount,omitempty"`
+}
+
+func (s UpdateMemoryRuleResponseBodyDataTrigger) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateMemoryRuleResponseBodyDataTrigger) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateMemoryRuleResponseBodyDataTrigger) GetIntervalSeconds() *int32 {
+	return s.IntervalSeconds
+}
+
+func (s *UpdateMemoryRuleResponseBodyDataTrigger) GetMessageCount() *int32 {
+	return s.MessageCount
+}
+
+func (s *UpdateMemoryRuleResponseBodyDataTrigger) GetTokenCount() *int32 {
+	return s.TokenCount
+}
+
+func (s *UpdateMemoryRuleResponseBodyDataTrigger) SetIntervalSeconds(v int32) *UpdateMemoryRuleResponseBodyDataTrigger {
+	s.IntervalSeconds = &v
+	return s
+}
+
+func (s *UpdateMemoryRuleResponseBodyDataTrigger) SetMessageCount(v int32) *UpdateMemoryRuleResponseBodyDataTrigger {
+	s.MessageCount = &v
+	return s
+}
+
+func (s *UpdateMemoryRuleResponseBodyDataTrigger) SetTokenCount(v int32) *UpdateMemoryRuleResponseBodyDataTrigger {
+	s.TokenCount = &v
+	return s
+}
+
+func (s *UpdateMemoryRuleResponseBodyDataTrigger) Validate() error {
 	return dara.Validate(s)
 }

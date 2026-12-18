@@ -14,7 +14,7 @@ type iUpdateMemoryRuleShrinkRequest interface {
 }
 
 type UpdateMemoryRuleShrinkRequest struct {
-	// The JSON request body.
+	// The request body for this operation.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

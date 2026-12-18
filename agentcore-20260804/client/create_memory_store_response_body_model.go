@@ -30,7 +30,7 @@ type CreateMemoryStoreResponseBody struct {
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The memory store details.
+	// The MemoryStore details.
 	Data *CreateMemoryStoreResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// The HTTP status code.
 	//
@@ -126,21 +126,21 @@ func (s *CreateMemoryStoreResponseBody) Validate() error {
 }
 
 type CreateMemoryStoreResponseBodyData struct {
-	// The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The creation time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
 	// 2026-09-23T10:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The description of the memory store.
+	// The MemoryStore description.
 	//
 	// example:
 	//
-	// Saves long-term user preferences
+	// Used to store long-term user preferences
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The encryption mode and verified coverage of the current memory store.
+	// The data encryption settings.
 	Encryption *CreateMemoryStoreResponseBodyDataEncryption `json:"encryption,omitempty" xml:"encryption,omitempty" type:"Struct"`
-	// The number of events. You can call GetMemoryStore to query this value.
+	// The number of events.
 	//
 	// example:
 	//
@@ -152,31 +152,35 @@ type CreateMemoryStoreResponseBodyData struct {
 	//
 	// Extract only long-term preferences explicitly expressed by the user
 	ExtractInstructions *string `json:"extractInstructions,omitempty" xml:"extractInstructions,omitempty"`
-	// The number of valid memories. You can call GetMemoryStore to query this value.
+	// The progress of historical backfill and incremental consumption. This field is returned when an SLS source is bound.
+	ImportProgress *CreateMemoryStoreResponseBodyDataImportProgress `json:"importProgress,omitempty" xml:"importProgress,omitempty" type:"Struct"`
+	// The number of valid memories.
 	//
 	// example:
 	//
 	// 10
 	MemoryCount *int64 `json:"memoryCount,omitempty" xml:"memoryCount,omitempty"`
-	// The ID of the memory store.
+	// The MemoryStore ID.
 	//
 	// example:
 	//
 	// ms-2f5f9c5a8d0e4c3b
 	MemoryStoreId *string `json:"memoryStoreId,omitempty" xml:"memoryStoreId,omitempty"`
-	// The name of the memory store. The name cannot be modified after creation.
+	// The MemoryStore name. It cannot be modified after creation.
 	//
 	// example:
 	//
 	// customer-memory
 	MemoryStoreName *string `json:"memoryStoreName,omitempty" xml:"memoryStoreName,omitempty"`
-	// The lifecycle status of the memory store.
+	// The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+	Source *CreateMemoryStoreResponseBodyDataSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
+	// The lifecycle status of the MemoryStore.
 	//
 	// example:
 	//
 	// Ready
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The last updated time. It is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
@@ -218,6 +222,10 @@ func (s *CreateMemoryStoreResponseBodyData) GetExtractInstructions() *string {
 	return s.ExtractInstructions
 }
 
+func (s *CreateMemoryStoreResponseBodyData) GetImportProgress() *CreateMemoryStoreResponseBodyDataImportProgress {
+	return s.ImportProgress
+}
+
 func (s *CreateMemoryStoreResponseBodyData) GetMemoryCount() *int64 {
 	return s.MemoryCount
 }
@@ -228,6 +236,10 @@ func (s *CreateMemoryStoreResponseBodyData) GetMemoryStoreId() *string {
 
 func (s *CreateMemoryStoreResponseBodyData) GetMemoryStoreName() *string {
 	return s.MemoryStoreName
+}
+
+func (s *CreateMemoryStoreResponseBodyData) GetSource() *CreateMemoryStoreResponseBodyDataSource {
+	return s.Source
 }
 
 func (s *CreateMemoryStoreResponseBodyData) GetStatus() *string {
@@ -267,6 +279,11 @@ func (s *CreateMemoryStoreResponseBodyData) SetExtractInstructions(v string) *Cr
 	return s
 }
 
+func (s *CreateMemoryStoreResponseBodyData) SetImportProgress(v *CreateMemoryStoreResponseBodyDataImportProgress) *CreateMemoryStoreResponseBodyData {
+	s.ImportProgress = v
+	return s
+}
+
 func (s *CreateMemoryStoreResponseBodyData) SetMemoryCount(v int64) *CreateMemoryStoreResponseBodyData {
 	s.MemoryCount = &v
 	return s
@@ -279,6 +296,11 @@ func (s *CreateMemoryStoreResponseBodyData) SetMemoryStoreId(v string) *CreateMe
 
 func (s *CreateMemoryStoreResponseBodyData) SetMemoryStoreName(v string) *CreateMemoryStoreResponseBodyData {
 	s.MemoryStoreName = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyData) SetSource(v *CreateMemoryStoreResponseBodyDataSource) *CreateMemoryStoreResponseBodyData {
+	s.Source = v
 	return s
 }
 
@@ -303,35 +325,45 @@ func (s *CreateMemoryStoreResponseBodyData) Validate() error {
 			return err
 		}
 	}
+	if s.ImportProgress != nil {
+		if err := s.ImportProgress.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Source != nil {
+		if err := s.Source.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type CreateMemoryStoreResponseBodyDataEncryption struct {
-	// The version of the verified coverage list.
+	// The encryption coverage version.
 	//
 	// example:
 	//
 	// memory-common-pool-memories-ots-v1
 	CoverageVersion *string `json:"coverageVersion,omitempty" xml:"coverageVersion,omitempty"`
-	// The authorization and availability status of the customer key. For the real-time status, refer to the details.
+	// The key usage status.
 	//
 	// example:
 	//
 	// AVAILABLE
 	KeyStatus *string `json:"keyStatus,omitempty" xml:"keyStatus,omitempty"`
-	// The masked ID of the customer-managed key.
+	// The masked key ID.
 	//
 	// example:
 	//
 	// ****abcdef
 	MaskedKeyId *string `json:"maskedKeyId,omitempty" xml:"maskedKeyId,omitempty"`
-	// The encryption mode. NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed encryption.
+	// The encryption mode.
 	//
 	// example:
 	//
 	// NONE
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// This field is omitted in NONE mode. OTS_BASE_TABLES indicates that independent base tables have passed verification. UNVERIFIED indicates that the coverage is pending verification.
+	// The verified coverage scope.
 	//
 	// example:
 	//
@@ -393,5 +425,174 @@ func (s *CreateMemoryStoreResponseBodyDataEncryption) SetScope(v string) *Create
 }
 
 func (s *CreateMemoryStoreResponseBodyDataEncryption) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateMemoryStoreResponseBodyDataImportProgress struct {
+	// The import phase. PENDING indicates that the system is waiting for initialization. BACKFILLING indicates that backfilling is in progress. FOLLOWING indicates that historical data has transitioned to incremental consumption. RETRYING indicates that the system is retrying due to dependency errors.
+	//
+	// example:
+	//
+	// FOLLOWING
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s CreateMemoryStoreResponseBodyDataImportProgress) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMemoryStoreResponseBodyDataImportProgress) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMemoryStoreResponseBodyDataImportProgress) GetStatus() *string {
+	return s.Status
+}
+
+func (s *CreateMemoryStoreResponseBodyDataImportProgress) SetStatus(v string) *CreateMemoryStoreResponseBodyDataImportProgress {
+	s.Status = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataImportProgress) Validate() error {
+	return dara.Validate(s)
+}
+
+type CreateMemoryStoreResponseBodyDataSource struct {
+	// Required when source is specified. Select an AgentLoop AgentSpace and trajectory filter conditions.
+	Resource *CreateMemoryStoreResponseBodyDataSourceResource `json:"resource,omitempty" xml:"resource,omitempty" type:"Struct"`
+	// Required when source is specified. Set the value to TRAJECTORY, which indicates that AgentLoop trajectories are imported.
+	//
+	// example:
+	//
+	// TRAJECTORY
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s CreateMemoryStoreResponseBodyDataSource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMemoryStoreResponseBodyDataSource) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSource) GetResource() *CreateMemoryStoreResponseBodyDataSourceResource {
+	return s.Resource
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSource) GetType() *string {
+	return s.Type
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSource) SetResource(v *CreateMemoryStoreResponseBodyDataSourceResource) *CreateMemoryStoreResponseBodyDataSource {
+	s.Resource = v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSource) SetType(v string) *CreateMemoryStoreResponseBodyDataSource {
+	s.Type = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSource) Validate() error {
+	if s.Resource != nil {
+		if err := s.Resource.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type CreateMemoryStoreResponseBodyDataSourceResource struct {
+	// The exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+	AgentIds []*string `json:"agentIds,omitempty" xml:"agentIds,omitempty" type:"Repeated"`
+	// Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+	AgentNames []*string `json:"agentNames,omitempty" xml:"agentNames,omitempty" type:"Repeated"`
+	// Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. The space must be in the same region as the workspace to which the memory store belongs. The system resolves the trajectory storage location in the background.
+	//
+	// example:
+	//
+	// support-demo
+	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
+	// The start time for reading trajectories based on the trajectory reception time, in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+	//
+	// example:
+	//
+	// 2026-12-02T06:00:00Z
+	BeginTime *string `json:"beginTime,omitempty" xml:"beginTime,omitempty"`
+	// A non-negative integer. If this parameter is omitted, no limit is applied.
+	//
+	// example:
+	//
+	// 3
+	MinStepCount *int32 `json:"minStepCount,omitempty" xml:"minStepCount,omitempty"`
+	// Matches any service name. A trailing asterisk (*) is supported in the name. If this parameter is omitted or an empty array is passed, all services are matched.
+	ServiceNames []*string `json:"serviceNames,omitempty" xml:"serviceNames,omitempty" type:"Repeated"`
+}
+
+func (s CreateMemoryStoreResponseBodyDataSourceResource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s CreateMemoryStoreResponseBodyDataSourceResource) GoString() string {
+	return s.String()
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) GetAgentIds() []*string {
+	return s.AgentIds
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) GetAgentNames() []*string {
+	return s.AgentNames
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) GetAgentSpace() *string {
+	return s.AgentSpace
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) GetBeginTime() *string {
+	return s.BeginTime
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) GetMinStepCount() *int32 {
+	return s.MinStepCount
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) GetServiceNames() []*string {
+	return s.ServiceNames
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) SetAgentIds(v []*string) *CreateMemoryStoreResponseBodyDataSourceResource {
+	s.AgentIds = v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) SetAgentNames(v []*string) *CreateMemoryStoreResponseBodyDataSourceResource {
+	s.AgentNames = v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) SetAgentSpace(v string) *CreateMemoryStoreResponseBodyDataSourceResource {
+	s.AgentSpace = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) SetBeginTime(v string) *CreateMemoryStoreResponseBodyDataSourceResource {
+	s.BeginTime = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) SetMinStepCount(v int32) *CreateMemoryStoreResponseBodyDataSourceResource {
+	s.MinStepCount = &v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) SetServiceNames(v []*string) *CreateMemoryStoreResponseBodyDataSourceResource {
+	s.ServiceNames = v
+	return s
+}
+
+func (s *CreateMemoryStoreResponseBodyDataSourceResource) Validate() error {
 	return dara.Validate(s)
 }

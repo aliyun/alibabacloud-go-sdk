@@ -22,31 +22,31 @@ type iDeleteMemoryRuleResponseBody interface {
 }
 
 type DeleteMemoryRuleResponseBody struct {
-	// code
+	// The result code of the request.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// httpStatusCode
+	// The HTTP status code of the request result.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// message
+	// The description of the request result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// requestId
+	// The unique ID of the request. You can provide this value to troubleshoot call issues.
 	//
 	// example:
 	//
 	// 01A00000-0000-0000-0000-000000000001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// success
+	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
 }
 

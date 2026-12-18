@@ -212,7 +212,7 @@ type ListMemoryStoresResponseBodyItems struct {
 	//
 	// example:
 	//
-	// Used to save long-term user preferences
+	// Used to store long-term user preferences
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The encryption mode and verified coverage of the current memory store.
 	Encryption *ListMemoryStoresResponseBodyItemsEncryption `json:"encryption,omitempty" xml:"encryption,omitempty" type:"Struct"`
@@ -222,6 +222,8 @@ type ListMemoryStoresResponseBodyItems struct {
 	//
 	// Extract only long-term preferences explicitly expressed by the user
 	ExtractInstructions *string `json:"extractInstructions,omitempty" xml:"extractInstructions,omitempty"`
+	// The progress of historical backfill and incremental consumption when an SLS source is bound.
+	ImportProgress *ListMemoryStoresResponseBodyItemsImportProgress `json:"importProgress,omitempty" xml:"importProgress,omitempty" type:"Struct"`
 	// The MemoryStore ID.
 	//
 	// example:
@@ -234,13 +236,15 @@ type ListMemoryStoresResponseBodyItems struct {
 	//
 	// customer-memory
 	MemoryStoreName *string `json:"memoryStoreName,omitempty" xml:"memoryStoreName,omitempty"`
+	// The automatic import source bound during creation. This field is returned only for memory stores configured with external imports.
+	Source *ListMemoryStoresResponseBodyItemsSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
 	// The lifecycle status of the MemoryStore.
 	//
 	// example:
 	//
 	// Ready
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
+	// The last updated time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.
 	//
 	// example:
 	//
@@ -278,12 +282,20 @@ func (s *ListMemoryStoresResponseBodyItems) GetExtractInstructions() *string {
 	return s.ExtractInstructions
 }
 
+func (s *ListMemoryStoresResponseBodyItems) GetImportProgress() *ListMemoryStoresResponseBodyItemsImportProgress {
+	return s.ImportProgress
+}
+
 func (s *ListMemoryStoresResponseBodyItems) GetMemoryStoreId() *string {
 	return s.MemoryStoreId
 }
 
 func (s *ListMemoryStoresResponseBodyItems) GetMemoryStoreName() *string {
 	return s.MemoryStoreName
+}
+
+func (s *ListMemoryStoresResponseBodyItems) GetSource() *ListMemoryStoresResponseBodyItemsSource {
+	return s.Source
 }
 
 func (s *ListMemoryStoresResponseBodyItems) GetStatus() *string {
@@ -318,6 +330,11 @@ func (s *ListMemoryStoresResponseBodyItems) SetExtractInstructions(v string) *Li
 	return s
 }
 
+func (s *ListMemoryStoresResponseBodyItems) SetImportProgress(v *ListMemoryStoresResponseBodyItemsImportProgress) *ListMemoryStoresResponseBodyItems {
+	s.ImportProgress = v
+	return s
+}
+
 func (s *ListMemoryStoresResponseBodyItems) SetMemoryStoreId(v string) *ListMemoryStoresResponseBodyItems {
 	s.MemoryStoreId = &v
 	return s
@@ -325,6 +342,11 @@ func (s *ListMemoryStoresResponseBodyItems) SetMemoryStoreId(v string) *ListMemo
 
 func (s *ListMemoryStoresResponseBodyItems) SetMemoryStoreName(v string) *ListMemoryStoresResponseBodyItems {
 	s.MemoryStoreName = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItems) SetSource(v *ListMemoryStoresResponseBodyItemsSource) *ListMemoryStoresResponseBodyItems {
+	s.Source = v
 	return s
 }
 
@@ -346,6 +368,16 @@ func (s *ListMemoryStoresResponseBodyItems) SetWorkspaceId(v string) *ListMemory
 func (s *ListMemoryStoresResponseBodyItems) Validate() error {
 	if s.Encryption != nil {
 		if err := s.Encryption.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.ImportProgress != nil {
+		if err := s.ImportProgress.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Source != nil {
+		if err := s.Source.Validate(); err != nil {
 			return err
 		}
 	}
@@ -439,5 +471,174 @@ func (s *ListMemoryStoresResponseBodyItemsEncryption) SetScope(v string) *ListMe
 }
 
 func (s *ListMemoryStoresResponseBodyItemsEncryption) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListMemoryStoresResponseBodyItemsImportProgress struct {
+	// PENDING indicates waiting for initialization. BACKFILLING indicates backfilling is in progress. FOLLOWING indicates that historical data has transitioned to incremental consumption. RETRYING indicates that a retry is in progress due to a dependency error.
+	//
+	// example:
+	//
+	// FOLLOWING
+	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+}
+
+func (s ListMemoryStoresResponseBodyItemsImportProgress) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMemoryStoresResponseBodyItemsImportProgress) GoString() string {
+	return s.String()
+}
+
+func (s *ListMemoryStoresResponseBodyItemsImportProgress) GetStatus() *string {
+	return s.Status
+}
+
+func (s *ListMemoryStoresResponseBodyItemsImportProgress) SetStatus(v string) *ListMemoryStoresResponseBodyItemsImportProgress {
+	s.Status = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsImportProgress) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListMemoryStoresResponseBodyItemsSource struct {
+	// Required when source is specified. Select the AgentLoop AgentSpace and trajectory filter conditions.
+	Resource *ListMemoryStoresResponseBodyItemsSourceResource `json:"resource,omitempty" xml:"resource,omitempty" type:"Struct"`
+	// Required when source is specified. Valid value: TRAJECTORY (imports AgentLoop trajectories).
+	//
+	// example:
+	//
+	// TRAJECTORY
+	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+}
+
+func (s ListMemoryStoresResponseBodyItemsSource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMemoryStoresResponseBodyItemsSource) GoString() string {
+	return s.String()
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSource) GetResource() *ListMemoryStoresResponseBodyItemsSourceResource {
+	return s.Resource
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSource) GetType() *string {
+	return s.Type
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSource) SetResource(v *ListMemoryStoresResponseBodyItemsSourceResource) *ListMemoryStoresResponseBodyItemsSource {
+	s.Resource = v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSource) SetType(v string) *ListMemoryStoresResponseBodyItemsSource {
+	s.Type = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSource) Validate() error {
+	if s.Resource != nil {
+		if err := s.Resource.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ListMemoryStoresResponseBodyItemsSourceResource struct {
+	// Exact match for the primary agent name. If this parameter is omitted or an empty array is passed, all agents are imported.
+	AgentIds []*string `json:"agentIds,omitempty" xml:"agentIds,omitempty" type:"Repeated"`
+	// Matches any agent name in the trajectory. If this parameter is omitted or an empty array is passed, all agents are matched.
+	AgentNames []*string `json:"agentNames,omitempty" xml:"agentNames,omitempty" type:"Repeated"`
+	// Required when source is specified. Enter the name of the AgentLoop space to which the source belongs. It must be in the same region as the workspace to which the memory store belongs. The backend parses the trajectory storage location.
+	//
+	// example:
+	//
+	// support-demo
+	AgentSpace *string `json:"agentSpace,omitempty" xml:"agentSpace,omitempty"`
+	// Read by trajectory reception time in ISO 8601 format. If this parameter is omitted, the import starts from the creation time of the memory store.
+	//
+	// example:
+	//
+	// 2026-12-02T06:00:00Z
+	BeginTime *string `json:"beginTime,omitempty" xml:"beginTime,omitempty"`
+	// A non-negative integer. If this parameter is omitted, no limit is applied.
+	//
+	// example:
+	//
+	// 3
+	MinStepCount *int32 `json:"minStepCount,omitempty" xml:"minStepCount,omitempty"`
+	// Matches any service name. A single asterisk at the end of the name is supported. If this parameter is omitted or an empty array is passed, all services are matched.
+	ServiceNames []*string `json:"serviceNames,omitempty" xml:"serviceNames,omitempty" type:"Repeated"`
+}
+
+func (s ListMemoryStoresResponseBodyItemsSourceResource) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMemoryStoresResponseBodyItemsSourceResource) GoString() string {
+	return s.String()
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) GetAgentIds() []*string {
+	return s.AgentIds
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) GetAgentNames() []*string {
+	return s.AgentNames
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) GetAgentSpace() *string {
+	return s.AgentSpace
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) GetBeginTime() *string {
+	return s.BeginTime
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) GetMinStepCount() *int32 {
+	return s.MinStepCount
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) GetServiceNames() []*string {
+	return s.ServiceNames
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) SetAgentIds(v []*string) *ListMemoryStoresResponseBodyItemsSourceResource {
+	s.AgentIds = v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) SetAgentNames(v []*string) *ListMemoryStoresResponseBodyItemsSourceResource {
+	s.AgentNames = v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) SetAgentSpace(v string) *ListMemoryStoresResponseBodyItemsSourceResource {
+	s.AgentSpace = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) SetBeginTime(v string) *ListMemoryStoresResponseBodyItemsSourceResource {
+	s.BeginTime = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) SetMinStepCount(v int32) *ListMemoryStoresResponseBodyItemsSourceResource {
+	s.MinStepCount = &v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) SetServiceNames(v []*string) *ListMemoryStoresResponseBodyItemsSourceResource {
+	s.ServiceNames = v
+	return s
+}
+
+func (s *ListMemoryStoresResponseBodyItemsSourceResource) Validate() error {
 	return dara.Validate(s)
 }

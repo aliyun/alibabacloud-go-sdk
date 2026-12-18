@@ -30,47 +30,47 @@ type iListMemoryRulesResponseBody interface {
 }
 
 type ListMemoryRulesResponseBody struct {
-	// code
+	// The result code of the request.
 	//
 	// example:
 	//
 	// SUCCESS
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// httpStatusCode
+	// The HTTP status code corresponding to the request processing result.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// items
+	// The records on the current page.
 	Items []*ListMemoryRulesResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// maxResults
+	// The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// message
+	// The description of the request processing result.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// nextToken
+	// The token for the next page. If this parameter is not returned, no more results exist.
 	//
 	// example:
 	//
 	// eyJvZmZzZXQiOjIwMH0=
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// requestId
+	// The unique ID of the request. You can provide this value when troubleshooting call issues.
 	//
 	// example:
 	//
 	// 01A00000-0000-0000-0000-000000000001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// success
+	// Indicates whether the request is successful.
 	Success *bool `json:"success,omitempty" xml:"success,omitempty"`
-	// totalCount
+	// The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.
 	//
 	// example:
 	//
@@ -181,7 +181,7 @@ func (s *ListMemoryRulesResponseBody) Validate() error {
 }
 
 type ListMemoryRulesResponseBodyItems struct {
-	// createdAt
+	// The time when the rule was created. The time is displayed in the RFC 3339 format with a time zone.
 	//
 	// This parameter is required.
 	//
@@ -189,17 +189,17 @@ type ListMemoryRulesResponseBodyItems struct {
 	//
 	// 2026-09-23T10:00:00Z
 	CreatedAt *string `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// description
+	// The description of the memory rule. The description can be up to 1,024 characters in length.
 	//
 	// example:
 	//
-	// Extracts long-term preferences explicitly expressed by users
+	// Extract long-term preferences explicitly expressed by the user
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// enabled
+	// Specifies whether the rule is enabled.
 	//
 	// This parameter is required.
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// memoryStoreId
+	// The unique ID of the memory store.
 	//
 	// This parameter is required.
 	//
@@ -207,7 +207,7 @@ type ListMemoryRulesResponseBodyItems struct {
 	//
 	// ms-2f5f9c5a8d0e4c3b
 	MemoryStoreId *string `json:"memoryStoreId,omitempty" xml:"memoryStoreId,omitempty"`
-	// name
+	// The name of the memory rule. The name must be 1 to 128 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -215,7 +215,7 @@ type ListMemoryRulesResponseBodyItems struct {
 	//
 	// Long-term preference
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// ruleId
+	// The unique ID of the memory rule.
 	//
 	// This parameter is required.
 	//
@@ -223,11 +223,13 @@ type ListMemoryRulesResponseBodyItems struct {
 	//
 	// rule-2f5f9c5a8d0e4c3b
 	RuleId *string `json:"ruleId,omitempty" xml:"ruleId,omitempty"`
-	// strategy
+	// The memory extraction strategy, including the strategy type and custom extraction requirements.
 	//
 	// This parameter is required.
 	Strategy *ListMemoryRulesResponseBodyItemsStrategy `json:"strategy,omitempty" xml:"strategy,omitempty" type:"Struct"`
-	// updatedAt
+	// The custom conditions with default values filled in. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.
+	Trigger *ListMemoryRulesResponseBodyItemsTrigger `json:"trigger,omitempty" xml:"trigger,omitempty" type:"Struct"`
+	// The time when the rule was last updated. The time is displayed in the RFC 3339 format with a time zone.
 	//
 	// This parameter is required.
 	//
@@ -273,6 +275,10 @@ func (s *ListMemoryRulesResponseBodyItems) GetStrategy() *ListMemoryRulesRespons
 	return s.Strategy
 }
 
+func (s *ListMemoryRulesResponseBodyItems) GetTrigger() *ListMemoryRulesResponseBodyItemsTrigger {
+	return s.Trigger
+}
+
 func (s *ListMemoryRulesResponseBodyItems) GetUpdatedAt() *string {
 	return s.UpdatedAt
 }
@@ -312,6 +318,11 @@ func (s *ListMemoryRulesResponseBodyItems) SetStrategy(v *ListMemoryRulesRespons
 	return s
 }
 
+func (s *ListMemoryRulesResponseBodyItems) SetTrigger(v *ListMemoryRulesResponseBodyItemsTrigger) *ListMemoryRulesResponseBodyItems {
+	s.Trigger = v
+	return s
+}
+
 func (s *ListMemoryRulesResponseBodyItems) SetUpdatedAt(v string) *ListMemoryRulesResponseBodyItems {
 	s.UpdatedAt = &v
 	return s
@@ -323,17 +334,32 @@ func (s *ListMemoryRulesResponseBodyItems) Validate() error {
 			return err
 		}
 	}
+	if s.Trigger != nil {
+		if err := s.Trigger.Validate(); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
 type ListMemoryRulesResponseBodyItemsStrategy struct {
-	// The strategy-level instruction. It takes effect together with the store-level instruction. If a conflict occurs, this field takes precedence.
+	// The custom extraction requirements used to restrict the content to be retained. If a conflict occurs with the memory store extraction instruction, the settings of this rule prevail. The auto type does not support non-empty instructions.
 	//
 	// example:
 	//
-	// Retain only long-term preferences explicitly expressed by users
+	// Retain only long-term preferences explicitly expressed by the user
 	Instruction *string `json:"instruction,omitempty" xml:"instruction,omitempty"`
-	// type
+	// The type of the memory extraction strategy. Valid values:
+	//
+	// - auto: Automatic extraction, which currently generates semantic memories.
+	//
+	// - semantic: Semantic memory.
+	//
+	// - skill: Skill memory.
+	//
+	// - user_profile: User preference.
+	//
+	// - session_summary: Session summary.
 	//
 	// This parameter is required.
 	//
@@ -370,5 +396,74 @@ func (s *ListMemoryRulesResponseBodyItemsStrategy) SetType(v string) *ListMemory
 }
 
 func (s *ListMemoryRulesResponseBodyItemsStrategy) Validate() error {
+	return dara.Validate(s)
+}
+
+type ListMemoryRulesResponseBodyItemsTrigger struct {
+	// The time interval for triggering extraction. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value for custom settings: 20.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 60
+	IntervalSeconds *int32 `json:"intervalSeconds,omitempty" xml:"intervalSeconds,omitempty"`
+	// The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value for custom settings: 6.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 5
+	MessageCount *int32 `json:"messageCount,omitempty" xml:"messageCount,omitempty"`
+	// The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value for custom settings: 5,000.
+	//
+	// if can be null:
+	// false
+	//
+	// example:
+	//
+	// 1024
+	TokenCount *int32 `json:"tokenCount,omitempty" xml:"tokenCount,omitempty"`
+}
+
+func (s ListMemoryRulesResponseBodyItemsTrigger) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListMemoryRulesResponseBodyItemsTrigger) GoString() string {
+	return s.String()
+}
+
+func (s *ListMemoryRulesResponseBodyItemsTrigger) GetIntervalSeconds() *int32 {
+	return s.IntervalSeconds
+}
+
+func (s *ListMemoryRulesResponseBodyItemsTrigger) GetMessageCount() *int32 {
+	return s.MessageCount
+}
+
+func (s *ListMemoryRulesResponseBodyItemsTrigger) GetTokenCount() *int32 {
+	return s.TokenCount
+}
+
+func (s *ListMemoryRulesResponseBodyItemsTrigger) SetIntervalSeconds(v int32) *ListMemoryRulesResponseBodyItemsTrigger {
+	s.IntervalSeconds = &v
+	return s
+}
+
+func (s *ListMemoryRulesResponseBodyItemsTrigger) SetMessageCount(v int32) *ListMemoryRulesResponseBodyItemsTrigger {
+	s.MessageCount = &v
+	return s
+}
+
+func (s *ListMemoryRulesResponseBodyItemsTrigger) SetTokenCount(v int32) *ListMemoryRulesResponseBodyItemsTrigger {
+	s.TokenCount = &v
+	return s
+}
+
+func (s *ListMemoryRulesResponseBodyItemsTrigger) Validate() error {
 	return dara.Validate(s)
 }

@@ -16,7 +16,7 @@ type iUpdateMemoryStoreShrinkRequest interface {
 }
 
 type UpdateMemoryStoreShrinkRequest struct {
-	// The update memory store request.
+	// The request to update a memory store.
 	//
 	// This parameter is required.
 	BodyShrink *string `json:"body,omitempty" xml:"body,omitempty"`

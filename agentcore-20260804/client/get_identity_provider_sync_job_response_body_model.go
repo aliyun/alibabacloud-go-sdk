@@ -24,7 +24,7 @@ type iGetIdentityProviderSyncJobResponseBody interface {
 }
 
 type GetIdentityProviderSyncJobResponseBody struct {
-	// The business status code of the API request. SUCCESS indicates that the request is successful, but does not indicate that the asynchronous synchronization task is completed.
+	// The business status code for the API request. SUCCESS indicates that the request is successful, but it does not indicate that the asynchronous synchronization task is complete.
 	//
 	// example:
 	//
@@ -36,13 +36,13 @@ type GetIdentityProviderSyncJobResponseBody struct {
 	//
 	// {"taskId":"12345678-1234-4234-8234-123456789abc","status":"SUCCESS","currentStep":"SYNC","synchronizationJobId":"syncjob_0123456789abcdef0123456789abcdef","syncedUserCount":12}
 	Data *GetIdentityProviderSyncJobResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// The HTTP status code of the API request. It does not indicate the execution result of the asynchronous task.
+	// The HTTP status code for the API request. It does not indicate the execution result of the asynchronous task.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"httpStatusCode,omitempty" xml:"httpStatusCode,omitempty"`
-	// The response message of the API request.
+	// The response message for the API request.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetIdentityProviderSyncJobResponseBody struct {
 	//
 	// 01234567-89AB-CDEF-0123-456789ABCDEF
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// Indicates whether the API request is successful. To check whether the asynchronous task is completed, query the task status.
+	// Indicates whether the API request is successful. To check whether the asynchronous task is complete, query the task status.
 	//
 	// example:
 	//
@@ -134,37 +134,37 @@ func (s *GetIdentityProviderSyncJobResponseBody) Validate() error {
 }
 
 type GetIdentityProviderSyncJobResponseBodyData struct {
-	// The current execution stage of the AgentCore asynchronous task. This parameter may not be returned if the task has not started.
+	// The current execution step of the AgentCore asynchronous task. This field may not be returned if the task has not started.
 	//
 	// example:
 	//
 	// SYNC
 	CurrentStep *string `json:"currentStep,omitempty" xml:"currentStep,omitempty"`
-	// The failure summary of the asynchronous task. This parameter is not returned when no failure information is available. You can use it together with taskId and requestId for troubleshooting.
+	// The failure summary of the asynchronous task. This field is not returned when no failure information is available. You can use it in combination with taskId and requestId for troubleshooting.
 	//
 	// example:
 	//
 	// The identity provider synchronization job failed.
 	FailureReason *string `json:"failureReason,omitempty" xml:"failureReason,omitempty"`
-	// The status of the synchronization task. PENDING: pending execution. RUNNING: running. PAUSED: paused. SUCCESS: successful. FAILED: failed. CANCELED: canceled. The first three are non-terminal states, and the last three are terminal states. Query the task until it reaches a terminal state to determine the result.
+	// The status of the synchronization task. Valid values: PENDING (to be executed), RUNNING (executing), PAUSED (paused), SUCCESS (successful), FAILED (failed), and CANCELED (canceled). The first three are non-terminal states, and the last three are terminal states. Query the task until it reaches a terminal state to determine the result.
 	//
 	// example:
 	//
 	// SUCCESS
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The number of user entries that have been locally read and written or updated, including existing users. It does not represent the number of newly added users or the synchronization percentage. This parameter is not returned when no statistics are available.
+	// The number of user entries that have been locally read and written or updated, including existing users. It does not represent the number of newly added users or the synchronization percentage. This field is not returned when no statistics are available.
 	//
 	// example:
 	//
 	// 12
 	SyncedUserCount *int32 `json:"syncedUserCount,omitempty" xml:"syncedUserCount,omitempty"`
-	// The downstream AgentIdentity synchronization task ID. This parameter is not returned if the task is not created. It cannot replace taskId when calling GetIdentityProviderSyncJob.
+	// The downstream synchronization task ID of AgentIdentity. This field is not returned if the task is not yet created. It cannot be used in place of taskId to call GetIdentityProviderSyncJob.
 	//
 	// example:
 	//
 	// syncjob_0123456789abcdef0123456789abcdef
 	SynchronizationJobId *string `json:"synchronizationJobId,omitempty" xml:"synchronizationJobId,omitempty"`
-	// The local AgentCore task ID returned by CreateIdentityProviderSyncJob. It is not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity source when querying.
+	// The local AgentCore task ID returned by CreateIdentityProviderSyncJob, not the synchronizationJobId of AgentIdentity. You must use the same workspace and identity provider when querying.
 	//
 	// example:
 	//
