@@ -22,7 +22,7 @@ type iListAddonsRequest interface {
 }
 
 type ListAddonsRequest struct {
-	// The locale. Valid values: zh and en. Default value: zh.
+	// The language. Valid values: zh and en. Default value: zh.
 	//
 	// example:
 	//
@@ -34,19 +34,19 @@ type ListAddonsRequest struct {
 	//
 	// v2
 	ApiVersion *string `json:"apiVersion,omitempty" xml:"apiVersion,omitempty"`
-	// The category filter.
+	// The tag filter.
 	//
 	// example:
 	//
 	// database
 	Category *string `json:"category,omitempty" xml:"category,omitempty"`
-	// Specifies whether to use regular expression matching for the query field. Default value: false.
+	// Specifies whether to use regular expression matching for query fields. Default value: false.
 	//
 	// example:
 	//
 	// false
 	Regexp *bool `json:"regexp,omitempty" xml:"regexp,omitempty"`
-	// The search keyword. You can search by add-on name, description, or keyword.
+	// The add-on name, description, or keyword used for the query.
 	//
 	// example:
 	//

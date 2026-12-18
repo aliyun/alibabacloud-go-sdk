@@ -16,7 +16,7 @@ type iListAddonsResponseBody interface {
 }
 
 type ListAddonsResponseBody struct {
-	// The list of available integration components.
+	// The list of available add-ons.
 	Addons []*ListAddonsResponseBodyAddons `json:"addons,omitempty" xml:"addons,omitempty" type:"Repeated"`
 	// Id of the request
 	//
@@ -66,13 +66,13 @@ func (s *ListAddonsResponseBody) Validate() error {
 }
 
 type ListAddonsResponseBodyAddons struct {
-	// The alias of the integration component.
+	// The alias of the add-on.
 	//
 	// example:
 	//
 	// resume_vector_alias
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
-	// The list of categories for the integration component.
+	// The list of tags for the add-on.
 	Categories []*string `json:"categories,omitempty" xml:"categories,omitempty" type:"Repeated"`
 	// The list of dashboards.
 	Dashboards []*ListAddonsResponseBodyAddonsDashboards `json:"dashboards,omitempty" xml:"dashboards,omitempty" type:"Repeated"`
@@ -84,7 +84,7 @@ type ListAddonsResponseBodyAddons struct {
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
 	// The list of supported integration policy types.
 	Environments []*ListAddonsResponseBodyAddonsEnvironments `json:"environments,omitempty" xml:"environments,omitempty" type:"Repeated"`
-	// The URL of the icon.
+	// The icon URL.
 	//
 	// example:
 	//
@@ -98,13 +98,13 @@ type ListAddonsResponseBodyAddons struct {
 	//
 	// zh
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
-	// The time of the latest release. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
+	// The latest creation time. The time follows the ISO 8601 standard and includes a UTC identifier or time zone offset.
 	//
 	// example:
 	//
 	// 2025-09-03T03:15:56Z
 	LatestReleaseCreateTime *string `json:"latestReleaseCreateTime,omitempty" xml:"latestReleaseCreateTime,omitempty"`
-	// The name of the integration component.
+	// The name of the add-on.
 	//
 	// example:
 	//
@@ -116,19 +116,19 @@ type ListAddonsResponseBodyAddons struct {
 	//
 	// true
 	Once *bool `json:"once,omitempty" xml:"once,omitempty"`
-	// The component scenario.
+	// The add-on scenario.
 	//
 	// example:
 	//
 	// middleware
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The component version.
+	// The add-on version.
 	//
 	// example:
 	//
 	// 1.2.32
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The display weight of the integration component.
+	// The display weight of the add-on.
 	//
 	// example:
 	//
@@ -293,13 +293,13 @@ func (s *ListAddonsResponseBodyAddons) Validate() error {
 }
 
 type ListAddonsResponseBodyAddonsDashboards struct {
-	// The description of the dashboard.
+	// The dashboard description.
 	//
 	// example:
 	//
 	// test
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The name of the dashboard.
+	// The dashboard name.
 	//
 	// example:
 	//
@@ -355,7 +355,7 @@ func (s *ListAddonsResponseBodyAddonsDashboards) Validate() error {
 type ListAddonsResponseBodyAddonsEnvironments struct {
 	// The list of associated common schemas.
 	CommonSchemaRefs []*ListAddonsResponseBodyAddonsEnvironmentsCommonSchemaRefs `json:"commonSchemaRefs,omitempty" xml:"commonSchemaRefs,omitempty" type:"Repeated"`
-	// The list of dependencies for the integration component.
+	// The list of dependencies for the add-on.
 	Dependencies *ListAddonsResponseBodyAddonsEnvironmentsDependencies `json:"dependencies,omitempty" xml:"dependencies,omitempty" type:"Struct"`
 	// The description of the integration policy type.
 	//
@@ -598,7 +598,9 @@ type ListAddonsResponseBodyAddonsEnvironmentsPolicies struct {
 	//
 	// RUNNING
 	AlertDefaultStatus *string `json:"alertDefaultStatus,omitempty" xml:"alertDefaultStatus,omitempty"`
-	// Specifies whether the add-on is installed by default.
+	// The policy for binding entities in this environment. This is used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.
+	BindEntity *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity `json:"bindEntity,omitempty" xml:"bindEntity,omitempty" type:"Struct"`
+	// Specifies whether to install the add-on by default.
 	//
 	// example:
 	//
@@ -610,9 +612,9 @@ type ListAddonsResponseBodyAddonsEnvironmentsPolicies struct {
 	//
 	// true
 	EnableServiceAccount *bool `json:"enableServiceAccount,omitempty" xml:"enableServiceAccount,omitempty"`
-	// The metric check rule.
+	// The metric check rules.
 	MetricCheckRule *ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule `json:"metricCheckRule,omitempty" xml:"metricCheckRule,omitempty" type:"Struct"`
-	// Specifies whether to trigger the pod restart process immediately after the plug-in is installed during integration.
+	// Specifies whether to initiate a pod restart guide immediately after the plug-in is installed during integration.
 	//
 	// example:
 	//
@@ -638,6 +640,10 @@ func (s ListAddonsResponseBodyAddonsEnvironmentsPolicies) GoString() string {
 
 func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) GetAlertDefaultStatus() *string {
 	return s.AlertDefaultStatus
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) GetBindEntity() *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity {
+	return s.BindEntity
 }
 
 func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) GetDefaultInstall() *bool {
@@ -666,6 +672,11 @@ func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) GetTargetAddonName() 
 
 func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) SetAlertDefaultStatus(v string) *ListAddonsResponseBodyAddonsEnvironmentsPolicies {
 	s.AlertDefaultStatus = &v
+	return s
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) SetBindEntity(v *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) *ListAddonsResponseBodyAddonsEnvironmentsPolicies {
+	s.BindEntity = v
 	return s
 }
 
@@ -700,6 +711,11 @@ func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) SetTargetAddonName(v 
 }
 
 func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) Validate() error {
+	if s.BindEntity != nil {
+		if err := s.BindEntity.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.MetricCheckRule != nil {
 		if err := s.MetricCheckRule.Validate(); err != nil {
 			return err
@@ -715,6 +731,73 @@ func (s *ListAddonsResponseBodyAddonsEnvironmentsPolicies) Validate() error {
 		}
 	}
 	return nil
+}
+
+type ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity struct {
+	// If this parameter is set to true, the integration is performed by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.
+	EntityGroupMode *bool `json:"entityGroupMode,omitempty" xml:"entityGroupMode,omitempty"`
+	// The type of the bound entity. In the Cloud environment, this is used to categorize the add-on into an Alibaba Cloud service.
+	//
+	// example:
+	//
+	// acs.ecs.instance
+	EntityType *string `json:"entityType,omitempty" xml:"entityType,omitempty"`
+	// If this parameter is set to true, the integration is performed by single entity. If vpcIdFieldKey is specified, the entity is integrated into the policy corresponding to the VPC of the entity. Otherwise, the entity is integrated into the default policy of the Alibaba Cloud service.
+	SingleEntityMode *bool `json:"singleEntityMode,omitempty" xml:"singleEntityMode,omitempty"`
+	// The name of the field that represents the VPC ID on the entity. After this field is specified, a single entity is integrated into the policy associated with this VPC.
+	//
+	// example:
+	//
+	// vpcId
+	VpcIdFieldKey *string `json:"vpcIdFieldKey,omitempty" xml:"vpcIdFieldKey,omitempty"`
+}
+
+func (s ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) GoString() string {
+	return s.String()
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) GetEntityGroupMode() *bool {
+	return s.EntityGroupMode
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) GetEntityType() *string {
+	return s.EntityType
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) GetSingleEntityMode() *bool {
+	return s.SingleEntityMode
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) GetVpcIdFieldKey() *string {
+	return s.VpcIdFieldKey
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) SetEntityGroupMode(v bool) *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity {
+	s.EntityGroupMode = &v
+	return s
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) SetEntityType(v string) *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity {
+	s.EntityType = &v
+	return s
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) SetSingleEntityMode(v bool) *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity {
+	s.SingleEntityMode = &v
+	return s
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) SetVpcIdFieldKey(v string) *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity {
+	s.VpcIdFieldKey = &v
+	return s
+}
+
+func (s *ListAddonsResponseBodyAddonsEnvironmentsPoliciesBindEntity) Validate() error {
+	return dara.Validate(s)
 }
 
 type ListAddonsResponseBodyAddonsEnvironmentsPoliciesMetricCheckRule struct {
@@ -750,7 +833,7 @@ type ListAddonsResponseBodyAddonsEnvironmentsPoliciesProtocols struct {
 	//
 	// Support OpenTelemetry Protocal
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// The URL of the icon.
+	// The icon URL.
 	//
 	// example:
 	//

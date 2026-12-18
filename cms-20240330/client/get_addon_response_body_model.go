@@ -16,7 +16,7 @@ type iGetAddonResponseBody interface {
 }
 
 type GetAddonResponseBody struct {
-	// The list of data corresponding to the request.
+	// The data list corresponding to the request header.
 	Data *GetAddonResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -62,13 +62,13 @@ func (s *GetAddonResponseBody) Validate() error {
 }
 
 type GetAddonResponseBodyData struct {
-	// The alias of the integrated component.
+	// The alias of the add-on.
 	//
 	// example:
 	//
 	// resume_vector_alias
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
-	// The list of category directories for the integrated component.
+	// The list of categories for the add-on.
 	Categories []*string `json:"categories,omitempty" xml:"categories,omitempty" type:"Repeated"`
 	// The list of dashboards.
 	Dashboards []*GetAddonResponseBodyDataDashboards `json:"dashboards,omitempty" xml:"dashboards,omitempty" type:"Repeated"`
@@ -94,7 +94,7 @@ type GetAddonResponseBodyData struct {
 	//
 	// zh
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
-	// The latest release creation time.
+	// The time of the latest creation, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type GetAddonResponseBodyData struct {
 	//
 	// true
 	Once *bool `json:"once,omitempty" xml:"once,omitempty"`
-	// The component scenario.
+	// The scenario of the add-on.
 	//
 	// example:
 	//
 	// middleware
 	Scene *string `json:"scene,omitempty" xml:"scene,omitempty"`
-	// The component version.
+	// The version of the add-on.
 	//
 	// example:
 	//
@@ -359,7 +359,7 @@ type GetAddonResponseBodyDataEnvironments struct {
 	//
 	// Observability integration.
 	Description *string `json:"description,omitempty" xml:"description,omitempty"`
-	// Indicates whether the environment is enabled.
+	// Specifies whether the environment is enabled.
 	//
 	// example:
 	//
@@ -536,15 +536,15 @@ func (s *GetAddonResponseBodyDataEnvironmentsCommonSchemaRefs) Validate() error 
 }
 
 type GetAddonResponseBodyDataEnvironmentsDependencies struct {
-	// The dependencies on cluster types.
+	// The dependency on cluster types.
 	ClusterTypes []*string `json:"clusterTypes,omitempty" xml:"clusterTypes,omitempty" type:"Repeated"`
-	// The dependencies on probes.
+	// The dependency on probes.
 	//
 	// example:
 	//
 	// {"metric-agent":true}
 	Features map[string]*bool `json:"features,omitempty" xml:"features,omitempty"`
-	// The dependencies on activated services.
+	// The dependency on activated services.
 	Services []*string `json:"services,omitempty" xml:"services,omitempty" type:"Repeated"`
 }
 
@@ -594,13 +594,15 @@ type GetAddonResponseBodyDataEnvironmentsPolicies struct {
 	//
 	// true
 	AlertDefaultStatus *string `json:"alertDefaultStatus,omitempty" xml:"alertDefaultStatus,omitempty"`
+	// The policy for binding entities to the environment. Used to determine the Alibaba Cloud service corresponding to the add-on, and whether to integrate by entity group or single entity.
+	BindEntity *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity `json:"bindEntity,omitempty" xml:"bindEntity,omitempty" type:"Struct"`
 	// Specifies whether the add-on is installed by default.
 	//
 	// example:
 	//
 	// true
 	DefaultInstall *bool `json:"defaultInstall,omitempty" xml:"defaultInstall,omitempty"`
-	// Specifies whether a service account is assigned for communication with the console API.
+	// Specifies whether a service account is assigned to communicate with the console API.
 	//
 	// example:
 	//
@@ -636,6 +638,10 @@ func (s *GetAddonResponseBodyDataEnvironmentsPolicies) GetAlertDefaultStatus() *
 	return s.AlertDefaultStatus
 }
 
+func (s *GetAddonResponseBodyDataEnvironmentsPolicies) GetBindEntity() *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity {
+	return s.BindEntity
+}
+
 func (s *GetAddonResponseBodyDataEnvironmentsPolicies) GetDefaultInstall() *bool {
 	return s.DefaultInstall
 }
@@ -662,6 +668,11 @@ func (s *GetAddonResponseBodyDataEnvironmentsPolicies) GetTargetAddonName() *str
 
 func (s *GetAddonResponseBodyDataEnvironmentsPolicies) SetAlertDefaultStatus(v string) *GetAddonResponseBodyDataEnvironmentsPolicies {
 	s.AlertDefaultStatus = &v
+	return s
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPolicies) SetBindEntity(v *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) *GetAddonResponseBodyDataEnvironmentsPolicies {
+	s.BindEntity = v
 	return s
 }
 
@@ -696,6 +707,11 @@ func (s *GetAddonResponseBodyDataEnvironmentsPolicies) SetTargetAddonName(v stri
 }
 
 func (s *GetAddonResponseBodyDataEnvironmentsPolicies) Validate() error {
+	if s.BindEntity != nil {
+		if err := s.BindEntity.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.MetricCheckRule != nil {
 		if err := s.MetricCheckRule.Validate(); err != nil {
 			return err
@@ -713,8 +729,75 @@ func (s *GetAddonResponseBodyDataEnvironmentsPolicies) Validate() error {
 	return nil
 }
 
+type GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity struct {
+	// If set to true, the add-on is integrated by entity group, and the policy associated with the EntityGroup is written. If the entity type is not configured, it does not represent a specific Alibaba Cloud service.
+	EntityGroupMode *bool `json:"entityGroupMode,omitempty" xml:"entityGroupMode,omitempty"`
+	// The type of the bound entity. In the Cloud environment, it is used to categorize the add-on under an Alibaba Cloud service.
+	//
+	// example:
+	//
+	// acs.ecs.instance
+	EntityType *string `json:"entityType,omitempty" xml:"entityType,omitempty"`
+	// If set to true, the add-on is integrated by single entity. If vpcIdFieldKey is specified, it is integrated into the policy corresponding to the VPC of the entity. Otherwise, it is integrated into the default policy of the cloud service.
+	SingleEntityMode *bool `json:"singleEntityMode,omitempty" xml:"singleEntityMode,omitempty"`
+	// The name of the field that represents the VPC ID on the entity. After it is specified, a single entity is integrated into the policy associated with the VPC.
+	//
+	// example:
+	//
+	// vpcId
+	VpcIdFieldKey *string `json:"vpcIdFieldKey,omitempty" xml:"vpcIdFieldKey,omitempty"`
+}
+
+func (s GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) GoString() string {
+	return s.String()
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) GetEntityGroupMode() *bool {
+	return s.EntityGroupMode
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) GetEntityType() *string {
+	return s.EntityType
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) GetSingleEntityMode() *bool {
+	return s.SingleEntityMode
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) GetVpcIdFieldKey() *string {
+	return s.VpcIdFieldKey
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) SetEntityGroupMode(v bool) *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity {
+	s.EntityGroupMode = &v
+	return s
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) SetEntityType(v string) *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity {
+	s.EntityType = &v
+	return s
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) SetSingleEntityMode(v bool) *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity {
+	s.SingleEntityMode = &v
+	return s
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) SetVpcIdFieldKey(v string) *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity {
+	s.VpcIdFieldKey = &v
+	return s
+}
+
+func (s *GetAddonResponseBodyDataEnvironmentsPoliciesBindEntity) Validate() error {
+	return dara.Validate(s)
+}
+
 type GetAddonResponseBodyDataEnvironmentsPoliciesMetricCheckRule struct {
-	// The data check rule applied after installation.
+	// The data check rule after installation.
 	PromQL []*string `json:"promQL,omitempty" xml:"promQL,omitempty" type:"Repeated"`
 }
 
