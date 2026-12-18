@@ -72,6 +72,72 @@ func (client *Client) CancelAgentSessionWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
+// Cancels a running dashboard query job.
+//
+// Description:
+//
+// - Permission rules:
+//
+//   - Callers with `OWNER` or `EDIT` permissions can cancel queries that execute under this dashboard.
+//
+//   - Callers with only `READ` permissions can only cancel queries that they initiated to execute in the current published version (`PublishedVersion`). Querying or canceling execution records of other users or non-published versions returns `404 Execution.NotFound`.
+//
+//   - If the caller does not have access permissions for the dashboard, `403 Forbidden.Dashboard` is returned.
+//
+// - Cancellation results:
+//
+//   - A returned `Status: "CANCELLED"` indicates that the job is still in the queue and has been directly marked as canceled locally.
+//
+//   - A returned `Status: "CANCELLING"` indicates that the cancellation request has been accepted but the stop is not yet confirmed. This includes cases where the cancellation instruction has been sent to the upstream data source, the job has entered the result writing phase, or the queue status is undergoing concurrent transitions. You can invoke `GetDashboardExecution` to check the final status.
+//
+//   - A returned `Status: "ALREADY_FINISHED"` indicates that the job reached a desired state (succeeded or failed) before the cancellation.
+//
+// @param request - CancelDashboardExecutionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CancelDashboardExecutionResponse
+func (client *Client) CancelDashboardExecutionWithContext(ctx context.Context, request *CancelDashboardExecutionRequest, runtime *dara.RuntimeOptions) (_result *CancelDashboardExecutionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.ExecutionId) {
+		body["ExecutionId"] = request.ExecutionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CancelDashboardExecution"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CancelDashboardExecutionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates an agent.
 //
 // Description:
@@ -204,6 +270,144 @@ func (client *Client) CreateAgentSessionWithContext(ctx context.Context, tmpReq 
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateAgentSessionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a dashboard and saves the initial version.
+//
+// Description:
+//
+// - You must specify either `Source` or `SourceUploadId`, but not both. To use the upload method, first call `CreateDashboardSourceUpload` to obtain a ticket and upload the envelope JSON (`{"source": {...}, "filterValues"?: {...}}`), and then pass the `SourceUploadId`.
+//
+// - If the uploaded envelope already contains `filterValues`, do not pass `FilterValues` again in the request. If `FilterValues` is omitted, the server automatically populates it with the default filter values from the descriptor object.
+//
+// - `Title` and `Description` are persisted in the dashboard body and overwrite the fields with the same names in `Source.descriptor.metadata`. `CommitMessage` similarly overwrites `descriptor.commitMessage`. To modify metadata later, call `UpdateDashboard`.
+//
+// - `Name` must be unique within the current tenant. If `Name` is not provided, the server uses the generated `DashboardId` by default.
+//
+// - Repeated calls using the same `SourceUploadId` are idempotent and return the same dashboard and initial version.
+//
+// - Creation does not automatically publish the dashboard or execute queries. To publish the dashboard, first execute and automatically pin the required query results by calling `ExecuteDashboardQueries(AutoPin=true)` and polling `GetDashboardExecution` until `Status=SUCCEEDED` and `AutoPinStatus=PINNED`, and then call `PublishDashboardVersion`.
+//
+// @param request - CreateDashboardRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDashboardResponse
+func (client *Client) CreateDashboardWithContext(ctx context.Context, request *CreateDashboardRequest, runtime *dara.RuntimeOptions) (_result *CreateDashboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CommitMessage) {
+		body["CommitMessage"] = request.CommitMessage
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.FilterValues) {
+		body["FilterValues"] = request.FilterValues
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.Source) {
+		body["Source"] = request.Source
+	}
+
+	if !dara.IsNil(request.SourceUploadId) {
+		body["SourceUploadId"] = request.SourceUploadId
+	}
+
+	if !dara.IsNil(request.Title) {
+		body["Title"] = request.Title
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDashboard"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDashboardResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates a temporary upload ticket for the dashboard authoring source.
+//
+// Description:
+//
+// - When the dashboard authoring source is large or needs to be uploaded through Object Storage Service (OSS) as an intermediary, call this operation first to obtain an upload ticket (valid for 15 minutes). Then, use an HTTP `POST` request with `multipart/form-data` to upload the envelope JSON file according to the returned FormFields and UploadUrl. Finally, pass the UploadId to the SourceUploadId parameter of CreateDashboard or UpdateDashboard.
+//
+// - The uploaded file content must be a UTF-8 encoded JSON object envelope: `{"source": {...}, "filterValues"?: {...}}`. The actual byte length must strictly match the SizeBytes value passed in the request (1 byte to 2 MiB).
+//
+// - UploadUrl, FormFields, and UploadId contain temporary authorization credentials and can only be used by the current caller within the validity period. Keep them secure, do not log them, and do not disclose them to third parties.
+//
+// @param request - CreateDashboardSourceUploadRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDashboardSourceUploadResponse
+func (client *Client) CreateDashboardSourceUploadWithContext(ctx context.Context, request *CreateDashboardSourceUploadRequest, runtime *dara.RuntimeOptions) (_result *CreateDashboardSourceUploadResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Endpoint) {
+		body["Endpoint"] = request.Endpoint
+	}
+
+	if !dara.IsNil(request.SizeBytes) {
+		body["SizeBytes"] = request.SizeBytes
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDashboardSourceUpload"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDashboardSourceUploadResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -482,6 +686,62 @@ func (client *Client) DeleteAgentSessionWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
+// Deletes a specified dashboard.
+//
+// Description:
+//
+// - Only the dashboard owner (`OWNER`) can delete the dashboard. Callers with `EDIT` or `READ` permissions, or without permissions, receive a `403 Forbidden.Dashboard` error.
+//
+// - After deletion, the dashboard and its versions can no longer be accessed or recovered through the API. The original URL name can be reused by subsequently created dashboards.
+//
+// - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+//
+// @param request - DeleteDashboardRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DeleteDashboardResponse
+func (client *Client) DeleteDashboardWithContext(ctx context.Context, request *DeleteDashboardRequest, runtime *dara.RuntimeOptions) (_result *DeleteDashboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		body["ExpectedRevision"] = request.ExpectedRevision
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DeleteDashboard"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DeleteDashboardResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Soft-deletes a skill that the current caller has permission to modify.
 //
 // Description:
@@ -530,6 +790,98 @@ func (client *Client) DeleteSkillWithContext(ctx context.Context, request *Delet
 		BodyType:    dara.String("json"),
 	}
 	_result = &DeleteSkillResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Asynchronously triggers the execution of one or more queries for a specified version of a dashboard.
+//
+// Description:
+//
+// - Permissions:
+//
+//   - `OWNER` or `EDIT` can execute queries on any saved version and can set `AutoPin=true`.
+//
+//   - `READ` can only trigger query execution on the `PublishedVersion` (for real-time queries or filter switching by readers). Setting `AutoPin=true` and not reusing author results is strictly prohibited. This role is subject to single-user concurrency and per-minute rate limits. Exceeding the limit returns `429 Throttling.Dashboard`.
+//
+// - Write operations and `AutoPin` semantics (RAM authorization is required for write operations):
+//
+//   - `AutoPin=true` indicates that after all queries in the current batch succeed, the results are automatically and atomically pinned to the target version without incrementing the `Revision`, and the current `FilterValues` are confirmed as the default filter values for this version. If the target version is a published version, the data visible to readers is updated immediately. `AutoPin=true` is only allowed for the current latest version or a published version. Calls to other historical versions return `409 Conflict.VersionNotPinnable`.
+//
+//   - If `AutoPin=true` and `FilterValues` change, `QueryIds` must cover all queries affected by the changed filters. Otherwise, the submission phase returns `400 InvalidParameter`.
+//
+//   - `ReuseSucceededResults=true` only reuses valid results that have been pinned in the current version and have identical inputs. It does not reuse executions that have not yet been pinned. If the previous `AutoPin=true` failed to complete pinning due to a lost background callback, resubmission may re-execute the queries.
+//
+//   - When `AutoPin=true` and all queries in the batch hit `REUSED`, the server synchronously completes pinning with a new batch and returns the original `ExecutionId`. Because the original execution belongs to the old batch, subsequent polling of `GetDashboardExecution` may observe `AutoPinStatus: "SUPERSEDED"`. In this case, call `GetDashboard` with `IncludeContent=true` to verify the version binding results.
+//
+// - If `QueryIds` is omitted, all queries declared in the target version are executed. If `QueryIds` is provided, only the specified queries (1 to 50, no duplicates) are executed.
+//
+// - This operation asynchronously returns an execution receipt (`ExecutionId`). Poll `GetDashboardExecution` (strictly read-only, including `AutoPinStatus`) until the status changes to `SUCCEEDED`, and then call `GetDashboardExecutionResult` to read the data.
+//
+// @param tmpReq - ExecuteDashboardQueriesRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ExecuteDashboardQueriesResponse
+func (client *Client) ExecuteDashboardQueriesWithContext(ctx context.Context, tmpReq *ExecuteDashboardQueriesRequest, runtime *dara.RuntimeOptions) (_result *ExecuteDashboardQueriesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ExecuteDashboardQueriesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.QueryIds) {
+		request.QueryIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.QueryIds, dara.String("QueryIds"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AutoPin) {
+		body["AutoPin"] = request.AutoPin
+	}
+
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.DashboardVersion) {
+		body["DashboardVersion"] = request.DashboardVersion
+	}
+
+	if !dara.IsNil(request.FilterValues) {
+		body["FilterValues"] = request.FilterValues
+	}
+
+	if !dara.IsNil(request.QueryIdsShrink) {
+		body["QueryIds"] = request.QueryIdsShrink
+	}
+
+	if !dara.IsNil(request.ReuseSucceededResults) {
+		body["ReuseSucceededResults"] = request.ReuseSucceededResults
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ExecuteDashboardQueries"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ExecuteDashboardQueriesResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -708,6 +1060,210 @@ func (client *Client) GetAgentSessionModelWithContext(ctx context.Context, tmpRe
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetAgentSessionModelResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the metadata or unified version content of a single dashboard.
+//
+// Description:
+//
+// - You can query by `DashboardId` or `Name`. Specify only one of these parameters. If `IncludeContent` is not specified or is set to `false`, only the lightweight `Dashboard` metadata is returned.
+//
+// - When `IncludeContent` is set to `true`, the response parameters are filtered based on the caller\\"s permissions:
+//
+//   - All authorized roles (`READ`, `EDIT`, and `OWNER`) return the server-compiled secure runtime `Content`, host configurations (`ViewMode`, `RefreshPolicy`, `RefreshIntervalSeconds`, `TimeZone`, `Filters`, `InsightSlots`, `HasUnpublishedChanges`, `PublishedVersion`, and `DataUpdateTime`), and the binding and pinned result references for each query.
+//
+//   - Only the `EDIT` and `OWNER` roles return edit-mode fields (`Source`, `FilterValues`, `CommitMessage`, `ChangeOrigin`, `RestoredFromVersion`, and `GmtCreate`, as well as `ConnectorId`, `Sql`, `Dialect`, and `ExecutionConfig` for each query). These fields are strictly excluded for the `READ` role, and `HasUnpublishedChanges` is always `false`.
+//
+// - Callers with only `READ` permissions can only read the `PublishedVersion`. A `403 Forbidden.Dashboard` error is uniformly returned for unpublished versions, unauthorized access, non-existent `Name` values, or when a non-published `DashboardVersion` is specified.
+//
+// - Data reading loop: When `ViewMode` is `SNAPSHOT`, the system preferentially calls `GetDashboardExecutionResult` by `Queries[].PinnedExecutionId` to read pinned data in pages. When `ViewMode` is `LIVE`, the reader switches filters, or the pinned results have expired, the system calls `ExecuteDashboardQueries` for asynchronous execution, polls `GetDashboardExecution` until the status is `SUCCEEDED`, and then calls `GetDashboardExecutionResult` to read the data.
+//
+// @param request - GetDashboardRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDashboardResponse
+func (client *Client) GetDashboardWithContext(ctx context.Context, request *GetDashboardRequest, runtime *dara.RuntimeOptions) (_result *GetDashboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.DashboardVersion) {
+		body["DashboardVersion"] = request.DashboardVersion
+	}
+
+	if !dara.IsNil(request.IncludeContent) {
+		body["IncludeContent"] = request.IncludeContent
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["Name"] = request.Name
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDashboard"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDashboardResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the latest status and diagnostic information of a single dashboard query execution.
+//
+// Description:
+//
+// - This is a strictly read-only API operation that does not trigger any write or retroactive pinning operations.
+//
+// - Users with `OWNER` or `EDIT` permissions can query the query executions under the dashboard. Users with `READ` permissions can only query the execution records initiated by themselves in the current `PublishedVersion`.
+//
+// - `Status` state machine:
+//
+//   - Non-terminal states: `QUEUED` (queued) and `RUNNING` (executing or writing results). The caller can continue polling.
+//
+//   - Terminal states: `SUCCEEDED` (execution succeeded, and you can call `GetDashboardExecutionResult` to read the results), `FAILED` (execution failed, see `Error` for details), `CANCELLED` (cancelled), and `EXPIRED` (the execution deadline `DeadlineAt` is exceeded, and you must call `ExecuteDashboardQueries` again).
+//
+// - When the execution is initiated by `ExecuteDashboardQueries(AutoPin=true)`, `AutoPinStatus` is additionally returned: `PENDING` (waiting for the entire batch to complete pinning), `PINNED` (the current batch is pinned), `SUPERSEDED` (overwritten by a newer batch), and `FAILED` (failures or timeouts exist in the batch, or pinning validation fails).
+//
+// - The `Error` object is returned only in non-success terminal states or when a failure occurs. You can use `Error.Retryable` to determine whether a retry is recommended.
+//
+// @param request - GetDashboardExecutionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDashboardExecutionResponse
+func (client *Client) GetDashboardExecutionWithContext(ctx context.Context, request *GetDashboardExecutionRequest, runtime *dara.RuntimeOptions) (_result *GetDashboardExecutionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.ExecutionId) {
+		body["ExecutionId"] = request.ExecutionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDashboardExecution"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDashboardExecutionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves paginated tabular result data for a dashboard query execution.
+//
+// Description:
+//
+// - Permission rules:
+//
+//   - Callers with only `READ` permissions can read the execution results pinned to the current published version (`PinnedExecutionId`), as well as the real-time or filter-switching query results they initiated in the current published version. Querying other execution IDs returns `404 Execution.NotFound`.
+//
+//   - Callers with `OWNER` or `EDIT` permissions can read published results and successful trial run results that are not yet pinned.
+//
+// - Only execution results with a status of `SUCCEEDED` are readable. If the execution is not finished, `409 Execution.NotFinished` is returned. If the result has expired, `409 Execution.ResultExpired` is returned.
+//
+// - `Rows` is a JSON string representing a two-dimensional array. The elements in each row correspond one-to-one with the column order in `Columns`. Cell types can be string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings, and `DATETIME` values are uniformly output in ISO 8601 UTC format.
+//
+// - Use `NextToken` (an opaque pagination token returned by the server) and `MaxResults` (1 to 500 rows per page, default 100) for pagination. Do not pass `NextToken` for the first page query. When there are no more rows, `NextToken` is empty or not returned.
+//
+// @param request - GetDashboardExecutionResultRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDashboardExecutionResultResponse
+func (client *Client) GetDashboardExecutionResultWithContext(ctx context.Context, request *GetDashboardExecutionResultRequest, runtime *dara.RuntimeOptions) (_result *GetDashboardExecutionResultResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.ExecutionId) {
+		body["ExecutionId"] = request.ExecutionId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		body["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		body["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDashboardExecutionResult"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDashboardExecutionResultResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1041,6 +1597,138 @@ func (client *Client) ListAgentsWithContext(ctx context.Context, request *ListAg
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListAgentsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the list of historical versions of a dashboard by using paging.
+//
+// Description:
+//
+// - Only callers with `OWNER` or `EDIT` permissions can query the version history. Callers with `READ` or no permissions will receive a `403 Forbidden.Dashboard` error.
+//
+// - Versions are returned in descending order of version number, with the latest version first.
+//
+// - Cursor-based pagination is used. If the response returns a non-empty `NextToken`, use it as the `NextToken` in the next request to retrieve more results. If no more results are available, `NextToken` is empty or not returned.
+//
+// @param request - ListDashboardVersionsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDashboardVersionsResponse
+func (client *Client) ListDashboardVersionsWithContext(ctx context.Context, request *ListDashboardVersionsRequest, runtime *dara.RuntimeOptions) (_result *ListDashboardVersionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		body["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		body["NextToken"] = request.NextToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDashboardVersions"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDashboardVersionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the dashboards accessible to the current caller by using paging.
+//
+// Description:
+//
+// - Returns only the dashboards that the caller has permission to access. Dashboards with OWNER or EDIT permissions are visible. Dashboards with only READ permission are visible only if at least one version has been published.
+//
+// - Supports exact match by name, substring match by keyword on the display title (or the URL name if no title is set), and sorting by update time or creation time.
+//
+// - Uses cursor-based pagination. If the response returns a non-empty NextToken, pass it as the NextToken in the next request to retrieve the next page. If no more results are available, NextToken is empty or not returned.
+//
+// @param request - ListDashboardsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDashboardsResponse
+func (client *Client) ListDashboardsWithContext(ctx context.Context, request *ListDashboardsRequest, runtime *dara.RuntimeOptions) (_result *ListDashboardsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Keyword) {
+		body["Keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		body["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		body["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.SortBy) {
+		body["SortBy"] = request.SortBy
+	}
+
+	if !dara.IsNil(request.SortOrder) {
+		body["SortOrder"] = request.SortOrder
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDashboards"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDashboardsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1395,6 +2083,70 @@ func (client *Client) PromptAgentSessionWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
+// Publishes a specified version of a dashboard as an externally visible version.
+//
+// Description:
+//
+// - Requires `OWNER` or `EDIT` permissions. Returns `403 Forbidden.Dashboard` if you lack the required permissions.
+//
+// - When the target version is in snapshot pattern (`viewMode: "snapshot"`), all queries in the version must have been executed by using `ExecuteDashboardQueries` (Settings `AutoPin=true`) to automatically pin valid results. The results must meet the output contract and budget limits. Returns `409 Dashboard.ResultsNotPinned` if any query lacks pinned valid results. Returns `400 InvalidParameter` if the pinned results do not meet the output contract or budget limits. The real-time mode (`viewMode: "live"`) does not require pre-pinned query results.
+//
+// - Blank HTML dashboards that contain no valid display content and no query definitions cannot be published externally. The invoke returns `409 Conflict`.
+//
+// - Uses `ExpectedRevision` for optimistic concurrent control. Returns `409 Conflict.ResourceVersion` if the dashboard has been modified by another request.
+//
+// - After the version is published, callers with only `READ` permissions can retrieve the published version and its compiled runtime content by calling `GetDashboard` (Settings `IncludeContent=true`).
+//
+// @param request - PublishDashboardVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PublishDashboardVersionResponse
+func (client *Client) PublishDashboardVersionWithContext(ctx context.Context, request *PublishDashboardVersionRequest, runtime *dara.RuntimeOptions) (_result *PublishDashboardVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.DashboardVersion) {
+		body["DashboardVersion"] = request.DashboardVersion
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		body["ExpectedRevision"] = request.ExpectedRevision
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PublishDashboardVersion"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PublishDashboardVersionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Submits the approval choice or question answer for the current pending interaction.
 //
 // Description:
@@ -1451,6 +2203,68 @@ func (client *Client) ReplyAgentSessionWithContext(ctx context.Context, tmpReq *
 		BodyType:    dara.String("json"),
 	}
 	_result = &ReplyAgentSessionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Restores a dashboard to a specified historical version and generates a new version.
+//
+// Description:
+//
+// - The restoration does not overwrite or delete historical versions. Instead, it creates a new incremented version based on the author source, filter values, and valid query bindings of the target historical version, and records the `ChangeOrigin` of the new version as `MANUAL` and the `RestoredFromVersion` as the source version number.
+//
+// - You must have `OWNER` or `EDIT` permissions. If you lack the required permissions, a `403 Forbidden.Dashboard` error is returned.
+//
+// - Uses `ExpectedRevision` for optimistic concurrency control. If the dashboard has been modified by another request, a `409 Conflict.ResourceVersion` error is returned.
+//
+// - The new version generated by the restoration is not automatically published. To make it take effect, call `PublishDashboardVersion`.
+//
+// @param request - RestoreDashboardVersionRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RestoreDashboardVersionResponse
+func (client *Client) RestoreDashboardVersionWithContext(ctx context.Context, request *RestoreDashboardVersionRequest, runtime *dara.RuntimeOptions) (_result *RestoreDashboardVersionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.DashboardVersion) {
+		body["DashboardVersion"] = request.DashboardVersion
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		body["ExpectedRevision"] = request.ExpectedRevision
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RestoreDashboardVersion"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RestoreDashboardVersionResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -1653,6 +2467,98 @@ func (client *Client) UpdateAgentWithContext(ctx context.Context, request *Updat
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateAgentResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Updates dashboard metadata or creates a new version based on source code or a partial patch.
+//
+// Description:
+//
+// - Supports two types of updates. Both types are protected by the `ExpectedRevision` optimistic concurrency lock:
+//
+//   - **Metadata-only update**: Pass only `Name`, `Title`, or `Description`. At least one parameter is required. This update does not create a new version or change the currently published version number. You cannot pass `FilterValues` or `CommitMessage` alone.
+//
+//   - **Content version update**: Pass `Source`, `SourceUploadId`, or `Patch`. Choose one of these parameters. You can also pass it with `Name`, `Title`, `Description`, `FilterValues`, or `CommitMessage`. After the server performs static compilation and security validation, a new version is created. The `Version` and the latest `Revision` are returned. The `Patch` parameter is limited to 64 KiB and only allows partial merging of `meta`, `filters`, and `queries`. Direct modification of HTML is not supported.
+//
+// - Requires `OWNER` or `EDIT` permissions for the dashboard. If you do not have the required permissions, a `403 Forbidden.Dashboard` error is returned.
+//
+// - An optimistic concurrency conflict returns a `409 Conflict.ResourceVersion` error. Call `GetDashboard` again to obtain the latest `Revision` and then retry.
+//
+// @param request - UpdateDashboardRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateDashboardResponse
+func (client *Client) UpdateDashboardWithContext(ctx context.Context, request *UpdateDashboardRequest, runtime *dara.RuntimeOptions) (_result *UpdateDashboardResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CommitMessage) {
+		body["CommitMessage"] = request.CommitMessage
+	}
+
+	if !dara.IsNil(request.DashboardId) {
+		body["DashboardId"] = request.DashboardId
+	}
+
+	if !dara.IsNil(request.Description) {
+		body["Description"] = request.Description
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		body["ExpectedRevision"] = request.ExpectedRevision
+	}
+
+	if !dara.IsNil(request.FilterValues) {
+		body["FilterValues"] = request.FilterValues
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["Name"] = request.Name
+	}
+
+	if !dara.IsNil(request.Patch) {
+		body["Patch"] = request.Patch
+	}
+
+	if !dara.IsNil(request.Source) {
+		body["Source"] = request.Source
+	}
+
+	if !dara.IsNil(request.SourceUploadId) {
+		body["SourceUploadId"] = request.SourceUploadId
+	}
+
+	if !dara.IsNil(request.Title) {
+		body["Title"] = request.Title
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateDashboard"),
+		Version:     dara.String("2026-07-01"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateDashboardResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

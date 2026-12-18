@@ -1,0 +1,201 @@
+// This file is auto-generated, don't edit it. Thanks.
+package client
+
+import (
+	"github.com/alibabacloud-go/tea/dara"
+)
+
+type iUpdateDashboardRequest interface {
+	dara.Model
+	String() string
+	GoString() string
+	SetCommitMessage(v string) *UpdateDashboardRequest
+	GetCommitMessage() *string
+	SetDashboardId(v string) *UpdateDashboardRequest
+	GetDashboardId() *string
+	SetDescription(v string) *UpdateDashboardRequest
+	GetDescription() *string
+	SetExpectedRevision(v string) *UpdateDashboardRequest
+	GetExpectedRevision() *string
+	SetFilterValues(v string) *UpdateDashboardRequest
+	GetFilterValues() *string
+	SetName(v string) *UpdateDashboardRequest
+	GetName() *string
+	SetPatch(v string) *UpdateDashboardRequest
+	GetPatch() *string
+	SetSource(v string) *UpdateDashboardRequest
+	GetSource() *string
+	SetSourceUploadId(v string) *UpdateDashboardRequest
+	GetSourceUploadId() *string
+	SetTitle(v string) *UpdateDashboardRequest
+	GetTitle() *string
+}
+
+type UpdateDashboardRequest struct {
+	// The version commit message.
+	//
+	// example:
+	//
+	// Adjust the auto-refresh interval to 30 seconds
+	CommitMessage *string `json:"CommitMessage,omitempty" xml:"CommitMessage,omitempty"`
+	// The dashboard ID.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// dash_0123456789abcdef0123456789abcdef
+	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
+	// The new description of the dashboard. The length cannot exceed 2,000 characters. Pass an empty string to clear the description.
+	//
+	// example:
+	//
+	// Displays quarterly revenue and year-over-year changes by region
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// Pass the current `Revision` of the dashboard as is for optimistic lock validation. If it does not match, a `409 Conflict.ResourceVersion` error is returned.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// dash_0123456789abcdef0123456789abcdef.2
+	ExpectedRevision *string `json:"ExpectedRevision,omitempty" xml:"ExpectedRevision,omitempty"`
+	// The confirmed filter values JSON string.
+	//
+	// example:
+	//
+	// {"region":"cn-hangzhou"}
+	FilterValues *string `json:"FilterValues,omitempty" xml:"FilterValues,omitempty"`
+	// The URL name.
+	//
+	// example:
+	//
+	// revenue-overview
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The partial change patch JSON string.
+	//
+	// example:
+	//
+	// {"meta":{"refreshIntervalSeconds":30}}
+	Patch *string `json:"Patch,omitempty" xml:"Patch,omitempty"`
+	// The inline author source code JSON string.
+	//
+	// example:
+	//
+	// {"schemaVersion":2,"changeOrigin":"MANUAL","html":"<!doctype html><html><head><title>Dashboard</title><script src=\"https://cdn.tailwindcss.com\"></script></head><body><main data-ada-node-id=\"root\"><h1>Revenue Overview Dashboard</h1></main></body></html>","descriptor":{"metadata":{"timeZone":"Asia/Shanghai","viewMode":"snapshot"},"theme":{"themeId":"operating-ledger","themeVersion":1,"colorMode":"LIGHT"},"filters":[],"queries":[],"analysis":{"modules":[]},"insightSlots":[]}}
+	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
+	// The `dsu_` prefixed upload ticket ID returned by `CreateDashboardSourceUpload`. It is used to create a new version for large source code. It is mutually exclusive with `Source` and `Patch` (choose one of the three).
+	//
+	// example:
+	//
+	// dsu_exampleUploadTicketPayload.0123456789abcdef0123456789abcdef0123456789a
+	SourceUploadId *string `json:"SourceUploadId,omitempty" xml:"SourceUploadId,omitempty"`
+	// The new display title of the dashboard. The length is 1 to 128 characters. It cannot contain only whitespace characters.
+	//
+	// example:
+	//
+	// Revenue Overview Dashboard (Quarterly)
+	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
+}
+
+func (s UpdateDashboardRequest) String() string {
+	return dara.Prettify(s)
+}
+
+func (s UpdateDashboardRequest) GoString() string {
+	return s.String()
+}
+
+func (s *UpdateDashboardRequest) GetCommitMessage() *string {
+	return s.CommitMessage
+}
+
+func (s *UpdateDashboardRequest) GetDashboardId() *string {
+	return s.DashboardId
+}
+
+func (s *UpdateDashboardRequest) GetDescription() *string {
+	return s.Description
+}
+
+func (s *UpdateDashboardRequest) GetExpectedRevision() *string {
+	return s.ExpectedRevision
+}
+
+func (s *UpdateDashboardRequest) GetFilterValues() *string {
+	return s.FilterValues
+}
+
+func (s *UpdateDashboardRequest) GetName() *string {
+	return s.Name
+}
+
+func (s *UpdateDashboardRequest) GetPatch() *string {
+	return s.Patch
+}
+
+func (s *UpdateDashboardRequest) GetSource() *string {
+	return s.Source
+}
+
+func (s *UpdateDashboardRequest) GetSourceUploadId() *string {
+	return s.SourceUploadId
+}
+
+func (s *UpdateDashboardRequest) GetTitle() *string {
+	return s.Title
+}
+
+func (s *UpdateDashboardRequest) SetCommitMessage(v string) *UpdateDashboardRequest {
+	s.CommitMessage = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetDashboardId(v string) *UpdateDashboardRequest {
+	s.DashboardId = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetDescription(v string) *UpdateDashboardRequest {
+	s.Description = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetExpectedRevision(v string) *UpdateDashboardRequest {
+	s.ExpectedRevision = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetFilterValues(v string) *UpdateDashboardRequest {
+	s.FilterValues = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetName(v string) *UpdateDashboardRequest {
+	s.Name = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetPatch(v string) *UpdateDashboardRequest {
+	s.Patch = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetSource(v string) *UpdateDashboardRequest {
+	s.Source = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetSourceUploadId(v string) *UpdateDashboardRequest {
+	s.SourceUploadId = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) SetTitle(v string) *UpdateDashboardRequest {
+	s.Title = &v
+	return s
+}
+
+func (s *UpdateDashboardRequest) Validate() error {
+	return dara.Validate(s)
+}
