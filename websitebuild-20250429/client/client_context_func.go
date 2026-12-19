@@ -8505,6 +8505,10 @@ func (client *Client) PushResourceMeasureWithContext(ctx context.Context, reques
 		query["ResourceCode"] = request.ResourceCode
 	}
 
+	if !dara.IsNil(request.UsageKey) {
+		query["UsageKey"] = request.UsageKey
+	}
+
 	if !dara.IsNil(request.UseTime) {
 		query["UseTime"] = request.UseTime
 	}
@@ -8774,11 +8778,11 @@ func (client *Client) QueryInspirationBalanceForPartnerWithContext(ctx context.C
 
 // Summary:
 //
-// Queries the consumption details of inspiration points.
+// Queries the consumption details of inspiration credits.
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - QueryInspirationConsumeRecordsRequest
 //

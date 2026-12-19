@@ -23,6 +23,8 @@ type iPushResourceMeasureRequest interface {
 	GetMetaData() *string
 	SetResourceCode(v string) *PushResourceMeasureRequest
 	GetResourceCode() *string
+	SetUsageKey(v string) *PushResourceMeasureRequest
+	GetUsageKey() *string
 	SetUseTime(v string) *PushResourceMeasureRequest
 	GetUseTime() *string
 	SetUseType(v string) *PushResourceMeasureRequest
@@ -48,13 +50,13 @@ type PushResourceMeasureRequest struct {
 	//
 	// USER
 	BelongIdType *string `json:"BelongIdType,omitempty" xml:"BelongIdType,omitempty"`
-	// The business ID associated with this push, such as the session ID, task ID, or file ID.
+	// The business ID associated with the current push, such as a session ID, task ID, or file ID.
 	//
 	// example:
 	//
 	// WS20250801154628000001
 	BizId *string `json:"BizId,omitempty" xml:"BizId,omitempty"`
-	// The metering data. The value must be a JSON string and is used to flexibly push multiple metrics such as model call counts and token usage.
+	// The metering data used to flexibly push multiple metrics such as the number of model invocations and token usage. The value must be a JSON string.
 	//
 	// example:
 	//
@@ -72,6 +74,12 @@ type PushResourceMeasureRequest struct {
 	//
 	// InspirationTokens
 	ResourceCode *string `json:"ResourceCode,omitempty" xml:"ResourceCode,omitempty"`
+	// The optional idempotency key for the metering event. This key must be reused for retries of the same business operation. Legacy callers can leave this parameter empty.
+	//
+	// example:
+	//
+	// iv1:baas:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+	UsageKey *string `json:"UsageKey,omitempty" xml:"UsageKey,omitempty"`
 	// The usage time. Format: yyyy-MM-dd HH:mm:ss.
 	//
 	// example:
@@ -122,6 +130,10 @@ func (s *PushResourceMeasureRequest) GetResourceCode() *string {
 	return s.ResourceCode
 }
 
+func (s *PushResourceMeasureRequest) GetUsageKey() *string {
+	return s.UsageKey
+}
+
 func (s *PushResourceMeasureRequest) GetUseTime() *string {
 	return s.UseTime
 }
@@ -162,6 +174,11 @@ func (s *PushResourceMeasureRequest) SetMetaData(v string) *PushResourceMeasureR
 
 func (s *PushResourceMeasureRequest) SetResourceCode(v string) *PushResourceMeasureRequest {
 	s.ResourceCode = &v
+	return s
+}
+
+func (s *PushResourceMeasureRequest) SetUsageKey(v string) *PushResourceMeasureRequest {
+	s.UsageKey = &v
 	return s
 }
 

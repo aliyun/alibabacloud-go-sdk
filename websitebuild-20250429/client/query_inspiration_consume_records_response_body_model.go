@@ -34,13 +34,13 @@ type iQueryInspirationConsumeRecordsResponseBody interface {
 }
 
 type QueryInspirationConsumeRecordsResponseBody struct {
-	// The detailed cause of the access denial.
+	// The detailed reason why access is denied.
 	//
 	// example:
 	//
 	// {}
 	AccessDeniedDetail *string `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty"`
-	// Indicates whether retries are allowed.
+	// Specifies whether retries are allowed.
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ type QueryInspirationConsumeRecordsResponseBody struct {
 	DynamicMessage *string `json:"DynamicMessage,omitempty" xml:"DynamicMessage,omitempty"`
 	// The returned error parameters.
 	ErrorArgs []interface{} `json:"ErrorArgs,omitempty" xml:"ErrorArgs,omitempty" type:"Repeated"`
-	// Indicates whether the deletion is successful.
+	// Indicates whether the deletion was successful.
 	Module *QueryInspirationConsumeRecordsResponseBodyModule `json:"Module,omitempty" xml:"Module,omitempty" type:"Struct"`
 	// Id of the request
 	//
@@ -239,7 +239,7 @@ type QueryInspirationConsumeRecordsResponseBodyModule struct {
 	//
 	// False
 	PrePage *bool `json:"PrePage,omitempty" xml:"PrePage,omitempty"`
-	// In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit*	- is **true**. Narrow the time range and search again. Otherwise, **ResultLimit*	- is **false**.
+	// In addition to the pagination limit, the server processes a maximum of the latest 1,000 records for the current query. If the number of results exceeds 1,000, **ResultLimit*	- is **true**. In this case, narrow the time range and search again. Otherwise, **ResultLimit*	- is **false**.
 	ResultLimit *bool `json:"ResultLimit,omitempty" xml:"ResultLimit,omitempty"`
 	// The total number of entries.
 	//
@@ -363,18 +363,24 @@ func (s *QueryInspirationConsumeRecordsResponseBodyModule) Validate() error {
 }
 
 type QueryInspirationConsumeRecordsResponseBodyModuleData struct {
-	// The number of consumed inspiration points.
+	// The amount of consumed inspiration credits.
 	//
 	// example:
 	//
 	// 120
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// The exact number of consumed inspiration points. The value is a string that supports decimal display.
+	// The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
 	//
 	// example:
 	//
 	// 120
 	AmountStr *string `json:"AmountStr,omitempty" xml:"AmountStr,omitempty"`
+	// The attribution type. A value of SITE indicates a site, ACCOUNT indicates public consumption of the account, and UNRESOLVED indicates to be verified. This parameter may be empty for legacy records.
+	//
+	// example:
+	//
+	// SITE
+	AttributionType *string `json:"AttributionType,omitempty" xml:"AttributionType,omitempty"`
 	// The consumption time. The time is in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
@@ -385,7 +391,7 @@ type QueryInspirationConsumeRecordsResponseBodyModuleData struct {
 	//
 	// example:
 	//
-	// 1 round of conversation
+	// 1 conversation turn
 	ConsumeType *string `json:"ConsumeType,omitempty" xml:"ConsumeType,omitempty"`
 	// The extended information in JSON string format.
 	//
@@ -405,6 +411,18 @@ type QueryInspirationConsumeRecordsResponseBodyModuleData struct {
 	//
 	// Home improvement
 	SceneName *string `json:"SceneName,omitempty" xml:"SceneName,omitempty"`
+	// The verified site instance ID. This parameter is returned only for site consumption.
+	//
+	// example:
+	//
+	// WS202612180000000001
+	SiteId *string `json:"SiteId,omitempty" xml:"SiteId,omitempty"`
+	// The metering event ID under the same primary payment account. This parameter may be empty for legacy records.
+	//
+	// example:
+	//
+	// iv1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+	SourceEventId *string `json:"SourceEventId,omitempty" xml:"SourceEventId,omitempty"`
 }
 
 func (s QueryInspirationConsumeRecordsResponseBodyModuleData) String() string {
@@ -421,6 +439,10 @@ func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) GetAmount() *int6
 
 func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) GetAmountStr() *string {
 	return s.AmountStr
+}
+
+func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) GetAttributionType() *string {
+	return s.AttributionType
 }
 
 func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) GetConsumeTime() *string {
@@ -443,6 +465,14 @@ func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) GetSceneName() *s
 	return s.SceneName
 }
 
+func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) GetSiteId() *string {
+	return s.SiteId
+}
+
+func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) GetSourceEventId() *string {
+	return s.SourceEventId
+}
+
 func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) SetAmount(v int64) *QueryInspirationConsumeRecordsResponseBodyModuleData {
 	s.Amount = &v
 	return s
@@ -450,6 +480,11 @@ func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) SetAmount(v int64
 
 func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) SetAmountStr(v string) *QueryInspirationConsumeRecordsResponseBodyModuleData {
 	s.AmountStr = &v
+	return s
+}
+
+func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) SetAttributionType(v string) *QueryInspirationConsumeRecordsResponseBodyModuleData {
+	s.AttributionType = &v
 	return s
 }
 
@@ -478,18 +513,28 @@ func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) SetSceneName(v st
 	return s
 }
 
+func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) SetSiteId(v string) *QueryInspirationConsumeRecordsResponseBodyModuleData {
+	s.SiteId = &v
+	return s
+}
+
+func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) SetSourceEventId(v string) *QueryInspirationConsumeRecordsResponseBodyModuleData {
+	s.SourceEventId = &v
+	return s
+}
+
 func (s *QueryInspirationConsumeRecordsResponseBodyModuleData) Validate() error {
 	return dara.Validate(s)
 }
 
 type QueryInspirationConsumeRecordsResponseBodyModuleNext struct {
-	// The number of consumed inspiration points.
+	// The amount of consumed inspiration credits.
 	//
 	// example:
 	//
 	// 2
 	Amount *int64 `json:"Amount,omitempty" xml:"Amount,omitempty"`
-	// The exact number of consumed inspiration points. The value is a string that supports decimal display.
+	// The exact amount of consumed inspiration credits. The value is a string that supports decimal display.
 	//
 	// example:
 	//
@@ -505,7 +550,7 @@ type QueryInspirationConsumeRecordsResponseBodyModuleNext struct {
 	//
 	// example:
 	//
-	// 1 round of conversation
+	// 1 conversation turn
 	ConsumeType *string `json:"ConsumeType,omitempty" xml:"ConsumeType,omitempty"`
 	// The extended information in JSON string format.
 	//

@@ -11629,6 +11629,10 @@ func (client *Client) PushResourceMeasureWithOptions(request *PushResourceMeasur
 		query["ResourceCode"] = request.ResourceCode
 	}
 
+	if !dara.IsNil(request.UsageKey) {
+		query["UsageKey"] = request.UsageKey
+	}
+
 	if !dara.IsNil(request.UseTime) {
 		query["UseTime"] = request.UseTime
 	}
@@ -12031,11 +12035,11 @@ func (client *Client) QueryInspirationBalanceForPartner(request *QueryInspiratio
 
 // Summary:
 //
-// Queries the consumption details of inspiration points.
+// Queries the consumption details of inspiration credits.
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - QueryInspirationConsumeRecordsRequest
 //
@@ -12103,11 +12107,11 @@ func (client *Client) QueryInspirationConsumeRecordsWithOptions(request *QueryIn
 
 // Summary:
 //
-// Queries the consumption details of inspiration points.
+// Queries the consumption details of inspiration credits.
 //
 // Description:
 //
-// Retrieves the configuration information of the code generation plugin.
+// Retrieves the configuration information of the code generation plug-in.
 //
 // @param request - QueryInspirationConsumeRecordsRequest
 //

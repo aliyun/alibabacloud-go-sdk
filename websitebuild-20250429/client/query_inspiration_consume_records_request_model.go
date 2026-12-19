@@ -26,7 +26,7 @@ type iQueryInspirationConsumeRecordsRequest interface {
 }
 
 type QueryInspirationConsumeRecordsRequest struct {
-	// The end time of the query. The time is a UNIX timestamp in seconds.
+	// The end time of the query. The value is a UNIX timestamp in seconds.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type QueryInspirationConsumeRecordsRequest struct {
 	//
 	// CreationTime
 	OrderColumn *string `json:"OrderColumn,omitempty" xml:"OrderColumn,omitempty"`
-	// The sort order. Valid values: ASC and DESC.
+	// The sort order. Valid values: ASC, DESC.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type QueryInspirationConsumeRecordsRequest struct {
 	//
 	// example:
 	//
-	// Bailingniao-Personnel Authentication
+	// Skylark-Personnel authentication
 	SceneName *string `json:"SceneName,omitempty" xml:"SceneName,omitempty"`
 	// The start time of the query. The time is in ISO 8601 format and uses the UTC time zone (Z).
 	//
