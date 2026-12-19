@@ -68,7 +68,7 @@ type EcsSpec struct {
   // 
   // m-bp1g7004ksh0oeuc****
   EcsImageId *string `json:"EcsImageId,omitempty" xml:"EcsImageId,omitempty"`
-  // The number of Elastic RDMA Interface (ERI) network interface controllers.
+  // The number of ERIs.
   // 
   // example:
   // 
@@ -80,7 +80,7 @@ type EcsSpec struct {
   // 
   // 1
   Gpu *int32 `json:"Gpu,omitempty" xml:"Gpu,omitempty"`
-  // The GPU computing unit specifications.
+  // The GPU compute unit specification.
   // 
   // example:
   // 
@@ -92,6 +92,8 @@ type EcsSpec struct {
   // 
   // 80
   GpuMemory *int32 `json:"GpuMemory,omitempty" xml:"GpuMemory,omitempty"`
+  // The GPU model.
+  // 
   // example:
   // 
   // A100
@@ -114,7 +116,7 @@ type EcsSpec struct {
   // 
   // ml.gu7xf.8xlarge-gu108
   MachineModel *string `json:"MachineModel,omitempty" xml:"MachineModel,omitempty"`
-  // The memory resources.
+  // The amount of memory resources.
   // 
   // example:
   // 
@@ -150,11 +152,13 @@ type EcsSpec struct {
   // 
   // False
   SupportGPUShare *bool `json:"SupportGPUShare,omitempty" xml:"SupportGPUShare,omitempty"`
+  // Specifies whether RDMA is supported.
+  // 
   // example:
   // 
   // False
   SupportRDMA *bool `json:"SupportRDMA,omitempty" xml:"SupportRDMA,omitempty"`
-  // Specifies whether setting the network interface controller index is supported.
+  // Specifies whether the network card index can be set.
   // 
   // example:
   // 

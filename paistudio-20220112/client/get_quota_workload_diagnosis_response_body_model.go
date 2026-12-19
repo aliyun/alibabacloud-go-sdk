@@ -81,7 +81,8 @@ func (s *GetQuotaWorkloadDiagnosisResponseBody) Validate() error {
 
 type GetQuotaWorkloadDiagnosisResponseBodyDiagnosis struct {
 	// The resource diagnostic information.
-	ResourceDiagnosis *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis `json:"ResourceDiagnosis,omitempty" xml:"ResourceDiagnosis,omitempty" type:"Struct"`
+	ResourceDiagnosis   *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis   `json:"ResourceDiagnosis,omitempty" xml:"ResourceDiagnosis,omitempty" type:"Struct"`
+	SchedulingDiagnosis *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis `json:"SchedulingDiagnosis,omitempty" xml:"SchedulingDiagnosis,omitempty" type:"Struct"`
 	// The workload ID.
 	//
 	// example:
@@ -102,12 +103,21 @@ func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis) GetResourceDiagnosis() 
 	return s.ResourceDiagnosis
 }
 
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis) GetSchedulingDiagnosis() *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis {
+	return s.SchedulingDiagnosis
+}
+
 func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis) GetWorkloadId() *string {
 	return s.WorkloadId
 }
 
 func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis) SetResourceDiagnosis(v *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis) *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis {
 	s.ResourceDiagnosis = v
+	return s
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis) SetSchedulingDiagnosis(v *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis {
+	s.SchedulingDiagnosis = v
 	return s
 }
 
@@ -119,6 +129,11 @@ func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis) SetWorkloadId(v string)
 func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosis) Validate() error {
 	if s.ResourceDiagnosis != nil {
 		if err := s.ResourceDiagnosis.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.SchedulingDiagnosis != nil {
+		if err := s.SchedulingDiagnosis.Validate(); err != nil {
 			return err
 		}
 	}
@@ -195,6 +210,95 @@ func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisResourceDiagnosis) Valida
 	if s.UserLimit != nil {
 		if err := s.UserLimit.Validate(); err != nil {
 			return err
+		}
+	}
+	return nil
+}
+
+type GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis struct {
+	AvailableNodeNames []*string `json:"AvailableNodeNames,omitempty" xml:"AvailableNodeNames,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 1
+	SchedulableNum *int32 `json:"SchedulableNum,omitempty" xml:"SchedulableNum,omitempty"`
+	// example:
+	//
+	// 5
+	TaskNum            *int32                     `json:"TaskNum,omitempty" xml:"TaskNum,omitempty"`
+	TotalNodes         []*NodeSnapshot            `json:"TotalNodes,omitempty" xml:"TotalNodes,omitempty" type:"Repeated"`
+	UnschedulableNodes []*UnschedulableNodeDetail `json:"UnschedulableNodes,omitempty" xml:"UnschedulableNodes,omitempty" type:"Repeated"`
+}
+
+func (s GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) GoString() string {
+	return s.String()
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) GetAvailableNodeNames() []*string {
+	return s.AvailableNodeNames
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) GetSchedulableNum() *int32 {
+	return s.SchedulableNum
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) GetTaskNum() *int32 {
+	return s.TaskNum
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) GetTotalNodes() []*NodeSnapshot {
+	return s.TotalNodes
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) GetUnschedulableNodes() []*UnschedulableNodeDetail {
+	return s.UnschedulableNodes
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) SetAvailableNodeNames(v []*string) *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis {
+	s.AvailableNodeNames = v
+	return s
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) SetSchedulableNum(v int32) *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis {
+	s.SchedulableNum = &v
+	return s
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) SetTaskNum(v int32) *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis {
+	s.TaskNum = &v
+	return s
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) SetTotalNodes(v []*NodeSnapshot) *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis {
+	s.TotalNodes = v
+	return s
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) SetUnschedulableNodes(v []*UnschedulableNodeDetail) *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis {
+	s.UnschedulableNodes = v
+	return s
+}
+
+func (s *GetQuotaWorkloadDiagnosisResponseBodyDiagnosisSchedulingDiagnosis) Validate() error {
+	if s.TotalNodes != nil {
+		for _, item := range s.TotalNodes {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.UnschedulableNodes != nil {
+		for _, item := range s.UnschedulableNodes {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
 		}
 	}
 	return nil

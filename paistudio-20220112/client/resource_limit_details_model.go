@@ -28,15 +28,9 @@ type ResourceLimitDetails struct {
 	//
 	// example:
 	//
-	// "ResourceLimitDetails": {
-	//
-	//     "CPU": "8",
-	//
-	//     "GPU": "2"
-	//
-	//   },
+	// {"CPU":"8","GPU":"2"}
 	ResourceLimit map[string]interface{} `json:"ResourceLimit,omitempty" xml:"ResourceLimit,omitempty"`
-	// Specifies whether to ignore the resource check.
+	// Specifies whether to ignore resource checks.
 	ShouldIgnoreResourceCheck *bool `json:"ShouldIgnoreResourceCheck,omitempty" xml:"ShouldIgnoreResourceCheck,omitempty"`
 }
 

@@ -32,13 +32,17 @@ type iComponentSpec interface {
 type ComponentSpec struct {
 	// The code directory configuration.
 	CodeDir *Location `json:"CodeDir,omitempty" xml:"CodeDir,omitempty"`
-	// The command used for submit the job.
+	// The command used to submit the job.
 	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// python -m training_utils.launch
 	Command *string `json:"Command,omitempty" xml:"Command,omitempty"`
-	// The hype parameter used by the algorithm.
+	// The list of hyperparameter settings.
 	HyperParameters []*HyperParameterDefinition `json:"HyperParameters,omitempty" xml:"HyperParameters,omitempty" type:"Repeated"`
-	// The docker image used by the job of this algorithm.
+	// The Docker image used to run the algorithm job.
 	//
 	// This parameter is required.
 	//
@@ -46,9 +50,9 @@ type ComponentSpec struct {
 	//
 	// registry.cn-shanghai.aliyuncs.com/pai-training/kmeans:v1.0.0
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The input for the algorithm.
+	// The list of input data channel configurations.
 	InputChannels []*Channel `json:"InputChannels,omitempty" xml:"InputChannels,omitempty" type:"Repeated"`
-	// Job type of the training job while running the algorithm.
+	// The type of training job used when running the algorithm.
 	//
 	// This parameter is required.
 	//
@@ -56,11 +60,11 @@ type ComponentSpec struct {
 	//
 	// TFJob
 	JobType *string `json:"JobType,omitempty" xml:"JobType,omitempty"`
-	// The output metrics of the algorithm.
+	// The list of metric definitions.
 	MetricDefinitions []*MetricDefinition `json:"MetricDefinitions,omitempty" xml:"MetricDefinitions,omitempty" type:"Repeated"`
-	// The outputs of the algorithm.
+	// The list of output data channel configurations.
 	OutputChannels []*Channel `json:"OutputChannels,omitempty" xml:"OutputChannels,omitempty" type:"Repeated"`
-	// Resource requirements.
+	// The list of resource requirement configurations.
 	ResourceRequirements []*ConditionExpression `json:"ResourceRequirements,omitempty" xml:"ResourceRequirements,omitempty" type:"Repeated"`
 }
 

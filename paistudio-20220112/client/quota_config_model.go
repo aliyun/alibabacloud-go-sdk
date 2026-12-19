@@ -29,6 +29,10 @@ type iQuotaConfig interface {
 	GetEniCacheConfig() *EniCacheConfig
 	SetIsEncryptedResource(v bool) *QuotaConfig
 	GetIsEncryptedResource() *bool
+	SetNodeBindingModes(v []*string) *QuotaConfig
+	GetNodeBindingModes() []*string
+	SetNonBlockingScheduleConfig(v *NonBlockingScheduleConfig) *QuotaConfig
+	GetNonBlockingScheduleConfig() *NonBlockingScheduleConfig
 	SetOversoldUsageConfig(v *OversoldUsageConfig) *QuotaConfig
 	GetOversoldUsageConfig() *OversoldUsageConfig
 	SetResourceSpecs(v []*WorkspaceSpecs) *QuotaConfig
@@ -91,7 +95,9 @@ type QuotaConfig struct {
 	// example:
 	//
 	// False
-	IsEncryptedResource *bool `json:"IsEncryptedResource,omitempty" xml:"IsEncryptedResource,omitempty"`
+	IsEncryptedResource       *bool                      `json:"IsEncryptedResource,omitempty" xml:"IsEncryptedResource,omitempty"`
+	NodeBindingModes          []*string                  `json:"NodeBindingModes,omitempty" xml:"NodeBindingModes,omitempty" type:"Repeated"`
+	NonBlockingScheduleConfig *NonBlockingScheduleConfig `json:"NonBlockingScheduleConfig,omitempty" xml:"NonBlockingScheduleConfig,omitempty"`
 	// The oversold resource usage configuration.
 	OversoldUsageConfig *OversoldUsageConfig `json:"OversoldUsageConfig,omitempty" xml:"OversoldUsageConfig,omitempty"`
 	// The resource specification templates.
@@ -168,6 +174,14 @@ func (s *QuotaConfig) GetEniCacheConfig() *EniCacheConfig {
 
 func (s *QuotaConfig) GetIsEncryptedResource() *bool {
 	return s.IsEncryptedResource
+}
+
+func (s *QuotaConfig) GetNodeBindingModes() []*string {
+	return s.NodeBindingModes
+}
+
+func (s *QuotaConfig) GetNonBlockingScheduleConfig() *NonBlockingScheduleConfig {
+	return s.NonBlockingScheduleConfig
 }
 
 func (s *QuotaConfig) GetOversoldUsageConfig() *OversoldUsageConfig {
@@ -260,6 +274,16 @@ func (s *QuotaConfig) SetIsEncryptedResource(v bool) *QuotaConfig {
 	return s
 }
 
+func (s *QuotaConfig) SetNodeBindingModes(v []*string) *QuotaConfig {
+	s.NodeBindingModes = v
+	return s
+}
+
+func (s *QuotaConfig) SetNonBlockingScheduleConfig(v *NonBlockingScheduleConfig) *QuotaConfig {
+	s.NonBlockingScheduleConfig = v
+	return s
+}
+
 func (s *QuotaConfig) SetOversoldUsageConfig(v *OversoldUsageConfig) *QuotaConfig {
 	s.OversoldUsageConfig = v
 	return s
@@ -318,6 +342,11 @@ func (s *QuotaConfig) Validate() error {
 	}
 	if s.EniCacheConfig != nil {
 		if err := s.EniCacheConfig.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.NonBlockingScheduleConfig != nil {
+		if err := s.NonBlockingScheduleConfig.Validate(); err != nil {
 			return err
 		}
 	}
