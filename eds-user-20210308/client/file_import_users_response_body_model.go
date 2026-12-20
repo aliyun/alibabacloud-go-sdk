@@ -16,7 +16,7 @@ type iFileImportUsersResponseBody interface {
 }
 
 type FileImportUsersResponseBody struct {
-	// The batch number of this user import.
+	// The batch number of the current user import.
 	//
 	// example:
 	//

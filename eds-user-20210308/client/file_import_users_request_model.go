@@ -24,7 +24,7 @@ type iFileImportUsersRequest interface {
 }
 
 type FileImportUsersRequest struct {
-	// The automatic lock time for convenience accounts, in the YYYY-MM-DD HH:mm:ss format.
+	// The automatic lock time of the convenience account, in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -42,15 +42,15 @@ type FileImportUsersRequest struct {
 	//
 	// import_user_file_folder/1234567890123456/00000000-0000-4000-8000-000000000001_example-users.xlsx
 	FilePath *string `json:"FilePath,omitempty" xml:"FilePath,omitempty"`
-	// Specifies whether to set the imported accounts as local administrators of cloud desktops.
+	// Specifies whether to set the imported account as the local administrator of the cloud desktop.
 	IsLocalAdmin *bool `json:"IsLocalAdmin,omitempty" xml:"IsLocalAdmin,omitempty"`
-	// The activation type of the convenience accounts to import.
+	// The activation type of the convenience account to import.
 	//
 	// example:
 	//
 	// Normal
 	OwnerType *string `json:"OwnerType,omitempty" xml:"OwnerType,omitempty"`
-	// The password validity period of the imported accounts, in days.
+	// The password validity period of the imported account, in days.
 	//
 	// example:
 	//

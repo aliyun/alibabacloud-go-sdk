@@ -1659,7 +1659,7 @@ func (client *Client) DescribeUserLoginPoliciesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Queries the information of convenience users, such as usernames, email addresses, and remarks.
+// Queries the information about convenience accounts, such as usernames, email addresses, and remarks.
 //
 // @param tmpReq - DescribeUsersRequest
 //
@@ -3213,7 +3213,7 @@ func (client *Client) MoveUserOrgWithContext(ctx context.Context, request *MoveU
 
 // Summary:
 //
-// Processes a third-party application key.
+// Processes keys.
 //
 // @param request - OperateThirdAppSecretsRequest
 //
@@ -3251,6 +3251,68 @@ func (client *Client) OperateThirdAppSecretsWithContext(ctx context.Context, req
 		BodyType:    dara.String("json"),
 	}
 	_result = &OperateThirdAppSecretsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Prepares MCP delegated access authorization for cloud desktop pool resources for a specified end user. If the user does not exist, automatic creation of a convenience account is performed and a delegated access credential is issued.
+//
+// @param tmpReq - PrepareMcpAuthorizationRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return PrepareMcpAuthorizationResponse
+func (client *Client) PrepareMcpAuthorizationWithContext(ctx context.Context, tmpReq *PrepareMcpAuthorizationRequest, runtime *dara.RuntimeOptions) (_result *PrepareMcpAuthorizationResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &PrepareMcpAuthorizationShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Resource) {
+		request.ResourceShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Resource, dara.String("Resource"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.BusinessChannel) {
+		body["BusinessChannel"] = request.BusinessChannel
+	}
+
+	if !dara.IsNil(request.EndUserId) {
+		body["EndUserId"] = request.EndUserId
+	}
+
+	if !dara.IsNil(request.Expiration) {
+		body["Expiration"] = request.Expiration
+	}
+
+	if !dara.IsNil(request.ResourceShrink) {
+		body["Resource"] = request.ResourceShrink
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("PrepareMcpAuthorization"),
+		Version:     dara.String("2021-03-08"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &PrepareMcpAuthorizationResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

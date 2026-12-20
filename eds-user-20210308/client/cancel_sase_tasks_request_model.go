@@ -22,7 +22,7 @@ type CancelSaseTasksRequest struct {
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// The IDs of the SASE tasks to cancel.
+	// The list of SASE task IDs to cancel.
 	TaskIds []*string `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
 }
 

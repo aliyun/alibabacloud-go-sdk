@@ -24,13 +24,13 @@ type TransferUserResourcesRequest struct {
 	//
 	// ENTERPRISE
 	BusinessChannel *string `json:"BusinessChannel,omitempty" xml:"BusinessChannel,omitempty"`
-	// The identifier of the user from whom resources are transferred.
+	// The identifier of the user transferring the resources.
 	//
 	// example:
 	//
 	// 4e7ca1b29d80****
 	SourceUser *string `json:"SourceUser,omitempty" xml:"SourceUser,omitempty"`
-	// The identifier of the user who accepts the resources.
+	// The identifier of the user accepting the resources.
 	//
 	// example:
 	//
