@@ -62,7 +62,7 @@ func (s *GetAgentSessionConfigResponseBody) Validate() error {
 }
 
 type GetAgentSessionConfigResponseBodyJsonRpcResponse struct {
-	// The request ID of the caller.
+	// The ID of the caller request.
 	//
 	// example:
 	//
@@ -74,9 +74,9 @@ type GetAgentSessionConfigResponseBodyJsonRpcResponse struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The current configuration of the session.
+	// The current session configuration.
 	Result *GetAgentSessionConfigResponseBodyJsonRpcResponseResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// The UNIX timestamp in milliseconds.
+	// The Unix timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -138,9 +138,9 @@ func (s *GetAgentSessionConfigResponseBodyJsonRpcResponse) Validate() error {
 }
 
 type GetAgentSessionConfigResponseBodyJsonRpcResponseResult struct {
-	// The execution modes and reasoning effort levels that the current runtime reports and the API supports. The options vary by model. The response omits any option without a complete set of values and omits this field if no options remain. Use the latest response to refresh the options. To list available models, call `ListAgentModels`.
+	// The execution modes and reasoning effort levels reported by the current runtime and supported by the API. These options vary by model. If no complete options are available for a category, the corresponding item is omitted. If all items are absent, this field is omitted. Use the latest response to refresh these options each time. To list available models, call `ListAgentModels`.
 	ConfigOptions []*GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions `json:"ConfigOptions,omitempty" xml:"ConfigOptions,omitempty" type:"Repeated"`
-	// Omitted when the runtime does not provide this value.
+	// Omitted if the runtime does not provide this value.
 	//
 	// example:
 	//
@@ -152,7 +152,7 @@ type GetAgentSessionConfigResponseBodyJsonRpcResponseResult struct {
 	//
 	// qwen3.8-max
 	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// Omitted when the runtime does not provide this value.
+	// Omitted if the runtime does not provide this value.
 	//
 	// example:
 	//
@@ -218,13 +218,13 @@ func (s *GetAgentSessionConfigResponseBodyJsonRpcResponseResult) Validate() erro
 }
 
 type GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions struct {
-	// mode indicates the execution mode, and thought_level indicates the reasoning effort. Used only for display grouping.
+	// The value `mode` indicates execution mode, and `thought_level` indicates reasoning effort. This field is used only to group options for display.
 	//
 	// example:
 	//
 	// mode
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// Consistent with the corresponding active field in the same response.
+	// Matches the corresponding active setting in the same response.
 	//
 	// example:
 	//
@@ -236,7 +236,7 @@ type GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions struct 
 	//
 	// mode
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// Returned in runtime order. The server still validates the values during actual configuration.
+	// Options are returned in runtime order. The server validates the value when you apply a setting.
 	Options []*GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions `json:"Options,omitempty" xml:"Options,omitempty" type:"Repeated"`
 	// select indicates a single selection from candidate values.
 	//
@@ -313,13 +313,13 @@ func (s *GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions) Va
 }
 
 type GetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions struct {
-	// Used only for display. The candidate value is used when the runtime does not provide a name.
+	// Used only for display. The candidate value is used if the runtime does not provide a name.
 	//
 	// example:
 	//
 	// Plan
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Pass this value to the corresponding Mode or ReasoningEffort field when configuring.
+	// Pass this value to the corresponding Mode or ReasoningEffort field during configuration.
 	//
 	// example:
 	//

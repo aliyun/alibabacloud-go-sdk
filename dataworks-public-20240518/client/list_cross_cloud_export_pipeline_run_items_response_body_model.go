@@ -20,7 +20,7 @@ type iListCrossCloudExportPipelineRunItemsResponseBody interface {
 type ListCrossCloudExportPipelineRunItemsResponseBody struct {
 	// The response data.
 	Data *ListCrossCloudExportPipelineRunItemsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -79,7 +79,7 @@ func (s *ListCrossCloudExportPipelineRunItemsResponseBody) Validate() error {
 }
 
 type ListCrossCloudExportPipelineRunItemsResponseBodyData struct {
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//
@@ -91,15 +91,15 @@ type ListCrossCloudExportPipelineRunItemsResponseBodyData struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The deployment items that are actually packaged from the source.
+	// The release items that were packaged at the source.
 	PipelineRunItems []*ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItems `json:"PipelineRunItems,omitempty" xml:"PipelineRunItems,omitempty" type:"Repeated"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// req-cross-cloud
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records that meet the conditions.
+	// The total number of matching records.
 	//
 	// example:
 	//
@@ -180,13 +180,13 @@ type ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItems struct
 	//
 	// UPDATE
 	ChangeType *string `json:"ChangeType,omitempty" xml:"ChangeType,omitempty"`
-	// The error code returned when the operation fails.
+	// The error code returned when a failure occurs.
 	//
 	// example:
 	//
 	// DeploymentFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message returned when the operation fails.
+	// The error message returned when a failure occurs.
 	//
 	// example:
 	//
@@ -210,7 +210,7 @@ type ListCrossCloudExportPipelineRunItemsResponseBodyDataPipelineRunItems struct
 	//
 	// ODPS_SQL
 	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The source publish version read for the current packaging. This parameter can be empty for offline items.
+	// The source release version read when the package was created. This field can be empty for offline items.
 	//
 	// example:
 	//

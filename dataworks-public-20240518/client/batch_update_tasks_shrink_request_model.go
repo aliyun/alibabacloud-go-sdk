@@ -22,7 +22,7 @@ type BatchUpdateTasksShrinkRequest struct {
 	//
 	// this is a comment
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The list of nodes to update. You can specify up to 50 nodes at a time. For each node, specify the node ID and the fields to be updated.
+	// The list of tasks to update. You can specify up to 50 items at a time. For each item, specify the task ID and the fields to update.
 	TasksShrink *string `json:"Tasks,omitempty" xml:"Tasks,omitempty"`
 }
 

@@ -62,9 +62,9 @@ func (s *ListAlertRulesResponseBody) Validate() error {
 }
 
 type ListAlertRulesResponseBodyPagingInfo struct {
-	// The list of alert rules that meet the query conditions. You can pass the `Id` of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as notification configurations.
+	// The list of alert rules that meet the query conditions. You can pass the Id of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as the notification configuration.
 	AlertRules []*ListAlertRulesResponseBodyPagingInfoAlertRules `json:"AlertRules,omitempty" xml:"AlertRules,omitempty" type:"Repeated"`
-	// The page number.
+	// The page number of the requested data.
 	//
 	// example:
 	//
@@ -142,7 +142,7 @@ func (s *ListAlertRulesResponseBodyPagingInfo) Validate() error {
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRules struct {
-	// Indicates whether the alert rule is enabled.
+	// Specifies whether the alert rule is enabled.
 	//
 	// example:
 	//
@@ -237,33 +237,33 @@ type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition struct {
 	Extension *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension `json:"Extension,omitempty" xml:"Extension,omitempty" type:"Struct"`
 	// The monitored object.
 	Target *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
-	// The type of the alert trigger. Valid values:
+	// The alert trigger type. Valid values:
 	//
-	// - Finished: The instance is completed.
+	// - Finished: instance completion
 	//
-	// - UnFinished: The instance is not completed.
+	// - UnFinished: instance incompletion
 	//
-	// - Error: An error occurs on the instance.
+	// - Error: instance error
 	//
-	// - CycleUnfinished: The instance cycle is not completed.
+	// - CycleUnfinished: uncompleted instance cycle
 	//
-	// - Timeout: The instance times out.
+	// - Timeout: instance timeout
 	//
-	// - InstanceTransferComplete: The task-to-instance transfer is completed.
+	// - InstanceTransferComplete: completed task-to-instance transfer
 	//
-	// - InstanceTransferFluctuate: The number of instances fluctuates.
+	// - InstanceTransferFluctuate: instance quantity fluctuation
 	//
-	// - ExhaustedError: An error still occurs after automatic reruns.
+	// - ExhaustedError: error after automatic reruns
 	//
-	// - InstanceKeyword: The error instance contains a keyword.
+	// - InstanceKeyword: keyword in errored instance
 	//
-	// - InstanceErrorCount: The number of error instances.
+	// - InstanceErrorCount: number of errored instances
 	//
-	// - InstanceErrorPercentage: The proportion of error instances.
+	// - InstanceErrorPercentage: percentage of errored instances
 	//
-	// - ResourceGroupPercentage: The resource group utilization rate.
+	// - ResourceGroupPercentage: resource group utilization rate
 	//
-	// - ResourceGroupWaitCount: The number of instances waiting for resources in the resource group.
+	// - ResourceGroupWaitCount: number of instances waiting for resources in the resource group
 	//
 	// example:
 	//
@@ -321,19 +321,19 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition) Validat
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension struct {
-	// The settings for alerts when a cycle has not finished.
+	// The alert configuration for uncompleted cycles.
 	CycleUnfinished *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinished `json:"CycleUnfinished,omitempty" xml:"CycleUnfinished,omitempty" type:"Struct"`
 	// The error alert configuration.
 	Error *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The alert configuration for the number of error task instances.
+	// The alert configuration for the number of errored task instances.
 	InstanceErrorCount *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount `json:"InstanceErrorCount,omitempty" xml:"InstanceErrorCount,omitempty" type:"Struct"`
-	// The alert configuration for the proportion of error task instances.
+	// The alert configuration for the percentage of errored task instances.
 	InstanceErrorPercentage *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage `json:"InstanceErrorPercentage,omitempty" xml:"InstanceErrorPercentage,omitempty" type:"Struct"`
-	// The alert configuration for the fluctuation in the number of task-to-instance transfers.
+	// The alert configuration for the fluctuation in the number of transferred instances.
 	InstanceTransferFluctuate *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate `json:"InstanceTransferFluctuate,omitempty" xml:"InstanceTransferFluctuate,omitempty" type:"Struct"`
 	// The timeout alert configuration.
 	Timeout *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout `json:"Timeout,omitempty" xml:"Timeout,omitempty" type:"Struct"`
-	// The settings for alerts when an instance has not finished.
+	// The uncompleted alert configuration.
 	UnFinished *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished `json:"UnFinished,omitempty" xml:"UnFinished,omitempty" type:"Struct"`
 }
 
@@ -489,7 +489,7 @@ type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycl
 	//
 	// 1
 	CycleId *int32 `json:"CycleId,omitempty" xml:"CycleId,omitempty"`
-	// The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+	// The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
 	//
 	// example:
 	//
@@ -569,7 +569,7 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount struct {
-	// The number of error task instances. Valid values: 1 to 10000.
+	// The number of errored task instances. Valid values: 1 to 10000.
 	//
 	// example:
 	//
@@ -599,7 +599,7 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage struct {
-	// The proportion of error instances. Valid values: 1 to 100.
+	// The percentage of errored instances. Valid values: 1 to 100.
 	//
 	// example:
 	//
@@ -629,19 +629,19 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate struct {
-	// The percentage of fluctuation in task-to-instance transfers. Valid values: 1 to 100.
+	// The fluctuation percentage of transferred instances. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 10
 	Percentage *int32 `json:"Percentage,omitempty" xml:"Percentage,omitempty"`
-	// The type of fluctuation in task-to-instance transfers. Valid values:
+	// The fluctuation type of transferred instances. Valid values:
 	//
-	// - abs: Absolute value.
+	// - abs: absolute value
 	//
-	// - increase: Increase.
+	// - increase: increase
 	//
-	// - decrease: Decrease.
+	// - decrease: decrease
 	//
 	// example:
 	//
@@ -680,7 +680,7 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout struct {
-	// The timeout period. Unit: minutes.
+	// The timeout period, in minutes.
 	//
 	// example:
 	//
@@ -710,7 +710,7 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished struct {
-	// The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+	// The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
 	//
 	// example:
 	//
@@ -740,19 +740,19 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget struct {
-	// The whitelist of monitored nodes.
+	// The whitelist of monitored tasks.
 	AllowTasks []*int64 `json:"AllowTasks,omitempty" xml:"AllowTasks,omitempty" type:"Repeated"`
-	// The IDs of the monitored objects.
+	// The list of monitored object IDs.
 	Ids []*int64 `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
 	// The monitored object type. Valid values:
 	//
-	// - Task: Node.
+	// - Task: node
 	//
-	// - Baseline: Baseline.
+	// - Baseline: baseline
 	//
-	// - Project: Workspace.
+	// - Project: workspace
 	//
-	// - BizProcess: Business flow.
+	// - BizProcess: business process
 	//
 	// example:
 	//

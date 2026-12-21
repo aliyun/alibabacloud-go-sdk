@@ -16,7 +16,7 @@ type iGetCrossCloudImportPipelineRunRequest interface {
 }
 
 type GetCrossCloudImportPipelineRunRequest struct {
-	// The ID of the import pipeline run in the destination workspace.
+	// The ID of the import process in the destination workspace.
 	//
 	// This parameter is required.
 	//

@@ -20,7 +20,7 @@ type iGetCrossCloudImportPipelineRunResponseBody interface {
 type GetCrossCloudImportPipelineRunResponseBody struct {
 	// The business response.
 	Data *GetCrossCloudImportPipelineRunResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -79,31 +79,31 @@ func (s *GetCrossCloudImportPipelineRunResponseBody) Validate() error {
 }
 
 type GetCrossCloudImportPipelineRunResponseBodyData struct {
-	// The error code returned when the operation fails.
+	// The error code returned when the request fails.
 	//
 	// example:
 	//
 	// DeploymentFailed
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The reason returned when the operation fails.
+	// The reason for the failure.
 	//
 	// example:
 	//
 	// Deployment failed
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// The ID of the import pipeline run in the destination workspace.
+	// The ID of the import process in the destination workspace.
 	//
 	// example:
 	//
 	// d4ac6c7f-bd3a-42a9-8ed1-c17efa3ef656
 	ImportPipelineRunId *string `json:"ImportPipelineRunId,omitempty" xml:"ImportPipelineRunId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// req-cross-cloud
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the deployment pipeline run in the destination workspace.
+	// The status of the release process at the destination.
 	//
 	// example:
 	//

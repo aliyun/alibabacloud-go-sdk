@@ -81,7 +81,7 @@ func (s *ListCrossCloudDeploymentCandidatesResponseBody) Validate() error {
 type ListCrossCloudDeploymentCandidatesResponseBodyData struct {
 	// The cross-cloud deployment candidates.
 	DeploymentCandidates []*ListCrossCloudDeploymentCandidatesResponseBodyDataDeploymentCandidates `json:"DeploymentCandidates,omitempty" xml:"DeploymentCandidates,omitempty" type:"Repeated"`
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//
@@ -192,7 +192,7 @@ type ListCrossCloudDeploymentCandidatesResponseBodyDataDeploymentCandidates stru
 	//
 	// ODPS_SQL
 	ObjectType *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
-	// The source publish baseline version at the time of the query.
+	// The source release baseline version at the time of the query.
 	//
 	// example:
 	//

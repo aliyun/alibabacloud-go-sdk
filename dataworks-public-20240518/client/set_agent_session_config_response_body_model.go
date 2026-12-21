@@ -74,9 +74,9 @@ type SetAgentSessionConfigResponseBodyJsonRpcResponse struct {
 	//
 	// 2.0
 	Jsonrpc *string `json:"Jsonrpc,omitempty" xml:"Jsonrpc,omitempty"`
-	// The current session configuration.
+	// The current configuration of the session.
 	Result *SetAgentSessionConfigResponseBodyJsonRpcResponseResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
-	// The UNIX timestamp. Unit: milliseconds.
+	// The Unix timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -138,21 +138,21 @@ func (s *SetAgentSessionConfigResponseBodyJsonRpcResponse) Validate() error {
 }
 
 type SetAgentSessionConfigResponseBodyJsonRpcResponseResult struct {
-	// The modes and reasoning effort levels reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh the options based on the latest response each time. To query model candidates, call ListAgentModels.
+	// The modes and reasoning efforts reported by the current runtime and supported by the operation. These options vary with the model. If no complete candidates are available, the corresponding items are omitted. If all items are missing, this field is omitted. Refresh this field based on the latest response each time. To query model candidates, call ListAgentModels.
 	ConfigOptions []*SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions `json:"ConfigOptions,omitempty" xml:"ConfigOptions,omitempty" type:"Repeated"`
-	// The current execution mode. This field is omitted if the value is not provided at runtime.
+	// Omitted if the value is not provided at runtime.
 	//
 	// example:
 	//
 	// plan
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The ID of the effective model. This value corresponds to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.
+	// The model ID corresponding to the ModelId returned by ListAgentModels. When specifying a model in InitialConfigOptions, set the Model field to this value.
 	//
 	// example:
 	//
 	// qwen3.8-max
 	ModelId *string `json:"ModelId,omitempty" xml:"ModelId,omitempty"`
-	// The effective reasoning effort. This field is omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.
+	// Omitted if the value is not provided at runtime. After a model switch, the actual value returned in this response prevails.
 	//
 	// example:
 	//
@@ -218,27 +218,27 @@ func (s *SetAgentSessionConfigResponseBodyJsonRpcResponseResult) Validate() erro
 }
 
 type SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions struct {
-	// The UI category. mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.
+	// The value mode indicates the execution mode, and thought_level indicates the reasoning effort. This field is used only for display grouping.
 	//
 	// example:
 	//
 	// mode
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The current selected value. This value is consistent with the corresponding effective field in the same response.
+	// Matches the corresponding active setting in the same response.
 	//
 	// example:
 	//
 	// plan
 	CurrentValue *string `json:"CurrentValue,omitempty" xml:"CurrentValue,omitempty"`
-	// The configuration ID. mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.
+	// The value mode corresponds to Mode, and reasoningEffort corresponds to ReasoningEffort. Unrecognized IDs are ignored.
 	//
 	// example:
 	//
 	// mode
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The candidate options for the current session. The options are returned in the runtime order and are still verified by the server during actual configuration.
+	// Returned in the runtime order. The actual settings are still verified by the server.
 	Options []*SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions `json:"Options,omitempty" xml:"Options,omitempty" type:"Repeated"`
-	// The configuration type. A value of select indicates single selection from candidate values.
+	// The value select indicates single selection from candidate values.
 	//
 	// example:
 	//
@@ -313,13 +313,13 @@ func (s *SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptions) Va
 }
 
 type SetAgentSessionConfigResponseBodyJsonRpcResponseResultConfigOptionsOptions struct {
-	// The display name. This field is used only for display purposes. If no name is provided at runtime, the candidate value is used.
+	// Used only for display. If no name is provided at runtime, the candidate value is used.
 	//
 	// example:
 	//
 	// Plan
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The candidate value. Pass this value to the corresponding Mode or ReasoningEffort field during configuration.
+	// Pass this value to the corresponding Mode or ReasoningEffort field when setting the configuration.
 	//
 	// example:
 	//

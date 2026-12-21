@@ -28,7 +28,7 @@ type ListCrossCloudExportPipelineRunItemsRequest struct {
 	//
 	// 91bcd889-589a-4b97-94d0-5ec2c204b47c
 	ExportPipelineRunId *string `json:"ExportPipelineRunId,omitempty" xml:"ExportPipelineRunId,omitempty"`
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//

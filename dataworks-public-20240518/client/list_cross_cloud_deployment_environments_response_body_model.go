@@ -26,7 +26,7 @@ type ListCrossCloudDeploymentEnvironmentsResponseBody struct {
 	//
 	// req-cross-cloud
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API request was successful.
+	// Indicates whether the API request is successful.
 	//
 	// example:
 	//
@@ -99,7 +99,7 @@ type ListCrossCloudDeploymentEnvironmentsResponseBodyData struct {
 	//
 	// req-cross-cloud
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records that meet the query conditions.
+	// The total number of matching records.
 	//
 	// example:
 	//

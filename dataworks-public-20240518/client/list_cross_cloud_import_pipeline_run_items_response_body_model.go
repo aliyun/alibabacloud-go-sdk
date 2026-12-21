@@ -79,7 +79,7 @@ func (s *ListCrossCloudImportPipelineRunItemsResponseBody) Validate() error {
 }
 
 type ListCrossCloudImportPipelineRunItemsResponseBodyData struct {
-	// The page number. Pages start from 1.
+	// The page number, starting at 1.
 	//
 	// example:
 	//

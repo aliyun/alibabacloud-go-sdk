@@ -18,7 +18,7 @@ type iListDataAssetsResponseBody interface {
 type ListDataAssetsResponseBody struct {
 	// The pagination information.
 	PagingInfo *ListDataAssetsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// Id of the request
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -148,9 +148,9 @@ type ListDataAssetsResponseBodyPagingInfoDataAssets struct {
 	DataAssetTagMappings []*ListDataAssetsResponseBodyPagingInfoDataAssetsDataAssetTagMappings `json:"DataAssetTagMappings,omitempty" xml:"DataAssetTagMappings,omitempty" type:"Repeated"`
 	// The workspace environment to which the data asset belongs. Valid values:
 	//
-	// - Dev: Development environment.
+	// - Dev: development environment.
 	//
-	// - Prod: Production environment.
+	// - Prod: production environment.
 	//
 	// example:
 	//
@@ -346,7 +346,7 @@ type ListDataAssetsResponseBodyPagingInfoDataAssetsDataAssetTagMappings struct {
 	//
 	// false
 	AutoTraceEnabled *bool `json:"AutoTraceEnabled,omitempty" xml:"AutoTraceEnabled,omitempty"`
-	// The creator of the mapping relationship between the data asset and the tag.
+	// The user who created the mapping between the data asset and the tag.
 	//
 	// example:
 	//

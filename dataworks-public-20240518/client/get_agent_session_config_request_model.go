@@ -18,7 +18,7 @@ type iGetAgentSessionConfigRequest interface {
 }
 
 type GetAgentSessionConfigRequest struct {
-	// The request ID of the caller.
+	// The ID of the caller request.
 	//
 	// example:
 	//

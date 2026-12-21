@@ -18,7 +18,7 @@ type iGetAgentSessionConfigShrinkRequest interface {
 }
 
 type GetAgentSessionConfigShrinkRequest struct {
-	// The request ID of the caller.
+	// The ID of the caller request.
 	//
 	// example:
 	//

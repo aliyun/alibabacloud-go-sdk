@@ -22,7 +22,7 @@ type SetSuccessTaskInstancesResponseBody struct {
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The batch results keyed by task instance ID. In each result, `Success` indicates whether the instance was marked as successful. If an operation fails for an instance, see its `Message` field.
+	// The results of the batch operation, with task instance IDs as keys. The `Success` field in each item indicates whether the instance was marked as successful. If the operation fails, you can view the `Message` field for details.
 	//
 	// example:
 	//

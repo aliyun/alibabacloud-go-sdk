@@ -22,7 +22,7 @@ type BatchUpdateTasksResponseBody struct {
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17XXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The batch update results keyed by node ID. The `Success` field in each item indicates whether the node was updated successfully. If the update fails, check the `Message` field.
+	// The batch update results, keyed by task ID. The `Success` field in each item indicates whether the task was updated successfully. If the update fails, check the `Message` field for details.
 	//
 	// example:
 	//

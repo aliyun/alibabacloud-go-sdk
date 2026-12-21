@@ -26,7 +26,7 @@ type iListAlertRulesRequest interface {
 }
 
 type ListAlertRulesRequest struct {
-	// Filters by alert rule name. Partial name matching is supported.
+	// Filters alert rules by name. Partial name matching is supported.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListAlertRulesRequest struct {
 	//
 	// 1933790683****
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The page number. Minimum value: 1.
+	// The page number. The minimum value is 1.
 	//
 	// This parameter is required.
 	//
@@ -46,7 +46,7 @@ type ListAlertRulesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: 100.
+	// The number of entries per page. The maximum value is 100.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type ListAlertRulesRequest struct {
 	//
 	// 1933790683****
 	Receiver *string `json:"Receiver,omitempty" xml:"Receiver,omitempty"`
-	// The IDs of the scheduling tasks.
+	// The list of scheduling task IDs.
 	TaskIds []*int64 `json:"TaskIds,omitempty" xml:"TaskIds,omitempty" type:"Repeated"`
 	// The list of alert trigger types.
 	Types []*string `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`

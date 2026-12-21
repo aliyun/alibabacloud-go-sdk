@@ -16,17 +16,17 @@ type iUpdateDIJobResponseBody interface {
 }
 
 type UpdateDIJobResponseBody struct {
-	// The ID of the request. You can use this ID to troubleshoot issues.
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
 	//
 	// example:
 	//
 	// AAC30B35-820D-5F3E-A42C-E96BB****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the call was successful. Valid values:
 	//
-	// - `true`: The request was successful.
+	// - true: The call was successful.
 	//
-	// - `false`: The request failed.
+	// - false: The call failed.
 	//
 	// example:
 	//

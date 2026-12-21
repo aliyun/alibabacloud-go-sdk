@@ -20,7 +20,7 @@ type iListCrossCloudDeploymentCandidatesRequest interface {
 }
 
 type ListCrossCloudDeploymentCandidatesRequest struct {
-	// The ID of the cross-cloud deployment environment.
+	// The cross-cloud deployment environment ID.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ListCrossCloudDeploymentCandidatesRequest struct {
 	//
 	// 101
 	DeploymentEnvironmentId *int64 `json:"DeploymentEnvironmentId,omitempty" xml:"DeploymentEnvironmentId,omitempty"`
-	// The page number. Pages start from 1.
+	// The page number, starting from 1.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListCrossCloudDeploymentCandidatesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the source workspace.
+	// The source workspace ID.
 	//
 	// This parameter is required.
 	//

@@ -34,19 +34,19 @@ type iUpdateDIJobRequest interface {
 type UpdateDIJobRequest struct {
 	// Deprecated
 	//
-	// This parameter is deprecated. Use the `Id` parameter instead.
+	// **[Deprecated]*	- Use the Id parameter instead.
 	//
 	// example:
 	//
 	// 11588
 	DIJobId *int64 `json:"DIJobId,omitempty" xml:"DIJobId,omitempty"`
-	// The description of the synchronization job.
+	// The description of the task.
 	//
 	// example:
 	//
 	// DI Job Demo
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The job configuration in script mode.
+	// The code content in script mode.
 	//
 	// example:
 	//
@@ -402,35 +402,36 @@ type UpdateDIJobRequest struct {
 	//
 	// }
 	FileSpec *string `json:"FileSpec,omitempty" xml:"FileSpec,omitempty"`
-	// The ID of the synchronization job.
+	// The task ID. You must specify at least one of Id and DIJobId. DIJobId is deprecated, so we recommend that you use Id. You can obtain the task ID from `DIJobs[].Id` returned by calling the ListDIJobs operation with the ProjectId parameter specified.
 	//
 	// example:
 	//
 	// 11588
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The settings for the synchronization job. This includes DDL handling settings, data type mappings for columns between the source and destination, and runtime parameters.
+	// The settings at the synchronization task level, including DDL handling policies, column data type mapping policies between the source and destination, and task runtime parameters.
 	JobSettings *UpdateDIJobRequestJobSettings `json:"JobSettings,omitempty" xml:"JobSettings,omitempty" type:"Struct"`
-	// The owner of the synchronization job.
+	// The owner of the task.
 	//
 	// example:
 	//
 	// 95279527
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The ID of the DataWorks workspace. You can call the [ListProjects](https://help.aliyun.com/document_detail/178393.html) operation to get the workspace ID.
+	// The DataWorks workspace ID. You can obtain the workspace ID by calling the [ListProjects](https://help.aliyun.com/document_detail/178393.html) operation.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The resource settings.
+	// The resource settings. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error. The ResourceGroupIdentifier must belong to a resource group visible in the workspace where the task resides. You can obtain valid values by calling the ListResourceGroups operation with the ProjectId parameter specified. If the resource group is not within the visible scope, the API returns a 400 error.
 	ResourceSettings *UpdateDIJobRequestResourceSettings `json:"ResourceSettings,omitempty" xml:"ResourceSettings,omitempty" type:"Struct"`
-	// A list of object transformation mappings. Each mapping specifies a set of selection rules for source objects and a list of transformation rules that apply to the selected objects.
+	// The list of synchronization object transformation mappings. Each element in the list describes a set of source synchronization object selection rules and a list of synchronization object transformation rules applied to the selected objects. This parameter is required for update operations. If this parameter is not provided, the API returns a 400 error.
+	//
 	//
 	// > [ { "SourceObjectSelectionRules":[ { "ObjectType":"Database", "Action":"Include", "ExpressionType":"Exact", "Expression":"biz_db" }, { "ObjectType":"Schema", "Action":"Include", "ExpressionType":"Exact", "Expression":"s1" }, { "ObjectType":"Table", "Action":"Include", "ExpressionType":"Exact", "Expression":"table1" } ], "TransformationRuleNames":[ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema" } ] } ]
 	TableMappings []*UpdateDIJobRequestTableMappings `json:"TableMappings,omitempty" xml:"TableMappings,omitempty" type:"Repeated"`
-	// A list of transformation rule definitions.
+	// The list of synchronization object transformation rule definitions.
 	//
-	// > [ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema", "RuleExpression":"{"expression":"${srcDatasoureName}_${srcDatabaseName}"}" } ]
+	// >[ { "RuleName":"my_database_rename_rule", "RuleActionType":"Rename", "RuleTargetType":"Schema", "RuleExpression":"{"expression":"${srcDatasoureName}_${srcDatabaseName}"}" } ]
 	TransformationRules []*UpdateDIJobRequestTransformationRules `json:"TransformationRules,omitempty" xml:"TransformationRules,omitempty" type:"Repeated"`
 }
 
@@ -565,27 +566,27 @@ func (s *UpdateDIJobRequest) Validate() error {
 }
 
 type UpdateDIJobRequestJobSettings struct {
-	// The job settings for specific data synchronization channels. You can apply special configurations to certain channels. Currently, `Holo2Holo` (synchronization from Hologres to Hologres) and `Holo2Kafka` (synchronization from Hologres to Kafka) are supported.
+	// The channel-related task settings. You can configure specific channels. Currently, Holo2Holo (synchronization from Hologres to Hologres) and Holo2Kafka (synchronization from Hologres to Kafka) are supported.
 	//
-	// 1. `Holo2Kafka`
+	// 1. Holo2Kafka
 	//
-	// - Example: `{"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}`
+	// - Example: {"destinationChannelSettings":{"kafkaClientProperties":[{"key":"linger.ms","value":"100"}],"keyColumns":["col3"],"writeMode":"canal"}}
 	//
-	//   `kafkaClientProperties`: The Kafka producer parameters used when writing to Kafka.
+	// - kafkaClientProperties: the Kafka producer parameters used when writing data to Kafka.
 	//
-	// - `keyColumns`: The columns whose values are written to the key of a Kafka message.
+	// - keyColumns: the columns whose values are written to Kafka.
 	//
-	// - `writeMode`: The format for writing data to Kafka. Valid values: `json` and `canal`.
+	// - writeMode: the Kafka write format. Valid values: json and canal.
 	//
-	// 2. `Holo2Holo`
+	// 2. Holo2Holo
 	//
-	// - Example: `{"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}`
+	// - Example: {"destinationChannelSettings":{"conflictMode":"replace","dynamicColumnAction":"replay","writeMode":"replay"}}
 	//
-	// - `conflictMode`: The conflict handling policy for writing data to Hologres. Valid values: `replace` (overwrite) and `ignore` (ignore).
+	// - conflictMode: the conflict handling policy when writing data to Hologres. Valid values: replace (overwrite) and ignore (ignore the conflict).
 	//
-	// - `writeMode`: The method for writing data to Hologres. Valid values: `replay` and `insert`.
+	// - writeMode: the method used to write data to Hologres. Valid values: replay (replay) and insert (insert).
 	//
-	// - `dynamicColumnAction`: The action for handling dynamic columns when writing data to Hologres. Valid values: `replay`, `insert`, and `ignore`.
+	// - dynamicColumnAction: the method used to write dynamic columns to Hologres. Valid values: replay (replay), insert (insert), and ignore (ignore).
 	//
 	// example:
 	//
@@ -615,13 +616,14 @@ type UpdateDIJobRequestJobSettings struct {
 	//
 	// }
 	ChannelSettings *string `json:"ChannelSettings,omitempty" xml:"ChannelSettings,omitempty"`
-	// An array of column data type mappings.
+	// The column data type mapping array.
 	//
 	// > ["ColumnDataTypeSettings":[ { "SourceDataType":"Bigint", "DestinationDataType":"Text" } ]
 	ColumnDataTypeSettings []*UpdateDIJobRequestJobSettingsColumnDataTypeSettings `json:"ColumnDataTypeSettings,omitempty" xml:"ColumnDataTypeSettings,omitempty" type:"Repeated"`
-	// The settings for periodic scheduling.
+	// The periodic scheduling settings.
 	CycleScheduleSettings *UpdateDIJobRequestJobSettingsCycleScheduleSettings `json:"CycleScheduleSettings,omitempty" xml:"CycleScheduleSettings,omitempty" type:"Struct"`
-	// An array of DDL handling settings.
+	// The DDL handling settings array.
+	//
 	//
 	// > ["DDLHandlingSettings":[ { "Type":"Insert", "Action":"Normal" } ]
 	DdlHandlingSettings []*UpdateDIJobRequestJobSettingsDdlHandlingSettings `json:"DdlHandlingSettings,omitempty" xml:"DdlHandlingSettings,omitempty" type:"Repeated"`
@@ -719,13 +721,13 @@ func (s *UpdateDIJobRequestJobSettings) Validate() error {
 }
 
 type UpdateDIJobRequestJobSettingsColumnDataTypeSettings struct {
-	// The destination data type. Examples: `bigint`, `boolean`, `string`, `text`, `datetime`, `timestamp`, `decimal`, and `binary`. The supported data types depend on the destination data source.
+	// The destination data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. The supported data types vary based on the data source type.
 	//
 	// example:
 	//
 	// text
 	DestinationDataType *string `json:"DestinationDataType,omitempty" xml:"DestinationDataType,omitempty"`
-	// The source data type. Examples: `bigint`, `boolean`, `string`, `text`, `datetime`, `timestamp`, `decimal`, and `binary`. The supported data types depend on the source data source.
+	// The source data type, such as bigint, boolean, string, text, datetime, timestamp, decimal, and binary. The supported data types vary based on the data source type.
 	//
 	// example:
 	//
@@ -796,20 +798,31 @@ func (s *UpdateDIJobRequestJobSettingsCycleScheduleSettings) Validate() error {
 type UpdateDIJobRequestJobSettingsDdlHandlingSettings struct {
 	// The handling action. Valid values:
 	//
+	// - Ignore: ignores the DDL operation.
 	//
+	// - Critical: reports an error.
 	//
-	//
-	// - `Ignore`: Ignores the DDL message.
-	//
-	// - `Critical`: Reports an error.
-	//
-	// - `Normal`: Processes the DDL message normally.
+	// - Normal: processes the DDL operation normally.
 	//
 	// example:
 	//
 	// Critical
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The DDL type. Valid values: RenameColumn (rename a column), ModifyColumn (modify a column), CreateTable (create a table), TruncateTable (clear a table), DropTable (delete a table), DropColumn (delete a column), and AddColumn (add a column).
+	// The DDL type. Valid values:
+	//
+	// - RenameColumn: renames a column.
+	//
+	// - ModifyColumn: modifies a column.
+	//
+	// - CreateTable: creates a table.
+	//
+	// - TruncateTable: truncates a table.
+	//
+	// - DropTable: drops a table.
+	//
+	// - DropColumn: drops a column.
+	//
+	// - AddColumn: adds a column.
 	//
 	// example:
 	//
@@ -848,29 +861,29 @@ func (s *UpdateDIJobRequestJobSettingsDdlHandlingSettings) Validate() error {
 }
 
 type UpdateDIJobRequestJobSettingsRuntimeSettings struct {
-	// The name of the setting. Valid values:
+	// The setting name. Valid values:
 	//
-	// - `src.offline.datasource.max.connection`: The maximum number of concurrent connections to the source for an offline synchronization job.
+	// - src.offline.datasource.max.connection: the maximum number of connections to the source for offline batch tasks.
 	//
-	// - `dst.offline.truncate`: Specifies whether to truncate the destination table before an offline synchronization job.
+	// - dst.offline.truncate: specifies whether to truncate the destination table.
 	//
-	// - `runtime.offline.speed.limit.enable`: Specifies whether to enable speed limiting for an offline synchronization job.
+	// - runtime.offline.speed.limit.enable: specifies whether to enable throttling for offline batch tasks.
 	//
-	// - `runtime.offline.concurrent`: The concurrency level for an offline synchronization job.
+	// - runtime.offline.concurrent: the concurrency of offline batch synchronization tasks.
 	//
-	// - `runtime.enable.auto.create.schema`: Specifies whether to automatically create a schema at the destination.
+	// - runtime.enable.auto.create.schema: specifies whether to automatically create a schema at the destination.
 	//
-	// - `runtime.realtime.concurrent`: The concurrency level for a real-time synchronization job.
+	// - runtime.realtime.concurrent: the concurrency of real-time tasks.
 	//
-	// - `runtime.realtime.failover.minute.dataxcdc`: The number of minutes to wait before a failover retry.
+	// - runtime.realtime.failover.minute.dataxcdc: the wait time in minutes before restarting after a failover failure.
 	//
-	// - `runtime.realtime.failover.times.dataxcdc`: The number of failover retries.
+	// - runtime.realtime.failover.times.dataxcdc: the number of restart attempts after a failover failure.
 	//
 	// example:
 	//
 	// src.offline.datasource.max.connection
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The value of the setting.
+	// The setting value.
 	//
 	// example:
 	//
@@ -909,11 +922,11 @@ func (s *UpdateDIJobRequestJobSettingsRuntimeSettings) Validate() error {
 }
 
 type UpdateDIJobRequestResourceSettings struct {
-	// The resource settings for the offline synchronization job.
+	// The offline synchronization resources.
 	OfflineResourceSettings *UpdateDIJobRequestResourceSettingsOfflineResourceSettings `json:"OfflineResourceSettings,omitempty" xml:"OfflineResourceSettings,omitempty" type:"Struct"`
-	// The resource settings for the real-time synchronization job.
+	// The real-time synchronization resources.
 	RealtimeResourceSettings *UpdateDIJobRequestResourceSettingsRealtimeResourceSettings `json:"RealtimeResourceSettings,omitempty" xml:"RealtimeResourceSettings,omitempty" type:"Struct"`
-	// The scheduling resource settings.
+	// The scheduling resources.
 	ScheduleResourceSettings *UpdateDIJobRequestResourceSettingsScheduleResourceSettings `json:"ScheduleResourceSettings,omitempty" xml:"ScheduleResourceSettings,omitempty" type:"Struct"`
 }
 
@@ -972,13 +985,13 @@ func (s *UpdateDIJobRequestResourceSettings) Validate() error {
 }
 
 type UpdateDIJobRequestResourceSettingsOfflineResourceSettings struct {
-	// The number of CUs for the Data Integration resource group used by the offline synchronization job.
+	// The number of CUs of the Data Integration resource group used for offline synchronization.
 	//
 	// example:
 	//
 	// 2
 	RequestedCu *float64 `json:"RequestedCu,omitempty" xml:"RequestedCu,omitempty"`
-	// The name of the Data Integration resource group used by the offline synchronization job.
+	// The name of the Data Integration resource group used for offline synchronization.
 	//
 	// example:
 	//
@@ -1017,13 +1030,13 @@ func (s *UpdateDIJobRequestResourceSettingsOfflineResourceSettings) Validate() e
 }
 
 type UpdateDIJobRequestResourceSettingsRealtimeResourceSettings struct {
-	// The number of CUs for the Data Integration resource group used by the real-time synchronization job.
+	// The number of CUs of the Data Integration resource group used for real-time synchronization.
 	//
 	// example:
 	//
 	// 2
 	RequestedCu *float64 `json:"RequestedCu,omitempty" xml:"RequestedCu,omitempty"`
-	// The name of the Data Integration resource group used by the real-time synchronization job.
+	// The name of the Data Integration resource group used for real-time synchronization.
 	//
 	// example:
 	//
@@ -1062,13 +1075,13 @@ func (s *UpdateDIJobRequestResourceSettingsRealtimeResourceSettings) Validate() 
 }
 
 type UpdateDIJobRequestResourceSettingsScheduleResourceSettings struct {
-	// The number of CUs for the scheduling resource group used by the offline synchronization job.
+	// The number of CUs of the scheduling resource group used for the offline synchronization task.
 	//
 	// example:
 	//
 	// 2
 	RequestedCu *float64 `json:"RequestedCu,omitempty" xml:"RequestedCu,omitempty"`
-	// The name of the scheduling resource group used by the offline synchronization job.
+	// The name of the scheduling resource group used for the offline synchronization task.
 	//
 	// example:
 	//
@@ -1107,9 +1120,9 @@ func (s *UpdateDIJobRequestResourceSettingsScheduleResourceSettings) Validate() 
 }
 
 type UpdateDIJobRequestTableMappings struct {
-	// The rules for selecting source objects. Each rule can select a different type of source object to synchronize, such as a source database or table.
+	// The source object selection rules. Each rule can select different object types of the source objects to be synchronized, such as source databases and source tables.
 	SourceObjectSelectionRules []*UpdateDIJobRequestTableMappingsSourceObjectSelectionRules `json:"SourceObjectSelectionRules,omitempty" xml:"SourceObjectSelectionRules,omitempty" type:"Repeated"`
-	// The transformation rules for the source objects.
+	// The transformation rules applied to the source objects.
 	TransformationRules []*UpdateDIJobRequestTableMappingsTransformationRules `json:"TransformationRules,omitempty" xml:"TransformationRules,omitempty" type:"Repeated"`
 }
 
@@ -1162,7 +1175,7 @@ func (s *UpdateDIJobRequestTableMappings) Validate() error {
 }
 
 type UpdateDIJobRequestTableMappingsSourceObjectSelectionRules struct {
-	// The selection action. Valid values: `Include` and `Exclude`.
+	// The selection action. Valid values: Include and Exclude.
 	//
 	// example:
 	//
@@ -1174,7 +1187,7 @@ type UpdateDIJobRequestTableMappingsSourceObjectSelectionRules struct {
 	//
 	// mysql_table_1
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
-	// The type of the expression. Valid values: `Exact` and `Regex`.
+	// The expression type. Valid values: Exact and Regex.
 	//
 	// example:
 	//
@@ -1182,11 +1195,11 @@ type UpdateDIJobRequestTableMappingsSourceObjectSelectionRules struct {
 	ExpressionType *string `json:"ExpressionType,omitempty" xml:"ExpressionType,omitempty"`
 	// The object type. Valid values:
 	//
-	// - `Table` (table)
+	// - Table: table.
 	//
-	// - `Schema` (schema)
+	// - Schema: schema.
 	//
-	// - `Database` (database)
+	// - Database: database.
 	//
 	// example:
 	//
@@ -1243,33 +1256,33 @@ func (s *UpdateDIJobRequestTableMappingsSourceObjectSelectionRules) Validate() e
 }
 
 type UpdateDIJobRequestTableMappingsTransformationRules struct {
-	// The type of the action. Valid values:
+	// The action type. Valid values:
 	//
-	// - `DefinePrimaryKey`: Defines a primary key.
+	// - DefinePrimaryKey: defines the primary key.
 	//
-	// - `Rename`: Renames an object.
+	// - Rename: renames the object.
 	//
-	// - `AddColumn`: Adds a column.
+	// - AddColumn: adds a column.
 	//
-	// - `HandleDml`: Handles DML operations.
+	// - HandleDml: handles DML operations.
 	//
 	// example:
 	//
 	// Rename
 	RuleActionType *string `json:"RuleActionType,omitempty" xml:"RuleActionType,omitempty"`
-	// The name of the transformation rule. The name must be unique for a specific combination of `RuleActionType` and `RuleTargetType` and can be up to 50 characters long.
+	// The rule name. The rule name must be unique under a specific combination of action type and target type. The name cannot exceed 50 characters in length.
 	//
 	// example:
 	//
 	// rename_rule_1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The type of the target object. Valid values:
+	// The target type of the action. Valid values:
 	//
-	// - `Table` (table)
+	// - Table: table.
 	//
-	// - `Schema` (schema)
+	// - Schema: schema.
 	//
-	// - `Database` (database)
+	// - Database: database.
 	//
 	// example:
 	//
@@ -1317,125 +1330,83 @@ func (s *UpdateDIJobRequestTableMappingsTransformationRules) Validate() error {
 }
 
 type UpdateDIJobRequestTransformationRules struct {
-	// The type of the action. Valid values:
+	// The action type. Valid values:
 	//
-	// - `DefinePrimaryKey`: Defines a primary key.
+	// - DefinePrimaryKey: defines the primary key.
 	//
-	// - `Rename`: Renames an object.
+	// - Rename: renames the object.
 	//
-	// - `AddColumn`: Adds a column.
+	// - AddColumn: adds a column.
 	//
-	// - `HandleDml`: Handles DML operations.
+	// - HandleDml: handles DML operations.
 	//
-	// - `DefineIncrementalCondition`: Defines an incremental condition.
+	// - DefineIncrementalCondition: defines the incremental condition.
 	//
-	// - `DefineCycleScheduleSettings`: Defines periodic scheduling settings.
+	// - DefineCycleScheduleSettings: defines the periodic scheduling settings.
 	//
-	// - `DefinePartitionKey`: Defines a partition key.
+	// - DefinePartitionKey: defines the partition key.
 	//
 	// example:
 	//
 	// Rename
 	RuleActionType *string `json:"RuleActionType,omitempty" xml:"RuleActionType,omitempty"`
-	// The rule expression, specified as a JSON string.
+	// The rule expression in JSON string format.
 	//
+	// 1. Rename rule (Rename)
 	//
+	// - Example: {"expression":"${srcDatasourceName}_${srcDatabaseName}_0922"}
 	//
+	// - expression: the expression for the rename transformation rule. Supported variables in the expression include: ${srcDatasourceName} (source data source name), ${srcDatabaseName} (source database name), and ${srcTableName} (source table name).
 	//
-	// 1. Rename rule (`Rename`)
+	// 2. Add column rule (AddColumn)
 	//
+	// - Example: {"columns":[{"columnName":"my_add_column","columnValueType":"Constant","columnValue":"123"}]}
 	//
+	// - If not specified, the default rule is to add no columns and perform no replication.
 	//
+	// - columnName: the name of the added column.
 	//
-	// - Example: `{"expression":"${srcDatasourceName}_${srcDatabaseName}_0922"}`
+	// - columnValueType: the value type of the added column. Valid values: Constant and Variable.
 	//
-	// - `expression`: The expression for the rename transformation rule. The expression supports variables, including `${srcDatasourceName}` (source data source name), `${srcDatabaseName}` (source database name), and `${srcTableName}` (source table name).
+	// - columnValue: the value of the added column. When columnValueType is set to Constant, the value is a custom constant of the String type. When columnValueType is set to Variable, the value is a built-in variable. Valid built-in variables include: EXECUTE_TIME (execution time, Long type), DB_NAME_SRC (source database name, String type), DATASOURCE_NAME_SRC (source data source name, String type), TABLE_NAME_SRC (source table name, String type), DB_NAME_DEST (destination database name, String type), DATASOURCE_NAME_DEST (destination data source name, String type), TABLE_NAME_DEST (destination table name, String type), and DB_NAME_SRC_TRANSED (transformed database name, String type).
 	//
+	// 3. Specify the primary key column names for the destination table (DefinePrimaryKey)
 	//
+	// - Example: {"columns":["ukcolumn1","ukcolumn2"]}
 	//
+	// - If not specified, the source primary key columns are used by default.
 	//
-	// 2. Add column rule (`AddColumn`)
+	// - When the destination is an existing table: the Data Integration system does not modify the destination table schema. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
 	//
+	// - When the destination is an automatically created table: the Data Integration system automatically creates the destination table schema, which includes the defined primary key columns. If the specified primary key columns are not in the destination column set, an error is reported when the task starts.
 	//
+	// 4. DML handling rule (HandleDml)
 	//
+	// - Example: {"dmlPolicies":[{"dmlType":"Delete","dmlAction":"Filter","filterCondition":"id > 1"}]}
 	//
-	// - Example: `{"columns":[{"columnName":"my_add_column","columnValueType":"Constant","columnValue":"123"}]}`
+	// - If not specified, the default rule is Normal for Insert, Update, and Delete.
 	//
-	// - If this rule is not specified, no columns are added or copied.
+	// - dmlType: the DML operation type. Valid values: Insert, Update, and Delete.
 	//
-	// - `columnName`: The name of the column to add.
+	// - dmlAction: the DML handling policy. Valid values: Normal (normal processing), Ignore (ignore), Filter (conditional normal processing, used when dmlType is Update or Delete), and LogicalDelete (logical deletion).
 	//
-	// - `columnValueType`: The value type of the added column. Valid values: `Constant` and `Variable`.
+	// - filterCondition: the DML filter condition, used when dmlAction is set to Filter.
 	//
-	// - `columnValue`: The value of the added column. If `columnValueType` is `Constant`, the value is a custom constant of the string type. If `columnValueType` is `Variable`, the value is a built-in variable. Valid built-in variables: `EXECUTE_TIME` (execution time, Long type), `DB_NAME_SRC` (source database name, String type), `DATASOURCE_NAME_SRC` (source data source name, String type), `TABLE_NAME_SRC` (source table name, String type), `DB_NAME_DEST` (destination database name, String type), `DATASOURCE_NAME_DEST` (destination data source name, String type), `TABLE_NAME_DEST` (destination table name, String type), and `DB_NAME_SRC_TRANSED` (transformed database name, String type).
+	// 5. Incremental condition (DefineIncrementalCondition)
 	//
+	// - Example: {"where":"id > 0"}
 	//
+	// - Specifies the incremental filter condition.
 	//
+	// 6. Periodic scheduling parameters (DefineCycleScheduleSettings)
 	//
-	// 3. Define primary key rule (`DefinePrimaryKey`)
+	// - Example: {"cronExpress":" 	- 	- 	- 	- 	- *", "cycleType":"1"}
 	//
+	// - Specifies the scheduling parameters for periodically scheduled tasks.
 	//
+	// 7. Specify the partition key (DefinePartitionKey)
 	//
-	//
-	// - Example: `{"columns":["ukcolumn1","ukcolumn2"]}`
-	//
-	// - If this rule is not specified, the primary key of the source is used by default.
-	//
-	// - Data Integration does not modify the structure of an existing destination table. If a specified primary key column does not exist in the table, the synchronization job fails to start.
-	//
-	// - When a destination table is automatically created, Data Integration includes the defined primary key columns in the structure. If a specified primary key column is not in the destination column set, the synchronization job fails to start.
-	//
-	//
-	//
-	//
-	// 4. DML handling rule (`HandleDml`)
-	//
-	//
-	//
-	//
-	// - Example: `{"dmlPolicies":[{"dmlType":"Delete","dmlAction":"Filter","filterCondition":"id > 1"}]}`
-	//
-	// - If this rule is not specified, the default action for `Insert`, `Update`, and `Delete` operations is `Normal`.
-	//
-	// - `dmlType`: The DML operation type. Valid values: `Insert`, `Update`, and `Delete`.
-	//
-	// - `dmlAction`: The DML handling policy. Valid values: `Normal` (process the operation), `Ignore` (ignore the operation), `Filter` (conditionally process the operation, used when `dmlType` is `Update` or `Delete`), and `LogicalDelete` (perform a logical delete).
-	//
-	// - `filterCondition`: The DML filter condition, used when `dmlAction` is `Filter`.
-	//
-	//
-	//
-	//
-	// 5. Incremental condition rule (`DefineIncrementalCondition`)
-	//
-	//
-	//
-	//
-	// - Example: `{"where":"id > 0"}`
-	//
-	// - The `WHERE` clause for the incremental condition.
-	//
-	//
-	//
-	//
-	// 6. Periodic scheduling rule (`DefineCycleScheduleSettings`)
-	//
-	//
-	//
-	//
-	// - Example: `{"cronExpress":" 	- 	- 	- 	- 	- *", "cycleType":"1"}`
-	//
-	// - Specifies the scheduling parameters for a periodic job.
-	//
-	//
-	//
-	//
-	// 7. Define partition key rule (`DefinePartitionKey`)
-	//
-	//
-	//
-	//
-	// - Example: `{"columns":["id"]}`
+	// - Example: {"columns":["id"]}
 	//
 	// - Specifies the partition key.
 	//
@@ -1443,19 +1414,19 @@ type UpdateDIJobRequestTransformationRules struct {
 	//
 	// {"expression":"${srcDatasoureName}_${srcDatabaseName}"}
 	RuleExpression *string `json:"RuleExpression,omitempty" xml:"RuleExpression,omitempty"`
-	// The name of the transformation rule. The name must be unique for a specific combination of `RuleActionType` and `RuleTargetType` and can be up to 50 characters long.
+	// The rule name. The rule name must be unique when the action type and the target type of the action are the same. The name cannot exceed 50 characters in length.
 	//
 	// example:
 	//
 	// rename_rule_1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The type of the target object. Valid values:
+	// The target type of the action. Valid values:
 	//
-	// - `Table` (table)
+	// - Table: table.
 	//
-	// - `Schema` (schema)
+	// - Schema: schema.
 	//
-	// - `Database` (database)
+	// - Database: database.
 	//
 	// example:
 	//
