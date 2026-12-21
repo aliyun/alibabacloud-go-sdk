@@ -11,6 +11,8 @@ type iDescribeAuditStoragePriceRequest interface {
 	GoString() string
 	SetAssumedStorageGB(v float32) *DescribeAuditStoragePriceRequest
 	GetAssumedStorageGB() *float32
+	SetCommodityCode(v string) *DescribeAuditStoragePriceRequest
+	GetCommodityCode() *string
 	SetDBInstanceId(v string) *DescribeAuditStoragePriceRequest
 	GetDBInstanceId() *string
 	SetEstimateHours(v int32) *DescribeAuditStoragePriceRequest
@@ -24,9 +26,13 @@ type DescribeAuditStoragePriceRequest struct {
 	//
 	// 1.5
 	AssumedStorageGB *float32 `json:"AssumedStorageGB,omitempty" xml:"AssumedStorageGB,omitempty"`
-	// The instance ID. It must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.
+	// The commodity code of the ApsaraDB RDS instance to be purchased. This parameter and DBInstanceId are mutually exclusive. For the China site, supported values include rds, bards, rords, rds_rordspre_public_cn, and rds_serverless_public_cn. For the international site, the corresponding _intl commodities are supported. Use the actual commodity from the buy page. The account site is determined by the gateway identity.
 	//
-	// This parameter is required.
+	// example:
+	//
+	// bards
+	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
+	// The ID of the instance. The instance must be an ApsaraDB RDS for MySQL instance that is owned by or authorized for the current caller. The region is determined by the access domain name. Example: rm-example.
 	//
 	// example:
 	//
@@ -52,6 +58,10 @@ func (s *DescribeAuditStoragePriceRequest) GetAssumedStorageGB() *float32 {
 	return s.AssumedStorageGB
 }
 
+func (s *DescribeAuditStoragePriceRequest) GetCommodityCode() *string {
+	return s.CommodityCode
+}
+
 func (s *DescribeAuditStoragePriceRequest) GetDBInstanceId() *string {
 	return s.DBInstanceId
 }
@@ -62,6 +72,11 @@ func (s *DescribeAuditStoragePriceRequest) GetEstimateHours() *int32 {
 
 func (s *DescribeAuditStoragePriceRequest) SetAssumedStorageGB(v float32) *DescribeAuditStoragePriceRequest {
 	s.AssumedStorageGB = &v
+	return s
+}
+
+func (s *DescribeAuditStoragePriceRequest) SetCommodityCode(v string) *DescribeAuditStoragePriceRequest {
+	s.CommodityCode = &v
 	return s
 }
 

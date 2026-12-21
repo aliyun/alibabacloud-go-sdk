@@ -34,7 +34,7 @@ type iDescribeSlowLogsRequest interface {
 }
 
 type DescribeSlowLogsRequest struct {
-	// The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to obtain instance ID.
 	//
 	// This parameter is required.
 	//
@@ -48,9 +48,9 @@ type DescribeSlowLogsRequest struct {
 	//
 	// RDS_MySQL
 	DBName *string `json:"DBName,omitempty" xml:"DBName,omitempty"`
-	// The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC).
+	// The end date of the query. The end date cannot be earlier than the start date, and the interval between the start date and the end date cannot exceed 31 days. Format: <i>yyyy-MM-dd</i>Z (UTC time).
 	//
-	// > If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for up to 24 hours are queried.
+	// > If the end date is the same as the start date, the query starts from 08:00 on the start date by default, and slow query log statistics for a maximum of 24 hours are queried.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type DescribeSlowLogsRequest struct {
 	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: any positive integer up to the maximum value of the Integer type.
+	// The page number. Valid values: greater than 0 and less than or equal to the maximum value of the Integer type.
 	//
 	// Default value: **1**.
 	//
@@ -78,13 +78,13 @@ type DescribeSlowLogsRequest struct {
 	ResourceOwnerId      *int64  `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
 	// The sorting criterion. Valid values:
 	//
-	// 	- **TotalExecutionCounts**: total number of executions
+	// 	- **TotalExecutionCounts**: Most total executions.
 	//
-	// 	- **TotalQueryTimes**: total execution time
+	// 	- **TotalQueryTimes**: Most total execution time.
 	//
-	// 	- **TotalLogicalReads**: total number of logical reads
+	// 	- **TotalLogicalReads**: Most total logical reads.
 	//
-	// 	- **TotalPhysicalReads**: total number of physical reads
+	// 	- **TotalPhysicalReads**: Most total physical reads.
 	//
 	// > This parameter is supported only for ApsaraDB RDS for SQL Server 2008 R2 instances.
 	//
@@ -92,7 +92,7 @@ type DescribeSlowLogsRequest struct {
 	//
 	// TotalExecutionCounts
 	SortKey *string `json:"SortKey,omitempty" xml:"SortKey,omitempty"`
-	// The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC).
+	// The start date of the query. Format: <i>yyyy-MM-dd</i>Z (UTC time).
 	//
 	// This parameter is required.
 	//

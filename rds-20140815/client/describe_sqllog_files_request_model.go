@@ -28,7 +28,7 @@ type iDescribeSQLLogFilesRequest interface {
 }
 
 type DescribeSQLLogFilesRequest struct {
-	// The instance ID. You can call the DescribeDBInstances operation to obtain the instance ID.
+	// The ID of the instance. You can call the DescribeDBInstances operation to obtain the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type DescribeSQLLogFilesRequest struct {
 	FileName     *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The page number. Valid values: **1 to 100000**.
+	// The page number. Valid values: **1*	- to **100000**.
 	//
 	// Default value: **1**.
 	//
@@ -52,7 +52,7 @@ type DescribeSQLLogFilesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Valid values: **30 to 200**. Default value: **30**.
+	// The number of entries per page. Valid values: **30*	- to **200**. Default value: **30**.
 	//
 	// example:
 	//

@@ -20,7 +20,7 @@ type DescribeHostWebShellResponseBody struct {
 	//
 	// example:
 	//
-	// ****
+	// https://example.com/webshell?ticket=sample
 	LoginUrl *string `json:"LoginUrl,omitempty" xml:"LoginUrl,omitempty"`
 	// The request ID.
 	//

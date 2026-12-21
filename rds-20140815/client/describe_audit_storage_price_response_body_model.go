@@ -52,7 +52,7 @@ type iDescribeAuditStoragePriceResponseBody interface {
 }
 
 type DescribeAuditStoragePriceResponseBody struct {
-	// The billing eligibility frozen for the hour to which the sample belongs. This field is returned only when a usage sample exists, and does not represent the current activation status.
+	// The billing eligibility frozen for the hour to which the sample belongs. This field is returned only when a usage sample exists and does not indicate the current activation status.
 	//
 	// example:
 	//
@@ -64,13 +64,13 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// 1073741824
 	BillableStorageBytes *int64 `json:"BillableStorageBytes,omitempty" xml:"BillableStorageBytes,omitempty"`
-	// The currency of the list price. CNY for the China site and USD for the International site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
+	// The currency of the list price. Valid values: CNY for the China site and USD for the international site. The currency is determined by the site of the calling account and the actual quote, and is not converted based on the browser language.
 	//
 	// example:
 	//
 	// CNY
 	Currency *string `json:"Currency,omitempty" xml:"Currency,omitempty"`
-	// The ID of the queried instance.
+	// The ID of the instance queried in this request.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type DescribeAuditStoragePriceResponseBody struct {
 	EstimateHours *int32 `json:"EstimateHours,omitempty" xml:"EstimateHours,omitempty"`
 	// The source of the estimated capacity. Valid values:
 	//
-	// - ASSUMED: Uses AssumedStorageGB from the request.
+	// - ASSUMED: Uses the AssumedStorageGB value from the request.
 	//
 	// - LATEST_SAMPLE: Uses the latest billable usage sample.
 	//
@@ -94,91 +94,89 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// ASSUMED
 	EstimateSource *string `json:"EstimateSource,omitempty" xml:"EstimateSource,omitempty"`
-	// The linear estimated cost assuming constant capacity as a decimal string. It is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.
+	// The linear estimated cost assuming constant capacity, represented as a decimal string. The value is calculated as EstimatedStorageGB × UnitPrice × EstimateHours, and the currency is specified by Currency. This is not a bill or discounted price. This field is omitted if the price is unavailable or no capacity is available.
 	//
 	// example:
 	//
 	// 0.27
 	EstimatedCost *string `json:"EstimatedCost,omitempty" xml:"EstimatedCost,omitempty"`
-	// The capacity used for this estimation as a decimal string, in GB. If EstimateSource is ASSUMED, this is the requested value. If EstimateSource is LATEST_SAMPLE, this is BillableStorageBytes divided by 2^30. This field is omitted if no capacity is available.
+	// The capacity used for this estimation, represented as a decimal string, in GB. If EstimateSource is ASSUMED, this is the requested value. If EstimateSource is LATEST_SAMPLE, this is BillableStorageBytes divided by 2^30. This field is omitted if no capacity is available.
 	//
 	// example:
 	//
 	// 1.5
 	EstimatedStorageGB *string `json:"EstimatedStorageGB,omitempty" xml:"EstimatedStorageGB,omitempty"`
-	// The end time of the hour to which the usage belongs, as a UTC UNIX timestamp in seconds.
+	// The end time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.
 	//
 	// example:
 	//
 	// 1796914800
 	HourEndUtc *int64 `json:"HourEndUtc,omitempty" xml:"HourEndUtc,omitempty"`
-	// The start time of the hour to which the usage belongs, as a UTC UNIX timestamp in seconds.
+	// The start time of the hour to which the usage belongs, in UTC UNIX timestamp format, in seconds.
 	//
 	// example:
 	//
 	// 1796911200
 	HourStartUtc *int64 `json:"HourStartUtc,omitempty" xml:"HourStartUtc,omitempty"`
-	// The price availability status. Valid values:
+	// The availability status of the price. Valid values:
 	//
 	// - AVAILABLE: The list price is retrieved.
 	//
-	// - UNAVAILABLE: The price is temporarily unavailable.
-	//
-	// If the value is UNAVAILABLE, Currency, UnitPrice, PriceUnit, and EstimatedCost are omitted. A zero price is not returned, and the retrieved usage fields are retained.
+	// - UNAVAILABLE: The price is temporarily unavailable. If the value is UNAVAILABLE, Currency, UnitPrice, PriceUnit, and EstimatedCost are omitted. A zero price is not returned, and the retrieved usage fields are retained.
 	//
 	// example:
 	//
 	// AVAILABLE
 	PriceStatus *string `json:"PriceStatus,omitempty" xml:"PriceStatus,omitempty"`
-	// The unit of the list price. Valid values: CNY/(GB*hour) or USD/(GB*hour). 1 GB equals 2^30 bytes.
+	// The unit of the list price. Valid values: CNY/(GB*hour) and USD/(GB*hour). 1 GB equals 2^30 bytes.
 	//
 	// example:
 	//
 	// CNY/(GB*hour)
 	PriceUnit *string `json:"PriceUnit,omitempty" xml:"PriceUnit,omitempty"`
-	// The region where the instance resides. It is consistent with the ApsaraDB RDS regional endpoint accessed in this request.
+	// The region where the instance resides. It is consistent with the RDS region endpoint accessed in this request.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The request ID.
+	// The ID of the request. It is used to troubleshoot call issues.
 	//
 	// example:
 	//
 	// 00000000-0000-0000-0000-000000000000
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The actual completion time of the sampling, as a UTC UNIX timestamp in seconds.
+	// The actual completion time of the sampling, in UTC UNIX timestamp format, in seconds.
 	//
 	// example:
 	//
 	// 1796915894
 	SampleFinishedAtUtc *int64 `json:"SampleFinishedAtUtc,omitempty" xml:"SampleFinishedAtUtc,omitempty"`
-	// The actual start time of the sampling, as a UTC UNIX timestamp in seconds.
+	// The actual start time of the sampling, in UTC UNIX timestamp format, in seconds.
 	//
 	// example:
 	//
 	// 1796915892
 	SampleStartedAtUtc *int64 `json:"SampleStartedAtUtc,omitempty" xml:"SampleStartedAtUtc,omitempty"`
-	// The time when the billing for the hour to which the usage belongs is finalized, as a UTC UNIX timestamp in seconds.
+	// The time when the billing for the hour to which the usage belongs is sealed, in UTC UNIX timestamp format, in seconds.
 	//
 	// example:
 	//
 	// 1796915903
 	SealedAtUtc *int64 `json:"SealedAtUtc,omitempty" xml:"SealedAtUtc,omitempty"`
-	// The physical storage bytes of all DATA files in the latest sample. This field is not returned if no sample is available. This is not a cost.
+	// The physical storage bytes of all DATA files in the latest sample. This field is not returned if no sample is available. This is not a cost value.
 	//
 	// example:
 	//
 	// 1073741824
 	StorageBytes *int64 `json:"StorageBytes,omitempty" xml:"StorageBytes,omitempty"`
-	// The list price of SQL analysis storage as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
+	// The list price of SQL analysis storage, represented as a decimal string. For the unit, see PriceUnit. This is not the discounted transaction price.
 	//
 	// example:
 	//
 	// 0.00025
 	UnitPrice *string `json:"UnitPrice,omitempty" xml:"UnitPrice,omitempty"`
-	// The usage sample status. Valid values:
+	// The status of the usage sample. Valid values:
 	//
 	// - PENDING: No sample has been collected.
 	//
@@ -186,7 +184,7 @@ type DescribeAuditStoragePriceResponseBody struct {
 	//
 	// - STALE: The latest sample has expired.
 	//
-	// PENDING does not indicate zero usage.
+	// A PENDING status does not indicate zero usage.
 	//
 	// example:
 	//

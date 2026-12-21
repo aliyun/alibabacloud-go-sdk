@@ -42,7 +42,7 @@ type DescribeHostWebShellRequest struct {
 	//
 	// example:
 	//
-	// ****
+	// Example****Passw0rd!
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
 	// The instance ID.
 	//

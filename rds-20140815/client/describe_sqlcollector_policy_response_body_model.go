@@ -26,15 +26,15 @@ type DescribeSQLCollectorPolicyResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The status of the SQL Explorer (SQL Audit) feature. Valid values:
 	//
-	// 	- **Enable**: Enabled.
+	// 	- **Enable**: The feature is enabled.
 	//
-	// 	- **Disabled**: Disabled.
+	// 	- **Disabled**: The feature is disabled.
 	//
 	// example:
 	//
 	// Enable
 	SQLCollectorStatus *string `json:"SQLCollectorStatus,omitempty" xml:"SQLCollectorStatus,omitempty"`
-	// A reserved parameter.
+	// The reserved parameter.
 	//
 	// example:
 	//

@@ -67,24 +67,21 @@ type DescribeDBProxyResponseBody struct {
 	// example:
 	//
 	// 1.13.12
-	DBProxyInstanceLatestMinorVersion *string `json:"DBProxyInstanceLatestMinorVersion,omitempty" xml:"DBProxyInstanceLatestMinorVersion,omitempty"`
-	// example:
-	//
-	// ["2.25.9_20251028"]
-	DBProxyInstanceMinorVersions *DescribeDBProxyResponseBodyDBProxyInstanceMinorVersions `json:"DBProxyInstanceMinorVersions,omitempty" xml:"DBProxyInstanceMinorVersions,omitempty" type:"Struct"`
+	DBProxyInstanceLatestMinorVersion *string                                                  `json:"DBProxyInstanceLatestMinorVersion,omitempty" xml:"DBProxyInstanceLatestMinorVersion,omitempty"`
+	DBProxyInstanceMinorVersions      *DescribeDBProxyResponseBodyDBProxyInstanceMinorVersions `json:"DBProxyInstanceMinorVersions,omitempty" xml:"DBProxyInstanceMinorVersions,omitempty" type:"Struct"`
 	// The name of the proxy instance.
 	//
 	// example:
 	//
 	// gos787jog2wk0ye1****
 	DBProxyInstanceName *string `json:"DBProxyInstanceName,omitempty" xml:"DBProxyInstanceName,omitempty"`
-	// The number of proxy instances that are enabled.
+	// The number of enabled proxy instances.
 	//
 	// example:
 	//
 	// 1
 	DBProxyInstanceNum *int32 `json:"DBProxyInstanceNum,omitempty" xml:"DBProxyInstanceNum,omitempty"`
-	// This parameter is supported only by ApsaraDB RDS for PostgreSQL. The actual specifications of the proxy instance.
+	// This parameter is supported only by ApsaraDB RDS for PostgreSQL. It indicates the actual specifications of the proxy instance.
 	//
 	// Format: `CPU cores/Memory`.
 	//
@@ -110,13 +107,13 @@ type DescribeDBProxyResponseBody struct {
 	DBProxyInstanceStatus *string `json:"DBProxyInstanceStatus,omitempty" xml:"DBProxyInstanceStatus,omitempty"`
 	// The type of the proxy service. Valid values:
 	//
-	// - 1: Shared proxy.
+	// - 1: shared database proxy
 	//
-	// - 2: Dedicated proxy.
+	// - 2: dedicated database proxy
 	//
-	// - 3: General-purpose database proxy.
+	// - 3: general-purpose database proxy
 	//
-	// > ApsaraDB RDS for PostgreSQL does not support shared proxies.
+	// > ApsaraDB RDS for PostgreSQL does not support shared database proxies.
 	//
 	// example:
 	//
@@ -131,11 +128,11 @@ type DescribeDBProxyResponseBody struct {
 	DBProxyNodes    *DescribeDBProxyResponseBodyDBProxyNodes `json:"DBProxyNodes,omitempty" xml:"DBProxyNodes,omitempty" type:"Struct"`
 	// The connection keep-alive status. Valid values:
 	//
-	// - **Enabled**: Enabled.
+	// - **Enabled**: The feature is enabled.
 	//
-	// - **Disabled**: Disabled.
+	// - **Disabled**: The feature is disabled.
 	//
-	// - **Unsupported**: The instance does not support connection keep-alive.
+	// - **Unsupported**: The instance does not support the connection keep-alive feature.
 	//
 	// example:
 	//
@@ -143,16 +140,16 @@ type DescribeDBProxyResponseBody struct {
 	DBProxyPersistentConnectionStatus *string `json:"DBProxyPersistentConnectionStatus,omitempty" xml:"DBProxyPersistentConnectionStatus,omitempty"`
 	// The status of the database proxy feature. Valid values:
 	//
-	// - Shutdown: Disabled.
+	// - Shutdown: The feature is disabled.
 	//
-	// - Startup: Enabled.
+	// - Startup: The feature is enabled.
 	//
 	// example:
 	//
 	// Startup
 	DBProxyServiceStatus *string                                          `json:"DBProxyServiceStatus,omitempty" xml:"DBProxyServiceStatus,omitempty"`
 	DbProxyEndpointItems *DescribeDBProxyResponseBodyDbProxyEndpointItems `json:"DbProxyEndpointItems,omitempty" xml:"DbProxyEndpointItems,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

@@ -30,13 +30,13 @@ type iDescribeModifyPGHbaConfigLogRequest interface {
 }
 
 type DescribeModifyPGHbaConfigLogRequest struct {
-	// The reserved parameter. You do not need to configure this parameter.
+	// A reserved parameter. No configuration is required.
 	//
 	// example:
 	//
 	// 1
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The instance ID. You can call DescribeDBInstances to obtain the instance ID.
+	// Instance ID of the instance. You can call the DescribeDBInstances operation to query instance ID.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type DescribeModifyPGHbaConfigLogRequest struct {
 	EndTime      *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	OwnerAccount *string `json:"OwnerAccount,omitempty" xml:"OwnerAccount,omitempty"`
 	OwnerId      *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//

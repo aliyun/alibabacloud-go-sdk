@@ -34,7 +34,7 @@ type iDescribeDBProxyPerformanceRequest interface {
 }
 
 type DescribeDBProxyPerformanceRequest struct {
-	// The instance ID. You can call the DescribeDBInstances operation to query the ID.
+	// The instance ID. You can call the DescribeDBInstances operation to obtain the ID.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// rm-t4n3a****
 	DBInstanceId *string `json:"DBInstanceId,omitempty" xml:"DBInstanceId,omitempty"`
-	// The reserved parameter. You do not need to configure this parameter.
+	// A reserved parameter. No configuration is required.
 	//
 	// example:
 	//
@@ -58,15 +58,13 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// exclusive
 	DBProxyInstanceType *string `json:"DBProxyInstanceType,omitempty" xml:"DBProxyInstanceType,omitempty"`
-	// The aggregation dimension. Valid values:
+	// The aggregation dimension. You cannot specify both service and server at the same time. Valid values:
 	//
 	// - service: aggregates monitoring metrics by proxy endpoint.
 	//
 	// - node: aggregates monitoring metrics by proxy node.
 	//
 	// - server: aggregates monitoring metrics by database node.
-	//
-	// You cannot specify both service and server at the same time.
 	//
 	// example:
 	//
@@ -84,7 +82,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	//
 	// 2019-09-21T18:00:00Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The performance metric.
+	// The performance metrics.
 	//
 	// ApsaraDB RDS for MySQL supports only **Maxscale_CpuUsage**: CPU utilization.
 	//
@@ -113,7 +111,7 @@ type DescribeDBProxyPerformanceRequest struct {
 	// Maxscale_CpuUsage
 	MetricsName *string `json:"MetricsName,omitempty" xml:"MetricsName,omitempty"`
 	OwnerId     *int64  `json:"OwnerId,omitempty" xml:"OwnerId,omitempty"`
-	// The region ID. You can call the DescribeRegions operation to query the ID.
+	// The region ID. You can call the DescribeRegions operation to obtain the region ID.
 	//
 	// This parameter is required.
 	//

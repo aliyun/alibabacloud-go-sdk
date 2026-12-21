@@ -20,7 +20,7 @@ type iDescribeModifyPGHbaConfigLogResponseBody interface {
 }
 
 type DescribeModifyPGHbaConfigLogResponseBody struct {
-	// The instance ID.
+	// The ID of the instance.
 	//
 	// example:
 	//
@@ -33,7 +33,7 @@ type DescribeModifyPGHbaConfigLogResponseBody struct {
 	//
 	// 1
 	LogItemCount *int32 `json:"LogItemCount,omitempty" xml:"LogItemCount,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

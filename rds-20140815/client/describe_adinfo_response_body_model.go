@@ -52,7 +52,7 @@ type DescribeADInfoResponseBody struct {
 	//
 	// example:
 	//
-	// ****
+	// Directory connection failed
 	AbnormalReason *string `json:"AbnormalReason,omitempty" xml:"AbnormalReason,omitempty"`
 	// The ID of the request.
 	//
@@ -60,7 +60,7 @@ type DescribeADInfoResponseBody struct {
 	//
 	// 1AD222E9-E606-4A42-BF6D-8A4442913CEF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The username for the AD domain.
+	// The username of the AD domain.
 	//
 	// example:
 	//
