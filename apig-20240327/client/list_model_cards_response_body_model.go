@@ -100,15 +100,15 @@ func (s *ListModelCardsResponseBody) Validate() error {
 }
 
 type ListModelCardsResponseBodyData struct {
-	// The availablePaths list of the model card. Each element consists of the path and type members. The criteria for availability are not specified in the API definition.
+	// The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
 	AvailablePaths []*ListModelCardsResponseBodyDataAvailablePaths `json:"availablePaths,omitempty" xml:"availablePaths,omitempty" type:"Repeated"`
-	// The feature configuration (features) of the model card, which is a map (key-value pair) structure. The set of keys is not declared in the API definition.
+	// The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
 	//
 	// example:
 	//
 	// {"functionCall":true}
 	Features map[string]interface{} `json:"features,omitempty" xml:"features,omitempty"`
-	// The metadata container (meta) of the model card. Only the description member is declared in the API definition.
+	// The metadata container of the model card. The API definition in this document declares only the description member.
 	Meta *ListModelCardsResponseBodyDataMeta `json:"meta,omitempty" xml:"meta,omitempty" type:"Struct"`
 	// The model name.
 	//
@@ -116,19 +116,23 @@ type ListModelCardsResponseBodyData struct {
 	//
 	// qwen-plus
 	ModelName *string `json:"modelName,omitempty" xml:"modelName,omitempty"`
-	// The pricing information (pricing) of the model card, which is a map (key-value pair) structure. The set of keys and billing criteria are not declared in the API definition.
+	// Deprecated
+	//
+	// The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
 	//
 	// example:
 	//
 	// {"input":0.004,"output":0.012}
 	Pricing map[string]interface{} `json:"pricing,omitempty" xml:"pricing,omitempty"`
+	// The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.
+	PricingPerMillionTokens map[string]*DataPricingPerMillionTokensValue `json:"pricingPerMillionTokens,omitempty" xml:"pricingPerMillionTokens,omitempty"`
 	// The model provider identifier corresponding to the model card.
 	//
 	// example:
 	//
 	// provider-xxxxxxxx
 	Provider *string `json:"provider,omitempty" xml:"provider,omitempty"`
-	// The snapshots list of the model card. Array items are map structures with undeclared members. The snapshot content and generation rules are not specified in the API definition.
+	// The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
 	Snapshots []map[string]interface{} `json:"snapshots,omitempty" xml:"snapshots,omitempty" type:"Repeated"`
 	// The source identifier of the model card. The set of valid values is not declared in the API definition.
 	//
@@ -166,6 +170,10 @@ func (s *ListModelCardsResponseBodyData) GetPricing() map[string]interface{} {
 	return s.Pricing
 }
 
+func (s *ListModelCardsResponseBodyData) GetPricingPerMillionTokens() map[string]*DataPricingPerMillionTokensValue {
+	return s.PricingPerMillionTokens
+}
+
 func (s *ListModelCardsResponseBodyData) GetProvider() *string {
 	return s.Provider
 }
@@ -200,6 +208,11 @@ func (s *ListModelCardsResponseBodyData) SetModelName(v string) *ListModelCardsR
 
 func (s *ListModelCardsResponseBodyData) SetPricing(v map[string]interface{}) *ListModelCardsResponseBodyData {
 	s.Pricing = v
+	return s
+}
+
+func (s *ListModelCardsResponseBodyData) SetPricingPerMillionTokens(v map[string]*DataPricingPerMillionTokensValue) *ListModelCardsResponseBodyData {
+	s.PricingPerMillionTokens = v
 	return s
 }
 
@@ -243,7 +256,7 @@ type ListModelCardsResponseBodyDataAvailablePaths struct {
 	//
 	// /v1/chat/completions
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The type identifier of the availablePaths record. The set of valid values is not declared in the API definition.
+	// The type identifier of the available path record. The set of valid values is not declared in the API definition.
 	//
 	// example:
 	//

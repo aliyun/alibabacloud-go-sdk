@@ -1416,6 +1416,10 @@ func (client *Client) CreateConsumerWithContext(ctx context.Context, request *Cr
 //
 // Creates a consumer authorization rule.
 //
+// Description:
+//
+// *[Deprecated]*	- This operation is deprecated. To create consumer authorization rules, use CreateConsumerAuthorizationRules (POST /v1/authorization-rules) instead. Move the consumerId from the original path to the authorizationRules array element in the request body, and specify the resourceType and resourceIdentifier for each authorized resource. Even if you create only one rule, you must pass an array containing a single element. After the rules are created, read the list of authorization rule IDs from data.consumerAuthorizationRuleIds.
+//
 // @param request - CreateConsumerAuthorizationRuleRequest
 //
 // @param headers - map
@@ -5701,6 +5705,10 @@ func (client *Client) GetConsumerAccessOverviewWithContext(ctx context.Context, 
 		query["gatewayId"] = request.GatewayId
 	}
 
+	if !dara.IsNil(request.IncludeModelConcurrency) {
+		query["includeModelConcurrency"] = request.IncludeModelConcurrency
+	}
+
 	if !dara.IsNil(request.IncludeModelRpm) {
 		query["includeModelRpm"] = request.IncludeModelRpm
 	}
@@ -5737,7 +5745,11 @@ func (client *Client) GetConsumerAccessOverviewWithContext(ctx context.Context, 
 //
 // Summary:
 //
-// Retrieves consumer authorization rules.
+// Retrieves a consumer authorization rule.
+//
+// Description:
+//
+// *[Deprecated]*	- This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter, and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array on each page.
 //
 // @param headers - map
 //
@@ -6100,7 +6112,7 @@ func (client *Client) GetEnvironmentWithContext(ctx context.Context, environment
 
 // Summary:
 //
-// Retrieves the basic information of a gateway, such as the VPC, vSwitch, and gateway entry.
+// Retrieves basic information about a gateway, such as the associated VPC, vSwitch, and gateway ingress.
 //
 // @param headers - map
 //
@@ -6941,6 +6953,47 @@ func (client *Client) GetModelApiWithContext(ctx context.Context, httpApiId *str
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetModelApiResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the concurrency throttling rules for a model.
+//
+// @param request - GetModelConcurrencyLimitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetModelConcurrencyLimitResponse
+func (client *Client) GetModelConcurrencyLimitWithContext(ctx context.Context, gatewayId *string, modelId *string, request *GetModelConcurrencyLimitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetModelConcurrencyLimitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetModelConcurrencyLimit"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/gateways/" + dara.PercentEncode(dara.StringValue(gatewayId)) + "/model-concurrency/" + dara.PercentEncode(dara.StringValue(modelId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetModelConcurrencyLimitResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -8538,7 +8591,11 @@ func (client *Client) ListChatSessionsWithContext(ctx context.Context, request *
 //
 // Summary:
 //
-// Retrieves the list of consumer authorization rules.
+// Retrieves a list of consumer authorization rules.
+//
+// Description:
+//
+// This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
 //
 // @param request - ListConsumerAuthorizationRulesRequest
 //
@@ -14419,7 +14476,7 @@ func (client *Client) UpdateGatewayElasticPolicyWithContext(ctx context.Context,
 
 // Summary:
 //
-// Updates the attribute parameters of a gateway.
+// Updates the feature parameters of a gateway.
 //
 // @param request - UpdateGatewayFeatureRequest
 //
@@ -15340,6 +15397,65 @@ func (client *Client) UpdateModelApiWithContext(ctx context.Context, httpApiId *
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateModelApiResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the concurrency throttling rules for a model.
+//
+// @param request - UpdateModelConcurrencyLimitRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateModelConcurrencyLimitResponse
+func (client *Client) UpdateModelConcurrencyLimitWithContext(ctx context.Context, gatewayId *string, modelId *string, request *UpdateModelConcurrencyLimitRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateModelConcurrencyLimitResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConsumerGroups) {
+		body["consumerGroups"] = request.ConsumerGroups
+	}
+
+	if !dara.IsNil(request.Consumers) {
+		body["consumers"] = request.Consumers
+	}
+
+	if !dara.IsNil(request.ExpectedRevision) {
+		body["expectedRevision"] = request.ExpectedRevision
+	}
+
+	if !dara.IsNil(request.GlobalConcurrency) {
+		body["globalConcurrency"] = request.GlobalConcurrency
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateModelConcurrencyLimit"),
+		Version:     dara.String("2024-03-27"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/v1/gateways/" + dara.PercentEncode(dara.StringValue(gatewayId)) + "/model-concurrency/" + dara.PercentEncode(dara.StringValue(modelId))),
+		Method:      dara.String("PUT"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateModelConcurrencyLimitResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

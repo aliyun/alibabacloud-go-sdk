@@ -200,19 +200,19 @@ type ListGatewaysResponseBodyDataItems struct {
 	//
 	// 1719386834548
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This field is for query and display purposes only.
+	// Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or missing indicates that the status is unknown. This parameter is for query and display purposes only.
 	//
 	// example:
 	//
 	// false
 	ElasticEnabled *bool `json:"elasticEnabled,omitempty" xml:"elasticEnabled,omitempty"`
-	// The expiration timestamp for subscription instances. Unit: milliseconds.
+	// The expiration timestamp for subscription resources. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 172086834548
 	ExpireTimestamp *int64 `json:"expireTimestamp,omitempty" xml:"expireTimestamp,omitempty"`
-	// The gateway instance edition:
+	// The gateway instance edition. Valid values:
 	//
 	// - Regular instance: Professional
 	//
@@ -228,7 +228,7 @@ type ListGatewaysResponseBodyDataItems struct {
 	//
 	// gw-cpv54p5***
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The operation mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.
+	// The running mode of the AI MultiTenantServerless gateway. Valid values: ENTERPRISE (Enterprise Edition) and STANDARD (Standard Edition). This parameter is returned only for AI MultiTenantServerless gateways.
 	//
 	// example:
 	//
@@ -248,17 +248,25 @@ type ListGatewaysResponseBodyDataItems struct {
 	Legacy *bool `json:"legacy,omitempty" xml:"legacy,omitempty"`
 	// The list of access addresses for the gateway.
 	LoadBalancers []*ListGatewaysResponseBodyDataItemsLoadBalancers `json:"loadBalancers,omitempty" xml:"loadBalancers,omitempty" type:"Repeated"`
+	// The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects subsequently created cards. This parameter is not returned when the currency cannot be determined.
+	//
+	// example:
+	//
+	// CNY
+	ModelCardDefaultCurrency *string `json:"modelCardDefaultCurrency,omitempty" xml:"modelCardDefaultCurrency,omitempty"`
+	// Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the reference currency of the instance, and the currency can be modified.
+	ModelCardDualCurrencyPricingEnabled *bool `json:"modelCardDualCurrencyPricingEnabled,omitempty" xml:"modelCardDualCurrencyPricingEnabled,omitempty"`
 	// The gateway name.
 	//
 	// example:
 	//
 	// itemcenter-gateway
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
+	// The network access configuration of the gateway, including the access type and the security group used by the private endpoint. This parameter is returned only when a private access type is configured for the gateway.
 	NetworkAccessConfig *ListGatewaysResponseBodyDataItemsNetworkAccessConfig `json:"networkAccessConfig,omitempty" xml:"networkAccessConfig,omitempty" type:"Struct"`
-	// Indicates whether the current region and instance allow submitting new network access changes. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original identity.
+	// Indicates whether the current region and instance allow submitting new network access changes. If this parameter is null or set to false, new operations are not allowed. Accepted operations can still be queried and restored based on the original identity.
 	NetworkAccessMutationEnabled *bool `json:"networkAccessMutationEnabled,omitempty" xml:"networkAccessMutationEnabled,omitempty"`
-	// The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+	// The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.
 	NetworkAccessOperation *GatewayNetworkAccessOperation `json:"networkAccessOperation,omitempty" xml:"networkAccessOperation,omitempty"`
 	// The private connection information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
 	PrivateLink *ListGatewaysResponseBodyDataItemsPrivateLink `json:"privateLink,omitempty" xml:"privateLink,omitempty" type:"Struct"`
@@ -274,7 +282,7 @@ type ListGatewaysResponseBodyDataItems struct {
 	//
 	// rg-xxxx
 	ResourceGroupId *string `json:"resourceGroupId,omitempty" xml:"resourceGroupId,omitempty"`
-	// The security group information of the gateway.
+	// The security group information for the gateway.
 	SecurityGroup *ListGatewaysResponseBodyDataItemsSecurityGroup `json:"securityGroup,omitempty" xml:"securityGroup,omitempty" type:"Struct"`
 	// The gateway specifications. Valid values:
 	//
@@ -332,9 +340,9 @@ type ListGatewaysResponseBodyDataItems struct {
 	//
 	// 2.0.2
 	Version *string `json:"version,omitempty" xml:"version,omitempty"`
-	// The VPC information of the gateway.
+	// The VPC information for the gateway.
 	Vpc *ListGatewaysResponseBodyDataItemsVpc `json:"vpc,omitempty" xml:"vpc,omitempty" type:"Struct"`
-	// The zone information of the gateway.
+	// The zone information for the gateway.
 	Zones []*ListGatewaysResponseBodyDataItemsZones `json:"zones,omitempty" xml:"zones,omitempty" type:"Repeated"`
 }
 
@@ -388,6 +396,14 @@ func (s *ListGatewaysResponseBodyDataItems) GetLegacy() *bool {
 
 func (s *ListGatewaysResponseBodyDataItems) GetLoadBalancers() []*ListGatewaysResponseBodyDataItemsLoadBalancers {
 	return s.LoadBalancers
+}
+
+func (s *ListGatewaysResponseBodyDataItems) GetModelCardDefaultCurrency() *string {
+	return s.ModelCardDefaultCurrency
+}
+
+func (s *ListGatewaysResponseBodyDataItems) GetModelCardDualCurrencyPricingEnabled() *bool {
+	return s.ModelCardDualCurrencyPricingEnabled
 }
 
 func (s *ListGatewaysResponseBodyDataItems) GetName() *string {
@@ -514,6 +530,16 @@ func (s *ListGatewaysResponseBodyDataItems) SetLegacy(v bool) *ListGatewaysRespo
 
 func (s *ListGatewaysResponseBodyDataItems) SetLoadBalancers(v []*ListGatewaysResponseBodyDataItemsLoadBalancers) *ListGatewaysResponseBodyDataItems {
 	s.LoadBalancers = v
+	return s
+}
+
+func (s *ListGatewaysResponseBodyDataItems) SetModelCardDefaultCurrency(v string) *ListGatewaysResponseBodyDataItems {
+	s.ModelCardDefaultCurrency = &v
+	return s
+}
+
+func (s *ListGatewaysResponseBodyDataItems) SetModelCardDualCurrencyPricingEnabled(v bool) *ListGatewaysResponseBodyDataItems {
+	s.ModelCardDualCurrencyPricingEnabled = &v
 	return s
 }
 
@@ -694,7 +720,7 @@ type ListGatewaysResponseBodyDataItemsLoadBalancers struct {
 	//
 	// ipv4
 	AddressIpVersion *string `json:"addressIpVersion,omitempty" xml:"addressIpVersion,omitempty"`
-	// The address type of the load balancing. Valid values:
+	// The load balancing address type. Valid values:
 	//
 	// - Internet: Internet.
 	//
@@ -704,7 +730,7 @@ type ListGatewaysResponseBodyDataItemsLoadBalancers struct {
 	//
 	// Internet
 	AddressType *string `json:"addressType,omitempty" xml:"addressType,omitempty"`
-	// Indicates whether the address is the default access address for the gateway.
+	// Indicates whether this is the default entry address of the gateway.
 	//
 	// example:
 	//
@@ -720,7 +746,7 @@ type ListGatewaysResponseBodyDataItemsLoadBalancers struct {
 	//
 	// nlb-xqwioje1c91r***
 	LoadBalancerId *string `json:"loadBalancerId,omitempty" xml:"loadBalancerId,omitempty"`
-	// The load balancing pattern of the gateway. Valid values:
+	// The load balancing provision pattern of the gateway. Valid values:
 	//
 	// - Managed: Managed by Cloud-native API Gateway.
 	//
@@ -728,7 +754,7 @@ type ListGatewaysResponseBodyDataItemsLoadBalancers struct {
 	//
 	// Managed
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The list of listened ports.
+	// The list of listening ports.
 	Ports []*ListGatewaysResponseBodyDataItemsLoadBalancersPorts `json:"ports,omitempty" xml:"ports,omitempty" type:"Repeated"`
 	// The status of the load balancing. Valid values:
 	//
@@ -742,7 +768,7 @@ type ListGatewaysResponseBodyDataItemsLoadBalancers struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The load balancing type of the gateway. Valid values:
 	//
-	// - NLB: Network load balancing.
+	// - NLB: Network load balancing (NLB).
 	//
 	// - CLB: Classic load balancing.
 	//
@@ -881,9 +907,9 @@ type ListGatewaysResponseBodyDataItemsLoadBalancersPorts struct {
 	Port *int32 `json:"port,omitempty" xml:"port,omitempty"`
 	// The protocol. Valid values:
 	//
-	// - TCP.
+	// - TCP
 	//
-	// - UDP.
+	// - UDP
 	//
 	// example:
 	//
@@ -928,7 +954,7 @@ type ListGatewaysResponseBodyDataItemsNetworkAccessConfig struct {
 	//
 	// sg-bp1example123456789
 	EndpointSecurityGroupId *string `json:"endpointSecurityGroupId,omitempty" xml:"endpointSecurityGroupId,omitempty"`
-	// The access endpoint type of the gateway.
+	// The access type of the gateway.
 	//
 	// example:
 	//
@@ -997,37 +1023,37 @@ type ListGatewaysResponseBodyDataItemsPrivateLink struct {
 	//
 	// Active
 	EndpointStatus *string `json:"endpointStatus,omitempty" xml:"endpointStatus,omitempty"`
-	// The error code of the most recent fault that occurred during the create or delete procedure for the private network access. This field is not returned if no error message is available.
+	// The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.
 	//
 	// example:
 	//
 	// Forbidden.RAM
 	LastErrorCode *string `json:"lastErrorCode,omitempty" xml:"lastErrorCode,omitempty"`
-	// The description of the most recent fault that occurred during the create or delete procedure for the private network access. You can use this description together with the error code to troubleshoot the issue. This field is not returned if no error message is available.
+	// The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description together with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
 	//
 	// example:
 	//
 	// private ingress CheckProductOpen failed (Forbidden.RAM)
 	LastErrorMessage *string `json:"lastErrorMessage,omitempty" xml:"lastErrorMessage,omitempty"`
-	// The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This field is not returned if the status has not been obtained.
+	// The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format, such as 2026-11-02T10:00:00Z. This parameter is not returned if the status has not been obtained.
 	//
 	// example:
 	//
 	// 2026-11-02T10:00:00Z
 	ObservedAt *string `json:"observedAt,omitempty" xml:"observedAt,omitempty"`
-	// Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. Actual charges are subject to the bill.
+	// Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
 	//
 	// example:
 	//
 	// true
 	ResourceMayBeCharged *bool `json:"resourceMayBeCharged,omitempty" xml:"resourceMayBeCharged,omitempty"`
-	// The current processing stage of the private endpoint. A value of Ready indicates that the private endpoint is ready.
+	// The current processing stage of the private access. A value of Ready indicates that the private access is ready.
 	//
 	// example:
 	//
 	// Ready
 	Stage *string `json:"stage,omitempty" xml:"stage,omitempty"`
-	// The zone names.
+	// The zones.
 	Zones []*ListGatewaysResponseBodyDataItemsPrivateLinkZones `json:"zones,omitempty" xml:"zones,omitempty" type:"Repeated"`
 }
 

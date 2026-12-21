@@ -24,13 +24,13 @@ type iCreateConsumerAuthorizationRuleRequest interface {
 type CreateConsumerAuthorizationRuleRequest struct {
 	// The list of resource authorization information.
 	AuthorizationResourceInfos []*AuthorizationResourceInfo `json:"authorizationResourceInfos,omitempty" xml:"authorizationResourceInfos,omitempty" type:"Repeated"`
-	// The expiration mode. Valid values: LongTerm, ShortTerm.
+	// The expiration mode. Valid values: LongTerm and ShortTerm.
 	//
 	// example:
 	//
 	// LongTerm
 	ExpireMode *string `json:"expireMode,omitempty" xml:"expireMode,omitempty"`
-	// The expiration timestamp.
+	// The expiration time.
 	//
 	// example:
 	//

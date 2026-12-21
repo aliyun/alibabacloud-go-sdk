@@ -96,7 +96,7 @@ func (s *CreateConsumerAuthorizationRuleResponseBody) Validate() error {
 }
 
 type CreateConsumerAuthorizationRuleResponseBodyData struct {
-	// Filters the API list based on a specific consumer authorization rule ID. The API list in the response contains only authorized APIs.
+	// The consumer authorization rule ID. This ID is used to filter the API list. The API list in the response contains only authorized APIs.
 	//
 	// example:
 	//

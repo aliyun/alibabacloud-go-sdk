@@ -124,6 +124,12 @@ type GetConsumerAccessOverviewResponseBodyData struct {
 	//
 	// [{"gateway":{"gatewayId":"gw-example01","name":"team-ai-gateway"},"resources":["team-chat"],"authorizationCounts":{"modelApis":1,"mcpServers":0,"agentApis":0}}]
 	Impacts []*GetConsumerAccessOverviewResponseBodyDataImpacts `json:"impacts,omitempty" xml:"impacts,omitempty" type:"Repeated"`
+	// The list of models in the target dedicated instance that have a configured global limit, consumer limit, or pending concurrency rules. Returned when includeModelConcurrency=true is requested. An empty array is returned if no matching models are found.
+	//
+	// example:
+	//
+	// [{"modelId":"msc-example01","consumerConcurrency":300,"globalConcurrency":1800}]
+	ModelConcurrencyLimits []*GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits `json:"modelConcurrencyLimits,omitempty" xml:"modelConcurrencyLimits,omitempty" type:"Repeated"`
 	// The list of models in the target dedicated instance that have a global limit or a current consumer limit configured. This list is returned when includeModelRpm is set to true in the request, and is an empty array if no matching models are found.
 	//
 	// example:
@@ -174,6 +180,10 @@ func (s *GetConsumerAccessOverviewResponseBodyData) GetImpacts() []*GetConsumerA
 	return s.Impacts
 }
 
+func (s *GetConsumerAccessOverviewResponseBodyData) GetModelConcurrencyLimits() []*GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits {
+	return s.ModelConcurrencyLimits
+}
+
 func (s *GetConsumerAccessOverviewResponseBodyData) GetModelRpmLimits() []*GetConsumerAccessOverviewResponseBodyDataModelRpmLimits {
 	return s.ModelRpmLimits
 }
@@ -210,6 +220,11 @@ func (s *GetConsumerAccessOverviewResponseBodyData) SetImpacts(v []*GetConsumerA
 	return s
 }
 
+func (s *GetConsumerAccessOverviewResponseBodyData) SetModelConcurrencyLimits(v []*GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) *GetConsumerAccessOverviewResponseBodyData {
+	s.ModelConcurrencyLimits = v
+	return s
+}
+
 func (s *GetConsumerAccessOverviewResponseBodyData) SetModelRpmLimits(v []*GetConsumerAccessOverviewResponseBodyDataModelRpmLimits) *GetConsumerAccessOverviewResponseBodyData {
 	s.ModelRpmLimits = v
 	return s
@@ -238,6 +253,15 @@ func (s *GetConsumerAccessOverviewResponseBodyData) Validate() error {
 	}
 	if s.Impacts != nil {
 		for _, item := range s.Impacts {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	if s.ModelConcurrencyLimits != nil {
+		for _, item := range s.ModelConcurrencyLimits {
 			if item != nil {
 				if err := item.Validate(); err != nil {
 					return err
@@ -501,6 +525,180 @@ func (s *GetConsumerAccessOverviewResponseBodyDataImpactsGateway) SetName(v stri
 }
 
 func (s *GetConsumerAccessOverviewResponseBodyDataImpactsGateway) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits struct {
+	// The maximum number of concurrent requests for the current consumer to use this model. Returned only when a rule is configured for this consumer.
+	//
+	// example:
+	//
+	// 300
+	ConsumerConcurrency *int64 `json:"consumerConcurrency,omitempty" xml:"consumerConcurrency,omitempty"`
+	// The groups to which the current consumer belongs and that have configured limits on this model.
+	//
+	// example:
+	//
+	// [{"consumerGroupId":"csg-example01","name":"team-apps","concurrency":300}]
+	ConsumerGroups []*GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups `json:"consumerGroups,omitempty" xml:"consumerGroups,omitempty" type:"Repeated"`
+	// The lowest concurrency limit among the individual and effective group rules. The global model limit takes effect independently.
+	//
+	// example:
+	//
+	// 300
+	EffectiveConcurrency *int64 `json:"effectiveConcurrency,omitempty" xml:"effectiveConcurrency,omitempty"`
+	// The maximum number of concurrent requests shared by all consumers for this model within the instance. Returned only when a global limit is configured for the model.
+	//
+	// example:
+	//
+	// 1800
+	GlobalConcurrency *int64 `json:"globalConcurrency,omitempty" xml:"globalConcurrency,omitempty"`
+	// The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+	//
+	// example:
+	//
+	// msc-example01
+	ModelId *string `json:"modelId,omitempty" xml:"modelId,omitempty"`
+	// Specifies whether the concurrency rules for this model are pending deployment. When true, only the model ID and this flag are returned, including cases where rules are cleared but not yet deployed. Omitted when deployment is confirmed.
+	//
+	// example:
+	//
+	// true
+	Pending *bool `json:"pending,omitempty" xml:"pending,omitempty"`
+}
+
+func (s GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) GoString() string {
+	return s.String()
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) GetConsumerConcurrency() *int64 {
+	return s.ConsumerConcurrency
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) GetConsumerGroups() []*GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups {
+	return s.ConsumerGroups
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) GetEffectiveConcurrency() *int64 {
+	return s.EffectiveConcurrency
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) GetGlobalConcurrency() *int64 {
+	return s.GlobalConcurrency
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) GetModelId() *string {
+	return s.ModelId
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) GetPending() *bool {
+	return s.Pending
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) SetConsumerConcurrency(v int64) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits {
+	s.ConsumerConcurrency = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) SetConsumerGroups(v []*GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits {
+	s.ConsumerGroups = v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) SetEffectiveConcurrency(v int64) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits {
+	s.EffectiveConcurrency = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) SetGlobalConcurrency(v int64) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits {
+	s.GlobalConcurrency = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) SetModelId(v string) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits {
+	s.ModelId = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) SetPending(v bool) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits {
+	s.Pending = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimits) Validate() error {
+	if s.ConsumerGroups != nil {
+		for _, item := range s.ConsumerGroups {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups struct {
+	// The maximum number of concurrent requests on this model for each member of the group.
+	//
+	// example:
+	//
+	// 300
+	Concurrency *int64 `json:"concurrency,omitempty" xml:"concurrency,omitempty"`
+	// The stable consumer group ID corresponding to the inherited rule.
+	//
+	// example:
+	//
+	// csg-example01
+	ConsumerGroupId *string `json:"consumerGroupId,omitempty" xml:"consumerGroupId,omitempty"`
+	// The current name of the consumer group.
+	//
+	// example:
+	//
+	// team-apps
+	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+}
+
+func (s GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) GoString() string {
+	return s.String()
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) GetConcurrency() *int64 {
+	return s.Concurrency
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) GetConsumerGroupId() *string {
+	return s.ConsumerGroupId
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) GetName() *string {
+	return s.Name
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) SetConcurrency(v int64) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups {
+	s.Concurrency = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) SetConsumerGroupId(v string) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups {
+	s.ConsumerGroupId = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) SetName(v string) *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups {
+	s.Name = &v
+	return s
+}
+
+func (s *GetConsumerAccessOverviewResponseBodyDataModelConcurrencyLimitsConsumerGroups) Validate() error {
 	return dara.Validate(s)
 }
 

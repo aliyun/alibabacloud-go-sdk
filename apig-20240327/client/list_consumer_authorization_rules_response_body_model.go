@@ -110,7 +110,7 @@ type ListConsumerAuthorizationRulesResponseBodyData struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The total number of items.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -204,7 +204,7 @@ type ListConsumerAuthorizationRulesResponseBodyDataItems struct {
 	DeployStatus *string `json:"deployStatus,omitempty" xml:"deployStatus,omitempty"`
 	// The environment context.
 	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty" xml:"environmentInfo,omitempty"`
-	// The expiration mode. Valid values: LongTerm, ShortTerm.
+	// The expiration mode. Valid values: LongTerm and ShortTerm.
 	//
 	// example:
 	//

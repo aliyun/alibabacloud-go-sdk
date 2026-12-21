@@ -120,7 +120,7 @@ type GetGatewayResponseBodyData struct {
 	//
 	// 1719386834548
 	CreateTimestamp *int64 `json:"createTimestamp,omitempty" xml:"createTimestamp,omitempty"`
-	// Specifies whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or an empty value indicates that the status is unknown. This field is for query and display purposes only.
+	// Indicates whether elastic scaling is enabled. A value of true indicates that elastic scaling is enabled. A value of false indicates that elastic scaling is disabled. A value of null or a missing value indicates that the status is unknown. This parameter is for query and display purposes only.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type GetGatewayResponseBodyData struct {
 	//
 	// gw-cq2vundlhtg***
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is allowed only for AI + MultiTenantServerless.
+	// The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is supported only for AI + MultiTenantServerless.
 	//
 	// example:
 	//
@@ -172,23 +172,31 @@ type GetGatewayResponseBodyData struct {
 	//
 	// BGP
 	Isp *string `json:"isp,omitempty" xml:"isp,omitempty"`
-	// The list of gateway ingress addresses.
+	// The list of ingress addresses for the gateway.
 	LoadBalancers []*GetGatewayResponseBodyDataLoadBalancers `json:"loadBalancers,omitempty" xml:"loadBalancers,omitempty" type:"Repeated"`
 	// The O&M window.
 	MaintenancePeriod *GetGatewayResponseBodyDataMaintenancePeriod `json:"maintenancePeriod,omitempty" xml:"maintenancePeriod,omitempty" type:"Struct"`
+	// The default reference currency for new model cards. Valid values: CNY and USD. This parameter only affects cards created after the setting is applied. This parameter is not returned when the currency cannot be determined.
+	//
+	// example:
+	//
+	// CNY
+	ModelCardDefaultCurrency *string `json:"modelCardDefaultCurrency,omitempty" xml:"modelCardDefaultCurrency,omitempty"`
+	// Indicates whether dual-currency model card pricing is enabled in the current region. When this parameter is set to true, the unit price for new cards is displayed in the reference currency of the instance, and the currency can be modified.
+	ModelCardDualCurrencyPricingEnabled *bool `json:"modelCardDualCurrencyPricingEnabled,omitempty" xml:"modelCardDualCurrencyPricingEnabled,omitempty"`
 	// The name of the gateway.
 	//
 	// example:
 	//
 	// itemcenter-gateway
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This field is returned only when a private endpoint is configured for the gateway.
+	// The network access configuration of the gateway, including the access endpoint type and the security group used by the private endpoint. This parameter is returned only when a private endpoint is configured for the gateway.
 	NetworkAccessConfig *GetGatewayResponseBodyDataNetworkAccessConfig `json:"networkAccessConfig,omitempty" xml:"networkAccessConfig,omitempty" type:"Struct"`
-	// Specifies whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored by using the original identity.
+	// Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original state.
 	NetworkAccessMutationEnabled *bool `json:"networkAccessMutationEnabled,omitempty" xml:"networkAccessMutationEnabled,omitempty"`
-	// The summary of the current or most recent network access change. This field is not returned if no changes have been executed.
+	// The summary of the current or most recent network access change. This parameter is not returned if no changes have been performed.
 	NetworkAccessOperation *GatewayNetworkAccessOperation `json:"networkAccessOperation,omitempty" xml:"networkAccessOperation,omitempty"`
-	// The PrivateLink information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
+	// The private connection information of the gateway, including the endpoint ID, access domain name, connection status, and zone information.
 	PrivateLink *GetGatewayResponseBodyDataPrivateLink `json:"privateLink,omitempty" xml:"privateLink,omitempty" type:"Struct"`
 	// The number of nodes in the gateway instance.
 	//
@@ -206,7 +214,7 @@ type GetGatewayResponseBodyData struct {
 	SecurityGroup *GetGatewayResponseBodyDataSecurityGroup `json:"securityGroup,omitempty" xml:"securityGroup,omitempty" type:"Struct"`
 	// The gateway specifications. Valid values:
 	//
-	// - apigw.small.x1: Small.
+	// - apigw.small.x1: Small specifications.
 	//
 	// example:
 	//
@@ -330,6 +338,14 @@ func (s *GetGatewayResponseBodyData) GetLoadBalancers() []*GetGatewayResponseBod
 
 func (s *GetGatewayResponseBodyData) GetMaintenancePeriod() *GetGatewayResponseBodyDataMaintenancePeriod {
 	return s.MaintenancePeriod
+}
+
+func (s *GetGatewayResponseBodyData) GetModelCardDefaultCurrency() *string {
+	return s.ModelCardDefaultCurrency
+}
+
+func (s *GetGatewayResponseBodyData) GetModelCardDualCurrencyPricingEnabled() *bool {
+	return s.ModelCardDualCurrencyPricingEnabled
 }
 
 func (s *GetGatewayResponseBodyData) GetName() *string {
@@ -470,6 +486,16 @@ func (s *GetGatewayResponseBodyData) SetLoadBalancers(v []*GetGatewayResponseBod
 
 func (s *GetGatewayResponseBodyData) SetMaintenancePeriod(v *GetGatewayResponseBodyDataMaintenancePeriod) *GetGatewayResponseBodyData {
 	s.MaintenancePeriod = v
+	return s
+}
+
+func (s *GetGatewayResponseBodyData) SetModelCardDefaultCurrency(v string) *GetGatewayResponseBodyData {
+	s.ModelCardDefaultCurrency = &v
+	return s
+}
+
+func (s *GetGatewayResponseBodyData) SetModelCardDualCurrencyPricingEnabled(v bool) *GetGatewayResponseBodyData {
+	s.ModelCardDualCurrencyPricingEnabled = &v
 	return s
 }
 
@@ -731,7 +757,7 @@ type GetGatewayResponseBodyDataLoadBalancers struct {
 	AddressIpVersion *string `json:"addressIpVersion,omitempty" xml:"addressIpVersion,omitempty"`
 	// The load balancing address type. Valid values:
 	//
-	// - Internet: Internet.
+	// - Internet: Public network.
 	//
 	// - Intranet: Private network.
 	//
@@ -755,9 +781,9 @@ type GetGatewayResponseBodyDataLoadBalancers struct {
 	//
 	// nlb-xoh3pghru7c***
 	LoadBalancerId *string `json:"loadBalancerId,omitempty" xml:"loadBalancerId,omitempty"`
-	// The load balancing provision mode of the gateway. Valid values:
+	// The load balancing provisioning pattern for the gateway. Valid values:
 	//
-	// - Managed: Managed by Cloud-native API Gateway.
+	// - Managed: Managed by the cloud-native API gateway.
 	//
 	// example:
 	//
@@ -777,9 +803,9 @@ type GetGatewayResponseBodyDataLoadBalancers struct {
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
 	// The load balancing type. Valid values:
 	//
-	// - NLB: Network Load Balancing.
+	// - NLB: Network Load Balancer (NLB).
 	//
-	// - CLB: Classic load balancing.
+	// - CLB: Classic Load Balancer (CLB).
 	//
 	// example:
 	//
@@ -1010,9 +1036,9 @@ type GetGatewayResponseBodyDataNetworkAccessConfig struct {
 	EndpointSecurityGroupId *string `json:"endpointSecurityGroupId,omitempty" xml:"endpointSecurityGroupId,omitempty"`
 	// The access endpoint type of the gateway. Valid values:
 	//
-	// - Intranet: Private endpoint only.
+	// - Intranet: private endpoint only.
 	//
-	// - InternetAndIntranet: Public and private endpoints.
+	// - InternetAndIntranet: public and private endpoints.
 	//
 	// example:
 	//
@@ -1081,25 +1107,25 @@ type GetGatewayResponseBodyDataPrivateLink struct {
 	//
 	// Active
 	EndpointStatus *string `json:"endpointStatus,omitempty" xml:"endpointStatus,omitempty"`
-	// The error code of the most recent error that occurred during the process to create or delete the private access. This field is not returned if no error message is available.
+	// The error code of the most recent fault that occurred during the creation or delete procedure of the private network access. This parameter is not returned if no error message is available.
 	//
 	// example:
 	//
 	// Forbidden.RAM
 	LastErrorCode *string `json:"lastErrorCode,omitempty" xml:"lastErrorCode,omitempty"`
-	// The description of the most recent error that occurred during the process to create or delete the private access. You can use this description together with the error code to locate the issue. This field is not returned if no error message is available.
+	// The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
 	//
 	// example:
 	//
 	// private ingress CheckProductOpen failed (Forbidden.RAM)
 	LastErrorMessage *string `json:"lastErrorMessage,omitempty" xml:"lastErrorMessage,omitempty"`
-	// The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This field is not returned if the status has not been obtained.
+	// The time when the system last obtained the status of the private endpoint. The time is in RFC 3339 format. This parameter is not returned if the status has not been obtained.
 	//
 	// example:
 	//
 	// 2026-11-02T10:00:00Z
 	ObservedAt *string `json:"observedAt,omitempty" xml:"observedAt,omitempty"`
-	// Specifies whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no such charge prompt. The actual charges are subject to the bill.
+	// Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. Actual charges are subject to the bill.
 	//
 	// example:
 	//
