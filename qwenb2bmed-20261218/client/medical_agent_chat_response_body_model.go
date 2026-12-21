@@ -22,15 +22,15 @@ type iMedicalAgentChatResponseBody interface {
 }
 
 type MedicalAgentChatResponseBody struct {
-	// 可选的聚合音频帧列表。若返回音频，正常帧可含 type=audio、Base64 字符串 data 和布尔值 last，正常末帧的 data 可为空字符串。失败帧可含 type=error、code、requestId、last 和可选 message。各帧字段依类型而定。
+	// The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.
 	AudioFrames []*MedicalAgentChatResponseBodyAudioFrames `json:"audioFrames,omitempty" xml:"audioFrames,omitempty" type:"Repeated"`
-	// 关联原请求及会话的标识。
+	// The information used to associate response frames with the original business request and session.
 	Communication *MedicalAgentChatResponseBodyCommunication `json:"communication,omitempty" xml:"communication,omitempty" type:"Struct"`
-	// 本次应答的业务数据，正文位于 messages。
+	// The business data returned in this response, including messages and optional extension information.
 	Data *MedicalAgentChatResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
-	// 业务调用失败时返回。先检查 HTTP 状态和 error 对象。SSE 已开始时，HTTP 状态可保持 200，收到 event:error 即按失败处理。
+	// The error details returned when a business call fails.
 	Error *MedicalAgentChatResponseBodyError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// 可选业务请求关联号；POP 请求号见 x-acs-request-id
+	// The optional business request correlation ID. For the POP request ID, see x-acs-request-id.
 	//
 	// example:
 	//
@@ -120,33 +120,33 @@ func (s *MedicalAgentChatResponseBody) Validate() error {
 }
 
 type MedicalAgentChatResponseBodyAudioFrames struct {
-	// 音频失败帧（type 为 error）的错误码，与该帧 error.code 一致。正常音频帧不返回此字段。
+	// The error code.
 	//
 	// example:
 	//
 	// SERVER_ERROR
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 音频帧的 Base64 数据。末帧的值可以为空字符串。
+	// The encoded audio data.
 	//
 	// example:
 	//
 	// AAEC
 	Data *string `json:"data,omitempty" xml:"data,omitempty"`
-	// true 表示本路音频的最后一帧。
+	// Indicates whether it is the last audio frame.
 	Last *bool `json:"last,omitempty" xml:"last,omitempty"`
-	// 音频处理失败时按实际错误返回。
+	// The error description.
 	//
 	// example:
 	//
-	// 音频生成失败
+	// Audio generation failed
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 业务请求关联号
+	// The business request correlation ID.
 	//
 	// example:
 	//
 	// med-agent-text-001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// audio 表示音频，error 表示处理失败。
+	// The audio or error frame type.
 	//
 	// example:
 	//
@@ -221,19 +221,19 @@ func (s *MedicalAgentChatResponseBodyAudioFrames) Validate() error {
 }
 
 type MedicalAgentChatResponseBodyCommunication struct {
-	// 存在时与业务请求 ID 相同
+	// The business request ID when present.
 	//
 	// example:
 	//
 	// med-agent-text-001
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// 业务响应帧标识。一次完整 JSON 聚合时可为 0。SSE 按事件到达顺序处理，responseId 无需连续。
+	// The business response frame identifier.
 	//
 	// example:
 	//
 	// 1
 	ResponseId *int64 `json:"responseId,omitempty" xml:"responseId,omitempty"`
-	// 会话 ID
+	// The session ID.
 	//
 	// example:
 	//
@@ -281,15 +281,15 @@ func (s *MedicalAgentChatResponseBodyCommunication) Validate() error {
 }
 
 type MedicalAgentChatResponseBodyData struct {
-	// 可选业务调试信息，可为任意 JSON 值（含 null）。是否返回、返回时机和内容按实际执行结果，不保证每轮或结束事件必有；不用于判断业务完成。
+	// The optional business debug information.
 	//
 	// example:
 	//
 	// null
 	Debug interface{} `json:"debug,omitempty" xml:"debug,omitempty"`
-	// 响应的可选补充信息。使用图片等资源时可读取 inputResources 中返回的对应资源信息。
+	// The business extension information, which may include inputResources.
 	ExtraInfo *MedicalAgentChatResponseBodyDataExtraInfo `json:"extraInfo,omitempty" xml:"extraInfo,omitempty" type:"Struct"`
-	// 当前响应中的消息列表。读取消息的 mimeType、status 和 content。完整正文可通过 mimeType=multi_load/iframe 且 status=complete 的消息取得。
+	// The list of messages returned in this business response or the current streaming response frame.
 	Messages []*MedicalAgentChatResponseBodyDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
 }
 
@@ -347,7 +347,7 @@ func (s *MedicalAgentChatResponseBodyData) Validate() error {
 }
 
 type MedicalAgentChatResponseBodyDataExtraInfo struct {
-	// 可选的资源信息数组，通过 contentIndex 与请求中的内容块对应。未返回资源信息时可省略。
+	// The transfer results of the input resources for this round.
 	InputResources []*MedicalAgentChatResponseBodyDataExtraInfoInputResources `json:"inputResources,omitempty" xml:"inputResources,omitempty" type:"Repeated"`
 }
 
@@ -382,31 +382,31 @@ func (s *MedicalAgentChatResponseBodyDataExtraInfo) Validate() error {
 }
 
 type MedicalAgentChatResponseBodyDataExtraInfoInputResources struct {
-	// 原请求本轮 content 数组的索引，从 0 开始。文本块也占用索引。
+	// The original content block index.
 	//
 	// example:
 	//
 	// 1
 	ContentIndex *int32 `json:"contentIndex,omitempty" xml:"contentIndex,omitempty"`
-	// 上游提供时返回资源文件名。
+	// The resource file name.
 	//
 	// example:
 	//
 	// report.png
 	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
-	// 返回的输入资源标识，存在时可用于在业务记录中引用该资源。
+	// The resource ID after transfer.
 	//
 	// example:
 	//
 	// ws_123
 	ResourceId *string `json:"resourceId,omitempty" xml:"resourceId,omitempty"`
-	// 资源类型，例如图片引用。
+	// The input resource type.
 	//
 	// example:
 	//
 	// image
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// 返回的资源访问地址。客户端按实际返回值使用。
+	// The resource URL after transfer.
 	//
 	// example:
 	//
@@ -472,21 +472,21 @@ func (s *MedicalAgentChatResponseBodyDataExtraInfoInputResources) Validate() err
 }
 
 type MedicalAgentChatResponseBodyDataMessages struct {
-	// 消息正文，具体结构随 mimeType 变化。流式快照可能包含到当前为止的完整正文，收到新快照时更新原内容，避免重复拼接。
+	// The text or content of the corresponding message type.
 	//
 	// example:
 	//
-	// 血红蛋白用于携带氧气。解读报告时可结合报告上的参考范围。
+	// Hemoglobin is used to carry oxygen. When interpreting the report, refer to the reference ranges on the report
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// 可选的医疗进度或正文卡片信息，按所在消息的 mimeType 与实际返回类型解析。只需要正文时可忽略展示字段。
+	// The extension metadata associated with this message.
 	MetaData *MedicalAgentChatResponseBodyDataMessagesMetaData `json:"metaData,omitempty" xml:"metaData,omitempty" type:"Struct"`
-	// 该消息的内容类型，用于选择解析和展示方式。multi_load/iframe 表示正文；遇到应用不支持的类型，可跳过该消息。
+	// The message type.
 	//
 	// example:
 	//
 	// multi_load/iframe
 	MimeType *string `json:"mimeType,omitempty" xml:"mimeType,omitempty"`
-	// 当前消息的处理状态。complete 表示这条消息已完成；流式请求是否结束以 SSE 结束事件为准。
+	// The business message status.
 	//
 	// example:
 	//
@@ -548,27 +548,27 @@ func (s *MedicalAgentChatResponseBodyDataMessages) Validate() error {
 }
 
 type MedicalAgentChatResponseBodyDataMessagesMetaData struct {
-	// 状态栏进度消息可返回的标题。
+	// The status bar title.
 	//
 	// example:
 	//
-	// 问题分析中
+	// Analyzing the issue
 	BarTitle *string `json:"barTitle,omitempty" xml:"barTitle,omitempty"`
-	// 结构由元数据类型决定。bar_thinking 可含 body、status；bar_ref_source_inline 可含 query_list、docs、status。检索词与资料数组可能为空，资料对象字段随来源变化。
+	// The metadata content.
 	//
 	// example:
 	//
-	// {"body":"正在分析用户的问题。","status":"processing"}
+	// {"body":"Analyzing the user\"s issue.","status":"processing"}
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// 正文卡片列表，可为空或省略。正文中的 [(sourceSeq)] 与相同 sourceSeq 的卡片关联，卡片 type 和 content 按实际返回解析，不把普通资料列表自行当作卡片。
+	// The list of structured content associated with the body, such as image-text cards, returned by message type.
 	MultiLoad []*MedicalAgentChatResponseBodyDataMessagesMetaDataMultiLoad `json:"multiLoad,omitempty" xml:"multiLoad,omitempty" type:"Repeated"`
-	// 用于关联同一进度模块或正文卡片的可选标识，按实际值匹配状态更新。
+	// The source identifier.
 	//
 	// example:
 	//
 	// bar_thinking_1
 	SourceSeq *string `json:"sourceSeq,omitempty" xml:"sourceSeq,omitempty"`
-	// 用于区分进度模块，例如实际返回的 bar_thinking 或 bar_ref_source_inline；不保证每轮都有这些模块。
+	// The metadata type.
 	//
 	// example:
 	//
@@ -643,19 +643,19 @@ func (s *MedicalAgentChatResponseBodyDataMessagesMetaData) Validate() error {
 }
 
 type MedicalAgentChatResponseBodyDataMessagesMetaDataMultiLoad struct {
-	// 可选，结构随卡片类型变化。图文卡片可含资源列表。
+	// The card content.
 	//
 	// example:
 	//
 	// {"list":[{"image_url":"https://example.com/image.jpg","image_width":"800","image_height":"600"}]}
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// 与正文中的卡片引用关联。相同标识代表同一卡片。
+	// The card reference identifier.
 	//
 	// example:
 	//
 	// image_waterfall_1
 	SourceSeq *string `json:"sourceSeq,omitempty" xml:"sourceSeq,omitempty"`
-	// 按类型选择卡片展示组件。
+	// The card type.
 	//
 	// example:
 	//
@@ -703,19 +703,19 @@ func (s *MedicalAgentChatResponseBodyDataMessagesMetaDataMultiLoad) Validate() e
 }
 
 type MedicalAgentChatResponseBodyError struct {
-	// 服务返回字符串错误码。AUTHENTICATION_ERROR 表示鉴权失败，INVALID_REQUEST_ERROR 表示请求或会话状态无效，PERMISSION_ERROR 表示权限不足，QUOTA_EXCEED_ERROR 表示触及限额，SERVER_ERROR 表示服务异常。请按 code 判断，勿匹配 message 文案。
+	// The business error code for the client to identify the failure type.
 	//
 	// example:
 	//
 	// INVALID_REQUEST_ERROR
 	Code interface{} `json:"code,omitempty" xml:"code,omitempty"`
-	// 业务错误的说明文本。
+	// The descriptive text for the business error.
 	//
 	// example:
 	//
-	// 请求参数无效
+	// Invalid request parameters
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 失败调用的业务请求关联号，用于定位问题。
+	// The business request correlation ID of the failed call for troubleshooting.
 	//
 	// example:
 	//

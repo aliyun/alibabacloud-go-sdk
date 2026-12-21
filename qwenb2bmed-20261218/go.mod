@@ -1,4 +1,4 @@
-module github.com/alibabacloud-go/qwenb2bmed-20261218
+module github.com/alibabacloud-go/qwenb2bmed-20261218/v2
 
 go 1.14
 

@@ -10,23 +10,23 @@ import (
 
 // Summary:
 //
-// 向千问医疗 Agent 提问并获取回答
+// Sends a query to the Qwen medical agent and retrieves the response.
 //
 // Description:
 //
-// ## 请求说明
+// ## Request description
 //
-// - 本接口面向千问健康 Agent，支持医疗健康问答及体检报告解读，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
+// - This operation is designed for the Qwen health agent and supports medical and health Q&A and physical examination report interpretation. It uses Alibaba Cloud OpenAPI for authentication, and both requests and responses are in JSON format.
 //
-// - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
+// - Before calling this operation, activate the Qwen health service through `QwenB2BMed / OpenService`.
 //
-// ## 关键参数要点
+// ## Key parameter guidelines
 //
-// - **直达医疗 Agent**：`params.directAgent` 必填，支持 `med_qa`（医疗问答）以及已授权账号下的 `medical_report`（体检报告解读，支持图片/PDF 输入）。
+// - **Direct access to the medical agent**: `params.directAgent` is required. Valid values: `med_qa` for medical Q&A, and `medical_report` for physical examination report interpretation (supports image and PDF input) for accounts with authorization.
 //
-// - **流式与深度思考**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`params.deepthink` 控制深度思考。
+// - **Streaming and deep thinking**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses (which end with a `complete` or `error` event). Use `params.deepthink` to control deep thinking.
 //
-// - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+// - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when it is set to `GATEWAY`. Ensure the `communication.requestId` is unique for each request to facilitate troubleshooting.
 //
 // @param request - MedicalAgentChatRequest
 //
@@ -43,23 +43,23 @@ func (client *Client) MedicalAgentChatWithSSECtx(ctx context.Context, request *M
 
 // Summary:
 //
-// 向千问医疗 Agent 提问并获取回答
+// Sends a query to the Qwen medical agent and retrieves the response.
 //
 // Description:
 //
-// ## 请求说明
+// ## Request description
 //
-// - 本接口面向千问健康 Agent，支持医疗健康问答及体检报告解读，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
+// - This operation is designed for the Qwen health agent and supports medical and health Q&A and physical examination report interpretation. It uses Alibaba Cloud OpenAPI for authentication, and both requests and responses are in JSON format.
 //
-// - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
+// - Before calling this operation, activate the Qwen health service through `QwenB2BMed / OpenService`.
 //
-// ## 关键参数要点
+// ## Key parameter guidelines
 //
-// - **直达医疗 Agent**：`params.directAgent` 必填，支持 `med_qa`（医疗问答）以及已授权账号下的 `medical_report`（体检报告解读，支持图片/PDF 输入）。
+// - **Direct access to the medical agent**: `params.directAgent` is required. Valid values: `med_qa` for medical Q&A, and `medical_report` for physical examination report interpretation (supports image and PDF input) for accounts with authorization.
 //
-// - **流式与深度思考**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`params.deepthink` 控制深度思考。
+// - **Streaming and deep thinking**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses (which end with a `complete` or `error` event). Use `params.deepthink` to control deep thinking.
 //
-// - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+// - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when it is set to `GATEWAY`. Ensure the `communication.requestId` is unique for each request to facilitate troubleshooting.
 //
 // @param request - MedicalAgentChatRequest
 //
@@ -76,28 +76,16 @@ func (client *Client) MedicalAgentChatWithContext(ctx context.Context, request *
 		}
 	}
 	body := map[string]interface{}{}
-	if !dara.IsNil(request.AppId) {
-		body["appId"] = request.AppId
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
 	}
 
-	if !dara.IsNil(request.AppScene) {
-		body["appScene"] = request.AppScene
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
 	}
 
-	if !dara.IsNil(request.HistoryOwner) {
-		body["historyOwner"] = request.HistoryOwner
-	}
-
-	if !dara.IsNil(request.RequestId) {
-		body["requestId"] = request.RequestId
-	}
-
-	if !dara.IsNil(request.SessionId) {
-		body["sessionId"] = request.SessionId
-	}
-
-	if !dara.IsNil(request.UserInfo) {
-		body["userInfo"] = request.UserInfo
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -126,23 +114,23 @@ func (client *Client) MedicalAgentChatWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// 指定医疗模型进行推理
+// Performs inference by using a specified medical model.
 //
 // Description:
 //
-// ## 请求说明
+// ## Request description
 //
-// - 本接口用于直接调用千问健康医疗大模型进行文本或图文推理，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
+// - This operation directly invokes the Qwen Health medical large language model for text or image-text inference. It uses Alibaba Cloud OpenAPI authentication. Both requests and responses use the JSON format.
 //
-// - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
+// - Before you call this operation, you must activate the Qwen Health service by using `QwenB2BMed / OpenService`.
 //
-// ## 关键参数要点
+// ## Key parameter guidelines
 //
-// - **模型选择**：`params.modelName` 必填，请传入已授权的精确模型名（例如 `med_qwen4-vl-125`、`qwen3-vl-32-fec7xzpvec`），字段需严格使用小驼峰命名。
+// - **Model selection**: `params.modelName` is required. Specify an authorized exact model name, such as `med_qwen4-vl-125` or `qwen3-vl-32-fec7xzpvec`. The field must strictly use lower camel case.
 //
-// - **流式与多模态**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`data.messages[].content` 支持纯文本或图文内容块（HTTPS URL / Base64 图片）。
+// - **Streaming and multimodality**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses, which end with a `complete` or `error` event. `data.messages[].content` supports plain text or image-text content blocks, such as HTTPS URLs or Base64-encoded images.
 //
-// - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+// - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when this parameter is set to `GATEWAY`. We recommend that you ensure the `communication.requestId` of each request is unique to facilitate troubleshooting.
 //
 // @param request - MedicalModelInferenceRequest
 //
@@ -159,23 +147,23 @@ func (client *Client) MedicalModelInferenceWithSSECtx(ctx context.Context, reque
 
 // Summary:
 //
-// 指定医疗模型进行推理
+// Performs inference by using a specified medical model.
 //
 // Description:
 //
-// ## 请求说明
+// ## Request description
 //
-// - 本接口用于直接调用千问健康医疗大模型进行文本或图文推理，使用阿里云 OpenAPI 鉴权，请求与响应均采用 JSON 格式。
+// - This operation directly invokes the Qwen Health medical large language model for text or image-text inference. It uses Alibaba Cloud OpenAPI authentication. Both requests and responses use the JSON format.
 //
-// - 调用前需先通过 `QwenB2BMed / OpenService` 开通千问健康服务。
+// - Before you call this operation, you must activate the Qwen Health service by using `QwenB2BMed / OpenService`.
 //
-// ## 关键参数要点
+// ## Key parameter guidelines
 //
-// - **模型选择**：`params.modelName` 必填，请传入已授权的精确模型名（例如 `med_qwen4-vl-125`、`qwen3-vl-32-fec7xzpvec`），字段需严格使用小驼峰命名。
+// - **Model selection**: `params.modelName` is required. Specify an authorized exact model name, such as `med_qwen4-vl-125` or `qwen3-vl-32-fec7xzpvec`. The field must strictly use lower camel case.
 //
-// - **流式与多模态**：`params.responseStreaming` 设为 `true` 可开启 SSE 流式返回（以 `complete` / `error` 事件结束）；`data.messages[].content` 支持纯文本或图文内容块（HTTPS URL / Base64 图片）。
+// - **Streaming and multimodality**: Set `params.responseStreaming` to `true` to enable Server-Sent Events (SSE) streaming responses, which end with a `complete` or `error` event. `data.messages[].content` supports plain text or image-text content blocks, such as HTTPS URLs or Base64-encoded images.
 //
-// - **会话与身份**：`communication.appId` 请填写业务应用标识，`communication.historyOwner` 支持 `CLIENT` 或 `GATEWAY`（仅当设置为 `GATEWAY` 时，千问服务才会存储历史会话信息，否则不存储）；建议保证单次请求的 `communication.requestId` 唯一，便于排查。
+// - **Session and identity**: Specify the business application ID in `communication.appId`. `communication.historyOwner` supports `CLIENT` or `GATEWAY`. The Qwen service stores historical session information only when this parameter is set to `GATEWAY`. We recommend that you ensure the `communication.requestId` of each request is unique to facilitate troubleshooting.
 //
 // @param request - MedicalModelInferenceRequest
 //
@@ -192,28 +180,16 @@ func (client *Client) MedicalModelInferenceWithContext(ctx context.Context, requ
 		}
 	}
 	body := map[string]interface{}{}
-	if !dara.IsNil(request.AppId) {
-		body["appId"] = request.AppId
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
 	}
 
-	if !dara.IsNil(request.AppScene) {
-		body["appScene"] = request.AppScene
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
 	}
 
-	if !dara.IsNil(request.HistoryOwner) {
-		body["historyOwner"] = request.HistoryOwner
-	}
-
-	if !dara.IsNil(request.RequestId) {
-		body["requestId"] = request.RequestId
-	}
-
-	if !dara.IsNil(request.SessionId) {
-		body["sessionId"] = request.SessionId
-	}
-
-	if !dara.IsNil(request.UserInfo) {
-		body["userInfo"] = request.UserInfo
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -242,27 +218,27 @@ func (client *Client) MedicalModelInferenceWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// 为当前阿里云主账号申请开通千问健康服务。
+// Submits an activation request for the Qwen Health service for the current Alibaba Cloud account.
 //
 // Description:
 //
-// ## 使用说明
+// ## Usage notes
 //
-// - 本接口用于为当前阿里云主账号申请开通千问健康服务。
+// - This operation submits an activation request for the Qwen Health service for the current Alibaba Cloud account.
 //
-// - 仅需使用阿里云 OpenAPI 鉴权（`qwenb2bmed:OpenService`），支持阿里云主账号或 RAM 用户调用（**不支持 STS 临时角色**），无需额外业务凭据。
+// - Only Alibaba Cloud OpenAPI authentication (`qwenb2bmed:OpenService`) is required. This operation can be called by an Alibaba Cloud account or a RAM user (**STS temporary roles are not supported**). No additional business credentials are required.
 //
-// - 发送空正文的 HTTPS POST 请求（或仅传空 JSON 对象 `{}`），无需传入业务参数；**调用即提交开通申请**。
+// - Send an HTTPS POST request with an empty body (or only an empty JSON object `{}`). No business parameters are required. **Calling this operation submits the activation request**.
 //
-// - 返回 `OPENING` 表示已受理，`ACTIVE` / `ALREADY_OPENED` 表示已开通。
+// - A return value of `OPENING` indicates that the request is accepted. `ACTIVE` or `ALREADY_OPENED` indicates that the service is activated.
 //
-// ## 常见业务错误
+// ## Common business errors
 //
-// - `400 INVALID_REQUEST`：请保持请求正文留空或 `{}`，勿传多余字段。
+// - `400 INVALID_REQUEST`: Keep the request body empty or set it to `{}`. Do not pass extra fields.
 //
-// - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`：请使用主账号或获授权 RAM 用户，勿使用 STS 临时角色。
+// - `403 NANTIANMEN_ACCOUNT_UNVERIFIED`: Use an Alibaba Cloud account or an authorized RAM user. Do not use an STS temporary role.
 //
-// - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`：当前账号或订单存在归属冲突，请提供请求号联系支持。
+// - `409 NANTIANMEN_ACCOUNT_ALREADY_BOUND` / `NANTIANMEN_ORDER_OWNERSHIP_CONFLICT`: An ownership conflict exists for the current account or order. Provide the request ID and contact support.
 //
 // @param request - OpenServiceRequest
 //
@@ -310,28 +286,16 @@ func (client *Client) medicalAgentChatWithSSECtx_opYieldFunc(_yield chan *Medica
 		}
 	}
 	body := map[string]interface{}{}
-	if !dara.IsNil(request.AppId) {
-		body["appId"] = request.AppId
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
 	}
 
-	if !dara.IsNil(request.AppScene) {
-		body["appScene"] = request.AppScene
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
 	}
 
-	if !dara.IsNil(request.HistoryOwner) {
-		body["historyOwner"] = request.HistoryOwner
-	}
-
-	if !dara.IsNil(request.RequestId) {
-		body["requestId"] = request.RequestId
-	}
-
-	if !dara.IsNil(request.SessionId) {
-		body["sessionId"] = request.SessionId
-	}
-
-	if !dara.IsNil(request.UserInfo) {
-		body["userInfo"] = request.UserInfo
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -379,28 +343,16 @@ func (client *Client) medicalModelInferenceWithSSECtx_opYieldFunc(_yield chan *M
 		}
 	}
 	body := map[string]interface{}{}
-	if !dara.IsNil(request.AppId) {
-		body["appId"] = request.AppId
+	if !dara.IsNil(request.Communication) {
+		body["communication"] = request.Communication
 	}
 
-	if !dara.IsNil(request.AppScene) {
-		body["appScene"] = request.AppScene
+	if !dara.IsNil(request.Data) {
+		body["data"] = request.Data
 	}
 
-	if !dara.IsNil(request.HistoryOwner) {
-		body["historyOwner"] = request.HistoryOwner
-	}
-
-	if !dara.IsNil(request.RequestId) {
-		body["requestId"] = request.RequestId
-	}
-
-	if !dara.IsNil(request.SessionId) {
-		body["sessionId"] = request.SessionId
-	}
-
-	if !dara.IsNil(request.UserInfo) {
-		body["userInfo"] = request.UserInfo
+	if !dara.IsNil(request.Params) {
+		body["params"] = request.Params
 	}
 
 	req := &openapiutil.OpenApiRequest{

@@ -18,19 +18,19 @@ type iOpenServiceResponseBody interface {
 }
 
 type OpenServiceResponseBody struct {
-	// 关联本次开通申请的订单 ID，存在时返回。
+	// The ID of the order associated with the activation request.
 	//
 	// example:
 	//
 	// 2000000000000001
 	OrderId *string `json:"orderId,omitempty" xml:"orderId,omitempty"`
-	// 服务实例 ID
+	// The service instance ID.
 	//
 	// example:
 	//
 	// 1234567890123456
 	SpInstanceId *string `json:"spInstanceId,omitempty" xml:"spInstanceId,omitempty"`
-	// 调用成功时返回。OPENING 表示已受理，ALREADY_OPENED 表示已开通。请参见正文的状态说明。
+	// The service activation status.
 	//
 	// This parameter is required.
 	//

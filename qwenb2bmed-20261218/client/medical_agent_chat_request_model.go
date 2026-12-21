@@ -9,95 +9,27 @@ type iMedicalAgentChatRequest interface {
 	dara.Model
 	String() string
 	GoString() string
-	SetAppId(v string) *MedicalAgentChatRequest
-	GetAppId() *string
-	SetAppScene(v string) *MedicalAgentChatRequest
-	GetAppScene() *string
-	SetHistoryOwner(v string) *MedicalAgentChatRequest
-	GetHistoryOwner() *string
-	SetRequestId(v string) *MedicalAgentChatRequest
-	GetRequestId() *string
-	SetSessionId(v string) *MedicalAgentChatRequest
-	GetSessionId() *string
-	SetUserInfo(v *MedicalAgentChatRequestUserInfo) *MedicalAgentChatRequest
-	GetUserInfo() *MedicalAgentChatRequestUserInfo
-	SetMessages(v []*MedicalAgentChatRequestMessages) *MedicalAgentChatRequest
-	GetMessages() []*MedicalAgentChatRequestMessages
-	SetDeepthink(v string) *MedicalAgentChatRequest
-	GetDeepthink() *string
-	SetDirectAgent(v string) *MedicalAgentChatRequest
-	GetDirectAgent() *string
-	SetOutputAudio(v bool) *MedicalAgentChatRequest
-	GetOutputAudio() *bool
-	SetResponseStreaming(v bool) *MedicalAgentChatRequest
-	GetResponseStreaming() *bool
+	SetCommunication(v *MedicalAgentChatRequestCommunication) *MedicalAgentChatRequest
+	GetCommunication() *MedicalAgentChatRequestCommunication
+	SetData(v *MedicalAgentChatRequestData) *MedicalAgentChatRequest
+	GetData() *MedicalAgentChatRequestData
+	SetParams(v *MedicalAgentChatRequestParams) *MedicalAgentChatRequest
+	GetParams() *MedicalAgentChatRequestParams
 }
 
 type MedicalAgentChatRequest struct {
-	// 条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。
-	//
-	// example:
-	//
-	// my-app
-	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
-	// 可选字符串，省略不补值，原样传递；不作为鉴权身份。
-	//
-	// example:
-	//
-	// medical-qa
-	AppScene *string `json:"appScene,omitempty" xml:"appScene,omitempty"`
-	// 必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。
+	// Required. Specify requestId, sessionId, and historyOwner. If the credential is not bound to a fixed application, you must also specify appId.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// GATEWAY
-	HistoryOwner *string `json:"historyOwner,omitempty" xml:"historyOwner,omitempty"`
-	// 必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。
+	Communication *MedicalAgentChatRequestCommunication `json:"communication,omitempty" xml:"communication,omitempty" type:"Struct"`
+	// Required. Pass an object that contains messages.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// med-agent-text-001
-	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// 必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。
+	Data *MedicalAgentChatRequestData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// Required. Specify directAgent. Explicitly specify the Boolean value for responseStreaming.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// med-agent-text-001-session
-	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// 可选对象，省略用户身份保持匿名；显式提供时按凭据规则校验。
-	UserInfo *MedicalAgentChatRequestUserInfo `json:"userInfo,omitempty" xml:"userInfo,omitempty" type:"Struct"`
-	// 必填。按对话顺序提供非空消息数组，每项包含 role 和 content，最后一条为本轮 user 消息。
-	//
-	// This parameter is required.
-	Messages []*MedicalAgentChatRequestMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// 可选。支持深度思考的医疗问答使用字符串 "true" 开启，"false" 关闭。
-	//
-	// example:
-	//
-	// false
-	Deepthink *string `json:"deepthink,omitempty" xml:"deepthink,omitempty"`
-	// 必填。医疗问答用 med_qa。体检报告解读用 medical_report，须已开通该能力，并在本轮提交文字问题和 PDF。
-	//
-	// This parameter is required.
-	//
-	// example:
-	//
-	// med_qa
-	DirectAgent *string `json:"directAgent,omitempty" xml:"directAgent,omitempty"`
-	// 可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。
-	OutputAudio *bool `json:"outputAudio,omitempty" xml:"outputAudio,omitempty"`
-	// 建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。
-	//
-	// example:
-	//
-	// false
-	ResponseStreaming *bool `json:"responseStreaming,omitempty" xml:"responseStreaming,omitempty"`
+	Params *MedicalAgentChatRequestParams `json:"params,omitempty" xml:"params,omitempty" type:"Struct"`
 }
 
 func (s MedicalAgentChatRequest) String() string {
@@ -108,111 +40,264 @@ func (s MedicalAgentChatRequest) GoString() string {
 	return s.String()
 }
 
-func (s *MedicalAgentChatRequest) GetAppId() *string {
-	return s.AppId
+func (s *MedicalAgentChatRequest) GetCommunication() *MedicalAgentChatRequestCommunication {
+	return s.Communication
 }
 
-func (s *MedicalAgentChatRequest) GetAppScene() *string {
-	return s.AppScene
+func (s *MedicalAgentChatRequest) GetData() *MedicalAgentChatRequestData {
+	return s.Data
 }
 
-func (s *MedicalAgentChatRequest) GetHistoryOwner() *string {
-	return s.HistoryOwner
+func (s *MedicalAgentChatRequest) GetParams() *MedicalAgentChatRequestParams {
+	return s.Params
 }
 
-func (s *MedicalAgentChatRequest) GetRequestId() *string {
-	return s.RequestId
-}
-
-func (s *MedicalAgentChatRequest) GetSessionId() *string {
-	return s.SessionId
-}
-
-func (s *MedicalAgentChatRequest) GetUserInfo() *MedicalAgentChatRequestUserInfo {
-	return s.UserInfo
-}
-
-func (s *MedicalAgentChatRequest) GetMessages() []*MedicalAgentChatRequestMessages {
-	return s.Messages
-}
-
-func (s *MedicalAgentChatRequest) GetDeepthink() *string {
-	return s.Deepthink
-}
-
-func (s *MedicalAgentChatRequest) GetDirectAgent() *string {
-	return s.DirectAgent
-}
-
-func (s *MedicalAgentChatRequest) GetOutputAudio() *bool {
-	return s.OutputAudio
-}
-
-func (s *MedicalAgentChatRequest) GetResponseStreaming() *bool {
-	return s.ResponseStreaming
-}
-
-func (s *MedicalAgentChatRequest) SetAppId(v string) *MedicalAgentChatRequest {
-	s.AppId = &v
+func (s *MedicalAgentChatRequest) SetCommunication(v *MedicalAgentChatRequestCommunication) *MedicalAgentChatRequest {
+	s.Communication = v
 	return s
 }
 
-func (s *MedicalAgentChatRequest) SetAppScene(v string) *MedicalAgentChatRequest {
-	s.AppScene = &v
+func (s *MedicalAgentChatRequest) SetData(v *MedicalAgentChatRequestData) *MedicalAgentChatRequest {
+	s.Data = v
 	return s
 }
 
-func (s *MedicalAgentChatRequest) SetHistoryOwner(v string) *MedicalAgentChatRequest {
-	s.HistoryOwner = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetRequestId(v string) *MedicalAgentChatRequest {
-	s.RequestId = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetSessionId(v string) *MedicalAgentChatRequest {
-	s.SessionId = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetUserInfo(v *MedicalAgentChatRequestUserInfo) *MedicalAgentChatRequest {
-	s.UserInfo = v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetMessages(v []*MedicalAgentChatRequestMessages) *MedicalAgentChatRequest {
-	s.Messages = v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetDeepthink(v string) *MedicalAgentChatRequest {
-	s.Deepthink = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetDirectAgent(v string) *MedicalAgentChatRequest {
-	s.DirectAgent = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetOutputAudio(v bool) *MedicalAgentChatRequest {
-	s.OutputAudio = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequest) SetResponseStreaming(v bool) *MedicalAgentChatRequest {
-	s.ResponseStreaming = &v
+func (s *MedicalAgentChatRequest) SetParams(v *MedicalAgentChatRequestParams) *MedicalAgentChatRequest {
+	s.Params = v
 	return s
 }
 
 func (s *MedicalAgentChatRequest) Validate() error {
+	if s.Communication != nil {
+		if err := s.Communication.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Params != nil {
+		if err := s.Params.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type MedicalAgentChatRequestCommunication struct {
+	// Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if the credential is not bound to an application. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+	//
+	// example:
+	//
+	// my-app
+	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
+	// Optional string. If omitted, no default value is added and the parameter is passed as is. It is not used for authentication.
+	//
+	// example:
+	//
+	// medical-qa
+	AppScene *string `json:"appScene,omitempty" xml:"appScene,omitempty"`
+	// Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping the value consistent within the same session.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// GATEWAY
+	HistoryOwner *string `json:"historyOwner,omitempty" xml:"historyOwner,omitempty"`
+	// Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// med-agent-text-001
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// med-agent-text-001-session
+	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
+	// Optional object. If omitted, the user identity remains anonymous. If explicitly provided, it is validated against the credential rules.
+	UserInfo *MedicalAgentChatRequestCommunicationUserInfo `json:"userInfo,omitempty" xml:"userInfo,omitempty" type:"Struct"`
+}
+
+func (s MedicalAgentChatRequestCommunication) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MedicalAgentChatRequestCommunication) GoString() string {
+	return s.String()
+}
+
+func (s *MedicalAgentChatRequestCommunication) GetAppId() *string {
+	return s.AppId
+}
+
+func (s *MedicalAgentChatRequestCommunication) GetAppScene() *string {
+	return s.AppScene
+}
+
+func (s *MedicalAgentChatRequestCommunication) GetHistoryOwner() *string {
+	return s.HistoryOwner
+}
+
+func (s *MedicalAgentChatRequestCommunication) GetRequestId() *string {
+	return s.RequestId
+}
+
+func (s *MedicalAgentChatRequestCommunication) GetSessionId() *string {
+	return s.SessionId
+}
+
+func (s *MedicalAgentChatRequestCommunication) GetUserInfo() *MedicalAgentChatRequestCommunicationUserInfo {
+	return s.UserInfo
+}
+
+func (s *MedicalAgentChatRequestCommunication) SetAppId(v string) *MedicalAgentChatRequestCommunication {
+	s.AppId = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunication) SetAppScene(v string) *MedicalAgentChatRequestCommunication {
+	s.AppScene = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunication) SetHistoryOwner(v string) *MedicalAgentChatRequestCommunication {
+	s.HistoryOwner = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunication) SetRequestId(v string) *MedicalAgentChatRequestCommunication {
+	s.RequestId = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunication) SetSessionId(v string) *MedicalAgentChatRequestCommunication {
+	s.SessionId = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunication) SetUserInfo(v *MedicalAgentChatRequestCommunicationUserInfo) *MedicalAgentChatRequestCommunication {
+	s.UserInfo = v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunication) Validate() error {
 	if s.UserInfo != nil {
 		if err := s.UserInfo.Validate(); err != nil {
 			return err
 		}
 	}
+	return nil
+}
+
+type MedicalAgentChatRequestCommunicationUserInfo struct {
+	// Optional string. The value can be up to 256 UTF-16 code units in length. For media requests, the value must be non-empty and cannot contain control characters.
+	//
+	// example:
+	//
+	// device-001
+	DeviceId *string `json:"deviceId,omitempty" xml:"deviceId,omitempty"`
+	// Optional. The value must be a non-empty string up to 256 UTF-16 code units in length. It cannot contain leading or trailing whitespace characters or control characters.
+	//
+	// example:
+	//
+	// user-001
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	// Optional string. If omitted, no default value is added.
+	//
+	// example:
+	//
+	// 192.0.2.10
+	UserIp *string `json:"userIp,omitempty" xml:"userIp,omitempty"`
+	// Optional string. If omitted, no default value is added.
+	//
+	// example:
+	//
+	// Sample user
+	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
+}
+
+func (s MedicalAgentChatRequestCommunicationUserInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MedicalAgentChatRequestCommunicationUserInfo) GoString() string {
+	return s.String()
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) GetDeviceId() *string {
+	return s.DeviceId
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) GetUserId() *string {
+	return s.UserId
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) GetUserIp() *string {
+	return s.UserIp
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) GetUserName() *string {
+	return s.UserName
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) SetDeviceId(v string) *MedicalAgentChatRequestCommunicationUserInfo {
+	s.DeviceId = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) SetUserId(v string) *MedicalAgentChatRequestCommunicationUserInfo {
+	s.UserId = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) SetUserIp(v string) *MedicalAgentChatRequestCommunicationUserInfo {
+	s.UserIp = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) SetUserName(v string) *MedicalAgentChatRequestCommunicationUserInfo {
+	s.UserName = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestCommunicationUserInfo) Validate() error {
+	return dara.Validate(s)
+}
+
+type MedicalAgentChatRequestData struct {
+	// Required. Provide a non-empty array of messages in conversational order. Each item must include role and content. The last message must be the user message for the current turn.
+	//
+	// This parameter is required.
+	Messages []*MedicalAgentChatRequestDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
+}
+
+func (s MedicalAgentChatRequestData) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MedicalAgentChatRequestData) GoString() string {
+	return s.String()
+}
+
+func (s *MedicalAgentChatRequestData) GetMessages() []*MedicalAgentChatRequestDataMessages {
+	return s.Messages
+}
+
+func (s *MedicalAgentChatRequestData) SetMessages(v []*MedicalAgentChatRequestDataMessages) *MedicalAgentChatRequestData {
+	s.Messages = v
+	return s
+}
+
+func (s *MedicalAgentChatRequestData) Validate() error {
 	if s.Messages != nil {
 		for _, item := range s.Messages {
 			if item != nil {
@@ -225,91 +310,16 @@ func (s *MedicalAgentChatRequest) Validate() error {
 	return nil
 }
 
-type MedicalAgentChatRequestUserInfo struct {
-	// 可选字符串，最多 256 个 UTF-16 代码单元；媒体请求实际填写时须非空白且不含控制字符。
-	//
-	// example:
-	//
-	// device-001
-	DeviceId *string `json:"deviceId,omitempty" xml:"deviceId,omitempty"`
-	// 可选，非空且最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。
-	//
-	// example:
-	//
-	// user-001
-	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
-	// 可选字符串，省略不补值。
-	//
-	// example:
-	//
-	// 192.0.2.10
-	UserIp *string `json:"userIp,omitempty" xml:"userIp,omitempty"`
-	// 可选字符串，省略不补值。
-	//
-	// example:
-	//
-	// 示例用户
-	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
-}
-
-func (s MedicalAgentChatRequestUserInfo) String() string {
-	return dara.Prettify(s)
-}
-
-func (s MedicalAgentChatRequestUserInfo) GoString() string {
-	return s.String()
-}
-
-func (s *MedicalAgentChatRequestUserInfo) GetDeviceId() *string {
-	return s.DeviceId
-}
-
-func (s *MedicalAgentChatRequestUserInfo) GetUserId() *string {
-	return s.UserId
-}
-
-func (s *MedicalAgentChatRequestUserInfo) GetUserIp() *string {
-	return s.UserIp
-}
-
-func (s *MedicalAgentChatRequestUserInfo) GetUserName() *string {
-	return s.UserName
-}
-
-func (s *MedicalAgentChatRequestUserInfo) SetDeviceId(v string) *MedicalAgentChatRequestUserInfo {
-	s.DeviceId = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequestUserInfo) SetUserId(v string) *MedicalAgentChatRequestUserInfo {
-	s.UserId = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequestUserInfo) SetUserIp(v string) *MedicalAgentChatRequestUserInfo {
-	s.UserIp = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequestUserInfo) SetUserName(v string) *MedicalAgentChatRequestUserInfo {
-	s.UserName = &v
-	return s
-}
-
-func (s *MedicalAgentChatRequestUserInfo) Validate() error {
-	return dara.Validate(s)
-}
-
-type MedicalAgentChatRequestMessages struct {
-	// 必填。医疗问答可填文本或图文内容块。报告解读使用数组，同时提供非空文本块和 type 为 file_url 的文件块，PDF 地址填写在 fileUrl.url。
+type MedicalAgentChatRequestDataMessages struct {
+	// Required. For medical Q&A, you can specify a text or image-text content block. For report interpretation, use an array and provide both a non-empty text block and a file block with type set to file_url. Specify the PDF URL in fileUrl.url.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 体检报告中的血红蛋白这一项是什么意思？
+	// What does the hemoglobin item in the physical examination report mean?
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// 必填。本轮消息填 user，历史消息按对话顺序填写 user 或 assistant。
+	// Required. Set to user for the current message. For historical messages, set to user or assistant in conversational order.
 	//
 	// This parameter is required.
 	//
@@ -319,32 +329,105 @@ type MedicalAgentChatRequestMessages struct {
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
 }
 
-func (s MedicalAgentChatRequestMessages) String() string {
+func (s MedicalAgentChatRequestDataMessages) String() string {
 	return dara.Prettify(s)
 }
 
-func (s MedicalAgentChatRequestMessages) GoString() string {
+func (s MedicalAgentChatRequestDataMessages) GoString() string {
 	return s.String()
 }
 
-func (s *MedicalAgentChatRequestMessages) GetContent() interface{} {
+func (s *MedicalAgentChatRequestDataMessages) GetContent() interface{} {
 	return s.Content
 }
 
-func (s *MedicalAgentChatRequestMessages) GetRole() *string {
+func (s *MedicalAgentChatRequestDataMessages) GetRole() *string {
 	return s.Role
 }
 
-func (s *MedicalAgentChatRequestMessages) SetContent(v interface{}) *MedicalAgentChatRequestMessages {
+func (s *MedicalAgentChatRequestDataMessages) SetContent(v interface{}) *MedicalAgentChatRequestDataMessages {
 	s.Content = v
 	return s
 }
 
-func (s *MedicalAgentChatRequestMessages) SetRole(v string) *MedicalAgentChatRequestMessages {
+func (s *MedicalAgentChatRequestDataMessages) SetRole(v string) *MedicalAgentChatRequestDataMessages {
 	s.Role = &v
 	return s
 }
 
-func (s *MedicalAgentChatRequestMessages) Validate() error {
+func (s *MedicalAgentChatRequestDataMessages) Validate() error {
+	return dara.Validate(s)
+}
+
+type MedicalAgentChatRequestParams struct {
+	// Optional. For medical Q&A that supports deep thinking, set to the string "true" to enable it or "false" to disable it.
+	//
+	// example:
+	//
+	// false
+	Deepthink *string `json:"deepthink,omitempty" xml:"deepthink,omitempty"`
+	// Required. Set to med_qa for medical Q&A. Set to medical_report for physical examination report interpretation. You must have activated this capability and submitted a text question and a PDF file in the current turn.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// med_qa
+	DirectAgent *string `json:"directAgent,omitempty" xml:"directAgent,omitempty"`
+	// Optional. After you activate voice output, set to true to read the response aloud. Set to false or omit this parameter to skip audio requests.
+	OutputAudio *bool `json:"outputAudio,omitempty" xml:"outputAudio,omitempty"`
+	// Explicitly specify a JSON Boolean value. Set to false to return a complete JSON response or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, it returns a complete JSON response.
+	//
+	// example:
+	//
+	// false
+	ResponseStreaming *bool `json:"responseStreaming,omitempty" xml:"responseStreaming,omitempty"`
+}
+
+func (s MedicalAgentChatRequestParams) String() string {
+	return dara.Prettify(s)
+}
+
+func (s MedicalAgentChatRequestParams) GoString() string {
+	return s.String()
+}
+
+func (s *MedicalAgentChatRequestParams) GetDeepthink() *string {
+	return s.Deepthink
+}
+
+func (s *MedicalAgentChatRequestParams) GetDirectAgent() *string {
+	return s.DirectAgent
+}
+
+func (s *MedicalAgentChatRequestParams) GetOutputAudio() *bool {
+	return s.OutputAudio
+}
+
+func (s *MedicalAgentChatRequestParams) GetResponseStreaming() *bool {
+	return s.ResponseStreaming
+}
+
+func (s *MedicalAgentChatRequestParams) SetDeepthink(v string) *MedicalAgentChatRequestParams {
+	s.Deepthink = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestParams) SetDirectAgent(v string) *MedicalAgentChatRequestParams {
+	s.DirectAgent = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestParams) SetOutputAudio(v bool) *MedicalAgentChatRequestParams {
+	s.OutputAudio = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestParams) SetResponseStreaming(v bool) *MedicalAgentChatRequestParams {
+	s.ResponseStreaming = &v
+	return s
+}
+
+func (s *MedicalAgentChatRequestParams) Validate() error {
 	return dara.Validate(s)
 }
