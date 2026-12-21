@@ -18,21 +18,27 @@ type iDescribeAttackProtectionCountRequest interface {
 }
 
 type DescribeAttackProtectionCountRequest struct {
+	// The type of agent to retrieve.
+	//
 	// example:
 	//
 	// sas
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
+	// The end time of the query, specified as a UNIX timestamp in seconds.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 1767456000000
+	// 1796016150
 	EndTimestamp *int32 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
+	// The start time of the query, specified as a UNIX timestamp in seconds.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 1739289981765
+	// 1796012550
 	StartTimestamp *int32 `json:"StartTimestamp,omitempty" xml:"StartTimestamp,omitempty"`
 }
 

@@ -52,77 +52,204 @@ type iDescribeAttacksRequest interface {
 }
 
 type DescribeAttacksRequest struct {
+	// The type of the agent to retrieve. Only sas is supported.
+	//
 	// example:
 	//
 	// sas
 	AgentType *string `json:"AgentType,omitempty" xml:"AgentType,omitempty"`
+	// The application ID.
+	//
+	// > You can call the [DescribeSasApplications](~~DescribeSasApplications~~) operation to obtain this parameter.
+	//
 	// example:
 	//
 	// 67e283ee866f097cf07d****
 	ApplicationId *string `json:"ApplicationId,omitempty" xml:"ApplicationId,omitempty"`
+	// The ID of the attacked host.
+	//
 	// example:
 	//
 	// 127.0.0.1
 	AttackHostId *string `json:"AttackHostId,omitempty" xml:"AttackHostId,omitempty"`
+	// The attack type. Valid values:
+	//
+	// - file_read: Arbitrary file read.
+	//
+	// - sql: SQL injection.
+	//
+	// - xxe: XML external entity (XXE) injection.
+	//
+	// - ssrf: Malicious outbound connection.
+	//
+	// - rce: Command execute.
+	//
+	// - file: Malicious file read and write.
+	//
+	// - thread_inject: Thread injection.
+	//
+	// - file_upload: Malicious file upload.
+	//
+	// - file_list: Folder traverse.
+	//
+	// - memory_shell: In-memory webshell injection.
+	//
+	// - jni: JNI injection.
+	//
+	// - dns: Malicious DNS query.
+	//
+	// - reflect: Malicious reflection invoke.
+	//
+	// - file_delete: Arbitrary file deletion.
+	//
+	// - jndi: JNDI injection.
+	//
+	// - read_object: Deserialize sequence attack.
+	//
+	// - dangerous_protocol: Dangerous protocol usage.
+	//
+	// - attach: Malicious attach.
+	//
+	// - expression: Expression injection.
+	//
+	// - engine: DPI engine injection.
+	//
+	// - beans: Malicious beans binding.
+	//
+	// - classloader: Malicious class loading.
+	//
+	// - jstl: JSTL arbitrary file inclusion.
+	//
+	// - callable: Callback function execute.
+	//
+	// - unserialize: Deserialize sequence.
+	//
+	// - include: Malicious file inclusion.
+	//
+	// - eval: Arbitrary code execute.
+	//
 	// example:
 	//
 	// sql
 	AttackType *string `json:"AttackType,omitempty" xml:"AttackType,omitempty"`
+	// The request URL.
+	//
 	// example:
 	//
 	// http://aliyun.com
 	AttackUrl *string `json:"AttackUrl,omitempty" xml:"AttackUrl,omitempty"`
+	// The end time. The value is a UNIX timestamp in milliseconds.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1737216000000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
+	// The handling status. Valid values:
+	//
+	// - 0: Unhandled.
+	//
+	// - 1: Handled.
+	//
+	// example:
+	//
+	// 0
 	HandleStatus *int32 `json:"HandleStatus,omitempty" xml:"HandleStatus,omitempty"`
+	// The handling method. Valid values:
+	//
+	// - monitor: Monitor.
+	//
+	// - block: Block.
+	//
 	// example:
 	//
 	// block
 	HandlerType *string `json:"HandlerType,omitempty" xml:"HandlerType,omitempty"`
+	// The hostname.
+	//
 	// example:
 	//
 	// lshm-sec-waf-new-38
 	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
+	// The IP address in the alert event.
+	//
 	// example:
 	//
 	// 127.0.0.1
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The language type of the request and response messages. Valid values:
+	//
+	// - **zh**: Chinese.
+	//
+	// - **en**: English.
+	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The page number. Default value: 1.
+	//
 	// example:
 	//
 	// 4
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page. Default value: 10.
+	//
 	// example:
 	//
 	// 10
-	PageSize *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	Pid      *string `json:"Pid,omitempty" xml:"Pid,omitempty"`
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The process ID.
+	//
+	// example:
+	//
+	// 10359
+	Pid *string `json:"Pid,omitempty" xml:"Pid,omitempty"`
+	// The application language. Valid values:
+	//
+	// - java: Java.
+	//
+	// - php: PHP.
+	//
 	// example:
 	//
 	// java
 	RaspType *string `json:"RaspType,omitempty" xml:"RaspType,omitempty"`
+	// The region. Only cn-hangzhou is supported.
+	//
 	// example:
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
+	// The IP address of the attacker.
+	//
+	// example:
+	//
+	// 127.0.0.1
 	Remote *string `json:"Remote,omitempty" xml:"Remote,omitempty"`
+	// The severity level of the attack. Valid values:
+	//
+	// - low: Low.
+	//
+	// - medium: Medium.
+	//
+	// - high: High.
+	//
 	// example:
 	//
 	// high
 	Severity *string `json:"Severity,omitempty" xml:"Severity,omitempty"`
+	// The start time. The value is a UNIX timestamp in milliseconds.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1727281449756
 	StartTimestamp *int64 `json:"StartTimestamp,omitempty" xml:"StartTimestamp,omitempty"`
+	// The unionId (employee ID) of the creator.
+	//
 	// example:
 	//
 	// 2d14556b77cf1bf7c696e010aaa*****

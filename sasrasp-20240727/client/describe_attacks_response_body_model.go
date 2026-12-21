@@ -18,11 +18,16 @@ type iDescribeAttacksResponseBody interface {
 }
 
 type DescribeAttacksResponseBody struct {
+	// The list of attack data.
 	Attacks []*DescribeAttacksResponseBodyAttacks `json:"Attacks,omitempty" xml:"Attacks,omitempty" type:"Repeated"`
+	// The request ID.
+	//
 	// example:
 	//
 	// 4E7772EA-1AD0-5583-BA55-A4E7B65F****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 289
@@ -78,173 +83,278 @@ func (s *DescribeAttacksResponseBody) Validate() error {
 }
 
 type DescribeAttacksResponseBodyAttacks struct {
+	// The application directory.
+	//
 	// example:
 	//
 	// /app
 	AppDir *string `json:"AppDir,omitempty" xml:"AppDir,omitempty"`
+	// The application ID.
+	//
 	// example:
 	//
 	// 661dece60bb1
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
+	// The application name.
+	//
 	// example:
 	//
 	// zhxy
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
+	// The virtual device.
+	//
 	// example:
 	//
 	// null
 	Avd *string `json:"Avd,omitempty" xml:"Avd,omitempty"`
+	// The process command line.
+	//
 	// example:
 	//
 	// jar
 	Cmdline *string `json:"Cmdline,omitempty" xml:"Cmdline,omitempty"`
+	// The confidence level.
+	//
 	// example:
 	//
 	// high
 	Confidence *string `json:"Confidence,omitempty" xml:"Confidence,omitempty"`
+	// The detected content.
+	//
 	// example:
 	//
-	// {\\"Exist\\": \\"false\\"}
+	// {\"Exist\": \"false\"}
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
+	// The content length.
+	//
 	// example:
 	//
 	// 1024
 	ContentLength *int64 `json:"ContentLength,omitempty" xml:"ContentLength,omitempty"`
+	// The total number of entries.
+	//
 	// example:
 	//
 	// 1
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
+	// The returned data.
+	//
 	// example:
 	//
-	// {\\"All\\": 12, \\"Online\\": 9}
+	// {\"All\": 12, \"Online\": 9}
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
+	// The alert handling status.
+	//
 	// example:
 	//
 	// 0
 	HandleStatus *int32 `json:"HandleStatus,omitempty" xml:"HandleStatus,omitempty"`
+	// The alert handling time.
+	//
 	// example:
 	//
 	// 1758607200
 	HandleTimestamp *int64 `json:"HandleTimestamp,omitempty" xml:"HandleTimestamp,omitempty"`
+	// The header name.
+	//
 	// example:
 	//
-	// {\\"X-Total-Count\\": 1}
+	// {\"X-Total-Count\": 1}
 	Headers *string `json:"Headers,omitempty" xml:"Headers,omitempty"`
+	// The host ID.
+	//
 	// example:
 	//
 	// 100.116.60.78
 	HostId *string `json:"HostId,omitempty" xml:"HostId,omitempty"`
+	// The hostname.
+	//
 	// example:
 	//
 	// hostnames
-	Hostname           *string                                                 `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
+	Hostname *string `json:"Hostname,omitempty" xml:"Hostname,omitempty"`
+	// The list of input parameter items.
 	InputParamItemList []*DescribeAttacksResponseBodyAttacksInputParamItemList `json:"InputParamItemList,omitempty" xml:"InputParamItemList,omitempty" type:"Repeated"`
-	InstallType        *int64                                                  `json:"InstallType,omitempty" xml:"InstallType,omitempty"`
+	// The installation method. Valid values:
+	//
+	// - 1: Static installation.
+	//
+	// - 2: Dynamic installation.
+	//
+	// - 3: ACK installation.
+	//
+	// example:
+	//
+	// 1
+	InstallType *int64 `json:"InstallType,omitempty" xml:"InstallType,omitempty"`
+	// The IP address information.
+	//
 	// example:
 	//
 	// 47.92.92.85
 	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The JDK version.
+	//
 	// example:
 	//
 	// 1.8.0_342
 	Jdk *string `json:"Jdk,omitempty" xml:"Jdk,omitempty"`
+	// The language.
+	//
 	// example:
 	//
 	// cn
 	Language *string `json:"Language,omitempty" xml:"Language,omitempty"`
+	// The language version of the application descriptor.
+	//
 	// example:
 	//
 	// 1.0
 	LanguageVersion *string `json:"LanguageVersion,omitempty" xml:"LanguageVersion,omitempty"`
-	LlmAsset        *bool   `json:"LlmAsset,omitempty" xml:"LlmAsset,omitempty"`
+	// Indicates whether the attack involves large language model assets.
+	LlmAsset *bool `json:"LlmAsset,omitempty" xml:"LlmAsset,omitempty"`
+	// The timestamp of the earliest message currently stored in the topic.
+	//
 	// example:
 	//
 	// 1727281449756
-	MaxTimestamp *int64  `json:"MaxTimestamp,omitempty" xml:"MaxTimestamp,omitempty"`
-	Message      *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	MaxTimestamp *int64 `json:"MaxTimestamp,omitempty" xml:"MaxTimestamp,omitempty"`
+	// The attack information.
+	//
+	// example:
+	//
+	// Reads sensitive files through a dangerous stack
+	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The request method.
+	//
 	// example:
 	//
 	// POST
 	Method *string `json:"Method,omitempty" xml:"Method,omitempty"`
+	// The middleware instance ID.
+	//
 	// example:
 	//
 	// null
 	MiddlewareInstanceId *string `json:"MiddlewareInstanceId,omitempty" xml:"MiddlewareInstanceId,omitempty"`
+	// The timestamp of the latest message currently stored in the topic.
+	//
 	// example:
 	//
 	// 1727281449756
 	MinTimestamp *int64 `json:"MinTimestamp,omitempty" xml:"MinTimestamp,omitempty"`
+	// The operating system type of the server.
+	//
 	// example:
 	//
 	// linux
 	Os *string `json:"Os,omitempty" xml:"Os,omitempty"`
+	// The system architecture.
+	//
 	// example:
 	//
 	// linux
 	OsArch *string `json:"OsArch,omitempty" xml:"OsArch,omitempty"`
+	// The model name.
+	//
 	// example:
 	//
 	// aliyun_V3_5.1
 	OsVersion *string `json:"OsVersion,omitempty" xml:"OsVersion,omitempty"`
+	// The database information.
+	//
 	// example:
 	//
 	// PUBLIC_CLOUD
 	Param *string `json:"Param,omitempty" xml:"Param,omitempty"`
+	// The response body.
+	//
 	// example:
 	//
 	// 245256
 	Payload *string `json:"Payload,omitempty" xml:"Payload,omitempty"`
+	// The minimum packet length.
+	//
 	// example:
 	//
 	// 100
 	PayloadLength *int64 `json:"PayloadLength,omitempty" xml:"PayloadLength,omitempty"`
+	// The process.
+	//
 	// example:
 	//
 	// 29719
 	Pid *string `json:"Pid,omitempty" xml:"Pid,omitempty"`
+	// The RASP version.
+	//
 	// example:
 	//
 	// php
 	RaspVersion *string `json:"RaspVersion,omitempty" xml:"RaspVersion,omitempty"`
+	// The geographical information.
+	//
 	// example:
 	//
 	// cn-shanghai
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
+	// The IP address of the attacker.
+	//
 	// example:
 	//
 	// 192.168.1.1
 	Remote *string `json:"Remote,omitempty" xml:"Remote,omitempty"`
+	// The subject alternative name of the certificate.
+	//
 	// example:
 	//
-	// [{\\"TagKey\\": \\"acs:rm:rgId\\", \\"TagValue\\": \\"rg-aek25bwhtt22cjq\\"}]
+	// [{\"TagKey\": \"acs:rm:rgId\", \"TagValue\": \"rg-aek25bwhtt22cjq\"}]
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
+	// The defense status.
+	//
 	// example:
 	//
 	// 2
 	RuleResult *string `json:"RuleResult,omitempty" xml:"RuleResult,omitempty"`
+	// The severity level of the attack. Valid values:
+	//
+	// - low: Low.
+	//
+	// - medium: Medium.
+	//
+	// - high: High.
+	//
 	// example:
 	//
 	// low
-	Severity   *string   `json:"Severity,omitempty" xml:"Severity,omitempty"`
+	Severity *string `json:"Severity,omitempty" xml:"Severity,omitempty"`
+	// The list of stack traces.
 	Stacktrace []*string `json:"Stacktrace,omitempty" xml:"Stacktrace,omitempty" type:"Repeated"`
+	// The latest occurrence time. The value is a UNIX timestamp in seconds.
+	//
 	// example:
 	//
 	// 1724033134746
 	Time *string `json:"Time,omitempty" xml:"Time,omitempty"`
+	// The timestamp.
+	//
 	// example:
 	//
 	// 1712284140
 	Timestamp *int64 `json:"Timestamp,omitempty" xml:"Timestamp,omitempty"`
+	// The attack type.
+	//
 	// example:
 	//
 	// exact
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// unionId。
+	// The union ID.
 	//
 	// example:
 	//
 	// 23yaet4dg6ek3s7aj
 	UnionId *string `json:"UnionId,omitempty" xml:"UnionId,omitempty"`
+	// The request URL.
+	//
 	// example:
 	//
 	// https://other-general-huadong1.oss-cn-hangzhou.aliyuncs.com/uploadWidget/TaxiInvoice_01.jpeg
@@ -687,14 +797,20 @@ func (s *DescribeAttacksResponseBodyAttacks) Validate() error {
 }
 
 type DescribeAttacksResponseBodyAttacksInputParamItemList struct {
+	// The processed key.
+	//
 	// example:
 	//
 	// 4E7772EA-1AD0-5583-BA55-A4****
 	ProcessedKey *string `json:"ProcessedKey,omitempty" xml:"ProcessedKey,omitempty"`
+	// The original key.
+	//
 	// example:
 	//
 	// 4E7772EA-1AD0-5583-BA55-A4****
 	RawKey *string `json:"RawKey,omitempty" xml:"RawKey,omitempty"`
+	// The value.
+	//
 	// example:
 	//
 	// 10.101.9.189

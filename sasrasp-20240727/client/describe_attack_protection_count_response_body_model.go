@@ -28,34 +28,50 @@ type iDescribeAttackProtectionCountResponseBody interface {
 }
 
 type DescribeAttackProtectionCountResponseBody struct {
+	// The number of blocked high-risk alerts.
+	//
 	// example:
 	//
 	// 0
 	BlockHighCount *int64 `json:"BlockHighCount,omitempty" xml:"BlockHighCount,omitempty"`
+	// The number of blocked low-risk alerts.
+	//
 	// example:
 	//
 	// 0
 	BlockLowCount *int64 `json:"BlockLowCount,omitempty" xml:"BlockLowCount,omitempty"`
+	// The number of blocked medium-risk alerts.
+	//
 	// example:
 	//
 	// 0
 	BlockMediumCount *int64 `json:"BlockMediumCount,omitempty" xml:"BlockMediumCount,omitempty"`
+	// The number of monitored high-risk alerts.
+	//
 	// example:
 	//
 	// 0
 	MonitorHighCount *int64 `json:"MonitorHighCount,omitempty" xml:"MonitorHighCount,omitempty"`
+	// The number of monitored low-risk alerts.
+	//
 	// example:
 	//
 	// 0
 	MonitorLowCount *int64 `json:"MonitorLowCount,omitempty" xml:"MonitorLowCount,omitempty"`
+	// The number of monitored medium-risk alerts.
+	//
 	// example:
 	//
 	// 0
 	MonitorMediumCount *int64 `json:"MonitorMediumCount,omitempty" xml:"MonitorMediumCount,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 400E8C8C-ADD3-5F25-9038-BDC057841D20
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of requests.
+	//
 	// example:
 	//
 	// 61134279
