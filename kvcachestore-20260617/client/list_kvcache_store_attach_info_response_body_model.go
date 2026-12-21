@@ -26,7 +26,7 @@ type iListKVCacheStoreAttachInfoResponseBody interface {
 type ListKVCacheStoreAttachInfoResponseBody struct {
 	// The list of mount information.
 	AttachInfos []*ListKVCacheStoreAttachInfoResponseBodyAttachInfos `json:"AttachInfos,omitempty" xml:"AttachInfos,omitempty" type:"Repeated"`
-	// The query token, which is used to query the next batch of data.
+	// The query token. This token is used to query the next batch of data.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListKVCacheStoreAttachInfoResponseBody struct {
 	//
 	// B127704C-ECB1-5B0A-AA9C-8F394A6F179F
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned for paging in a paged query.
+	// The total number of entries returned for paging.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *ListKVCacheStoreAttachInfoResponseBody) Validate() error {
 }
 
 type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
-	// The time of the last mount operation in ISO 8601 format. If the instance is not mounted, the value is null.
+	// The time of the last mount operation. The time follows the ISO 8601 standard. If the instance is not mounted, null is returned.
 	//
 	// example:
 	//
@@ -146,7 +146,7 @@ type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
 	//
 	// 100
 	Capacity *int64 `json:"Capacity,omitempty" xml:"Capacity,omitempty"`
-	// The SN of the NVMe controller. This parameter is returned only when Protocol is set to nvme.
+	// The NVMe controller SN. This parameter is returned only when protocol is set to nvme.
 	//
 	// example:
 	//
@@ -170,7 +170,7 @@ type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
 	//
 	// mp-xxxxx
 	MountPointId *string `json:"MountPointId,omitempty" xml:"MountPointId,omitempty"`
-	// The NGUID of the NVMe channel device. This parameter is returned only when Protocol is set to nvme.
+	// The NGUID of the NVMe channel device. This parameter is returned only when protocol is set to nvme.
 	//
 	// example:
 	//
@@ -188,7 +188,7 @@ type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The mount status. Valid values: Attaching, Attached, and Detaching. After the instance is unmounted, the record is deleted and not returned.
+	// The mount status. Valid values: Attaching, Attached, and Detaching. The record is deleted and not returned after the unmount operation is completed.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type ListKVCacheStoreAttachInfoResponseBodyAttachInfos struct {
 	//
 	// preview
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The ID of the compute-side VSC.
+	// The compute-side VSC ID.
 	//
 	// example:
 	//

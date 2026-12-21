@@ -9,6 +9,8 @@ type iListKVCacheStoreAttachInfoRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetInstanceId(v string) *ListKVCacheStoreAttachInfoRequest
+	GetInstanceId() *string
 	SetKvcsIds(v []*string) *ListKVCacheStoreAttachInfoRequest
 	GetKvcsIds() []*string
 	SetMaxResults(v int64) *ListKVCacheStoreAttachInfoRequest
@@ -26,7 +28,13 @@ type iListKVCacheStoreAttachInfoRequest interface {
 }
 
 type ListKVCacheStoreAttachInfoRequest struct {
-	// The list of KvcsIds of the KVCacheStores to query. You can specify up to 100 KvcsIds.
+	// The compute instance ID.
+	//
+	// example:
+	//
+	// i-dhag651dsda
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The list of KVCacheStore KvcsIds to query. You can specify up to 100 IDs.
 	//
 	// This parameter is required.
 	KvcsIds []*string `json:"KvcsIds,omitempty" xml:"KvcsIds,omitempty" type:"Repeated"`
@@ -38,25 +46,25 @@ type ListKVCacheStoreAttachInfoRequest struct {
 	//
 	// 20
 	MaxResults *int64 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The query token. Set the value to the NextToken value returned from the previous call. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
+	// The query token. Set the value to the NextToken value returned in the last call to this operation. You do not need to specify this parameter for the first call. If NextToken is specified, the PageSize and PageNumber request parameters become invalid, and the TotalCount value in the response is invalid.
 	//
 	// example:
 	//
 	// your-client-token
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number for paging. This parameter is used together with PageSize for a paged query. If the specified page number exceeds the total number of pages, the last page is returned.
+	// The page number for paging. This parameter is used together with PageSize. If the specified page number exceeds the total number of pages, the last page is returned.
 	//
 	// example:
 	//
 	// 6
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The settings for the number of entries per page for paging in a paged query.
+	// The settings for the number of entries per page in paging.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region ID, such as cn-hangzhou.
+	// The region ID. Example: cn-hangzhou.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +72,7 @@ type ListKVCacheStoreAttachInfoRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the compute-side VSC. If you specify this parameter, the mount records are filtered by the specified VSC.
+	// The compute-side VSC ID. If you specify this parameter, the mount records are filtered by the specified VSC.
 	//
 	// example:
 	//
@@ -78,6 +86,10 @@ func (s ListKVCacheStoreAttachInfoRequest) String() string {
 
 func (s ListKVCacheStoreAttachInfoRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ListKVCacheStoreAttachInfoRequest) GetInstanceId() *string {
+	return s.InstanceId
 }
 
 func (s *ListKVCacheStoreAttachInfoRequest) GetKvcsIds() []*string {
@@ -106,6 +118,11 @@ func (s *ListKVCacheStoreAttachInfoRequest) GetRegionId() *string {
 
 func (s *ListKVCacheStoreAttachInfoRequest) GetVscId() *string {
 	return s.VscId
+}
+
+func (s *ListKVCacheStoreAttachInfoRequest) SetInstanceId(v string) *ListKVCacheStoreAttachInfoRequest {
+	s.InstanceId = &v
+	return s
 }
 
 func (s *ListKVCacheStoreAttachInfoRequest) SetKvcsIds(v []*string) *ListKVCacheStoreAttachInfoRequest {

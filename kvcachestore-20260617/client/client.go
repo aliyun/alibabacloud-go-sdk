@@ -636,7 +636,7 @@ func (client *Client) GetKVCacheStore(request *GetKVCacheStoreRequest) (_result 
 //
 // Description:
 //
-// This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.
+// This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.
 //
 //   - A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.
 //
@@ -657,6 +657,10 @@ func (client *Client) ListKVCacheStoreAttachInfoWithOptions(request *ListKVCache
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.InstanceId) {
+		query["InstanceId"] = request.InstanceId
+	}
+
 	if !dara.IsNil(request.KvcsIds) {
 		query["KvcsIds"] = request.KvcsIds
 	}
@@ -714,7 +718,7 @@ func (client *Client) ListKVCacheStoreAttachInfoWithOptions(request *ListKVCache
 //
 // Description:
 //
-// This operation has no status restrictions on KVCacheStore. If a KVCacheStore is in the Creating state, an empty list is returned.
+// This operation has no status restrictions on KVCacheStore. If the KVCacheStore is in the Creating state, an empty list is returned.
 //
 //   - A KVCacheStore can be mounted to multiple VSCs. Multiple mount records may be returned for each KVCacheStore.
 //
