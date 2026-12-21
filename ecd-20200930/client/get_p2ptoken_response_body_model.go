@@ -16,7 +16,7 @@ type iGetP2PTokenResponseBody interface {
 }
 
 type GetP2PTokenResponseBody struct {
-	// The short-lived P2P token, which is valid for 10 minutes.
+	// The short-lived P2P credential, which is valid for 10 minutes.
 	//
 	// example:
 	//

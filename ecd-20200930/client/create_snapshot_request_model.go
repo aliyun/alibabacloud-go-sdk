@@ -15,6 +15,8 @@ type iCreateSnapshotRequest interface {
 	GetDesktopId() *string
 	SetRegionId(v string) *CreateSnapshotRequest
 	GetRegionId() *string
+	SetRetentionDays(v int32) *CreateSnapshotRequest
+	GetRetentionDays() *int32
 	SetSnapshotName(v string) *CreateSnapshotRequest
 	GetSnapshotName() *string
 	SetSourceDiskType(v string) *CreateSnapshotRequest
@@ -28,7 +30,7 @@ type CreateSnapshotRequest struct {
 	//
 	// testDescription
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The ID of the cloud computer.
+	// The ID of the cloud desktop.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +38,7 @@ type CreateSnapshotRequest struct {
 	//
 	// ecd-gx2x1dhsmucyy****"
 	DesktopId *string `json:"DesktopId,omitempty" xml:"DesktopId,omitempty"`
-	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the most recent region list.
+	// The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/196646.html) operation to query the list of regions supported by Elastic Desktop Service.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +46,13 @@ type CreateSnapshotRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The name of the snapshot. The name must be 2 to 127 characters in length. The name must start with a letter. The name can contain letters, digits, underscores (_), and hyphens (-). The name cannot start with `auto` because snapshots whose names start with auto are recognized as automatic snapshots.
+	// The number of days for which the snapshot is retained. Valid values: 1 to 180. If you do not specify this parameter, the original retention behavior applies.
+	//
+	// example:
+	//
+	// 7
+	RetentionDays *int32 `json:"RetentionDays,omitempty" xml:"RetentionDays,omitempty"`
+	// The display name of the snapshot. The name must be 2 to 127 characters in length and start with a letter or a Chinese character. It can contain digits, underscores (_), and hyphens (-). To prevent name conflicts with automatic snapshots, the name cannot start with `auto`.
 	//
 	// This parameter is required.
 	//
@@ -53,24 +61,6 @@ type CreateSnapshotRequest struct {
 	// testSnapshotName
 	SnapshotName *string `json:"SnapshotName,omitempty" xml:"SnapshotName,omitempty"`
 	// The type of the disk for which you want to create a snapshot.
-	//
-	// Valid values:
-	//
-	// - system: system disk
-	//
-	//   <!-- -->
-	//
-	//   <!-- -->
-	//
-	//   <!-- -->
-	//
-	// - data: data disk
-	//
-	//   <!-- -->
-	//
-	//   <!-- -->
-	//
-	//   <!-- -->
 	//
 	// This parameter is required.
 	//
@@ -100,6 +90,10 @@ func (s *CreateSnapshotRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
+func (s *CreateSnapshotRequest) GetRetentionDays() *int32 {
+	return s.RetentionDays
+}
+
 func (s *CreateSnapshotRequest) GetSnapshotName() *string {
 	return s.SnapshotName
 }
@@ -120,6 +114,11 @@ func (s *CreateSnapshotRequest) SetDesktopId(v string) *CreateSnapshotRequest {
 
 func (s *CreateSnapshotRequest) SetRegionId(v string) *CreateSnapshotRequest {
 	s.RegionId = &v
+	return s
+}
+
+func (s *CreateSnapshotRequest) SetRetentionDays(v int32) *CreateSnapshotRequest {
+	s.RetentionDays = &v
 	return s
 }
 

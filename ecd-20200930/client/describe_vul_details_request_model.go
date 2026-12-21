@@ -28,17 +28,17 @@ type DescribeVulDetailsRequest struct {
 	//
 	// RHSA-2020:1176: avahi security update
 	AliasName *string `json:"AliasName,omitempty" xml:"AliasName,omitempty"`
-	// The language of the request and response. Valid values:
+	// The language of the request and response messages. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The RPM name. You can call [DescribeVulList](https://help.aliyun.com/document_detail/223907.html) to obtain this value.
+	// The RPM name.
 	//
 	// This parameter is required.
 	//
@@ -56,9 +56,9 @@ type DescribeVulDetailsRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The vulnerability type. Valid values:
 	//
-	// - cve: Linux software vulnerability
+	// - cve: Linux software vulnerability.
 	//
-	// - sys: Windows system vulnerability
+	// - sys: Windows system vulnerability.
 	//
 	// This parameter is required.
 	//

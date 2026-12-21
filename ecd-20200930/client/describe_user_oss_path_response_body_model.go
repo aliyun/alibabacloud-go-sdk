@@ -16,7 +16,7 @@ type iDescribeUserOssPathResponseBody interface {
 }
 
 type DescribeUserOssPathResponseBody struct {
-	// The OSS path associated with the current user by Elastic Desktop Service.
+	// The OSS path associated with the current user by Wuying Workspace.
 	//
 	// example:
 	//

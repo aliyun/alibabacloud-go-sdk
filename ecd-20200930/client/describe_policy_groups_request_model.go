@@ -73,10 +73,6 @@ type DescribePolicyGroupsRequest struct {
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The IDs of the cloud desktop policies.
-	//
-	// example:
-	//
-	// system-all-enabled-policy
 	PolicyGroupId []*string `json:"PolicyGroupId,omitempty" xml:"PolicyGroupId,omitempty" type:"Repeated"`
 	// The region ID. You can call the [DescribeRegions](~~DescribeRegions~~) operation to query the list of regions supported by Wuying Workspace.
 	//

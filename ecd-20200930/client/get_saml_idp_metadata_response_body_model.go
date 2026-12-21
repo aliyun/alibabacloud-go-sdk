@@ -22,7 +22,7 @@ type GetSamlIdpMetadataResponseBody struct {
 	//
 	// &lt;EntityDescriptor ID********Descriptor&gt;
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The unique identifier of the request.
+	// The unique identifier of the API request.
 	//
 	// example:
 	//

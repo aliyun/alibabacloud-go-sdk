@@ -139,6 +139,24 @@ type DescribeCenterPolicyListResponseBodyDescribePolicyGroups struct {
 	AppContentProtection *string `json:"AppContentProtection,omitempty" xml:"AppContentProtection,omitempty"`
 	// The list of custom OSS buckets for mobile screenshots in screen capture prevention.
 	AppScreenshotBuckets []*DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAppScreenshotBuckets `json:"AppScreenshotBuckets,omitempty" xml:"AppScreenshotBuckets,omitempty" type:"Repeated"`
+	// The color of the mobile screenshot reminder text in hexadecimal format.
+	//
+	// example:
+	//
+	// #000000
+	AppScreenshotNoticeColor *string `json:"AppScreenshotNoticeColor,omitempty" xml:"AppScreenshotNoticeColor,omitempty"`
+	// The mobile screenshot reminder text in English.
+	//
+	// example:
+	//
+	// Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.
+	AppScreenshotNoticeEn *string `json:"AppScreenshotNoticeEn,omitempty" xml:"AppScreenshotNoticeEn,omitempty"`
+	// The mobile screenshot reminder text in Chinese.
+	//
+	// example:
+	//
+	// 禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚
+	AppScreenshotNoticeZh *string `json:"AppScreenshotNoticeZh,omitempty" xml:"AppScreenshotNoticeZh,omitempty"`
 	// The IP address whitelist for client access.
 	AuthorizeAccessPolicyRules []*DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules `json:"AuthorizeAccessPolicyRules,omitempty" xml:"AuthorizeAccessPolicyRules,omitempty" type:"Repeated"`
 	// The list of security group control rules.
@@ -609,6 +627,12 @@ type DescribeCenterPolicyListResponseBodyDescribePolicyGroups struct {
 	//
 	// 30
 	MemorySingleRateLimit *int32 `json:"MemorySingleRateLimit,omitempty" xml:"MemorySingleRateLimit,omitempty"`
+	// The MindCenter policy configuration.
+	//
+	// example:
+	//
+	// {\"items\":[\"English\",1],\"enabled\":true}
+	MindCenterConfig *string `json:"MindCenterConfig,omitempty" xml:"MindCenterConfig,omitempty"`
 	// Specifies whether to provide a restart button on the floating ball when you connect to a cloud desktop from a mobile client (Android client<props="china"> and iOS client).
 	//
 	// > This parameter applies only to mobile clients of V7.4 or later.
@@ -1155,6 +1179,18 @@ func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetAppScreens
 	return s.AppScreenshotBuckets
 }
 
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetAppScreenshotNoticeColor() *string {
+	return s.AppScreenshotNoticeColor
+}
+
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetAppScreenshotNoticeEn() *string {
+	return s.AppScreenshotNoticeEn
+}
+
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetAppScreenshotNoticeZh() *string {
+	return s.AppScreenshotNoticeZh
+}
+
 func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetAuthorizeAccessPolicyRules() []*DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules {
 	return s.AuthorizeAccessPolicyRules
 }
@@ -1429,6 +1465,10 @@ func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetMemorySamp
 
 func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetMemorySingleRateLimit() *int32 {
 	return s.MemorySingleRateLimit
+}
+
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetMindCenterConfig() *string {
+	return s.MindCenterConfig
 }
 
 func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) GetMobileRestart() *string {
@@ -1782,6 +1822,21 @@ func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetAppScreens
 	return s
 }
 
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetAppScreenshotNoticeColor(v string) *DescribeCenterPolicyListResponseBodyDescribePolicyGroups {
+	s.AppScreenshotNoticeColor = &v
+	return s
+}
+
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetAppScreenshotNoticeEn(v string) *DescribeCenterPolicyListResponseBodyDescribePolicyGroups {
+	s.AppScreenshotNoticeEn = &v
+	return s
+}
+
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetAppScreenshotNoticeZh(v string) *DescribeCenterPolicyListResponseBodyDescribePolicyGroups {
+	s.AppScreenshotNoticeZh = &v
+	return s
+}
+
 func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetAuthorizeAccessPolicyRules(v []*DescribeCenterPolicyListResponseBodyDescribePolicyGroupsAuthorizeAccessPolicyRules) *DescribeCenterPolicyListResponseBodyDescribePolicyGroups {
 	s.AuthorizeAccessPolicyRules = v
 	return s
@@ -2124,6 +2179,11 @@ func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetMemorySamp
 
 func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetMemorySingleRateLimit(v int32) *DescribeCenterPolicyListResponseBodyDescribePolicyGroups {
 	s.MemorySingleRateLimit = &v
+	return s
+}
+
+func (s *DescribeCenterPolicyListResponseBodyDescribePolicyGroups) SetMindCenterConfig(v string) *DescribeCenterPolicyListResponseBodyDescribePolicyGroups {
+	s.MindCenterConfig = &v
 	return s
 }
 

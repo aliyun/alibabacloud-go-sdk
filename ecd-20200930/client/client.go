@@ -3673,6 +3673,18 @@ func (client *Client) CreateCenterPolicyWithOptions(request *CreateCenterPolicyR
 		query["AppScreenshotBuckets"] = request.AppScreenshotBuckets
 	}
 
+	if !dara.IsNil(request.AppScreenshotNoticeColor) {
+		query["AppScreenshotNoticeColor"] = request.AppScreenshotNoticeColor
+	}
+
+	if !dara.IsNil(request.AppScreenshotNoticeEn) {
+		query["AppScreenshotNoticeEn"] = request.AppScreenshotNoticeEn
+	}
+
+	if !dara.IsNil(request.AppScreenshotNoticeZh) {
+		query["AppScreenshotNoticeZh"] = request.AppScreenshotNoticeZh
+	}
+
 	if !dara.IsNil(request.AuthorizeAccessPolicyRule) {
 		query["AuthorizeAccessPolicyRule"] = request.AuthorizeAccessPolicyRule
 	}
@@ -3919,6 +3931,10 @@ func (client *Client) CreateCenterPolicyWithOptions(request *CreateCenterPolicyR
 
 	if !dara.IsNil(request.MemorySingleRateLimit) {
 		query["MemorySingleRateLimit"] = request.MemorySingleRateLimit
+	}
+
+	if !dara.IsNil(request.MindCenterConfig) {
+		query["MindCenterConfig"] = request.MindCenterConfig
 	}
 
 	if !dara.IsNil(request.MobileRestart) {
@@ -7442,11 +7458,11 @@ func (client *Client) CreateSimpleOfficeSite(request *CreateSimpleOfficeSiteRequ
 
 // Summary:
 //
-// Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.
+// Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.
 //
 // Description:
 //
-// The cloud computer must be in the **Running*	- or **Stopped*	- state.
+// The cloud desktop must be in the **Running*	- or **Stopped*	- state.
 //
 // @param request - CreateSnapshotRequest
 //
@@ -7471,6 +7487,10 @@ func (client *Client) CreateSnapshotWithOptions(request *CreateSnapshotRequest, 
 
 	if !dara.IsNil(request.RegionId) {
 		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.RetentionDays) {
+		query["RetentionDays"] = request.RetentionDays
 	}
 
 	if !dara.IsNil(request.SnapshotName) {
@@ -7506,11 +7526,11 @@ func (client *Client) CreateSnapshotWithOptions(request *CreateSnapshotRequest, 
 
 // Summary:
 //
-// Create a snapshot for a disk of a cloud computer to back up or restore the data on the disk.
+// Creates a snapshot for a cloud desktop disk to back up and restore data on the disk.
 //
 // Description:
 //
-// The cloud computer must be in the **Running*	- or **Stopped*	- state.
+// The cloud desktop must be in the **Running*	- or **Stopped*	- state.
 //
 // @param request - CreateSnapshotRequest
 //
@@ -18363,7 +18383,7 @@ func (client *Client) DescribeUserConnectionRecords(request *DescribeUserConnect
 
 // Summary:
 //
-// Queries the Object Storage Service (OSS) path associated with a specified user.
+// Queries the Object Storage Service (OSS) paths associated with a specified user.
 //
 // @param request - DescribeUserOssPathRequest
 //
@@ -18407,7 +18427,7 @@ func (client *Client) DescribeUserOssPathWithOptions(request *DescribeUserOssPat
 
 // Summary:
 //
-// Queries the Object Storage Service (OSS) path associated with a specified user.
+// Queries the Object Storage Service (OSS) paths associated with a specified user.
 //
 // @param request - DescribeUserOssPathRequest
 //
@@ -20745,7 +20765,7 @@ func (client *Client) GetOfficeSiteSsoStatus(request *GetOfficeSiteSsoStatusRequ
 
 // Summary:
 //
-// Obtains the on-device network redirection credential.
+// Obtains the on-device network redirection credentials.
 //
 // @param request - GetP2PTokenRequest
 //
@@ -20793,7 +20813,7 @@ func (client *Client) GetP2PTokenWithOptions(request *GetP2PTokenRequest, runtim
 
 // Summary:
 //
-// Obtains the on-device network redirection credential.
+// Obtains the on-device network redirection credentials.
 //
 // @param request - GetP2PTokenRequest
 //
@@ -23160,6 +23180,18 @@ func (client *Client) ModifyCenterPolicyWithOptions(request *ModifyCenterPolicyR
 		query["AppScreenshotBuckets"] = request.AppScreenshotBuckets
 	}
 
+	if !dara.IsNil(request.AppScreenshotNoticeColor) {
+		query["AppScreenshotNoticeColor"] = request.AppScreenshotNoticeColor
+	}
+
+	if !dara.IsNil(request.AppScreenshotNoticeEn) {
+		query["AppScreenshotNoticeEn"] = request.AppScreenshotNoticeEn
+	}
+
+	if !dara.IsNil(request.AppScreenshotNoticeZh) {
+		query["AppScreenshotNoticeZh"] = request.AppScreenshotNoticeZh
+	}
+
 	if !dara.IsNil(request.AuthorizeAccessPolicyRule) {
 		query["AuthorizeAccessPolicyRule"] = request.AuthorizeAccessPolicyRule
 	}
@@ -23402,6 +23434,10 @@ func (client *Client) ModifyCenterPolicyWithOptions(request *ModifyCenterPolicyR
 
 	if !dara.IsNil(request.MemorySingleRateLimit) {
 		query["MemorySingleRateLimit"] = request.MemorySingleRateLimit
+	}
+
+	if !dara.IsNil(request.MindCenterConfig) {
+		query["MindCenterConfig"] = request.MindCenterConfig
 	}
 
 	if !dara.IsNil(request.MobileRestart) {
@@ -24257,9 +24293,13 @@ func (client *Client) ModifyCustomizedListHeaders(request *ModifyCustomizedListH
 //
 // - Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see [Billing overview](https://help.aliyun.com/document_detail/188395.html).
 //
-// - When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.
+// - Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:
 //
-// - After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+//   - When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.
+//
+//   - When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.
+//
+// - After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
 //
 // <props="china">When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see [Change the billing method from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/439964.html).
 //
@@ -24343,9 +24383,13 @@ func (client *Client) ModifyDesktopChargeTypeWithOptions(request *ModifyDesktopC
 //
 // - Before you call this operation, make sure that you fully understand the billing methods of cloud desktops. For more information, see [Billing overview](https://help.aliyun.com/document_detail/188395.html).
 //
-// - When you call this operation, make sure that the target cloud desktop is in the Running or Stopped state and has no overdue payments.
+// - Before you call this operation, make sure that the target cloud desktop has no overdue payments and meets the following status requirements:
 //
-// - After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the Upgrade/Downgrade state and does not support other operations, such as starting, stopping, or changing configurations.
+//   - When you change the billing method from pay-as-you-go or monthly duration package to subscription (unlimited duration), the cloud desktop must be in the Running state. If the cloud desktop is stopped or in hibernation, start or wake it up first, and then change the billing method after it enters the Running state.
+//
+//   - When you change the billing method from subscription or monthly duration package to pay-as-you-go, the cloud desktop can be in the Running or Stopped state.
+//
+// - After the order is paid, the system starts to change the billing method of the cloud desktop. During the change, the cloud desktop is in the specification change state and does not support other operations, such as starting, stopping, or changing configurations.
 //
 // <props="china">When you change the billing method from subscription to pay-as-you-go, a refund quota limit applies. For more information, see [Change the billing method from subscription to pay-as-you-go](https://help.aliyun.com/document_detail/439964.html).
 //

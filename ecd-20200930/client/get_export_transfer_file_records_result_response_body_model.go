@@ -18,9 +18,9 @@ type iGetExportTransferFileRecordsResultResponseBody interface {
 }
 
 type GetExportTransferFileRecordsResultResponseBody struct {
-	// Indicates whether the export task is complete.
+	// Indicates whether the export task is completed.
 	IsCompleted *bool `json:"IsCompleted,omitempty" xml:"IsCompleted,omitempty"`
-	// The unique identifier of the API request.
+	// The ID of the request.
 	//
 	// example:
 	//

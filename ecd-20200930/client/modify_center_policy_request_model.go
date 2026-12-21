@@ -21,6 +21,12 @@ type iModifyCenterPolicyRequest interface {
 	GetAppContentProtection() *string
 	SetAppScreenshotBuckets(v []*ModifyCenterPolicyRequestAppScreenshotBuckets) *ModifyCenterPolicyRequest
 	GetAppScreenshotBuckets() []*ModifyCenterPolicyRequestAppScreenshotBuckets
+	SetAppScreenshotNoticeColor(v string) *ModifyCenterPolicyRequest
+	GetAppScreenshotNoticeColor() *string
+	SetAppScreenshotNoticeEn(v string) *ModifyCenterPolicyRequest
+	GetAppScreenshotNoticeEn() *string
+	SetAppScreenshotNoticeZh(v string) *ModifyCenterPolicyRequest
+	GetAppScreenshotNoticeZh() *string
 	SetAuthorizeAccessPolicyRule(v []*ModifyCenterPolicyRequestAuthorizeAccessPolicyRule) *ModifyCenterPolicyRequest
 	GetAuthorizeAccessPolicyRule() []*ModifyCenterPolicyRequestAuthorizeAccessPolicyRule
 	SetAuthorizeSecurityPolicyRule(v []*ModifyCenterPolicyRequestAuthorizeSecurityPolicyRule) *ModifyCenterPolicyRequest
@@ -143,6 +149,8 @@ type iModifyCenterPolicyRequest interface {
 	GetMemorySampleDuration() *int32
 	SetMemorySingleRateLimit(v int32) *ModifyCenterPolicyRequest
 	GetMemorySingleRateLimit() *int32
+	SetMindCenterConfig(v string) *ModifyCenterPolicyRequest
+	GetMindCenterConfig() *string
 	SetMobileRestart(v string) *ModifyCenterPolicyRequest
 	GetMobileRestart() *string
 	SetMobileSafeMenu(v string) *ModifyCenterPolicyRequest
@@ -354,6 +362,24 @@ type ModifyCenterPolicyRequest struct {
 	AppContentProtection *string `json:"AppContentProtection,omitempty" xml:"AppContentProtection,omitempty"`
 	// The list of custom OSS buckets for mobile screenshots used for screen capture prevention.
 	AppScreenshotBuckets []*ModifyCenterPolicyRequestAppScreenshotBuckets `json:"AppScreenshotBuckets,omitempty" xml:"AppScreenshotBuckets,omitempty" type:"Repeated"`
+	// The color of the mobile screenshot reminder text in hexadecimal format.
+	//
+	// example:
+	//
+	// #000000
+	AppScreenshotNoticeColor *string `json:"AppScreenshotNoticeColor,omitempty" xml:"AppScreenshotNoticeColor,omitempty"`
+	// The mobile screenshot reminder text (English).
+	//
+	// example:
+	//
+	// Screen recording and screenshots on the cloud desktop are prohibited. Your actions and content will be reported to the administrator and audited in real time.
+	AppScreenshotNoticeEn *string `json:"AppScreenshotNoticeEn,omitempty" xml:"AppScreenshotNoticeEn,omitempty"`
+	// The mobile screenshot reminder text (Chinese).
+	//
+	// example:
+	//
+	// 禁止对云电脑进行截屏、录屏。您的截屏/录屏动作及截屏/录屏的内容已实时上报管理员并纳入审计，违规行为将按公司相关规定予以处罚
+	AppScreenshotNoticeZh *string `json:"AppScreenshotNoticeZh,omitempty" xml:"AppScreenshotNoticeZh,omitempty"`
 	// The list of client IP address whitelists to add.
 	AuthorizeAccessPolicyRule []*ModifyCenterPolicyRequestAuthorizeAccessPolicyRule `json:"AuthorizeAccessPolicyRule,omitempty" xml:"AuthorizeAccessPolicyRule,omitempty" type:"Repeated"`
 	// The list of security group control rules to be added.
@@ -432,7 +458,7 @@ type ModifyCenterPolicyRequest struct {
 	//
 	// example:
 	//
-	// GLOBAL
+	// global
 	ClipboardScope *string `json:"ClipboardScope,omitempty" xml:"ClipboardScope,omitempty"`
 	// Specifies whether color enhancement is enabled in common scenarios for design and 3D applications.
 	//
@@ -746,6 +772,12 @@ type ModifyCenterPolicyRequest struct {
 	//
 	// 40
 	MemorySingleRateLimit *int32 `json:"MemorySingleRateLimit,omitempty" xml:"MemorySingleRateLimit,omitempty"`
+	// The MindCenter policy configuration.
+	//
+	// example:
+	//
+	// {\"items\":[\"English\",1],\"enabled\":true}
+	MindCenterConfig *string `json:"MindCenterConfig,omitempty" xml:"MindCenterConfig,omitempty"`
 	// Specifies whether to provide a restart button in the floating ball of the cloud desktop when you connect to the cloud desktop from a mobile client (Android client<props="china"> and iOS client).
 	//
 	// > This applies only to mobile clients of V7.4 or later.
@@ -1286,6 +1318,18 @@ func (s *ModifyCenterPolicyRequest) GetAppScreenshotBuckets() []*ModifyCenterPol
 	return s.AppScreenshotBuckets
 }
 
+func (s *ModifyCenterPolicyRequest) GetAppScreenshotNoticeColor() *string {
+	return s.AppScreenshotNoticeColor
+}
+
+func (s *ModifyCenterPolicyRequest) GetAppScreenshotNoticeEn() *string {
+	return s.AppScreenshotNoticeEn
+}
+
+func (s *ModifyCenterPolicyRequest) GetAppScreenshotNoticeZh() *string {
+	return s.AppScreenshotNoticeZh
+}
+
 func (s *ModifyCenterPolicyRequest) GetAuthorizeAccessPolicyRule() []*ModifyCenterPolicyRequestAuthorizeAccessPolicyRule {
 	return s.AuthorizeAccessPolicyRule
 }
@@ -1528,6 +1572,10 @@ func (s *ModifyCenterPolicyRequest) GetMemorySampleDuration() *int32 {
 
 func (s *ModifyCenterPolicyRequest) GetMemorySingleRateLimit() *int32 {
 	return s.MemorySingleRateLimit
+}
+
+func (s *ModifyCenterPolicyRequest) GetMindCenterConfig() *string {
+	return s.MindCenterConfig
 }
 
 func (s *ModifyCenterPolicyRequest) GetMobileRestart() *string {
@@ -1884,6 +1932,21 @@ func (s *ModifyCenterPolicyRequest) SetAppScreenshotBuckets(v []*ModifyCenterPol
 	return s
 }
 
+func (s *ModifyCenterPolicyRequest) SetAppScreenshotNoticeColor(v string) *ModifyCenterPolicyRequest {
+	s.AppScreenshotNoticeColor = &v
+	return s
+}
+
+func (s *ModifyCenterPolicyRequest) SetAppScreenshotNoticeEn(v string) *ModifyCenterPolicyRequest {
+	s.AppScreenshotNoticeEn = &v
+	return s
+}
+
+func (s *ModifyCenterPolicyRequest) SetAppScreenshotNoticeZh(v string) *ModifyCenterPolicyRequest {
+	s.AppScreenshotNoticeZh = &v
+	return s
+}
+
 func (s *ModifyCenterPolicyRequest) SetAuthorizeAccessPolicyRule(v []*ModifyCenterPolicyRequestAuthorizeAccessPolicyRule) *ModifyCenterPolicyRequest {
 	s.AuthorizeAccessPolicyRule = v
 	return s
@@ -2186,6 +2249,11 @@ func (s *ModifyCenterPolicyRequest) SetMemorySampleDuration(v int32) *ModifyCent
 
 func (s *ModifyCenterPolicyRequest) SetMemorySingleRateLimit(v int32) *ModifyCenterPolicyRequest {
 	s.MemorySingleRateLimit = &v
+	return s
+}
+
+func (s *ModifyCenterPolicyRequest) SetMindCenterConfig(v string) *ModifyCenterPolicyRequest {
+	s.MindCenterConfig = &v
 	return s
 }
 

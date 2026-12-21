@@ -16,7 +16,7 @@ type iCreateSnapshotResponseBody interface {
 }
 
 type CreateSnapshotResponseBody struct {
-	// The ID of the region.
+	// The ID of the request.
 	//
 	// example:
 	//

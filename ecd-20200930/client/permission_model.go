@@ -33,12 +33,16 @@ type iPermission interface {
 
 type Permission struct {
 	// The creation time.
+	//
+	// example:
+	//
+	// 2018-12-12T07:28:38Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
 	// The description.
 	//
 	// example:
 	//
-	// 示例安全组规则
+	// Sample security group rule
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The destination CIDR block.
 	//
@@ -47,14 +51,34 @@ type Permission struct {
 	// 198.51.100.0/24
 	DestCidrIp *string `json:"DestCidrIp,omitempty" xml:"DestCidrIp,omitempty"`
 	// The protocol type.
+	//
+	// example:
+	//
+	// TCP
 	IpProtocol *string `json:"IpProtocol,omitempty" xml:"IpProtocol,omitempty"`
 	// The NIC type.
+	//
+	// example:
+	//
+	// intranet
 	NicType *string `json:"NicType,omitempty" xml:"NicType,omitempty"`
 	// The policy.
+	//
+	// example:
+	//
+	// Accept
 	Policy *string `json:"Policy,omitempty" xml:"Policy,omitempty"`
 	// The port range.
+	//
+	// example:
+	//
+	// 80/80
 	PortRange *string `json:"PortRange,omitempty" xml:"PortRange,omitempty"`
 	// The priority.
+	//
+	// example:
+	//
+	// 1
 	Priority *string `json:"Priority,omitempty" xml:"Priority,omitempty"`
 	// The source CIDR block.
 	//
@@ -63,6 +87,10 @@ type Permission struct {
 	// 192.0.2.0/24
 	SourceCidrIp *string `json:"SourceCidrIp,omitempty" xml:"SourceCidrIp,omitempty"`
 	// The source port range.
+	//
+	// example:
+	//
+	// 80/80
 	SourcePortRange *string `json:"SourcePortRange,omitempty" xml:"SourcePortRange,omitempty"`
 }
 
