@@ -858,6 +858,10 @@ func (client *Client) CreateUserInvitationCodeWithOptions(request *CreateUserInv
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.AdDomain) {
+		body["AdDomain"] = request.AdDomain
+	}
+
 	if !dara.IsNil(request.EndUserId) {
 		body["EndUserId"] = request.EndUserId
 	}
@@ -868,6 +872,10 @@ func (client *Client) CreateUserInvitationCodeWithOptions(request *CreateUserInv
 
 	if !dara.IsNil(request.TerminalGroupId) {
 		body["TerminalGroupId"] = request.TerminalGroupId
+	}
+
+	if !dara.IsNil(request.UserType) {
+		body["UserType"] = request.UserType
 	}
 
 	if !dara.IsNil(request.ValidityMinutes) {
@@ -2327,6 +2335,10 @@ func (client *Client) ListUserInvitationCodesWithOptions(request *ListUserInvita
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.AdDomain) {
+		body["AdDomain"] = request.AdDomain
+	}
+
 	if !dara.IsNil(request.EndUserId) {
 		body["EndUserId"] = request.EndUserId
 	}
@@ -2357,6 +2369,10 @@ func (client *Client) ListUserInvitationCodesWithOptions(request *ListUserInvita
 
 	if !dara.IsNil(request.UserName) {
 		body["UserName"] = request.UserName
+	}
+
+	if !dara.IsNil(request.UserType) {
+		body["UserType"] = request.UserType
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -2484,7 +2500,7 @@ func (client *Client) ListVersionDistribution(request *ListVersionDistributionRe
 
 // Summary:
 //
-// Modifies the P2P single-desktop egress mode.
+// Modifies the egress mode of a single P2P desktop.
 //
 // @param request - ModifyP2pDesktopEgressModeRequest
 //
@@ -2536,7 +2552,7 @@ func (client *Client) ModifyP2pDesktopEgressModeWithOptions(request *ModifyP2pDe
 
 // Summary:
 //
-// Modifies the P2P single-desktop egress mode.
+// Modifies the egress mode of a single P2P desktop.
 //
 // @param request - ModifyP2pDesktopEgressModeRequest
 //

@@ -603,6 +603,10 @@ func (client *Client) CreateUserInvitationCodeWithContext(ctx context.Context, r
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.AdDomain) {
+		body["AdDomain"] = request.AdDomain
+	}
+
 	if !dara.IsNil(request.EndUserId) {
 		body["EndUserId"] = request.EndUserId
 	}
@@ -613,6 +617,10 @@ func (client *Client) CreateUserInvitationCodeWithContext(ctx context.Context, r
 
 	if !dara.IsNil(request.TerminalGroupId) {
 		body["TerminalGroupId"] = request.TerminalGroupId
+	}
+
+	if !dara.IsNil(request.UserType) {
+		body["UserType"] = request.UserType
 	}
 
 	if !dara.IsNil(request.ValidityMinutes) {
@@ -1692,6 +1700,10 @@ func (client *Client) ListUserInvitationCodesWithContext(ctx context.Context, re
 		}
 	}
 	body := map[string]interface{}{}
+	if !dara.IsNil(request.AdDomain) {
+		body["AdDomain"] = request.AdDomain
+	}
+
 	if !dara.IsNil(request.EndUserId) {
 		body["EndUserId"] = request.EndUserId
 	}
@@ -1722,6 +1734,10 @@ func (client *Client) ListUserInvitationCodesWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.UserName) {
 		body["UserName"] = request.UserName
+	}
+
+	if !dara.IsNil(request.UserType) {
+		body["UserType"] = request.UserType
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1809,7 +1825,7 @@ func (client *Client) ListVersionDistributionWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Modifies the P2P single-desktop egress mode.
+// Modifies the egress mode of a single P2P desktop.
 //
 // @param request - ModifyP2pDesktopEgressModeRequest
 //

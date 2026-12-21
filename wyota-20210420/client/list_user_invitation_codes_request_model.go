@@ -9,6 +9,8 @@ type iListUserInvitationCodesRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAdDomain(v string) *ListUserInvitationCodesRequest
+	GetAdDomain() *string
 	SetEndUserId(v string) *ListUserInvitationCodesRequest
 	GetEndUserId() *string
 	SetInvitationCode(v string) *ListUserInvitationCodesRequest
@@ -25,9 +27,17 @@ type iListUserInvitationCodesRequest interface {
 	GetTerminalGroupId() *string
 	SetUserName(v string) *ListUserInvitationCodesRequest
 	GetUserName() *string
+	SetUserType(v string) *ListUserInvitationCodesRequest
+	GetUserType() *string
 }
 
 type ListUserInvitationCodesRequest struct {
+	// 按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。
+	//
+	// example:
+	//
+	// corp.example.com
+	AdDomain *string `json:"AdDomain,omitempty" xml:"AdDomain,omitempty"`
 	// The user logon name. Queries all matching records of the user by exact match of the logon name.
 	//
 	// example:
@@ -76,6 +86,12 @@ type ListUserInvitationCodesRequest struct {
 	//
 	// Xiaoyun
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
+	// 按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。
+	//
+	// example:
+	//
+	// AD
+	UserType *string `json:"UserType,omitempty" xml:"UserType,omitempty"`
 }
 
 func (s ListUserInvitationCodesRequest) String() string {
@@ -84,6 +100,10 @@ func (s ListUserInvitationCodesRequest) String() string {
 
 func (s ListUserInvitationCodesRequest) GoString() string {
 	return s.String()
+}
+
+func (s *ListUserInvitationCodesRequest) GetAdDomain() *string {
+	return s.AdDomain
 }
 
 func (s *ListUserInvitationCodesRequest) GetEndUserId() *string {
@@ -116,6 +136,15 @@ func (s *ListUserInvitationCodesRequest) GetTerminalGroupId() *string {
 
 func (s *ListUserInvitationCodesRequest) GetUserName() *string {
 	return s.UserName
+}
+
+func (s *ListUserInvitationCodesRequest) GetUserType() *string {
+	return s.UserType
+}
+
+func (s *ListUserInvitationCodesRequest) SetAdDomain(v string) *ListUserInvitationCodesRequest {
+	s.AdDomain = &v
+	return s
 }
 
 func (s *ListUserInvitationCodesRequest) SetEndUserId(v string) *ListUserInvitationCodesRequest {
@@ -155,6 +184,11 @@ func (s *ListUserInvitationCodesRequest) SetTerminalGroupId(v string) *ListUserI
 
 func (s *ListUserInvitationCodesRequest) SetUserName(v string) *ListUserInvitationCodesRequest {
 	s.UserName = &v
+	return s
+}
+
+func (s *ListUserInvitationCodesRequest) SetUserType(v string) *ListUserInvitationCodesRequest {
+	s.UserType = &v
 	return s
 }
 

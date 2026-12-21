@@ -185,6 +185,12 @@ func (s *ListUserInvitationCodesResponseBody) Validate() error {
 }
 
 type ListUserInvitationCodesResponseBodyData struct {
+	// 企业 AD 域名；便捷账号为空。
+	//
+	// example:
+	//
+	// corp.example.com
+	AdDomain *string `json:"AdDomain,omitempty" xml:"AdDomain,omitempty"`
 	// The time when the binding of the code was completed, including the time zone offset. This field is empty if the binding is not completed.
 	//
 	// example:
@@ -251,6 +257,12 @@ type ListUserInvitationCodesResponseBodyData struct {
 	//
 	// user-001 (Xiaoyun)
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
+	// 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+	//
+	// example:
+	//
+	// AD
+	UserType *string `json:"UserType,omitempty" xml:"UserType,omitempty"`
 	// The UUID of the terminal that has occupied or redeemed the code. An empty value indicates that no device currently occupies the code. If a value is present, check the Status field to determine whether the binding is completed.
 	//
 	// example:
@@ -271,6 +283,10 @@ func (s ListUserInvitationCodesResponseBodyData) String() string {
 
 func (s ListUserInvitationCodesResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *ListUserInvitationCodesResponseBodyData) GetAdDomain() *string {
+	return s.AdDomain
 }
 
 func (s *ListUserInvitationCodesResponseBodyData) GetBindTime() *string {
@@ -317,12 +333,21 @@ func (s *ListUserInvitationCodesResponseBodyData) GetUserName() *string {
 	return s.UserName
 }
 
+func (s *ListUserInvitationCodesResponseBodyData) GetUserType() *string {
+	return s.UserType
+}
+
 func (s *ListUserInvitationCodesResponseBodyData) GetUuid() *string {
 	return s.Uuid
 }
 
 func (s *ListUserInvitationCodesResponseBodyData) GetValidityMinutes() *int32 {
 	return s.ValidityMinutes
+}
+
+func (s *ListUserInvitationCodesResponseBodyData) SetAdDomain(v string) *ListUserInvitationCodesResponseBodyData {
+	s.AdDomain = &v
+	return s
 }
 
 func (s *ListUserInvitationCodesResponseBodyData) SetBindTime(v string) *ListUserInvitationCodesResponseBodyData {
@@ -377,6 +402,11 @@ func (s *ListUserInvitationCodesResponseBodyData) SetTerminalGroupName(v string)
 
 func (s *ListUserInvitationCodesResponseBodyData) SetUserName(v string) *ListUserInvitationCodesResponseBodyData {
 	s.UserName = &v
+	return s
+}
+
+func (s *ListUserInvitationCodesResponseBodyData) SetUserType(v string) *ListUserInvitationCodesResponseBodyData {
+	s.UserType = &v
 	return s
 }
 

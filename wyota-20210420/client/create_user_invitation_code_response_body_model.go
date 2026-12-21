@@ -130,6 +130,12 @@ func (s *CreateUserInvitationCodeResponseBody) Validate() error {
 }
 
 type CreateUserInvitationCodeResponseBodyData struct {
+	// 企业 AD 域名；便捷账号为空。
+	//
+	// example:
+	//
+	// corp.example.com
+	AdDomain *string `json:"AdDomain,omitempty" xml:"AdDomain,omitempty"`
 	// The binding time when the terminal uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.
 	//
 	// example:
@@ -192,6 +198,12 @@ type CreateUserInvitationCodeResponseBodyData struct {
 	//
 	// null
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
+	// 账号类型，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）。
+	//
+	// example:
+	//
+	// AD
+	UserType *string `json:"UserType,omitempty" xml:"UserType,omitempty"`
 	// The UUID of the terminal that uses the code to complete management. This field is empty for a newly created code because it is not yet bound to a terminal.
 	//
 	// example:
@@ -212,6 +224,10 @@ func (s CreateUserInvitationCodeResponseBodyData) String() string {
 
 func (s CreateUserInvitationCodeResponseBodyData) GoString() string {
 	return s.String()
+}
+
+func (s *CreateUserInvitationCodeResponseBodyData) GetAdDomain() *string {
+	return s.AdDomain
 }
 
 func (s *CreateUserInvitationCodeResponseBodyData) GetBindTime() *string {
@@ -258,12 +274,21 @@ func (s *CreateUserInvitationCodeResponseBodyData) GetUserName() *string {
 	return s.UserName
 }
 
+func (s *CreateUserInvitationCodeResponseBodyData) GetUserType() *string {
+	return s.UserType
+}
+
 func (s *CreateUserInvitationCodeResponseBodyData) GetUuid() *string {
 	return s.Uuid
 }
 
 func (s *CreateUserInvitationCodeResponseBodyData) GetValidityMinutes() *int32 {
 	return s.ValidityMinutes
+}
+
+func (s *CreateUserInvitationCodeResponseBodyData) SetAdDomain(v string) *CreateUserInvitationCodeResponseBodyData {
+	s.AdDomain = &v
+	return s
 }
 
 func (s *CreateUserInvitationCodeResponseBodyData) SetBindTime(v string) *CreateUserInvitationCodeResponseBodyData {
@@ -318,6 +343,11 @@ func (s *CreateUserInvitationCodeResponseBodyData) SetTerminalGroupName(v string
 
 func (s *CreateUserInvitationCodeResponseBodyData) SetUserName(v string) *CreateUserInvitationCodeResponseBodyData {
 	s.UserName = &v
+	return s
+}
+
+func (s *CreateUserInvitationCodeResponseBodyData) SetUserType(v string) *CreateUserInvitationCodeResponseBodyData {
+	s.UserType = &v
 	return s
 }
 

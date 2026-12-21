@@ -9,17 +9,27 @@ type iCreateUserInvitationCodeRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAdDomain(v string) *CreateUserInvitationCodeRequest
+	GetAdDomain() *string
 	SetEndUserId(v string) *CreateUserInvitationCodeRequest
 	GetEndUserId() *string
 	SetEndUserIds(v []*string) *CreateUserInvitationCodeRequest
 	GetEndUserIds() []*string
 	SetTerminalGroupId(v string) *CreateUserInvitationCodeRequest
 	GetTerminalGroupId() *string
+	SetUserType(v string) *CreateUserInvitationCodeRequest
+	GetUserType() *string
 	SetValidityMinutes(v int32) *CreateUserInvitationCodeRequest
 	GetValidityMinutes() *int32
 }
 
 type CreateUserInvitationCodeRequest struct {
+	// UserType 为 AD 时必填，指定账号所属的企业 AD 域名；SIMPLE 用户不传。
+	//
+	// example:
+	//
+	// corp.example.com
+	AdDomain *string `json:"AdDomain,omitempty" xml:"AdDomain,omitempty"`
 	// The logon identifier (EndUserId) of a single user, used for compatibility with single-user creation. You must specify either this parameter or EndUserIds, but not both. If neither is specified, PARAMETER_MISSING is returned. If both are specified, PARAM_ERROR is returned.
 	//
 	// example:
@@ -36,6 +46,12 @@ type CreateUserInvitationCodeRequest struct {
 	//
 	// tg-example
 	TerminalGroupId *string `json:"TerminalGroupId,omitempty" xml:"TerminalGroupId,omitempty"`
+	// 用户类型，取值 SIMPLE（便捷账号，默认）或 AD（企业 AD 域账号）。
+	//
+	// example:
+	//
+	// AD
+	UserType *string `json:"UserType,omitempty" xml:"UserType,omitempty"`
 	// The validity period of the management code, in minutes. A value of -1 indicates that the code is permanently valid. For values between 60 and 1440, only integer multiples of 60 (1 to 24 hours) are allowed. For values greater than 1440, only integer multiples of 1440 are allowed, up to a maximum of 12960 (2 to 9 days). If any other value is specified, PARAM_ERROR is returned. The server calculates the validity period based on this duration.
 	//
 	// This parameter is required.
@@ -54,6 +70,10 @@ func (s CreateUserInvitationCodeRequest) GoString() string {
 	return s.String()
 }
 
+func (s *CreateUserInvitationCodeRequest) GetAdDomain() *string {
+	return s.AdDomain
+}
+
 func (s *CreateUserInvitationCodeRequest) GetEndUserId() *string {
 	return s.EndUserId
 }
@@ -66,8 +86,17 @@ func (s *CreateUserInvitationCodeRequest) GetTerminalGroupId() *string {
 	return s.TerminalGroupId
 }
 
+func (s *CreateUserInvitationCodeRequest) GetUserType() *string {
+	return s.UserType
+}
+
 func (s *CreateUserInvitationCodeRequest) GetValidityMinutes() *int32 {
 	return s.ValidityMinutes
+}
+
+func (s *CreateUserInvitationCodeRequest) SetAdDomain(v string) *CreateUserInvitationCodeRequest {
+	s.AdDomain = &v
+	return s
 }
 
 func (s *CreateUserInvitationCodeRequest) SetEndUserId(v string) *CreateUserInvitationCodeRequest {
@@ -82,6 +111,11 @@ func (s *CreateUserInvitationCodeRequest) SetEndUserIds(v []*string) *CreateUser
 
 func (s *CreateUserInvitationCodeRequest) SetTerminalGroupId(v string) *CreateUserInvitationCodeRequest {
 	s.TerminalGroupId = &v
+	return s
+}
+
+func (s *CreateUserInvitationCodeRequest) SetUserType(v string) *CreateUserInvitationCodeRequest {
+	s.UserType = &v
 	return s
 }
 
