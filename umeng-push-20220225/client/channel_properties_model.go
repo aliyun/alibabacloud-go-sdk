@@ -27,6 +27,8 @@ type iChannelProperties interface {
 	GetOppoCategory() *string
 	SetOppoChannelId(v string) *ChannelProperties
 	GetOppoChannelId() *string
+	SetOppoMsgTemplate(v map[string]interface{}) *ChannelProperties
+	GetOppoMsgTemplate() map[string]interface{}
 	SetOppoNotifyLevel(v string) *ChannelProperties
 	GetOppoNotifyLevel() *string
 	SetUseHuaweiMessage(v string) *ChannelProperties
@@ -45,6 +47,8 @@ type iChannelProperties interface {
 	GetVivoTemplateParams() map[string]interface{}
 	SetXiaomiChannelId(v string) *ChannelProperties
 	GetXiaomiChannelId() *string
+	SetXiaomiExtraProperties(v map[string]interface{}) *ChannelProperties
+	GetXiaomiExtraProperties() map[string]interface{}
 }
 
 type ChannelProperties struct {
@@ -60,7 +64,11 @@ type ChannelProperties struct {
 	MainActivity         *string `json:"mainActivity,omitempty" xml:"mainActivity,omitempty"`
 	OppoCategory         *string `json:"oppoCategory,omitempty" xml:"oppoCategory,omitempty"`
 	OppoChannelId        *string `json:"oppoChannelId,omitempty" xml:"oppoChannelId,omitempty"`
-	OppoNotifyLevel      *string `json:"oppoNotifyLevel,omitempty" xml:"oppoNotifyLevel,omitempty"`
+	// example:
+	//
+	// {"private_msg_template_id":"oppo_template_id","private_title_parameters":{"city":"北京"},"private_content_parameters":{"cityCode":123,"userName":"Tome"}}
+	OppoMsgTemplate map[string]interface{} `json:"oppoMsgTemplate,omitempty" xml:"oppoMsgTemplate,omitempty"`
+	OppoNotifyLevel *string                `json:"oppoNotifyLevel,omitempty" xml:"oppoNotifyLevel,omitempty"`
 	// example:
 	//
 	// "true" ,默认为"false"，可不填
@@ -84,6 +92,10 @@ type ChannelProperties struct {
 	// 格式为{"key1":"v1","key2":"v2"}
 	VivoTemplateParams map[string]interface{} `json:"vivoTemplateParams,omitempty" xml:"vivoTemplateParams,omitempty"`
 	XiaomiChannelId    *string                `json:"xiaomiChannelId,omitempty" xml:"xiaomiChannelId,omitempty"`
+	// example:
+	//
+	// {"template_id":"abc","template_param":{"name":"lily"}}
+	XiaomiExtraProperties map[string]interface{} `json:"xiaomiExtraProperties,omitempty" xml:"xiaomiExtraProperties,omitempty"`
 }
 
 func (s ChannelProperties) String() string {
@@ -130,6 +142,10 @@ func (s *ChannelProperties) GetOppoChannelId() *string {
 	return s.OppoChannelId
 }
 
+func (s *ChannelProperties) GetOppoMsgTemplate() map[string]interface{} {
+	return s.OppoMsgTemplate
+}
+
 func (s *ChannelProperties) GetOppoNotifyLevel() *string {
 	return s.OppoNotifyLevel
 }
@@ -164,6 +180,10 @@ func (s *ChannelProperties) GetVivoTemplateParams() map[string]interface{} {
 
 func (s *ChannelProperties) GetXiaomiChannelId() *string {
 	return s.XiaomiChannelId
+}
+
+func (s *ChannelProperties) GetXiaomiExtraProperties() map[string]interface{} {
+	return s.XiaomiExtraProperties
 }
 
 func (s *ChannelProperties) SetChannelActivity(v string) *ChannelProperties {
@@ -211,6 +231,11 @@ func (s *ChannelProperties) SetOppoChannelId(v string) *ChannelProperties {
 	return s
 }
 
+func (s *ChannelProperties) SetOppoMsgTemplate(v map[string]interface{}) *ChannelProperties {
+	s.OppoMsgTemplate = v
+	return s
+}
+
 func (s *ChannelProperties) SetOppoNotifyLevel(v string) *ChannelProperties {
 	s.OppoNotifyLevel = &v
 	return s
@@ -253,6 +278,11 @@ func (s *ChannelProperties) SetVivoTemplateParams(v map[string]interface{}) *Cha
 
 func (s *ChannelProperties) SetXiaomiChannelId(v string) *ChannelProperties {
 	s.XiaomiChannelId = &v
+	return s
+}
+
+func (s *ChannelProperties) SetXiaomiExtraProperties(v map[string]interface{}) *ChannelProperties {
+	s.XiaomiExtraProperties = v
 	return s
 }
 
