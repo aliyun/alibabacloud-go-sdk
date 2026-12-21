@@ -11,8 +11,6 @@ type iExtractTextWatermarkRequest interface {
   GoString() string
   SetFromStart(v bool) *ExtractTextWatermarkRequest
   GetFromStart() *bool 
-  SetIncludePoints(v bool) *ExtractTextWatermarkRequest
-  GetIncludePoints() *bool 
   SetText(v string) *ExtractTextWatermarkRequest
   GetText() *string 
 }
@@ -24,13 +22,7 @@ type ExtractTextWatermarkRequest struct {
   // 
   // true
   FromStart *bool `json:"FromStart,omitempty" xml:"FromStart,omitempty"`
-  // Specifies whether to return the hit point details in PointsDetailJson.
-  // 
-  // example:
-  // 
-  // false
-  IncludePoints *bool `json:"IncludePoints,omitempty" xml:"IncludePoints,omitempty"`
-  // The Base64-encoded UTF-8 text to be detected. The size limit is 260 KiB based on the decoded raw UTF-8 byte count.
+  // The Base64-encoded UTF-8 text to be detected. The maximum size is 260 KiB based on the decoded raw UTF-8 byte count.
   // 
   // This parameter is required.
   // 
@@ -52,21 +44,12 @@ func (s *ExtractTextWatermarkRequest) GetFromStart() *bool  {
   return s.FromStart
 }
 
-func (s *ExtractTextWatermarkRequest) GetIncludePoints() *bool  {
-  return s.IncludePoints
-}
-
 func (s *ExtractTextWatermarkRequest) GetText() *string  {
   return s.Text
 }
 
 func (s *ExtractTextWatermarkRequest) SetFromStart(v bool) *ExtractTextWatermarkRequest {
   s.FromStart = &v
-  return s
-}
-
-func (s *ExtractTextWatermarkRequest) SetIncludePoints(v bool) *ExtractTextWatermarkRequest {
-  s.IncludePoints = &v
   return s
 }
 

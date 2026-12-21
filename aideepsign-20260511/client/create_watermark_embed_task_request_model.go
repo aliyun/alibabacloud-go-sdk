@@ -24,13 +24,13 @@ type iCreateWatermarkEmbedTaskRequest interface {
 }
 
 type CreateWatermarkEmbedTaskRequest struct {
-	// The reserved idempotency field, which is currently not supported. Passing this field does not cause an error, but it does not take effect for idempotency.
+	// The reserved idempotency field. This field is not supported yet. Passing this field does not cause an error, but it does not produce an idempotency effect.
 	//
 	// example:
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B3FF3898
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is an audio file, the output is always in WAV format.
+	// The file type. Valid values: image, video, and audio. The value must match the actual file type. When the input is audio, the output is always in WAV format.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type CreateWatermarkEmbedTaskRequest struct {
 	//
 	// video
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The URL of the file to be processed. The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1). For more information, see the request description.
+	// The URL must be publicly accessible. **Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1).*	- For more information, see the request description.
 	//
 	// example:
 	//
@@ -52,15 +52,23 @@ type CreateWatermarkEmbedTaskRequest struct {
 	//
 	// "1"
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// Deprecated
+	// The extended parameters in the "key:value" string format.
 	//
-	// The reserved field, which currently has no valid values. Do not pass this field when calling the operation.
+	// Supported keys:
+	//
+	// 	- embed_frame_step (integer ≥ 1): the frame sampling interval. A value of N indicates that a watermark is embedded in one out of every N frames. The default value is 1, which means watermarks are embedded in all frames.
+	//
+	// Precautions:
+	//
+	// 1. embed_frame_step is valid only for videos. If this key is passed for non-video files, an InvalidParam error is reported.
+	//
+	// 2. Unknown keys are ignored. If the key-value format is invalid, an InvalidParam error is reported. This parameter is not required for extraction.
 	//
 	// example:
 	//
-	// ""
+	// "embed_frame_step:2"
 	Reserved *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The content of the watermark. This text can be restored from the embedded output by calling the extraction operation.
+	// The watermark content. The embedded output can be used by the extraction operation to restore this text.
 	//
 	// This parameter is required.
 	//

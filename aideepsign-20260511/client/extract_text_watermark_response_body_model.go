@@ -21,10 +21,6 @@ type iExtractTextWatermarkResponseBody interface {
   GetHttpStatusCode() *string 
   SetMessage(v string) *ExtractTextWatermarkResponseBody
   GetMessage() *string 
-  SetPointSummary(v []*ExtractTextWatermarkResponseBodyPointSummary) *ExtractTextWatermarkResponseBody
-  GetPointSummary() []*ExtractTextWatermarkResponseBodyPointSummary 
-  SetPointsDetailJson(v string) *ExtractTextWatermarkResponseBody
-  GetPointsDetailJson() *string 
   SetPossibleWatermarkProbability(v float64) *ExtractTextWatermarkResponseBody
   GetPossibleWatermarkProbability() *float64 
   SetRequestId(v string) *ExtractTextWatermarkResponseBody
@@ -44,7 +40,7 @@ type ExtractTextWatermarkResponseBody struct {
   // 
   // OK
   Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-  // The decision code. Valid values: 100: A watermark with the specified key is detected. 10: Insufficient evidence to draw a conclusion.
+  // The decision code. A value of 100 indicates that a watermark with the specified key is detected. A value of 10 indicates insufficient evidence to draw a conclusion.
   // 
   // example:
   // 
@@ -74,15 +70,7 @@ type ExtractTextWatermarkResponseBody struct {
   // 
   // success
   Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-  // The hierarchical hit statistics. Each element contains `Layer` (the watermark layer identifier), `Detected` (the number of candidate points in the layer), and `Matched` (the number of matched points in the layer).
-  PointSummary []*ExtractTextWatermarkResponseBodyPointSummary `json:"PointSummary,omitempty" xml:"PointSummary,omitempty" type:"Repeated"`
-  // The hit point details in JSON format. This parameter is returned when `IncludePoints` is set to `true`. The size of the returned data may be large.
-  // 
-  // example:
-  // 
-  // {...}
-  PointsDetailJson *string `json:"PointsDetailJson,omitempty" xml:"PointsDetailJson,omitempty"`
-  // The probability of a suspected watermark. This parameter is returned only when the watermark is suspected.
+  // The probability of a possible watermark. This parameter is returned only when the decision code is 10.
   // 
   // example:
   // 
@@ -146,14 +134,6 @@ func (s *ExtractTextWatermarkResponseBody) GetMessage() *string  {
   return s.Message
 }
 
-func (s *ExtractTextWatermarkResponseBody) GetPointSummary() []*ExtractTextWatermarkResponseBodyPointSummary  {
-  return s.PointSummary
-}
-
-func (s *ExtractTextWatermarkResponseBody) GetPointsDetailJson() *string  {
-  return s.PointsDetailJson
-}
-
 func (s *ExtractTextWatermarkResponseBody) GetPossibleWatermarkProbability() *float64  {
   return s.PossibleWatermarkProbability
 }
@@ -204,16 +184,6 @@ func (s *ExtractTextWatermarkResponseBody) SetMessage(v string) *ExtractTextWate
   return s
 }
 
-func (s *ExtractTextWatermarkResponseBody) SetPointSummary(v []*ExtractTextWatermarkResponseBodyPointSummary) *ExtractTextWatermarkResponseBody {
-  s.PointSummary = v
-  return s
-}
-
-func (s *ExtractTextWatermarkResponseBody) SetPointsDetailJson(v string) *ExtractTextWatermarkResponseBody {
-  s.PointsDetailJson = &v
-  return s
-}
-
 func (s *ExtractTextWatermarkResponseBody) SetPossibleWatermarkProbability(v float64) *ExtractTextWatermarkResponseBody {
   s.PossibleWatermarkProbability = &v
   return s
@@ -240,75 +210,6 @@ func (s *ExtractTextWatermarkResponseBody) SetWarnings(v []*string) *ExtractText
 }
 
 func (s *ExtractTextWatermarkResponseBody) Validate() error {
-  if s.PointSummary != nil {
-    for _, item := range s.PointSummary {
-      if item != nil {
-        if err := item.Validate(); err != nil {
-          return err
-        }
-      }
-    }
-  }
-  return nil
-}
-
-type ExtractTextWatermarkResponseBodyPointSummary struct {
-  // The number of candidate points in the layer.
-  // 
-  // example:
-  // 
-  // 485
-  Detected *int32 `json:"Detected,omitempty" xml:"Detected,omitempty"`
-  // The watermark layer identifier.
-  // 
-  // example:
-  // 
-  // content_formal
-  Layer *string `json:"Layer,omitempty" xml:"Layer,omitempty"`
-  // The number of matched points in the layer.
-  // 
-  // example:
-  // 
-  // 485
-  Matched *int32 `json:"Matched,omitempty" xml:"Matched,omitempty"`
-}
-
-func (s ExtractTextWatermarkResponseBodyPointSummary) String() string {
-  return dara.Prettify(s)
-}
-
-func (s ExtractTextWatermarkResponseBodyPointSummary) GoString() string {
-  return s.String()
-}
-
-func (s *ExtractTextWatermarkResponseBodyPointSummary) GetDetected() *int32  {
-  return s.Detected
-}
-
-func (s *ExtractTextWatermarkResponseBodyPointSummary) GetLayer() *string  {
-  return s.Layer
-}
-
-func (s *ExtractTextWatermarkResponseBodyPointSummary) GetMatched() *int32  {
-  return s.Matched
-}
-
-func (s *ExtractTextWatermarkResponseBodyPointSummary) SetDetected(v int32) *ExtractTextWatermarkResponseBodyPointSummary {
-  s.Detected = &v
-  return s
-}
-
-func (s *ExtractTextWatermarkResponseBodyPointSummary) SetLayer(v string) *ExtractTextWatermarkResponseBodyPointSummary {
-  s.Layer = &v
-  return s
-}
-
-func (s *ExtractTextWatermarkResponseBodyPointSummary) SetMatched(v int32) *ExtractTextWatermarkResponseBodyPointSummary {
-  s.Matched = &v
-  return s
-}
-
-func (s *ExtractTextWatermarkResponseBodyPointSummary) Validate() error {
   return dara.Validate(s)
 }
 

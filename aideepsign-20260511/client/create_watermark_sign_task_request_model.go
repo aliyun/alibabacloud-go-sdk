@@ -19,6 +19,8 @@ type iCreateWatermarkSignTaskRequest interface {
 	GetFileType() *string
 	SetFileUrl(v string) *CreateWatermarkSignTaskRequest
 	GetFileUrl() *string
+	SetIngredientFileUrl(v string) *CreateWatermarkSignTaskRequest
+	GetIngredientFileUrl() *string
 	SetLevel(v string) *CreateWatermarkSignTaskRequest
 	GetLevel() *string
 	SetReserved(v string) *CreateWatermarkSignTaskRequest
@@ -38,7 +40,7 @@ type iCreateWatermarkSignTaskRequest interface {
 }
 
 type CreateWatermarkSignTaskRequest struct {
-	// Specifies whether to allow overwriting when the target object already exists. Default value: false. If the default value is used and the target object exists, the creation is rejected. If you set this parameter to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source object key.
+	// Optional. Specifies whether to allow overwriting when the target object already exists. Default value: false. If set to false, the creation is rejected when the target object exists. If set to true, existing objects can be overwritten, which supports in-place signing where the target object key can be the same as the source.
 	//
 	// example:
 	//
@@ -48,15 +50,21 @@ type CreateWatermarkSignTaskRequest struct {
 	//
 	// example:
 	//
-	// xxx
+	// 12xxx33
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The optional custom C2PA assertions. The value is a JSON array string. You can specify up to 64 assertions, and each assertion cannot exceed 4,096 bytes.
+	// Optional. The custom C2PA assertions in the JSON array string format. You can specify up to 64 assertions, and each assertion cannot exceed 4,096 bytes.
 	//
 	// example:
 	//
 	// [{"label":"com.xxx.internal","data":{"meta_id":"emp001","generation":{"modelVersion":"2.1","count":3},"tags":["AI-generated","E-commerce"],"enabled":true,"optional":null}}]
 	CustomAssertions *string `json:"CustomAssertions,omitempty" xml:"CustomAssertions,omitempty"`
-	// The file type. Valid values: image, video, and audio. For audio files, watermarks are always processed through the EAS pipeline, the capacity is always 32 bits (auto_len is invalid), and the file name extension of the signed output is always .wav.
+	// The file type. Valid values:
+	//
+	// - image: Image.
+	//
+	// - video: Video.
+	//
+	// - audio: Audio.
 	//
 	// This parameter is required.
 	//
@@ -64,12 +72,18 @@ type CreateWatermarkSignTaskRequest struct {
 	//
 	// video
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The URL of the file to be processed. You must specify either this parameter or ObjectKey. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The source file name extension is verified based on the intersection of the C2PA signing capabilities and the watermark level capabilities. For images, only .jpg, .jpeg, and .png are supported. For videos, only .mp4 is supported, and the video duration cannot exceed 10 minutes and the file size cannot exceed 100 MB. For audio files, only .flac, .m4a, .mp3, and .wav are supported.
+	// The URL of the file to be processed. The file can be an image, video, or audio file. Only HTTP and HTTPS protocols are supported. The source file extension is validated based on the intersection of C2PA signing capabilities and watermark level capabilities. For images, only .jpg, .jpeg, and .png are supported. For videos, only .mp4 is supported, with a duration of up to 10 minutes and a size of up to 100 MB. For audio, only .flac, .m4a, .mp3, and .wav are supported.
 	//
 	// example:
 	//
 	// https://example.com/images/photo.png?token=xxx
 	FileUrl *string `json:"FileUrl,omitempty" xml:"FileUrl,omitempty"`
+	// Optional. The complete HTTP or HTTPS URL of the external C2PA ingredient that the service can directly download. If this parameter is omitted, left empty, or if the ingredient download fails or exceeds the size limit, the signing process continues without the external ingredient.
+	//
+	// example:
+	//
+	// https://example.com/images/photo.png?token=xxx
+	IngredientFileUrl *string `json:"IngredientFileUrl,omitempty" xml:"IngredientFileUrl,omitempty"`
 	// The watermark embedding strength. Valid values: 0 to 3. Default value: 2. A higher strength indicates better robustness but lower visual quality.
 	//
 	// This parameter is required.
@@ -78,25 +92,33 @@ type CreateWatermarkSignTaskRequest struct {
 	//
 	// "2"
 	Level *string `json:"Level,omitempty" xml:"Level,omitempty"`
-	// The reserved parameter. It is used to pass extended parameters such as subkeys. Example: subkey:xxx. A subkey is used to isolate different customers under the same primary key and cannot contain commas.
+	// The extended parameters in the "key:value" string format. Supported keys:
+	//
+	// 	- embed_frame_step (integer ≥ 1): The frame sampling interval. A value of N indicates that a watermark is embedded in one out of every N frames. Default value: 1, which means watermarks are embedded in all frames.
+	//
+	// Precautions:
+	//
+	// 1. embed_frame_step is valid only for videos. If it is passed for non-video files, an InvalidParam error is returned.
+	//
+	// 2. Unknown keys are ignored. If the key-value format is invalid, an InvalidParam error is returned. This parameter is not required for extraction.
 	//
 	// example:
 	//
-	// ""
+	// "embed_frame_step:2"
 	Reserved *string `json:"Reserved,omitempty" xml:"Reserved,omitempty"`
-	// The optional name of the software that generated the content. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.
+	// Optional. The name of the software that generated the content, used for C2PA tracing.
 	//
 	// example:
 	//
 	// Adobe Photoshop 25.0
 	SoftwareAgent *string `json:"SoftwareAgent,omitempty" xml:"SoftwareAgent,omitempty"`
-	// The optional content source type. It is used for C2PA tracing. The current version does not support writing to the DigiCert manifest.
+	// Optional. The content source type for C2PA tracing. Maximum length: 128 characters. It supports 19 short names and their corresponding complete HTTP URIs, and is case-sensitive. Examples: digitalCapture and trainedAlgorithmicMedia. The source declaration is written into the content credentials of the signature file. If this parameter is not specified, no additional declaration is made. The service will deny invalid values during the creation phase. For the complete enumeration and URIs, refer to the supplementary description of request parameters.
 	//
 	// example:
 	//
 	// digitalCapture
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The optional name of the user\"s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.
+	// Optional. The name of the user\"s OSS bucket to which the signing result is written. If this parameter is left empty, the result is written to an internal bucket of the service and returned through SignedFileUrl.
 	//
 	// example:
 	//
@@ -108,13 +130,13 @@ type CreateWatermarkSignTaskRequest struct {
 	//
 	// cn-hangzhou
 	TargetBucketRegion *string `json:"TargetBucketRegion,omitempty" xml:"TargetBucketRegion,omitempty"`
-	// The optional full object key of the signed output written to the user\"s bucket. This parameter must be provided together with TargetBucketName. The value must start with ai-deepsign-signed/ and must be a full object name including the file name extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.
+	// Optional. The complete object key of the signing result written to the user\"s bucket. This parameter must be provided together with TargetBucketName. It must start with ai-deepsign-signed/ and be a complete object name with an extension, not a directory prefix. The server does not append the _signed suffix or a trailing slash.
 	//
 	// example:
 	//
 	// ai-deepsign-signed/2026/photo.png
 	TargetObjectKey *string `json:"TargetObjectKey,omitempty" xml:"TargetObjectKey,omitempty"`
-	// The watermark content. The service internally maps the content to an integer watermark ID and restores the original content when the watermark is extracted.
+	// The watermark content.
 	//
 	// This parameter is required.
 	//
@@ -150,6 +172,10 @@ func (s *CreateWatermarkSignTaskRequest) GetFileType() *string {
 
 func (s *CreateWatermarkSignTaskRequest) GetFileUrl() *string {
 	return s.FileUrl
+}
+
+func (s *CreateWatermarkSignTaskRequest) GetIngredientFileUrl() *string {
+	return s.IngredientFileUrl
 }
 
 func (s *CreateWatermarkSignTaskRequest) GetLevel() *string {
@@ -206,6 +232,11 @@ func (s *CreateWatermarkSignTaskRequest) SetFileType(v string) *CreateWatermarkS
 
 func (s *CreateWatermarkSignTaskRequest) SetFileUrl(v string) *CreateWatermarkSignTaskRequest {
 	s.FileUrl = &v
+	return s
+}
+
+func (s *CreateWatermarkSignTaskRequest) SetIngredientFileUrl(v string) *CreateWatermarkSignTaskRequest {
+	s.IngredientFileUrl = &v
 	return s
 }
 

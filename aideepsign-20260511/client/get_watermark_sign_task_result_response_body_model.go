@@ -48,7 +48,7 @@ type GetWatermarkSignTaskResultResponseBody struct {
 	//
 	// C2PA_CERTIFICATE_SERVICE_UNAVAILABLE
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// The error message of the task. The return condition is the same as that of ErrorCode.
+	// The error message of the task. This parameter is returned under the same conditions as ErrorCode.
 	//
 	// example:
 	//
@@ -84,25 +84,37 @@ type GetWatermarkSignTaskResultResponseBody struct {
 	//
 	// https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example_signed.png?Expires=1788000000&Signature=***
 	SignedFileUrl *string `json:"SignedFileUrl,omitempty" xml:"SignedFileUrl,omitempty"`
-	// The current processing stage. Valid values: WATERMARK (invisible watermark embedding) and SIGNING (C2PA signing).
+	// The current processing stage. Valid values:
+	//
+	// - WATERMARK: The invisible watermark embedding stage.
+	//
+	// - SIGNING: The C2PA signing stage.
 	//
 	// example:
 	//
 	// SIGNING
 	Stage *string `json:"Stage,omitempty" xml:"Stage,omitempty"`
-	// The task status. Valid values: PROCESSING (processing), SUCCEEDED (succeeded), FAILED (failed), and CANCELED (canceled). SUCCEEDED, FAILED, and CANCELED are final states.
+	// The status of the task. Valid values:
+	//
+	// - PROCESSING: The task is being processed.
+	//
+	// - SUCCEEDED: The task succeeded. This is a terminal state.
+	//
+	// - FAILED: The task failed. This is a terminal state.
+	//
+	// - CANCELED: The task is canceled. This is a terminal state.
 	//
 	// example:
 	//
 	// SUCCEEDED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Indicates whether the request is successful.
+	// Indicates whether the request succeeded.
 	//
 	// example:
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the merged task.
+	// The ID of the combined task.
 	//
 	// example:
 	//

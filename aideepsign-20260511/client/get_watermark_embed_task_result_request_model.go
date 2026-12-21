@@ -16,13 +16,13 @@ type iGetWatermarkEmbedTaskResultRequest interface {
 }
 
 type GetWatermarkEmbedTaskResultRequest struct {
-	// The reserved idempotency field, which is not currently supported. Passing this field does not cause an error, but it does not produce an idempotent effect.
+	// The reserved idempotency field. This field is not supported. Passing this field does not cause an error, but it does not take effect.
 	//
 	// example:
 	//
 	// 5A2CFF0E-5718-45B5-9D4D-70B3FF3898
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the invisible watermark task, which is returned by the CreateWatermarkEmbedTask operation.
+	// The ID of the invisible watermark task. The ID is returned by the CreateWatermarkEmbedTask operation.
 	//
 	// This parameter is required.
 	//

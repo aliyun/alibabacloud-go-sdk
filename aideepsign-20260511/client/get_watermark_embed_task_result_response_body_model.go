@@ -28,13 +28,13 @@ type iGetWatermarkEmbedTaskResultResponseBody interface {
 }
 
 type GetWatermarkEmbedTaskResultResponseBody struct {
-	// **The business error code.*	- OK is returned if the request is successful.
+	// **The business error code.*	- A value of "OK" is returned if the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// **The HTTP status code.*	- 200 is returned if the request is successful.
+	// **The HTTP status code.*	- A value of 200 is returned if the request is successful.
 	//
 	// example:
 	//
@@ -52,7 +52,21 @@ type GetWatermarkEmbedTaskResultResponseBody struct {
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The task status. Valid values: pending, running, succeeded, and failed. The processing time is approximately equal to the media duration.
+	// The task status. Valid values:
+	//
+	// - queueing: The task is queued.
+	//
+	// - submitting: The task is being submitted.
+	//
+	// - running: The task is running.
+	//
+	// - succeeded: **desired state**, successful.
+	//
+	// - failed: **desired state**, failed.
+	//
+	// Normal lifecycle of a task:
+	//
+	// queueing -> submitting -> running -> succeeded
 	//
 	// example:
 	//
@@ -70,7 +84,7 @@ type GetWatermarkEmbedTaskResultResponseBody struct {
 	//
 	// f47ac10b-58cc-4372-a567-0e02b2c3d479
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The pre-signed URL of the watermarked file. This parameter is returned only when Status is succeeded.
+	// The pre-signed URL used to access the watermarked file. This parameter is returned only when Status is succeeded.
 	//
 	// example:
 	//

@@ -30,7 +30,7 @@ type iEmbedStreamingTextWatermarkRequest interface {
 }
 
 type EmbedStreamingTextWatermarkRequest struct {
-  // The cumulative original body text up to the current point, Base64-encoded. At least one of this parameter and `ReasoningContent` must be non-empty. The total size of all decoded text must be less than or equal to 256 KiB.
+  // The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and `ReasoningContent` must be non-empty. The total size of all decoded text must not exceed 256 KiB.
   // 
   // example:
   // 
@@ -42,19 +42,19 @@ type EmbedStreamingTextWatermarkRequest struct {
   // 
   // 1024
   ContentCommittedBytes *int64 `json:"ContentCommittedBytes,omitempty" xml:"ContentCommittedBytes,omitempty"`
-  // Specifies whether the current frame is the final frame. This parameter must be set to true for the final frame. The algorithm will finalize and flush all buffered content.
+  // Specifies whether the current frame is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
   // 
   // example:
   // 
   // false
   IsFinal *bool `json:"IsFinal,omitempty" xml:"IsFinal,omitempty"`
-  // The prompt, Base64-encoded, up to 64 KiB. The value must be identical to that of the first frame in every subsequent frame.
+  // The prompt, encoded in Base64. The size must not exceed 64 KiB. The value must be identical to that of the first frame in every subsequent frame.
   // 
   // example:
   // 
   // 6K+35L2c...
   Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-  // The reasoning finalization flag from the previous frame response. Pass this value back exactly as received in every frame. Set this parameter to false for the first frame.
+  // Specifies whether the reasoning channel was finalized in the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
   // 
   // example:
   // 
@@ -66,13 +66,13 @@ type EmbedStreamingTextWatermarkRequest struct {
   // 
   // 4096
   ReasoningCommittedBytes *int64 `json:"ReasoningCommittedBytes,omitempty" xml:"ReasoningCommittedBytes,omitempty"`
-  // The cumulative original reasoning text up to the current point, Base64-encoded.
+  // The cumulative original reasoning text up to the current point, encoded in Base64.
   // 
   // example:
   // 
   // 5oCn6YeP...
   ReasoningContent *string `json:"ReasoningContent,omitempty" xml:"ReasoningContent,omitempty"`
-  // The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The maximum size is 260 KiB.
+  // The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must not exceed 260 KiB.
   // 
   // example:
   // 

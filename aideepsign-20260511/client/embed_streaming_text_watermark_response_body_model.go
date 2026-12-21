@@ -32,13 +32,13 @@ type iEmbedStreamingTextWatermarkResponseBody interface {
 }
 
 type EmbedStreamingTextWatermarkResponseBody struct {
-  // The business error code. "OK" is returned if the request is successful.
+  // The business error code. A value of "OK" is returned if the request is successful.
   // 
   // example:
   // 
   // OK
   Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-  // The cumulative watermarked body text, Base64-encoded. Use this content to entirely replace the published text.
+  // The cumulative watermarked body text, encoded in Base64. Use this text to completely replace the published text.
   // 
   // example:
   // 
@@ -74,7 +74,7 @@ type EmbedStreamingTextWatermarkResponseBody struct {
   // 
   // 4096
   ReasoningCommittedBytes *int64 `json:"ReasoningCommittedBytes,omitempty" xml:"ReasoningCommittedBytes,omitempty"`
-  // The cumulative watermarked reasoning text, Base64-encoded.
+  // The cumulative watermarked reasoning text, encoded in Base64.
   // 
   // example:
   // 

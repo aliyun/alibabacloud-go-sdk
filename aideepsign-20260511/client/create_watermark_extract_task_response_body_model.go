@@ -54,7 +54,7 @@ type CreateWatermarkExtractTaskResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the result.
+	// The ID of the invisible watermark extraction task. You can use this ID to call GetWatermarkExtractTaskResult to query the results.
 	//
 	// example:
 	//

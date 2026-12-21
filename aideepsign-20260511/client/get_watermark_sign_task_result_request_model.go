@@ -16,13 +16,13 @@ type iGetWatermarkSignTaskResultRequest interface {
 }
 
 type GetWatermarkSignTaskResultRequest struct {
-	// The idempotency parameter.
+	// The idempotency token.
 	//
 	// example:
 	//
-	// xxx
+	// 123xxx321
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the merged task returned by the CreateWatermarkSignTask operation.
+	// The ID of the combined task returned by the CreateWatermarkSignTask operation.
 	//
 	// This parameter is required.
 	//

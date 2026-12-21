@@ -34,13 +34,13 @@ type iEmbedMultiChannelTextWatermarkResponseBody interface {
 }
 
 type EmbedMultiChannelTextWatermarkResponseBody struct {
-  // The business error code. "OK" is returned if the request is successful.
+  // The business error code. A value of "OK" is returned if the request is successful.
   // 
   // example:
   // 
   // OK
   Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-  // The embedded content channel, which is Base64-encoded UTF-8 text. Decode it before publishing.
+  // The watermarked content channel. The text is Base64-encoded UTF-8 and must be decoded before publishing.
   // 
   // example:
   // 
@@ -64,7 +64,7 @@ type EmbedMultiChannelTextWatermarkResponseBody struct {
   // 
   // 200
   HttpStatusCode *string `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-  // The request-level message or error cause. For extraction operations, this field provides the determination details upon success.
+  // The request-level description or error cause. For extraction operations, this provides the determination description upon success.
   // 
   // example:
   // 
@@ -76,7 +76,7 @@ type EmbedMultiChannelTextWatermarkResponseBody struct {
   // 
   // 4096
   ReasoningCommittedBytes *int64 `json:"ReasoningCommittedBytes,omitempty" xml:"ReasoningCommittedBytes,omitempty"`
-  // The embedded reasoning channel, which is Base64-encoded UTF-8 text.
+  // The watermarked reasoning channel. The text is Base64-encoded UTF-8.
   // 
   // example:
   // 
@@ -94,7 +94,7 @@ type EmbedMultiChannelTextWatermarkResponseBody struct {
   // 
   // A1B2C3D4-E5F6-7890-ABCD-EF1234567890
   RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-  // **Indicates whether the request is successful**.
+  // **Indicates whether the request was successful**.
   // 
   // example:
   // 

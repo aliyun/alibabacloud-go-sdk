@@ -30,7 +30,7 @@ type CreateWatermarkSignTaskResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code. If the request is successful, `200` is returned.
+	// The HTTP status code. If the request is successful, 200 is returned.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CreateWatermarkSignTaskResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the combined task. You can use this ID to query the task result by calling GetWatermarkSignTaskResult.
+	// The ID of the combined task, which is used for subsequent GetWatermarkSignTaskResult queries.
 	//
 	// example:
 	//

@@ -58,7 +58,7 @@ type GetWatermarkExtractTaskResultResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The cause of the task failure. This parameter is returned only when Status is failed.
+	// The cause of the failure when the task fails. This parameter is returned only when Status is failed.
 	//
 	// example:
 	//
@@ -72,11 +72,17 @@ type GetWatermarkExtractTaskResultResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The task status. Valid values:
 	//
+	// - queueing: The task is queued.
+	//
+	// - submitting: The task is being submitted.
+	//
 	// - running: The task is running.
 	//
-	// - succeeded: The task is completed.
+	// - succeeded: The task is successful. This is a **final state**.
 	//
-	// - failed: The task failed.
+	// - failed: The task fails. This is a **final state**.
+	//
+	// The normal lifecycle of a task: queueing -> submitting -> running -> succeeded.
 	//
 	// example:
 	//

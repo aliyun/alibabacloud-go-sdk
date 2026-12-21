@@ -34,7 +34,7 @@ type CreateWatermarkExtractTaskRequest struct {
 	//
 	// video
 	FileType *string `json:"FileType,omitempty" xml:"FileType,omitempty"`
-	// The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. **The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the site you are calling (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1).**
+	// The URL of the file from which the watermark is to be extracted. Images, videos, and audio files are supported. Only the HTTP and HTTPS protocols are supported. The maximum file size is 150 MB. **The URL must be publicly accessible. Provide a presigned URL of an Alibaba Cloud OSS object in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1).**
 	//
 	// example:
 	//

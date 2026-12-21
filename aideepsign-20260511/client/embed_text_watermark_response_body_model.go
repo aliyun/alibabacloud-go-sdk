@@ -34,13 +34,13 @@ type EmbedTextWatermarkResponseBody struct {
   // 
   // OK
   Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-  // The number of input bytes committed as confirmed by the algorithm.
+  // The number of input bytes confirmed as committed by the algorithm.
   // 
   // example:
   // 
   // 2048
   CommittedBytes *int64 `json:"CommittedBytes,omitempty" xml:"CommittedBytes,omitempty"`
-  // The watermarked text in Base64-encoded UTF-8 format. You can pass this directly as the Text parameter to ExtractTextWatermark. Decode the text before publishing.
+  // The text with the embedded watermark, encoded in Base64 UTF-8. This can be directly passed as the Text parameter to ExtractTextWatermark. You must decode it before publishing.
   // 
   // example:
   // 
@@ -70,7 +70,7 @@ type EmbedTextWatermarkResponseBody struct {
   // 
   // true
   Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-  // Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short, which is not a failure.
+  // Indicates whether the watermark was actually embedded. A value of false indicates that the text was returned as-is because it was too short to provide sufficient embedding positions. This is not a failure.
   // 
   // example:
   // 

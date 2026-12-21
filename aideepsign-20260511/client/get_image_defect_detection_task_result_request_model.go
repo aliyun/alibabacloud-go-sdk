@@ -22,7 +22,7 @@ type GetImageDefectDetectionTaskResultRequest struct {
 	//
 	// A1B2C3D4-E5F6-7890-ABCD-EF1234567890
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The task ID returned by `CreateImageDefectDetectionTask`.
+	// The task ID returned by CreateImageDefectDetectionTask.
 	//
 	// This parameter is required.
 	//

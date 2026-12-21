@@ -143,13 +143,13 @@ func (client *Client) CreateC2paBucketSignTaskWithContext(ctx context.Context, r
 //
 // Description:
 //
-// Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a `TaskId` for querying the result. The size of a single file cannot exceed 800 MiB.
+// Adds standard C2PA content credentials to a single JPEG/JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
 //
-// You can declare the content source, software name, and custom business data by using the optional `SourceType`, `SoftwareAgent`, and `CustomAssertions` parameters. This information is written into the content credentials of the signature file.
+// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
 //
-// A successful creation only indicates that the request is accepted. Save the returned `TaskId` and call `GetC2paSignResult` to query the final status and signing result.
+// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
 //
-// This operation is independent of the synchronous `SignUserImage` operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
+// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.
 //
 // @param request - CreateC2paSignTaskRequest
 //
@@ -186,6 +186,10 @@ func (client *Client) CreateC2paSignTaskWithContext(ctx context.Context, request
 
 	if !dara.IsNil(request.FileUrl) {
 		query["FileUrl"] = request.FileUrl
+	}
+
+	if !dara.IsNil(request.IngredientFileUrl) {
+		query["IngredientFileUrl"] = request.IngredientFileUrl
 	}
 
 	if !dara.IsNil(request.ObjectKey) {
@@ -245,13 +249,13 @@ func (client *Client) CreateC2paSignTaskWithContext(ctx context.Context, request
 //
 // - This operation submits an image to the server for defect detection, including but not limited to abnormal issues such as a blurred main subject, distortion, and reflection.
 //
-// - **ImageUrl is required*	- and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. We recommend that you upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the presigned URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
+// - **ImageUrl is required*	- and must be a publicly accessible HTTP or HTTPS URL. Currently, images from outside the Chinese mainland are not supported. Only image URLs accessible over the public network in the Chinese mainland are supported. Upload the image to an Alibaba Cloud OSS bucket in a region in the Chinese mainland, and then use the pre-signed URL of the image as the input parameter for this operation. References: [How to obtain the URL of a single file or the URLs of multiple files](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
 //
-// - After the task is successfully submitted, a task ID is immediately returned. Regardless of whether the task is completed immediately or still in progress, you must call the GetImageDefectDetectionTaskResult operation and use polling to obtain the final detection result.
+// - A task ID is returned immediately after a successful submission. Regardless of whether the task is completed instantly or is still being processed, you must call the GetImageDefectDetectionTaskResult operation to poll for the final detection result.
 //
-// - If a parameter error or other issue occurs during the submission process, the corresponding error message is directly returned without creating a task record.
+// - If a parameter error or other issue occurs during the submission process, the corresponding error message is returned directly without creating a task record.
 //
-// - The image size must not exceed 10 MB. Detection fails for images that exceed this limit.
+// - The image size cannot exceed 10 MB. Detection fails for images that exceed this limit.
 //
 // @param request - CreateImageDefectDetectionTaskRequest
 //
@@ -665,21 +669,21 @@ func (client *Client) CreateVideoTaskWithContext(ctx context.Context, request *C
 
 // Summary:
 //
-// Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous query of the embedded output.
+// Submits an invisible watermark embedding task to embed specified watermark content into an image, video, or audio file, and returns a task ID for asynchronous querying of the embedded output.
 //
 // Description:
 //
 // ## Request description
 //
-// - **Site and file accessibility**: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\\"s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. **Upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.*	- References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
+// - **Site and file accessibility**: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\\"s region). However, cross-border link latency and source bucket ACLs are not guaranteed by this service. **Upload files to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1) and then use the presigned URL of the file as the input parameter for this operation.*	- References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
 //
-// - **FileType*	- must match the actual file type. The file type specified for extraction must also match the one specified for embedding.
+// - **FileType*	- must match the actual file type, and the file type specified for extraction must match the one specified for embedding.
 //
 // - The maximum supported file size is **150 MB**.
 //
-// - Image resolution limits: short side ≥ 128 px, long side ≤ 6000 px.
+// - Image resolution limits: the short side must be ≥ 128 px and the long side must be ≤ 10,000 px.
 //
-// - Video duration limit: ≤ 180s.
+// - Video duration limit: ≤ 600 seconds.
 //
 // - The task completion time is approximately equal to the file duration. For example, embedding a 10-second video takes about 10 seconds.
 //
@@ -691,11 +695,11 @@ func (client *Client) CreateVideoTaskWithContext(ctx context.Context, request *C
 //
 // | --- | --- | --- |
 //
-// | image | JPEG, JPG, PNG, BMP, WEBP | Same as the input format |
+// | image | JPEG/JPG, PNG, BMP, WEBP | Retains the original input format |
 //
-// | video | MP4, MOV, MKV, AVI, TS | Unified MP4 container (H.264, yuv420p), with the same resolution and frame rate as the input |
+// | video | MP4, MOV, MKV, AVI, TS | Unified MP4 container (H.264, yuv420p) with the same resolution and frame rate as the input |
 //
-// | audio | WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR | Always WAV (PCM 16-bit), with the same sample rate and number of channels as the input |
+// | audio | WAV, MP3, M4A, AAC, FLAC, OGG, WMA, OPUS, AMR | Always WAV (PCM 16-bit) with the same sample rate and number of channels as the input |
 //
 // @param request - CreateWatermarkEmbedTaskRequest
 //
@@ -765,15 +769,15 @@ func (client *Client) CreateWatermarkEmbedTaskWithContext(ctx context.Context, r
 //
 // ## Request description
 //
-// - **Site and file accessibility**: This service is available at two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that processes the request. Both sites can access public URLs, including cross-border retrieval of files from the other site\\"s region. However, cross-border link latency and source bucket ACLs are not guaranteed by this service. **Upload the file to an Alibaba Cloud OSS bucket in the same region as the site you invoke (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.*	- References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects).
+// - **Site and file accessibility**: This service has two sites: Hangzhou and Singapore (ap-southeast-1). Files are downloaded by the node of the site that receives the request. Both sites can access public URLs (including cross-border retrieval of files from the other site\\"s region), but cross-border link latency and source bucket ACLs are not guaranteed by this service. **First upload the file to an Alibaba Cloud OSS bucket in the same region as the called site (Hangzhou site -> regions in the Chinese mainland, Singapore site -> ap-southeast-1), and then use the presigned URL of the file as the input parameter for this operation.*	- References: [How to obtain the URL of a single object or the URLs of multiple objects](https://www.alibabacloud.com/help/en/oss/user-guide/how-to-obtain-the-url-of-a-single-object-or-the-urls-of-multiple-objects)
 //
-// - **FileType must match the embedding type**: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.
+// - **FileType must be consistent with the embedding time**: Ensure that the file type (image, video, or audio) for extraction is the same as the file type used when the watermark was embedded.
 //
-// - **Region isolation**: Watermarks embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning `Detected=false` (with a prompt in `Message`), and no irrelevant content from the local region is returned.
+// - **Region isolation**: Artifacts embedded in a specific region can only be extracted in the same region. Cross-region extraction results in GetWatermarkExtractTaskResult returning `Detected=false` (with a prompt in `Message`), and no irrelevant content from the local region is returned.
 //
 // - **File size limit**: The maximum file size is **150 MB**.
 //
-// - **Processing duration**: Approximately the same as the actual playback duration of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
+// - **Processing time**: Approximately equal to the actual playback time of the file. For example, a 10-second video is expected to take about 10 seconds to complete the watermark extraction process.
 //
 // Supported file formats (input)
 //
@@ -781,11 +785,11 @@ func (client *Client) CreateWatermarkEmbedTaskWithContext(ctx context.Context, r
 //
 // | --- | --- | --- |
 //
-// | image | JPEG, JPG, PNG, BMP, and WEBP (same tier as the embedding side) | No media artifacts. Returns Detected and watermark content. |
+// | image | JPEG/JPG, PNG, BMP, WEBP (same tier as the embedding side) | No media artifacts. Returns Detected and the watermark content. |
 //
 // | video | FFmpeg-decodable containers such as MP4, MOV, MKV, AVI, and TS | Same as above |
 //
-// | audio | WAV, MP3, M4A, AAC, FLAC, OGG, WMA, Opus, and AMR, identified by content | Same as above |
+// | audio | wav, mp3, m4a, aac, flac, ogg, wma, opus, and amr, identified by content | Same as above |
 //
 // @param request - CreateWatermarkExtractTaskRequest
 //
@@ -845,7 +849,7 @@ func (client *Client) CreateWatermarkExtractTaskWithContext(ctx context.Context,
 //
 // Description:
 //
-// Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.
+// Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies a DigiCert official C2PA signature to the result. You only need to upload and download the file once.
 //
 // @param request - CreateWatermarkSignTaskRequest
 //
@@ -878,6 +882,10 @@ func (client *Client) CreateWatermarkSignTaskWithContext(ctx context.Context, re
 
 	if !dara.IsNil(request.FileUrl) {
 		query["FileUrl"] = request.FileUrl
+	}
+
+	if !dara.IsNil(request.IngredientFileUrl) {
+		query["IngredientFileUrl"] = request.IngredientFileUrl
 	}
 
 	if !dara.IsNil(request.Level) {
@@ -1047,27 +1055,47 @@ func (client *Client) DetectImageBasicInfoWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.
+// Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.
+// - This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. **The prompt channel is not processed and serves only as auxiliary context.*	- Each channel must contain Base64-encoded UTF-8 text.
 //
-// - You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.
+// - You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.
 //
-// - If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.
+// - If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with `Watermarked=false`. This does not indicate a request failure.
 //
-// - Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.
+// - Supported languages are Chinese and English. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
 //
-// - The prompt channel participates only in the embedding process and is not returned in the response.
+// - The prompt channel only participates in the embedding process and is not returned in the response.
 //
-// - For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.
+// This API belongs to the same algorithm family as the `EmbedStreamingTextWatermark` and `EmbedTextWatermark` operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:
+//
+// | Scenario | Operation | Key features |
+//
+// | --- | --- | --- |
+//
+// | Text is fully generated, single content channel | EmbedTextWatermark | Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB. |
+//
+// | Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB. |
+//
+// | Text is being generated in a streaming manner and requires publishing with watermarks during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB. |
+//
+// Selection guidelines:
+//
+// 1. If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
+//
+// 2. The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.
+//
+// 3. The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.
+//
+// - For longer text (≤ 256 KiB), use the `EmbedStreamingTextWatermark` operation.
 //
 // - The watermark content is generated by the server and cannot be customized.
 //
-// - All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.
+// - All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.
 //
 // @param request - EmbedMultiChannelTextWatermarkRequest
 //
@@ -1119,29 +1147,29 @@ func (client *Client) EmbedMultiChannelTextWatermarkWithContext(ctx context.Cont
 
 // Summary:
 //
-// Embeds invisible watermarks frame by frame into streaming output text.
+// Embeds invisible watermarks into text in streaming output frame by frame.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.
+// - This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.
 //
-// - The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.
+// - The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.
 //
-// - Each frame synchronously returns the cumulative watermarked full text up to the current point.
+// - Each frame returns the cumulative watermarked full text up to the current point in synchronization.
 //
-// - Supported languages are Chinese and English. Other languages are not supported.
+// - Chinese and English are supported. Other languages are not supported.
 //
-// - All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.
+// - All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.
 //
-// - Output parameters are Base64-encoded text and must be decoded before publishing.
+// - Output parameters are text with Base64 encoding and must be decoded before publishing.
 //
-// - The `Content` field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.
+// - The `Content` field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.
 //
-// - The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.
+// - The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.
 //
-// - Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.
+// - Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.
 //
 // @param request - EmbedStreamingTextWatermarkRequest
 //
@@ -1221,19 +1249,39 @@ func (client *Client) EmbedStreamingTextWatermarkWithContext(ctx context.Context
 //
 // Description:
 //
-// ## Request instructions
+// ## Request description
 //
-// - This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.
+// - This operation synchronously embeds an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.
 //
 // - The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.
 //
-// - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked=false`.
+// - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked` is set to `false`.
 //
 // - Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.
 //
 // - Only Chinese and English are supported. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
 //
-// - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.
+// - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
+//
+// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:
+//
+// | Scenario | API operation | Key features |
+//
+// | --- | --- | --- |
+//
+// | Text is fully generated, single body channel | EmbedTextWatermark | Returns the full watermarked text in one request; decoded size ≤ 64 KiB |
+//
+// | Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB |
+//
+// | Text is generated in a streaming manner, requiring watermark embedding during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB |
+//
+// Selection guidelines:
+//
+// 1. If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
+//
+// 2. The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.
+//
+// 3. The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.
 //
 // @param request - EmbedTextWatermarkRequest
 //
@@ -1277,13 +1325,13 @@ func (client *Client) EmbedTextWatermarkWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.
+// Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.
 //
 // Description:
 //
-// ## Request description
+// ## Operation description
 //
-// - This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
+// - This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
 //
 // - Supported languages are Chinese and English. Other languages return a `TextWatermarkUnsupportedLanguage` error.
 //
@@ -1293,9 +1341,9 @@ func (client *Client) EmbedTextWatermarkWithContext(ctx context.Context, request
 //
 // - The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.
 //
-// - If `Detected` is `false` and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.
+// - When `Detected` is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.
 //
-// - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. The default value is `false`. The `IncludePoints` parameter specifies whether to return specific hit point details. By default, hit point details are not returned.
+// - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. Default value: `false`.
 //
 // @param request - ExtractTextWatermarkRequest
 //
@@ -1312,10 +1360,6 @@ func (client *Client) ExtractTextWatermarkWithContext(ctx context.Context, reque
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.FromStart) {
 		query["FromStart"] = request.FromStart
-	}
-
-	if !dara.IsNil(request.IncludePoints) {
-		query["IncludePoints"] = request.IncludePoints
 	}
 
 	if !dara.IsNil(request.Text) {
@@ -1409,15 +1453,15 @@ func (client *Client) GetC2paSignResultWithContext(ctx context.Context, request 
 //
 // ## Request description
 //
-// This operation queries the execution status and results of an image defect detection task created by calling `CreateImageDefectDetectionTask`. Make sure to follow these polling conventions:
+// This operation queries the execution status and results of an image defect detection task created by calling CreateImageDefectDetectionTask. Follow these polling conventions:
 //
-//   - **Recommended polling interval of no less than 5 seconds**: When a task is in the `running` state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the return of results.
+//   - **Set the polling interval to at least 5 seconds**: When the task is in the running state, each call to this operation triggers an actual downstream query. Polling too frequently only increases the system load and does not speed up the result delivery.
 //
-//   - **Total timeout of 30 minutes**: If no result is received within 30 minutes after the task is created, the server marks the task as `failed` and attaches the message `poll timeout: no result within 30m0s`. After that, the task no longer initiates new query requests to the downstream service.
+//   - **Set the total timeout to 30 minutes**: If no result is received within 30 minutes after the task is created, the server marks the task as failed and attaches the message poll timeout: no result within 30m0s. After that, the task no longer initiates new query requests to the downstream service.
 //
-//   - After a task reaches the `succeeded` or `failed` desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
+//   - After the task reaches the succeeded or failed desired state, subsequent calls to this operation directly return the stored results without triggering additional downstream processing.
 //
-// Note that the content in the `Result` field may be HTML-escaped JSON data. You must unescape the data before parsing it.
+// Note that the content in the Result field may be HTML-escaped JSON data. Unescape the data before parsing.
 //
 // @param request - GetImageDefectDetectionTaskResultRequest
 //
@@ -1475,9 +1519,9 @@ func (client *Client) GetImageDefectDetectionTaskResultWithContext(ctx context.C
 //
 // ## Precautions
 //
-//   - Make sure that you use a valid TaskId for the query.
+//   - Make sure to use a valid TaskId for the query.
 //
-//   - If the task is not completed, appropriately increase the polling interval to avoid resource waste caused by frequent requests.
+//   - If the task is not completed, increase the polling interval to avoid frequent requests that cause resource waste.
 //
 // @param request - GetImageDetectionTaskResultRequest
 //
@@ -1753,21 +1797,21 @@ func (client *Client) GetVideoTaskResultWithContext(ctx context.Context, request
 
 // Summary:
 //
-// Queries the status and download URL of an invisible watermark embedding task.
+// Queries the status and the download URL of the watermarked file for an invisible watermark embedding task.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation queries the execution status and results of an invisible watermark embedding task created by calling `CreateWatermarkEmbedTask`.
+// - This operation queries the execution status and results of an invisible watermark embedding task created by calling CreateWatermarkEmbedTask.
 //
-// - The task is processed asynchronously by the server. You can call this operation to obtain the latest status in real time.
+// - Tasks are processed asynchronously by the server. You can call this operation to obtain the latest status in real time.
 //
-// - **Polling recommendation**: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the media (about 1x speed). For image tasks, the expected completion time is within 5 minutes.
+// - **Polling recommendation**: Make sure that the polling interval is not less than 5 seconds. For video tasks, the expected completion time is approximately the duration of the video (about 1x speed). For image tasks, the expected completion time is within 5 minutes.
 //
 // - **Timeout mechanism**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. Tasks that are not completed within the timeout window are marked as failed, and corresponding error messages are returned.
 //
-// - When the task status is `succeeded` or `failed`, the task reaches the desired state, and the result does not change afterwards.
+// - When the task status is succeeded or failed, the task reaches the desired state, and the result does not change afterwards.
 //
 // @param request - GetWatermarkEmbedTaskResultRequest
 //
@@ -1819,13 +1863,13 @@ func (client *Client) GetWatermarkEmbedTaskResultWithContext(ctx context.Context
 //
 // Description:
 //
-// ## Request notes
+// ## Request description
 //
-// - **Polling recommendation**: Set the polling interval to at least 5 seconds. The task completion time is approximately equal to the media duration (about 1x speed).
+// - **Polling recommendation**: Set the polling interval to no less than 5 seconds. The task completion time is approximately equal to the duration of the media file (about 1x speed).
 //
-// - **Timeout handling**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If the task is not completed within this period, the task status changes to failed.
+// - **Timeout handling**: The total timeout window is 10 minutes for video tasks and 5 minutes for image tasks. If a task is not completed within this period, the task status changes to failed.
 //
-// - **Final state confirmation**: succeeded and failed are final states. The results do not change after a task reaches a final state.
+// - **Final state confirmation**: succeeded and failed are final states. The result does not change after a task reaches a final state.
 //
 // @param request - GetWatermarkExtractTaskResultRequest
 //
@@ -1873,11 +1917,11 @@ func (client *Client) GetWatermarkExtractTaskResultWithContext(ctx context.Conte
 
 // Summary:
 //
-// Queries the task result of a merged node for invisible watermark embedding and C2PA signing.
+// Queries the task result of the combined node for invisible watermark embedding and C2PA signing.
 //
 // Description:
 //
-// Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.
+// Queries the status and results of the combined task submitted by calling the CreateWatermarkSignTask operation, and returns the current processing stage (invisible watermark embedding or C2PA signing) and the URL of the final artifact.
 //
 // @param request - GetWatermarkSignTaskResultRequest
 //
@@ -1915,6 +1959,62 @@ func (client *Client) GetWatermarkSignTaskResultWithContext(ctx context.Context,
 		BodyType:    dara.String("json"),
 	}
 	_result = &GetWatermarkSignTaskResultResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the number of files in an OSS directory before C2PA batch signing.
+//
+// Description:
+//
+// Recursively counts the files in the caller\\"s OSS input directory, using the same quantity limit as C2PA batch signing tasks. Every regular file is counted, including zero-byte files and files with unsupported extensions for signing, excluding directory placeholder objects.
+//
+// @param request - ListOssObjectRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListOssObjectResponse
+func (client *Client) ListOssObjectWithContext(ctx context.Context, request *ListOssObjectRequest, runtime *dara.RuntimeOptions) (_result *ListOssObjectResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BucketName) {
+		query["BucketName"] = request.BucketName
+	}
+
+	if !dara.IsNil(request.BucketRegionId) {
+		query["BucketRegionId"] = request.BucketRegionId
+	}
+
+	if !dara.IsNil(request.SourcePrefix) {
+		query["SourcePrefix"] = request.SourcePrefix
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListOssObject"),
+		Version:     dara.String("2026-05-11"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListOssObjectResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

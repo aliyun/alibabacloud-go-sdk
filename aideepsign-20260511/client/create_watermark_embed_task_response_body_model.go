@@ -24,13 +24,13 @@ type iCreateWatermarkEmbedTaskResponseBody interface {
 }
 
 type CreateWatermarkEmbedTaskResponseBody struct {
-	// The **business error code**. "OK" is returned if the request is successful.
+	// The **business error code**. If the request is successful, "OK" is returned.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The **HTTP status code**. 200 is returned if the request is successful.
+	// The **HTTP status code**. If the request is successful, 200 is returned.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type CreateWatermarkEmbedTaskResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The ID of the invisible watermark embedding task, which is used to call the GetWatermarkEmbedTaskResult operation to query the result.
+	// The ID of the invisible watermark embedding task. You can use this ID to call the GetWatermarkEmbedTaskResult operation to query the result.
 	//
 	// example:
 	//
