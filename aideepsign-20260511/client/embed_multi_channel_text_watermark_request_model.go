@@ -15,6 +15,8 @@ type iEmbedMultiChannelTextWatermarkRequest interface {
   GetPrompt() *string 
   SetReasoningContent(v string) *EmbedMultiChannelTextWatermarkRequest
   GetReasoningContent() *string 
+  SetSubkey(v string) *EmbedMultiChannelTextWatermarkRequest
+  GetSubkey() *string 
 }
 
 type EmbedMultiChannelTextWatermarkRequest struct {
@@ -36,6 +38,12 @@ type EmbedMultiChannelTextWatermarkRequest struct {
   // 
   // 5oCn6YeP...
   ReasoningContent *string `json:"ReasoningContent,omitempty" xml:"ReasoningContent,omitempty"`
+  // The optional custom key, which must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If this parameter is not specified, the server automatically assigns a key based on the tenant. The same key must be used for embedding and extraction to successfully detect the watermark.
+  // 
+  // example:
+  // 
+  // my-team-key-01
+  Subkey *string `json:"Subkey,omitempty" xml:"Subkey,omitempty"`
 }
 
 func (s EmbedMultiChannelTextWatermarkRequest) String() string {
@@ -58,6 +66,10 @@ func (s *EmbedMultiChannelTextWatermarkRequest) GetReasoningContent() *string  {
   return s.ReasoningContent
 }
 
+func (s *EmbedMultiChannelTextWatermarkRequest) GetSubkey() *string  {
+  return s.Subkey
+}
+
 func (s *EmbedMultiChannelTextWatermarkRequest) SetContent(v string) *EmbedMultiChannelTextWatermarkRequest {
   s.Content = &v
   return s
@@ -70,6 +82,11 @@ func (s *EmbedMultiChannelTextWatermarkRequest) SetPrompt(v string) *EmbedMultiC
 
 func (s *EmbedMultiChannelTextWatermarkRequest) SetReasoningContent(v string) *EmbedMultiChannelTextWatermarkRequest {
   s.ReasoningContent = &v
+  return s
+}
+
+func (s *EmbedMultiChannelTextWatermarkRequest) SetSubkey(v string) *EmbedMultiChannelTextWatermarkRequest {
+  s.Subkey = &v
   return s
 }
 

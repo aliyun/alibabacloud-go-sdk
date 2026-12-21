@@ -1551,23 +1551,23 @@ func (client *Client) DetectImageBasicInfo(request *DetectImageBasicInfoRequest)
 
 // Summary:
 //
-// Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.
+// Embeds invisible watermarks into the Content and ReasoningContent channels synchronously in a single call. The Prompt channel is not a watermark embedding target and serves only as auxiliary context for embedding.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. **The prompt channel is not processed and serves only as auxiliary context.*	- Each channel must contain Base64-encoded UTF-8 text.
+// - This operation supports submitting three different channels (content, prompt, and reasoning) at once, and embeds invisible watermarks into the content and reasoning channels. **The prompt channel is not processed and serves only as auxiliary context.*	- Each channel must be Base64-encoded UTF-8 text.
 //
-// - You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.
+// - At least one non-empty text channel must be provided, and the total decoded bytes across all channels must not exceed 64 KiB.
 //
-// - If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with `Watermarked=false`. This does not indicate a request failure.
+// - If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions, and marked with `Watermarked=false`. This does not indicate a request failure.
 //
 // - Supported languages are Chinese and English. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
 //
-// - The prompt channel only participates in the embedding process and is not returned in the response.
+// - The Prompt channel only participates in the embedding process and is not echoed in the response.
 //
-// This API belongs to the same algorithm family as the `EmbedStreamingTextWatermark` and `EmbedTextWatermark` operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:
+// This API belongs to the same algorithm family as the `EmbedStreamingTextWatermark` and `EmbedTextWatermark` operations. Watermark products from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:
 //
 // | Scenario | Operation | Key features |
 //
@@ -1575,23 +1575,23 @@ func (client *Client) DetectImageBasicInfo(request *DetectImageBasicInfoRequest)
 //
 // | Text is fully generated, single content channel | EmbedTextWatermark | Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB. |
 //
-// | Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB. |
+// | Text is fully generated, content and reasoning need separate embedding, prompt serves as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. The total decoded size of the three channels ≤ 64 KiB. |
 //
-// | Text is being generated in a streaming manner and requires publishing with watermarks during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB. |
+// | Text is being generated in a streaming manner, requiring watermark embedding during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame. The server is stateless. History and cursors are managed by the caller. Cumulative decoded size ≤ 256 KiB. |
 //
 // Selection guidelines:
 //
-// 1. If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
+// 1. If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
 //
-// 2. The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.
+// 2. The streaming operation is suitable for scenarios sensitive to per-frame latency where text must be published as it is generated. The trade-off is that the caller must manage inter-frame history and cursors.
 //
-// 3. The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.
+// 3. The embedding result for the same content is consistent across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.
 //
-// - For longer text (≤ 256 KiB), use the `EmbedStreamingTextWatermark` operation.
+// - For longer texts (≤ 256 KiB), use the `EmbedStreamingTextWatermark` operation.
 //
-// - The watermark content is generated by the server and cannot be customized.
+// - The watermark content is fixed and generated by the server. Users cannot customize it.
 //
-// - All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.
+// - All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.
 //
 // @param request - EmbedMultiChannelTextWatermarkRequest
 //
@@ -1616,6 +1616,10 @@ func (client *Client) EmbedMultiChannelTextWatermarkWithOptions(request *EmbedMu
 
 	if !dara.IsNil(request.ReasoningContent) {
 		query["ReasoningContent"] = request.ReasoningContent
+	}
+
+	if !dara.IsNil(request.Subkey) {
+		query["Subkey"] = request.Subkey
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1643,23 +1647,23 @@ func (client *Client) EmbedMultiChannelTextWatermarkWithOptions(request *EmbedMu
 
 // Summary:
 //
-// Synchronously embeds invisible watermarks into the content and reasoning channels in a single call. The prompt channel is not a watermark embedding target and serves only as auxiliary context for the embedding process.
+// Embeds invisible watermarks into the Content and ReasoningContent channels synchronously in a single call. The Prompt channel is not a watermark embedding target and serves only as auxiliary context for embedding.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation supports submitting three different channels (content, prompt, and reasoning) at a time. It embeds invisible watermarks into the content and reasoning channels. **The prompt channel is not processed and serves only as auxiliary context.*	- Each channel must contain Base64-encoded UTF-8 text.
+// - This operation supports submitting three different channels (content, prompt, and reasoning) at once, and embeds invisible watermarks into the content and reasoning channels. **The prompt channel is not processed and serves only as auxiliary context.*	- Each channel must be Base64-encoded UTF-8 text.
 //
-// - You must provide at least one non-empty text channel. The total number of bytes across all channels after decoding must not exceed 64 KiB.
+// - At least one non-empty text channel must be provided, and the total decoded bytes across all channels must not exceed 64 KiB.
 //
-// - If the decoded length of a single channel is less than 256 bytes, the channel may be returned as-is due to insufficient embedding positions and marked with `Watermarked=false`. This does not indicate a request failure.
+// - If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions, and marked with `Watermarked=false`. This does not indicate a request failure.
 //
 // - Supported languages are Chinese and English. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
 //
-// - The prompt channel only participates in the embedding process and is not returned in the response.
+// - The Prompt channel only participates in the embedding process and is not echoed in the response.
 //
-// This API belongs to the same algorithm family as the `EmbedStreamingTextWatermark` and `EmbedTextWatermark` operations. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:
+// This API belongs to the same algorithm family as the `EmbedStreamingTextWatermark` and `EmbedTextWatermark` operations. Watermark products from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:
 //
 // | Scenario | Operation | Key features |
 //
@@ -1667,23 +1671,23 @@ func (client *Client) EmbedMultiChannelTextWatermarkWithOptions(request *EmbedMu
 //
 // | Text is fully generated, single content channel | EmbedTextWatermark | Returns the full watermarked text in a single request. Decoded size ≤ 64 KiB. |
 //
-// | Text is fully generated, content and reasoning require separate embedding, prompt serves as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. Total decoded size of the three channels ≤ 64 KiB. |
+// | Text is fully generated, content and reasoning need separate embedding, prompt serves as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only the content and reasoning channels. The prompt channel is not embedded and has no output parameter. The total decoded size of the three channels ≤ 64 KiB. |
 //
-// | Text is being generated in a streaming manner and requires publishing with watermarks during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame. The server is stateless. The caller manages the history and cursor. Cumulative decoded size ≤ 256 KiB. |
+// | Text is being generated in a streaming manner, requiring watermark embedding during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame. The server is stateless. History and cursors are managed by the caller. Cumulative decoded size ≤ 256 KiB. |
 //
 // Selection guidelines:
 //
-// 1. If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
+// 1. If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
 //
-// 2. The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing during generation. The trade-off is that the caller must manage the inter-frame history and cursor.
+// 2. The streaming operation is suitable for scenarios sensitive to per-frame latency where text must be published as it is generated. The trade-off is that the caller must manage inter-frame history and cursors.
 //
-// 3. The embedding result for the same content is identical across single-channel and multi-channel operations. The choice depends only on whether per-channel outputs are required.
+// 3. The embedding result for the same content is consistent across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.
 //
-// - For longer text (≤ 256 KiB), use the `EmbedStreamingTextWatermark` operation.
+// - For longer texts (≤ 256 KiB), use the `EmbedStreamingTextWatermark` operation.
 //
-// - The watermark content is generated by the server and cannot be customized.
+// - The watermark content is fixed and generated by the server. Users cannot customize it.
 //
-// - All inputs and outputs must be passed in Base64-encoded format. The server validates the decoded UTF-8 text.
+// - All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.
 //
 // @param request - EmbedMultiChannelTextWatermarkRequest
 //
@@ -1701,29 +1705,29 @@ func (client *Client) EmbedMultiChannelTextWatermark(request *EmbedMultiChannelT
 
 // Summary:
 //
-// Embeds invisible watermarks into text in streaming output frame by frame.
+// Embeds invisible watermarks frame by frame into the text of streaming output.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.
+// - This operation embeds invisible watermarks frame by frame into the text of streaming output, ensuring that the reading experience and semantics remain unchanged.
 //
-// - The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.
+// - The server is stateless: there is no task_id. The client that invokes the operation must store and pass back the historical output and cursors required for frame connection in each frame. Any request can be routed to any instance.
 //
-// - Each frame returns the cumulative watermarked full text up to the current point in synchronization.
+// - Each frame returns the cumulative watermarked full text up to the current point via synchronization.
 //
-// - Chinese and English are supported. Other languages are not supported.
+// - Supported languages are Chinese and English. Other languages are not currently supported.
 //
-// - All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.
+// - All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 validity after decoding.
 //
 // - Output parameters are text with Base64 encoding and must be decoded before publishing.
 //
-// - The `Content` field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.
+// - The Content field in the response is the cumulative watermarked full text. Replace the published text entirely with this value. Do not append it, because appending causes exponential expansion.
 //
 // - The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.
 //
-// - Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.
+// - Fetch: After streaming output ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming output limit). Streaming fetch is not required.
 //
 // @param request - EmbedStreamingTextWatermarkRequest
 //
@@ -1766,6 +1770,10 @@ func (client *Client) EmbedStreamingTextWatermarkWithOptions(request *EmbedStrea
 		query["ReasoningContent"] = request.ReasoningContent
 	}
 
+	if !dara.IsNil(request.Subkey) {
+		query["Subkey"] = request.Subkey
+	}
+
 	if !dara.IsNil(request.WatermarkedContent) {
 		query["WatermarkedContent"] = request.WatermarkedContent
 	}
@@ -1799,29 +1807,29 @@ func (client *Client) EmbedStreamingTextWatermarkWithOptions(request *EmbedStrea
 
 // Summary:
 //
-// Embeds invisible watermarks into text in streaming output frame by frame.
+// Embeds invisible watermarks frame by frame into the text of streaming output.
 //
 // Description:
 //
 // ## Request description
 //
-// - This operation embeds invisible watermarks into text in streaming output frame by frame, ensuring that the reading experience and semantics remain unchanged.
+// - This operation embeds invisible watermarks frame by frame into the text of streaming output, ensuring that the reading experience and semantics remain unchanged.
 //
-// - The server is stateless. There is no task_id. The invoker must store and pass back the historical output and cursors required for frame continuity in each frame. Any request can be routed to any instance.
+// - The server is stateless: there is no task_id. The client that invokes the operation must store and pass back the historical output and cursors required for frame connection in each frame. Any request can be routed to any instance.
 //
-// - Each frame returns the cumulative watermarked full text up to the current point in synchronization.
+// - Each frame returns the cumulative watermarked full text up to the current point via synchronization.
 //
-// - Chinese and English are supported. Other languages are not supported.
+// - Supported languages are Chinese and English. Other languages are not currently supported.
 //
-// - All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 compliance after decoding.
+// - All text input parameters must be UTF-8 text with Base64 encoding. The server explicitly validates UTF-8 validity after decoding.
 //
 // - Output parameters are text with Base64 encoding and must be decoded before publishing.
 //
-// - The `Content` field in the response contains the cumulative watermarked full text. Use it to completely replace the published text. Do not append it, as appending causes exponential expansion.
+// - The Content field in the response is the cumulative watermarked full text. Replace the published text entirely with this value. Do not append it, because appending causes exponential expansion.
 //
 // - The watermark payload is a fixed tracing identity on the server. Custom watermark content is not accepted.
 //
-// - Fetch: After streaming ends, pass the final cumulative watermarked output as a whole to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming fetch is not required.
+// - Fetch: After streaming output ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming output limit). Streaming fetch is not required.
 //
 // @param request - EmbedStreamingTextWatermarkRequest
 //
@@ -1849,33 +1857,33 @@ func (client *Client) EmbedStreamingTextWatermark(request *EmbedStreamingTextWat
 //
 // - The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.
 //
-// - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked` is set to `false`.
+// - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, Watermarked is set to false.
 //
 // - Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.
 //
-// - Only Chinese and English are supported. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
+// - Only Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.
 //
 // - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
 //
-// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:
+// The EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark operations belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:
 //
-// | Scenario | API operation | Key features |
+// | Scenario | Operation | Key features |
 //
 // | --- | --- | --- |
 //
-// | Text is fully generated, single body channel | EmbedTextWatermark | Returns the full watermarked text in one request; decoded size ≤ 64 KiB |
+// | The text is fully generated with a single content channel. | EmbedTextWatermark | Returns the full watermarked text in a single request. The decoded size is up to 64 KiB. |
 //
-// | Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB |
+// | The text is fully generated. The content and reasoning need to be embedded separately, and the prompt serves as auxiliary context. | EmbedMultiChannelTextWatermark | Embeds only the content and reasoning channels. The prompt is not embedded and has no output parameters. The total decoded size of the three channels is up to 64 KiB. |
 //
-// | Text is generated in a streaming manner, requiring watermark embedding during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB |
+// | The text is generated in a streaming manner and needs to be published with watermarks as it is generated. | EmbedStreamingTextWatermark | Submits the accumulated original text frame by frame. The server is stateless. The caller manages the history and cursor. The total decoded size is up to 256 KiB. |
 //
 // Selection guidelines:
 //
-// 1. If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
+// 1. If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
 //
-// 2. The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.
+// 2. The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing while generating. The trade-off is that the caller must manage the inter-frame history and cursor.
 //
-// 3. The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.
+// 3. The embedding result for the same content is identical across the single-channel and multi-channel operations. The choice depends only on whether channel-specific outputs are required.
 //
 // @param request - EmbedTextWatermarkRequest
 //
@@ -1892,6 +1900,10 @@ func (client *Client) EmbedTextWatermarkWithOptions(request *EmbedTextWatermarkR
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Content) {
 		query["Content"] = request.Content
+	}
+
+	if !dara.IsNil(request.Subkey) {
+		query["Subkey"] = request.Subkey
 	}
 
 	req := &openapiutil.OpenApiRequest{
@@ -1929,33 +1941,33 @@ func (client *Client) EmbedTextWatermarkWithOptions(request *EmbedTextWatermarkR
 //
 // - The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.
 //
-// - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, `Watermarked` is set to `false`.
+// - If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, Watermarked is set to false.
 //
 // - Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.
 //
-// - Only Chinese and English are supported. Other languages will result in a `TextWatermarkUnsupportedLanguage` error.
+// - Only Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.
 //
 // - All inputs and outputs are Base64-encoded UTF-8 text, and the server validates the UTF-8 validity.
 //
-// EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by ExtractTextWatermark. The only difference lies in the submission format:
+// The EmbedTextWatermark, EmbedMultiChannelTextWatermark, and EmbedStreamingTextWatermark operations belong to the same algorithm family. Watermarked outputs from all three can be uniformly extracted by using ExtractTextWatermark. The only difference lies in the submission format:
 //
-// | Scenario | API operation | Key features |
+// | Scenario | Operation | Key features |
 //
 // | --- | --- | --- |
 //
-// | Text is fully generated, single body channel | EmbedTextWatermark | Returns the full watermarked text in one request; decoded size ≤ 64 KiB |
+// | The text is fully generated with a single content channel. | EmbedTextWatermark | Returns the full watermarked text in a single request. The decoded size is up to 64 KiB. |
 //
-// | Text is fully generated, body and reasoning need separate embedding, prompt as auxiliary context | EmbedMultiChannelTextWatermark | Embeds only in body/reasoning dual channels; prompt is not embedded and has no output parameters; total decoded size of the three channels ≤ 64 KiB |
+// | The text is fully generated. The content and reasoning need to be embedded separately, and the prompt serves as auxiliary context. | EmbedMultiChannelTextWatermark | Embeds only the content and reasoning channels. The prompt is not embedded and has no output parameters. The total decoded size of the three channels is up to 64 KiB. |
 //
-// | Text is generated in a streaming manner, requiring watermark embedding during generation | EmbedStreamingTextWatermark | Submits cumulative original text frame by frame; server is stateless; history and cursor are managed by the caller; cumulative decoded size ≤ 256 KiB |
+// | The text is generated in a streaming manner and needs to be published with watermarks as it is generated. | EmbedStreamingTextWatermark | Submits the accumulated original text frame by frame. The server is stateless. The caller manages the history and cursor. The total decoded size is up to 256 KiB. |
 //
 // Selection guidelines:
 //
-// 1. If you can wait for the full text to be generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
+// 1. If you can wait until the full text is generated before publishing, prioritize the synchronous operations (the first two) for the shortest call chain.
 //
-// 2. The streaming operation is suitable for scenarios sensitive to frame-by-frame latency where text must be published as it is generated. The trade-off is that the caller must manage the inter-frame history and cursor.
+// 2. The streaming operation is suitable for scenarios that are sensitive to frame-by-frame latency and require publishing while generating. The trade-off is that the caller must manage the inter-frame history and cursor.
 //
-// 3. The embedding result for the same body text is identical across the single-channel and multi-channel operations. The choice depends solely on whether per-channel outputs are required.
+// 3. The embedding result for the same content is identical across the single-channel and multi-channel operations. The choice depends only on whether channel-specific outputs are required.
 //
 // @param request - EmbedTextWatermarkRequest
 //
@@ -1973,25 +1985,25 @@ func (client *Client) EmbedTextWatermark(request *EmbedTextWatermarkRequest) (_r
 
 // Summary:
 //
-// Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.
+// Synchronously detects whether text contains a blind text watermark for a specified account and provides detailed hit information.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
+// - This operation synchronously detects whether a piece of text contains a blind text watermark embedded by this service and provides detailed hierarchical hit information.
 //
 // - Supported languages are Chinese and English. Other languages return a `TextWatermarkUnsupportedLanguage` error.
 //
-// - All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.
+// - All text input parameters must be submitted in Base64-encoded UTF-8 format. The decoded raw byte size must not exceed 260 KiB.
 //
-// - The watermark content is generated by the server and cannot be customized.
+// - Watermark content is generated by the server and cannot be customized.
 //
-// - The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.
+// - The extraction process may take a long time, especially for large text close to the size limit. Set a reasonable timeout on the client.
 //
-// - When `Detected` is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.
+// - When `Detected=false` and the request succeeds, it indicates that no watermark was detected. This is different from a failure caused by a service exception.
 //
-// - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. Default value: `false`.
+// - The optional `FromStart` parameter specifies whether to start scanning from the beginning of the text. Default value: `false`.
 //
 // @param request - ExtractTextWatermarkRequest
 //
@@ -2008,6 +2020,10 @@ func (client *Client) ExtractTextWatermarkWithOptions(request *ExtractTextWaterm
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.FromStart) {
 		query["FromStart"] = request.FromStart
+	}
+
+	if !dara.IsNil(request.Subkey) {
+		query["Subkey"] = request.Subkey
 	}
 
 	if !dara.IsNil(request.Text) {
@@ -2039,25 +2055,25 @@ func (client *Client) ExtractTextWatermarkWithOptions(request *ExtractTextWaterm
 
 // Summary:
 //
-// Detects whether a text contains an invisible text watermark embedded for a specified account and provides hit details.
+// Synchronously detects whether text contains a blind text watermark for a specified account and provides detailed hit information.
 //
 // Description:
 //
-// ## Operation description
+// ## Request description
 //
-// - This operation synchronously detects whether a text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.
+// - This operation synchronously detects whether a piece of text contains a blind text watermark embedded by this service and provides detailed hierarchical hit information.
 //
 // - Supported languages are Chinese and English. Other languages return a `TextWatermarkUnsupportedLanguage` error.
 //
-// - All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.
+// - All text input parameters must be submitted in Base64-encoded UTF-8 format. The decoded raw byte size must not exceed 260 KiB.
 //
-// - The watermark content is generated by the server and cannot be customized.
+// - Watermark content is generated by the server and cannot be customized.
 //
-// - The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.
+// - The extraction process may take a long time, especially for large text close to the size limit. Set a reasonable timeout on the client.
 //
-// - When `Detected` is false and the request is successful, it indicates that no watermark is detected. This is different from a failure caused by a service exception.
+// - When `Detected=false` and the request succeeds, it indicates that no watermark was detected. This is different from a failure caused by a service exception.
 //
-// - The optional parameter `FromStart` specifies whether to start scanning from the beginning of the text. Default value: `false`.
+// - The optional `FromStart` parameter specifies whether to start scanning from the beginning of the text. Default value: `false`.
 //
 // @param request - ExtractTextWatermarkRequest
 //

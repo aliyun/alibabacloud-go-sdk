@@ -282,7 +282,7 @@ type GetImageDetectionTaskResultResponseBodyTamper struct {
 	//
 	// example:
 	//
-	// 高风险
+	// high risk
 	MetadataAiFlag *string `json:"MetadataAiFlag,omitempty" xml:"MetadataAiFlag,omitempty"`
 	// The source of the metadata AI identifier. This parameter is generated only in large model mode and is empty in small model mode.
 	//
@@ -294,7 +294,7 @@ type GetImageDetectionTaskResultResponseBodyTamper struct {
 	//
 	// example:
 	//
-	// 高风险
+	// high risk
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
 }
 

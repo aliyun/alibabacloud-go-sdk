@@ -23,6 +23,8 @@ type iEmbedStreamingTextWatermarkRequest interface {
   GetReasoningCommittedBytes() *int64 
   SetReasoningContent(v string) *EmbedStreamingTextWatermarkRequest
   GetReasoningContent() *string 
+  SetSubkey(v string) *EmbedStreamingTextWatermarkRequest
+  GetSubkey() *string 
   SetWatermarkedContent(v string) *EmbedStreamingTextWatermarkRequest
   GetWatermarkedContent() *string 
   SetWatermarkedReasoningContent(v string) *EmbedStreamingTextWatermarkRequest
@@ -30,7 +32,7 @@ type iEmbedStreamingTextWatermarkRequest interface {
 }
 
 type EmbedStreamingTextWatermarkRequest struct {
-  // The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and `ReasoningContent` must be non-empty. The total size of all decoded text must not exceed 256 KiB.
+  // The cumulative original body text up to the current point, encoded in Base64. At least one of this parameter and ReasoningContent must be non-empty. The total size of all decoded text must be less than or equal to 256 KiB.
   // 
   // example:
   // 
@@ -42,19 +44,19 @@ type EmbedStreamingTextWatermarkRequest struct {
   // 
   // 1024
   ContentCommittedBytes *int64 `json:"ContentCommittedBytes,omitempty" xml:"ContentCommittedBytes,omitempty"`
-  // Specifies whether the current frame is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
+  // Specifies whether this is the final frame. Set this parameter to true for the final frame so that the algorithm finalizes and flushes all buffered content.
   // 
   // example:
   // 
   // false
   IsFinal *bool `json:"IsFinal,omitempty" xml:"IsFinal,omitempty"`
-  // The prompt, encoded in Base64. The size must not exceed 64 KiB. The value must be identical to that of the first frame in every subsequent frame.
+  // The prompt, encoded in Base64. The size must be less than or equal to 64 KiB. The value must be identical to the first frame in every subsequent frame.
   // 
   // example:
   // 
   // 6K+35L2c...
   Prompt *string `json:"Prompt,omitempty" xml:"Prompt,omitempty"`
-  // Specifies whether the reasoning channel was finalized in the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
+  // The reasoning finalization flag from the previous frame response. Pass this value back exactly as received in each frame. Set this parameter to false for the first frame.
   // 
   // example:
   // 
@@ -72,7 +74,13 @@ type EmbedStreamingTextWatermarkRequest struct {
   // 
   // 5oCn6YeP...
   ReasoningContent *string `json:"ReasoningContent,omitempty" xml:"ReasoningContent,omitempty"`
-  // The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must not exceed 260 KiB.
+  // The optional custom subkey. The key must be 4 to 128 characters in length and can contain letters, digits, and hyphens (-). Underscores are not allowed. If you do not specify this parameter, the server automatically assigns a key based on the tenant. You must use the same key for embedding and extraction to successfully detect the watermark.
+  // 
+  // example:
+  // 
+  // my-team-key-01
+  Subkey *string `json:"Subkey,omitempty" xml:"Subkey,omitempty"`
+  // The cumulative watermarked body text from the previous frame response. Pass this value back exactly as received. Leave it empty for the first frame. The size must be less than or equal to 260 KiB.
   // 
   // example:
   // 
@@ -122,6 +130,10 @@ func (s *EmbedStreamingTextWatermarkRequest) GetReasoningContent() *string  {
   return s.ReasoningContent
 }
 
+func (s *EmbedStreamingTextWatermarkRequest) GetSubkey() *string  {
+  return s.Subkey
+}
+
 func (s *EmbedStreamingTextWatermarkRequest) GetWatermarkedContent() *string  {
   return s.WatermarkedContent
 }
@@ -162,6 +174,11 @@ func (s *EmbedStreamingTextWatermarkRequest) SetReasoningCommittedBytes(v int64)
 
 func (s *EmbedStreamingTextWatermarkRequest) SetReasoningContent(v string) *EmbedStreamingTextWatermarkRequest {
   s.ReasoningContent = &v
+  return s
+}
+
+func (s *EmbedStreamingTextWatermarkRequest) SetSubkey(v string) *EmbedStreamingTextWatermarkRequest {
+  s.Subkey = &v
   return s
 }
 

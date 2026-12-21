@@ -34,7 +34,7 @@ type iExtractTextWatermarkResponseBody interface {
 }
 
 type ExtractTextWatermarkResponseBody struct {
-  // Indicates whether the request is successful. "OK" is returned if the request is successful.
+  // Indicates whether the request is successful. The value OK is returned if the request is successful.
   // 
   // example:
   // 
