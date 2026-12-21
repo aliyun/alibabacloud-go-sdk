@@ -26,7 +26,7 @@ type InitializeResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response message.
+	// The return message.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type InitializeResponseBody struct {
 	//
 	// 4EB35****87EBA1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The response result.
+	// The return result.
 	Result *InitializeResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -100,11 +100,11 @@ type InitializeResponseBodyResult struct {
 	//
 	// example:
 	//
-	// ***
+	// eyJ6aW1JZCI6ImVkNDZkOWQxZDM************
 	ClientCfg *string `json:"ClientCfg,omitempty" xml:"ClientCfg,omitempty"`
 	// The standard encryption protocol for authentication.
 	//
-	// > This field is required for H5 web access when iframe embedded integration is selected.
+	// > This field is required for H5 web access when using embedded iframe integration.
 	//
 	// example:
 	//

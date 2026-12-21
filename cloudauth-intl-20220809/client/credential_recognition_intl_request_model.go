@@ -42,19 +42,19 @@ type CredentialRecognitionIntlRequest struct {
 	//
 	// 	"address_rule": "Includes Adrress Hangzhou***",
 	//
-	// 	"name_rule": "Includes Name Zhang*",
+	// 	"name_rule": "Includes Name  Zhang*",
 	//
 	// 	"date_of_issue_rule": "Whthin 2026.05.20"
 	//
 	// }
 	CheckRuleConfig *string `json:"CheckRuleConfig,omitempty" xml:"CheckRuleConfig,omitempty"`
-	// The Base64-encoded image. If you use the IdOcrPictureBase64 parameter to pass the Base64-encoded photo, check the photo size and do not pass oversized photos.
+	// The Base64-encoded image. If you use IdOcrPictureBase64 to pass the photo, check the photo size and do not upload excessively large photos.
 	//
 	// example:
 	//
 	// base64
 	CredentialOcrPictureBase64 *string `json:"CredentialOcrPictureBase64,omitempty" xml:"CredentialOcrPictureBase64,omitempty"`
-	// The URL of the image. The URL must be a publicly accessible HTTP or HTTPS link.
+	// The image URL. The URL must be a publicly accessible HTTP or HTTPS link.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CredentialRecognitionIntlRequest struct {
 	CredentialOcrPictureUrl *string `json:"CredentialOcrPictureUrl,omitempty" xml:"CredentialOcrPictureUrl,omitempty"`
 	// The credential type. Valid values:
 	//
-	// - 01: transaction credentials, including electronic bills for utilities such as water, electricity, and gas, as well as credit card statements.
+	// - 01: transaction credential, including electronic bill images for utilities and credit cards
 	//
 	// This parameter is required.
 	//
@@ -72,7 +72,7 @@ type CredentialRecognitionIntlRequest struct {
 	DocType *string `json:"DocType,omitempty" xml:"DocType,omitempty"`
 	// The material input type. Valid values:
 	//
-	// - IMAGE: image. This is the default value.
+	// - IMAGE: Image. This is the default value.
 	//
 	// - PDF: PDF format.
 	//
@@ -80,11 +80,11 @@ type CredentialRecognitionIntlRequest struct {
 	//
 	// IMAGE
 	FileInputType *string `json:"FileInputType,omitempty" xml:"FileInputType,omitempty"`
-	// Specifies whether to enable tampering detection. Valid values:
+	// Specifies whether to enable tamper detection. Valid values:
 	//
-	// - true: enabled.
+	// - true: Enabled.
 	//
-	// - false: disabled.
+	// - false: Disabled.
 	//
 	// This parameter is required.
 	//
@@ -94,9 +94,9 @@ type CredentialRecognitionIntlRequest struct {
 	FraudCheck *string `json:"FraudCheck,omitempty" xml:"FraudCheck,omitempty"`
 	// Specifies whether to enable the quality check. Valid values:
 	//
-	// - Y: enabled.
+	// - Y: Enabled.
 	//
-	// - N: disabled.
+	// - N: Disabled.
 	//
 	// example:
 	//
@@ -114,9 +114,9 @@ type CredentialRecognitionIntlRequest struct {
 	OcrArea *string `json:"OcrArea,omitempty" xml:"OcrArea,omitempty"`
 	// Specifies whether to enable translation. Valid values:
 	//
-	// - 0: disabled.
+	// - 0: Disabled.
 	//
-	// - 1: enabled.
+	// - 1: Enabled.
 	//
 	// example:
 	//
@@ -124,15 +124,15 @@ type CredentialRecognitionIntlRequest struct {
 	OcrTranslation *string `json:"OcrTranslation,omitempty" xml:"OcrTranslation,omitempty"`
 	// Specifies whether to enable OCR result standardization. Valid values:
 	//
-	// - 0: disabled.
+	// - 0: Disabled.
 	//
-	// - 1: enabled.
+	// - 1: Enabled.
 	//
 	// example:
 	//
 	// 1
 	OcrValueStandard *string `json:"OcrValueStandard,omitempty" xml:"OcrValueStandard,omitempty"`
-	// The product solution to be integrated. Valid value: CREDENTIAL_RECOGNITION.
+	// The product solution to be integrated. Valid values: CREDENTIAL_RECOGNITION.
 	//
 	// This parameter is required.
 	//

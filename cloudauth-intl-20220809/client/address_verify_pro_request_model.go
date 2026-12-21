@@ -18,14 +18,20 @@ type iAddressVerifyProRequest interface {
 }
 
 type AddressVerifyProRequest struct {
+	// The list of allowed countries and regions. Only PHL (Philippines) is supported.
+	//
 	// example:
 	//
 	// PHL
 	AllowedCountry *string `json:"AllowedCountry,omitempty" xml:"AllowedCountry,omitempty"`
+	// The device token collected by the client SDK.
+	//
 	// example:
 	//
 	// Tk9SSUQuMS*****************ZDNmNWY5NzQxOW1o
 	DeviceToken *string `json:"DeviceToken,omitempty" xml:"DeviceToken,omitempty"`
+	// The product solution to be integrated. Valid values: ADD_VERIFY_PRO.
+	//
 	// example:
 	//
 	// ADD_VERIFY_PRO

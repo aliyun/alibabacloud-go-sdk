@@ -26,7 +26,7 @@ type FaceQualityCheckResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -38,11 +38,33 @@ type FaceQualityCheckResponseBody struct {
 	//
 	// 01A1E753-4906-5161-B1E5-80EB688D5920
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The return result.
+	// The returned result.
 	//
 	// example:
 	//
-	// {\"SubCode\": \"200\", \"ExtFaceInfo\": \"***\", \"Passed\": \"Y\"}
+	// {
+	//
+	//     "Passed": "Y",
+	//
+	//     "ExtFaceInfo": {
+	//
+	//       "FaceQualityScore": 74.39,
+	//
+	//       "SharpnessScore": 79.59,
+	//
+	//       "KaOcclusionScore": 100,
+	//
+	//       "OcclusionScore": 99.99,
+	//
+	//       "IlluminationScore": 79.3
+	//
+	//     },
+	//
+	//     "SubCode": "200",
+	//
+	//     "TransactionId": "shsf35a86887d3c3e9**********"
+	//
+	//   }
 	Result *FaceQualityCheckResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -118,7 +140,7 @@ type FaceQualityCheckResponseBodyResult struct {
 	//
 	// }
 	ExtFaceInfo *FaceQualityCheckResponseBodyResultExtFaceInfo `json:"ExtFaceInfo,omitempty" xml:"ExtFaceInfo,omitempty" type:"Struct"`
-	// Indicates whether the verification is passed. Valid values:
+	// Indicates whether the authentication is passed. Valid values:
 	//
 	// - Y: Passed.
 	//
@@ -128,13 +150,13 @@ type FaceQualityCheckResponseBodyResult struct {
 	//
 	// Y
 	Passed *string `json:"Passed,omitempty" xml:"Passed,omitempty"`
-	// The description of the verification result.
+	// The description of the authentication result.
 	//
 	// example:
 	//
 	// 200
 	SubCode *string `json:"SubCode,omitempty" xml:"SubCode,omitempty"`
-	// The unique identifier of the verification request.
+	// The unique identifier of the authentication request.
 	//
 	// example:
 	//

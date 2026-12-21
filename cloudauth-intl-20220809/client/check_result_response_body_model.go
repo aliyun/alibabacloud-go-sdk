@@ -100,13 +100,13 @@ type CheckResultResponseBodyResult struct {
 	//
 	// example:
 	//
-	// **
+	// Y
 	EkycResult *string `json:"EkycResult,omitempty" xml:"EkycResult,omitempty"`
 	// The extended basic information.
 	//
 	// example:
 	//
-	// **
+	// {"certNo":"610112********0012","certName":"zhang**"}
 	ExtBasicInfo *string `json:"ExtBasicInfo,omitempty" xml:"ExtBasicInfo,omitempty"`
 	// The face information.
 	//
@@ -130,13 +130,13 @@ type CheckResultResponseBodyResult struct {
 	//
 	// example:
 	//
-	// **
+	// {"ekycResultRisk":"NoRisk"}
 	ExtRiskInfo *string `json:"ExtRiskInfo,omitempty" xml:"ExtRiskInfo,omitempty"`
 	// The detailed verification results of the data source. The following descriptions use the Indonesian data source as an example:
 	//
-	// - **govId, fullName, dob**: A comparison score of 1.0 indicates an exact match with the official data source information. A score lower than 1.0 indicates a mismatch.
+	// - **govId, fullName, and dob**: A comparison score of 1.0 indicates that the information is completely consistent with the official data source. A score lower than 1.0 indicates inconsistency.
 	//
-	// - **selfiePhoto**: A comparison score greater than 0.8 indicates a match with the official data source information. A score lower than or equal to 0.8 indicates a mismatch.
+	// - **selfiePhoto**: A comparison score greater than 0.8 indicates that the information is consistent with the official data source. A score lower than or equal to 0.8 indicates inconsistency.
 	//
 	// - **liveness**: A score higher than 0.95 indicates a liveness detection risk.
 	//
@@ -160,7 +160,7 @@ type CheckResultResponseBodyResult struct {
 	//
 	// }
 	ExtSourceInfo *string `json:"ExtSourceInfo,omitempty" xml:"ExtSourceInfo,omitempty"`
-	// Specifies whether the authentication is passed. Valid values:
+	// Specifies whether the authentication passed. Valid values:
 	//
 	// - Y: Passed.
 	//

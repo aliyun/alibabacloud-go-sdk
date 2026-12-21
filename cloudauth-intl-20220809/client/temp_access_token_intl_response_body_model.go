@@ -100,9 +100,9 @@ type TempAccessTokenIntlResponseBodyData struct {
 	//
 	// example:
 	//
-	// ***
+	// LTAI***************
 	AccessKeyId *string `json:"AccessKeyId,omitempty" xml:"AccessKeyId,omitempty"`
-	// The AccessKey Secret of the temporary credential.
+	// The temporary authorization secret.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ type TempAccessTokenIntlResponseBodyData struct {
 	//
 	// example:
 	//
-	// ***
+	// CAISzgJ1q6Ft5B********************
 	SecurityToken *string `json:"SecurityToken,omitempty" xml:"SecurityToken,omitempty"`
 }
 

@@ -20,13 +20,13 @@ type iDeepfakeDetectIntlStreamResponseBody interface {
 }
 
 type DeepfakeDetectIntlStreamResponseBody struct {
-	// The return code.
+	// The response code.
 	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message.
+	// The response message.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type DeepfakeDetectIntlStreamResponseBody struct {
 	//
 	// 4EB35****87EBA1
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The result information.
+	// The returned result information.
 	ResultObject *DeepfakeDetectIntlStreamResponseBodyResultObject `json:"ResultObject,omitempty" xml:"ResultObject,omitempty" type:"Struct"`
 }
 
@@ -109,8 +109,22 @@ type DeepfakeDetectIntlStreamResponseBodyResultObject struct {
 	// 1
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
 	// The risk score map.
+	//
+	// example:
+	//
+	// {
+	//
+	//  "SuspectPSFace": "0.9796",
+	//
+	//  "SuspectRemake": "0.0000",
+	//
+	//  "SuspectDeepForgery": "0.9500",
+	//
+	//  "SuspectAIGCFace": "0.0001"
+	//
+	//  }
 	RiskScore map[string]*string `json:"RiskScore,omitempty" xml:"RiskScore,omitempty"`
-	// The risk tags. Multiple tags are separated by commas (,). Valid values:
+	// The risk tags. Multiple tags are separated by commas (,), including:
 	//
 	// - SuspectDeepForgery: suspected deepfake.
 	//

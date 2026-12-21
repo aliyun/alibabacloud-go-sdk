@@ -27,7 +27,7 @@ type iFaceSearchAdvanceRequest interface {
 }
 
 type FaceSearchAdvanceRequest struct {
-	// The codes of the face databases created in the console. You can query up to 10 face databases at a time. Separate multiple face database codes with commas.
+	// The codes of the face libraries created in the console. You can query up to 10 face libraries at a time. Separate multiple face library codes with commas.
 	//
 	// This parameter is required.
 	//
@@ -37,15 +37,15 @@ type FaceSearchAdvanceRequest struct {
 	FaceGroupCodes *string `json:"FaceGroupCodes,omitempty" xml:"FaceGroupCodes,omitempty"`
 	// Specifies whether to enable the face quality check feature. By default, this feature is disabled. Valid values:
 	//
-	// - N: disabled
+	// - N: disables the feature.
 	//
-	// - Y: enabled
+	// - Y: enables the feature.
 	//
 	// example:
 	//
 	// Y
 	FaceQualityCheck *string `json:"FaceQualityCheck,omitempty" xml:"FaceQualityCheck,omitempty"`
-	// The custom user identifier defined by the merchant, or other identifiers that can identify the user, such as a phone number or email address. Desensitize or hash this field in advance.
+	// The custom user ID defined by the merchant, or other user identifiers such as a phone number or email address. Mask or hash this field in advance.
 	//
 	// example:
 	//
@@ -61,7 +61,7 @@ type FaceSearchAdvanceRequest struct {
 	//
 	// 1
 	ReturnFaces *string `json:"ReturnFaces,omitempty" xml:"ReturnFaces,omitempty"`
-	// The Base64-encoded string of the image. If you pass the face image as a Base64-encoded string, check the image size and do not upload oversized images.
+	// The Base64-encoded image. If you use Base64 encoding to pass the face image, check the image size and do not upload oversized images.
 	//
 	// example:
 	//

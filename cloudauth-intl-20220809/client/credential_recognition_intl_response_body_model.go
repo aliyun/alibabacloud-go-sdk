@@ -116,9 +116,9 @@ type CredentialRecognitionIntlResponseBodyResult struct {
 	SubCode *string `json:"SubCode,omitempty" xml:"SubCode,omitempty"`
 	// The extraction result. Valid values:
 	//
-	// - S: success.
+	// - S: Success.
 	//
-	// - F: failure.
+	// - F: Failure.
 	//
 	// example:
 	//

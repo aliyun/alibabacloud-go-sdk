@@ -32,19 +32,21 @@ type DeepfakeDetectIntlStreamRequest struct {
 	//
 	// /9j/4AAQSkZJRgABAQAASxxxxxxx
 	FaceBase64 *string `json:"FaceBase64,omitempty" xml:"FaceBase64,omitempty"`
-	// The input stream of the image.
+	// The file stream of the face image.
 	//
 	// example:
 	//
-	// -
+	// InputStream
 	FaceFile *string `json:"FaceFile,omitempty" xml:"FaceFile,omitempty"`
 	// The input type of the face material. Valid values:
 	//
-	// - IMAGE: face image. This is the default value.
+	// - IMAGE (default): face image.
 	//
 	// - VIDEO: face video.
 	//
-	// Note: Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.
+	// Note
+	//
+	// Video processing takes a long time. Set the timeout period to a value greater than 3 seconds.
 	//
 	// example:
 	//
@@ -56,19 +58,23 @@ type DeepfakeDetectIntlStreamRequest struct {
 	//
 	// https://cn-shanghai-aliyun-cloudauth-xxxxxx.oss-cn-shanghai.aliyuncs.com/verify/xxxxx/xxxxx.jpeg
 	FaceUrl *string `json:"FaceUrl,omitempty" xml:"FaceUrl,omitempty"`
-	// The unique identifier of the merchant request. The value is a 32-character alphanumeric string. The first few characters consist of a custom merchant abbreviation, the middle part can contain a time period, and the latter part can be a random or incremental sequence.
+	// The unique identifier of the merchant request. The value is a 32-character alphanumeric string.
+	//
+	// The prefix consists of a custom merchant abbreviation, the middle part can contain a timestamp, and the suffix can be a random or incremental sequence.
 	//
 	// example:
 	//
 	// e0c34a***353888
 	MerchantBizId *string `json:"MerchantBizId,omitempty" xml:"MerchantBizId,omitempty"`
-	// The product solution to be integrated. Valid values: FACE_DEEPFAKE.
+	// The product solution to integrate. Valid value: FACE_DEEPFAKE.
 	//
 	// example:
 	//
 	// FACE_DEEPFAKE
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The custom authentication scenario ID, which is used to query related records by entering this scenario ID in the console. The value must be 10 characters in length and can contain letters, digits, and underscores.
+	// The custom authentication scene ID. You can use this ID to query related records in the console.
+	//
+	// The value must be a 10-character string that consists of letters, digits, and underscores.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type FaceCrossCompareIntlResponseBody struct {
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The return message.
+	// The returned message.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type FaceCrossCompareIntlResponseBody struct {
 	//
 	// 130A2C10-B9EE-4D84-88E3-5384FF039795
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The return result.
+	// The returned result.
 	Result *FaceCrossCompareIntlResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -96,19 +96,19 @@ func (s *FaceCrossCompareIntlResponseBody) Validate() error {
 }
 
 type FaceCrossCompareIntlResponseBodyResult struct {
-	// The comparison score between A and B. Valid values: 0 to 1.
+	// The comparison score of A against B. Valid values: 0 to 1.
 	//
 	// example:
 	//
 	// 0.9999999999999999
 	FaceComparisonScoreA2B *float64 `json:"FaceComparisonScoreA2B,omitempty" xml:"FaceComparisonScoreA2B,omitempty"`
-	// The comparison score between B and C. Valid values: 0 to 1.
+	// The comparison score of B against C. Valid values: 0 to 1.
 	//
 	// example:
 	//
 	// 0.9999999999999999
 	FaceComparisonScoreB2C *float64 `json:"FaceComparisonScoreB2C,omitempty" xml:"FaceComparisonScoreB2C,omitempty"`
-	// The comparison score between C and A. Valid values: 0 to 1.
+	// The comparison score of C against A. Valid values: 0 to 1.
 	//
 	// example:
 	//

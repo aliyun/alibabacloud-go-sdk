@@ -20,19 +20,36 @@ type iAddressVerifyProResponseBody interface {
 }
 
 type AddressVerifyProResponseBody struct {
+	// The return code.
+	//
 	// example:
 	//
 	// Success
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
+	// The return message.
+	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// Id of the request
+	//
 	// example:
 	//
 	// 01A1E751-1CB0-5133-AD39-3AC838F30784
-	RequestId *string                             `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	Result    *AddressVerifyProResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The return result.
+	//
+	// example:
+	//
+	// {
+	//
+	//     "TransactionId": "hksb7ba1b28130d24e015d694361****",
+	//
+	//     "BizCode": "1"
+	//
+	//   }
+	Result *AddressVerifyProResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
 func (s AddressVerifyProResponseBody) String() string {
@@ -89,10 +106,20 @@ func (s *AddressVerifyProResponseBody) Validate() error {
 }
 
 type AddressVerifyProResponseBodyResult struct {
+	// The verification result. Valid values:
+	//
+	// - 1: Passed.
+	//
+	// - 2: Failed (the device is located in a prohibited area).
+	//
+	// - 3: Unable to determine.
+	//
 	// example:
 	//
 	// 1
 	BizCode *string `json:"BizCode,omitempty" xml:"BizCode,omitempty"`
+	// The unique identifier of the authentication request.
+	//
 	// example:
 	//
 	// hksb7ba1b28130d24e015d694361****

@@ -42,7 +42,29 @@ type FaceSearchResponseBody struct {
 	//
 	// example:
 	//
-	// {\"SubCode\": \"200\", \"ExtFaceInfo\": \"***\", \"Passed\": \"Y\"}
+	// {
+	//
+	//     "Passed": "Y",
+	//
+	//     "ExtFaceInfo": {
+	//
+	//       "FaceQualityScore": 74.39,
+	//
+	//       "SharpnessScore": 79.59,
+	//
+	//       "KaOcclusionScore": 100,
+	//
+	//       "OcclusionScore": 99.99,
+	//
+	//       "IlluminationScore": 79.3
+	//
+	//     },
+	//
+	//     "SubCode": "200",
+	//
+	//     "TransactionId": "hksb7ba1b28130d24e015d694361****"
+	//
+	//   }
 	Result *FaceSearchResponseBodyResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`
 }
 
@@ -102,9 +124,9 @@ func (s *FaceSearchResponseBody) Validate() error {
 type FaceSearchResponseBodyResult struct {
 	// The duplicate face search result. This parameter is returned when a similar face is retrieved.
 	//
-	// The following fields are returned:
+	// The returned fields are defined as follows:
 	//
-	// - faceGroupCode: the code of the face database to which the similar face belongs.
+	// - faceGroupCode: the code of the face library to which the similar face belongs.
 	//
 	// - faceId: the ID of the similar face.
 	//
@@ -146,11 +168,11 @@ type FaceSearchResponseBodyResult struct {
 	//
 	// }
 	ExtFaceInfo *FaceSearchResponseBodyResultExtFaceInfo `json:"ExtFaceInfo,omitempty" xml:"ExtFaceInfo,omitempty" type:"Struct"`
-	// Indicates whether the authentication is passed. Valid values:
+	// Indicates whether the authentication is passed.
 	//
-	// - Y: passed
+	// - Y: passed.
 	//
-	// - N: failed
+	// - N: not passed.
 	//
 	// example:
 	//

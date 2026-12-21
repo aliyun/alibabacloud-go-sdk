@@ -38,7 +38,7 @@ type DeepfakeDetectIntlResponseBody struct {
 	//
 	// 8FC3D6AC-9FED-4311-8DA7-C4BF47D9F260
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The returned result information.
+	// The returned result.
 	ResultObject *DeepfakeDetectIntlResponseBodyResultObject `json:"ResultObject,omitempty" xml:"ResultObject,omitempty" type:"Struct"`
 }
 
@@ -109,6 +109,20 @@ type DeepfakeDetectIntlResponseBodyResultObject struct {
 	// 1
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
 	// The map of risk scores.
+	//
+	// example:
+	//
+	// {
+	//
+	//  "SuspectPSFace": "0.9796",
+	//
+	//  "SuspectRemake": "0.0000",
+	//
+	//  "SuspectDeepForgery": "0.9500",
+	//
+	//  "SuspectAIGCFace": "0.0001"
+	//
+	//  }
 	RiskScore map[string]*string `json:"RiskScore,omitempty" xml:"RiskScore,omitempty"`
 	// The risk tags. Multiple tags are separated by commas (,). Valid values:
 	//
@@ -120,14 +134,19 @@ type DeepfakeDetectIntlResponseBodyResultObject struct {
 	//
 	// - **SuspectTemple**: Suspected template attack.
 	//
-	// - **SuspectAIGCFace**: Suspected AIGC-generated face.
+	// - **SuspectAIGCFace**: Suspected AI-generated face.
 	//
 	// - **SuspectRemake**: Suspected recaptured face.
 	//
 	// example:
 	//
 	// SuspectDeepForgery,SuspectWarterMark
-	RiskTag       *string `json:"RiskTag,omitempty" xml:"RiskTag,omitempty"`
+	RiskTag *string `json:"RiskTag,omitempty" xml:"RiskTag,omitempty"`
+	// The unique identifier of the authentication request.
+	//
+	// example:
+	//
+	// hksb7ba1b28130d24e015d69********
 	TransactionId *string `json:"TransactionId,omitempty" xml:"TransactionId,omitempty"`
 }
 
