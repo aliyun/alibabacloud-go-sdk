@@ -20,7 +20,7 @@ type iModifyModuleConfigRequest interface {
 }
 
 type ModifyModuleConfigRequest struct {
-	// The name of the configuration item. This is a legacy Server Guard parameter. The current implementation does not differentiate configuration items by this parameter.
+	// The configuration item name. This is a legacy parameter of Server Guard. The current implementation does not distinguish configuration items by this parameter.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type ModifyModuleConfigRequest struct {
 	//
 	// timescan
 	ConfigName *string `json:"ConfigName,omitempty" xml:"ConfigName,omitempty"`
-	// The name of the module. This is a legacy Server Guard parameter. The current implementation does not differentiate modules by this parameter.
+	// The module name. This is a legacy parameter of Server Guard. The current implementation does not distinguish modules by this parameter.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type ModifyModuleConfigRequest struct {
 	//
 	// 1.2.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	// The list of server UUIDs for which you want to enable the configuration. The value is a string in JSON array format. The scheduled webshell scan feature is enabled for the assets in the list and disabled for all other assets within the account. If the format is invalid, the list_102 (Invalid server list) error is returned.
+	// The list of server UUIDs for which you want to enable the configuration. The value is a string in the JSON array format. The scheduled Webshell scan switch is enabled for the assets in the list and disabled for the remaining assets under the account. If the format is invalid, the list_102 (server list error) error code is returned.
 	//
 	// example:
 	//

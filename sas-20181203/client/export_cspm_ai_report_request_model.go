@@ -18,15 +18,15 @@ type iExportCspmAiReportRequest interface {
 }
 
 type ExportCspmAiReportRequest struct {
-  // **Specifies whether to forcibly re-export.*	- Default value: `false`.
+  // Specifies whether to forcibly re-export the report. Default value: `false`.
   Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
-  // **The idempotency key.**
+  // The idempotency key.
   // 
   // example:
   // 
   // export-rpt-202605190001-001
   IdempotentKey *string `json:"IdempotentKey,omitempty" xml:"IdempotentKey,omitempty"`
-  // **The CSPM AI report task ID.**
+  // The task ID of the CSPM AI report.
   // 
   // This parameter is required.
   // 

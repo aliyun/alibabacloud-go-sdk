@@ -25,8 +25,11 @@ type RemoveCheckInstanceResultWhiteListRequest struct {
 	// 11
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
 	// The instance IDs to query. Separate multiple instance IDs with commas (,).
-	InstanceIds                []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s RemoveCheckInstanceResultWhiteListRequest) String() string {

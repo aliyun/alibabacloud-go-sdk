@@ -14,6 +14,9 @@ type iGetVirusScanLatestTaskStatisticRequest interface {
 }
 
 type GetVirusScanLatestTaskStatisticRequest struct {
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

@@ -17,6 +17,8 @@ type iListObjectScanEventRequest interface {
 	GetBucketName() *string
 	SetCurrentPage(v int32) *ListObjectScanEventRequest
 	GetCurrentPage() *int32
+	SetDeepAnalyzeStatus(v string) *ListObjectScanEventRequest
+	GetDeepAnalyzeStatus() *string
 	SetEventId(v int64) *ListObjectScanEventRequest
 	GetEventId() *int64
 	SetEventName(v string) *ListObjectScanEventRequest
@@ -44,23 +46,23 @@ type iListObjectScanEventRequest interface {
 }
 
 type ListObjectScanEventRequest struct {
-	// Specifies whether the alert was detected by AI. Valid values:
+	// Specifies whether AI detection is used. Valid values:
 	//
-	// - true: The alert was detected by AI.
+	// - true: yes
 	//
-	// - false: The alert was not detected by AI.
+	// - false: no
 	AiDetect *bool `json:"AiDetect,omitempty" xml:"AiDetect,omitempty"`
-	// The batch operation type. Valid values:
+	// The type of batch operation. Valid values:
 	//
-	// - **sha256**: same file content.
+	// - **sha256**: same file content
 	//
-	// - **eventName**: same alerting type.
+	// - **eventName**: same alerting type
 	//
 	// example:
 	//
 	// sha256
 	BatchType *string `json:"BatchType,omitempty" xml:"BatchType,omitempty"`
-	// The bucket name.
+	// The name of the bucket.
 	//
 	// example:
 	//
@@ -74,13 +76,19 @@ type ListObjectScanEventRequest struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
+	// The deep analysis status of the file, subject to the Chinese report. Valid values: NONE (no accepted analysis), ANALYZING (analysis in progress), ANALYSIS_FAILED (analysis failed), EXPORTING (report generation in progress), EXPORT_FAILED (report generation failed), and READY (the report is ready). If this parameter is not specified, no filter is applied. To filter for reports analyzed by the agent, set this parameter to READY.
+	//
+	// example:
+	//
+	// READY
+	DeepAnalyzeStatus *string `json:"DeepAnalyzeStatus,omitempty" xml:"DeepAnalyzeStatus,omitempty"`
 	// The event ID.
 	//
 	// example:
 	//
 	// 8925****
 	EventId *int64 `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The alert name.
+	// The name of the alert.
 	//
 	// example:
 	//
@@ -88,15 +96,15 @@ type ListObjectScanEventRequest struct {
 	EventName *string `json:"EventName,omitempty" xml:"EventName,omitempty"`
 	// The language of the request and response. Default value: **zh**. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The MD5 hash of the file.
+	// The MD5 hash value of the file.
 	//
 	// example:
 	//
@@ -116,13 +124,13 @@ type ListObjectScanEventRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// If the file is a sub-file within a compressed archive, **ParentEventId*	- specifies the event ID of the alert for the compressed archive itself.
+	// If the file is a subfile in a compressed package, **ParentEventId*	- indicates the event ID of the alert for the compressed package itself.
 	//
-	// To retrieve and query alert events for sub-files within a compressed archive:
+	// Procedure to obtain and query alert events for subfiles in a compressed package:
 	//
-	// 1. Call this operation and check the **HasSubEvent*	- response parameter. If the value is **true**, the corresponding **EventId*	- is the event ID of the alert for the compressed archive itself.
+	// 1. Call this operation first and check the **HasSubEvent*	- response parameter. If the value is **true**, the corresponding **EventId*	- is the event ID of the alert for the compressed package itself.
 	//
-	// 2. Call this operation again and pass the **EventId*	- value to **ParentEventId*	- to view the alert events for the sub-files within the compressed archive.
+	// 2. Call this operation again and pass the **EventId*	- value to **ParentEventId*	- to view the alert events for the subfiles in the compressed package.
 	//
 	// example:
 	//
@@ -130,11 +138,11 @@ type ListObjectScanEventRequest struct {
 	ParentEventId *int64 `json:"ParentEventId,omitempty" xml:"ParentEventId,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**: High risk.
+	// - **high**: high risk
 	//
-	// - **medium**: Medium risk.
+	// - **medium**: medium risk
 	//
-	// - **low**: Low risk.
+	// - **low**: low risk
 	//
 	// example:
 	//
@@ -142,37 +150,37 @@ type ListObjectScanEventRequest struct {
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
 	// The data source. Valid values:
 	//
-	// - **API**: API-based detection.
+	// - **API**: API detection
 	//
-	// - **OSS**: OSS-based detection.
+	// - **OSS**: OSS detection
 	//
 	// example:
 	//
 	// OSS
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The event status. Valid values:
+	// The status of the event. Valid values:
 	//
-	// - 0: Unhandled.
+	// - 0: unhandled
 	//
-	// - 1: Manually handled.
+	// - 1: manually handled
 	//
-	// - 2: Whitelisted.
+	// - 2: whitelisted
 	//
-	// - 3: Ignored.
+	// - 3: ignored
 	//
-	// - 4: Access blocked.
+	// - 4: access denied
 	//
 	// example:
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The end time of the time range during which the anomalous event occurred.
+	// The end time of the anomalous event. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1683862286000
 	TimeEnd *int64 `json:"TimeEnd,omitempty" xml:"TimeEnd,omitempty"`
-	// The start time of the time range during which the anomalous event occurred.
+	// The start time of the anomalous event. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -202,6 +210,10 @@ func (s *ListObjectScanEventRequest) GetBucketName() *string {
 
 func (s *ListObjectScanEventRequest) GetCurrentPage() *int32 {
 	return s.CurrentPage
+}
+
+func (s *ListObjectScanEventRequest) GetDeepAnalyzeStatus() *string {
+	return s.DeepAnalyzeStatus
 }
 
 func (s *ListObjectScanEventRequest) GetEventId() *int64 {
@@ -269,6 +281,11 @@ func (s *ListObjectScanEventRequest) SetBucketName(v string) *ListObjectScanEven
 
 func (s *ListObjectScanEventRequest) SetCurrentPage(v int32) *ListObjectScanEventRequest {
 	s.CurrentPage = &v
+	return s
+}
+
+func (s *ListObjectScanEventRequest) SetDeepAnalyzeStatus(v string) *ListObjectScanEventRequest {
+	s.DeepAnalyzeStatus = &v
 	return s
 }
 

@@ -36,7 +36,7 @@ type iCreateUniBackupPolicyRequest interface {
 }
 
 type CreateUniBackupPolicyRequest struct {
-	// The username of the database account.
+	// The name of the database account.
 	//
 	// example:
 	//
@@ -50,9 +50,9 @@ type CreateUniBackupPolicyRequest struct {
 	AccountPassword *string `json:"AccountPassword,omitempty" xml:"AccountPassword,omitempty"`
 	// Specifies whether the database is manually added by the user. Valid values:
 	//
-	// - **true**: The database is manually added.
+	// - **true**: Yes.
 	//
-	// - **false**: The database is not manually added.
+	// - **false**: No.
 	//
 	// example:
 	//
@@ -76,11 +76,11 @@ type CreateUniBackupPolicyRequest struct {
 	//
 	// - **start**: the start time of the backup.
 	//
-	// - **interval**: the interval between backups.
+	// - **interval**: the interval.
 	//
 	// - **type**: the unit of the interval.
 	//
-	// - **days**: the days of the week on which backups are performed.
+	// - **days**: the days of the week on which the backup is executed.
 	//
 	// This parameter is required.
 	//
@@ -92,11 +92,11 @@ type CreateUniBackupPolicyRequest struct {
 	//
 	// - **start**: the start time of the backup.
 	//
-	// - **interval**: the interval between backups.
+	// - **interval**: the interval.
 	//
 	// - **type**: the unit of the interval.
 	//
-	// - **days**: the days of the week on which backups are performed.
+	// - **days**: the days of the week on which the backup is executed.
 	//
 	// This parameter is required.
 	//
@@ -106,7 +106,7 @@ type CreateUniBackupPolicyRequest struct {
 	IncPlan map[string]interface{} `json:"IncPlan,omitempty" xml:"IncPlan,omitempty"`
 	// The ID of the ECS instance.
 	//
-	// >You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
+	// > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +122,7 @@ type CreateUniBackupPolicyRequest struct {
 	//
 	// mysql-policy
 	PolicyName *string `json:"PolicyName,omitempty" xml:"PolicyName,omitempty"`
-	// The number of days for which backup data is retained.
+	// The number of days for which backups are retained.
 	//
 	// This parameter is required.
 	//
@@ -130,7 +130,7 @@ type CreateUniBackupPolicyRequest struct {
 	//
 	// 7
 	Retention *int32 `json:"Retention,omitempty" xml:"Retention,omitempty"`
-	// The network bandwidth throttling for backup network bandwidth. Unit: bytes.
+	// The network bandwidth limit for backups. Unit: bytes.
 	//
 	// This parameter is required.
 	//
@@ -138,7 +138,7 @@ type CreateUniBackupPolicyRequest struct {
 	//
 	// 5242880
 	SpeedLimiter *int64 `json:"SpeedLimiter,omitempty" xml:"SpeedLimiter,omitempty"`
-	// The region in which the server protected by the backup policy resides.
+	// The region where the server protected by the backup policy resides.
 	//
 	// This parameter is required.
 	//

@@ -22,37 +22,39 @@ type iGetFileDetectReportRequest interface {
 }
 
 type GetFileDetectReportRequest struct {
-	// The event ID that corresponds to the file to be detected.
+	// The ID of the event associated with the detected file. You must specify at least one of the EventId and FileHash parameters.
 	//
 	// example:
 	//
 	// 81****
 	EventId *int64 `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The field that you want to query. You can enter multiple fields and separate them with commas (,).
+	// The fields to query. You can specify multiple values separated by commas.
 	//
 	// Valid values:
 	//
-	// - **ThreatTypes**: the type of the threat intelligence event
+	// - **ThreatTypes**: the type of the threat intelligence event.
 	//
-	// - **Intelligences**: the threat intelligence event
+	// - **Intelligences**: the threat intelligence event.
 	//
-	// - **ThreatLevel**: the level of the threat intelligence event
+	// - **ThreatLevel**: the threat intelligence level.
 	//
-	// - **Basic**: the basic information about the report (the scan result)
+	// - **Basic**: the basic information of the report, such as the scan result.
 	//
-	// - **Sandbox**: the cloud sandbox check report
+	// - **Sandbox**: the detailed detection report of the cloud sandbox.
+	//
+	// Note: The preceding values may not be accepted when SourceType is set to object_scan. Verify the available values by calling the operation without the Field parameter, or contact the product team to confirm the valid values.
 	//
 	// example:
 	//
 	// Basic,ThreatTypes,Intelligences,Sandbox
 	Field *string `json:"Field,omitempty" xml:"Field,omitempty"`
-	// The hash value of the file to be detected.
+	// The hash value of the file to be detected. You must specify at least one of the EventId and FileHash parameters.
 	//
 	// example:
 	//
 	// b63917332950e5d219d0737ffe31****
 	FileHash *string `json:"FileHash,omitempty" xml:"FileHash,omitempty"`
-	// The language of the content within the request and response. Valid values:
+	// The language of the request and response. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -62,11 +64,11 @@ type GetFileDetectReportRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The data source type. Valid values:
+	// The type of the data source. Valid values:
 	//
-	// - **machine**: host alerts
+	// - **machine**: alerts for hosts.
 	//
-	// - **object_scan**: file detection alerts
+	// - **object_scan**: alerts for file detection.
 	//
 	// example:
 	//

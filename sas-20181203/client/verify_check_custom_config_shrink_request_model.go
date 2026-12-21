@@ -35,8 +35,11 @@ type VerifyCheckCustomConfigShrinkRequest struct {
 	// The list of custom parameter configuration items for the check item.
 	CustomConfigs []*VerifyCheckCustomConfigShrinkRequestCustomConfigs `json:"CustomConfigs,omitempty" xml:"CustomConfigs,omitempty" type:"Repeated"`
 	// The repair parameters supported by the repair feature of the check item.
-	RepairConfigs              []*VerifyCheckCustomConfigShrinkRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64                                               `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	RepairConfigs []*VerifyCheckCustomConfigShrinkRequestRepairConfigs `json:"RepairConfigs,omitempty" xml:"RepairConfigs,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The parameter validation type for Threat Detection Service. Valid values:
 	//
 	// - **REPAIR_CONFIG**: repair and custom parameter validation (default).

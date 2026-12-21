@@ -57,7 +57,10 @@ type OperateCommonOverallConfigRequest struct {
 	// example:
 	//
 	// true
-	NoTargetAsOn               *bool  `json:"NoTargetAsOn,omitempty" xml:"NoTargetAsOn,omitempty"`
+	NoTargetAsOn *bool `json:"NoTargetAsOn,omitempty" xml:"NoTargetAsOn,omitempty"`
+	// example:
+	//
+	// 1766185894104675
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The IP address of the access source.
 	//

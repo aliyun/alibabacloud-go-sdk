@@ -57,8 +57,11 @@ type SubmitOperationTaskRequest struct {
 	// CSPM_OPERATION_RELATION_KEY_173***
 	RelationKey *string `json:"RelationKey,omitempty" xml:"RelationKey,omitempty"`
 	// The temporary parameters required for the remediation task.
-	RepairTempParam            []*SubmitOperationTaskRequestRepairTempParam `json:"RepairTempParam,omitempty" xml:"RepairTempParam,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64                                       `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	RepairTempParam []*SubmitOperationTaskRequestRepairTempParam `json:"RepairTempParam,omitempty" xml:"RepairTempParam,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The task type for the submitted task. Valid values:
 	//
 	// - REPAIR: remediation task

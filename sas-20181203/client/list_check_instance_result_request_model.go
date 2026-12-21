@@ -83,8 +83,11 @@ type ListCheckInstanceResultRequest struct {
 	// example:
 	//
 	// cn-qingdao
-	RegionIdKey                *string `json:"RegionIdKey,omitempty" xml:"RegionIdKey,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	RegionIdKey *string `json:"RegionIdKey,omitempty" xml:"RegionIdKey,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The sort types for the check items.
 	SortTypes []*string `json:"SortTypes,omitempty" xml:"SortTypes,omitempty" type:"Repeated"`
 	// The statuses of the check items.

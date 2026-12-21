@@ -25,10 +25,6 @@ type CreateFileDetectUploadUrlRequest struct {
 	// The unique identifier of the file. You can specify up to 100 elements in the list.
 	//
 	// > **HashKeyList*	- and **HashKeyContextList*	- cannot be empty at the same time.
-	//
-	// example:
-	//
-	// CreateFileDetectUploadUrl
 	HashKeyList []*string `json:"HashKeyList,omitempty" xml:"HashKeyList,omitempty" type:"Repeated"`
 	// The file type. Valid values:
 	//

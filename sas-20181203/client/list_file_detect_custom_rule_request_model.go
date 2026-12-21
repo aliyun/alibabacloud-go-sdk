@@ -26,7 +26,7 @@ type iListFileDetectCustomRuleRequest interface {
 }
 
 type ListFileDetectCustomRuleRequest struct {
-	// The current page number. Default value: 1.
+	// The page number. Default value: 1.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type ListFileDetectCustomRuleRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**: High-risk.
+	// - **high**: high risk
 	//
-	// - **medium**: Medium-risk.
+	// - **medium**: medium risk
 	//
-	// - **low**: Low-risk.
+	// - **low**: low risk
 	//
 	// example:
 	//
@@ -64,11 +64,11 @@ type ListFileDetectCustomRuleRequest struct {
 	RiskLevel *string `json:"RiskLevel,omitempty" xml:"RiskLevel,omitempty"`
 	// The product type for which the rule takes effect. Valid values:
 	//
-	// - **OSS**: Object Storage Service (OSS) file detection.
+	// - **OSS**: Object Storage Service (OSS) file detection
 	//
-	// - **NAS**: File Storage NAS file detection.
+	// - **NAS**: File Storage NAS file detection
 	//
-	// If this parameter is not specified, rules are not filtered by product.
+	// If you do not specify this parameter, the rules are not filtered by product type.
 	//
 	// example:
 	//
@@ -76,9 +76,9 @@ type ListFileDetectCustomRuleRequest struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The enabling status. Valid values:
 	//
-	// - **0**: Disabled.
+	// - **0**: disabled
 	//
-	// - **1**: Enabled.
+	// - **1**: enabled
 	//
 	// example:
 	//

@@ -86,13 +86,13 @@ func (s *ListFileDetectCustomRuleResponseBody) Validate() error {
 type ListFileDetectCustomRuleResponseBodyData struct {
 	// The selected asset scope. Valid values:
 	//
-	// - **all_bucket**: All buckets.
+	// - **all_bucket**: all buckets
 	//
 	// example:
 	//
 	// all_bucket
 	AssetSelectionFlag *string `json:"AssetSelectionFlag,omitempty" xml:"AssetSelectionFlag,omitempty"`
-	// The list of buckets where the rule takes effect.
+	// The list of buckets to which the rule applies.
 	BucketList []*string `json:"BucketList,omitempty" xml:"BucketList,omitempty" type:"Repeated"`
 	// The description.
 	//
@@ -126,11 +126,11 @@ type ListFileDetectCustomRuleResponseBodyData struct {
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **high**: High-risk.
+	// - **high**: high risk
 	//
-	// - **medium**: Medium-risk.
+	// - **medium**: medium risk
 	//
-	// - **low**: Low-risk.
+	// - **low**: low risk
 	//
 	// example:
 	//
@@ -140,9 +140,9 @@ type ListFileDetectCustomRuleResponseBodyData struct {
 	RuleContent []*ListFileDetectCustomRuleResponseBodyDataRuleContent `json:"RuleContent,omitempty" xml:"RuleContent,omitempty" type:"Repeated"`
 	// The product type for which the rule takes effect. Valid values:
 	//
-	// - **OSS**: Object Storage Service (OSS).
+	// - **OSS**: Object Storage Service (OSS)
 	//
-	// - **NAS**: File Storage NAS.
+	// - **NAS**: File Storage NAS
 	//
 	// This parameter may be empty for historical rules.
 	//
@@ -150,11 +150,11 @@ type ListFileDetectCustomRuleResponseBodyData struct {
 	//
 	// OSS
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
-	// The status of the rule. Valid values:
+	// The rule status. Valid values:
 	//
-	// - **0**: Disabled.
+	// - **0**: disabled
 	//
-	// - **1**: Enabled.
+	// - **1**: enabled
 	//
 	// example:
 	//
@@ -285,11 +285,11 @@ func (s *ListFileDetectCustomRuleResponseBodyData) Validate() error {
 type ListFileDetectCustomRuleResponseBodyDataRuleContent struct {
 	// The type of the matching item. Valid values:
 	//
-	// - **MD5**: The MD5 hash of the file.
+	// - **MD5**: file MD5 hash
 	//
-	// - **SHA256**: The SHA-256 hash of the file.
+	// - **SHA256**: file SHA-256 hash
 	//
-	// - **PATH**: The file path.
+	// - **PATH**: file path
 	//
 	// example:
 	//
@@ -303,15 +303,15 @@ type ListFileDetectCustomRuleResponseBodyDataRuleContent struct {
 	ItemValue *string `json:"ItemValue,omitempty" xml:"ItemValue,omitempty"`
 	// The matching operator. Valid values:
 	//
-	// - **str_equal**: Equal to.
+	// - **str_equal**: string equal
 	//
-	// - **str_not_equal**: Not equal to.
+	// - **str_not_equal**: string not equal
 	//
-	// - **contains**: Contains.
+	// - **contains**: contains
 	//
-	// - **not_contains**: Does not contain.
+	// - **not_contains**: not contains
 	//
-	// - **regex**: Regular expression match.
+	// - **regex**: regular expression match
 	//
 	// example:
 	//
@@ -365,13 +365,13 @@ type ListFileDetectCustomRuleResponseBodyPageInfo struct {
 	//
 	// 20
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The current page number of the returned result.
+	// The current page number.
 	//
 	// example:
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The maximum number of entries returned per page in a paging query.
+	// The maximum number of entries returned per page during paging in a paged query.
 	//
 	// example:
 	//

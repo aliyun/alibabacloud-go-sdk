@@ -22,21 +22,21 @@ type iDescribeSasLeftConditionRequest interface {
 type DescribeSasLeftConditionRequest struct {
 	// The filter condition type. Valid values:
 	//
-	// - **region**: region
+	// - **region**: Region.
 	//
-	// - **assetType**: asset type
+	// - **assetType**: Asset type.
 	//
-	// - **tag**: asset tag
+	// - **tag**: Asset tag.
 	//
-	// - **clientStatus**: client status
+	// - **clientStatus**: Agent status.
 	//
-	// - **os**: operating system
+	// - **os**: Operating system.
 	//
-	// - **safeStatus**: security risk status (baseline check, vulnerability, and security alert)
+	// - **safeStatus**: Security risk status (baseline check, vulnerability, and security alert).
 	//
-	// - **groupId**: asset group
+	// - **groupId**: Asset group.
 	//
-	// - **status**: ECS instance running status
+	// - **status**: ECS instance running status.
 	//
 	// This parameter is required.
 	//
@@ -44,35 +44,35 @@ type DescribeSasLeftConditionRequest struct {
 	//
 	// region
 	ConditionType *string `json:"ConditionType,omitempty" xml:"ConditionType,omitempty"`
-	// The additional filter conditions. The value is a JSON string. Supported keys:
+	// The additional filter conditions. The value is a JSON-formatted string. Supported keys:
 	//
-	// - **assetType**: the asset type code.
+	// - **assetType**: The asset type code.
 	//
-	// - **tag**: the asset tag ID.
+	// - **tag**: The asset tag ID.
 	//
-	// - **safeStatus**: the security risk type. Valid values: healthCheck (baseline check), vul (vulnerability), and suspicious (security alert).
+	// - **safeStatus**: The security risk type. Valid values: healthCheck (baseline check), vul (vulnerability), and suspicious (security alert).
 	//
-	// - **region**: the region ID.
+	// - **region**: The region ID.
 	//
-	// - **clientStatus**: the client status.
+	// - **clientStatus**: The agent status.
 	//
-	// - **groupId**: the asset group ID.
+	// - **groupId**: The asset group ID.
 	//
-	// - **os**: the operating system.
+	// - **os**: The operating system.
 	//
-	// - **remark**: the asset remark.
+	// - **remark**: The asset remark.
 	//
-	// - **status**: the ECS instance status.
+	// - **status**: The ECS instance status.
 	//
-	// - **importentAssetName**: the asset importance.
+	// - **importentAssetName**: The asset importance.
 	//
-	// The assetType, tag, region, clientStatus, groupId, and os keys support multiple values separated by commas (,).
+	// The assetType, tag, region, clientStatus, groupId, and os parameters support multiple values, which are separated by commas (,).
 	//
 	// example:
 	//
 	// {"region":"cn-hangzhou"}
 	FilterConditions *string `json:"FilterConditions,omitempty" xml:"FilterConditions,omitempty"`
-	// The language type of the request and response. Default value: **zh**. Valid values:
+	// The language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -82,7 +82,7 @@ type DescribeSasLeftConditionRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The source IP address of the request. You do not need to specify this parameter because the system automatically obtains it.
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
 	//
 	// example:
 	//

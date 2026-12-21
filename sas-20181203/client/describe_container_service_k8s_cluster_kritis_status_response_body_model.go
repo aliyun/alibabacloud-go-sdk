@@ -16,7 +16,7 @@ type iDescribeContainerServiceK8sClusterKritisStatusResponseBody interface {
 }
 
 type DescribeContainerServiceK8sClusterKritisStatusResponseBody struct {
-	// The Kritis status information of the Container Service for Kubernetes cluster.
+	// The Kritis status information of the ACK cluster.
 	KritisStatus *DescribeContainerServiceK8sClusterKritisStatusResponseBodyKritisStatus `json:"KritisStatus,omitempty" xml:"KritisStatus,omitempty" type:"Struct"`
 	// The ID of the request.
 	//

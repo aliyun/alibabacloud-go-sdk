@@ -16,13 +16,13 @@ type iGetObjectScanEventRequest interface {
 }
 
 type GetObjectScanEventRequest struct {
-	// The ID of the alert event.
+	// The event ID.
 	//
 	// example:
 	//
 	// 81****
 	EventId *string `json:"EventId,omitempty" xml:"EventId,omitempty"`
-	// The language of the content in the request and response. Default value: **zh**. Valid values:
+	// Specifies the language for the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese.
 	//

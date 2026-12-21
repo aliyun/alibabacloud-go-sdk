@@ -19,10 +19,6 @@ type CheckSecurityEventIdRequest struct {
 	// The IDs of the alert events to be verified. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result **Data*	- defaults to **false**, indicating that the events do not belong to the specified server.
 	//
 	// > Call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to retrieve this parameter.
-	//
-	// example:
-	//
-	// ["1234567","98765432"]
 	SecurityEventIds []*string `json:"SecurityEventIds,omitempty" xml:"SecurityEventIds,omitempty" type:"Repeated"`
 	// The UUID of the server to be verified.
 	//

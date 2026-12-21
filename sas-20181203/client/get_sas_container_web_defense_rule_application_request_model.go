@@ -14,7 +14,11 @@ type iGetSasContainerWebDefenseRuleApplicationRequest interface {
 }
 
 type GetSasContainerWebDefenseRuleApplicationRequest struct {
-	// The rule ID. You can call the [ListSasContainerWebDefenseRule](~~ListSasContainerWebDefenseRule~~) operation to obtain this parameter. This parameter is required. If it is not provided, the API returns HTTP 400 with error code -101.
+	// The rule ID.
+	//
+	// > You can call the [ListSasContainerWebDefenseRule](~~ListSasContainerWebDefenseRule~~) operation to obtain this parameter.
+	//
+	// This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
 	//
 	// example:
 	//

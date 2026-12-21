@@ -18,7 +18,7 @@ type iListUnfinishedOnceTaskResponseBody interface {
 type ListUnfinishedOnceTaskResponseBody struct {
 	// The list of task details.
 	OnceTasks []*ListUnfinishedOnceTaskResponseBodyOnceTasks `json:"OnceTasks,omitempty" xml:"OnceTasks,omitempty" type:"Repeated"`
-	// The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use the ID to troubleshoot issues.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -72,7 +72,7 @@ type ListUnfinishedOnceTaskResponseBodyOnceTasks struct {
 	//
 	// 1670307567000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// Indicates whether the task is completed.
+	// Indicates whether the task is completed. Valid values:
 	//
 	// - **0**: Not completed.
 	//
@@ -88,7 +88,7 @@ type ListUnfinishedOnceTaskResponseBodyOnceTasks struct {
 	//
 	// 67
 	FinishCount *int32 `json:"FinishCount,omitempty" xml:"FinishCount,omitempty"`
-	// The export progress percentage (%).
+	// The export progress in percentage.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type ListUnfinishedOnceTaskResponseBodyOnceTasks struct {
 	//
 	// 238cf050a7270dd6940602e70f1e5a11eeaf4e02035f445b7f613ff5e064****
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The scan object type. Valid values:
+	// The scanned object type. Valid values:
 	//
 	// - **IMAGE_REPO**: Image repository.
 	//
@@ -154,7 +154,7 @@ type ListUnfinishedOnceTaskResponseBodyOnceTasks struct {
 	//
 	// 9fb50f2af8bb67c9fdb684194c83****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The image scan information.
+	// The information related to the image scan.
 	TaskImageInfo *ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo `json:"TaskImageInfo,omitempty" xml:"TaskImageInfo,omitempty" type:"Struct"`
 	// The task name.
 	//
@@ -168,7 +168,7 @@ type ListUnfinishedOnceTaskResponseBodyOnceTasks struct {
 	//
 	// IMAGE_SCAN
 	TaskType *string `json:"TaskType,omitempty" xml:"TaskType,omitempty"`
-	// The total count. This parameter takes effect during paged query with paging.
+	// The total count. This parameter takes effect during paging in a paged query.
 	//
 	// example:
 	//
@@ -344,13 +344,13 @@ type ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo struct {
 	//
 	// ack-jenkins-****
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The cluster ID.
+	// The ID of the cluster.
 	//
 	// example:
 	//
 	// a765ba1435e7f9446065370e9a41****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The cluster name. This parameter is required to query the instance list of a specific cluster under the service.
+	// The parameter required to query the list of instances in a cluster under the service.
 	//
 	// example:
 	//
@@ -368,49 +368,49 @@ type ListUnfinishedOnceTaskResponseBodyOnceTasksTaskImageInfo struct {
 	//
 	// ***s.com/sas_test/baseli***
 	Image *string `json:"Image,omitempty" xml:"Image,omitempty"`
-	// The node instance ID.
+	// The instance ID of the node.
 	//
 	// example:
 	//
 	// i-0xi5mxvtmfw9****
 	NodeInstanceId *string `json:"NodeInstanceId,omitempty" xml:"NodeInstanceId,omitempty"`
-	// The node IP address.
+	// The IP address of the node.
 	//
 	// example:
 	//
 	// 172.18.XXX.XXX
 	NodeIp *string `json:"NodeIp,omitempty" xml:"NodeIp,omitempty"`
-	// The node name.
+	// The name of the node.
 	//
 	// example:
 	//
 	// pztest****
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The image pod information.
+	// The pod information of the image.
 	//
 	// example:
 	//
 	// expoit-law-****
 	Pod *string `json:"Pod,omitempty" xml:"Pod,omitempty"`
-	// The region where the server image resides.
+	// The region where the server image is located.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The image repository ID.
+	// The ID of the image repository.
 	//
 	// example:
 	//
 	// crr-r88w2vryp8m****
 	RepoId *string `json:"RepoId,omitempty" xml:"RepoId,omitempty"`
-	// The image repository name.
+	// The name of the image repository.
 	//
 	// example:
 	//
 	// testyyy
 	RepoName *string `json:"RepoName,omitempty" xml:"RepoName,omitempty"`
-	// The image namespace.
+	// The namespace of the image.
 	//
 	// example:
 	//

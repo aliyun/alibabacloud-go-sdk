@@ -38,9 +38,9 @@ type AddPublishBatchRequest struct {
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
 	// The asset selection dimension. Valid values:
 	//
-	// - **0**: machine instance
+	// - **0**: server instance
 	//
-	// - **1**: machine group
+	// - **1**: server group
 	//
 	// - **2**: VPC-connected instance ID
 	//

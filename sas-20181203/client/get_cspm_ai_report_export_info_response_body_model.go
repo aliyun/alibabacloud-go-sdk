@@ -30,7 +30,7 @@ type iGetCspmAiReportExportInfoResponseBody interface {
 }
 
 type GetCspmAiReportExportInfoResponseBody struct {
-	// The signed OSS download URL of the report PDF file. This is the value saved in the export record and points to the cspm-ai-report/{aliUid}/{reportId}.pdf object. This URL is available when ExportStatus is set to SUCCESS. If the export fails, an empty string is returned. This operation does not regenerate the URL. If the URL expires, you must call ExportCspmAiReport again.
+	// The signed OSS download URL of the report PDF file. This is the value saved in the export record and points to the cspm-ai-report/{aliUid}/{reportId}.pdf object. This parameter is available when ExportStatus is set to SUCCESS. If the export fails, an empty string is returned. This operation does not regenerate the URL. If the URL expires, you must call ExportCspmAiReport again.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type GetCspmAiReportExportInfoResponseBody struct {
 	//
 	// 2026-05-19
 	ExportDate *string `json:"ExportDate,omitempty" xml:"ExportDate,omitempty"`
-	// The ID of the export task. The value is a 32-character hexadecimal string. This value is the same as the ExportId in the request.
+	// The ID of the export task. The value is a 32-character hexadecimal string and echoes the ExportId in the request.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetCspmAiReportExportInfoResponseBody struct {
 	//
 	// - **PROCESSING**: Processing. This is a reserved value and is not returned in the current version.
 	//
-	// - **SUCCESS**: The export is successful and the report is available for download.
+	// - **SUCCESS**: The export succeeded and the report is available for download.
 	//
 	// - **FAILED**: The export failed.
 	//
@@ -76,7 +76,7 @@ type GetCspmAiReportExportInfoResponseBody struct {
 	//
 	// demo-message
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the associated report. The value is a 32-character hexadecimal string. Obtain the value from the ReportId parameter returned by the SubmitCspmAiReport operation or from the ListCspmAiReportHistory list.
+	// The ID of the associated report. The value is a 32-character hexadecimal string and is the same as the ReportId parameter returned by the SubmitCspmAiReport operation or included in the ListCspmAiReportHistory response.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type GetCspmAiReportExportInfoResponseBody struct {
 	//
 	// CB03A801-7A37-5686-8DC2-0B2A5E8B0011
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. This corresponds to the url_expire_time field in the export record, which is calculated by adding the validity period in seconds × 1,000 to the time when the signature is generated. For example, the validity period can be configured as 3,600 seconds. If the URL expires, you must call ExportCspmAiReport again to refresh the download URL.
+	// The expiration time of the download URL. The value is a UNIX timestamp in milliseconds. This corresponds to the url_expire_time field in the export record, which is calculated by adding the validity period in seconds multiplied by 1,000 to the time when the signature is generated. For example, the validity period can be configured as 3,600 seconds. If the URL expires, you must call ExportCspmAiReport again to refresh the download URL.
 	//
 	// example:
 	//

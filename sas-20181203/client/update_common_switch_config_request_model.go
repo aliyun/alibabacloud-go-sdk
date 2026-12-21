@@ -18,6 +18,9 @@ type iUpdateCommonSwitchConfigRequest interface {
 }
 
 type UpdateCommonSwitchConfigRequest struct {
+	// example:
+	//
+	// 1766185894104675
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// Specifies whether the switch takes effect by default. Valid values:
 	//

@@ -47,8 +47,11 @@ type UpdateStrictEventNameRequest struct {
 	// example:
 	//
 	// on
-	Operator                   *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
+	// example:
+	//
+	// 1766185894104675
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s UpdateStrictEventNameRequest) String() string {

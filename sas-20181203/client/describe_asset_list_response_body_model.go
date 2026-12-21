@@ -24,7 +24,7 @@ type iDescribeAssetListResponseBody interface {
 type DescribeAssetListResponseBody struct {
 	// The list of assets. Each item represents a host or cloud service asset record.
 	AssetList []*DescribeAssetListResponseBodyAssetList `json:"AssetList,omitempty" xml:"AssetList,omitempty" type:"Repeated"`
-	// The page number of the current page. Pages start from 1.
+	// The page number of the current page. Pages start from page 1.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeAssetListResponseBody struct {
 	//
 	// 32A73759-4C0F-4801-BE98-901223ACEE9A
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of assets that meet the filter conditions.
+	// The total number of assets that meet the query conditions.
 	//
 	// example:
 	//
@@ -117,9 +117,9 @@ func (s *DescribeAssetListResponseBody) Validate() error {
 }
 
 type DescribeAssetListResponseBodyAssetList struct {
-	// The encoding of the asset type, which is the machine_type encoding in character string format. Valid values:
+	// The encoding of the asset type, which is the machine_type encoding in string format. Valid values:
 	//
-	// - **0**: ECS cloud server
+	// - **0**: ECS server
 	//
 	// - **1**: SLB load balancing
 	//
@@ -131,9 +131,9 @@ type DescribeAssetListResponseBodyAssetList struct {
 	//
 	// - **5**: ApsaraDB for Redis instance
 	//
-	// - **6**: container image
+	// - **6**: Container image
 	//
-	// - **7**: container
+	// - **7**: Container
 	//
 	// - **8**: ACK cluster
 	//
@@ -141,11 +141,11 @@ type DescribeAssetListResponseBodyAssetList struct {
 	//
 	// - **11**: ActionTrail
 	//
-	// - **12**: Alibaba Cloud CDN
+	// - **12**: CDN
 	//
 	// - **13**: SSL Certificates Service
 	//
-	// - **14**: Apsara DevOps
+	// - **14**: Yunxiao
 	//
 	// - **15**: RAM
 	//
@@ -171,11 +171,11 @@ type DescribeAssetListResponseBodyAssetList struct {
 	//
 	// 0
 	AssetType *string `json:"AssetType,omitempty" xml:"AssetType,omitempty"`
-	// The status of the agent. Valid values:
+	// The status of the client (agent). Valid values:
 	//
-	// - **online**: The agent is online and protected.
+	// - **online**: The client is online and protected.
 	//
-	// - **offline**: The agent is offline and unprotected.
+	// - **offline**: The client is offline and unprotected.
 	//
 	// - **pause**: Protection is paused.
 	//
@@ -201,7 +201,7 @@ type DescribeAssetListResponseBodyAssetList struct {
 	//
 	// 192.168.XX.XX
 	IntranetIp *string `json:"IntranetIp,omitempty" xml:"IntranetIp,omitempty"`
-	// The IP address of the asset. The IP address can be a public or private IP address based on the IP address type.
+	// The IP address of the asset. The IP address is a public or private IP address based on the IP address type.
 	//
 	// example:
 	//
@@ -223,7 +223,7 @@ type DescribeAssetListResponseBodyAssetList struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
-	// The name of the region. The name is rendered in the language specified by the Lang parameter.
+	// The name of the region. The name is rendered based on the language specified by the Lang parameter.
 	//
 	// example:
 	//

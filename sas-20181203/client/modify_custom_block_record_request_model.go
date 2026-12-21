@@ -30,7 +30,7 @@ type ModifyCustomBlockRecordRequest struct {
 	//
 	// 10.12.XX.XX
 	BlockIp *string `json:"BlockIp,omitempty" xml:"BlockIp,omitempty"`
-	// The direction of the IP address blocked by the server policy to prevent brute-force attacks. Valid values:
+	// The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
 	//
 	// - **in**: Inbound.
 	//

@@ -16,13 +16,13 @@ type iListUnfinishedOnceTaskRequest interface {
 }
 
 type ListUnfinishedOnceTaskRequest struct {
-	// The target object value.
+	// The value of the target object.
 	//
 	// - If TaskType is set to IMAGE_SCAN, you must provide the image digest.
 	//
 	// - If TaskType is set to ASSETS_COLLECTION, you must provide the machine UUID.
 	//
-	// If this parameter is not provided in the preceding scenarios, the service returns HTTP 400 with error code -101.
+	// If this parameter is not provided in the preceding scenarios, the service returns an HTTP 400 error with the error code -101.
 	//
 	// example:
 	//
@@ -30,9 +30,9 @@ type ListUnfinishedOnceTaskRequest struct {
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
 	// The task type. Valid values:
 	//
-	// - **ASSETS_COLLECTION**: asset information collection task
+	// - **ASSETS_COLLECTION**: Asset collection task.
 	//
-	// - **IMAGE_SCAN**: image scan task
+	// - **IMAGE_SCAN**: Image scan task.
 	//
 	// This parameter is required.
 	//

@@ -18,7 +18,7 @@ type iModifySasContainerWebDefenseRuleRequest interface {
 }
 
 type ModifySasContainerWebDefenseRuleRequest struct {
-	// The list of defense paths for the rule.
+	// The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
 	PathConfDTOList []*ModifySasContainerWebDefenseRuleRequestPathConfDTOList `json:"PathConfDTOList,omitempty" xml:"PathConfDTOList,omitempty" type:"Repeated"`
 	// The rule ID.
 	//

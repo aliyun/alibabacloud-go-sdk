@@ -113,10 +113,6 @@ type CreateBackupPolicyRequest struct {
 	// ALIYUN
 	ServerType *string `json:"ServerType,omitempty" xml:"ServerType,omitempty"`
 	// Specifies the UUIDs of the servers to protect.
-	//
-	// example:
-	//
-	// ["3bb30859-b3b5-4f28-868f-b0892c98****", "3bb30859-b3b5-4f28-868f-b0892c98****"]
 	UuidList []*string `json:"UuidList,omitempty" xml:"UuidList,omitempty" type:"Repeated"`
 }
 

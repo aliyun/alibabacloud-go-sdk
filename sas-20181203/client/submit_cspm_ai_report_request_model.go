@@ -66,7 +66,7 @@ type SubmitCspmAiReportRequest struct {
 	//
 	// HISTORY_DATA
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The report name. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_<13-digit millisecond timestamp> format.
+	// The name of the report. This parameter is optional. If you do not specify this parameter or leave it empty, the server automatically generates a name in the cspm_report_<13-digit millisecond timestamp> format.
 	//
 	// example:
 	//
@@ -84,7 +84,7 @@ type SubmitCspmAiReportRequest struct {
 	//
 	// demo-task-id
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative values:
+	// The list of cloud vendors covered by the report. This parameter is required and cannot be an empty list. Otherwise, the system returns InvalidParam. Representative valid values:
 	//
 	// - **ALIYUN**: Alibaba Cloud
 	//

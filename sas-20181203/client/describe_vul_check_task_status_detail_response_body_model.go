@@ -26,7 +26,7 @@ type DescribeVulCheckTaskStatusDetailResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of vulnerability task statuses for the server.
 	TaskStatuses []*DescribeVulCheckTaskStatusDetailResponseBodyTaskStatuses `json:"TaskStatuses,omitempty" xml:"TaskStatuses,omitempty" type:"Repeated"`
-	// The total number of vulnerability subtasks for the server.
+	// The total number of vulnerability subtasks corresponding to the server.
 	//
 	// example:
 	//
@@ -139,7 +139,7 @@ type DescribeVulCheckTaskStatusDetailResponseBodyTaskStatusesTaskStatusList stru
 	//
 	// push_command_failed
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The check completion status. Valid values:
+	// The completion status of the check. Valid values:
 	//
 	// - **0**: Unprocessed.
 	//
@@ -157,13 +157,13 @@ type DescribeVulCheckTaskStatusDetailResponseBodyTaskStatusesTaskStatusList stru
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The vulnerability type. Valid values:
 	//
-	// - **cve**: Linux software vulnerability
+	// - **cve**: Linux software vulnerability.
 	//
-	// - **sys**: Windows system vulnerability
+	// - **sys**: Windows system vulnerability.
 	//
-	// - **cms**: Web-CMS vulnerability
+	// - **cms**: Web-CMS vulnerability.
 	//
-	// - **sca**: SCA vulnerability
+	// - **sca**: SCA vulnerability.
 	//
 	// example:
 	//

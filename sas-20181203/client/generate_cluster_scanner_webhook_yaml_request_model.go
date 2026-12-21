@@ -18,7 +18,9 @@ type iGenerateClusterScannerWebhookYamlRequest interface {
 type GenerateClusterScannerWebhookYamlRequest struct {
 	// The ID of the container cluster.
 	//
-	// > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) API to obtain this parameter from the ClusterId field.
+	// > You can invoke the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter from the ClusterId field.
+	//
+	// > Note: This parameter only supports the ClusterId of container service ACK clusters. Self-managed Kubernetes clusters or clusters registered by using GenerateK8sAccessInfo are not supported by this operation. You can invoke the DescribeContainerServiceK8sClusters operation to query active ACK clusters.
 	//
 	// This parameter is required.
 	//
@@ -26,11 +28,11 @@ type GenerateClusterScannerWebhookYamlRequest struct {
 	//
 	// c3aaf6c8085f84791882eef200cd2****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Indicates whether the incremental scan switch is enabled. Values:
+	// Specifies whether incremental scanning is enabled. Valid values:
 	//
-	// - **0**: Not enabled
+	// - **0**: Disabled.
 	//
-	// - **1**: Enabled
+	// - **1**: Enabled.
 	//
 	// example:
 	//

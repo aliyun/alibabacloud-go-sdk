@@ -20,6 +20,8 @@ type iDescribeContainerServiceK8sClusterKritisStatusRequest interface {
 type DescribeContainerServiceK8sClusterKritisStatusRequest struct {
 	// The cluster ID.
 	//
+	// > Note: This parameter is actually required. If it is not provided, the operation returns InvalidParam (HTTP 400) with the error message The parameter ClusterId should not be empty.
+	//
 	// example:
 	//
 	// c0e9efc6dea5f41db93b7e977123c****

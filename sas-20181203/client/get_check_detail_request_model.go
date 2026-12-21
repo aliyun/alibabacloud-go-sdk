@@ -47,8 +47,11 @@ type GetCheckDetailRequest struct {
 	// example:
 	//
 	// cn-hangzhou
-	RegionId                   *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	ResourceDirectoryAccountId *int64  `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 
 func (s GetCheckDetailRequest) String() string {

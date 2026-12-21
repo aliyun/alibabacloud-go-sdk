@@ -20,9 +20,9 @@ type GetOssBucketScanStatisticRequest struct {
 	BucketNameList []*string `json:"BucketNameList,omitempty" xml:"BucketNameList,omitempty" type:"Repeated"`
 	// The data source. Valid values:
 	//
-	// - **API**: API-based scan.
+	// - **API**: API detection.
 	//
-	// - **OSS**: OSS-based scan.
+	// - **OSS**: OSS detection.
 	//
 	// example:
 	//

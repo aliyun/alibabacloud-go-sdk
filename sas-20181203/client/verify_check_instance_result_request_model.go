@@ -51,8 +51,11 @@ type VerifyCheckInstanceResultRequest struct {
 	// The list of instance IDs of the assets affected by the check item.
 	//
 	// Note: This parameter is actually required. If it is not provided, the API returns a 400 error (Code: -101).
-	InstanceIds                []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the task. Valid values:
 	//
 	// - **YAO_CHI**: ApsaraDB console.

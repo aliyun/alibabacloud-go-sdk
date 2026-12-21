@@ -50,7 +50,7 @@ type iUpdateFileProtectClientEventRequest interface {
 type UpdateFileProtectClientEventRequest struct {
 	// The list of alert notification levels.
 	AlertLevels []*int32 `json:"AlertLevels,omitempty" xml:"AlertLevels,omitempty" type:"Repeated"`
-	// The timestamp of the end time.
+	// The end time. The value is a UNIX timestamp.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type UpdateFileProtectClientEventRequest struct {
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
 	// The list of excluded event IDs.
 	ExcludeIdList []*int64 `json:"ExcludeIdList,omitempty" xml:"ExcludeIdList,omitempty" type:"Repeated"`
-	// The file path.
+	// The path of the file.
 	//
 	// example:
 	//
@@ -110,13 +110,15 @@ type UpdateFileProtectClientEventRequest struct {
 	//
 	// READ
 	Operation *string `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The process path.
+	// The path of the process.
 	//
 	// example:
 	//
 	// /root/1111/****
 	ProcPath *string `json:"ProcPath,omitempty" xml:"ProcPath,omitempty"`
-	// The remark. This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+	// The remark.
+	//
+	// This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
 	Remark []*string `json:"Remark,omitempty" xml:"Remark,omitempty" type:"Repeated"`
 	// The name of the rule.
 	//

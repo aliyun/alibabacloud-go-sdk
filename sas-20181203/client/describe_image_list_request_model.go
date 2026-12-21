@@ -20,7 +20,7 @@ type iDescribeImageListRequest interface {
 }
 
 type DescribeImageListRequest struct {
-	// The page number of the current page. Pages start from 1. Default value: 1.
+	// The page number of the page to return. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type DescribeImageListRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The name of the image repository. This parameter supports exact match filtering. If you do not specify this parameter, no filter is applied.
+	// The name of the image repository. Exact match filtering is applied. If you do not specify this parameter, no filter is applied.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type DescribeImageListRequest struct {
 	RepoName *string `json:"RepoName,omitempty" xml:"RepoName,omitempty"`
 	// The risk status of the image for exact match filtering. Valid values:
 	//
-	// - **YES**: Risks exist.
+	// - **YES**: The image has risks.
 	//
-	// - **NO**: No risks exist.
+	// - **NO**: The image has no risks.
 	//
 	// example:
 	//

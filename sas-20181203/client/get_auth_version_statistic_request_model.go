@@ -14,6 +14,9 @@ type iGetAuthVersionStatisticRequest interface {
 }
 
 type GetAuthVersionStatisticRequest struct {
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 }
 

@@ -79,7 +79,7 @@ func (s *CreateContainerScanTaskByAppNameResponseBody) Validate() error {
 }
 
 type CreateContainerScanTaskByAppNameResponseBodyData struct {
-	// Indicates whether you can continue to create scan tasks. Valid values:
+	// Specifies whether you can continue to create scan tasks. Valid values:
 	//
 	// - **true**: You can continue to create scan tasks.
 	//
@@ -89,13 +89,13 @@ type CreateContainerScanTaskByAppNameResponseBodyData struct {
 	//
 	// true
 	CanCreate *bool `json:"CanCreate,omitempty" xml:"CanCreate,omitempty"`
-	// The timestamp when image information was collected. Unit: milliseconds.
+	// The timestamp when the image information was collected. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1644286364150
 	CollectTime *int64 `json:"CollectTime,omitempty" xml:"CollectTime,omitempty"`
-	// The timestamp when the scan task started running. Unit: milliseconds.
+	// The timestamp when the scan task started to run. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -115,11 +115,11 @@ type CreateContainerScanTaskByAppNameResponseBodyData struct {
 	Progress *int32 `json:"Progress,omitempty" xml:"Progress,omitempty"`
 	// The execution result of the scan task. Valid values:
 	//
-	// - **SUCCESS**: The scan task was executed successfully.
+	// - **SUCCESS**: The scan task is executed successfully.
 	//
 	// - **TASK_NOT_SUPPORT_REGION**: The image is in a region that does not support scanning.
 	//
-	// > For the regions that support image security scanning, see the table of supported regions after the response parameters table in this topic.
+	// > For the regions supported by image security scanning, refer to the table of regions supported by image security scanning after the response parameter table in this topic.
 	//
 	// example:
 	//
@@ -127,13 +127,13 @@ type CreateContainerScanTaskByAppNameResponseBodyData struct {
 	Result *string `json:"Result,omitempty" xml:"Result,omitempty"`
 	// The status of the scan task. Valid values:
 	//
-	// - **INIT**: Initializing.
+	// - **INIT**: Initializing
 	//
-	// - **PRE_ANALYZER**: Pre-analyzing.
+	// - **PRE_ANALYZER**: Pre-analyzing
 	//
-	// - **SUCCESS**: Succeeded.
+	// - **SUCCESS**: Succeeded
 	//
-	// - **FAIL**: Failed.
+	// - **FAIL**: Failed
 	//
 	// example:
 	//
@@ -145,7 +145,7 @@ type CreateContainerScanTaskByAppNameResponseBodyData struct {
 	//
 	// fc98d58eb56f699d49bf7ebbd6d7****
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The total number of containers to scan.
+	// The total number of containers to be scanned.
 	//
 	// example:
 	//

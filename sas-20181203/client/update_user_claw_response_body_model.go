@@ -62,7 +62,7 @@ func (s *UpdateUserClawResponseBody) Validate() error {
 }
 
 type UpdateUserClawResponseBodyData struct {
-	// The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal string without hyphens, formatted as a UUID.
+	// The unique ID of the instance whose configuration is updated. The ID is a 32-character hexadecimal UUID without hyphens.
 	//
 	// example:
 	//

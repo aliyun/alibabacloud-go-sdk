@@ -18,6 +18,9 @@ type iListAssetSelectionSelectedTargetRequest interface {
 }
 
 type ListAssetSelectionSelectedTargetRequest struct {
+	// example:
+	//
+	// 127608589417****
 	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The unique identifier for this asset selection.
 	//

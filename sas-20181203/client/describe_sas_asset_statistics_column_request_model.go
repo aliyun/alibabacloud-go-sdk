@@ -14,17 +14,11 @@ type iDescribeSasAssetStatisticsColumnRequest interface {
 }
 
 type DescribeSasAssetStatisticsColumnRequest struct {
-	// ```
-	//
-	// http(s)://[Endpoint]/?Action=DescribeSasAssetStatisticsColumn
-	//
-	// &<Common request parameters>
-	//
-	// ```
+	// The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves it.
 	//
 	// example:
 	//
-	// 1.2.3.4
+	// 1.2.XXX.XXX
 	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
 }
 

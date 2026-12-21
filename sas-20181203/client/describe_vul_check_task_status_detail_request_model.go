@@ -20,9 +20,9 @@ type iDescribeVulCheckTaskStatusDetailRequest interface {
 }
 
 type DescribeVulCheckTaskStatusDetailRequest struct {
-	// The Alibaba Cloud account ID of the member accounts in the resource folder.
+	// The ID of the Alibaba Cloud account to which the member accounts of the resource folder belong.
 	//
-	// >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+	// > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type DescribeVulCheckTaskStatusDetailRequest struct {
 	Types []*string `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`
 	// The UUID of the server to query.
 	//
-	// This parameter is required. If this parameter is not specified, the API returns HTTP 503 with the error code ServiceUnavailable.
+	// This parameter is required. If this parameter is not provided, the API returns HTTP 503 with the error code ServiceUnavailable.
 	//
 	// example:
 	//

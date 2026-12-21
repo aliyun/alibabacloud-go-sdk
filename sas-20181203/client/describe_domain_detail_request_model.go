@@ -18,7 +18,7 @@ type iDescribeDomainDetailRequest interface {
 type DescribeDomainDetailRequest struct {
 	// The domain name or website name to query.
 	//
-	// > Fuzzy search is not supported. You must enter the complete domain name or website name.
+	// > Fuzzy match is not supported. You must enter the complete domain name or website name.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type DescribeDomainDetailRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The source IP address.
+	// The IP address of the access source.
 	//
 	// example:
 	//

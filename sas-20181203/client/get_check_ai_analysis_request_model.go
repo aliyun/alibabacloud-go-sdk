@@ -24,7 +24,7 @@ type GetCheckAiAnalysisRequest struct {
 	//
 	// 76
 	CheckId *int64 `json:"CheckId,omitempty" xml:"CheckId,omitempty"`
-	// The list of analysis types. If this parameter is not specified or is empty, all types are returned.
+	// The list of analysis types. If this parameter is not specified or is left empty, all types are returned.
 	Types []*string `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`
 }
 

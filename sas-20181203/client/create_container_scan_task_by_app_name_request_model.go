@@ -18,7 +18,7 @@ type iCreateContainerScanTaskByAppNameRequest interface {
 }
 
 type CreateContainerScanTaskByAppNameRequest struct {
-	// The container application names.
+	// The names of the container applications.
 	//
 	// example:
 	//

@@ -31,8 +31,11 @@ type VerifyCheckResultRequest struct {
 	// - false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.
 	Force *bool `json:"Force,omitempty" xml:"Force,omitempty"`
 	// The list of instance IDs for the assets of the check items.
-	InstanceIds                []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
-	ResourceDirectoryAccountId *int64    `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
+	InstanceIds []*string `json:"InstanceIds,omitempty" xml:"InstanceIds,omitempty" type:"Repeated"`
+	// example:
+	//
+	// 127608589417****
+	ResourceDirectoryAccountId *int64 `json:"ResourceDirectoryAccountId,omitempty" xml:"ResourceDirectoryAccountId,omitempty"`
 	// The source of the task. Valid values:
 	//
 	// - **YAO_CHI**: ApsaraDB console.

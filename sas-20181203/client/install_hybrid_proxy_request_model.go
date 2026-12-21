@@ -18,19 +18,25 @@ type iInstallHybridProxyRequest interface {
 }
 
 type InstallHybridProxyRequest struct {
-	// The cluster name.
+	// The name of the cluster.
+	//
+	// This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
 	//
 	// example:
 	//
 	// proxy-test
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The installation code.
+	// The client installation code.
+	//
+	// This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
 	//
 	// example:
 	//
 	// Z9c8SA
 	InstallCode *string `json:"InstallCode,omitempty" xml:"InstallCode,omitempty"`
-	// The UUIDs of the proxy servers.
+	// The list of UUIDs for the proxy machines.
+	//
+	// This parameter is required. If it is not provided, the service returns HTTP 400 with the error message Illegal parameter.
 	YundunUuids []*string `json:"YundunUuids,omitempty" xml:"YundunUuids,omitempty" type:"Repeated"`
 }
 

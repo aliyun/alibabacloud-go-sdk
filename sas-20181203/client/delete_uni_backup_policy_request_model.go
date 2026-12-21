@@ -16,17 +16,13 @@ type iDeleteUniBackupPolicyRequest interface {
 }
 
 type DeleteUniBackupPolicyRequest struct {
-	// The ID of the anti-ransomware policy.
-	//
-	// >  You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the IDs of anti-ransomware policies. You must specify at least one of the PolicyId parameter and the **PolicyIds*	- parameter.
+	// The ID of the database anti-ransomware backup policy. You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the value of this parameter. This parameter and the **PolicyIds*	- parameter cannot both be empty.
 	//
 	// example:
 	//
 	// 123
 	PolicyId *int64 `json:"PolicyId,omitempty" xml:"PolicyId,omitempty"`
-	// The IDs of anti-ransomware policies.
-	//
-	// >  You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the IDs of anti-ransomware policies. You must specify at least one of the **PolicyId*	- parameter and the PolicyIds parameter.
+	// The IDs of the database anti-ransomware backup policies. You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the value of this parameter. This parameter and the **PolicyId*	- parameter cannot both be empty.
 	//
 	// example:
 	//
