@@ -20,7 +20,7 @@ type iGetEntityPortraitGraphRequest interface {
 }
 
 type GetEntityPortraitGraphRequest struct {
-	// Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
+	// Filters facts within a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetEntityPortraitGraphRequest struct {
 	//
 	// 1000
 	Limit *int32 `json:"limit,omitempty" xml:"limit,omitempty"`
-	// The text used to filter facts.
+	// Filters facts by text.
 	//
 	// example:
 	//

@@ -120,7 +120,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleases struct {
 	//
 	// Cloud
 	EnvType *string `json:"envType,omitempty" xml:"envType,omitempty"`
-	// The ID of the integration policy used to install this release.
+	// The ID of the access policy used to install this release.
 	//
 	// example:
 	//
@@ -144,7 +144,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleases struct {
 	//
 	// cloud-acs-ecs-monitor
 	ReleaseName *string `json:"releaseName,omitempty" xml:"releaseName,omitempty"`
-	// The installation result. Ready indicates that the release is ready. NotReady indicates that the release is not ready.
+	// The installation result. A value of Ready indicates that the release is ready. A value of NotReady indicates that the release is not ready.
 	//
 	// example:
 	//
@@ -290,13 +290,13 @@ func (s *ListWorkspaceAddonReleasesResponseBodyReleases) Validate() error {
 }
 
 type ListWorkspaceAddonReleasesResponseBodyReleasesEntityQueries struct {
-	// The cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
+	// The Alibaba Cloud service entity type corresponding to this query, which is the same as the entity type bound to the add-on in the current environment.
 	//
 	// example:
 	//
 	// acs.ecs.instance
 	EntityType *string `json:"entityType,omitempty" xml:"entityType,omitempty"`
-	// The Search Processing Language (SPL) query for this entity type. Filter conditions are retained in this statement.
+	// The SPL query for this entity type. Filter conditions are retained in this statement.
 	//
 	// example:
 	//
@@ -635,7 +635,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus struct {
 	//
 	// https://cn-hangzhou.arms.aliyuncs.com
 	InterURL *string `json:"interURL,omitempty" xml:"interURL,omitempty"`
-	// The internal network access endpoint of the storage instance.
+	// The internal access endpoint of the storage instance.
 	//
 	// example:
 	//
@@ -647,7 +647,7 @@ type ListWorkspaceAddonReleasesResponseBodyReleasesStoragesStatus struct {
 	//
 	// storage-prometheus
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The actual project to which data is written.
+	// The project to which data is actually written.
 	//
 	// example:
 	//

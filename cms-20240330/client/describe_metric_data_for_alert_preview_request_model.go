@@ -120,7 +120,7 @@ type DescribeMetricDataForAlertPreviewRequest struct {
 	//
 	// 1790000007
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
-	// The playback threshold.
+	// The replay threshold.
 	//
 	// example:
 	//

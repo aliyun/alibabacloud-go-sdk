@@ -28,7 +28,7 @@ type ListSubscriptionAndNotifyStrategiesResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token used to query the next page. To query the next page, pass this value as the `nextToken` parameter in the next request. If an empty string is returned, no more pages are available.
+	// The pagination token used to query the next page. To query the next page, pass this value as the nextToken parameter in the next request. If an empty string is returned, no more pages are available.
 	//
 	// example:
 	//

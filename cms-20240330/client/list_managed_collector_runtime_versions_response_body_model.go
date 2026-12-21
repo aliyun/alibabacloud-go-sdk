@@ -20,7 +20,7 @@ type iListManagedCollectorRuntimeVersionsResponseBody interface {
 }
 
 type ListManagedCollectorRuntimeVersionsResponseBody struct {
-	// The query results on the current page. To query the next page, use the nextToken value in the response.
+	// The query results on the current page. To query the next page, use the nextToken value returned in the response.
 	Items []*ListManagedCollectorRuntimeVersionsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The actual page size used. If this parameter is omitted or set to 0, the default value 20 is used. The maximum value is 100.
 	//
@@ -28,13 +28,13 @@ type ListManagedCollectorRuntimeVersionsResponseBody struct {
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// An empty value indicates that no more pages are available.
+	// The pagination token for the next page. An empty value indicates that no more pages are available.
 	//
 	// example:
 	//
 	// MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDowLjE2NS4w
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
+	// The unique identifier of the request. You can use this ID to locate the request on the server and troubleshoot issues.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ func (s *ListManagedCollectorRuntimeVersionsResponseBody) Validate() error {
 }
 
 type ListManagedCollectorRuntimeVersionsResponseBodyItems struct {
-	// The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
+	// The open-source version number of the Collector. The available values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When you switch versions, you must also submit a complete configYaml that matches the target version.
 	//
 	// example:
 	//
@@ -112,13 +112,13 @@ type ListManagedCollectorRuntimeVersionsResponseBodyItems struct {
 	//
 	// ["otlp"]
 	Components []*string `json:"components,omitempty" xml:"components,omitempty" type:"Repeated"`
-	// The initial native YAML example for this version. Before creating an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
+	// The initial native YAML example for this version. Before you create an instance, adjust the example based on the actual receiving protocol and data processing requirements, and submit it as configYaml.
 	//
 	// example:
 	//
 	// receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n
 	ExampleYaml *string `json:"exampleYaml,omitempty" xml:"exampleYaml,omitempty"`
-	// Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates other available versions.
+	// Specifies whether the Collector version is recommended in the current region. A value of true indicates that the version is recommended. A value of false indicates that the version is available but not recommended.
 	//
 	// example:
 	//

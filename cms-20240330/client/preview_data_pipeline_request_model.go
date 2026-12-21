@@ -587,13 +587,13 @@ func (s *PreviewDataPipelineRequestOutputsProcessorsConfigProjections) Validate(
 }
 
 type PreviewDataPipelineRequestOutputsProcessorsConfigRules struct {
-	// The length of the retained prefix.
+	// The length of the prefix to retain.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the retained suffix.
+	// The length of the suffix to retain.
 	//
 	// example:
 	//
@@ -613,7 +613,7 @@ type PreviewDataPipelineRequestOutputsProcessorsConfigRules struct {
 	//
 	// keyword
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The built-in sensitive types.
+	// The built-in sensitive data types.
 	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 
@@ -995,7 +995,7 @@ func (s *PreviewDataPipelineRequestOutputsProcessorsConfigSelector) Validate() e
 }
 
 type PreviewDataPipelineRequestOutputsProcessorsConfigTarget struct {
-	// The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
 	//
 	// example:
 	//
@@ -1411,13 +1411,13 @@ func (s *PreviewDataPipelineRequestProcessorsConfigProjections) Validate() error
 }
 
 type PreviewDataPipelineRequestProcessorsConfigRules struct {
-	// The length of the retained prefix.
+	// The length of the prefix to retain.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the retained suffix.
+	// The length of the suffix to retain.
 	//
 	// example:
 	//
@@ -1437,7 +1437,7 @@ type PreviewDataPipelineRequestProcessorsConfigRules struct {
 	//
 	// keyword
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The built-in sensitive types.
+	// The built-in sensitive data types.
 	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 
@@ -1819,7 +1819,7 @@ func (s *PreviewDataPipelineRequestProcessorsConfigSelector) Validate() error {
 }
 
 type PreviewDataPipelineRequestProcessorsConfigTarget struct {
-	// The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
 	//
 	// example:
 	//

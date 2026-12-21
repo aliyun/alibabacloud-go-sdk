@@ -16,13 +16,13 @@ type iGetServiceDictionaryResponseBody interface {
 }
 
 type GetServiceDictionaryResponseBody struct {
-	// The dictionary query result. The outer key is the application ID (PID), the inner key is the dictionary code, and the inner value is the text corresponding to the code.
+	// The dictionary query results. The outer key is the application ID (PID), the inner key is the dictionary code, and the inner value is the text corresponding to the code.
 	//
 	// example:
 	//
 	// {"app1":{"exc1":"NullPointerException"}}
 	Data map[string]interface{} `json:"data,omitempty" xml:"data,omitempty"`
-	// The ID of the request. You can use the request ID to locate and troubleshoot issues.
+	// The ID of the request, which can be used to locate and troubleshoot issues.
 	//
 	// example:
 	//

@@ -22,13 +22,13 @@ type iDeleteRumSymbolFilesResponseBody interface {
 }
 
 type DeleteRumSymbolFilesResponseBody struct {
-	// The number of objects that are successfully deleted.
+	// The number of objects that were successfully deleted.
 	//
 	// example:
 	//
 	// 1
 	DeletedObjectCount *int32 `json:"deletedObjectCount,omitempty" xml:"deletedObjectCount,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type DeleteRumSymbolFilesResponseBody struct {
 	//
 	// 1
 	RequestedObjectCount *int32 `json:"requestedObjectCount,omitempty" xml:"requestedObjectCount,omitempty"`
-	// Indicates whether all deletion operations are successful. Returns true only when all deduplicated objects to be deleted are successfully deleted. If partial deletion fails or an exception occurs, the API directly returns an error.
+	// Indicates whether all delete operations are successful. A value of true is returned only when all deduplicated objects to be deleted are successfully deleted. If a partial deletion fails or an exception occurs, the API directly returns an error.
 	//
 	// example:
 	//

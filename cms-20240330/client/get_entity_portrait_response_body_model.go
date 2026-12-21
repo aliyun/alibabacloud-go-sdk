@@ -20,7 +20,7 @@ type iGetEntityPortraitResponseBody interface {
 }
 
 type GetEntityPortraitResponseBody struct {
-	// The entity identifier.
+	// The entity ID.
 	//
 	// example:
 	//
@@ -32,7 +32,7 @@ type GetEntityPortraitResponseBody struct {
 	//
 	// acs.ack.cluster
 	EntityType *string `json:"entityType,omitempty" xml:"entityType,omitempty"`
-	// The profile sections returned by cognitive dimension. Each section includes the original architecture text, extraction progress, and summary context. The original inspection text is not included here and can be obtained by querying evidence or reasoning.
+	// The profile sections grouped by cognitive dimension. Each section includes the architecture source text, extraction progress, and summary context. Inspection source text is not included here and can be obtained by querying evidence or reasoning.
 	//
 	// example:
 	//
@@ -104,53 +104,43 @@ func (s *GetEntityPortraitResponseBody) Validate() error {
 }
 
 type GetEntityPortraitResponseBodySections struct {
-	// The profile content, which is the same text as the context.
+	// The main profile text, which is identical to the context.
 	//
 	// example:
 	//
 	// The node pool uses pay-as-you-go elastic nodes
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
-	// The profile context after extraction and summarization. This is an empty string if the summary has not been generated.
+	// The profile context after summary extraction. If the summary has not been generated, this parameter is an empty string.
 	//
 	// example:
 	//
 	// The node pool uses pay-as-you-go elastic nodes
 	Context *string `json:"context,omitempty" xml:"context,omitempty"`
-	// The dimension identifier.
+	// The dimension ID.
 	//
 	// example:
 	//
 	// infrastructure
 	Dimension *string `json:"dimension,omitempty" xml:"dimension,omitempty"`
-	// The extraction progress. Valid values:
-	//
-	// - none: No original architecture text is available.
-	//
-	// - pending: The original text is saved, but fact extraction is not complete.
-	//
-	// - extracting: Facts are extracted, but the summary is not up to date.
-	//
-	// - ready: The summary is up to date.
-	//
-	// - failed: The most recent summary refresh failed.
+	// The extraction progress. Valid values: none (no architecture source text is available), pending (the source text is saved but fact extraction is incomplete), extracting (facts are extracted but the summary is not up to date), ready (the summary is up to date), and failed (the most recent summary refresh failed).
 	//
 	// example:
 	//
 	// ready
 	ExtractionStatus *string `json:"extractionStatus,omitempty" xml:"extractionStatus,omitempty"`
-	// The fact types read for this dimension.
+	// The types of facts read for this dimension.
 	//
 	// example:
 	//
 	// ["observation"]
 	FactTypes []*string `json:"factTypes,omitempty" xml:"factTypes,omitempty" type:"Repeated"`
-	// Specifies whether the profile is stale.
+	// Indicates whether the profile is stale.
 	//
 	// example:
 	//
 	// false
 	IsStale *bool `json:"isStale,omitempty" xml:"isStale,omitempty"`
-	// The memory watermark read by the profile. This is null if the profile has not been refreshed.
+	// The memory watermark read by the profile. If the profile has not been refreshed, this parameter is null.
 	//
 	// if can be null:
 	// true
@@ -159,7 +149,7 @@ type GetEntityPortraitResponseBodySections struct {
 	//
 	// 2026-12-01T11:51:00Z
 	LastMemorySeenAt *string `json:"lastMemorySeenAt,omitempty" xml:"lastMemorySeenAt,omitempty"`
-	// The time of the last refresh. This is null if the profile has not been refreshed.
+	// The time of the most recent refresh. If the profile has not been refreshed, this parameter is null.
 	//
 	// if can be null:
 	// true
@@ -174,19 +164,19 @@ type GetEntityPortraitResponseBodySections struct {
 	//
 	// Infrastructure and runtime foundation
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the profile refresh is paused.
+	// Indicates whether the profile refresh is paused.
 	//
 	// example:
 	//
 	// false
 	RefreshPaused *bool `json:"refreshPaused,omitempty" xml:"refreshPaused,omitempty"`
-	// The original architecture documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
+	// The architecture source documents written for this dimension. Multiple documents can exist for the same dimension. Inspection notes are not included here.
 	//
 	// example:
 	//
 	// [{"docSlug":"vpc-plan","title":"生产集群 VPC 规划","source":"gitops","content":"节点池使用按量付费弹性节点。"}]
 	SourceDocuments []*GetEntityPortraitResponseBodySectionsSourceDocuments `json:"sourceDocuments,omitempty" xml:"sourceDocuments,omitempty" type:"Repeated"`
-	// The structured output. This is null if no structured results are available.
+	// The structured output. If no structured result is available, this parameter is null.
 	//
 	// if can be null:
 	// true
@@ -357,7 +347,7 @@ func (s *GetEntityPortraitResponseBodySections) Validate() error {
 }
 
 type GetEntityPortraitResponseBodySectionsSourceDocuments struct {
-	// The original architecture text at the time of writing.
+	// The original text of the architecture document at the time of writing.
 	//
 	// example:
 	//
@@ -369,7 +359,7 @@ type GetEntityPortraitResponseBodySectionsSourceDocuments struct {
 	//
 	// vpc-plan
 	DocSlug *string `json:"docSlug,omitempty" xml:"docSlug,omitempty"`
-	// The source of the architecture document. This is null if no source is provided.
+	// The source of the architecture document. If no source is provided, this parameter is null.
 	//
 	// if can be null:
 	// true
@@ -378,7 +368,7 @@ type GetEntityPortraitResponseBodySectionsSourceDocuments struct {
 	//
 	// gitops
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// The title of the architecture document. This is null if no title is provided.
+	// The title of the architecture document. If no title is provided, this parameter is null.
 	//
 	// if can be null:
 	// true

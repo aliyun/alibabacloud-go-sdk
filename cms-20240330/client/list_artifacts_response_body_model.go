@@ -22,7 +22,7 @@ type iListArtifactsResponseBody interface {
 type ListArtifactsResponseBody struct {
 	// The list of artifacts returned by this query.
 	Artifacts []*ListArtifactsResponseBodyArtifacts `json:"artifacts,omitempty" xml:"artifacts,omitempty" type:"Repeated"`
-	// The maximum number of results used in this paging query.
+	// The maximum number of results used in this paged query.
 	//
 	// example:
 	//
@@ -102,7 +102,7 @@ func (s *ListArtifactsResponseBody) Validate() error {
 type ListArtifactsResponseBodyArtifacts struct {
 	// Indicates whether the artifact entry is a directory.
 	IsDirectory *bool `json:"isDirectory,omitempty" xml:"isDirectory,omitempty"`
-	// The last modification time of the current artifact entry.
+	// The last modified time of the current artifact entry.
 	//
 	// example:
 	//

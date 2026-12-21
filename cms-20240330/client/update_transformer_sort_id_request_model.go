@@ -16,7 +16,7 @@ type iUpdateTransformerSortIdRequest interface {
 }
 
 type UpdateTransformerSortIdRequest struct {
-	// The execution sort order.
+	// The execution sort ID.
 	//
 	// example:
 	//

@@ -44,7 +44,7 @@ type WriteEntityPortraitRequest struct {
 	//
 	// infrastructure
 	Dimension *string `json:"dimension,omitempty" xml:"dimension,omitempty"`
-	// The stable name of the architecture document within the dimension. This parameter is required for arch and a 422 error is returned if it is missing. This parameter is ignored when inspection is passed.
+	// The stable name of the architecture document within the dimension. This parameter is required for arch and returns a 422 error if missing. This parameter is ignored when inspection is passed.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type WriteEntityPortraitRequest struct {
 	//
 	// inspection
 	Kind *string `json:"kind,omitempty" xml:"kind,omitempty"`
-	// The inspection time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.
+	// The inspection occurrence time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.
 	//
 	// example:
 	//
@@ -70,13 +70,13 @@ type WriteEntityPortraitRequest struct {
 	//
 	// manual
 	Source *string `json:"source,omitempty" xml:"source,omitempty"`
-	// Retained for compatibility. Architecture fact extraction is always completed before the call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet completed.
+	// Retained for compatibility. Architecture fact extraction is always completed before this call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet fully written.
 	//
 	// example:
 	//
 	// false
 	SyncIngest *bool `json:"syncIngest,omitempty" xml:"syncIngest,omitempty"`
-	// The architecture document title. This parameter is used only for arch and is ignored when inspection is passed.
+	// The title of the architecture document. This parameter is used only for arch and is ignored when inspection is passed.
 	//
 	// example:
 	//

@@ -48,7 +48,7 @@ type UpdateDataPipelineRequest struct {
 	Outputs []*UpdateDataPipelineRequestOutputs `json:"outputs,omitempty" xml:"outputs,omitempty" type:"Repeated"`
 	// The common processors.
 	Processors []*UpdateDataPipelineRequestProcessors `json:"processors,omitempty" xml:"processors,omitempty" type:"Repeated"`
-	// The output destination.
+	// The output destinations.
 	Sinks []*UpdateDataPipelineRequestSinks `json:"sinks,omitempty" xml:"sinks,omitempty" type:"Repeated"`
 	// The data source.
 	Source *UpdateDataPipelineRequestSource `json:"source,omitempty" xml:"source,omitempty" type:"Struct"`
@@ -295,7 +295,7 @@ type UpdateDataPipelineRequestOutputsProcessorsConfig struct {
 	Projections []*UpdateDataPipelineRequestOutputsProcessorsConfigProjections `json:"projections,omitempty" xml:"projections,omitempty" type:"Repeated"`
 	// The list of data masking rules.
 	Rules []*UpdateDataPipelineRequestOutputsProcessorsConfigRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
-	// The scope of pipeline processing.
+	// The effective scope of pipeline processing.
 	Scope *UpdateDataPipelineRequestOutputsProcessorsConfigScope `json:"scope,omitempty" xml:"scope,omitempty" type:"Struct"`
 	// The SPL script.
 	//
@@ -652,7 +652,7 @@ func (s *UpdateDataPipelineRequestOutputsProcessorsConfigRules) Validate() error
 type UpdateDataPipelineRequestOutputsProcessorsConfigScope struct {
 	// The additional field conditions.
 	Conditions []*UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The scope of the metric name.
+	// The scope of metric names.
 	MetricName *UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName `json:"metricName,omitempty" xml:"metricName,omitempty" type:"Struct"`
 	// The service name scope.
 	ServiceName *UpdateDataPipelineRequestOutputsProcessorsConfigScopeServiceName `json:"serviceName,omitempty" xml:"serviceName,omitempty" type:"Struct"`
@@ -719,7 +719,7 @@ func (s *UpdateDataPipelineRequestOutputsProcessorsConfigScope) Validate() error
 type UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditions struct {
 	// The field reference.
 	Field *UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditionsField `json:"field,omitempty" xml:"field,omitempty" type:"Struct"`
-	// The match type.
+	// The matching method.
 	//
 	// example:
 	//
@@ -845,7 +845,7 @@ func (s *UpdateDataPipelineRequestOutputsProcessorsConfigScopeConditionsField) V
 }
 
 type UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName struct {
-	// The match type.
+	// The matching method.
 	//
 	// example:
 	//
@@ -890,7 +890,7 @@ func (s *UpdateDataPipelineRequestOutputsProcessorsConfigScopeMetricName) Valida
 }
 
 type UpdateDataPipelineRequestOutputsProcessorsConfigScopeServiceName struct {
-	// The match type.
+	// The matching method.
 	//
 	// example:
 	//
@@ -961,19 +961,19 @@ func (s *UpdateDataPipelineRequestOutputsProcessorsConfigSelector) Validate() er
 }
 
 type UpdateDataPipelineRequestOutputsProcessorsConfigTarget struct {
-	// The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
 	//
 	// example:
 	//
 	// target-license-key
 	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
-	// The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	// The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
 	//
 	// example:
 	//
@@ -1476,7 +1476,7 @@ func (s *UpdateDataPipelineRequestProcessorsConfigRules) Validate() error {
 type UpdateDataPipelineRequestProcessorsConfigScope struct {
 	// The additional field conditions.
 	Conditions []*UpdateDataPipelineRequestProcessorsConfigScopeConditions `json:"conditions,omitempty" xml:"conditions,omitempty" type:"Repeated"`
-	// The scope of the metric name.
+	// The scope of metric names.
 	MetricName *UpdateDataPipelineRequestProcessorsConfigScopeMetricName `json:"metricName,omitempty" xml:"metricName,omitempty" type:"Struct"`
 	// The service name scope.
 	ServiceName *UpdateDataPipelineRequestProcessorsConfigScopeServiceName `json:"serviceName,omitempty" xml:"serviceName,omitempty" type:"Struct"`
@@ -1543,7 +1543,7 @@ func (s *UpdateDataPipelineRequestProcessorsConfigScope) Validate() error {
 type UpdateDataPipelineRequestProcessorsConfigScopeConditions struct {
 	// The field reference.
 	Field *UpdateDataPipelineRequestProcessorsConfigScopeConditionsField `json:"field,omitempty" xml:"field,omitempty" type:"Struct"`
-	// The match type.
+	// The matching method.
 	//
 	// example:
 	//
@@ -1669,7 +1669,7 @@ func (s *UpdateDataPipelineRequestProcessorsConfigScopeConditionsField) Validate
 }
 
 type UpdateDataPipelineRequestProcessorsConfigScopeMetricName struct {
-	// The match type.
+	// The matching method.
 	//
 	// example:
 	//
@@ -1714,7 +1714,7 @@ func (s *UpdateDataPipelineRequestProcessorsConfigScopeMetricName) Validate() er
 }
 
 type UpdateDataPipelineRequestProcessorsConfigScopeServiceName struct {
-	// The match type.
+	// The matching method.
 	//
 	// example:
 	//
@@ -1785,19 +1785,19 @@ func (s *UpdateDataPipelineRequestProcessorsConfigSelector) Validate() error {
 }
 
 type UpdateDataPipelineRequestProcessorsConfigTarget struct {
-	// The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
 	//
 	// example:
 	//
 	// target-license-key
 	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
-	// The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
+	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	// The UID of the target account for cross-account export. Specify this parameter along with the licenseKey parameter. Omit this parameter for same-account export.
 	//
 	// example:
 	//
@@ -1998,7 +1998,7 @@ type UpdateDataPipelineRequestSourceConfig struct {
 	//
 	// continuous
 	RunMode *string `json:"runMode,omitempty" xml:"runMode,omitempty"`
-	// The read start point.
+	// The start position.
 	//
 	// example:
 	//

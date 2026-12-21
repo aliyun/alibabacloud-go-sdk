@@ -162,7 +162,7 @@ func (s *CreateDataPipelineRequest) Validate() error {
 }
 
 type CreateDataPipelineRequestOutputs struct {
-	// The name of the output.
+	// The output name.
 	//
 	// example:
 	//
@@ -553,13 +553,13 @@ func (s *CreateDataPipelineRequestOutputsProcessorsConfigProjections) Validate()
 }
 
 type CreateDataPipelineRequestOutputsProcessorsConfigRules struct {
-	// The length of the prefix to retain.
+	// The length of the retained prefix.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the suffix to retain.
+	// The length of the retained suffix.
 	//
 	// example:
 	//
@@ -961,7 +961,7 @@ func (s *CreateDataPipelineRequestOutputsProcessorsConfigSelector) Validate() er
 }
 
 type CreateDataPipelineRequestOutputsProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
 	//
 	// example:
 	//
@@ -973,7 +973,7 @@ type CreateDataPipelineRequestOutputsProcessorsConfigTarget struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	// The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
 	//
 	// example:
 	//
@@ -1377,13 +1377,13 @@ func (s *CreateDataPipelineRequestProcessorsConfigProjections) Validate() error 
 }
 
 type CreateDataPipelineRequestProcessorsConfigRules struct {
-	// The length of the prefix to retain.
+	// The length of the retained prefix.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the suffix to retain.
+	// The length of the retained suffix.
 	//
 	// example:
 	//
@@ -1785,7 +1785,7 @@ func (s *CreateDataPipelineRequestProcessorsConfigSelector) Validate() error {
 }
 
 type CreateDataPipelineRequestProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
 	//
 	// example:
 	//
@@ -1797,7 +1797,7 @@ type CreateDataPipelineRequestProcessorsConfigTarget struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	// The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
 	//
 	// example:
 	//

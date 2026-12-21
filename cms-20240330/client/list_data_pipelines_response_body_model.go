@@ -22,13 +22,13 @@ type iListDataPipelinesResponseBody interface {
 }
 
 type ListDataPipelinesResponseBody struct {
-	// The maximum number of results per page.
+	// The maximum number of items per page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next page token.
+	// The token for the next page.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListDataPipelinesResponseBody) Validate() error {
 }
 
 type ListDataPipelinesResponseBodyPipelines struct {
-	// The creation time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
+	// The creation time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:00:00Z.
 	//
 	// This parameter is required.
 	//
@@ -187,7 +187,7 @@ type ListDataPipelinesResponseBodyPipelines struct {
 	//
 	// Pipeline is running.
 	StatusMessage *string `json:"statusMessage,omitempty" xml:"statusMessage,omitempty"`
-	// The update time in UTC, which follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
+	// The update time in UTC that follows the ISO 8601 standard. Example: 2026-08-10T05:10:00Z.
 	//
 	// This parameter is required.
 	//
@@ -419,7 +419,7 @@ func (s *ListDataPipelinesResponseBodyPipelinesOutputs) Validate() error {
 }
 
 type ListDataPipelinesResponseBodyPipelinesOutputsProcessors struct {
-	// The configuration of the processor.
+	// The processor configuration.
 	Config *ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
 	// The name of the processor.
 	//
@@ -502,7 +502,7 @@ type ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfig struct {
 	Projections []*ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigProjections `json:"projections,omitempty" xml:"projections,omitempty" type:"Repeated"`
 	// The list of data masking rules.
 	Rules []*ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
-	// The effective scope of pipeline processing.
+	// The effective scope of the pipeline processing.
 	Scope *ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigScope `json:"scope,omitempty" xml:"scope,omitempty" type:"Struct"`
 	// The SPL script.
 	//
@@ -786,7 +786,7 @@ type ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigRules struct {
 	//
 	// keyword
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The built-in sensitive data types.
+	// The built-in sensitive types.
 	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 
@@ -1168,19 +1168,19 @@ func (s *ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigSelector) 
 }
 
 type ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
 	//
 	// example:
 	//
 	// target-license-key
 	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
-	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+	// The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+	// The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
 	//
 	// example:
 	//
@@ -1243,7 +1243,7 @@ func (s *ListDataPipelinesResponseBodyPipelinesOutputsProcessorsConfigTarget) Va
 }
 
 type ListDataPipelinesResponseBodyPipelinesProcessors struct {
-	// The configuration of the processor.
+	// The processor configuration.
 	Config *ListDataPipelinesResponseBodyPipelinesProcessorsConfig `json:"config,omitempty" xml:"config,omitempty" type:"Struct"`
 	// The name of the processor.
 	//
@@ -1610,7 +1610,7 @@ type ListDataPipelinesResponseBodyPipelinesProcessorsConfigRules struct {
 	//
 	// keyword
 	Mode *string `json:"mode,omitempty" xml:"mode,omitempty"`
-	// The built-in sensitive data types.
+	// The built-in sensitive types.
 	Types []*string `json:"types,omitempty" xml:"types,omitempty" type:"Repeated"`
 }
 
@@ -1992,19 +1992,19 @@ func (s *ListDataPipelinesResponseBodyPipelinesProcessorsConfigSelector) Validat
 }
 
 type ListDataPipelinesResponseBodyPipelinesProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter together with userId. If omitted, the system configures the credentials for the same account.
 	//
 	// example:
 	//
 	// target-license-key
 	LicenseKey *string `json:"licenseKey,omitempty" xml:"licenseKey,omitempty"`
-	// The region where the target workspace resides. If omitted or left empty, the region of the current task is used.
+	// The region where the target workspace is located. If omitted or left empty, the region of the current task is used.
 	//
 	// example:
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account exports. Omit this parameter for same-account exports.
+	// The UID of the target account. Specify this parameter and licenseKey when exporting data across accounts. Omit this parameter when exporting data within the same account.
 	//
 	// example:
 	//
@@ -2205,13 +2205,13 @@ type ListDataPipelinesResponseBodyPipelinesSourceConfig struct {
 	//
 	// continuous
 	RunMode *string `json:"runMode,omitempty" xml:"runMode,omitempty"`
-	// The start point for reading.
+	// The read start point.
 	//
 	// example:
 	//
 	// latest
 	StartFrom *string `json:"startFrom,omitempty" xml:"startFrom,omitempty"`
-	// The time range for backfilling.
+	// The backfill time range.
 	TimeRange *ListDataPipelinesResponseBodyPipelinesSourceConfigTimeRange `json:"timeRange,omitempty" xml:"timeRange,omitempty" type:"Struct"`
 }
 

@@ -22,19 +22,19 @@ type iCreateManagedCollectorResponseBody interface {
 }
 
 type CreateManagedCollectorResponseBody struct {
-	// The instance identity of the managed Collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
+	// The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
 	//
 	// example:
 	//
 	// mc-0123456789abcdef0123456789abcdef
 	CollectorId *string `json:"collectorId,omitempty" xml:"collectorId,omitempty"`
-	// The unique identifier of the request. This ID is used to locate server-side requests and troubleshoot issues.
+	// The unique identifier of the request. It is used to locate server-side requests and troubleshoot issues.
 	//
 	// example:
 	//
 	// 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// The revision number of the instance, which indicates the instance change revision accepted by the control plane. When you update the instance, pass the current value obtained from the query operation to expectedVersion.
+	// The revision number of the instance, which indicates the instance change revision accepted by the control plane. When updating, pass the current value obtained from the query to expectedVersion.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type CreateManagedCollectorResponseBody struct {
 	//
 	// Creating
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The control plane dry run result. This parameter is returned only for dry run requests and does not start the Collector.
+	// The control plane dry run result. It is returned only for dry run requests and does not start the Collector.
 	Validation *CreateManagedCollectorResponseBodyValidation `json:"validation,omitempty" xml:"validation,omitempty" type:"Struct"`
 }
 
@@ -113,7 +113,7 @@ func (s *CreateManagedCollectorResponseBody) Validate() error {
 }
 
 type CreateManagedCollectorResponseBodyValidation struct {
-	// Indicates whether this change involves listener adjustments for the private network receiver protocols. Valid values:
+	// Indicates whether the current change involves listener adjustments for the private network receiving protocols. Valid values:
 	//
 	// - true: Adjustment is required.
 	//
@@ -123,7 +123,7 @@ type CreateManagedCollectorResponseBodyValidation struct {
 	//
 	// false
 	ListenersChange *bool `json:"listenersChange,omitempty" xml:"listenersChange,omitempty"`
-	// Indicates whether this change involves workload replacement. Valid values:
+	// Indicates whether the current change involves workload replacement. Valid values:
 	//
 	// - true: Replacement is required.
 	//
@@ -133,7 +133,7 @@ type CreateManagedCollectorResponseBodyValidation struct {
 	//
 	// true
 	PodReplacement *bool `json:"podReplacement,omitempty" xml:"podReplacement,omitempty"`
-	// Indicates whether the control plane dry run is passed. A value of true indicates that the dry run is passed. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open source version is run.
+	// Indicates whether the current control plane dry run is successful. A value of true indicates that the validation is successful. The dry run does not start the Collector and does not replace the configuration compatibility verification after the target open-source version runs.
 	//
 	// example:
 	//

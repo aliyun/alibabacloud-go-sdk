@@ -254,7 +254,7 @@ func (client *Client) ChangeResourceGroupWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Counts the number of alert history records grouped by field values.
+// Counts the number of alert history records grouped by specified field values.
 //
 // @param tmpReq - CountAlertHistoriesByFieldsRequest
 //
@@ -656,6 +656,58 @@ func (client *Client) CreateAlertActionWithContext(ctx context.Context, request 
 		BodyType:    dara.String("json"),
 	}
 	_result = &CreateAlertActionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Creates an integration.
+//
+// Description:
+//
+// This operation creates an event integration.
+//
+// @param request - CreateAlertEventIntegrationPolicyRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateAlertEventIntegrationPolicyResponse
+func (client *Client) CreateAlertEventIntegrationPolicyWithContext(ctx context.Context, request *CreateAlertEventIntegrationPolicyRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateAlertEventIntegrationPolicyResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Workspace) {
+		query["workspace"] = request.Workspace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(request.Body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateAlertEventIntegrationPolicy"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/alertEventIntegrationPolicies"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateAlertEventIntegrationPolicyResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -3577,11 +3629,11 @@ func (client *Client) DeleteContextsWithContext(ctx context.Context, workspace *
 
 // Summary:
 //
-// Deletes a DataPipeline.
+// Deletes a data pipeline.
 //
 // Description:
 //
-// Deletes a data pipeline from a specified workspace.
+// Deletes a data pipeline in a specified workspace.
 //
 // @param request - DeleteDataPipelineRequest
 //
@@ -3794,11 +3846,11 @@ func (client *Client) DeleteDigitalEmployeeSkillWithContext(ctx context.Context,
 
 // Summary:
 //
-// Deletes an architecture document from the entity portrait.
+// Deletes an architecture document from the entity profile.
 //
 // Description:
 //
-// Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.
+// Deletes an architecture document by cognitive dimension and document name, and refreshes the profile summary for the dimension.
 //
 // @param request - DeleteEntityPortraitRequest
 //
@@ -3978,11 +4030,11 @@ func (client *Client) DeleteMaintainWindowWithContext(ctx context.Context, maint
 
 // Summary:
 //
-// Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+// Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
 //
 // Description:
 //
-// Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private endpoints of the instance.
+// Accepts the deletion request for a specified managed Collector and asynchronously cleans up the workloads and private network ingress of the instance.
 //
 // @param request - DeleteManagedCollectorRequest
 //
@@ -4448,7 +4500,7 @@ func (client *Client) DeletePrometheusVirtualInstanceWithContext(ctx context.Con
 
 // Summary:
 //
-// Deletes the RUM symbol files.
+// Deletes RUM symbol files.
 //
 // @param request - DeleteRumSymbolFilesRequest
 //
@@ -6712,11 +6764,11 @@ func (client *Client) GetDigitalEmployeeSkillWithContext(ctx context.Context, na
 
 // Summary:
 //
-// Retrieves the profile of an entity.
+// Retrieves the cognitive profile of an entity.
 //
 // Description:
 //
-// Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.
+// Reads the cognitive profile of an entity. The results provide the architecture source text, extraction progress, and summary by dimension. Inspection source text is not included in the profile sections.
 //
 // @param request - GetEntityPortraitRequest
 //
@@ -6763,11 +6815,11 @@ func (client *Client) GetEntityPortraitWithContext(ctx context.Context, workspac
 
 // Summary:
 //
-// Retrieves the fact graph of an entity profile.
+// Retrieves the fact graph for an entity portrait.
 //
 // Description:
 //
-// Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
+// Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.
 //
 // @param request - GetEntityPortraitGraphRequest
 //
@@ -6830,7 +6882,7 @@ func (client *Client) GetEntityPortraitGraphWithContext(ctx context.Context, wor
 //
 // Description:
 //
-// Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.
+// Checks whether an entity portrait is initialized and tracks the refresh progress of facts, documents, and dimensions.
 //
 // @param request - GetEntityPortraitStatusRequest
 //
@@ -7174,11 +7226,11 @@ func (client *Client) GetMaintainWindowWithContext(ctx context.Context, maintain
 
 // Summary:
 //
-// Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+// Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
 //
 // Description:
 //
-// Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML.
+// Queries the status, current revision, effective version, private endpoint, and self-monitoring delivery results of a specified managed Collector, and optionally retrieves the effective native YAML configuration.
 //
 // @param request - GetManagedCollectorRequest
 //
@@ -9030,7 +9082,7 @@ func (client *Client) ListAlertHistoriesWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
-// Queries the alert metric groups of CloudMonitor 2.0.
+// Queries the alert metric groups in CloudMonitor 2.0.
 //
 // @param request - ListAlertMetricGroupsRequest
 //
@@ -9101,7 +9153,7 @@ func (client *Client) ListAlertMetricGroupsWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the alert metrics for CloudMonitor 2.0.
+// Queries the list of alert metrics for CloudMonitor 2.0.
 //
 // @param request - ListAlertMetricsRequest
 //
@@ -9781,7 +9833,7 @@ func (client *Client) ListContextStoresWithContext(ctx context.Context, workspac
 
 // Summary:
 //
-// Queries the list of DataPipelines.
+// Queries the list of data pipelines.
 //
 // Description:
 //
@@ -10707,6 +10759,67 @@ func (client *Client) ListIntegrationPolicyPodMonitorsWithContext(ctx context.Co
 
 // Summary:
 //
+// Retrieves the resource information of the access center policy.
+//
+// @param tmpReq - ListIntegrationPolicyResourcesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListIntegrationPolicyResourcesResponse
+func (client *Client) ListIntegrationPolicyResourcesWithContext(ctx context.Context, policyId *string, tmpReq *ListIntegrationPolicyResourcesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListIntegrationPolicyResourcesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListIntegrationPolicyResourcesShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.LabelSelectors) {
+		request.LabelSelectorsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.LabelSelectors, dara.String("labelSelectors"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Kind) {
+		query["kind"] = request.Kind
+	}
+
+	if !dara.IsNil(request.LabelSelectorsShrink) {
+		query["labelSelectors"] = request.LabelSelectorsShrink
+	}
+
+	if !dara.IsNil(request.Namespace) {
+		query["namespace"] = request.Namespace
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListIntegrationPolicyResources"),
+		Version:     dara.String("2024-03-30"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/integration-policies/" + dara.PercentEncode(dara.StringValue(policyId)) + "/resources"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListIntegrationPolicyResourcesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the ServiceMonitor information of an Integration Center policy.
 //
 // @param request - ListIntegrationPolicyServiceMonitorsRequest
@@ -10906,11 +11019,11 @@ func (client *Client) ListMaintainWindowsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+// Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
 //
 // Description:
 //
-// Performs a paging query for the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region.
+// Performs a paged query to retrieve the available Collector versions, recommendation marks, initial YAML examples, and supported components in the current region. Paging is supported.
 //
 // @param request - ListManagedCollectorRuntimeVersionsRequest
 //
@@ -10961,11 +11074,11 @@ func (client *Client) ListManagedCollectorRuntimeVersionsWithContext(ctx context
 
 // Summary:
 //
-// Performs a paging query of managed Collector instances in a specified workspace, and supports filtering by name, VPC, and status.
+// Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
 //
 // Description:
 //
-// Performs a paging query of managed Collector instances in a specified workspace. Supports filtering by name, VPC, and status.
+// Performs a paged query of managed Collector instances in a specified workspace. Supports paging and filtering by name, VPC, and status.
 //
 // @param request - ListManagedCollectorsRequest
 //
@@ -12281,7 +12394,7 @@ func (client *Client) ListUserNotifyHistoriesWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
+// Queries the releases in the current region by workspace and add-on name. The region is determined only by the endpoint.
 //
 // Description:
 //
@@ -12539,7 +12652,7 @@ func (client *Client) OpenCmsServiceWithContext(ctx context.Context, request *Op
 //
 // Description:
 //
-// Compiles candidate configurations and queries read-only samples grouped by dataset within a specified time window.
+// Compiles the candidate configuration and queries read-only samples grouped by dataset within a specified time window.
 //
 // @param request - PreviewDataPipelineRequest
 //
@@ -12821,7 +12934,7 @@ func (client *Client) QueryAlertRulesWithContext(ctx context.Context, tmpReq *Qu
 //
 // Description:
 //
-// Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the search to a specific cognitive dimension and time range.
+// Retrieves factual evidence from an entity profile based on observed anomalies or issues. You can restrict the cognitive dimension and time range.
 //
 // @param request - QueryEntityPortraitRequest
 //
@@ -12888,11 +13001,11 @@ func (client *Client) QueryEntityPortraitWithContext(ctx context.Context, worksp
 
 // Summary:
 //
-// Performs inference based on an entity profile.
+// Performs inference based on an entity portrait.
 //
 // Description:
 //
-// Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.
+// Answers a question based on an entity portrait and returns the facts, portraits, and behavioral directives cited in the answer.
 //
 // @param request - ReflectEntityPortraitRequest
 //
@@ -14305,7 +14418,7 @@ func (client *Client) UpdateContextStoreWithContext(ctx context.Context, workspa
 //
 // Description:
 //
-// Updates the specified data pipeline with the full candidate configuration.
+// Modifies the specified data pipeline by using a full candidate configuration.
 //
 // @param request - UpdateDataPipelineRequest
 //
@@ -14682,11 +14795,11 @@ func (client *Client) UpdateMaintainWindowWithContext(ctx context.Context, maint
 
 // Summary:
 //
-// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+// Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // Description:
 //
-// Modifies the native YAML, open-source version, OTLP receiver protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
+// Modifies the native YAML, open-source version, OTLP receiving protocols, TLS credential references, or customer self-monitoring delivery configurations of a specified instance, or requests to restore the previous running configuration.
 //
 // @param request - UpdateManagedCollectorRequest
 //
@@ -15538,7 +15651,7 @@ func (client *Client) UpdateTransformerWithContext(ctx context.Context, transfor
 
 // Summary:
 //
-// Adjusts the execution order of event processing flows.
+// Modifies the execution order of an event processing flow.
 //
 // @param request - UpdateTransformerSortIdRequest
 //
@@ -15807,11 +15920,11 @@ func (client *Client) ViewOncallScheduleWithContext(ctx context.Context, oncallS
 
 // Summary:
 //
-// Writes entity profile materials.
+// Writes materials to an entity profile.
 //
 // Description:
 //
-// Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.
+// Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before this call returns, and summary refresh starts immediately.
 //
 // @param request - WriteEntityPortraitRequest
 //

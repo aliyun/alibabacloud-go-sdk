@@ -22,7 +22,7 @@ type GetServiceDictionaryRequest struct {
 	//
 	// {"app1":["exc1"]}
 	MetaKeys map[string]interface{} `json:"metaKeys,omitempty" xml:"metaKeys,omitempty"`
-	// The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL), and `api` (API).
+	// The type of the dictionary to query. Valid values: `exception` (exception), `exceptionType` (exception type), `exceptionMessage` (exception message), `sql` (SQL statement), and `api` (API operation).
 	//
 	// This parameter is required.
 	//

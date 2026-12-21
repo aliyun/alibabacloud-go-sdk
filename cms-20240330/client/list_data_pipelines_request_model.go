@@ -16,13 +16,13 @@ type iListDataPipelinesRequest interface {
 }
 
 type ListDataPipelinesRequest struct {
-	// The maximum number of results per page.
+	// The maximum number of items per page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The next page token.
+	// The token for the next page.
 	//
 	// example:
 	//

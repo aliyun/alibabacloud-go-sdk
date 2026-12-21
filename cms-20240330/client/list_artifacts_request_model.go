@@ -32,7 +32,7 @@ type ListArtifactsRequest struct {
 	//
 	// 10
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The token used to query the next page. Use the nextToken value from the previous response.
+	// The token used to query the next page. Use the `nextToken` value from the previous response.
 	//
 	// example:
 	//

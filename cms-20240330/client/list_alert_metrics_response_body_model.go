@@ -24,7 +24,7 @@ type iListAlertMetricsResponseBody interface {
 type ListAlertMetricsResponseBody struct {
 	// The list of alert metrics.
 	Data []*ListAlertMetricsResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Repeated"`
-	// The maximum number of results to return.
+	// The maximum number of results returned.
 	//
 	// example:
 	//
@@ -179,11 +179,11 @@ type ListAlertMetricsResponseBodyData struct {
 	Duration *int64 `json:"duration,omitempty" xml:"duration,omitempty"`
 	// The query statement template.
 	ExprTemplate *ListAlertMetricsResponseBodyDataExprTemplate `json:"exprTemplate,omitempty" xml:"exprTemplate,omitempty" type:"Struct"`
-	// The extended properties related to business scenarios:
+	// Contains extended properties related to business scenarios:
 	//
-	// - previewPromContent: Used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
+	// - previewPromContent: used to generate preview charts. The PromQL for the preview chart can differ from the PromQL executed by the actual rule.
 	//
-	// - previewPromLabel: Used to generate label filter options in the preview chart.
+	// - previewPromLabel: used to generate label filter options in the preview chart.
 	//
 	// example:
 	//
@@ -197,9 +197,7 @@ type ListAlertMetricsResponseBodyData struct {
 	//
 	// ecs
 	Group *string `json:"group,omitempty" xml:"group,omitempty"`
-	// The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level.
-	//
-	// - If a parameter value references other parameters, the referenced parameters must be defined first.
+	// The shared parameters under the group, which are automatically inherited by all metrics. Only read-only text type parameters can be defined at the group level. If a parameter value references other parameters, the referenced parameters must be defined first.
 	Params []*AlertRuleAlertMetricParamDef `json:"params,omitempty" xml:"params,omitempty" type:"Repeated"`
 	// The Chinese unit of the metric.
 	//

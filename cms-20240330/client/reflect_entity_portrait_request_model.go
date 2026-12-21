@@ -20,7 +20,7 @@ type iReflectEntityPortraitRequest interface {
 }
 
 type ReflectEntityPortraitRequest struct {
-	// Performs inference based on a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, observability.
+	// Specifies the cognitive dimension for inference. Only one dimension can be specified. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.
 	//
 	// example:
 	//
@@ -38,9 +38,9 @@ type ReflectEntityPortraitRequest struct {
 	//
 	// example:
 	//
-	// What is the auto scaling policy for the node pool in this cluster?
+	// What is the auto scaling policy for the node pool of this cluster?
 	Question *string `json:"question,omitempty" xml:"question,omitempty"`
-	// The required JSON Schema for the answer.
+	// The JSON Schema that the answer is required to conform to.
 	//
 	// example:
 	//

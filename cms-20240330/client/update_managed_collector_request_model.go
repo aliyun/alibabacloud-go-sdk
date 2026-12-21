@@ -30,49 +30,49 @@ type iUpdateManagedCollectorRequest interface {
 }
 
 type UpdateManagedCollectorRequest struct {
-	// The idempotency token, which is required for create and update requests that are not dry runs. The token must be 1 to 64 printable ASCII characters in length. Use the original value when you retry the same request, and use a new value for different configuration changes.
+	// The idempotency token. It is required for create and update requests that are not dry runs. The length is 1 to 64 printable ASCII characters. Use the original value when retrying the same request, and use a new value for different configuration changes.
 	//
 	// example:
 	//
 	// collector-create-20261210-001
 	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
-	// The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When you switch versions, submit the complete configYaml that matches the target version at the same time.
+	// The open-source version number of the Collector. Valid values are returned by ListManagedCollectorRuntimeVersions in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
 	//
 	// example:
 	//
 	// 0.165.0
 	CollectorVersion *string `json:"collectorVersion,omitempty" xml:"collectorVersion,omitempty"`
-	// The complete native YAML string used by this version of the Collector. The UTF-8 encoded string cannot exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.
+	// The complete native YAML string used by this version of the Collector. The UTF-8 encoded size must not exceed 256 KiB. The OTLP receiver protocols must be consistent with the selected protocols. The trace pipeline can reference the platform-injected otlp_grpc or arms exporter.
 	//
 	// example:
 	//
 	// receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n
 	ConfigYaml *string `json:"configYaml,omitempty" xml:"configYaml,omitempty"`
-	// Specifies whether to perform only a control plane dry run. If you set this parameter to true, only the dry run result is returned, and no instance is created or updated. If you set this parameter to false, the actual changes are processed. Default value: false.
+	// Specifies whether to perform a control plane dry run only. A value of true returns only the dry run results without creating or updating the instance. A value of false accepts the actual changes. Default value: false.
 	//
 	// example:
 	//
 	// false
 	DryRun *bool `json:"dryRun,omitempty" xml:"dryRun,omitempty"`
-	// The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. The update request is rejected if the revision does not match.
+	// The instance revision number for concurrency validation. Call GetManagedCollector to obtain the collector.revision value and pass it as is. If the revision does not match, the current update is not accepted.
 	//
 	// example:
 	//
 	// 1
 	ExpectedVersion *int64 `json:"expectedVersion,omitempty" xml:"expectedVersion,omitempty"`
-	// The set of enabled OTLP receiver protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.
+	// The set of enabled OTLP receiving protocols. It can include grpc and http, which correspond to ports 4317 and 4318, respectively.
 	//
 	// example:
 	//
 	// ["grpc", "http"]
 	Protocols []*string `json:"protocols,omitempty" xml:"protocols,omitempty" type:"Repeated"`
-	// Specifies whether to restore the previous running configuration. If you set this parameter to true, do not submit new values for collectorVersion, configYaml, protocols, or tlsSecretRef at the same time. Default value: false.
+	// Specifies whether to restore the previous running configuration. If set to true, do not submit it together with new values for collectorVersion, configYaml, protocols, or tlsSecretRef. Default value: false.
 	//
 	// example:
 	//
 	// false
 	RestorePrevious *bool `json:"restorePrevious,omitempty" xml:"restorePrevious,omitempty"`
-	// The configuration or result of delivering Collector self-monitoring logs and metrics to a customer Simple Log Service (SLS) project.
+	// The configurations or results of delivering Collector self-monitoring logs and metrics to the customer\"s Simple Log Service (SLS) project.
 	Telemetry *UpdateManagedCollectorRequestTelemetry `json:"telemetry,omitempty" xml:"telemetry,omitempty" type:"Struct"`
 	// The reference name of the authorized mutual TLS credentials for the OTLP receiver. Use a reference that can be resolved by the platform. Do not submit the certificate or private key content in this parameter.
 	//
@@ -197,7 +197,7 @@ type UpdateManagedCollectorRequestTelemetry struct {
 	//
 	// collector-telemetry-example
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The region ID of the destination SLS project for self-monitoring. This value must be consistent with the actual region of the specified project.
+	// The region ID of the destination SLS project for self-monitoring. It must be consistent with the actual region of the specified project.
 	//
 	// example:
 	//

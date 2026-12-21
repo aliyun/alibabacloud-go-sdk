@@ -22,19 +22,19 @@ type iListManagedCollectorsResponseBody interface {
 type ListManagedCollectorsResponseBody struct {
 	// The query results on the current page. To query the next page, use the nextToken value in the response.
 	Items []*ListManagedCollectorsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The actual page size used. If omitted or set to 0, the default value 20 is used. The maximum value is 100.
+	// The actual page size used. If omitted or set to 0, the default value is 20. The maximum value is 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the nextToken value returned from the previous response. Make sure that the account, region, workspace, and filter conditions remain the same. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not manually construct the token for actual requests.
+	// The pagination token. Do not specify this parameter in the first request. For subsequent requests, use the pagination token returned from the previous response, and keep the account, region, workspace, and filter conditions unchanged. An empty response indicates that no more pages exist. The example only demonstrates the encoding format. Do not construct the token in actual requests.
 	//
 	// example:
 	//
 	// MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDptYy0wMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZg
 	NextToken *string `json:"nextToken,omitempty" xml:"nextToken,omitempty"`
-	// The unique identifier of the request. This ID is used to locate server-side requests and troubleshoot issues.
+	// The unique identifier of the request, which is used to locate server-side requests and troubleshoot issues.
 	//
 	// example:
 	//
@@ -100,35 +100,35 @@ func (s *ListManagedCollectorsResponseBody) Validate() error {
 }
 
 type ListManagedCollectorsResponseBodyItems struct {
-	// Indicates whether the current active configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.
+	// Indicates whether the current effective configuration references and enables the platform ARMS trace exporter. A value of true indicates that the exporter is enabled. A value of false indicates that the exporter is disabled. This value does not indicate whether the target workspace has successfully received and stored the data.
 	//
 	// example:
 	//
 	// true
 	ArmsExportEnabled *bool `json:"armsExportEnabled,omitempty" xml:"armsExportEnabled,omitempty"`
-	// The identity of the managed Collector instance. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
+	// The instance identity of the managed collector. This value is returned by the create operation. Use the same instance identity for query, update, and delete operations.
 	//
 	// example:
 	//
 	// mc-0123456789abcdef0123456789abcdef
 	CollectorId *string `json:"collectorId,omitempty" xml:"collectorId,omitempty"`
-	// The open-source version number of the Collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
+	// The open-source version number of the collector. Valid values are returned by the ListManagedCollectorRuntimeVersions operation in the current region. When switching versions, submit the complete configYaml that matches the target version at the same time.
 	//
 	// example:
 	//
 	// 0.165.0
 	CollectorVersion *string `json:"collectorVersion,omitempty" xml:"collectorVersion,omitempty"`
-	// The active native YAML configuration provided by the customer. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an active configuration exists. List queries do not return the configuration content.
+	// The effective native customer YAML. This is returned only by the GetManagedCollector operation when includeConfig is set to true and an effective configuration exists. List queries do not return the configuration content.
 	//
 	// example:
 	//
 	// receivers:\n  otlp:\n    protocols:\n      grpc: {}\n      http: {}\nprocessors:\n  batch: {}\nservice:\n  pipelines:\n    traces:\n      receivers: [otlp]\n      processors: [batch]\n      exporters: [otlp_grpc/arms]\n
 	ConfigYaml *string `json:"configYaml,omitempty" xml:"configYaml,omitempty"`
-	// The private access address, protocol ports, and TLS server name provided by the instance to the customer VPC.
+	// The private access endpoint, protocol ports, and TLS server name provided by the instance to the customer VPC.
 	Endpoint *ListManagedCollectorsResponseBodyItemsEndpoint `json:"endpoint,omitempty" xml:"endpoint,omitempty" type:"Struct"`
-	// The accepted revision, processing result, and desensitized reason for the latest runtime configuration change.
+	// The accepted revision, processing result, and desensitized reason of the latest runtime configuration change.
 	LastChange *ListManagedCollectorsResponseBodyItemsLastChange `json:"lastChange,omitempty" xml:"lastChange,omitempty" type:"Struct"`
-	// The name of the managed Collector instance.
+	// The name of the managed collector instance.
 	//
 	// example:
 	//
@@ -142,27 +142,27 @@ type ListManagedCollectorsResponseBodyItems struct {
 	//
 	// cn-shanghai
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.
+	// The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.
 	//
 	// example:
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// Instance status of the instance. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. Instance status after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
+	// The instance status. Valid values: Creating, Running, Updating, Failed, Deleting, and Deleted. The status returned after an operation is accepted does not indicate that the asynchronous deployment or cleanup is complete.
 	//
 	// example:
 	//
 	// Running
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The configuration or result of delivering Collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.
+	// The configuration or result of delivering collector self-monitoring logs and metrics to the customer Simple Log Service (SLS) project.
 	Telemetry *ListManagedCollectorsResponseBodyItemsTelemetry `json:"telemetry,omitempty" xml:"telemetry,omitempty" type:"Struct"`
-	// The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.
+	// The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.
 	//
 	// example:
 	//
 	// vpc-uf6abcdefghijklmnopqr
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The name of the workspace. The workspace must exist in the current account and the requested region. To use the default workspace, set this parameter to default.
+	// The name of the workspace. The workspace must exist within the current account and the requested region. To use the default workspace, set this parameter to default.
 	//
 	// example:
 	//
@@ -329,19 +329,19 @@ func (s *ListManagedCollectorsResponseBodyItems) Validate() error {
 }
 
 type ListManagedCollectorsResponseBodyItemsEndpoint struct {
-	// The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this value and the protocol ports in ports to establish a connection. The actual address is subject to the value returned by the instance.
+	// The private OTLP access address of the instance, which can be a private IP address or a domain name. The client uses this return value and the protocol ports in ports to connect. The actual address is subject to the value returned by the instance.
 	//
 	// example:
 	//
 	// 10.0.1.10
 	Host *string `json:"host,omitempty" xml:"host,omitempty"`
-	// The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to port 4317, and the http protocol corresponds to port 4318.
+	// The mapping from enabled OTLP protocols to TCP port numbers. The grpc protocol corresponds to 4317, and the http protocol corresponds to 4318.
 	//
 	// example:
 	//
 	// {"grpc":4317,"http":4318}
 	Ports map[string]*int64 `json:"ports,omitempty" xml:"ports,omitempty"`
-	// The server name used by the client to validate the TLS certificate of the receiver. This is used in conjunction with the private access address.
+	// The server name used by the client to verify the TLS certificate of the receiver. This is used in conjunction with the private access address.
 	//
 	// example:
 	//
@@ -389,19 +389,19 @@ func (s *ListManagedCollectorsResponseBodyItemsEndpoint) Validate() error {
 }
 
 type ListManagedCollectorsResponseBodyItemsLastChange struct {
-	// The reason for the result or the desensitized diagnostic information. This field can be empty if no diagnostic reason is available.
+	// The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.
 	//
 	// example:
 	//
 	// ConfigurationRestored
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The result of the latest runtime configuration change. Valid values: Pending, Succeeded, and Failed. If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.
+	// The result of the latest runtime configuration change. Valid values: Pending (processing), Succeeded (successful), and Failed (failed). If the instance has rolled back to the previous version and continues to run, the result of the failed change remains Failed.
 	//
 	// example:
 	//
 	// Succeeded
 	Result *string `json:"result,omitempty" xml:"result,omitempty"`
-	// The instance revision number, which indicates the revision of instance changes accepted by the control plane. When updating the instance, pass the current value obtained from a query to expectedVersion.
+	// The instance revision number, which indicates the instance change revision accepted by the control plane. When updating the instance, pass the current value obtained from the query to expectedVersion.
 	//
 	// example:
 	//
@@ -449,19 +449,19 @@ func (s *ListManagedCollectorsResponseBodyItemsLastChange) Validate() error {
 }
 
 type ListManagedCollectorsResponseBodyItemsNetwork struct {
-	// The set of enabled OTLP receiving protocols. Valid values include grpc and http, which correspond to ports 4317 and 4318, respectively.
+	// The set of enabled OTLP receiving protocols. The set can include grpc and http, which correspond to ports 4317 and 4318, respectively.
 	//
 	// example:
 	//
 	// ["grpc", "http"]
 	Protocols []*string `json:"protocols,omitempty" xml:"protocols,omitempty" type:"Repeated"`
-	// The resource profile for running the Collector. Currently, only standard is supported. If omitted, the platform standard profile is used.
+	// The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.
 	//
 	// example:
 	//
 	// standard
 	ResourceProfile *string `json:"resourceProfile,omitempty" xml:"resourceProfile,omitempty"`
-	// The ID of the security group in the customer VPC. It must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.
+	// The ID of the security group in the customer VPC. The security group must belong to the specified vpcId and have appropriate network rules configured based on the receiving protocols and access sources.
 	//
 	// example:
 	//
@@ -473,13 +473,13 @@ type ListManagedCollectorsResponseBodyItemsNetwork struct {
 	//
 	// collector-tls
 	TlsSecretRef *string `json:"tlsSecretRef,omitempty" xml:"tlsSecretRef,omitempty"`
-	// The ID of the vSwitch in the customer VPC. This vSwitch is used to allocate network interface addresses for accessing the customer network. It must belong to the specified vpcId.
+	// The ID of the vSwitch in the customer VPC, which is used to allocate the ENI address for accessing the customer network. The vSwitch must belong to the specified vpcId.
 	//
 	// example:
 	//
 	// vsw-uf6abcdefghijklmnopqr
 	VSwitchId *string `json:"vSwitchId,omitempty" xml:"vSwitchId,omitempty"`
-	// The ID of the virtual private cloud (VPC). The VPC must be the same as the VPC to which the vSwitch and security group belong, and the region must be the same as the region of the instance.
+	// The ID of the virtual private cloud (VPC). The VPC must be the same as that of the vSwitch and security group, and the region must match the instance region.
 	//
 	// example:
 	//
@@ -554,7 +554,7 @@ func (s *ListManagedCollectorsResponseBodyItemsNetwork) Validate() error {
 }
 
 type ListManagedCollectorsResponseBodyItemsTelemetry struct {
-	// Specifies whether to deliver Collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.
+	// Specifies whether to deliver collector self-monitoring logs and metrics to the specified customer SLS project. A value of true indicates that the delivery is enabled. A value of false indicates that the delivery is disabled.
 	//
 	// example:
 	//
@@ -562,7 +562,7 @@ type ListManagedCollectorsResponseBodyItemsTelemetry struct {
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The target storage, status, success time, and diagnostic reason for self-monitoring log delivery.
 	Logs *ListManagedCollectorsResponseBodyItemsTelemetryLogs `json:"logs,omitempty" xml:"logs,omitempty" type:"Struct"`
-	// The target storage, status, success time, and diagnostic reason for the delivery of monitoring metrics for self-monitoring.
+	// The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring metrics.
 	Metrics *ListManagedCollectorsResponseBodyItemsTelemetryMetrics `json:"metrics,omitempty" xml:"metrics,omitempty" type:"Struct"`
 	// The name of the target SLS project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
 	//
@@ -570,7 +570,7 @@ type ListManagedCollectorsResponseBodyItemsTelemetry struct {
 	//
 	// collector-telemetry-example
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The region ID of the target SLS project for self-monitoring. This must match the actual region of the specified project.
+	// The region ID of the target SLS project for self-monitoring. This must be consistent with the actual region of the specified project.
 	//
 	// example:
 	//
@@ -646,7 +646,7 @@ func (s *ListManagedCollectorsResponseBodyItemsTelemetry) Validate() error {
 }
 
 type ListManagedCollectorsResponseBodyItemsTelemetryLogs struct {
-	// The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.
+	// The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.
 	//
 	// example:
 	//
@@ -658,13 +658,13 @@ type ListManagedCollectorsResponseBodyItemsTelemetryLogs struct {
 	//
 	// 2026-12-10T02:00:00Z
 	LastDeliveredAt *string `json:"lastDeliveredAt,omitempty" xml:"lastDeliveredAt,omitempty"`
-	// The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+	// The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
 	//
 	// example:
 	//
 	// WaitingForLogSample
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.
+	// The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.
 	//
 	// example:
 	//
@@ -721,7 +721,7 @@ func (s *ListManagedCollectorsResponseBodyItemsTelemetryLogs) Validate() error {
 }
 
 type ListManagedCollectorsResponseBodyItemsTelemetryMetrics struct {
-	// The self-monitoring delivery status. Valid values: Disabled, Pending, Active, and Failed. The time of the latest successful delivery is separately indicated by lastDeliveredAt.
+	// The self-monitoring delivery status. Valid values: Disabled (not enabled), Pending (processing), Active (ready), and Failed (failed). The time of the latest successful delivery is separately indicated by lastDeliveredAt.
 	//
 	// example:
 	//
@@ -733,13 +733,13 @@ type ListManagedCollectorsResponseBodyItemsTelemetryMetrics struct {
 	//
 	// 2026-12-10T02:00:00Z
 	LastDeliveredAt *string `json:"lastDeliveredAt,omitempty" xml:"lastDeliveredAt,omitempty"`
-	// The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+	// The desensitized reason why the self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
 	//
 	// example:
 	//
 	// WaitingForLogSample
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual value returned prevails.
+	// The name of the target store maintained by the platform in the specified customer project. The store is a Logstore for logs and a MetricStore for metrics. The actual return value prevails.
 	//
 	// example:
 	//

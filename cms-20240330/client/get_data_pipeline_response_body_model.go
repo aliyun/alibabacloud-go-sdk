@@ -62,7 +62,7 @@ func (s *GetDataPipelineResponseBody) Validate() error {
 }
 
 type GetDataPipelineResponseBodyPipeline struct {
-	// The creation time in ISO 8601 format in UTC, for example, 2026-08-10T05:00:00Z.
+	// The creation time in UTC format compliant with ISO 8601, such as 2026-08-10T05:00:00Z.
 	//
 	// This parameter is required.
 	//
@@ -110,7 +110,7 @@ type GetDataPipelineResponseBodyPipeline struct {
 	//
 	// traces
 	SignalType *string `json:"signalType,omitempty" xml:"signalType,omitempty"`
-	// The output destinations.
+	// The output destination.
 	//
 	// This parameter is required.
 	Sinks []*GetDataPipelineResponseBodyPipelineSinks `json:"sinks,omitempty" xml:"sinks,omitempty" type:"Repeated"`
@@ -132,7 +132,7 @@ type GetDataPipelineResponseBodyPipeline struct {
 	//
 	// Pipeline is running.
 	StatusMessage *string `json:"statusMessage,omitempty" xml:"statusMessage,omitempty"`
-	// The update time in ISO 8601 format in UTC, for example, 2026-08-10T05:10:00Z.
+	// The update time in UTC format compliant with ISO 8601, such as 2026-08-10T05:10:00Z.
 	//
 	// This parameter is required.
 	//
@@ -1113,7 +1113,7 @@ func (s *GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelector) Val
 }
 
 type GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
 	//
 	// example:
 	//
@@ -1125,7 +1125,7 @@ type GetDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
 	//
 	// example:
 	//
@@ -1271,7 +1271,7 @@ type GetDataPipelineResponseBodyPipelineProcessorsConfig struct {
 	Projections []*GetDataPipelineResponseBodyPipelineProcessorsConfigProjections `json:"projections,omitempty" xml:"projections,omitempty" type:"Repeated"`
 	// The data masking rule list.
 	Rules []*GetDataPipelineResponseBodyPipelineProcessorsConfigRules `json:"rules,omitempty" xml:"rules,omitempty" type:"Repeated"`
-	// The effective scope of the pipeline processing.
+	// The effective scope of pipeline processing.
 	Scope *GetDataPipelineResponseBodyPipelineProcessorsConfigScope `json:"scope,omitempty" xml:"scope,omitempty" type:"Struct"`
 	// The SPL script.
 	//
@@ -1937,7 +1937,7 @@ func (s *GetDataPipelineResponseBodyPipelineProcessorsConfigSelector) Validate()
 }
 
 type GetDataPipelineResponseBodyPipelineProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the same-account credentials.
+	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures same-account credentials.
 	//
 	// example:
 	//
@@ -1949,7 +1949,7 @@ type GetDataPipelineResponseBodyPipelineProcessorsConfigTarget struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export. Omit this parameter for same-account export.
+	// The UID of the target account. Specify this parameter and the licenseKey parameter for cross-account export, and omit it for same-account export.
 	//
 	// example:
 	//

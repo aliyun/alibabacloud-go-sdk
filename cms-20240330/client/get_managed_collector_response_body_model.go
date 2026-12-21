@@ -124,7 +124,7 @@ type GetManagedCollectorResponseBodyCollector struct {
 	//
 	// vpc-uf6abcdefghijklmnopqr
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The name of the workspace. The workspace must exist under the current account and in the requested region. For the default workspace, use default.
+	// The name of the workspace. The workspace must exist in the current account and the requested region. Set this parameter to default to use the default workspace.
 	//
 	// example:
 	//
@@ -303,7 +303,7 @@ type GetManagedCollectorResponseBodyCollectorEndpoint struct {
 	//
 	// {"grpc":4317,"http":4318}
 	Ports map[string]*int64 `json:"ports,omitempty" xml:"ports,omitempty"`
-	// The server name used by the client to verify the TLS certificate of the receiver. It is used in conjunction with the private access address.
+	// The server name used by the client to validate the receiver TLS certificate. It is used in conjunction with the private access address.
 	//
 	// example:
 	//
@@ -351,7 +351,7 @@ func (s *GetManagedCollectorResponseBodyCollectorEndpoint) Validate() error {
 }
 
 type GetManagedCollectorResponseBodyCollectorLastChange struct {
-	// The reason for the result or the desensitized diagnostic information. This field can be empty if there is no diagnostic reason.
+	// The reason for the result or the desensitized diagnostic information. This parameter can be empty if there is no diagnostic reason.
 	//
 	// example:
 	//
@@ -411,13 +411,13 @@ func (s *GetManagedCollectorResponseBodyCollectorLastChange) Validate() error {
 }
 
 type GetManagedCollectorResponseBodyCollectorNetwork struct {
-	// The enabled OTLP receiving protocols, which can include grpc and http, corresponding to ports 4317 and 4318 respectively.
+	// The enabled OTLP receiving protocols. The collection can include grpc and http, which correspond to ports 4317 and 4318 respectively.
 	//
 	// example:
 	//
 	// ["grpc", "http"]
 	Protocols []*string `json:"protocols,omitempty" xml:"protocols,omitempty" type:"Repeated"`
-	// The resource profile for running the collector. Currently, standard is supported. If omitted, the platform standard profile is used.
+	// The resource specifications for running the collector. Currently, standard is supported. If omitted, the platform standard specifications are used.
 	//
 	// example:
 	//
@@ -524,7 +524,7 @@ type GetManagedCollectorResponseBodyCollectorTelemetry struct {
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The target storage, status, success time, and diagnostic reason for self-monitoring log delivery.
 	Logs *GetManagedCollectorResponseBodyCollectorTelemetryLogs `json:"logs,omitempty" xml:"logs,omitempty" type:"Struct"`
-	// The target storage, status, success time, and diagnostic reason for the delivery of self-monitoring monitoring metrics.
+	// The target storage, status, success time, and diagnostic reason for self-monitoring metrics delivery.
 	Metrics *GetManagedCollectorResponseBodyCollectorTelemetryMetrics `json:"metrics,omitempty" xml:"metrics,omitempty" type:"Struct"`
 	// The name of the target Simple Log Service project for customer self-monitoring logs and metrics. When delivery is enabled, use an existing and authorized project under the current account.
 	//
@@ -532,7 +532,7 @@ type GetManagedCollectorResponseBodyCollectorTelemetry struct {
 	//
 	// collector-telemetry-example
 	Project *string `json:"project,omitempty" xml:"project,omitempty"`
-	// The region ID of the target Simple Log Service project for self-monitoring. It must be the same as the actual region of the specified project.
+	// The region ID of the target Simple Log Service project for self-monitoring. The region ID must be the same as the actual region of the specified project.
 	//
 	// example:
 	//
@@ -614,19 +614,19 @@ type GetManagedCollectorResponseBodyCollectorTelemetryLogs struct {
 	//
 	// Active
 	DeliveryStatus *string `json:"deliveryStatus,omitempty" xml:"deliveryStatus,omitempty"`
-	// The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
+	// The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.
 	//
 	// example:
 	//
 	// 2026-12-10T02:00:00Z
 	LastDeliveredAt *string `json:"lastDeliveredAt,omitempty" xml:"lastDeliveredAt,omitempty"`
-	// The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+	// The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.
 	//
 	// example:
 	//
 	// WaitingForLogSample
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.
+	// The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.
 	//
 	// example:
 	//
@@ -689,19 +689,19 @@ type GetManagedCollectorResponseBodyCollectorTelemetryMetrics struct {
 	//
 	// Active
 	DeliveryStatus *string `json:"deliveryStatus,omitempty" xml:"deliveryStatus,omitempty"`
-	// The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This field can be empty if no successful delivery has been observed.
+	// The time when data was last successfully delivered, in UTC ISO 8601 format, such as 2026-12-10T02:00:00Z. This parameter can be empty if no successful delivery has been observed.
 	//
 	// example:
 	//
 	// 2026-12-10T02:00:00Z
 	LastDeliveredAt *string `json:"lastDeliveredAt,omitempty" xml:"lastDeliveredAt,omitempty"`
-	// The desensitized reason why self-monitoring delivery has not succeeded or failed. This field can be empty during normal delivery.
+	// The desensitized reason why the self-monitoring delivery has not succeeded or failed. This parameter can be empty during normal delivery.
 	//
 	// example:
 	//
 	// WaitingForLogSample
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
-	// The name of the target storage maintained by the platform in the specified customer project. Logs are stored in a Logstore, and metrics are stored in a MetricStore. The actual return value prevails.
+	// The name of the target storage maintained by the platform in the specified customer project. The storage is a Logstore for logs and a Metricstore for metrics. The actual return value prevails.
 	//
 	// example:
 	//

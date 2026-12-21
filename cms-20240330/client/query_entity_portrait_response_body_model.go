@@ -24,9 +24,9 @@ type QueryEntityPortraitResponseBody struct {
 	//
 	// example:
 	//
-	// [{"id":"mem_01","text":"节点池使用按量付费弹性节点。","factType":"world","timestamp":"2026-12-01T06:00:00Z","tags":["infrastructure"],"entities":["nodepool"]}]
+	// [{"id":"mem_01","text":"The node pool uses pay-as-you-go elastic nodes.","factType":"world","timestamp":"2026-12-01T06:00:00Z","tags":["infrastructure"],"entities":["nodepool"]}]
 	Items []*QueryEntityPortraitResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
-	// The raw evidence chunks. This field is empty if need_raw_evidence is set to false.
+	// The raw evidence chunks. This field is empty if needRawEvidence is set to false.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type QueryEntityPortraitResponseBody struct {
 	//
 	// example:
 	//
-	// {"mem_01":{"text":"节点池使用按量付费弹性节点。"}}
+	// {"mem_01":{"text":"The node pool uses pay-as-you-go elastic nodes."}}
 	SourceFacts map[string]interface{} `json:"sourceFacts,omitempty" xml:"sourceFacts,omitempty"`
 	// The workspace.
 	//
@@ -137,7 +137,7 @@ type QueryEntityPortraitResponseBodyItems struct {
 	//
 	// The node pool uses pay-as-you-go elastic nodes
 	Text *string `json:"text,omitempty" xml:"text,omitempty"`
-	// The fact timestamp. This value is null if the evidence has no timestamp.
+	// The fact time in ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the evidence has no time.
 	//
 	// if can be null:
 	// true

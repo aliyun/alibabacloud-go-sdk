@@ -28,7 +28,7 @@ type GetEntityPortraitGraphResponseBody struct {
 	//
 	// [{"id":"edge_01","source":"mem_01","target":"mem_02","linkType":"semantic","weight":0.8,"entityName":"nodepool"}]
 	Edges []*GetEntityPortraitGraphResponseBodyEdges `json:"edges,omitempty" xml:"edges,omitempty" type:"Repeated"`
-	// The maximum number of nodes actually returned in the current request.
+	// The actual maximum number of nodes returned in the current request.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type GetEntityPortraitGraphResponseBody struct {
 	//
 	// example:
 	//
-	// [{"id":"mem_01","label":"world","text":"节点池使用按量付费弹性节点。","factType":"world","context":"节点池使用按量付费弹性节点。","entities":"nodepool","tags":["infrastructure"],"occurredStart":"2026-12-01T06:00:00Z","mentionedAt":"2026-12-01T06:00:00Z"}]
+	// [{"id":"mem_01","label":"world","text":"The node pool uses pay-as-you-go elastic nodes.","factType":"world","context":"The node pool uses pay-as-you-go elastic nodes.","entities":"nodepool","tags":["infrastructure"],"occurredStart":"2026-12-01T06:00:00Z","mentionedAt":"2026-12-01T06:00:00Z"}]
 	Nodes []*GetEntityPortraitGraphResponseBodyNodes `json:"nodes,omitempty" xml:"nodes,omitempty" type:"Repeated"`
 	// The total number of facts that match the filter conditions.
 	//
@@ -241,7 +241,7 @@ type GetEntityPortraitGraphResponseBodyNodes struct {
 	//
 	// The node pool uses pay-as-you-go elastic nodes
 	Context *string `json:"context,omitempty" xml:"context,omitempty"`
-	// The time when the fact was written. This value is null if the write time is not available.
+	// The time when the fact was written in the ISO 8601 UTC format (YYYY-MM-DDTHH:mm:ssZ). This value is null if the write time is not available.
 	//
 	// if can be null:
 	// true
@@ -256,7 +256,7 @@ type GetEntityPortraitGraphResponseBodyNodes struct {
 	//
 	// nodepool
 	Entities *string `json:"entities,omitempty" xml:"entities,omitempty"`
-	// The event date of the fact. This value is null if the event date is not available.
+	// The event date of the fact in the YYYY-MM-DD HH:mm format. This value is null if the event date is not available.
 	//
 	// if can be null:
 	// true
@@ -286,7 +286,7 @@ type GetEntityPortraitGraphResponseBodyNodes struct {
 	//
 	// world
 	Label *string `json:"label,omitempty" xml:"label,omitempty"`
-	// The time when the fact was mentioned. This value is null if the mentioned time is not available.
+	// The time when the fact was mentioned. This value is null if the mention time is not available.
 	//
 	// if can be null:
 	// true

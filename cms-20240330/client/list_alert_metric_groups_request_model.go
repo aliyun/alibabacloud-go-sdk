@@ -32,7 +32,7 @@ type ListAlertMetricGroupsRequest struct {
 	//
 	// group-ecs
 	AlertMetricGroupId *string `json:"alertMetricGroupId,omitempty" xml:"alertMetricGroupId,omitempty"`
-	// Filters alert metric groups by the prefix of the group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.
+	// Filters the results by the prefix of the alert metric group ID. If a non-empty value is specified, only groups whose IDs start with this value are returned.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListAlertMetricGroupsRequest struct {
 	//
 	// true
 	IncludeDetails *bool `json:"includeDetails,omitempty" xml:"includeDetails,omitempty"`
-	// Specifies the display language for the alert metric group content. If `en` is specified, the English version of the group content is queried. The value `en` is case-insensitive.
+	// Specifies the display language for the alert metric group content. If you specify `en`, the English version of the group content is queried. The value `en` is case-insensitive.
 	//
 	// example:
 	//

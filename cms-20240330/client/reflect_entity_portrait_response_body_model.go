@@ -26,7 +26,7 @@ type ReflectEntityPortraitResponseBody struct {
 	//
 	// example:
 	//
-	// The node pool uses pay-as-you-go auto scaling nodes
+	// The node pool uses pay-as-you-go elastic nodes
 	Answer *string `json:"answer,omitempty" xml:"answer,omitempty"`
 	// The evidence cited in the answer.
 	//
@@ -34,7 +34,7 @@ type ReflectEntityPortraitResponseBody struct {
 	//
 	// {"memoryIds":["mem_01"],"mentalModelIds":["infrastructure"],"directiveNames":[]}
 	Citations *ReflectEntityPortraitResponseBodyCitations `json:"citations,omitempty" xml:"citations,omitempty" type:"Struct"`
-	// The structured answer parsed according to the JSON Schema. This value is null if no structured answer is available.
+	// The structured answer parsed based on the JSON Schema. The value is null if no structured answer is available.
 	//
 	// if can be null:
 	// true
@@ -43,7 +43,7 @@ type ReflectEntityPortraitResponseBody struct {
 	//
 	// {"summary":"节点池使用按量付费弹性节点。"}
 	StructuredOutput map[string]interface{} `json:"structuredOutput,omitempty" xml:"structuredOutput,omitempty"`
-	// Indicates whether the answer lacks supporting evidence.
+	// Indicates whether the answer lacks evidence support.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ func (s *ReflectEntityPortraitResponseBody) Validate() error {
 }
 
 type ReflectEntityPortraitResponseBodyCitations struct {
-	// The names of the cited directives.
+	// The cited behavioral directives.
 	//
 	// example:
 	//
@@ -132,7 +132,7 @@ type ReflectEntityPortraitResponseBodyCitations struct {
 	//
 	// ["mem_01"]
 	MemoryIds []*string `json:"memoryIds,omitempty" xml:"memoryIds,omitempty" type:"Repeated"`
-	// The IDs of the cited mental models.
+	// The IDs of the cited portraits.
 	//
 	// example:
 	//

@@ -44,13 +44,13 @@ type GetEntityPortraitStatusResponseBody struct {
 	//
 	// 0
 	FailedOperations *int32 `json:"failedOperations,omitempty" xml:"failedOperations,omitempty"`
-	// Indicates whether a refresh failure alert exists.
+	// Specifies whether a refresh failure alert exists.
 	//
 	// example:
 	//
 	// false
 	HasRefreshAlert *bool `json:"hasRefreshAlert,omitempty" xml:"hasRefreshAlert,omitempty"`
-	// Indicates whether the portrait template is ready.
+	// Specifies whether the portrait template is ready.
 	//
 	// example:
 	//
@@ -206,19 +206,19 @@ func (s *GetEntityPortraitStatusResponseBody) Validate() error {
 }
 
 type GetEntityPortraitStatusResponseBodyDimensions struct {
-	// The dimension ID.
+	// The dimension identifier.
 	//
 	// example:
 	//
 	// infrastructure
 	Dimension *string `json:"dimension,omitempty" xml:"dimension,omitempty"`
-	// Indicates whether the portrait is stale.
+	// Specifies whether the portrait is stale.
 	//
 	// example:
 	//
 	// false
 	IsStale *bool `json:"isStale,omitempty" xml:"isStale,omitempty"`
-	// The last refresh failure time. This value is null if there are no failure records.
+	// The time of the last refresh failure. The value is null if there are no failure records.
 	//
 	// if can be null:
 	// true
@@ -227,7 +227,7 @@ type GetEntityPortraitStatusResponseBodyDimensions struct {
 	//
 	// 2026-12-01T06:00:00Z
 	LastRefreshFailedAt *string `json:"lastRefreshFailedAt,omitempty" xml:"lastRefreshFailedAt,omitempty"`
-	// The last refresh time. This value is null if the portrait has not been refreshed.
+	// The time of the last refresh. The value is null if the portrait has not been refreshed.
 	//
 	// if can be null:
 	// true

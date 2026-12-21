@@ -62,7 +62,7 @@ func (s *CreateDataPipelineResponseBody) Validate() error {
 }
 
 type CreateDataPipelineResponseBodyPipeline struct {
-	// The creation time in ISO 8601 format in UTC, such as 2026-08-10T05:00:00Z.
+	// The creation time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:00:00Z.
 	//
 	// This parameter is required.
 	//
@@ -132,7 +132,7 @@ type CreateDataPipelineResponseBodyPipeline struct {
 	//
 	// Pipeline is running.
 	StatusMessage *string `json:"statusMessage,omitempty" xml:"statusMessage,omitempty"`
-	// The update time in ISO 8601 format in UTC, such as 2026-08-10T05:10:00Z.
+	// The update time in UTC format based on the ISO 8601 standard, such as 2026-08-10T05:10:00Z.
 	//
 	// This parameter is required.
 	//
@@ -314,7 +314,7 @@ func (s *CreateDataPipelineResponseBodyPipeline) Validate() error {
 }
 
 type CreateDataPipelineResponseBodyPipelineOutputs struct {
-	// The name of the output.
+	// The output name.
 	//
 	// example:
 	//
@@ -705,13 +705,13 @@ func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigProjection
 }
 
 type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigRules struct {
-	// The length of the prefix to retain.
+	// The length of the retained prefix.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the suffix to retain.
+	// The length of the retained suffix.
 	//
 	// example:
 	//
@@ -1113,7 +1113,7 @@ func (s *CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigSelector) 
 }
 
 type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
 	//
 	// example:
 	//
@@ -1125,7 +1125,7 @@ type CreateDataPipelineResponseBodyPipelineOutputsProcessorsConfigTarget struct 
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	// The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
 	//
 	// example:
 	//
@@ -1529,13 +1529,13 @@ func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigProjections) Vali
 }
 
 type CreateDataPipelineResponseBodyPipelineProcessorsConfigRules struct {
-	// The length of the prefix to retain.
+	// The length of the retained prefix.
 	//
 	// example:
 	//
 	// 2
 	KeepPrefix *int32 `json:"keepPrefix,omitempty" xml:"keepPrefix,omitempty"`
-	// The length of the suffix to retain.
+	// The length of the retained suffix.
 	//
 	// example:
 	//
@@ -1937,7 +1937,7 @@ func (s *CreateDataPipelineResponseBodyPipelineProcessorsConfigSelector) Validat
 }
 
 type CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget struct {
-	// The license key of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.
+	// The LicenseKey of the target workspace. Specify this parameter along with the userId parameter. If omitted, the system configures the same-account credentials.
 	//
 	// example:
 	//
@@ -1949,7 +1949,7 @@ type CreateDataPipelineResponseBodyPipelineProcessorsConfigTarget struct {
 	//
 	// cn-beijing
 	RegionId *string `json:"regionId,omitempty" xml:"regionId,omitempty"`
-	// The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.
+	// The UID of the target account for cross-account export. Specify this parameter along with the LicenseKey parameter for cross-account export. Omit this parameter for same-account export.
 	//
 	// example:
 	//

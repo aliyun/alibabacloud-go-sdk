@@ -18,7 +18,7 @@ type iCountAlertHistoriesByFieldsResponseBody interface {
 }
 
 type CountAlertHistoriesByFieldsResponseBody struct {
-	// The aggregation data. The key is the name of the field used for grouping.
+	// The key is the name of the field used for grouping.
 	//
 	// example:
 	//
