@@ -1581,7 +1581,7 @@ type PushRequest struct {
 	//
 	// abc
 	IOSNotificationThreadId *string `json:"iOSNotificationThreadId,omitempty" xml:"iOSNotificationThreadId,omitempty"`
-	// The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\\].
+	// The relevance score for summary highlighting. Valid values: floating-point numbers in the range of [0,1\].
 	//
 	// example:
 	//
@@ -1611,7 +1611,7 @@ type PushRequest struct {
 	//
 	// example:
 	//
-	// su\\"b
+	// su\"b
 	IOSSubtitle *string `json:"iOSSubtitle,omitempty" xml:"iOSSubtitle,omitempty"`
 }
 

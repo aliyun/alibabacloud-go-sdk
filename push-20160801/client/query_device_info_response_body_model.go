@@ -75,6 +75,10 @@ type QueryDeviceInfoResponseBodyDeviceInfo struct {
 	// test_alias,test_alias2
 	Alias *string `json:"Alias,omitempty" xml:"Alias,omitempty"`
 	// The device brand.
+	//
+	// example:
+	//
+	// HUAWEI
 	Brand *string `json:"Brand,omitempty" xml:"Brand,omitempty"`
 	// The device ID.
 	//
@@ -101,6 +105,10 @@ type QueryDeviceInfoResponseBodyDeviceInfo struct {
 	// 2018-03-27T02:19:40Z
 	LastOnlineTime *string `json:"LastOnlineTime,omitempty" xml:"LastOnlineTime,omitempty"`
 	// The device model.
+	//
+	// example:
+	//
+	// VOG-AL00
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
 	// Indicates whether the device is online.
 	//
