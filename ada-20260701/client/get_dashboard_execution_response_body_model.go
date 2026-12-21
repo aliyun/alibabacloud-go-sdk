@@ -32,19 +32,19 @@ type iGetDashboardExecutionResponseBody interface {
 }
 
 type GetDashboardExecutionResponseBody struct {
-	// This field is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
+	// This parameter is returned only when the execution is submitted with `AutoPin=true` (strictly read-only computation). Valid values: `PENDING`, `PINNED`, `SUPERSEDED`, and `FAILED`.
 	//
 	// example:
 	//
 	// PINNED
 	AutoPinStatus *string `json:"AutoPinStatus,omitempty" xml:"AutoPinStatus,omitempty"`
-	// The latest time by which the execution is allowed to complete (UNIX timestamp, in milliseconds). If the execution is not completed within the timeout period, the status is `EXPIRED`.
+	// The latest time by which the execution must be completed. The value is a UNIX timestamp in milliseconds. If the execution is not completed within this time limit, the status is `EXPIRED`.
 	//
 	// example:
 	//
 	// 1795140540000
 	DeadlineAt *int64 `json:"DeadlineAt,omitempty" xml:"DeadlineAt,omitempty"`
-	// The error details when the execution fails, is cancelled, or times out. This field is empty or not returned when no error occurs.
+	// The error details when the execution fails, is canceled, or times out. This parameter is empty or not returned if no error occurs.
 	//
 	// example:
 	//
@@ -56,25 +56,25 @@ type GetDashboardExecutionResponseBody struct {
 	//
 	// dqe_exampleOpaqueExecutionToken01
 	ExecutionId *string `json:"ExecutionId,omitempty" xml:"ExecutionId,omitempty"`
-	// The time when the execution reaches a terminal state (UNIX timestamp, in milliseconds). This field is empty or not returned if the execution is not completed.
+	// The time when the execution reaches a terminal state. The value is a UNIX timestamp in milliseconds. This parameter is empty or not returned if the execution is not completed.
 	//
 	// example:
 	//
 	// 1795140270000
 	FinishedAt *int64 `json:"FinishedAt,omitempty" xml:"FinishedAt,omitempty"`
-	// The time when the execution record is created (UNIX timestamp, in milliseconds).
+	// The time when the execution record was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1795140240000
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The logical query ID corresponding to the execution.
+	// The ID of the logical query that corresponds to the execution.
 	//
 	// example:
 	//
 	// q_revenue_daily
 	QueryId *string `json:"QueryId,omitempty" xml:"QueryId,omitempty"`
-	// The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
+	// The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type GetDashboardExecutionResponseBody struct {
 	//
 	// SUCCEEDED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The dashboard version number specified when the execution is submitted.
+	// The dashboard version number specified when the execution was submitted.
 	//
 	// example:
 	//
@@ -214,13 +214,13 @@ type GetDashboardExecutionResponseBodyError struct {
 	//
 	// Dashboard Result execution deadline exceeded; run again to create a new Result
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that the query or configuration must be corrected.
+	// Indicates whether the error is a retryable fault. A value of `true` indicates that the error is retryable. A value of `false` indicates that you must modify the query or configuration.
 	//
 	// example:
 	//
 	// false
 	Retryable *bool `json:"Retryable,omitempty" xml:"Retryable,omitempty"`
-	// The raw error code from the upstream.
+	// The raw error code from the upstream service.
 	//
 	// example:
 	//

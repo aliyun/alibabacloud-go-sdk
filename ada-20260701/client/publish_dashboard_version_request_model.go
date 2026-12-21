@@ -26,7 +26,7 @@ type PublishDashboardVersionRequest struct {
 	//
 	// dash_0123456789abcdef0123456789abcdef
 	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
-	// The version number of the dashboard to publish externally. This value is a string representing a positive integer.
+	// The dashboard version number to publish. The value is a positive integer string.
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type PublishDashboardVersionRequest struct {
 	//
 	// 2
 	DashboardVersion *string `json:"DashboardVersion,omitempty" xml:"DashboardVersion,omitempty"`
-	// Pass the current Revision of the dashboard as-is for optimistic lock validation. Returns 409 Conflict.ResourceVersion if the value does not match.
+	// Pass the current Revision of the dashboard as is for optimistic locking validation. Returns 409 Conflict.ResourceVersion if the value does not match.
 	//
 	// This parameter is required.
 	//

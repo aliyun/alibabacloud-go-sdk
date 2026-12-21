@@ -20,7 +20,7 @@ type iGetDashboardExecutionResultRequest interface {
 }
 
 type GetDashboardExecutionResultRequest struct {
-	// The unique identifier of the associated dashboard.
+	// The unique identifier of the dashboard.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type GetDashboardExecutionResultRequest struct {
 	//
 	// dash_0123456789abcdef0123456789abcdef
 	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
-	// The query execution ID. This can be obtained from the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
+	// The query execution ID. This can be the `PinnedExecutionId` returned by `GetDashboard` when `IncludeContent=true`, or the `ExecutionId` returned by `ExecuteDashboardQueries`.
 	//
 	// This parameter is required.
 	//
@@ -42,7 +42,7 @@ type GetDashboardExecutionResultRequest struct {
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The `NextToken` (opaque pagination token) returned from the previous page. Do not specify this parameter for the first page query.
+	// The `NextToken` (opaque pagination token) returned from the previous page. Do not pass this parameter when querying the first page.
 	//
 	// example:
 	//

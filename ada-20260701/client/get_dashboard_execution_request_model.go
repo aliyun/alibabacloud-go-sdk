@@ -24,7 +24,7 @@ type GetDashboardExecutionRequest struct {
 	//
 	// dash_0123456789abcdef0123456789abcdef
 	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
-	// The query execution ID returned by `ExecuteDashboardQueries`.
+	// The ID of the query execution returned by `ExecuteDashboardQueries`.
 	//
 	// This parameter is required.
 	//

@@ -22,7 +22,7 @@ type iGetDashboardExecutionResultResponseBody interface {
 }
 
 type GetDashboardExecutionResultResponseBody struct {
-	// An ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
+	// The ordered array of column metadata for the result set, including `Name`, `Type`, and `Nullable`. The order matches the cell order in each row of `Rows`.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type GetDashboardExecutionResultResponseBody struct {
 	//
 	// 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// A serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, boolean, or `null`. `DECIMAL` values are uniformly output as strings.
+	// The serialized two-dimensional JSON array string of the result rows for the current page. Each cell is a string, number, Boolean, or `null`. `DECIMAL` values are uniformly output as strings.
 	//
 	// example:
 	//

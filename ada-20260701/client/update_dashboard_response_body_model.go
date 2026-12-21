@@ -32,7 +32,7 @@ type UpdateDashboardResponseBody struct {
 	//
 	// 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The updated concurrency control version.
+	// The updated concurrency control version number.
 	//
 	// example:
 	//
@@ -148,7 +148,7 @@ type UpdateDashboardResponseBodyDashboard struct {
 	//
 	// 1
 	PublishedVersion *string `json:"PublishedVersion,omitempty" xml:"PublishedVersion,omitempty"`
-	// The concurrency control version.
+	// The concurrency control version number.
 	//
 	// example:
 	//

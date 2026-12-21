@@ -32,7 +32,7 @@ type ListDashboardVersionsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token returned from the previous page. This opaque token is used to retrieve earlier versions. Do not specify this parameter when querying the first page.
+	// The `NextToken` (opaque pagination token) returned from the previous page, used to retrieve earlier versions. Do not pass this parameter when querying the first page.
 	//
 	// example:
 	//

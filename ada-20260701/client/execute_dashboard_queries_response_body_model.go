@@ -22,7 +22,7 @@ type ExecuteDashboardQueriesResponseBody struct {
   // 
   // [{"QueryId":"q_revenue_daily","ExecutionId":"dqe_exampleOpaqueExecutionToken01","Status":"QUEUED"}]
   Executions []*ExecuteDashboardQueriesResponseBodyExecutions `json:"Executions,omitempty" xml:"Executions,omitempty" type:"Repeated"`
-  // The unique identity of the request. It is used for Tracing Analysis and troubleshooting.
+  // The unique identity of this request, used for Tracing Analysis and troubleshooting.
   // 
   // example:
   // 
@@ -70,7 +70,7 @@ func (s *ExecuteDashboardQueriesResponseBody) Validate() error {
 }
 
 type ExecuteDashboardQueriesResponseBodyExecutions struct {
-  // The query execution ID generated or reused for this submission. It is used to query the progress, read the results, or cancel the execution.
+  // The query execution ID generated or reused for this submission. This ID is used to query the progress, read the results, or cancel the execution.
   // 
   // example:
   // 
@@ -82,7 +82,7 @@ type ExecuteDashboardQueriesResponseBodyExecutions struct {
   // 
   // q_revenue_daily
   QueryId *string `json:"QueryId,omitempty" xml:"QueryId,omitempty"`
-  // The status of the submission receipt. Valid values: `QUEUED` (queued for execution) and `REUSED` (reuses an existing successful result, no waiting required).
+  // The status of the submission receipt. Valid values: QUEUED (queued for execution) and REUSED (reused an existing successful result, no waiting required).
   // 
   // example:
   // 

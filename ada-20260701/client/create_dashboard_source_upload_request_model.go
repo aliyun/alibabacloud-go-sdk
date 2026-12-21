@@ -16,7 +16,7 @@ type iCreateDashboardSourceUploadRequest interface {
 }
 
 type CreateDashboardSourceUploadRequest struct {
-	// The Object Storage Service (OSS) upload endpoint type. Valid values: PUBLIC (Internet endpoint, default) and VPC (Alibaba Cloud internal VPC endpoint).
+	// The Object Storage Service (OSS) upload endpoint type. Valid values: `PUBLIC` (Internet endpoint, default) and `VPC` (Alibaba Cloud internal VPC endpoint).
 	//
 	// example:
 	//

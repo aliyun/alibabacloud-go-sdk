@@ -24,7 +24,7 @@ type iListDashboardsRequest interface {
 }
 
 type ListDashboardsRequest struct {
-	// Filters dashboards by substring match on the display title (or the URL name if no title is set). The length cannot exceed 128 characters.
+	// Filters dashboards by substring match on the display title. If no title is set, the URL name is used. The keyword can be up to 128 characters in length.
 	//
 	// example:
 	//
@@ -36,25 +36,33 @@ type ListDashboardsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Filters dashboards by exact match on the URL name. The length cannot exceed 128 characters.
+	// Filters dashboards by exact URL name. The name can be up to 128 characters in length.
 	//
 	// example:
 	//
 	// revenue-dashboard
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The NextToken (opaque pagination token) returned from the previous page, used to retrieve the next page of data. Do not pass this parameter when querying the first page.
+	// The NextToken returned from the previous page. This opaque pagination token is used to retrieve the next page of data. Do not specify this parameter for the first query.
 	//
 	// example:
 	//
 	// eyJrIjoiZGFzaGJvYXJkcyJ9.0123456789abcdef012345
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The field to sort by. Valid values: UPDATED_AT (sort by last modified time, default) and CREATED_AT (sort by creation time).
+	// The field by which to sort the results. Valid values:
+	//
+	// - UPDATED_AT: Sort by last modified time. This is the default value.
+	//
+	// - CREATED_AT: Sort by creation time.
 	//
 	// example:
 	//
 	// UPDATED_AT
 	SortBy *string `json:"SortBy,omitempty" xml:"SortBy,omitempty"`
-	// The sort order. Valid values: DESC (descending order, default) and ASC (ascending order).
+	// The sort order. Valid values:
+	//
+	// - DESC: Descending order. This is the default value.
+	//
+	// - ASC: Ascending order.
 	//
 	// example:
 	//

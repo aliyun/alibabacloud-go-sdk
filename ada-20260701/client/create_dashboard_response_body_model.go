@@ -22,7 +22,7 @@ type CreateDashboardResponseBody struct {
 	//
 	// example:
 	//
-	// {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue overview dashboard","Description":"Displays the daily revenue and order trends of core channels.","LatestVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.1","GmtCreate":1795140000000,"GmtModified":1795140000000}
+	// {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays the daily revenue and order trends of core channels.","LatestVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.1","GmtCreate":1795140000000,"GmtModified":1795140000000}
 	Dashboard *CreateDashboardResponseBodyDashboard `json:"Dashboard,omitempty" xml:"Dashboard,omitempty" type:"Struct"`
 	// The unique identity of the request, which is used for Tracing Analysis and troubleshooting.
 	//
@@ -30,7 +30,7 @@ type CreateDashboardResponseBody struct {
 	//
 	// 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The initial version number generated for the newly created dashboard, which is usually `1`.
+	// The initial version number generated for the newly created dashboard, which is typically `1`.
 	//
 	// example:
 	//
@@ -89,7 +89,7 @@ type CreateDashboardResponseBodyDashboard struct {
 	//
 	// dash_0123456789abcdef0123456789abcdef
 	DashboardId *string `json:"DashboardId,omitempty" xml:"DashboardId,omitempty"`
-	// The description of the dashboard, which can be up to 2,000 characters in length. If not set, it is an empty string.
+	// The description of the dashboard. The length cannot exceed 2,000 characters. If not set, it is an empty string.
 	//
 	// example:
 	//
@@ -113,13 +113,13 @@ type CreateDashboardResponseBodyDashboard struct {
 	//
 	// 2
 	LatestVersion *string `json:"LatestVersion,omitempty" xml:"LatestVersion,omitempty"`
-	// The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and is 1 to 128 characters in length.
+	// The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and the length is 1 to 128 characters.
 	//
 	// example:
 	//
 	// revenue-dashboard
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the Alibaba Cloud account administrator), `EDIT` (editable), and `READ` (read-only).
+	// The permission level of the current caller for the dashboard. Valid values: `OWNER` (owner, including the override permission of the primary account administrator), `EDIT` (editable), and `READ` (read-only).
 	//
 	// example:
 	//
@@ -131,17 +131,17 @@ type CreateDashboardResponseBodyDashboard struct {
 	//
 	// 1
 	PublishedVersion *string `json:"PublishedVersion,omitempty" xml:"PublishedVersion,omitempty"`
-	// The concurrency control version number of the dashboard, which is an opaque string. You must pass it as is for `ExpectedRevision` when performing subsequent write operations.
+	// The concurrency control version number of the dashboard as an opaque string. You must pass it as is for `ExpectedRevision` when performing subsequent write operations.
 	//
 	// example:
 	//
 	// dash_0123456789abcdef0123456789abcdef.2
 	Revision *string `json:"Revision,omitempty" xml:"Revision,omitempty"`
-	// The display title of the dashboard, which is 1 to 128 characters in length.
+	// The display title of the dashboard. The length is 1 to 128 characters.
 	//
 	// example:
 	//
-	// Revenue overview dashboard
+	// Revenue Overview Dashboard
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
 }
 

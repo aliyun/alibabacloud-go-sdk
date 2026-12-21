@@ -22,7 +22,7 @@ type PublishDashboardVersionResponseBody struct {
 	//
 	// 0A1B2C3D-4E5F-6789-ABCD-EF0123456789
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The incremented dashboard Revision after a successful publish. Use this value as ExpectedRevision in subsequent write operations.
+	// The incremented Revision of the dashboard after a successful publish. Pass this value as ExpectedRevision in subsequent write operations.
 	//
 	// example:
 	//
