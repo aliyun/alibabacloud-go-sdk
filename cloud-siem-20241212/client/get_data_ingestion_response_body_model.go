@@ -90,7 +90,7 @@ type GetDataIngestionResponseBodyDataIngestion struct {
 	//
 	// - realtime
 	//
-	// - scan.
+	// - scan
 	//
 	// example:
 	//
@@ -108,13 +108,13 @@ type GetDataIngestionResponseBodyDataIngestion struct {
 	//
 	// - uningested
 	//
-	// - abnormal.
+	// - abnormal
 	//
 	// example:
 	//
 	// ingested
 	DataIngestionState *string `json:"DataIngestionState,omitempty" xml:"DataIngestionState,omitempty"`
-	// The status code for the abnormal data ingestion state.
+	// The state code for the abnormal data ingestion.
 	//
 	// example:
 	//
@@ -140,7 +140,7 @@ type GetDataIngestionResponseBodyDataIngestion struct {
 	//
 	// - preset
 	//
-	// - custom.
+	// - custom
 	//
 	// example:
 	//

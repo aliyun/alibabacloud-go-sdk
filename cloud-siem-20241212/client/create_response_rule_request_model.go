@@ -23,6 +23,8 @@ type iCreateResponseRuleRequest interface {
 	GetResponseActionType() *string
 	SetResponseExecutionCondition(v string) *CreateResponseRuleRequest
 	GetResponseExecutionCondition() *string
+	SetResponseExecutionMode(v string) *CreateResponseRuleRequest
+	GetResponseExecutionMode() *string
 	SetResponseRuleName(v string) *CreateResponseRuleRequest
 	GetResponseRuleName() *string
 	SetResponseRulePriority(v string) *CreateResponseRuleRequest
@@ -100,6 +102,12 @@ type CreateResponseRuleRequest struct {
 	//
 	// [{"left":{"value":"threat_level"},"operator":"equals","right":{"value":"suspicious"}}]
 	ResponseExecutionCondition *string `json:"ResponseExecutionCondition,omitempty" xml:"ResponseExecutionCondition,omitempty"`
+	// The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.
+	//
+	// example:
+	//
+	// WATCH
+	ResponseExecutionMode *string `json:"ResponseExecutionMode,omitempty" xml:"ResponseExecutionMode,omitempty"`
 	// The name of the automated response rule.
 	//
 	// example:
@@ -184,6 +192,10 @@ func (s *CreateResponseRuleRequest) GetResponseExecutionCondition() *string {
 	return s.ResponseExecutionCondition
 }
 
+func (s *CreateResponseRuleRequest) GetResponseExecutionMode() *string {
+	return s.ResponseExecutionMode
+}
+
 func (s *CreateResponseRuleRequest) GetResponseRuleName() *string {
 	return s.ResponseRuleName
 }
@@ -240,6 +252,11 @@ func (s *CreateResponseRuleRequest) SetResponseActionType(v string) *CreateRespo
 
 func (s *CreateResponseRuleRequest) SetResponseExecutionCondition(v string) *CreateResponseRuleRequest {
 	s.ResponseExecutionCondition = &v
+	return s
+}
+
+func (s *CreateResponseRuleRequest) SetResponseExecutionMode(v string) *CreateResponseRuleRequest {
+	s.ResponseExecutionMode = &v
 	return s
 }
 

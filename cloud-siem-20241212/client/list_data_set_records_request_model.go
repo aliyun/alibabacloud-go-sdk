@@ -48,9 +48,9 @@ type ListDataSetRecordsRequest struct {
 	//
 	// example:
 	//
-	// tf-t0-3-record
+	// record-demo
 	DataSetRecordId *string `json:"DataSetRecordId,omitempty" xml:"DataSetRecordId,omitempty"`
-	// The fuzzy match filter for fields. The value is a JSON string. Example:
+	// The fuzzy match condition for fields, specified as a JSON string. Example:
 	//
 	// {"field1":"value1","field2":"value2"}
 	//
@@ -68,7 +68,7 @@ type ListDataSetRecordsRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+	// The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
 	//
 	// example:
 	//
@@ -80,11 +80,11 @@ type ListDataSetRecordsRequest struct {
 	//
 	// AAAAAUqcj6VO4E3ECWIrFczs****
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The sort direction. Valid values:
+	// The sort order. Valid values:
 	//
-	// - desc (default)
+	// - desc (default): Descending order.
 	//
-	// - asc
+	// - asc: Ascending order.
 	//
 	// example:
 	//
@@ -92,9 +92,9 @@ type ListDataSetRecordsRequest struct {
 	Order *string `json:"Order,omitempty" xml:"Order,omitempty"`
 	// The field by which to sort the results. Valid values:
 	//
-	// - updatetime (default)
+	// - updatetime (default): Update time.
 	//
-	// - createtime
+	// - createtime: Creation time.
 	//
 	// example:
 	//
@@ -112,11 +112,11 @@ type ListDataSetRecordsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are deployed. Valid values:
 	//
-	// - cn-hangzhou: Assets are located in the Chinese mainland.
+	// - cn-hangzhou: The assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: Assets are located outside China.
+	// - ap-southeast-1: The assets are located outside the Chinese mainland.
 	//
 	// example:
 	//

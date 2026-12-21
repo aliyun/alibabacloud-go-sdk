@@ -18,7 +18,7 @@ type iCancelCopilotTurnResponseBody interface {
 }
 
 type CancelCopilotTurnResponseBody struct {
-	// The API version number, which is "1.0.0".
+	// The API version, which is "1.0.0".
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type CancelCopilotTurnResponseBodyTurn struct {
 	//
 	// 54b6c969-4b75-47be-9f43-71f88aeb****
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The creation time in ISO 8601 format and the UTC time zone.
+	// The creation time in ISO 8601 format in the UTC time zone.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type CancelCopilotTurnResponseBodyTurn struct {
 	//
 	// 420
 	ReasoningTokens *int64 `json:"ReasoningTokens,omitempty" xml:"ReasoningTokens,omitempty"`
-	// Specifies whether retries are allowed.
+	// Indicates whether retries are allowed.
 	RetryAllowed *bool `json:"RetryAllowed,omitempty" xml:"RetryAllowed,omitempty"`
 	// The status.
 	//

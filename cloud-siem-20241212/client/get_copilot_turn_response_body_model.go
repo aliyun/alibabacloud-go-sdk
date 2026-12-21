@@ -30,7 +30,7 @@ type GetCopilotTurnResponseBody struct {
 	//
 	// 6FB890AC-90B2-5EEA-845B-F7C86FB2****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The Security Operations agent conversation turn.
+	// The security operations agent conversation turn.
 	Turn *GetCopilotTurnResponseBodyTurn `json:"Turn,omitempty" xml:"Turn,omitempty" type:"Struct"`
 }
 
@@ -85,13 +85,13 @@ type GetCopilotTurnResponseBodyTurn struct {
 	//
 	// 366932fb-9a83-4a2d-94dd-c925b35f****
 	ClientMessageId *string `json:"ClientMessageId,omitempty" xml:"ClientMessageId,omitempty"`
-	// The Security Operations agent conversation ID.
+	// The security operations agent conversation ID.
 	//
 	// example:
 	//
 	// 54b6c969-4b75-47be-9f43-71f88aeb****
 	ConversationId *string `json:"ConversationId,omitempty" xml:"ConversationId,omitempty"`
-	// The creation time. The time is in ISO 8601 format and includes a time zone offset.
+	// The creation time in ISO 8601 format, including the time zone offset.
 	//
 	// example:
 	//
@@ -127,7 +127,7 @@ type GetCopilotTurnResponseBodyTurn struct {
 	//
 	// 420
 	ReasoningTokens *int64 `json:"ReasoningTokens,omitempty" xml:"ReasoningTokens,omitempty"`
-	// Indicates whether retries are allowed.
+	// Indicates whether a retry is allowed.
 	RetryAllowed *bool `json:"RetryAllowed,omitempty" xml:"RetryAllowed,omitempty"`
 	// The status.
 	//

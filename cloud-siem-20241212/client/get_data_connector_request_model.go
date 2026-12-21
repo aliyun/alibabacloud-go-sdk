@@ -34,7 +34,7 @@ type GetDataConnectorRequest struct {
 	//
 	// SAS-CTDR-2026070210****
 	DataConnectorName *string `json:"DataConnectorName,omitempty" xml:"DataConnectorName,omitempty"`
-	// The language of the returned message. Valid values:
+	// The language of the response message. Valid values:
 	//
 	// - **zh*	- (default): Chinese.
 	//
@@ -44,9 +44,9 @@ type GetDataConnectorRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
+	// The region where the data management center of Threat Analysis is located. You must select the region based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: Select this value if your assets are located in the Chinese mainland or Hong Kong (China).
+	// - cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).
 	//
 	// - ap-southeast-1: Select this value if your assets are located outside China.
 	//

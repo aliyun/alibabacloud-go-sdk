@@ -16,7 +16,7 @@ type iCreateDataConnectorResponseBody interface {
 }
 
 type CreateDataConnectorResponseBody struct {
-	// The ID of the data connector.
+	// The ID of the collector.
 	//
 	// example:
 	//

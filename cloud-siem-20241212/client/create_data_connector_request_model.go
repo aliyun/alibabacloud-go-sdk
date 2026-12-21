@@ -40,7 +40,7 @@ type iCreateDataConnectorRequest interface {
 }
 
 type CreateDataConnectorRequest struct {
-	// The ID of the configuration item for the Kafka or S3 instance connected to the data connector in the multi-cloud configuration.
+	// The ID of the configuration item for the Kafka or S3 instance connected to the collector in the multi-cloud configuration.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type CreateDataConnectorRequest struct {
 	//
 	// SALESFORCE
 	AuthConfigVendor *string `json:"AuthConfigVendor,omitempty" xml:"AuthConfigVendor,omitempty"`
-	// The configuration information of the data connector.
+	// The configuration information of the collector.
 	//
 	// This parameter is required.
 	//
@@ -66,25 +66,25 @@ type CreateDataConnectorRequest struct {
 	//
 	// "{\"endpoint\":\"kafkaconsumer-ap-guangzhou.cls.tencentyun.com:9095\",\"topics\":\"topic1\",\"valueType\":\"json\"}"
 	DataConnectorConfig *string `json:"DataConnectorConfig,omitempty" xml:"DataConnectorConfig,omitempty"`
-	// The enabling status. Valid values:
+	// The enabled status. Valid values:
 	//
-	// - "enabled"
+	// - enabled
 	//
-	// - "disabled"
+	// - disabled
 	//
-	// Default value: "enabled".
+	// Default value: enabled.
 	//
 	// example:
 	//
 	// enabled
 	DataConnectorStatus *string `json:"DataConnectorStatus,omitempty" xml:"DataConnectorStatus,omitempty"`
-	// The type of the data connector. Valid values:
+	// The type of the collector. Valid values:
 	//
-	// ● "oss"
+	// - oss
 	//
-	// ● "s3"
+	// - s3
 	//
-	// ● "kafka"
+	// - kafka
 	//
 	// This parameter is required.
 	//
@@ -134,11 +134,11 @@ type CreateDataConnectorRequest struct {
 	//
 	// cn-rds-sqlaudit
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
-	// The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+	// The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
-	// - cn-hangzhou: The assets are located in the Chinese mainland.
+	// - cn-hangzhou: Assets are located in the Chinese mainland.
 	//
-	// - ap-southeast-1: The assets are located outside the Chinese mainland.
+	// - ap-southeast-1: Assets are located outside the Chinese mainland.
 	//
 	// example:
 	//
@@ -152,11 +152,11 @@ type CreateDataConnectorRequest struct {
 	RoleFor *int64 `json:"RoleFor,omitempty" xml:"RoleFor,omitempty"`
 	// The type of the source data source. Examples:
 	//
-	// - "oss"
+	// - oss
 	//
-	// - "kafka"
+	// - kafka
 	//
-	// - "s3"
+	// - s3
 	//
 	// This parameter is required.
 	//

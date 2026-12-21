@@ -19,10 +19,16 @@ type iListResponseRulesRequest interface {
 	GetPageNumber() *int32
 	SetPageSize(v int32) *ListResponseRulesRequest
 	GetPageSize() *int32
+	SetReadOnly(v bool) *ListResponseRulesRequest
+	GetReadOnly() *bool
 	SetRegionId(v string) *ListResponseRulesRequest
 	GetRegionId() *string
 	SetResponseActionType(v string) *ListResponseRulesRequest
 	GetResponseActionType() *string
+	SetResponseExecutionMode(v string) *ListResponseRulesRequest
+	GetResponseExecutionMode() *string
+	SetResponseRuleId(v int64) *ListResponseRulesRequest
+	GetResponseRuleId() *int64
 	SetResponseRuleName(v string) *ListResponseRulesRequest
 	GetResponseRuleName() *string
 	SetResponseRuleStatus(v int32) *ListResponseRulesRequest
@@ -78,6 +84,12 @@ type ListResponseRulesRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// Specifies whether to query only saved response rules. A value of true indicates a read-only query that does not trigger the initialization of preset rules. A value of false indicates a regular query. Default value: false. If you specify ResponseRuleId, you must set this parameter to true.
+	//
+	// example:
+	//
+	// true
+	ReadOnly *bool `json:"ReadOnly,omitempty" xml:"ReadOnly,omitempty"`
 	// The region where the data management center for threat analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
 	//
 	// - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
@@ -106,6 +118,18 @@ type ListResponseRulesRequest struct {
 	//
 	// doPlaybook
 	ResponseActionType *string `json:"ResponseActionType,omitempty" xml:"ResponseActionType,omitempty"`
+	// Filters response rules by execution mode. EXECUTE indicates formal execution and includes legacy rules that do not have an execution mode configured. WATCH indicates observation only. If this parameter is not specified, response rules are not filtered by execution mode.
+	//
+	// example:
+	//
+	// WATCH
+	ResponseExecutionMode *string `json:"ResponseExecutionMode,omitempty" xml:"ResponseExecutionMode,omitempty"`
+	// The ID of the auto-response rule to query. The value must be a positive integer. If you specify this parameter, you must also set the ReadOnly Settings to true. If you do not specify this parameter, a paged query is performed based on other filter conditions by using paging.
+	//
+	// example:
+	//
+	// 403235
+	ResponseRuleId *int64 `json:"ResponseRuleId,omitempty" xml:"ResponseRuleId,omitempty"`
 	// The name of the automatic response rule.
 	//
 	// example:
@@ -190,12 +214,24 @@ func (s *ListResponseRulesRequest) GetPageSize() *int32 {
 	return s.PageSize
 }
 
+func (s *ListResponseRulesRequest) GetReadOnly() *bool {
+	return s.ReadOnly
+}
+
 func (s *ListResponseRulesRequest) GetRegionId() *string {
 	return s.RegionId
 }
 
 func (s *ListResponseRulesRequest) GetResponseActionType() *string {
 	return s.ResponseActionType
+}
+
+func (s *ListResponseRulesRequest) GetResponseExecutionMode() *string {
+	return s.ResponseExecutionMode
+}
+
+func (s *ListResponseRulesRequest) GetResponseRuleId() *int64 {
+	return s.ResponseRuleId
 }
 
 func (s *ListResponseRulesRequest) GetResponseRuleName() *string {
@@ -247,6 +283,11 @@ func (s *ListResponseRulesRequest) SetPageSize(v int32) *ListResponseRulesReques
 	return s
 }
 
+func (s *ListResponseRulesRequest) SetReadOnly(v bool) *ListResponseRulesRequest {
+	s.ReadOnly = &v
+	return s
+}
+
 func (s *ListResponseRulesRequest) SetRegionId(v string) *ListResponseRulesRequest {
 	s.RegionId = &v
 	return s
@@ -254,6 +295,16 @@ func (s *ListResponseRulesRequest) SetRegionId(v string) *ListResponseRulesReque
 
 func (s *ListResponseRulesRequest) SetResponseActionType(v string) *ListResponseRulesRequest {
 	s.ResponseActionType = &v
+	return s
+}
+
+func (s *ListResponseRulesRequest) SetResponseExecutionMode(v string) *ListResponseRulesRequest {
+	s.ResponseExecutionMode = &v
+	return s
+}
+
+func (s *ListResponseRulesRequest) SetResponseRuleId(v int64) *ListResponseRulesRequest {
+	s.ResponseRuleId = &v
 	return s
 }
 

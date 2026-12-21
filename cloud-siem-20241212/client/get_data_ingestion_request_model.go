@@ -20,7 +20,7 @@ type iGetDataIngestionRequest interface {
 }
 
 type GetDataIngestionRequest struct {
-	// The ID of the data ingestion to query.
+	// The ID of the data ingestion that you want to query.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,11 @@ type GetDataIngestionRequest struct {
 	//
 	// alibaba_cloud_sas_netstat_ingestion_173326****
 	DataIngestionId *string `json:"DataIngestionId,omitempty" xml:"DataIngestionId,omitempty"`
-	// The display language of the response. Valid values: zh: Chinese. en: English.
+	// The display language of the returned content. Valid values:
+	//
+	// - zh: Chinese.
+	//
+	// - en: English.
 	//
 	// example:
 	//
@@ -40,7 +44,7 @@ type GetDataIngestionRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The user ID of the member.
+	// The user ID for the member perspective.
 	//
 	// example:
 	//

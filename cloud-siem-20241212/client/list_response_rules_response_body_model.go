@@ -153,6 +153,12 @@ func (s *ListResponseRulesResponseBody) Validate() error {
 }
 
 type ListResponseRulesResponseBodyResponseRules struct {
+	// The SHA-256 digest of the current version of the response rule, represented as a 64-character hexadecimal string. This value can be used to determine whether the rule configuration or status has changed.
+	//
+	// example:
+	//
+	// f47ac10b58cc4372a5670e02b2c3d479d953f519dda84eddb5724607520171a3
+	ContentHash *string `json:"ContentHash,omitempty" xml:"ContentHash,omitempty"`
 	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
@@ -189,6 +195,12 @@ type ListResponseRulesResponseBodyResponseRules struct {
 	//
 	// [{"left":{"value":"threat_level"},"operator":"equals","right":{"value":"suspicious"}}]
 	ResponseExecutionCondition *string `json:"ResponseExecutionCondition,omitempty" xml:"ResponseExecutionCondition,omitempty"`
+	// The execution mode of the response rule. EXECUTE indicates formal execution, and configured actions are executed when a match occurs. WATCH indicates observation only, where match results are recorded but no actions are executed. Legacy rules without a configured execution mode return EXECUTE.
+	//
+	// example:
+	//
+	// WATCH
+	ResponseExecutionMode *string `json:"ResponseExecutionMode,omitempty" xml:"ResponseExecutionMode,omitempty"`
 	// The ID of the automatic response rule.
 	//
 	// example:
@@ -261,6 +273,10 @@ func (s ListResponseRulesResponseBodyResponseRules) GoString() string {
 	return s.String()
 }
 
+func (s *ListResponseRulesResponseBodyResponseRules) GetContentHash() *string {
+	return s.ContentHash
+}
+
 func (s *ListResponseRulesResponseBodyResponseRules) GetCreateTime() *int64 {
 	return s.CreateTime
 }
@@ -275,6 +291,10 @@ func (s *ListResponseRulesResponseBodyResponseRules) GetResponseActionType() *st
 
 func (s *ListResponseRulesResponseBodyResponseRules) GetResponseExecutionCondition() *string {
 	return s.ResponseExecutionCondition
+}
+
+func (s *ListResponseRulesResponseBodyResponseRules) GetResponseExecutionMode() *string {
+	return s.ResponseExecutionMode
 }
 
 func (s *ListResponseRulesResponseBodyResponseRules) GetResponseRuleId() *string {
@@ -309,6 +329,11 @@ func (s *ListResponseRulesResponseBodyResponseRules) GetUpdateTime() *int64 {
 	return s.UpdateTime
 }
 
+func (s *ListResponseRulesResponseBodyResponseRules) SetContentHash(v string) *ListResponseRulesResponseBodyResponseRules {
+	s.ContentHash = &v
+	return s
+}
+
 func (s *ListResponseRulesResponseBodyResponseRules) SetCreateTime(v int64) *ListResponseRulesResponseBodyResponseRules {
 	s.CreateTime = &v
 	return s
@@ -326,6 +351,11 @@ func (s *ListResponseRulesResponseBodyResponseRules) SetResponseActionType(v str
 
 func (s *ListResponseRulesResponseBodyResponseRules) SetResponseExecutionCondition(v string) *ListResponseRulesResponseBodyResponseRules {
 	s.ResponseExecutionCondition = &v
+	return s
+}
+
+func (s *ListResponseRulesResponseBodyResponseRules) SetResponseExecutionMode(v string) *ListResponseRulesResponseBodyResponseRules {
+	s.ResponseExecutionMode = &v
 	return s
 }
 

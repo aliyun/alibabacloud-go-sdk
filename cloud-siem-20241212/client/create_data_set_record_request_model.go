@@ -20,7 +20,7 @@ type iCreateDataSetRecordRequest interface {
 }
 
 type CreateDataSetRecordRequest struct {
-	// An optional request token. This operation checks for duplicate records based on the primary key of the dataset.
+	// The optional request token. This operation detects duplicate records based on the primary key of the dataset.
 	//
 	// example:
 	//
@@ -34,7 +34,7 @@ type CreateDataSetRecordRequest struct {
 	//
 	// dataset-demo
 	DataSetId *string `json:"DataSetId,omitempty" xml:"DataSetId,omitempty"`
-	// The JSON object string, which must contain the primary key field of the dataset and its value.
+	// The JSON object string that must contain the primary key field of the dataset and its value.
 	//
 	// This parameter is required.
 	//

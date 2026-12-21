@@ -28,7 +28,7 @@ type iListDataSetRecordsResponseBody interface {
 type ListDataSetRecordsResponseBody struct {
 	// The list of dataset records.
 	DataSetRecords []*ListDataSetRecordsResponseBodyDataSetRecords `json:"DataSetRecords,omitempty" xml:"DataSetRecords,omitempty" type:"Repeated"`
-	// The maximum number of results to return per query when you use the NextToken parameter. Valid values: 1 to 100. Default value: 50.
+	// The maximum number of results to return for each query when the NextToken parameter is used. Valid values: 1 to 100. Default value: 50.
 	//
 	// example:
 	//

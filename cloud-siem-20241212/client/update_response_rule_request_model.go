@@ -23,6 +23,8 @@ type iUpdateResponseRuleRequest interface {
 	GetResponseActionType() *string
 	SetResponseExecutionCondition(v string) *UpdateResponseRuleRequest
 	GetResponseExecutionCondition() *string
+	SetResponseExecutionMode(v string) *UpdateResponseRuleRequest
+	GetResponseExecutionMode() *string
 	SetResponseRuleId(v string) *UpdateResponseRuleRequest
 	GetResponseRuleId() *string
 	SetResponseRuleName(v string) *UpdateResponseRuleRequest
@@ -100,6 +102,12 @@ type UpdateResponseRuleRequest struct {
 	//
 	// [{"left":{"value":"threat_level"},"operator":"equals","right":{"value":"suspicious"}}]
 	ResponseExecutionCondition *string `json:"ResponseExecutionCondition,omitempty" xml:"ResponseExecutionCondition,omitempty"`
+	// The execution mode of the response rule. EXECUTE indicates that the rule is executed. WATCH indicates that only matching results are recorded and no actions are executed. If this parameter is not specified, the original execution mode is retained. Disable the rule before you modify the rule content.
+	//
+	// example:
+	//
+	// WATCH
+	ResponseExecutionMode *string `json:"ResponseExecutionMode,omitempty" xml:"ResponseExecutionMode,omitempty"`
 	// The ID of the automated response rule.
 	//
 	// example:
@@ -184,6 +192,10 @@ func (s *UpdateResponseRuleRequest) GetResponseExecutionCondition() *string {
 	return s.ResponseExecutionCondition
 }
 
+func (s *UpdateResponseRuleRequest) GetResponseExecutionMode() *string {
+	return s.ResponseExecutionMode
+}
+
 func (s *UpdateResponseRuleRequest) GetResponseRuleId() *string {
 	return s.ResponseRuleId
 }
@@ -240,6 +252,11 @@ func (s *UpdateResponseRuleRequest) SetResponseActionType(v string) *UpdateRespo
 
 func (s *UpdateResponseRuleRequest) SetResponseExecutionCondition(v string) *UpdateResponseRuleRequest {
 	s.ResponseExecutionCondition = &v
+	return s
+}
+
+func (s *UpdateResponseRuleRequest) SetResponseExecutionMode(v string) *UpdateResponseRuleRequest {
+	s.ResponseExecutionMode = &v
 	return s
 }
 

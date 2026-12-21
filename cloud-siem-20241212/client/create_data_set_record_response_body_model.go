@@ -22,7 +22,7 @@ type CreateDataSetRecordResponseBody struct {
 	//
 	// tf-t0-3-record
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
-	// The unique identifier of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

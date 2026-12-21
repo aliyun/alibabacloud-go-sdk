@@ -10,11 +10,11 @@ import (
 
 // Summary:
 //
-// Cancels a specified conversation turn of the security operations agent and returns the status of the turn after the cancellation request is processed.
+// Cancels a specified conversation turn of the security operations agent and returns the turn status after the cancellation request is processed.
 //
 // Description:
 //
-// Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId, and then call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
+// Cancels a specified conversation turn of the security operations agent. Before calling this operation, call CreateCopilotConversation to create a conversation and obtain the ConversationId. Then, call CreateCopilotChat to initiate a streaming conversation and obtain the TurnId from the response.
 //
 // @param request - CancelCopilotTurnRequest
 //
@@ -403,13 +403,11 @@ func (client *Client) CreateCopilotConversationWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Creates a data connector.
+// Creates a collector.
 //
 // Description:
 //
-// Notifications are subject to frequency and time limits.
-//
-// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
+// Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
 //
 // @param request - CreateDataConnectorRequest
 //
@@ -1546,6 +1544,10 @@ func (client *Client) CreateResponseRuleWithContext(ctx context.Context, request
 
 	if !dara.IsNil(request.ResponseExecutionCondition) {
 		body["ResponseExecutionCondition"] = request.ResponseExecutionCondition
+	}
+
+	if !dara.IsNil(request.ResponseExecutionMode) {
+		body["ResponseExecutionMode"] = request.ResponseExecutionMode
 	}
 
 	if !dara.IsNil(request.ResponseRuleName) {
@@ -2982,11 +2984,11 @@ func (client *Client) GetCopilotConversationWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the conversation turn status of the Security Operations agent.
+// Retrieves the status of a security operations agent conversation turn.
 //
 // Description:
 //
-// Queries a specified Security Operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
+// Queries a specified security operations agent conversation turn. Before calling this operation, call CreateCopilotConversation to create a session and obtain the ConversationId, and then call CreateCopilotChat to initiate a conversation and obtain the TurnId.
 //
 // @param request - GetCopilotTurnRequest
 //
@@ -3050,7 +3052,7 @@ func (client *Client) GetCopilotTurnWithContext(ctx context.Context, request *Ge
 //
 // Description:
 //
-// Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate a conversation. The ClientMessageId is specified by the client when initiating the conversation.
+// Queries the security operations agent conversation turn based on the client message ID. Before calling this operation, call CreateCopilotConversation to create a conversation and then call CreateCopilotChat to initiate the conversation. The ClientMessageId is specified by the client when initiating the conversation.
 //
 // @param request - GetCopilotTurnByClientMessageIdRequest
 //
@@ -3170,7 +3172,7 @@ func (client *Client) GetDataBatchIngestionWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.
+// Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.
 //
 // @param request - GetDataConnectorRequest
 //
@@ -3230,11 +3232,11 @@ func (client *Client) GetDataConnectorWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries data ingestion details.
+// Queries the details of a data ingestion.
 //
 // Description:
 //
-// Queries data ingestion details based on the data ingestion ID.
+// Queries the details of a data ingestion based on the data ingestion ID.
 //
 // @param request - GetDataIngestionRequest
 //
@@ -3290,11 +3292,11 @@ func (client *Client) GetDataIngestionWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the details of user logs in Log Management.
+// Retrieves the details of user logs in log management.
 //
 // Description:
 //
-// Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API operation unchanged. Capacity is measured in GB, and TTL is measured in days. Account UIDs in DeliverySettings are strings. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, while other storage information is still returned.
+// Queries the log storage region, project, capacity, Logstore, and multi-account delivery settings of the current account. Before updating the multi-account configuration, read Data.DeliverySettings.ConfigurationVersion and TargetProject, and pass them to the write API as is. The capacity is measured in GB, and the TTL is measured in days. The account UID in DeliverySettings is a string. If reading optional delivery settings fails, the cause is returned in DeliverySettingsError, and other storage information is still returned.
 //
 // @param request - GetDataStorageRequest
 //
@@ -6339,12 +6341,24 @@ func (client *Client) ListResponseRulesWithContext(ctx context.Context, request 
 		body["PageSize"] = request.PageSize
 	}
 
+	if !dara.IsNil(request.ReadOnly) {
+		body["ReadOnly"] = request.ReadOnly
+	}
+
 	if !dara.IsNil(request.RegionId) {
 		body["RegionId"] = request.RegionId
 	}
 
 	if !dara.IsNil(request.ResponseActionType) {
 		body["ResponseActionType"] = request.ResponseActionType
+	}
+
+	if !dara.IsNil(request.ResponseExecutionMode) {
+		body["ResponseExecutionMode"] = request.ResponseExecutionMode
+	}
+
+	if !dara.IsNil(request.ResponseRuleId) {
+		body["ResponseRuleId"] = request.ResponseRuleId
 	}
 
 	if !dara.IsNil(request.ResponseRuleName) {
@@ -8574,6 +8588,10 @@ func (client *Client) UpdateResponseRuleWithContext(ctx context.Context, request
 
 	if !dara.IsNil(request.ResponseExecutionCondition) {
 		body["ResponseExecutionCondition"] = request.ResponseExecutionCondition
+	}
+
+	if !dara.IsNil(request.ResponseExecutionMode) {
+		body["ResponseExecutionMode"] = request.ResponseExecutionMode
 	}
 
 	if !dara.IsNil(request.ResponseRuleId) {
