@@ -20,21 +20,21 @@ type iOpenServiceResponseBody interface {
 }
 
 type OpenServiceResponseBody struct {
-	// 网关拒绝或处理失败时返回。成功响应没有此对象；平台在抵达业务网关前产生的错误遵循 OpenAPI 公共错误结构。
+	// The details of a non-2xx error response. This field is mutually exclusive with the status, orderId, and spInstanceId fields in a normal response.
 	Error *OpenServiceResponseBodyError `json:"error,omitempty" xml:"error,omitempty" type:"Struct"`
-	// OPENING 或 ACTIVE 时返回的订单号；其他状态省略，无默认值。
+	// The order ID returned when the status is OPENING or ACTIVE. This field is omitted for other statuses and has no default value.
 	//
 	// example:
 	//
 	// 2000000000000001
 	OrderId *string `json:"orderId,omitempty" xml:"orderId,omitempty"`
-	// ACTIVE 时返回的 SP 实例 ID；其他状态省略，无默认值。
+	// The ID of the service instance.
 	//
 	// example:
 	//
 	// sp-example-001
 	SpInstanceId *string `json:"spInstanceId,omitempty" xml:"spInstanceId,omitempty"`
-	// 调用成功时返回。OPENING 表示已受理，ALREADY_OPENED 表示已开通。请参见正文的状态说明。
+	// The service activation status.
 	//
 	// This parameter is required.
 	//
@@ -98,7 +98,7 @@ func (s *OpenServiceResponseBody) Validate() error {
 }
 
 type OpenServiceResponseBodyError struct {
-	// 错误码列表见接口说明。请求校验、鉴权、授权、配额及开通处理错误都使用此位置。
+	// The error code that can be recognized by programs.
 	//
 	// This parameter is required.
 	//
@@ -106,7 +106,7 @@ type OpenServiceResponseBodyError struct {
 	//
 	// INVALID_REQUEST
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 对应错误的可读说明，不应依赖固定文案判断。开通处理错误可能返回 service activation failed。
+	// The error message.
 	//
 	// This parameter is required.
 	//
@@ -114,7 +114,7 @@ type OpenServiceResponseBodyError struct {
 	//
 	// invalid request
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 服务生成的请求关联号，用于排查本次调用。
+	// The request ID of the current call.
 	//
 	// This parameter is required.
 	//

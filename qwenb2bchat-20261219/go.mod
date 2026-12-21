@@ -1,4 +1,4 @@
-module github.com/alibabacloud-go/qwenb2bchat-20261219
+module github.com/alibabacloud-go/qwenb2bchat-20261219/v2
 
 go 1.14
 

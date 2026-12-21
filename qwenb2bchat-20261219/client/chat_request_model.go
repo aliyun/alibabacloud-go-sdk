@@ -9,137 +9,25 @@ type iChatRequest interface {
 	dara.Model
 	String() string
 	GoString() string
-	SetAppId(v string) *ChatRequest
-	GetAppId() *string
-	SetAppScene(v string) *ChatRequest
-	GetAppScene() *string
-	SetHistoryOwner(v string) *ChatRequest
-	GetHistoryOwner() *string
-	SetRequestId(v string) *ChatRequest
-	GetRequestId() *string
-	SetSessionId(v string) *ChatRequest
-	GetSessionId() *string
-	SetUserInfo(v *ChatRequestUserInfo) *ChatRequest
-	GetUserInfo() *ChatRequestUserInfo
-	SetMessages(v []*ChatRequestMessages) *ChatRequest
-	GetMessages() []*ChatRequestMessages
-	SetDebug(v interface{}) *ChatRequest
-	GetDebug() interface{}
-	SetDeepthink(v string) *ChatRequest
-	GetDeepthink() *string
-	SetDirectAgent(v string) *ChatRequest
-	GetDirectAgent() *string
-	SetEnableTextImageMixed(v bool) *ChatRequest
-	GetEnableTextImageMixed() *bool
-	SetMaxTokens(v int32) *ChatRequest
-	GetMaxTokens() *int32
-	SetOutputAudio(v bool) *ChatRequest
-	GetOutputAudio() *bool
-	SetResponseStreaming(v bool) *ChatRequest
-	GetResponseStreaming() *bool
-	SetTemperature(v float32) *ChatRequest
-	GetTemperature() *float32
-	SetTopP(v float32) *ChatRequest
-	GetTopP() *float32
+	SetCommunication(v *ChatRequestCommunication) *ChatRequest
+	GetCommunication() *ChatRequestCommunication
+	SetData(v *ChatRequestData) *ChatRequest
+	GetData() *ChatRequestData
+	SetParams(v *ChatRequestParams) *ChatRequest
+	GetParams() *ChatRequestParams
 }
 
 type ChatRequest struct {
-	// 条件必填。凭据已绑定固定应用时可省略，填写时须与绑定值一致。未绑定时必填。若凭据限制了可用应用，请填写已获授权的应用标识，否则可自行命名。使用非空字符串，最长 256 个 UTF-16 代码单元，首尾不能有空白字符，不能含控制字符。
-	//
-	// example:
-	//
-	// my-app
-	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
-	// 可选字符串，省略不补值，原样传递；允许空串，不接受 null 或非字符串。例 customer-service。不作为可信鉴权身份。
-	//
-	// example:
-	//
-	// customer-service
-	AppScene *string `json:"appScene,omitempty" xml:"appScene,omitempty"`
-	// 必填。GATEWAY 表示服务管理历史，CLIENT 表示您自行提供历史。同一会话保持一致。
+	// Required. Specify requestId, sessionId, and historyOwner. If a fixed application is not bound, you must also specify appId.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// GATEWAY
-	HistoryOwner *string `json:"historyOwner,omitempty" xml:"historyOwner,omitempty"`
-	// 必填。与请求头 X-Request-Id 使用同一个值。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。不能以 gw-ingress- 开头。
+	Communication *ChatRequestCommunication `json:"communication,omitempty" xml:"communication,omitempty" type:"Struct"`
+	// Required object. Only messages are accepted. No default value is provided.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// chat-example-001
-	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// 必填。首次调用自行生成，同一会话续聊时复用。限 1–128 位英文字母、数字、点、下划线和连字符，不含冒号。
-	//
-	// This parameter is required.
-	//
-	// example:
-	//
-	// chat-session-001
-	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
-	// 可选对象，省略用户身份保持匿名，不因配置用户映射而必填。显式用户值按凭据绑定/委托规则校验；其他字段是可选上下文。
-	UserInfo *ChatRequestUserInfo `json:"userInfo,omitempty" xml:"userInfo,omitempty" type:"Struct"`
-	// 必填非空数组。GATEWAY 每轮只传本轮 user 消息。CLIENT 可先传成对的 user 和 assistant 历史消息，再附本轮 user 消息。
-	//
-	// This parameter is required.
-	Messages []*ChatRequestMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
-	// 可选。使用精确字符串 debug_level=DEBUG1 请求联调诊断。公开诊断结果产生时可在 data.debug 中读取，字段允许缺省。
-	//
-	// example:
-	//
-	// debug_level=DEBUG1
-	Debug interface{} `json:"debug,omitempty" xml:"debug,omitempty"`
-	// 可选。使用字符串 "true" 或 "false"。普通对话推荐使用布尔参数 enableThinking，同时传入时以 enableThinking 为准。
-	//
-	// example:
-	//
-	// true
-	Deepthink *string `json:"deepthink,omitempty" xml:"deepthink,omitempty"`
-	// 普通对话省略此字段。如已获授权，可填 study_qa 指定学习 Agent。未获授权时返回 HTTP 403 和 PERMISSION_ERROR。直接调用医疗服务请使用千问健康的 MedicalAgentChat。
-	//
-	// example:
-	//
-	// study_qa
-	DirectAgent *string `json:"directAgent,omitempty" xml:"directAgent,omitempty"`
-	// 可选布尔值，所选 Agent 已开放时控制图文混排输出。网关保留并下传；缺省行为与支持的卡片类型按 Agent 契约，不假定统一默认。公开消息和卡片仍按 mimeType/metaData 解析。
-	//
-	// example:
-	//
-	// true
-	EnableTextImageMixed *bool `json:"enableTextImageMixed,omitempty" xml:"enableTextImageMixed,omitempty"`
-	// 可选，支持情况、范围、缺省和组合约束由所选 Agent 决定；网关不虚构统一默认。
-	//
-	// example:
-	//
-	// 1024
-	MaxTokens *int32 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
-	// 可选。开通语音输出后，传布尔值 true 朗读回答。传 false 或省略时不请求音频。
-	//
-	// example:
-	//
-	// false
-	OutputAudio *bool `json:"outputAudio,omitempty" xml:"outputAudio,omitempty"`
-	// 建议显式填写 JSON 布尔值。false 返回完整 JSON，true 返回 SSE。省略时，若服务收到的 Accept 包含 text/event-stream 或 X-DashScope-SSE 为 enable，则返回 SSE，否则返回完整 JSON。
-	//
-	// example:
-	//
-	// false
-	ResponseStreaming *bool `json:"responseStreaming,omitempty" xml:"responseStreaming,omitempty"`
-	// 可选，支持情况、范围、缺省和组合约束由所选 Agent 决定；网关不虚构统一默认。
-	//
-	// example:
-	//
-	// 0.7
-	Temperature *float32 `json:"temperature,omitempty" xml:"temperature,omitempty"`
-	// 可选，支持情况、范围、缺省和组合约束由所选 Agent 决定；网关不虚构统一默认。
-	//
-	// example:
-	//
-	// 0.8
-	TopP *float32 `json:"topP,omitempty" xml:"topP,omitempty"`
+	Data *ChatRequestData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
+	// Optional. Explicitly specify the Boolean value for responseStreaming. enableThinking controls deep thinking. For standard conversations in the Professional Edition, you can omit medQa and studyQa. The system selects medical Q&A or study tutoring based on the question. Set the corresponding switch to false to disable the capability. Specifying a study agent requires additional authorization.
+	Params *ChatRequestParams `json:"params,omitempty" xml:"params,omitempty" type:"Struct"`
 }
 
 func (s ChatRequest) String() string {
@@ -150,156 +38,264 @@ func (s ChatRequest) GoString() string {
 	return s.String()
 }
 
-func (s *ChatRequest) GetAppId() *string {
-	return s.AppId
+func (s *ChatRequest) GetCommunication() *ChatRequestCommunication {
+	return s.Communication
 }
 
-func (s *ChatRequest) GetAppScene() *string {
-	return s.AppScene
+func (s *ChatRequest) GetData() *ChatRequestData {
+	return s.Data
 }
 
-func (s *ChatRequest) GetHistoryOwner() *string {
-	return s.HistoryOwner
+func (s *ChatRequest) GetParams() *ChatRequestParams {
+	return s.Params
 }
 
-func (s *ChatRequest) GetRequestId() *string {
-	return s.RequestId
-}
-
-func (s *ChatRequest) GetSessionId() *string {
-	return s.SessionId
-}
-
-func (s *ChatRequest) GetUserInfo() *ChatRequestUserInfo {
-	return s.UserInfo
-}
-
-func (s *ChatRequest) GetMessages() []*ChatRequestMessages {
-	return s.Messages
-}
-
-func (s *ChatRequest) GetDebug() interface{} {
-	return s.Debug
-}
-
-func (s *ChatRequest) GetDeepthink() *string {
-	return s.Deepthink
-}
-
-func (s *ChatRequest) GetDirectAgent() *string {
-	return s.DirectAgent
-}
-
-func (s *ChatRequest) GetEnableTextImageMixed() *bool {
-	return s.EnableTextImageMixed
-}
-
-func (s *ChatRequest) GetMaxTokens() *int32 {
-	return s.MaxTokens
-}
-
-func (s *ChatRequest) GetOutputAudio() *bool {
-	return s.OutputAudio
-}
-
-func (s *ChatRequest) GetResponseStreaming() *bool {
-	return s.ResponseStreaming
-}
-
-func (s *ChatRequest) GetTemperature() *float32 {
-	return s.Temperature
-}
-
-func (s *ChatRequest) GetTopP() *float32 {
-	return s.TopP
-}
-
-func (s *ChatRequest) SetAppId(v string) *ChatRequest {
-	s.AppId = &v
+func (s *ChatRequest) SetCommunication(v *ChatRequestCommunication) *ChatRequest {
+	s.Communication = v
 	return s
 }
 
-func (s *ChatRequest) SetAppScene(v string) *ChatRequest {
-	s.AppScene = &v
+func (s *ChatRequest) SetData(v *ChatRequestData) *ChatRequest {
+	s.Data = v
 	return s
 }
 
-func (s *ChatRequest) SetHistoryOwner(v string) *ChatRequest {
-	s.HistoryOwner = &v
-	return s
-}
-
-func (s *ChatRequest) SetRequestId(v string) *ChatRequest {
-	s.RequestId = &v
-	return s
-}
-
-func (s *ChatRequest) SetSessionId(v string) *ChatRequest {
-	s.SessionId = &v
-	return s
-}
-
-func (s *ChatRequest) SetUserInfo(v *ChatRequestUserInfo) *ChatRequest {
-	s.UserInfo = v
-	return s
-}
-
-func (s *ChatRequest) SetMessages(v []*ChatRequestMessages) *ChatRequest {
-	s.Messages = v
-	return s
-}
-
-func (s *ChatRequest) SetDebug(v interface{}) *ChatRequest {
-	s.Debug = v
-	return s
-}
-
-func (s *ChatRequest) SetDeepthink(v string) *ChatRequest {
-	s.Deepthink = &v
-	return s
-}
-
-func (s *ChatRequest) SetDirectAgent(v string) *ChatRequest {
-	s.DirectAgent = &v
-	return s
-}
-
-func (s *ChatRequest) SetEnableTextImageMixed(v bool) *ChatRequest {
-	s.EnableTextImageMixed = &v
-	return s
-}
-
-func (s *ChatRequest) SetMaxTokens(v int32) *ChatRequest {
-	s.MaxTokens = &v
-	return s
-}
-
-func (s *ChatRequest) SetOutputAudio(v bool) *ChatRequest {
-	s.OutputAudio = &v
-	return s
-}
-
-func (s *ChatRequest) SetResponseStreaming(v bool) *ChatRequest {
-	s.ResponseStreaming = &v
-	return s
-}
-
-func (s *ChatRequest) SetTemperature(v float32) *ChatRequest {
-	s.Temperature = &v
-	return s
-}
-
-func (s *ChatRequest) SetTopP(v float32) *ChatRequest {
-	s.TopP = &v
+func (s *ChatRequest) SetParams(v *ChatRequestParams) *ChatRequest {
+	s.Params = v
 	return s
 }
 
 func (s *ChatRequest) Validate() error {
+	if s.Communication != nil {
+		if err := s.Communication.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Data != nil {
+		if err := s.Data.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.Params != nil {
+		if err := s.Params.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+type ChatRequestCommunication struct {
+	// Conditionally required. You can omit this parameter if the credential is bound to a fixed application. If you specify this parameter, the value must match the bound value. This parameter is required if no application is bound. If the credential restricts available applications, specify an authorized application ID. Otherwise, you can customize the name. The value must be a non-empty string of up to 256 UTF-16 code units. It cannot contain leading or trailing whitespace characters or control characters.
+	//
+	// example:
+	//
+	// my-app
+	AppId *string `json:"appId,omitempty" xml:"appId,omitempty"`
+	// Optional string. If omitted, no default value is added and the parameter is passed as is. Empty strings are allowed, but null or non-string values are not accepted. Example: customer-service. This parameter is not used as a trusted authentication identity.
+	//
+	// example:
+	//
+	// customer-service
+	AppScene *string `json:"appScene,omitempty" xml:"appScene,omitempty"`
+	// Required. GATEWAY indicates that the service manages the history. CLIENT indicates that you provide the history. Ensure session persistence by keeping this value consistent within the same session.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// GATEWAY
+	HistoryOwner *string `json:"historyOwner,omitempty" xml:"historyOwner,omitempty"`
+	// Required. Use the same value as the X-Request-Id request header. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed. The value cannot start with gw-ingress-.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// chat-example-001
+	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
+	// Required. Generate the value for the first call and reuse it for subsequent calls in the same session. The value must be 1 to 128 characters in length and can contain only letters, digits, periods, underscores, and hyphens. Colons are not allowed.
+	//
+	// This parameter is required.
+	//
+	// example:
+	//
+	// chat-session-001
+	SessionId *string `json:"sessionId,omitempty" xml:"sessionId,omitempty"`
+	// Optional object. If omitted, the user identity remains anonymous. This parameter is not automatically required even if user mapping is configured. Explicit user values are validated based on the credential binding and delegation rules. Other fields are optional context.
+	UserInfo *ChatRequestCommunicationUserInfo `json:"userInfo,omitempty" xml:"userInfo,omitempty" type:"Struct"`
+}
+
+func (s ChatRequestCommunication) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ChatRequestCommunication) GoString() string {
+	return s.String()
+}
+
+func (s *ChatRequestCommunication) GetAppId() *string {
+	return s.AppId
+}
+
+func (s *ChatRequestCommunication) GetAppScene() *string {
+	return s.AppScene
+}
+
+func (s *ChatRequestCommunication) GetHistoryOwner() *string {
+	return s.HistoryOwner
+}
+
+func (s *ChatRequestCommunication) GetRequestId() *string {
+	return s.RequestId
+}
+
+func (s *ChatRequestCommunication) GetSessionId() *string {
+	return s.SessionId
+}
+
+func (s *ChatRequestCommunication) GetUserInfo() *ChatRequestCommunicationUserInfo {
+	return s.UserInfo
+}
+
+func (s *ChatRequestCommunication) SetAppId(v string) *ChatRequestCommunication {
+	s.AppId = &v
+	return s
+}
+
+func (s *ChatRequestCommunication) SetAppScene(v string) *ChatRequestCommunication {
+	s.AppScene = &v
+	return s
+}
+
+func (s *ChatRequestCommunication) SetHistoryOwner(v string) *ChatRequestCommunication {
+	s.HistoryOwner = &v
+	return s
+}
+
+func (s *ChatRequestCommunication) SetRequestId(v string) *ChatRequestCommunication {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ChatRequestCommunication) SetSessionId(v string) *ChatRequestCommunication {
+	s.SessionId = &v
+	return s
+}
+
+func (s *ChatRequestCommunication) SetUserInfo(v *ChatRequestCommunicationUserInfo) *ChatRequestCommunication {
+	s.UserInfo = v
+	return s
+}
+
+func (s *ChatRequestCommunication) Validate() error {
 	if s.UserInfo != nil {
 		if err := s.UserInfo.Validate(); err != nil {
 			return err
 		}
 	}
+	return nil
+}
+
+type ChatRequestCommunicationUserInfo struct {
+	// Optional string. The value can contain up to 256 UTF-16 code units. Null is not accepted. Passing an empty string for plain text requests can pass gateway validation. If the current or historical messages contain media, the value must be a non-blank string without control characters when provided. Omit this parameter if it is not used. Example: device-001.
+	//
+	// example:
+	//
+	// device-001
+	DeviceId *string `json:"deviceId,omitempty" xml:"deviceId,omitempty"`
+	// You can always omit this parameter. If omitted, the user remains anonymous and user memory is disabled. This parameter is not automatically required even if user mapping is configured. If explicitly provided, the value is validated based on the user binding and delegation rules of the business credential. This is not an Alibaba Cloud UID. The value must be a non-empty string of up to 256 characters and cannot contain leading or trailing whitespace characters or control characters. Example: user-001.
+	//
+	// example:
+	//
+	// user-001
+	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
+	// Optional string. If omitted, no default value is added. This is the business user IP address declared by the customer and is not used to replace the trusted source IP address identified by the gateway. Empty strings are allowed, but null is not accepted. Example: 192.0.2.10.
+	//
+	// example:
+	//
+	// 192.0.2.10
+	UserIp *string `json:"userIp,omitempty" xml:"userIp,omitempty"`
+	// Optional string. If omitted, no default value is added. Empty strings are allowed, but null is not accepted. Example: Sample user.
+	//
+	// example:
+	//
+	// Sample user
+	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
+}
+
+func (s ChatRequestCommunicationUserInfo) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ChatRequestCommunicationUserInfo) GoString() string {
+	return s.String()
+}
+
+func (s *ChatRequestCommunicationUserInfo) GetDeviceId() *string {
+	return s.DeviceId
+}
+
+func (s *ChatRequestCommunicationUserInfo) GetUserId() *string {
+	return s.UserId
+}
+
+func (s *ChatRequestCommunicationUserInfo) GetUserIp() *string {
+	return s.UserIp
+}
+
+func (s *ChatRequestCommunicationUserInfo) GetUserName() *string {
+	return s.UserName
+}
+
+func (s *ChatRequestCommunicationUserInfo) SetDeviceId(v string) *ChatRequestCommunicationUserInfo {
+	s.DeviceId = &v
+	return s
+}
+
+func (s *ChatRequestCommunicationUserInfo) SetUserId(v string) *ChatRequestCommunicationUserInfo {
+	s.UserId = &v
+	return s
+}
+
+func (s *ChatRequestCommunicationUserInfo) SetUserIp(v string) *ChatRequestCommunicationUserInfo {
+	s.UserIp = &v
+	return s
+}
+
+func (s *ChatRequestCommunicationUserInfo) SetUserName(v string) *ChatRequestCommunicationUserInfo {
+	s.UserName = &v
+	return s
+}
+
+func (s *ChatRequestCommunicationUserInfo) Validate() error {
+	return dara.Validate(s)
+}
+
+type ChatRequestData struct {
+	// Required non-empty array. For GATEWAY, pass only the user message for the current turn. For CLIENT, you can pass paired user and assistant historical messages first, followed by the user message for the current turn.
+	//
+	// This parameter is required.
+	Messages []*ChatRequestDataMessages `json:"messages,omitempty" xml:"messages,omitempty" type:"Repeated"`
+}
+
+func (s ChatRequestData) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ChatRequestData) GoString() string {
+	return s.String()
+}
+
+func (s *ChatRequestData) GetMessages() []*ChatRequestDataMessages {
+	return s.Messages
+}
+
+func (s *ChatRequestData) SetMessages(v []*ChatRequestDataMessages) *ChatRequestData {
+	s.Messages = v
+	return s
+}
+
+func (s *ChatRequestData) Validate() error {
 	if s.Messages != nil {
 		for _, item := range s.Messages {
 			if item != nil {
@@ -312,91 +308,16 @@ func (s *ChatRequest) Validate() error {
 	return nil
 }
 
-type ChatRequestUserInfo struct {
-	// 可选字符串，最多 256 个 UTF-16 代码单元，不接受 null。纯文本请求传空字符串可通过网关校验。如果本轮或历史消息包含媒体，提供时须为非空白且不含控制字符的字符串。不使用时省略。例 device-001。
-	//
-	// example:
-	//
-	// device-001
-	DeviceId *string `json:"deviceId,omitempty" xml:"deviceId,omitempty"`
-	// 始终可省略，省略保持匿名且不启用用户记忆；不因配置了用户映射自动变成必填。显式提供按业务凭据的用户绑定/委托规则校验。不是阿里云 UID；非空、最长256字符、无首尾空白或控制字符。例 user-001。
-	//
-	// example:
-	//
-	// user-001
-	UserId *string `json:"userId,omitempty" xml:"userId,omitempty"`
-	// 可选字符串，省略不补值；客户声明的业务用户 IP，不用于替代网关识别的可信来源 IP。允许空串，不接受 null。例 192.0.2.10。
-	//
-	// example:
-	//
-	// 192.0.2.10
-	UserIp *string `json:"userIp,omitempty" xml:"userIp,omitempty"`
-	// 可选字符串，省略不补值；允许空串，不接受 null。例 示例用户。
-	//
-	// example:
-	//
-	// 示例用户
-	UserName *string `json:"userName,omitempty" xml:"userName,omitempty"`
-}
-
-func (s ChatRequestUserInfo) String() string {
-	return dara.Prettify(s)
-}
-
-func (s ChatRequestUserInfo) GoString() string {
-	return s.String()
-}
-
-func (s *ChatRequestUserInfo) GetDeviceId() *string {
-	return s.DeviceId
-}
-
-func (s *ChatRequestUserInfo) GetUserId() *string {
-	return s.UserId
-}
-
-func (s *ChatRequestUserInfo) GetUserIp() *string {
-	return s.UserIp
-}
-
-func (s *ChatRequestUserInfo) GetUserName() *string {
-	return s.UserName
-}
-
-func (s *ChatRequestUserInfo) SetDeviceId(v string) *ChatRequestUserInfo {
-	s.DeviceId = &v
-	return s
-}
-
-func (s *ChatRequestUserInfo) SetUserId(v string) *ChatRequestUserInfo {
-	s.UserId = &v
-	return s
-}
-
-func (s *ChatRequestUserInfo) SetUserIp(v string) *ChatRequestUserInfo {
-	s.UserIp = &v
-	return s
-}
-
-func (s *ChatRequestUserInfo) SetUserName(v string) *ChatRequestUserInfo {
-	s.UserName = &v
-	return s
-}
-
-func (s *ChatRequestUserInfo) Validate() error {
-	return dara.Validate(s)
-}
-
-type ChatRequestMessages struct {
-	// 必填。文本可直接传字符串，也可使用 type=text 的内容块并填写 text。已开通图片输入时，使用 type=image_url 的内容块并填写 imageUrl。图片引用可用非空字符串或仅含 url 的对象，取值为服务可访问的 HTTPS 图片地址或完整 Base64 Data URL。兼容 type=image 和同名 image 字段。每块只填写 type 和对应的内容字段，assistant 历史仅接受文本。已确认所用 Agent 开通文件输入时，按该 Agent 的接入约定提供文件 URL。图片示例见附录 A。
+type ChatRequestDataMessages struct {
+	// Required. For text, you can pass a string directly or use a content block with type=text and fill in the text field. If image input is activated, use a content block with type=image_url and fill in the imageUrl field. Image references can be non-empty strings or objects containing only the url field. The value must be an HTTPS image URL accessible by the service or a complete Base64 data URL. The type=image and the image field with the same name are compatible. For each block, specify only the type and the corresponding content field. The assistant history accepts only text. If file input is activated for the agent in use, provide the file URL according to the integration conventions of the agent. For image examples, see Appendix A.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 你好，请介绍一下今天的科技新闻。
+	// Hello, please tell me about today\"s tech news
 	Content interface{} `json:"content,omitempty" xml:"content,omitempty"`
-	// 必填，仅 user 或 assistant，区分大小写。两种托管模式都以本轮 user 结尾；不接受 system、tool、未知角色或连续两条 user。assistant 只能是文本历史。
+	// Required. The value can only be user or assistant and is case-sensitive. Both hosting modes must end with the user message for the current turn. Values such as system, tool, unknown roles, or two consecutive user messages are not accepted. The assistant role can only contain text history.
 	//
 	// This parameter is required.
 	//
@@ -406,32 +327,182 @@ type ChatRequestMessages struct {
 	Role *string `json:"role,omitempty" xml:"role,omitempty"`
 }
 
-func (s ChatRequestMessages) String() string {
+func (s ChatRequestDataMessages) String() string {
 	return dara.Prettify(s)
 }
 
-func (s ChatRequestMessages) GoString() string {
+func (s ChatRequestDataMessages) GoString() string {
 	return s.String()
 }
 
-func (s *ChatRequestMessages) GetContent() interface{} {
+func (s *ChatRequestDataMessages) GetContent() interface{} {
 	return s.Content
 }
 
-func (s *ChatRequestMessages) GetRole() *string {
+func (s *ChatRequestDataMessages) GetRole() *string {
 	return s.Role
 }
 
-func (s *ChatRequestMessages) SetContent(v interface{}) *ChatRequestMessages {
+func (s *ChatRequestDataMessages) SetContent(v interface{}) *ChatRequestDataMessages {
 	s.Content = v
 	return s
 }
 
-func (s *ChatRequestMessages) SetRole(v string) *ChatRequestMessages {
+func (s *ChatRequestDataMessages) SetRole(v string) *ChatRequestDataMessages {
 	s.Role = &v
 	return s
 }
 
-func (s *ChatRequestMessages) Validate() error {
+func (s *ChatRequestDataMessages) Validate() error {
+	return dara.Validate(s)
+}
+
+type ChatRequestParams struct {
+	// Optional. Use the exact string debug_level=DEBUG1 to request debugging and diagnostics. When public diagnostics results are generated, you can read them in data.debug. Fields can be omitted.
+	//
+	// example:
+	//
+	// debug_level=DEBUG1
+	Debug interface{} `json:"debug,omitempty" xml:"debug,omitempty"`
+	// Optional. Use the string true or false. For standard conversations, we recommend that you use the Boolean parameter enableThinking. If both are passed, enableThinking takes precedence.
+	//
+	// example:
+	//
+	// true
+	Deepthink *string `json:"deepthink,omitempty" xml:"deepthink,omitempty"`
+	// Omit this field for standard conversations. If authorized, you can set this parameter to study_qa to specify the study agent. If you are not authorized, an HTTP 403 error and PERMISSION_ERROR are returned. To directly call medical services, use MedicalAgentChat of Qwen Health.
+	//
+	// example:
+	//
+	// study_qa
+	DirectAgent *string `json:"directAgent,omitempty" xml:"directAgent,omitempty"`
+	// Optional Boolean value. Controls mixed text and image output when enabled by the selected agent. The gateway retains and passes down this parameter. The default behavior and supported card types follow the agent contract, and no unified default is assumed. Public messages and cards are still parsed based on mimeType and metaData.
+	//
+	// example:
+	//
+	// true
+	EnableTextImageMixed *bool `json:"enableTextImageMixed,omitempty" xml:"enableTextImageMixed,omitempty"`
+	// Optional. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default value.
+	//
+	// example:
+	//
+	// 1024
+	MaxTokens *int32 `json:"maxTokens,omitempty" xml:"maxTokens,omitempty"`
+	// Optional. If voice output is activated, set this parameter to true to read the answer aloud. Set this parameter to false or omit it to disable audio output.
+	//
+	// example:
+	//
+	// false
+	OutputAudio *bool `json:"outputAudio,omitempty" xml:"outputAudio,omitempty"`
+	// Explicitly specify a JSON Boolean value. Set this parameter to false to return a full JSON response, or true to return an SSE stream. If omitted, the service returns an SSE stream if the received Accept header includes text/event-stream or X-DashScope-SSE is set to enable. Otherwise, a full JSON response is returned.
+	//
+	// example:
+	//
+	// false
+	ResponseStreaming *bool `json:"responseStreaming,omitempty" xml:"responseStreaming,omitempty"`
+	// Optional. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default value.
+	//
+	// example:
+	//
+	// 0.7
+	Temperature *float32 `json:"temperature,omitempty" xml:"temperature,omitempty"`
+	// Optional. The support status, range, default value, and combination constraints are determined by the selected agent. The gateway does not fabricate a unified default value.
+	//
+	// example:
+	//
+	// 0.8
+	TopP *float32 `json:"topP,omitempty" xml:"topP,omitempty"`
+}
+
+func (s ChatRequestParams) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ChatRequestParams) GoString() string {
+	return s.String()
+}
+
+func (s *ChatRequestParams) GetDebug() interface{} {
+	return s.Debug
+}
+
+func (s *ChatRequestParams) GetDeepthink() *string {
+	return s.Deepthink
+}
+
+func (s *ChatRequestParams) GetDirectAgent() *string {
+	return s.DirectAgent
+}
+
+func (s *ChatRequestParams) GetEnableTextImageMixed() *bool {
+	return s.EnableTextImageMixed
+}
+
+func (s *ChatRequestParams) GetMaxTokens() *int32 {
+	return s.MaxTokens
+}
+
+func (s *ChatRequestParams) GetOutputAudio() *bool {
+	return s.OutputAudio
+}
+
+func (s *ChatRequestParams) GetResponseStreaming() *bool {
+	return s.ResponseStreaming
+}
+
+func (s *ChatRequestParams) GetTemperature() *float32 {
+	return s.Temperature
+}
+
+func (s *ChatRequestParams) GetTopP() *float32 {
+	return s.TopP
+}
+
+func (s *ChatRequestParams) SetDebug(v interface{}) *ChatRequestParams {
+	s.Debug = v
+	return s
+}
+
+func (s *ChatRequestParams) SetDeepthink(v string) *ChatRequestParams {
+	s.Deepthink = &v
+	return s
+}
+
+func (s *ChatRequestParams) SetDirectAgent(v string) *ChatRequestParams {
+	s.DirectAgent = &v
+	return s
+}
+
+func (s *ChatRequestParams) SetEnableTextImageMixed(v bool) *ChatRequestParams {
+	s.EnableTextImageMixed = &v
+	return s
+}
+
+func (s *ChatRequestParams) SetMaxTokens(v int32) *ChatRequestParams {
+	s.MaxTokens = &v
+	return s
+}
+
+func (s *ChatRequestParams) SetOutputAudio(v bool) *ChatRequestParams {
+	s.OutputAudio = &v
+	return s
+}
+
+func (s *ChatRequestParams) SetResponseStreaming(v bool) *ChatRequestParams {
+	s.ResponseStreaming = &v
+	return s
+}
+
+func (s *ChatRequestParams) SetTemperature(v float32) *ChatRequestParams {
+	s.Temperature = &v
+	return s
+}
+
+func (s *ChatRequestParams) SetTopP(v float32) *ChatRequestParams {
+	s.TopP = &v
+	return s
+}
+
+func (s *ChatRequestParams) Validate() error {
 	return dara.Validate(s)
 }
