@@ -22,7 +22,7 @@ type CreateAuditRuleResponseBody struct {
 	//
 	// 268
 	Id *int32 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The request ID. You can use this ID to locate and troubleshoot request issues.
+	// The request ID, which is used to locate and troubleshoot request issues.
 	//
 	// example:
 	//

@@ -21,6 +21,8 @@ type iListDataMaskingInstancesRequest interface {
 	GetInstanceId() *string
 	SetLang(v string) *ListDataMaskingInstancesRequest
 	GetLang() *string
+	SetManagedAccount(v int64) *ListDataMaskingInstancesRequest
+	GetManagedAccount() *int64
 	SetMaskingStatus(v string) *ListDataMaskingInstancesRequest
 	GetMaskingStatus() *string
 	SetModelTagId(v string) *ListDataMaskingInstancesRequest
@@ -52,7 +54,7 @@ type ListDataMaskingInstancesRequest struct {
 	//
 	// phone
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The page number of the current query. Pages start from 1.
+	// The current page number. Pages start from 1.
 	//
 	// example:
 	//
@@ -70,7 +72,7 @@ type ListDataMaskingInstancesRequest struct {
 	//
 	// MySQL
 	EngineType *string `json:"EngineType,omitempty" xml:"EngineType,omitempty"`
-	// The database instance identity. You can obtain the value from the Items[].InstanceId parameter in the response of the ListDataMaskingInstances operation.
+	// The database instance identity. You can obtain the identity from the Items[].InstanceId parameter in the response of the ListDataMaskingInstances operation.
 	//
 	// example:
 	//
@@ -86,11 +88,17 @@ type ListDataMaskingInstancesRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The member accounts.
+	//
+	// example:
+	//
+	// 12345678
+	ManagedAccount *int64 `json:"ManagedAccount,omitempty" xml:"ManagedAccount,omitempty"`
 	// The column encryption status filter. Valid values:
 	//
 	// - NotEncrypted: Unencrypted.
 	//
-	// - Success: Encrypted successfully.
+	// - Success: Encryption succeeded.
 	//
 	// - Failed: Encryption failed.
 	//
@@ -110,7 +118,7 @@ type ListDataMaskingInstancesRequest struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The code of the cloud service. Column encryption supports RDS, PolarDB, and PolarDB-X 2.0. If this parameter is specified together with ProductId, the values must correspond to each other.
+	// The code of the cloud service. Column encryption supports RDS, POLARDB, and PolarDBX2. If ProductId is also specified, the two parameters must match.
 	//
 	// example:
 	//
@@ -120,29 +128,29 @@ type ListDataMaskingInstancesRequest struct {
 	//
 	// - 5: RDS.
 	//
-	// - 8: PolarDB.
+	// - 8: POLARDB.
 	//
-	// - 27: PolarDB-X 2.0.
+	// - 27: PolarDBX2.
 	//
-	// If this parameter is specified together with ProductCode, the values must correspond to each other.
+	// If ProductCode is also specified, the two parameters must match.
 	//
 	// example:
 	//
 	// 5
 	ProductId *int64 `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The list of cloud service type IDs. Separate multiple values with commas (,). In column encryption scenarios, the valid values are 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).
+	// The list of cloud service type IDs. Separate multiple values with commas (,). In column encryption scenarios, the valid values are 5 (RDS), 8 (POLARDB), and 27 (PolarDBX2).
 	//
 	// example:
 	//
 	// 5
 	ProductIds *string `json:"ProductIds,omitempty" xml:"ProductIds,omitempty"`
-	// The ID of the sensitivity level. You can obtain the value from the response list of the ListRiskLevels operation.
+	// The ID of the sensitivity level. You can obtain the ID from the response list of the ListRiskLevels operation.
 	//
 	// example:
 	//
 	// 1
 	RiskLevelId *int64 `json:"RiskLevelId,omitempty" xml:"RiskLevelId,omitempty"`
-	// The list of sensitivity level IDs. Separate multiple values with commas (,). Select the values from the response of the ListRiskLevels operation corresponding to the same TemplateId.
+	// The list of sensitivity level IDs. Separate multiple values with commas (,). Select the values from the response of the ListRiskLevels operation that corresponds to the same TemplateId.
 	//
 	// example:
 	//
@@ -154,13 +162,13 @@ type ListDataMaskingInstancesRequest struct {
 	//
 	// customer
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the data classification template. You can obtain the value from the Items[].Id parameter in the response of the ListTemplates operation. The value must be consistent with the selected sensitivity level and identification model.
+	// The ID of the data classification template. You can obtain the ID from the Items[].Id parameter in the response of the ListTemplates operation. The ID must be consistent with the selected sensitivity level and identification model.
 	//
 	// example:
 	//
 	// 1
 	TemplateId *int64 `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The list of identification model IDs. Separate multiple values with commas (,). Select the values from the response of the ListIdentifyModels operation corresponding to the same TemplateId.
+	// The list of identification model IDs. Separate multiple values with commas (,). Select the values from the response of the ListIdentifyModels operation that corresponds to the same TemplateId.
 	//
 	// example:
 	//
@@ -198,6 +206,10 @@ func (s *ListDataMaskingInstancesRequest) GetInstanceId() *string {
 
 func (s *ListDataMaskingInstancesRequest) GetLang() *string {
 	return s.Lang
+}
+
+func (s *ListDataMaskingInstancesRequest) GetManagedAccount() *int64 {
+	return s.ManagedAccount
 }
 
 func (s *ListDataMaskingInstancesRequest) GetMaskingStatus() *string {
@@ -271,6 +283,11 @@ func (s *ListDataMaskingInstancesRequest) SetInstanceId(v string) *ListDataMaski
 
 func (s *ListDataMaskingInstancesRequest) SetLang(v string) *ListDataMaskingInstancesRequest {
 	s.Lang = &v
+	return s
+}
+
+func (s *ListDataMaskingInstancesRequest) SetManagedAccount(v int64) *ListDataMaskingInstancesRequest {
+	s.ManagedAccount = &v
 	return s
 }
 

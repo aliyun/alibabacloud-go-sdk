@@ -28,15 +28,15 @@ type ListDataMaskingInstancesResponseBody struct {
 	//
 	// 1
 	CurrentPage *int32 `json:"CurrentPage,omitempty" xml:"CurrentPage,omitempty"`
-	// The list of records returned in this query.
+	// The list of records returned in the current query.
 	Items []*ListDataMaskingInstancesResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
-	// The number of entries returned per page in this query.
+	// The number of entries returned per page in the current query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID. You can use the ID to locate this API call.
+	// The ID of the request. You can use the ID to locate the API call.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type ListDataMaskingInstancesResponseBodyItems struct {
 	//
 	// AES_256_GCM
 	EncryptionAlgorithm *string `json:"EncryptionAlgorithm,omitempty" xml:"EncryptionAlgorithm,omitempty"`
-	// The ID of the KMS key used by the instance. This parameter may not be returned in local key scenarios.
+	// The ID of the Key Management Service (KMS) key used by the instance. This parameter may not be returned in local key scenarios.
 	//
 	// example:
 	//
@@ -153,13 +153,25 @@ type ListDataMaskingInstancesResponseBodyItems struct {
 	//
 	// rm-2ze1abcdefgh****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The member accounts.
+	//
+	// example:
+	//
+	// 1234567890
+	MemberAccount *int64 `json:"MemberAccount,omitempty" xml:"MemberAccount,omitempty"`
 	// The code of the cloud service.
 	//
 	// example:
 	//
 	// RDS
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// The ID of the cloud service type. Valid values: 5 (RDS), 8 (PolarDB), and 27 (PolarDB-X 2.0).
+	// The ID of the cloud service type. Valid values:
+	//
+	// - 5: RDS.
+	//
+	// - 8: POLARDB.
+	//
+	// - 27: PolarDBX2.
 	//
 	// example:
 	//
@@ -211,6 +223,10 @@ func (s *ListDataMaskingInstancesResponseBodyItems) GetInstanceId() *string {
 	return s.InstanceId
 }
 
+func (s *ListDataMaskingInstancesResponseBodyItems) GetMemberAccount() *int64 {
+	return s.MemberAccount
+}
+
 func (s *ListDataMaskingInstancesResponseBodyItems) GetProductCode() *string {
 	return s.ProductCode
 }
@@ -254,6 +270,11 @@ func (s *ListDataMaskingInstancesResponseBodyItems) SetFullAccessAccountCount(v 
 
 func (s *ListDataMaskingInstancesResponseBodyItems) SetInstanceId(v string) *ListDataMaskingInstancesResponseBodyItems {
 	s.InstanceId = &v
+	return s
+}
+
+func (s *ListDataMaskingInstancesResponseBodyItems) SetMemberAccount(v int64) *ListDataMaskingInstancesResponseBodyItems {
+	s.MemberAccount = &v
 	return s
 }
 

@@ -22,7 +22,7 @@ type CreateRevisionsRequest struct {
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
 	// Specifies whether to synchronize the changes to associated read-only instances. Default value: false.
 	IsSyncReadOnlyResult *bool `json:"IsSyncReadOnlyResult,omitempty" xml:"IsSyncReadOnlyResult,omitempty"`
-	// The list of detection results to be corrected. Each item corresponds to a column to be corrected. No correction records are created if the list is empty.
+	// The list of detection results to be corrected. Each item corresponds to a column to be corrected. If the list is empty, no correction records are created.
 	RevisionList []*CreateRevisionsRequestRevisionList `json:"RevisionList,omitempty" xml:"RevisionList,omitempty" type:"Repeated"`
 }
 
@@ -81,7 +81,7 @@ type CreateRevisionsRequestRevisionList struct {
 	//
 	// example_column
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection result.
+	// The data source ID of the asset to be corrected. Specify the DataAssetSourceId from the detection results.
 	//
 	// example:
 	//
@@ -91,7 +91,7 @@ type CreateRevisionsRequestRevisionList struct {
 	//
 	// example:
 	//
-	// Sample name
+	// SampleName
 	DataSourceName *string `json:"DataSourceName,omitempty" xml:"DataSourceName,omitempty"`
 	// The ID of the data asset instance.
 	//
@@ -99,7 +99,7 @@ type CreateRevisionsRequestRevisionList struct {
 	//
 	// rm-example001
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The product code.
+	// The product name.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ type CreateRevisionsRequestRevisionList struct {
 	//
 	// 1
 	RevisionRiskLevelId *int64 `json:"RevisionRiskLevelId,omitempty" xml:"RevisionRiskLevelId,omitempty"`
-	// The ID of the detection rule used after correction.
+	// The ID of the detection rule to be used after correction.
 	//
 	// example:
 	//
@@ -129,7 +129,7 @@ type CreateRevisionsRequestRevisionList struct {
 	//
 	// example_table
 	TableName *string `json:"TableName,omitempty" xml:"TableName,omitempty"`
-	// The ID of the task that generated the detection result to be corrected.
+	// The ID of the task that generated the detection results to be corrected.
 	//
 	// example:
 	//

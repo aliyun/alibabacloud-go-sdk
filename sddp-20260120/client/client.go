@@ -174,6 +174,10 @@ func (client *Client) CreateAuditRuleWithOptions(request *CreateAuditRuleRequest
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.AggConfig) {
+		query["AggConfig"] = request.AggConfig
+	}
+
 	if !dara.IsNil(request.Category) {
 		query["Category"] = request.Category
 	}
@@ -284,6 +288,90 @@ func (client *Client) CreateAuditRule(request *CreateAuditRuleRequest) (_result 
 	runtime := &dara.RuntimeOptions{}
 	_result = &CreateAuditRuleResponse{}
 	_body, _err := client.CreateAuditRuleWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.
+//
+// Description:
+//
+// You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+//
+// After the request passes the verification, the service processes the authorization asynchronously. A returned `RequestId` indicates that the request is accepted. You can call `ListDataAssets` to query the feature status of the assets.
+//
+// @param tmpReq - CreateDataAssetRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateDataAssetResponse
+func (client *Client) CreateDataAssetWithOptions(tmpReq *CreateDataAssetRequest, runtime *dara.RuntimeOptions) (_result *CreateDataAssetResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateDataAssetShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.DataAssetList) {
+		request.DataAssetListShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DataAssetList, dara.String("DataAssetList"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DataAssetListShrink) {
+		query["DataAssetList"] = request.DataAssetListShrink
+	}
+
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateDataAsset"),
+		Version:     dara.String("2026-01-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateDataAssetResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Grants authorization for sensitive data detection, data auditing, data detection and response, and configuration risk features for specified data assets in batches.
+//
+// Description:
+//
+// You can include multiple assets in a single request and specify the features to configure for each asset. Before enabling a feature, the service verifies whether the asset exists, whether the feature is supported, and the available authorization quota. If you need to manually connect to a database, specify the account, password, and database name based on the asset type.
+//
+// After the request passes the verification, the service processes the authorization asynchronously. A returned `RequestId` indicates that the request is accepted. You can call `ListDataAssets` to query the feature status of the assets.
+//
+// @param request - CreateDataAssetRequest
+//
+// @return CreateDataAssetResponse
+func (client *Client) CreateDataAsset(request *CreateDataAssetRequest) (_result *CreateDataAssetResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &CreateDataAssetResponse{}
+	_body, _err := client.CreateDataAssetWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -1479,17 +1567,17 @@ func (client *Client) ListDataMaskingEncryptionAlgorithms(request *ListDataMaski
 
 // Summary:
 //
-// Queries instances with column encryption.
+// Queries column-encrypted instances.
 //
 // Description:
 //
-// Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
+// Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
 //
-// When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
+// When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
 //
-// The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
+// Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
 //
-// Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
+// Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
 //
 // @param request - ListDataMaskingInstancesRequest
 //
@@ -1526,6 +1614,10 @@ func (client *Client) ListDataMaskingInstancesWithOptions(request *ListDataMaski
 
 	if !dara.IsNil(request.Lang) {
 		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.ManagedAccount) {
+		query["ManagedAccount"] = request.ManagedAccount
 	}
 
 	if !dara.IsNil(request.MaskingStatus) {
@@ -1597,17 +1689,17 @@ func (client *Client) ListDataMaskingInstancesWithOptions(request *ListDataMaski
 
 // Summary:
 //
-// Queries instances with column encryption.
+// Queries column-encrypted instances.
 //
 // Description:
 //
-// Performs a paged query for instances with column encryption, and supports conditions such as product, detect template, and database, table, and column. The scope of instance-level status filtering differs from column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing instances that are partially encrypted.
+// Performs a paged query for column encryption instances and supports conditions such as product, detection template, database, table, and column. The scope of instance-level status filtering differs from that of column-level status filtering. To find all unencrypted sensitive columns, first enumerate the instances of the target product, and then use ListDataMaskingColumns to filter by NotEncrypted to avoid missing partially encrypted instances.
 //
-// When exact filtering by EngineType is required, you should read all candidate pages completely through paging and then filter by the returned values. Some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. For precise positioning, verify the complete instance identity returned.
+// When exact filtering by EngineType is required, you must use paging to read all candidates and filter by the returned values because some query paths do not apply this parameter. The matching semantics of InstanceId vary with query combinations. Verify the complete instance identity returned for exact positioning.
 //
-// The parameter examples are for format illustration only. When you invoke the API, replace them with the region, resource identities, and configuration values obtained from the current account.
+// Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke the operation.
 //
-// Use the service registration endpoint of the region where the target asset is located, and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
+// Use the service registration endpoint of the region where the target asset is located and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must match the target asset.
 //
 // @param request - ListDataMaskingInstancesRequest
 //

@@ -9,6 +9,8 @@ type iCreateAuditRuleRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetAggConfig(v string) *CreateAuditRuleRequest
+	GetAggConfig() *string
 	SetCategory(v int32) *CreateAuditRuleRequest
 	GetCategory() *int32
 	SetContent(v string) *CreateAuditRuleRequest
@@ -50,17 +52,23 @@ type iCreateAuditRuleRequest interface {
 }
 
 type CreateAuditRuleRequest struct {
+	// The aggregation configuration of the custom audit rule, which is a JSON character string.
+	//
+	// example:
+	//
+	// {"field":"count","function":"SUM","period":"HOUR","operator":">","value":100}
+	AggConfig *string `json:"AggConfig,omitempty" xml:"AggConfig,omitempty"`
 	// The type of the content in the sensitive data detection rule. Valid values:
 	//
-	// - **0**: Keyword.
+	// - **0**: keyword
 	//
-	// - **2**: Regular expression.
+	// - **2**: regular expression
 	//
 	// example:
 	//
 	// 2
 	Category *int32 `json:"Category,omitempty" xml:"Category,omitempty"`
-	// The content of the sensitive data detection rule. Regular expressions or keywords are supported to match fields or text of sensitive data.
+	// The content of the sensitive data detection rule. Regular expressions or keywords are supported and used to match fields or text of sensitive data.
 	//
 	// This parameter is required.
 	//
@@ -70,15 +78,15 @@ type CreateAuditRuleRequest struct {
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The content type. Valid values:
 	//
-	// - **1**: SQL injection exploitation attempt.
+	// - **1**: SQL injection exploitation attempt
 	//
-	// - **2**: SQL injection bypass attempt.
+	// - **2**: SQL injection bypass attempt
 	//
-	// - **3**: Stored procedure abuse.
+	// - **3**: stored procedure abuse
 	//
-	// - **4**: Buffer overflow.
+	// - **4**: buffer overflow
 	//
-	// - **5**: Error-based SQL injection.
+	// - **5**: error-based SQL injection
 	//
 	// example:
 	//
@@ -88,13 +96,13 @@ type CreateAuditRuleRequest struct {
 	//
 	// example:
 	//
-	// Multiple access attempts to unauthorized resources: The current threshold is set to 10 times
+	// Multiple access attempts to unauthorized resources: the current threshold is set to 10
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The language of the data asset. Valid values:
 	//
-	// - **zh**: Chinese.
+	// - **zh**: Chinese
 	//
-	// - **en**: English.
+	// - **en**: English
 	//
 	// example:
 	//
@@ -102,15 +110,15 @@ type CreateAuditRuleRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The match type. Valid values:
 	//
-	// - **1**: Rule match.
+	// - **1**: rule match
 	//
-	// - **2**: Dictionary match.
+	// - **2**: dictionary match
 	//
 	// example:
 	//
 	// 1
 	MatchType *int32 `json:"MatchType,omitempty" xml:"MatchType,omitempty"`
-	// The IDs of the models corresponding to the sensitive data audit.
+	// The IDs of the models for sensitive data auditing.
 	//
 	// example:
 	//
@@ -124,7 +132,7 @@ type CreateAuditRuleRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The name of the product to which the column data in the data asset table belongs. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**.
+	// The name of the product to which the column data in the data asset table belongs. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**
 	//
 	// example:
 	//
@@ -148,17 +156,17 @@ type CreateAuditRuleRequest struct {
 	//
 	// 5
 	ProductId *int64 `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
-	// The ID of the sensitivity level for the sensitive data detection rule. Valid values:
+	// The sensitivity level ID of the sensitive data detection rule. Valid values:
 	//
-	// - **1**: N/A: No sensitive data is detected.
+	// - **1**: N/A: no sensitive data detected
 	//
-	// - **2**: S1: Level 1 sensitive data.
+	// - **2**: S1: level 1 sensitive data
 	//
-	// - **3**: S2: Level 2 sensitive data.
+	// - **3**: S2: level 2 sensitive data
 	//
-	// - **4**: S3: Level 3 sensitive data.
+	// - **4**: S3: level 3 sensitive data
 	//
-	// - **5**: S4: Level 4 sensitive data.
+	// - **5**: S4: level 4 sensitive data
 	//
 	// example:
 	//
@@ -166,19 +174,19 @@ type CreateAuditRuleRequest struct {
 	RiskLevelId *int64 `json:"RiskLevelId,omitempty" xml:"RiskLevelId,omitempty"`
 	// The feature type of the rule. Valid values:
 	//
-	// - **1**: Data detection rule.
+	// - **1**: data detection rule.
 	//
-	// - **2**: Audit policy.
+	// - **2**: audit rule.
 	//
-	// - **3**: Outlier detection rule.
+	// - **3**: outlier detection rule.
 	//
-	// - **99**: Custom rule.
+	// - **99**: custom rule.
 	//
 	// example:
 	//
 	// 1
 	RuleType *int32 `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// **[Deprecated]**
+	// **[Deprecated]*	- This parameter is deprecated.
 	//
 	// example:
 	//
@@ -192,9 +200,9 @@ type CreateAuditRuleRequest struct {
 	StatExpress *string `json:"StatExpress,omitempty" xml:"StatExpress,omitempty"`
 	// Specifies whether to enable or disable the detection feature of the sensitive data detection rule. Valid values:
 	//
-	// - **0**: Disabled.
+	// - **0**: disabled
 	//
-	// - **1**: Enabled.
+	// - **1**: enabled
 	//
 	// example:
 	//
@@ -202,23 +210,23 @@ type CreateAuditRuleRequest struct {
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The type of assets supported by the rule. Valid values:
 	//
-	// - **0**: All assets.
+	// - **0**: all assets
 	//
-	// - **1**: Structured assets.
+	// - **1**: structured assets
 	//
-	// - **2**: Unstructured assets.
+	// - **2**: unstructured assets
 	//
 	// example:
 	//
 	// 1
 	SupportForm *int32 `json:"SupportForm,omitempty" xml:"SupportForm,omitempty"`
-	// The code of the target product. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**.
+	// The code of the target product. Valid values: **MaxCompute**, **OSS**, **ADS**, **OTS**, and **RDS**
 	//
 	// example:
 	//
 	// MaxCompute
 	Target *string `json:"Target,omitempty" xml:"Target,omitempty"`
-	// The IDs of the templates corresponding to the sensitive data audit.
+	// The IDs of the templates for sensitive data auditing.
 	//
 	// example:
 	//
@@ -226,11 +234,11 @@ type CreateAuditRuleRequest struct {
 	TemplateRuleIds *string `json:"TemplateRuleIds,omitempty" xml:"TemplateRuleIds,omitempty"`
 	// The risk level. Valid values:
 	//
-	// - **1**: Low-risk.
+	// - **1**: low risk
 	//
-	// - **2**: Medium-risk.
+	// - **2**: medium risk
 	//
-	// - **3**: High-risk.
+	// - **3**: high risk
 	//
 	// example:
 	//
@@ -244,6 +252,10 @@ func (s CreateAuditRuleRequest) String() string {
 
 func (s CreateAuditRuleRequest) GoString() string {
 	return s.String()
+}
+
+func (s *CreateAuditRuleRequest) GetAggConfig() *string {
+	return s.AggConfig
 }
 
 func (s *CreateAuditRuleRequest) GetCategory() *int32 {
@@ -320,6 +332,11 @@ func (s *CreateAuditRuleRequest) GetTemplateRuleIds() *string {
 
 func (s *CreateAuditRuleRequest) GetWarnLevel() *int32 {
 	return s.WarnLevel
+}
+
+func (s *CreateAuditRuleRequest) SetAggConfig(v string) *CreateAuditRuleRequest {
+	s.AggConfig = &v
+	return s
 }
 
 func (s *CreateAuditRuleRequest) SetCategory(v int32) *CreateAuditRuleRequest {
