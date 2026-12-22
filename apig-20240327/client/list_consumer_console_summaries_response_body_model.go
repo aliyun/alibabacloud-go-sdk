@@ -96,6 +96,12 @@ func (s *ListConsumerConsoleSummariesResponseBody) Validate() error {
 }
 
 type ListConsumerConsoleSummariesResponseBodyData struct {
+	// Indicates whether Agent Identity console import is enabled in the current region. Returns false if it is not enabled.
+	//
+	// example:
+	//
+	// true
+	AgentIdentityImportEnabled *bool `json:"agentIdentityImportEnabled,omitempty" xml:"agentIdentityImportEnabled,omitempty"`
 	// Specifies whether the query result is complete. A successful response returns a complete projection.
 	Complete *bool `json:"complete,omitempty" xml:"complete,omitempty"`
 	// The statistics of the complete consumer set in the local region, which are not affected by the current pagination.
@@ -130,6 +136,10 @@ func (s ListConsumerConsoleSummariesResponseBodyData) GoString() string {
 	return s.String()
 }
 
+func (s *ListConsumerConsoleSummariesResponseBodyData) GetAgentIdentityImportEnabled() *bool {
+	return s.AgentIdentityImportEnabled
+}
+
 func (s *ListConsumerConsoleSummariesResponseBodyData) GetComplete() *bool {
 	return s.Complete
 }
@@ -152,6 +162,11 @@ func (s *ListConsumerConsoleSummariesResponseBodyData) GetNextToken() *string {
 
 func (s *ListConsumerConsoleSummariesResponseBodyData) GetTotalCount() *int64 {
 	return s.TotalCount
+}
+
+func (s *ListConsumerConsoleSummariesResponseBodyData) SetAgentIdentityImportEnabled(v bool) *ListConsumerConsoleSummariesResponseBodyData {
+	s.AgentIdentityImportEnabled = &v
+	return s
 }
 
 func (s *ListConsumerConsoleSummariesResponseBodyData) SetComplete(v bool) *ListConsumerConsoleSummariesResponseBodyData {

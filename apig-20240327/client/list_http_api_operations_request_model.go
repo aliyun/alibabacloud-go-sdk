@@ -38,7 +38,7 @@ type iListHttpApiOperationsRequest interface {
 }
 
 type ListHttpApiOperationsRequest struct {
-	// The ID of the consumer authorization rule used to filter API operations. The response only includes authorized API operations.
+	// The ID of the consumer authorization rule used to filter the API operation list. The response only includes authorized API operations.
 	//
 	// example:
 	//
@@ -56,25 +56,25 @@ type ListHttpApiOperationsRequest struct {
 	//
 	// true
 	ForDeploy *bool `json:"forDeploy,omitempty" xml:"forDeploy,omitempty"`
-	// The ID of the gateway used as a filter.
+	// The ID of the gateway used to filter API operations.
 	//
 	// example:
 	//
 	// gw-001
 	GatewayId *string `json:"gatewayId,omitempty" xml:"gatewayId,omitempty"`
-	// The HTTP request method used to filter API operations.
+	// The HTTP method used to filter API operations.
 	//
 	// example:
 	//
 	// GET
 	Method *string `json:"method,omitempty" xml:"method,omitempty"`
-	// The exact name of the API operation used for the search.
+	// The exact name used to filter API operations.
 	//
 	// example:
 	//
 	// getUserInfo
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The API operation name prefix used to search for API operations.
+	// The name prefix used to filter API operations.
 	//
 	// example:
 	//
@@ -92,7 +92,7 @@ type ListHttpApiOperationsRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"pageSize,omitempty" xml:"pageSize,omitempty"`
-	// The path prefix used to search for API operations.
+	// The path prefix used to filter API operations.
 	//
 	// example:
 	//
@@ -100,19 +100,19 @@ type ListHttpApiOperationsRequest struct {
 	PathLike *string `json:"pathLike,omitempty" xml:"pathLike,omitempty"`
 	// Deprecated
 	//
-	// The ID of the environment. The response includes the list of authorization rules for a specified consumer in this environment for each API operation. You must also specify the withConsumerInfoById parameter.
+	// The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInfoById field.
 	//
 	// example:
 	//
 	// env-xxx
 	WithConsumerInEnvironmentId *string `json:"withConsumerInEnvironmentId,omitempty" xml:"withConsumerInEnvironmentId,omitempty"`
-	// Specifies whether to include the list of authorization rules for a specified consumer in a specified environment for each API operation in the response. You must also specify the withConsumerInEnvironmentId parameter.
+	// The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInEnvironmentId field.
 	//
 	// example:
 	//
 	// cs-xxx
 	WithConsumerInfoById *string `json:"withConsumerInfoById,omitempty" xml:"withConsumerInfoById,omitempty"`
-	// The ID of the plugin used to retrieve plugin release information.
+	// The ID of the plugin used to retrieve the plugin release information.
 	//
 	// example:
 	//

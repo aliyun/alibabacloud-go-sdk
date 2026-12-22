@@ -80,7 +80,7 @@ type AiSecurityGuardConfig struct {
 	//
 	// false
 	CheckResponseImage *bool `json:"checkResponseImage,omitempty" xml:"checkResponseImage,omitempty"`
-	// The bindings between consumers and security guardrail configurations. An empty array explicitly clears the pending configurations.
+	// Matches consumers or consumer groups in order. The first match determines the guardrail configuration. An empty array clears the pending configuration.
 	//
 	// if can be null:
 	// true
@@ -380,18 +380,24 @@ func (s *AiSecurityGuardConfig) Validate() error {
 }
 
 type AiSecurityGuardConfigConsumerConfigBindings struct {
-	// The match type for consumer names. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression match), and all (matches any consumer). Rules of the all type must be placed at the end of the binding list.
+	// The match type. Valid values: exact (exact match), prefix (prefix match), regexp (regular expression), and all (global fallback). A maximum of one all rule is allowed, and it must be placed at the end.
 	//
 	// example:
 	//
 	// exact
 	MatchType *string `json:"matchType,omitempty" xml:"matchType,omitempty"`
-	// The match condition for the consumer name. If matchType is exact, enter the full consumer name. If matchType is prefix, enter the name prefix. If matchType is regexp, enter a regular expression. The value cannot be empty for these three types. If matchType is all, the value must be an empty string.
+	// The name. If the match type is exact, enter the full consumer name or group name. If the match type is prefix, enter the name prefix. If the match type is regexp, enter a regular expression. Group rules compare group names one by one. If the match type is all, enter an empty string.
 	//
 	// example:
 	//
 	// example-consumer
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
+	// The matching subject. A value of consumer indicates a consumer, and consumer_group indicates a consumer group. If omitted, the match is based on the consumer. The all rule does not distinguish between matching subjects.
+	//
+	// example:
+	//
+	// consumer_group
+	SubjectType *string `json:"subjectType,omitempty" xml:"subjectType,omitempty"`
 	// The ID of the bound security guardrail configuration. This parameter cannot be empty. You can query the ID by calling the ListAiSecurityGuardConfigs operation and use the returned templateId.
 	//
 	// example:
@@ -416,6 +422,10 @@ func (s *AiSecurityGuardConfigConsumerConfigBindings) GetName() *string {
 	return s.Name
 }
 
+func (s *AiSecurityGuardConfigConsumerConfigBindings) GetSubjectType() *string {
+	return s.SubjectType
+}
+
 func (s *AiSecurityGuardConfigConsumerConfigBindings) GetTemplateId() *string {
 	return s.TemplateId
 }
@@ -427,6 +437,11 @@ func (s *AiSecurityGuardConfigConsumerConfigBindings) SetMatchType(v string) *Ai
 
 func (s *AiSecurityGuardConfigConsumerConfigBindings) SetName(v string) *AiSecurityGuardConfigConsumerConfigBindings {
 	s.Name = &v
+	return s
+}
+
+func (s *AiSecurityGuardConfigConsumerConfigBindings) SetSubjectType(v string) *AiSecurityGuardConfigConsumerConfigBindings {
+	s.SubjectType = &v
 	return s
 }
 

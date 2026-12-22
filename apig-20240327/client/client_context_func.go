@@ -10112,11 +10112,11 @@ func (client *Client) ListHiMarketConsumersWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Retrieves a list of API operations.
+// Retrieves the list of API operations.
 //
 // Description:
 //
-// Queries a list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+// Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
 //
 // @param request - ListHttpApiOperationsRequest
 //
