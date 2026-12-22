@@ -22,24 +22,7 @@ type iDescribeDBClusterAccessWhitelistResponseBody interface {
 type DescribeDBClusterAccessWhitelistResponseBody struct {
 	DBClusterSecurityGroups *DescribeDBClusterAccessWhitelistResponseBodyDBClusterSecurityGroups `json:"DBClusterSecurityGroups,omitempty" xml:"DBClusterSecurityGroups,omitempty" type:"Struct"`
 	Items                   *DescribeDBClusterAccessWhitelistResponseBodyItems                   `json:"Items,omitempty" xml:"Items,omitempty" type:"Struct"`
-	// example:
-	//
-	// [
-	//
-	//     {
-	//
-	//       "ProjectId": "proj-xxxxxxxxxxxxxxxxxxxxxxxxxx",
-	//
-	//       "SecurityIps": "192.168.1.1,192.168.2.0/24",
-	//
-	//       "DefaultOpen": false,
-	//
-	//       "Revision": 3
-	//
-	//     }
-	//
-	//   ]
-	ProjectItems *DescribeDBClusterAccessWhitelistResponseBodyProjectItems `json:"ProjectItems,omitempty" xml:"ProjectItems,omitempty" type:"Struct"`
+	ProjectItems            *DescribeDBClusterAccessWhitelistResponseBodyProjectItems            `json:"ProjectItems,omitempty" xml:"ProjectItems,omitempty" type:"Struct"`
 	// The request ID.
 	//
 	// example:

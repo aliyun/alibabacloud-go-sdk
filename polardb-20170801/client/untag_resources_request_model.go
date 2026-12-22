@@ -59,10 +59,6 @@ type UntagResourcesRequest struct {
 	// The ID of the cluster.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// ["pc-***************"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`
@@ -75,10 +71,6 @@ type UntagResourcesRequest struct {
 	// cluster
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
 	// The tag key.
-	//
-	// example:
-	//
-	// ["type"]
 	TagKey []*string `json:"TagKey,omitempty" xml:"TagKey,omitempty" type:"Repeated"`
 }
 

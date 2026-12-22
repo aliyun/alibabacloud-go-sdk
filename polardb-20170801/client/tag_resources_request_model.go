@@ -41,10 +41,6 @@ type TagResourcesRequest struct {
 	// The ID of the target cluster.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// ["pc-***************"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`

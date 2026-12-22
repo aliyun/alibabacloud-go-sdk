@@ -14,7 +14,7 @@ type iDisableSearchServerlessResponseBody interface {
 }
 
 type DisableSearchServerlessResponseBody struct {
-	// The unique identifier of the request, which is used to locate the request. This is not a background task ID.
+	// The unique identifier of the request. It is used to locate the request and is not a background task ID.
 	//
 	// example:
 	//

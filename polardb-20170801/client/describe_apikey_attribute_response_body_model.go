@@ -17,6 +17,10 @@ type iDescribeApikeyAttributeResponseBody interface {
 
 type DescribeApikeyAttributeResponseBody struct {
 	// The list of consumer objects.
+	//
+	// example:
+	//
+	// [{"consumer":{"consumerId":"c-2ze3x6i1d7g5rto28","gwClusterId":"pg-example","name":"campaign-user-1","consumerGroupId":"cg-example","consumerTag":"campaign-user-1","apiKey":"sk-****","status":"Active","gmtCreated":"2026-12-15 10:00:00","gmtModified":"2026-12-15 10:00:00","expireTime":"2026-12-21T09:42:13Z","budgetLimit":12345,"budgetUsed":271,"budgetRemaining":12074},"usageStatistics":[{"gwClusterId":"pg-example","dimensionType":"Consumer","dimensionRefId":"c-2ze3x6i1d7g5rto28","totalInputToken":"1200","totalOutputToken":"300","totalCacheToken":"0","totalCostPoints":"271","monthlyInputToken":"1200","monthlyOutputToken":"300","monthlyCacheToken":"0","monthlyCostPoints":"271","totalToken":"1500","monthlyToken":"1500"}]}]
 	Items []*DescribeApikeyAttributeResponseBodyItems `json:"Items,omitempty" xml:"Items,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -67,8 +71,16 @@ func (s *DescribeApikeyAttributeResponseBody) Validate() error {
 
 type DescribeApikeyAttributeResponseBodyItems struct {
 	// The consumer information.
+	//
+	// example:
+	//
+	// {"consumerId":"c-2ze3x6i1d7g5rto28","gwClusterId":"pg-example","name":"campaign-user-1","consumerGroupId":"cg-example","consumerTag":"campaign-user-1","apiKey":"sk-****","status":"Active","gmtCreated":"2026-12-15 10:00:00","gmtModified":"2026-12-15 10:00:00","expireTime":"2026-12-21T09:42:13Z","budgetLimit":12345,"budgetUsed":271,"budgetRemaining":12074}
 	Consumer *DescribeApikeyAttributeResponseBodyItemsConsumer `json:"Consumer,omitempty" xml:"Consumer,omitempty" type:"Struct"`
-	// The usage statistics records for the consumer.
+	// The usage statistics records of the consumer.
+	//
+	// example:
+	//
+	// [{"gwClusterId":"pg-example","dimensionType":"Consumer","dimensionRefId":"c-2ze3x6i1d7g5rto28","totalInputToken":"1200","totalOutputToken":"300","totalCacheToken":"0","totalCostPoints":"271","monthlyInputToken":"1200","monthlyOutputToken":"300","monthlyCacheToken":"0","monthlyCostPoints":"271","totalToken":"1500","monthlyToken":"1500"}]
 	UsageStatistics []*DescribeApikeyAttributeResponseBodyItemsUsageStatistics `json:"UsageStatistics,omitempty" xml:"UsageStatistics,omitempty" type:"Repeated"`
 }
 
@@ -123,7 +135,25 @@ type DescribeApikeyAttributeResponseBodyItemsConsumer struct {
 	//
 	// 6c4b1f0317cd4fd7a5b446d3503d**
 	ApiKey *string `json:"ApiKey,omitempty" xml:"ApiKey,omitempty"`
-	// The user group ID.
+	// The total quota of the current API key, in points. This parameter is not returned if the API key does not have an independent quota or the quota cannot be queried.
+	//
+	// example:
+	//
+	// 12345
+	BudgetLimit *int64 `json:"BudgetLimit,omitempty" xml:"BudgetLimit,omitempty"`
+	// The remaining quota of the current API key, in points. The remaining quota is calculated by subtracting the used quota from the total quota, with a minimum value of 0. This parameter is not returned if any quota is unknown.
+	//
+	// example:
+	//
+	// 12074
+	BudgetRemaining *int64 `json:"BudgetRemaining,omitempty" xml:"BudgetRemaining,omitempty"`
+	// The used quota of the current API key, in points. Quota control takes effect asynchronously, so the used quota may exceed the total quota. This parameter is not returned if the quota cannot be queried.
+	//
+	// example:
+	//
+	// 271
+	BudgetUsed *int64 `json:"BudgetUsed,omitempty" xml:"BudgetUsed,omitempty"`
+	// The ID of the consumer group.
 	//
 	// example:
 	//
@@ -135,37 +165,43 @@ type DescribeApikeyAttributeResponseBodyItemsConsumer struct {
 	//
 	// c-71qh3pscbd3i
 	ConsumerId *string `json:"ConsumerId,omitempty" xml:"ConsumerId,omitempty"`
-	// The consumer tag.
+	// The tag of the consumer.
 	//
 	// example:
 	//
 	// test
 	ConsumerTag *string `json:"ConsumerTag,omitempty" xml:"ConsumerTag,omitempty"`
-	// The creation time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+	// The time when the consumer was created. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2021-07-18T07:32:30Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The expiration time of the prepaid API key. The time follows the ISO 8601 standard and includes the time zone. This parameter is not returned if the expiration time is not set or cannot be queried.
+	//
+	// example:
+	//
+	// 2026-12-21T09:42:13Z
+	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
 	// The gateway instance ID.
 	//
 	// example:
 	//
 	// pg-2ze5n62ef4s165***
 	GwClusterId *string `json:"GwClusterId,omitempty" xml:"GwClusterId,omitempty"`
-	// The last modification time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC).
+	// The time when the consumer was last updated. The time follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2026-04-10T01:48:25Z
 	ModifyTime *string `json:"ModifyTime,omitempty" xml:"ModifyTime,omitempty"`
-	// The consumer name.
+	// The name of the consumer.
 	//
 	// example:
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The consumer status.
+	// The status of the consumer.
 	//
 	// example:
 	//
@@ -185,6 +221,18 @@ func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetApiKey() *string {
 	return s.ApiKey
 }
 
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetBudgetLimit() *int64 {
+	return s.BudgetLimit
+}
+
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetBudgetRemaining() *int64 {
+	return s.BudgetRemaining
+}
+
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetBudgetUsed() *int64 {
+	return s.BudgetUsed
+}
+
 func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetConsumerGroupId() *string {
 	return s.ConsumerGroupId
 }
@@ -199,6 +247,10 @@ func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetConsumerTag() *str
 
 func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetExpireTime() *string {
+	return s.ExpireTime
 }
 
 func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) GetGwClusterId() *string {
@@ -222,6 +274,21 @@ func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetApiKey(v string) *
 	return s
 }
 
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetBudgetLimit(v int64) *DescribeApikeyAttributeResponseBodyItemsConsumer {
+	s.BudgetLimit = &v
+	return s
+}
+
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetBudgetRemaining(v int64) *DescribeApikeyAttributeResponseBodyItemsConsumer {
+	s.BudgetRemaining = &v
+	return s
+}
+
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetBudgetUsed(v int64) *DescribeApikeyAttributeResponseBodyItemsConsumer {
+	s.BudgetUsed = &v
+	return s
+}
+
 func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetConsumerGroupId(v string) *DescribeApikeyAttributeResponseBodyItemsConsumer {
 	s.ConsumerGroupId = &v
 	return s
@@ -239,6 +306,11 @@ func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetConsumerTag(v stri
 
 func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetCreateTime(v string) *DescribeApikeyAttributeResponseBodyItemsConsumer {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *DescribeApikeyAttributeResponseBodyItemsConsumer) SetExpireTime(v string) *DescribeApikeyAttributeResponseBodyItemsConsumer {
+	s.ExpireTime = &v
 	return s
 }
 
@@ -273,7 +345,7 @@ type DescribeApikeyAttributeResponseBodyItemsUsageStatistics struct {
 	//
 	// c-xxxxxx
 	DimensionRefId *string `json:"DimensionRefId,omitempty" xml:"DimensionRefId,omitempty"`
-	// The statistical dimension. Typically, the value is Consumer.
+	// The statistical dimension, which is typically Consumer.
 	//
 	// example:
 	//
@@ -285,31 +357,31 @@ type DescribeApikeyAttributeResponseBodyItemsUsageStatistics struct {
 	//
 	// pg-bp1ln7w98yrhzz7i2
 	GwClusterId *string `json:"GwClusterId,omitempty" xml:"GwClusterId,omitempty"`
-	// The number of cached tokens for the current month.
+	// The number of cached tokens in the current month.
 	//
 	// example:
 	//
 	// 10
 	MonthlyCacheToken *string `json:"MonthlyCacheToken,omitempty" xml:"MonthlyCacheToken,omitempty"`
-	// The number of consumed points for the current month.
+	// The number of consumed points in the current month.
 	//
 	// example:
 	//
 	// 10
 	MonthlyCostPoints *string `json:"MonthlyCostPoints,omitempty" xml:"MonthlyCostPoints,omitempty"`
-	// The number of input tokens for the current month.
+	// The number of input tokens in the current month.
 	//
 	// example:
 	//
 	// 10
 	MonthlyInputToken *string `json:"MonthlyInputToken,omitempty" xml:"MonthlyInputToken,omitempty"`
-	// The number of output tokens for the current month.
+	// The number of output tokens in the current month.
 	//
 	// example:
 	//
 	// 10
 	MonthlyOutputToken *string `json:"MonthlyOutputToken,omitempty" xml:"MonthlyOutputToken,omitempty"`
-	// The number of tokens for the current month.
+	// The number of tokens in the current month.
 	//
 	// example:
 	//

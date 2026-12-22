@@ -51,10 +51,6 @@ type ListTagResourcesRequest struct {
 	// > 	- You must specify at least one of the ResourceId.N and Tag.N.Key parameters.
 	//
 	// > 	- If you specify the ResourceId.N parameter, you can add up to 50 cluster IDs at a time.
-	//
-	// example:
-	//
-	// ["pc-***************"]
 	ResourceId           []*string `json:"ResourceId,omitempty" xml:"ResourceId,omitempty" type:"Repeated"`
 	ResourceOwnerAccount *string   `json:"ResourceOwnerAccount,omitempty" xml:"ResourceOwnerAccount,omitempty"`
 	ResourceOwnerId      *int64    `json:"ResourceOwnerId,omitempty" xml:"ResourceOwnerId,omitempty"`

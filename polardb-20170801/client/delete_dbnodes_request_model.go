@@ -55,10 +55,6 @@ type DeleteDBNodesRequest struct {
 	// > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/185342.html) operation to query the details of all clusters under your account, including the node IDs.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// ["pi-************"]
 	DBNodeId []*string `json:"DBNodeId,omitempty" xml:"DBNodeId,omitempty" type:"Repeated"`
 	// The type of the node. Valid values:
 	//
