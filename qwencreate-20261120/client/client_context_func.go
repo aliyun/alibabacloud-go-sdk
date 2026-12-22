@@ -58,7 +58,7 @@ func (client *Client) ActivateQwenCreateApiWithContext(ctx context.Context, requ
 //
 // Description:
 //
-// Creates a video generation task by submitting a JSON body through a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instances of the Alibaba Cloud account. You can use the returned taskId to query the progress and results. For accepted tasks, if preparation fails, refer to data.code and data.message for the cause.
+// Creates a video generation task by submitting a JSON body through a POST request. This operation supports calls from Alibaba Cloud accounts and RAM users. The task ownership is determined by the verified x-acs-account-id. Before creation, the system verifies the activated instances of the Alibaba Cloud account. Use the returned taskId to query the progress and results. For accepted tasks that fail during preparation, refer to data.code and data.message for the cause of failure.
 //
 // @param request - CreateVideoTaskRequest
 //

@@ -144,6 +144,8 @@ type GetGenerationTaskResponseBodyData struct {
 	//
 	// VIDEO_GENERATION
 	TaskType *string `json:"taskType,omitempty" xml:"taskType,omitempty"`
+	// The usage information returned after a video is generated or a viral video is successfully replicated. Durations are rounded to two decimal places, and fields that cannot be retrieved are omitted.
+	Usage *GetGenerationTaskResponseBodyDataUsage `json:"usage,omitempty" xml:"usage,omitempty" type:"Struct"`
 }
 
 func (s GetGenerationTaskResponseBodyData) String() string {
@@ -186,6 +188,10 @@ func (s *GetGenerationTaskResponseBodyData) GetTaskType() *string {
 	return s.TaskType
 }
 
+func (s *GetGenerationTaskResponseBodyData) GetUsage() *GetGenerationTaskResponseBodyDataUsage {
+	return s.Usage
+}
+
 func (s *GetGenerationTaskResponseBodyData) SetCode(v string) *GetGenerationTaskResponseBodyData {
 	s.Code = &v
 	return s
@@ -226,6 +232,11 @@ func (s *GetGenerationTaskResponseBodyData) SetTaskType(v string) *GetGeneration
 	return s
 }
 
+func (s *GetGenerationTaskResponseBodyData) SetUsage(v *GetGenerationTaskResponseBodyDataUsage) *GetGenerationTaskResponseBodyData {
+	s.Usage = v
+	return s
+}
+
 func (s *GetGenerationTaskResponseBodyData) Validate() error {
 	if s.Results != nil {
 		for _, item := range s.Results {
@@ -234,6 +245,11 @@ func (s *GetGenerationTaskResponseBodyData) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.Usage != nil {
+		if err := s.Usage.Validate(); err != nil {
+			return err
 		}
 	}
 	return nil
@@ -296,5 +312,110 @@ func (s *GetGenerationTaskResponseBodyDataResults) SetUrl(v string) *GetGenerati
 }
 
 func (s *GetGenerationTaskResponseBodyDataResults) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetGenerationTaskResponseBodyDataUsage struct {
+	// The sum of the input video duration and the output video duration, in seconds.
+	//
+	// example:
+	//
+	// 10.75
+	Duration *float64 `json:"duration,omitempty" xml:"duration,omitempty"`
+	// The total duration of the input videos, in seconds. For viral video replication, only the main video is counted.
+	//
+	// example:
+	//
+	// 5.23
+	InputVideoDuration *float64 `json:"inputVideoDuration,omitempty" xml:"inputVideoDuration,omitempty"`
+	// The total duration of the actually generated videos, in seconds.
+	//
+	// example:
+	//
+	// 5.52
+	OutputVideoDuration *float64 `json:"outputVideoDuration,omitempty" xml:"outputVideoDuration,omitempty"`
+	// The aspect ratio of the output video.
+	//
+	// example:
+	//
+	// 16:9
+	Ratio *string `json:"ratio,omitempty" xml:"ratio,omitempty"`
+	// The output resolution tier. For example, 720 indicates 720p.
+	//
+	// example:
+	//
+	// 720
+	Sr *int32 `json:"sr,omitempty" xml:"sr,omitempty"`
+	// The number of generated videos.
+	//
+	// example:
+	//
+	// 1
+	VideoCount *int32 `json:"videoCount,omitempty" xml:"videoCount,omitempty"`
+}
+
+func (s GetGenerationTaskResponseBodyDataUsage) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetGenerationTaskResponseBodyDataUsage) GoString() string {
+	return s.String()
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) GetDuration() *float64 {
+	return s.Duration
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) GetInputVideoDuration() *float64 {
+	return s.InputVideoDuration
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) GetOutputVideoDuration() *float64 {
+	return s.OutputVideoDuration
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) GetRatio() *string {
+	return s.Ratio
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) GetSr() *int32 {
+	return s.Sr
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) GetVideoCount() *int32 {
+	return s.VideoCount
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) SetDuration(v float64) *GetGenerationTaskResponseBodyDataUsage {
+	s.Duration = &v
+	return s
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) SetInputVideoDuration(v float64) *GetGenerationTaskResponseBodyDataUsage {
+	s.InputVideoDuration = &v
+	return s
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) SetOutputVideoDuration(v float64) *GetGenerationTaskResponseBodyDataUsage {
+	s.OutputVideoDuration = &v
+	return s
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) SetRatio(v string) *GetGenerationTaskResponseBodyDataUsage {
+	s.Ratio = &v
+	return s
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) SetSr(v int32) *GetGenerationTaskResponseBodyDataUsage {
+	s.Sr = &v
+	return s
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) SetVideoCount(v int32) *GetGenerationTaskResponseBodyDataUsage {
+	s.VideoCount = &v
+	return s
+}
+
+func (s *GetGenerationTaskResponseBodyDataUsage) Validate() error {
 	return dara.Validate(s)
 }

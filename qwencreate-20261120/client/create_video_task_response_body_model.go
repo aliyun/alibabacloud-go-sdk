@@ -34,7 +34,7 @@ type CreateVideoTaskResponseBody struct {
 	//
 	// SUCCESS
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The request ID of the API call. Provide this value when you troubleshoot call issues. To query the task progress, use data.taskId.
+	// The request ID of the API call. Provide this value when troubleshooting call issues. To query the task progress, use data.taskId.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *CreateVideoTaskResponseBody) Validate() error {
 }
 
 type CreateVideoTaskResponseBodyData struct {
-	// The error code when the task execution fails, which is used to locate the cause of the task failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
+	// The error code when the task execution fails, which is used to locate the cause of the failure. The top-level code indicates the result of the API call. For the task status, see data.taskStatus.
 	//
 	// example:
 	//
@@ -120,7 +120,7 @@ type CreateVideoTaskResponseBodyData struct {
 	//
 	// 2026-11-19T00:00:00+08:00
 	SubmitTime *string `json:"submitTime,omitempty" xml:"submitTime,omitempty"`
-	// The task ID. When you call GetGenerationTask, pass this value as taskId to query the task progress and generation results.
+	// The task ID. When calling GetGenerationTask, pass this value as taskId to query the task progress and generation results.
 	//
 	// example:
 	//
