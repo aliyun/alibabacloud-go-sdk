@@ -11420,6 +11420,72 @@ func (client *Client) GetDocContentTakId(request *GetDocContentTakIdRequest) (_r
 
 // Summary:
 //
+// 查询DWS个人事件逻辑订阅详情
+//
+// @param request - GetDwsEventSubscriptionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDwsEventSubscriptionResponse
+func (client *Client) GetDwsEventSubscriptionWithOptions(request *GetDwsEventSubscriptionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetDwsEventSubscriptionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.SubscriptionId) {
+		body["subscriptionId"] = request.SubscriptionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDwsEventSubscription"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/subscription/get"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDwsEventSubscriptionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询DWS个人事件逻辑订阅详情
+//
+// @param request - GetDwsEventSubscriptionRequest
+//
+// @return GetDwsEventSubscriptionResponse
+func (client *Client) GetDwsEventSubscription(request *GetDwsEventSubscriptionRequest) (_result *GetDwsEventSubscriptionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetDwsEventSubscriptionResponse{}
+	_body, _err := client.GetDwsEventSubscriptionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询单个日程详情
 //
 // @param request - GetEventRequest
@@ -18215,7 +18281,7 @@ func (client *Client) InvokeContainer(request *InvokeContainerRequest) (_result 
 
 // Summary:
 //
-// # InvokeDesktopService2
+// 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
 //
 // @param request - InvokeDesktopServiceRequest
 //
@@ -18303,7 +18369,7 @@ func (client *Client) InvokeDesktopServiceWithOptions(serviceCode *string, reque
 
 // Summary:
 //
-// # InvokeDesktopService2
+// 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
 //
 // @param request - InvokeDesktopServiceRequest
 //
@@ -18924,6 +18990,92 @@ func (client *Client) ListDriveSpaces(request *ListDriveSpacesRequest) (_result 
 	headers := &ListDriveSpacesHeaders{}
 	_result = &ListDriveSpacesResponse{}
 	_body, _err := client.ListDriveSpacesWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询DWS个人事件逻辑订阅列表
+//
+// @param request - ListDwsEventSubscriptionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDwsEventSubscriptionsResponse
+func (client *Client) ListDwsEventSubscriptionsWithOptions(request *ListDwsEventSubscriptionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDwsEventSubscriptionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CursorId) {
+		body["cursorId"] = request.CursorId
+	}
+
+	if !dara.IsNil(request.EventKey) {
+		body["eventKey"] = request.EventKey
+	}
+
+	if !dara.IsNil(request.IncludeItems) {
+		body["includeItems"] = request.IncludeItems
+	}
+
+	if !dara.IsNil(request.Limit) {
+		body["limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.State) {
+		body["state"] = request.State
+	}
+
+	if !dara.IsNil(request.UserId) {
+		body["userId"] = request.UserId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDwsEventSubscriptions"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/subscription/list"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDwsEventSubscriptionsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询DWS个人事件逻辑订阅列表
+//
+// @param request - ListDwsEventSubscriptionsRequest
+//
+// @return ListDwsEventSubscriptionsResponse
+func (client *Client) ListDwsEventSubscriptions(request *ListDwsEventSubscriptionsRequest) (_result *ListDwsEventSubscriptionsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &ListDwsEventSubscriptionsResponse{}
+	_body, _err := client.ListDwsEventSubscriptionsWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -27018,6 +27170,84 @@ func (client *Client) SubscribeCalendar(request *SubscribeCalendarRequest) (_res
 
 // Summary:
 //
+// 应用订阅DWS个人事件
+//
+// @param request - SubscribeDwsEventRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubscribeDwsEventResponse
+func (client *Client) SubscribeDwsEventWithOptions(request *SubscribeDwsEventRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SubscribeDwsEventResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		body["clientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.EventKey) {
+		body["eventKey"] = request.EventKey
+	}
+
+	if !dara.IsNil(request.FilterConditions) {
+		body["filterConditions"] = request.FilterConditions
+	}
+
+	if !dara.IsNil(request.UserId) {
+		body["userId"] = request.UserId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubscribeDwsEvent"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/subscribe"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubscribeDwsEventResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 应用订阅DWS个人事件
+//
+// @param request - SubscribeDwsEventRequest
+//
+// @return SubscribeDwsEventResponse
+func (client *Client) SubscribeDwsEvent(request *SubscribeDwsEventRequest) (_result *SubscribeDwsEventResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &SubscribeDwsEventResponse{}
+	_body, _err := client.SubscribeDwsEventWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 订阅文件变更事件
 //
 // @param tmpReq - SubscribeEventRequest
@@ -27583,6 +27813,76 @@ func (client *Client) UnsubscribeCalendar(request *UnsubscribeCalendarRequest) (
 	headers := &UnsubscribeCalendarHeaders{}
 	_result = &UnsubscribeCalendarResponse{}
 	_body, _err := client.UnsubscribeCalendarWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 应用取消订阅DWS个人事件
+//
+// @param request - UnsubscribeDwsEventRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UnsubscribeDwsEventResponse
+func (client *Client) UnsubscribeDwsEventWithOptions(request *UnsubscribeDwsEventRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UnsubscribeDwsEventResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.FilterConditions) {
+		body["filterConditions"] = request.FilterConditions
+	}
+
+	if !dara.IsNil(request.SubscriptionId) {
+		body["subscriptionId"] = request.SubscriptionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UnsubscribeDwsEvent"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/unsubscribe"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UnsubscribeDwsEventResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 应用取消订阅DWS个人事件
+//
+// @param request - UnsubscribeDwsEventRequest
+//
+// @return UnsubscribeDwsEventResponse
+func (client *Client) UnsubscribeDwsEvent(request *UnsubscribeDwsEventRequest) (_result *UnsubscribeDwsEventResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &UnsubscribeDwsEventResponse{}
+	_body, _err := client.UnsubscribeDwsEventWithOptions(request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

@@ -9317,6 +9317,53 @@ func (client *Client) GetDocContentTakIdWithContext(ctx context.Context, tmpReq 
 
 // Summary:
 //
+// 查询DWS个人事件逻辑订阅详情
+//
+// @param request - GetDwsEventSubscriptionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetDwsEventSubscriptionResponse
+func (client *Client) GetDwsEventSubscriptionWithContext(ctx context.Context, request *GetDwsEventSubscriptionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetDwsEventSubscriptionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.SubscriptionId) {
+		body["subscriptionId"] = request.SubscriptionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetDwsEventSubscription"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/subscription/get"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetDwsEventSubscriptionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // 查询单个日程详情
 //
 // @param request - GetEventRequest
@@ -14824,7 +14871,7 @@ func (client *Client) InvokeContainerWithContext(ctx context.Context, request *I
 
 // Summary:
 //
-// # InvokeDesktopService2
+// 支持调用员工云上办公电脑中的开放服务，务必保障仅限员工本人操作
 //
 // @param request - InvokeDesktopServiceRequest
 //
@@ -15399,6 +15446,73 @@ func (client *Client) ListDriveSpacesWithContext(ctx context.Context, tmpReq *Li
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListDriveSpacesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 分页查询DWS个人事件逻辑订阅列表
+//
+// @param request - ListDwsEventSubscriptionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListDwsEventSubscriptionsResponse
+func (client *Client) ListDwsEventSubscriptionsWithContext(ctx context.Context, request *ListDwsEventSubscriptionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListDwsEventSubscriptionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.CursorId) {
+		body["cursorId"] = request.CursorId
+	}
+
+	if !dara.IsNil(request.EventKey) {
+		body["eventKey"] = request.EventKey
+	}
+
+	if !dara.IsNil(request.IncludeItems) {
+		body["includeItems"] = request.IncludeItems
+	}
+
+	if !dara.IsNil(request.Limit) {
+		body["limit"] = request.Limit
+	}
+
+	if !dara.IsNil(request.State) {
+		body["state"] = request.State
+	}
+
+	if !dara.IsNil(request.UserId) {
+		body["userId"] = request.UserId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListDwsEventSubscriptions"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/subscription/list"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListDwsEventSubscriptionsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -21974,6 +22088,65 @@ func (client *Client) SubscribeCalendarWithContext(ctx context.Context, request 
 
 // Summary:
 //
+// 应用订阅DWS个人事件
+//
+// @param request - SubscribeDwsEventRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return SubscribeDwsEventResponse
+func (client *Client) SubscribeDwsEventWithContext(ctx context.Context, request *SubscribeDwsEventRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *SubscribeDwsEventResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		body["clientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.EventKey) {
+		body["eventKey"] = request.EventKey
+	}
+
+	if !dara.IsNil(request.FilterConditions) {
+		body["filterConditions"] = request.FilterConditions
+	}
+
+	if !dara.IsNil(request.UserId) {
+		body["userId"] = request.UserId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("SubscribeDwsEvent"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/subscribe"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &SubscribeDwsEventResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // 订阅文件变更事件
 //
 // @param tmpReq - SubscribeEventRequest
@@ -22428,6 +22601,57 @@ func (client *Client) UnsubscribeCalendarWithContext(ctx context.Context, reques
 		BodyType:    dara.String("json"),
 	}
 	_result = &UnsubscribeCalendarResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 应用取消订阅DWS个人事件
+//
+// @param request - UnsubscribeDwsEventRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UnsubscribeDwsEventResponse
+func (client *Client) UnsubscribeDwsEventWithContext(ctx context.Context, request *UnsubscribeDwsEventRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UnsubscribeDwsEventResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.FilterConditions) {
+		body["filterConditions"] = request.FilterConditions
+	}
+
+	if !dara.IsNil(request.SubscriptionId) {
+		body["subscriptionId"] = request.SubscriptionId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UnsubscribeDwsEvent"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/ai/v1/dws/event/unsubscribe"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UnsubscribeDwsEventResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
