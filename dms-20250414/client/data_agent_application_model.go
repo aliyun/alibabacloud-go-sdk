@@ -39,12 +39,18 @@ type iDataAgentApplication interface {
 	GetLastRequest() *DataAgentApplicationLastRequest
 	SetMainUid(v string) *DataAgentApplication
 	GetMainUid() *string
+	SetNetworkMode(v string) *DataAgentApplication
+	GetNetworkMode() *string
 	SetObservationStale(v bool) *DataAgentApplication
 	GetObservationStale() *bool
+	SetPublicAccessEnabled(v bool) *DataAgentApplication
+	GetPublicAccessEnabled() *bool
 	SetReady(v bool) *DataAgentApplication
 	GetReady() *bool
 	SetRegion(v string) *DataAgentApplication
 	GetRegion() *string
+	SetSecurityGroupId(v string) *DataAgentApplication
+	GetSecurityGroupId() *string
 	SetSessionId(v string) *DataAgentApplication
 	GetSessionId() *string
 	SetStatus(v string) *DataAgentApplication
@@ -64,7 +70,7 @@ type DataAgentApplication struct {
 	//
 	// avgwuxxxxxxxxhldt7el9
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// The stable identifier of the application.
+	// The stable ID of the application.
 	//
 	// example:
 	//
@@ -76,7 +82,7 @@ type DataAgentApplication struct {
 	//
 	// test-app-name
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The access URL of the application. This URL is generated and returned as-is by RM when the deployment snapshot ready=true, and is not filtered again based on Status or ObservationStale. If not provided, this parameter is empty or omitted.
+	// The access URL of the application. The URL is generated and returned as-is by the RM when the deployment snapshot ready=true, and is not filtered again by Status or ObservationStale. If not provided, it is empty or omitted.
 	//
 	// example:
 	//
@@ -88,7 +94,7 @@ type DataAgentApplication struct {
 	//
 	// {}
 	ApplicationExtraInfo *string `json:"ApplicationExtraInfo,omitempty" xml:"ApplicationExtraInfo,omitempty"`
-	// The control revision number of the application. The initial value is 0. This number increments after a control request is accepted and can be passed as ExpectedRevision.
+	// The control revision number of the application. The initial value is 0. The value increments after a control request is accepted and can be passed as ExpectedRevision.
 	//
 	// example:
 	//
@@ -130,7 +136,7 @@ type DataAgentApplication struct {
 	//
 	// 2026-09-12T10:40:12.000+00:00
 	GmtCreated *string `json:"GmtCreated,omitempty" xml:"GmtCreated,omitempty"`
-	// The time when the application was last modified.
+	// The time when the application was modified.
 	//
 	// example:
 	//
@@ -144,13 +150,25 @@ type DataAgentApplication struct {
 	//
 	// 1673828888852166
 	MainUid *string `json:"MainUid,omitempty" xml:"MainUid,omitempty"`
-	// Specifies whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
+	// The network interface mode of the currently running instance.
+	//
+	// example:
+	//
+	// single
+	NetworkMode *string `json:"NetworkMode,omitempty" xml:"NetworkMode,omitempty"`
+	// Indicates whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.
 	//
 	// example:
 	//
 	// false
 	ObservationStale *bool `json:"ObservationStale,omitempty" xml:"ObservationStale,omitempty"`
-	// Specifies whether the current platform service is available. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
+	// Specifies whether public network access is enabled for the application. A value of true indicates that public network access is expected to be enabled, and a value of false indicates that it is disabled. This does not indicate that public network access is available.
+	//
+	// example:
+	//
+	// false
+	PublicAccessEnabled *bool `json:"PublicAccessEnabled,omitempty" xml:"PublicAccessEnabled,omitempty"`
+	// The availability of the current platform service. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.
 	//
 	// example:
 	//
@@ -162,45 +180,19 @@ type DataAgentApplication struct {
 	//
 	// cn-hangzhou
 	Region *string `json:"Region,omitempty" xml:"Region,omitempty"`
+	// The ID of the tenant security group actually bound to the currently running dual-ENI instance, including the tenant security group managed by the RM. If the instance has a single ENI, no running instance exists, or the snapshot does not record this ID, this parameter is empty.
+	//
+	// example:
+	//
+	// sg-example
+	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
 	// The ID of the current or most recently associated session.
 	//
 	// example:
 	//
 	// axc3lsxxxxxxxxxdapwe
 	SessionId *string `json:"SessionId,omitempty" xml:"SessionId,omitempty"`
-	// The status of the application. Valid values:
-	//
-	// - REGISTERED
-	//
-	// - PREPARING
-	//
-	// - WAITING_AGREEMENT: Indicates that the system is waiting for the owner of the target workspace to sign a valid agreement. The original deployment or restart request is still being executed. After the agreement is signed, RM automatically resumes the original request.
-	//
-	// - SEALING
-	//
-	// - REVIEWING
-	//
-	// - DEPLOYING
-	//
-	// - DEPLOYED
-	//
-	// - DEPLOY_FAILED
-	//
-	// - STOPPING
-	//
-	// - STOPPED
-	//
-	// - STOP_FAILED
-	//
-	// - RECOVERING
-	//
-	// - UNAVAILABLE
-	//
-	// - DELETING
-	//
-	// - DELETE_FAILED
-	//
-	// - DELETED: The logical deletion terminal state. The application no longer appears in List or Describe operations.
+	// The status of the application. Valid values: REGISTERED, PREPARING, WAITING_AGREEMENT, SEALING, REVIEWING, DEPLOYING, DEPLOYED, DEPLOY_FAILED, STOPPING, STOPPED, STOP_FAILED, RECOVERING, UNAVAILABLE, DELETING, DELETE_FAILED, and DELETED. WAITING_AGREEMENT indicates that the system is waiting for the owner of the target workspace to sign a valid agreement, the original deployment or restart request is still being executed, and the resource manager (RM) automatically resumes the original request after the agreement is signed. DELETED is the final state of logical deletion and no longer appears in List or Describe operations.
 	//
 	// example:
 	//
@@ -294,8 +286,16 @@ func (s *DataAgentApplication) GetMainUid() *string {
 	return s.MainUid
 }
 
+func (s *DataAgentApplication) GetNetworkMode() *string {
+	return s.NetworkMode
+}
+
 func (s *DataAgentApplication) GetObservationStale() *bool {
 	return s.ObservationStale
+}
+
+func (s *DataAgentApplication) GetPublicAccessEnabled() *bool {
+	return s.PublicAccessEnabled
 }
 
 func (s *DataAgentApplication) GetReady() *bool {
@@ -304,6 +304,10 @@ func (s *DataAgentApplication) GetReady() *bool {
 
 func (s *DataAgentApplication) GetRegion() *string {
 	return s.Region
+}
+
+func (s *DataAgentApplication) GetSecurityGroupId() *string {
+	return s.SecurityGroupId
 }
 
 func (s *DataAgentApplication) GetSessionId() *string {
@@ -401,8 +405,18 @@ func (s *DataAgentApplication) SetMainUid(v string) *DataAgentApplication {
 	return s
 }
 
+func (s *DataAgentApplication) SetNetworkMode(v string) *DataAgentApplication {
+	s.NetworkMode = &v
+	return s
+}
+
 func (s *DataAgentApplication) SetObservationStale(v bool) *DataAgentApplication {
 	s.ObservationStale = &v
+	return s
+}
+
+func (s *DataAgentApplication) SetPublicAccessEnabled(v bool) *DataAgentApplication {
+	s.PublicAccessEnabled = &v
 	return s
 }
 
@@ -413,6 +427,11 @@ func (s *DataAgentApplication) SetReady(v bool) *DataAgentApplication {
 
 func (s *DataAgentApplication) SetRegion(v string) *DataAgentApplication {
 	s.Region = &v
+	return s
+}
+
+func (s *DataAgentApplication) SetSecurityGroupId(v string) *DataAgentApplication {
+	s.SecurityGroupId = &v
 	return s
 }
 
@@ -451,15 +470,7 @@ func (s *DataAgentApplication) Validate() error {
 }
 
 type DataAgentApplicationLastRequest struct {
-	// The control action. Valid values:
-	//
-	// - DEPLOY
-	//
-	// - STOP
-	//
-	// - RESTART
-	//
-	// - DELETE
+	// The control action. Valid values: DEPLOY, STOP, RESTART, and DELETE.
 	//
 	// example:
 	//

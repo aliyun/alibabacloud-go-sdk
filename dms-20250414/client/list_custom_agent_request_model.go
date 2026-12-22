@@ -58,7 +58,7 @@ type ListCustomAgentRequest struct {
 	//
 	// example:
 	//
-	// 测试Agent
+	// Test agent
 	SearchKey *string `json:"SearchKey,omitempty" xml:"SearchKey,omitempty"`
 	// The status of the custom agent.
 	//

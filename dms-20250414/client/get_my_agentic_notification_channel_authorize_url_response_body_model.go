@@ -42,11 +42,7 @@ type GetMyAgenticNotificationChannelAuthorizeUrlResponseBody struct {
 	//
 	// 0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request is successful. Valid values:
-	//
-	// - true: The request is successful.
-	//
-	// - false: The request fails.
+	// Indicates whether the request is successful. Valid values: true: The request is successful. false: The request fails.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -113,13 +109,13 @@ func (s *GetMyAgenticNotificationChannelAuthorizeUrlResponseBody) Validate() err
 }
 
 type GetMyAgenticNotificationChannelAuthorizeUrlResponseBodyData struct {
-	// The URL of the Lark OAuth authorization page. After the user opens the URL in a browser and completes the authorization, the system binds the Lark account as the notification identity for the current user, and the channel switch remains unchanged. The state parameter in the URL is valid for 180 seconds and can be used only once.
+	// The URL of the Lark OAuth authorization page. After the user opens the URL in a browser and completes the authorization, the system binds the Lark account as the notification identity of the current user. The channel switch remains unchanged. The state parameter in the URL is valid for 180 seconds and can be used only once.
 	//
 	// example:
 	//
 	// https://open.feishu.cn/open-apis/authen/v1/authorize?app_id=cli_a5f8e2d9c3b1****&redirect_uri=https%3A%2F%2Faig-dms-cn-hangzhou.aliyuncs.com%2Foauth%2Fmobile%2Ffeishu%2Fbind&state=eyJhbGciOiJIUzI1NiJ9****
 	AuthorizeUrl *string `json:"AuthorizeUrl,omitempty" xml:"AuthorizeUrl,omitempty"`
-	// The callback URL after the authorization is completed. You must add this URL to the redirect URL whitelist of the tenant\"s Lark application. Otherwise, the authorization fails.
+	// The callback URL after the authorization is completed. Add this URL to the redirect URL whitelist of the Lark application for the tenant. Otherwise, the authorization fails.
 	//
 	// example:
 	//

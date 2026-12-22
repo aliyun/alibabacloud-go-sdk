@@ -3466,6 +3466,82 @@ func (client *Client) DescribeDataAgentTheme(request *DescribeDataAgentThemeRequ
 
 // Summary:
 //
+// Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+//
+// @param tmpReq - DescribeDataAgentUserPermissionsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeDataAgentUserPermissionsResponse
+func (client *Client) DescribeDataAgentUserPermissionsWithOptions(tmpReq *DescribeDataAgentUserPermissionsRequest, runtime *dara.RuntimeOptions) (_result *DescribeDataAgentUserPermissionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &DescribeDataAgentUserPermissionsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.DatabaseScopes) {
+		request.DatabaseScopesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.DatabaseScopes, dara.String("DatabaseScopes"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DatabaseScopesShrink) {
+		query["DatabaseScopes"] = request.DatabaseScopesShrink
+	}
+
+	if !dara.IsNil(request.UserKey) {
+		query["UserKey"] = request.UserKey
+	}
+
+	if !dara.IsNil(request.WorkspaceId) {
+		query["WorkspaceId"] = request.WorkspaceId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeDataAgentUserPermissions"),
+		Version:     dara.String("2025-04-14"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeDataAgentUserPermissionsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the computed data permissions of a specified user for administrators, including the default data access policy, table permissions, and row and column permissions.
+//
+// @param request - DescribeDataAgentUserPermissionsRequest
+//
+// @return DescribeDataAgentUserPermissionsResponse
+func (client *Client) DescribeDataAgentUserPermissions(request *DescribeDataAgentUserPermissionsRequest) (_result *DescribeDataAgentUserPermissionsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeDataAgentUserPermissionsResponse{}
+	_body, _err := client.DescribeDataAgentUserPermissionsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details of a specific document.
 //
 // @param request - DescribeDocumentRequest

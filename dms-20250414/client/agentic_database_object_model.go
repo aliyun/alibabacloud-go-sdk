@@ -13,8 +13,6 @@ type iAgenticDatabaseObject interface {
 	GetDatabaseQualifiedName() *string
 	SetDatabaseUuid(v string) *AgenticDatabaseObject
 	GetDatabaseUuid() *string
-	SetDdlSql(v string) *AgenticDatabaseObject
-	GetDdlSql() *string
 	SetObjectName(v string) *AgenticDatabaseObject
 	GetObjectName() *string
 	SetObjectQualifiedName(v string) *AgenticDatabaseObject
@@ -26,7 +24,6 @@ type iAgenticDatabaseObject interface {
 type AgenticDatabaseObject struct {
 	DatabaseQualifiedName *string `json:"DatabaseQualifiedName,omitempty" xml:"DatabaseQualifiedName,omitempty"`
 	DatabaseUuid          *string `json:"DatabaseUuid,omitempty" xml:"DatabaseUuid,omitempty"`
-	DdlSql                *string `json:"DdlSql,omitempty" xml:"DdlSql,omitempty"`
 	ObjectName            *string `json:"ObjectName,omitempty" xml:"ObjectName,omitempty"`
 	ObjectQualifiedName   *string `json:"ObjectQualifiedName,omitempty" xml:"ObjectQualifiedName,omitempty"`
 	ObjectType            *string `json:"ObjectType,omitempty" xml:"ObjectType,omitempty"`
@@ -48,10 +45,6 @@ func (s *AgenticDatabaseObject) GetDatabaseUuid() *string {
 	return s.DatabaseUuid
 }
 
-func (s *AgenticDatabaseObject) GetDdlSql() *string {
-	return s.DdlSql
-}
-
 func (s *AgenticDatabaseObject) GetObjectName() *string {
 	return s.ObjectName
 }
@@ -71,11 +64,6 @@ func (s *AgenticDatabaseObject) SetDatabaseQualifiedName(v string) *AgenticDatab
 
 func (s *AgenticDatabaseObject) SetDatabaseUuid(v string) *AgenticDatabaseObject {
 	s.DatabaseUuid = &v
-	return s
-}
-
-func (s *AgenticDatabaseObject) SetDdlSql(v string) *AgenticDatabaseObject {
-	s.DdlSql = &v
 	return s
 }
 
