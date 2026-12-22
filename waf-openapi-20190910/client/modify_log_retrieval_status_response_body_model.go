@@ -1,0 +1,44 @@
+// This file is auto-generated, don't edit it. Thanks.
+package client
+
+import (
+	"github.com/alibabacloud-go/tea/dara"
+)
+
+type iModifyLogRetrievalStatusResponseBody interface {
+	dara.Model
+	String() string
+	GoString() string
+	SetRequestId(v string) *ModifyLogRetrievalStatusResponseBody
+	GetRequestId() *string
+}
+
+type ModifyLogRetrievalStatusResponseBody struct {
+	// The ID of the request.
+	//
+	// example:
+	//
+	// D7861F61-5B61-46CE-A47C-6B19160D5EB0
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+}
+
+func (s ModifyLogRetrievalStatusResponseBody) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ModifyLogRetrievalStatusResponseBody) GoString() string {
+	return s.String()
+}
+
+func (s *ModifyLogRetrievalStatusResponseBody) GetRequestId() *string {
+	return s.RequestId
+}
+
+func (s *ModifyLogRetrievalStatusResponseBody) SetRequestId(v string) *ModifyLogRetrievalStatusResponseBody {
+	s.RequestId = &v
+	return s
+}
+
+func (s *ModifyLogRetrievalStatusResponseBody) Validate() error {
+	return dara.Validate(s)
+}
