@@ -24,13 +24,13 @@ type iResumePhysicalNodeResponseBody interface {
 }
 
 type ResumePhysicalNodeResponseBody struct {
-	// The error code. A value of OK indicates that the request is normal.
+	// The error code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code returned by the backend.
+	// The HTTP status code of the backend response.
 	//
 	// example:
 	//
@@ -138,7 +138,7 @@ type ResumePhysicalNodeResponseBodyNodeOperateResultList struct {
 	//
 	// example:
 	//
-	// xx
+	// Failed to resume node scheduling
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The node ID.
 	//

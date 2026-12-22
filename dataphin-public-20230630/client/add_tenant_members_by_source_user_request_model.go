@@ -105,7 +105,7 @@ type AddTenantMembersBySourceUserRequestAddCommandSourceUserList struct {
 	//
 	// 123@xx.com
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
-	// The DingTalk number.
+	// The DingTalk ID.
 	//
 	// example:
 	//
@@ -115,7 +115,7 @@ type AddTenantMembersBySourceUserRequestAddCommandSourceUserList struct {
 	//
 	// example:
 	//
-	// xxTest
+	// xx test
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
 	// The email address.
 	//
@@ -134,7 +134,12 @@ type AddTenantMembersBySourceUserRequestAddCommandSourceUserList struct {
 	// example:
 	//
 	// 2323131
-	SourceId   *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
+	SourceId *string `json:"SourceId,omitempty" xml:"SourceId,omitempty"`
+	// The source type.
+	//
+	// example:
+	//
+	// aliyun
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
 }
 

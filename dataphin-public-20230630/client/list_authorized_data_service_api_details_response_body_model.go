@@ -132,7 +132,7 @@ func (s *ListAuthorizedDataServiceApiDetailsResponseBody) Validate() error {
 type ListAuthorizedDataServiceApiDetailsResponseBodyResult struct {
 	// The list of authorized API details.
 	Data []*ListAuthorizedDataServiceApiDetailsResponseBodyResultData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The total number of returned entries.
+	// The total count.
 	//
 	// example:
 	//
@@ -198,7 +198,7 @@ type ListAuthorizedDataServiceApiDetailsResponseBodyResultData struct {
 	//
 	// 12345
 	AppId *int64 `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The type of the permission.
+	// The permission type.
 	//
 	// example:
 	//
@@ -367,13 +367,41 @@ type ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorizedDevRetur
 	//
 	// 1
 	IsAuthorized *int32 `json:"IsAuthorized,omitempty" xml:"IsAuthorized,omitempty"`
-	// The data type of the parameter.
+	// The data type of the parameter. Valid values:
+	//
+	// - 3: Long integer.
+	//
+	// - 0: String.
+	//
+	// - 4: Single-precision floating-point number.
+	//
+	// - 11: Array.
+	//
+	// - 8: Binary data.
+	//
+	// - 2: Short integer.
+	//
+	// - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// - 1: Integer.
+	//
+	// - 12: Integer array.
+	//
+	// - 9: High-precision decimal number.
+	//
+	// - 6: Byte.
+	//
+	// - 5: Double-precision floating-point number.
+	//
+	// - 13: String array.
+	//
+	// - 7: Boolean.
 	//
 	// example:
 	//
 	// 0
 	ParameterDataType *int32 `json:"ParameterDataType,omitempty" xml:"ParameterDataType,omitempty"`
-	// The description of the parameter.
+	// The description.
 	//
 	// example:
 	//
@@ -457,13 +485,41 @@ type ListAuthorizedDataServiceApiDetailsResponseBodyResultDataAuthorizedProdRetu
 	//
 	// 1
 	IsAuthorized *int32 `json:"IsAuthorized,omitempty" xml:"IsAuthorized,omitempty"`
-	// The data type of the parameter.
+	// The data type of the parameter. Valid values:
+	//
+	// - 3: Long integer.
+	//
+	// - 0: String.
+	//
+	// - 4: Single-precision floating-point number.
+	//
+	// - 11: Array.
+	//
+	// - 8: Binary data.
+	//
+	// - 2: Short integer.
+	//
+	// - 10: Date and time in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// - 1: Integer.
+	//
+	// - 12: Integer array.
+	//
+	// - 9: High-precision decimal number.
+	//
+	// - 6: Byte.
+	//
+	// - 5: Double-precision floating-point number.
+	//
+	// - 13: String array.
+	//
+	// - 7: Boolean.
 	//
 	// example:
 	//
 	// 0
 	ParameterDataType *int32 `json:"ParameterDataType,omitempty" xml:"ParameterDataType,omitempty"`
-	// The description of the parameter.
+	// The description.
 	//
 	// example:
 	//

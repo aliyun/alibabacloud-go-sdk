@@ -30,7 +30,7 @@ type ListUsersResponseBody struct {
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code of the backend response.
+	// The HTTP status code returned by the backend.
 	//
 	// example:
 	//
@@ -254,7 +254,7 @@ type ListUsersResponseBodyPageResultUserList struct {
 	//
 	// 13800000000
 	MobilePhone *string `json:"MobilePhone,omitempty" xml:"MobilePhone,omitempty"`
-	// The user name.
+	// The username.
 	//
 	// example:
 	//

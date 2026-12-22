@@ -97,7 +97,7 @@ type AssignQualityRuleOfAllRuleScopeSchedulesRequestAssignCommand struct {
 	//
 	// example:
 	//
-	// Average
+	// 948193027
 	WatchId *int64 `json:"WatchId,omitempty" xml:"WatchId,omitempty"`
 }
 

@@ -104,7 +104,7 @@ func (s *UpdateDatasetRequest) Validate() error {
 type UpdateDatasetRequestUpdateCommand struct {
 	// The API information for online datasets.
 	ApiInfo *UpdateDatasetRequestUpdateCommandApiInfo `json:"ApiInfo,omitempty" xml:"ApiInfo,omitempty" type:"Struct"`
-	// The **content type**.
+	// The content type.
 	//
 	// example:
 	//
@@ -116,13 +116,13 @@ type UpdateDatasetRequestUpdateCommand struct {
 	//
 	// 78201
 	DataCellId *string `json:"DataCellId,omitempty" xml:"DataCellId,omitempty"`
-	// The **description**.
+	// The description.
 	//
 	// example:
 	//
 	// Test dataset
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The file ID, which is the file ID used during creation.
+	// The file ID used during creation.
 	//
 	// This parameter is required.
 	//
@@ -138,7 +138,7 @@ type UpdateDatasetRequestUpdateCommand struct {
 	//
 	// 7280832407583104
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The **metastore type**.
+	// The metastore type.
 	//
 	// example:
 	//
@@ -156,13 +156,13 @@ type UpdateDatasetRequestUpdateCommand struct {
 	//
 	// 300001391
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// **Dataset Scenarios:*	- `OFFLINE` (offline, default) / `REALTIME` (real-time).
+	// The dataset scenarios. Valid values: `OFFLINE` (offline, default) and `REALTIME` (real-time).
 	//
 	// example:
 	//
 	// OFFLINE
 	Scenario *string `json:"Scenario,omitempty" xml:"Scenario,omitempty"`
-	// The **storage type**.
+	// The storage type.
 	//
 	// example:
 	//
@@ -339,7 +339,7 @@ type UpdateDatasetRequestUpdateCommandApiInfo struct {
 	//
 	// 60
 	ExecTimeout *int32 `json:"ExecTimeout,omitempty" xml:"ExecTimeout,omitempty"`
-	// The execution mode. Valid values: 1: synchronous, 2: asynchronous.
+	// The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.
 	//
 	// example:
 	//
@@ -349,13 +349,13 @@ type UpdateDatasetRequestUpdateCommandApiInfo struct {
 	//
 	// example:
 	//
-	// 1011
+	// 216
 	OsApiGroup *int32 `json:"OsApiGroup,omitempty" xml:"OsApiGroup,omitempty"`
 	// The data service project.
 	//
 	// example:
 	//
-	// 1012
+	// 61
 	OsProject *int32 `json:"OsProject,omitempty" xml:"OsProject,omitempty"`
 	// The protocol type. Valid values: 1: HTTPS, 2: HTTP, 3: HTTP and HTTPS.
 	//
@@ -367,7 +367,7 @@ type UpdateDatasetRequestUpdateCommandApiInfo struct {
 	//
 	// example:
 	//
-	// 1
+	// 2
 	RequestMethod *int32 `json:"RequestMethod,omitempty" xml:"RequestMethod,omitempty"`
 	// The list of request parameters.
 	RequestParamList []*UpdateDatasetRequestUpdateCommandApiInfoRequestParamList `json:"RequestParamList,omitempty" xml:"RequestParamList,omitempty" type:"Repeated"`
@@ -497,35 +497,39 @@ type UpdateDatasetRequestUpdateCommandApiInfoRequestParamList struct {
 	//
 	// example:
 	//
-	// 1
+	// default
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
 	// The description.
 	//
 	// example:
 	//
-	// test
+	// test value
 	Descr *string `json:"Descr,omitempty" xml:"Descr,omitempty"`
 	// Specifies whether the parameter is a URL parameter.
 	IsUrl *bool `json:"IsUrl,omitempty" xml:"IsUrl,omitempty"`
 	// Specifies whether the parameter is required.
+	//
+	// example:
+	//
+	// false
 	Must *bool `json:"Must,omitempty" xml:"Must,omitempty"`
 	// The name of the parameter.
 	//
 	// example:
 	//
-	// col01
+	// test
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
 	// The type of the parameter.
 	//
 	// example:
 	//
-	// int
+	// STRING
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
-	// The example value.
+	// The sample value.
 	//
 	// example:
 	//
-	// 1
+	// test
 	Sample *string `json:"Sample,omitempty" xml:"Sample,omitempty"`
 }
 
@@ -609,27 +613,31 @@ type UpdateDatasetRequestUpdateCommandApiInfoResponseParamList struct {
 	//
 	// example:
 	//
-	// test
+	// test value
 	Descr *string `json:"Descr,omitempty" xml:"Descr,omitempty"`
 	// Specifies whether the parameter is a URL parameter.
+	//
+	// example:
+	//
+	// false
 	IsUrl *bool `json:"IsUrl,omitempty" xml:"IsUrl,omitempty"`
 	// The name of the parameter.
 	//
 	// example:
 	//
-	// col01
+	// test
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
 	// The type of the parameter.
 	//
 	// example:
 	//
-	// int
+	// STRING
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
-	// The example value.
+	// The sample value.
 	//
 	// example:
 	//
-	// 1
+	// test
 	Sample *string `json:"Sample,omitempty" xml:"Sample,omitempty"`
 }
 
@@ -695,7 +703,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfig struct {
 	FileStorageConfig *UpdateDatasetRequestUpdateCommandVersionConfigFileStorageConfig `json:"FileStorageConfig,omitempty" xml:"FileStorageConfig,omitempty" type:"Struct"`
 	// The metastore configuration.
 	MetadataStorageConfig *UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig `json:"MetadataStorageConfig,omitempty" xml:"MetadataStorageConfig,omitempty" type:"Struct"`
-	// The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+	// The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
 	RealtimeMetaTableConfig *UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig `json:"RealtimeMetaTableConfig,omitempty" xml:"RealtimeMetaTableConfig,omitempty" type:"Struct"`
 	// **The version description.**
 	//
@@ -885,7 +893,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig struct 
 	//
 	// HTML body extraction/test423/
 	DevSchema *string `json:"DevSchema,omitempty" xml:"DevSchema,omitempty"`
-	// Specifies whether to store the metadata in a new table or an existing table.
+	// The metadata storage mode.
 	//
 	// This parameter is required.
 	//
@@ -1009,7 +1017,7 @@ func (s *UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfig) Va
 }
 
 type UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSchema struct {
-	// The list of columns.
+	// The column list.
 	Columns []*UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSchemaColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
 }
 
@@ -1050,13 +1058,13 @@ type UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSch
 	//
 	// primary key
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+	// **The array element subtype. This parameter is valid only when the type is ARRAY.**
 	//
 	// example:
 	//
 	// INT64
 	ElementType *string `json:"ElementType,omitempty" xml:"ElementType,omitempty"`
-	// The maximum capacity of the array. This parameter is valid only when the column type is ARRAY. Default value: 4096.
+	// The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
 	//
 	// example:
 	//
@@ -1190,7 +1198,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSch
 	//
 	// example:
 	//
-	// instance:mongodb
+	// 0
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -1204,7 +1212,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTableSch
 	//
 	// example:
 	//
-	// {M:30, efConstruction:360}
+	// {"test":"test","test2":1}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
 	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
 	//
@@ -1282,7 +1290,7 @@ func (s *UpdateDatasetRequestUpdateCommandVersionConfigMetadataStorageConfigTabl
 }
 
 type UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig struct {
-	// The data source type of the metadata table. Only KAFKA is supported in the current version.
+	// The data source type of the meta table. Only KAFKA is supported in the current phase.
 	//
 	// This parameter is required.
 	//
@@ -1290,15 +1298,15 @@ type UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig struc
 	//
 	// KAFKA
 	DatasourceType *string `json:"DatasourceType,omitempty" xml:"DatasourceType,omitempty"`
-	// The name of the metadata table.
+	// The meta table name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Test metadata table
+	// Test meta table
 	MetaTableName *string `json:"MetaTableName,omitempty" xml:"MetaTableName,omitempty"`
-	// The ID of the project to which the metadata table belongs. Cross-project access is supported.
+	// The ID of the project to which the meta table belongs. Cross-project access is supported.
 	//
 	// This parameter is required.
 	//
@@ -1364,7 +1372,7 @@ func (s *UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfig) 
 }
 
 type UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchema struct {
-	// **The list of columns.**
+	// **The column list.**
 	Columns []*UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchemaColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
 }
 
@@ -1405,7 +1413,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableS
 	//
 	// happen time
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// **The subtype of the array element. This parameter is valid only when the column type is ARRAY.**
+	// **The array element subtype. This parameter is valid only when the type is ARRAY.**
 	//
 	// example:
 	//
@@ -1445,7 +1453,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableS
 	//
 	// false
 	Url *bool `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to specify the dimensions, index type, and similarity metric.
+	// The vector index configuration. Configure this parameter when the field type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
 	VectorIndexConfig *UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableSchemaColumnsVectorIndexConfig `json:"VectorIndexConfig,omitempty" xml:"VectorIndexConfig,omitempty" type:"Struct"`
 }
 
@@ -1545,7 +1553,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableS
 	//
 	// example:
 	//
-	// instance
+	// 0
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -1559,7 +1567,7 @@ type UpdateDatasetRequestUpdateCommandVersionConfigRealtimeMetaTableConfigTableS
 	//
 	// example:
 	//
-	// {M:30, efConstruction:360}
+	// {"test":"test","test2":1}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
 	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
 	//

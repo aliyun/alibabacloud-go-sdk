@@ -18,7 +18,7 @@ type iAddRegisterLineageRequest interface {
 }
 
 type AddRegisterLineageRequest struct {
-	// The command to register data lineage.
+	// The command for registering lineage.
 	//
 	// This parameter is required.
 	AddRegisterLineageCommand *AddRegisterLineageRequestAddRegisterLineageCommand `json:"AddRegisterLineageCommand,omitempty" xml:"AddRegisterLineageCommand,omitempty" type:"Struct"`
@@ -30,7 +30,7 @@ type AddRegisterLineageRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator ID.
+	// The operator user ID.
 	//
 	// example:
 	//
@@ -83,11 +83,15 @@ func (s *AddRegisterLineageRequest) Validate() error {
 }
 
 type AddRegisterLineageRequestAddRegisterLineageCommand struct {
-	// Specifies whether to check the existence of the asset itself. Default value: false.
+	// Specifies whether to verify the existence of the asset. By default, the existence is not verified.
 	CheckAssetExist *bool `json:"CheckAssetExist,omitempty" xml:"CheckAssetExist,omitempty"`
-	// The detailed lineages. For tables, the detailed lineages refer to field lineages. Leave this parameter empty if you do not want to add field lineages.
+	// The detailed lineage. For tables, detailed lineage refers to column lineage. Leave this parameter empty if you do not want to add column lineage.
 	DetailedLineages []*AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineages `json:"DetailedLineages,omitempty" xml:"DetailedLineages,omitempty" type:"Repeated"`
 	// The lineage relationship properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	RelationProperties map[string]interface{} `json:"RelationProperties,omitempty" xml:"RelationProperties,omitempty"`
 	// The source asset.
 	//
@@ -268,7 +272,7 @@ func (s *AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineages) Val
 }
 
 type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource struct {
-	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//
@@ -281,6 +285,10 @@ type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource st
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//
@@ -288,7 +296,7 @@ type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource st
 	//
 	// odps.300000001.project1.table1.column1
 	Guid *string `json:"Guid,omitempty" xml:"Guid,omitempty"`
-	// The asset type. Specify this parameter based on the actual scenario.
+	// The asset type. Specify this parameter based on the actual situation.
 	//
 	// example:
 	//
@@ -300,19 +308,19 @@ type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSource st
 	//
 	// column1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+	// The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
 	//
 	// example:
 	//
 	// odps.300000001.project1.table1
 	ParentGuid *string `json:"ParentGuid,omitempty" xml:"ParentGuid,omitempty"`
-	// The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+	// The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
 	//
 	// example:
 	//
 	// BY_GUID, BY_PROPERTY
 	ReferenceType *string `json:"ReferenceType,omitempty" xml:"ReferenceType,omitempty"`
-	// The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//
@@ -414,7 +422,7 @@ func (s *AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesSourc
 }
 
 type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget struct {
-	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//
@@ -427,6 +435,10 @@ type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget st
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//
@@ -434,7 +446,7 @@ type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget st
 	//
 	// odps.300000001.project1.table1.column1
 	Guid *string `json:"Guid,omitempty" xml:"Guid,omitempty"`
-	// The asset type. Specify this parameter based on the actual scenario.
+	// The asset type. Specify this parameter based on the actual situation.
 	//
 	// example:
 	//
@@ -446,19 +458,19 @@ type AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarget st
 	//
 	// column1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The GUID of the parent asset. If the current object is a field, the parentGuid is the GUID of the table to which the field belongs.
+	// The GUID of the parent asset. If the current object is a column, the parentGuid is the GUID of the table to which the column belongs.
 	//
 	// example:
 	//
 	// odps.300000001.project1.table1
 	ParentGuid *string `json:"ParentGuid,omitempty" xml:"ParentGuid,omitempty"`
-	// The asset reference data type. Valid values: BY_GUID and BY_PROPERTY.
+	// The asset reference data type. Valid values: BY_GUID, BY_PROPERTY.
 	//
 	// example:
 	//
 	// BY_GUID, BY_PROPERTY
 	ReferenceType *string `json:"ReferenceType,omitempty" xml:"ReferenceType,omitempty"`
-	// The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//
@@ -560,7 +572,7 @@ func (s *AddRegisterLineageRequestAddRegisterLineageCommandDetailedLineagesTarge
 }
 
 type AddRegisterLineageRequestAddRegisterLineageCommandSource struct {
-	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//
@@ -573,6 +585,10 @@ type AddRegisterLineageRequestAddRegisterLineageCommandSource struct {
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//
@@ -586,7 +602,7 @@ type AddRegisterLineageRequestAddRegisterLineageCommandSource struct {
 	//
 	// PHYSICAL_TABLE, PHYSICAL_VIEW, PHYSICAL_MATERIALIZED_VIEW, DATASOURCE_TABLE, DATASOURCE_VIEW, DATASOURCE_MATERIALIZED_VIEW, DIM_NORMAL, DIM_LEVEL, DIM_ENUM, DIM_VIRTUAL, FACT_EVENT, FACT_PROCESS, FACT_SNAPSHOT, SUM_BIZ_UNIT
 	MetadataSubType *string `json:"MetadataSubType,omitempty" xml:"MetadataSubType,omitempty"`
-	// The Asset Type. Specify this parameter as needed.
+	// The Asset Type. Specify this parameter based on actual conditions.
 	//
 	// This parameter is required.
 	//
@@ -608,7 +624,7 @@ type AddRegisterLineageRequestAddRegisterLineageCommandSource struct {
 	//
 	// BY_GUID, BY_PROPERTY
 	ReferenceType *string `json:"ReferenceType,omitempty" xml:"ReferenceType,omitempty"`
-	// The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//
@@ -710,7 +726,7 @@ func (s *AddRegisterLineageRequestAddRegisterLineageCommandSource) Validate() er
 }
 
 type AddRegisterLineageRequestAddRegisterLineageCommandTarget struct {
-	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to Dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The catalog of the asset. For tables, the catalog of compute source tables or logical tables is uniformly set to dataphin. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//
@@ -723,6 +739,10 @@ type AddRegisterLineageRequestAddRegisterLineageCommandTarget struct {
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//
@@ -736,7 +756,7 @@ type AddRegisterLineageRequestAddRegisterLineageCommandTarget struct {
 	//
 	// PHYSICAL_TABLE, PHYSICAL_VIEW, PHYSICAL_MATERIALIZED_VIEW, DATASOURCE_TABLE, DATASOURCE_VIEW, DATASOURCE_MATERIALIZED_VIEW, DIM_NORMAL, DIM_LEVEL, DIM_ENUM, DIM_VIRTUAL, FACT_EVENT, FACT_PROCESS, FACT_SNAPSHOT, SUM_BIZ_UNIT
 	MetadataSubType *string `json:"MetadataSubType,omitempty" xml:"MetadataSubType,omitempty"`
-	// The Asset Type. Specify this parameter as needed.
+	// The Asset Type. Specify this parameter based on actual conditions.
 	//
 	// This parameter is required.
 	//
@@ -758,7 +778,7 @@ type AddRegisterLineageRequestAddRegisterLineageCommandTarget struct {
 	//
 	// BY_GUID, BY_PROPERTY
 	ReferenceType *string `json:"ReferenceType,omitempty" xml:"ReferenceType,omitempty"`
-	// The schema of the asset. For tables, this is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
+	// The schema of the asset. For tables, it is generally a project or a business unit. This property is used to identify the corresponding asset based on properties when ReferenceType is set to BY_PROPERTY. If ReferenceType is set to BY_GUID, this property is not required.
 	//
 	// example:
 	//

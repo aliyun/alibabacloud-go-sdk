@@ -102,9 +102,9 @@ func (s *CreateDatasetRequest) Validate() error {
 }
 
 type CreateDatasetRequestCreateCommand struct {
-	// The API information for the online dataset.
+	// The API information for online datasets.
 	ApiInfo *CreateDatasetRequestCreateCommandApiInfo `json:"ApiInfo,omitempty" xml:"ApiInfo,omitempty" type:"Struct"`
-	// The content type of the dataset. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
+	// The dataset content type. Valid values: GENERAL, TEXT, AUDIO, VIDEO, IMAGE, TABLE, and INDEX.
 	//
 	// This parameter is required.
 	//
@@ -124,7 +124,7 @@ type CreateDatasetRequestCreateCommand struct {
 	//
 	// Test dataset
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// **The directory (obtained from the file service by using the file ID).**
+	// **The directory, which is obtained from the file service by using the file ID.**
 	//
 	// This parameter is required.
 	//
@@ -144,13 +144,13 @@ type CreateDatasetRequestCreateCommand struct {
 	//
 	// POSTGRESQL
 	MetadataStorageType *string `json:"MetadataStorageType,omitempty" xml:"MetadataStorageType,omitempty"`
-	// The name of the dataset.
+	// The dataset name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// xx test
+	// xx_test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The list of owner IDs. Separate multiple IDs with commas.
 	//
@@ -158,7 +158,7 @@ type CreateDatasetRequestCreateCommand struct {
 	//
 	// 300000913
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+	// The dataset Scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
 	//
 	// This parameter is required.
 	//
@@ -172,7 +172,7 @@ type CreateDatasetRequestCreateCommand struct {
 	//
 	// OSS
 	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
-	// The type of the dataset. Valid values: FILE, TABLE, and HYBRID.
+	// The dataset type. Valid values: FILE, TABLE, and HYBRID.
 	//
 	// This parameter is required.
 	//
@@ -339,7 +339,7 @@ func (s *CreateDatasetRequestCreateCommand) Validate() error {
 }
 
 type CreateDatasetRequestCreateCommandApiInfo struct {
-	// The execution timeout period in seconds.
+	// The execution timeout in seconds.
 	//
 	// example:
 	//
@@ -349,25 +349,25 @@ type CreateDatasetRequestCreateCommandApiInfo struct {
 	//
 	// example:
 	//
-	// 1
+	// 2
 	ExecuteMode *int32 `json:"ExecuteMode,omitempty" xml:"ExecuteMode,omitempty"`
 	// The data service API group.
 	//
 	// example:
 	//
-	// 1011
+	// 217
 	OsApiGroup *int32 `json:"OsApiGroup,omitempty" xml:"OsApiGroup,omitempty"`
 	// The data service project.
 	//
 	// example:
 	//
-	// 1022
+	// 61
 	OsProject *int32 `json:"OsProject,omitempty" xml:"OsProject,omitempty"`
 	// The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
 	//
 	// example:
 	//
-	// 1
+	// 2
 	Protocol *int32 `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 	// The request method. Valid values: 1: GET. 2: LIST.
 	//
@@ -375,11 +375,11 @@ type CreateDatasetRequestCreateCommandApiInfo struct {
 	//
 	// 1
 	RequestMethod *int32 `json:"RequestMethod,omitempty" xml:"RequestMethod,omitempty"`
-	// The list of request parameters.
+	// The request parameter list.
 	RequestParamList []*CreateDatasetRequestCreateCommandApiInfoRequestParamList `json:"RequestParamList,omitempty" xml:"RequestParamList,omitempty" type:"Repeated"`
-	// The list of response parameters.
+	// The response parameter list.
 	ResponseParamList []*CreateDatasetRequestCreateCommandApiInfoResponseParamList `json:"ResponseParamList,omitempty" xml:"ResponseParamList,omitempty" type:"Repeated"`
-	// The timeout period in seconds.
+	// The timeout in seconds.
 	//
 	// example:
 	//
@@ -503,29 +503,33 @@ type CreateDatasetRequestCreateCommandApiInfoRequestParamList struct {
 	//
 	// example:
 	//
-	// test
+	// default
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
 	// The description.
 	//
 	// example:
 	//
-	// test
+	// test value
 	Descr *string `json:"Descr,omitempty" xml:"Descr,omitempty"`
 	// Specifies whether the parameter is a URL parameter.
 	IsUrl *bool `json:"IsUrl,omitempty" xml:"IsUrl,omitempty"`
 	// Specifies whether the parameter is required.
+	//
+	// example:
+	//
+	// false
 	Must *bool `json:"Must,omitempty" xml:"Must,omitempty"`
-	// The name of the parameter.
+	// The parameter name.
 	//
 	// example:
 	//
-	// col01
+	// test
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
-	// The type of the parameter.
+	// The parameter type.
 	//
 	// example:
 	//
-	// int
+	// string
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
 	// The sample value.
 	//
@@ -615,21 +619,25 @@ type CreateDatasetRequestCreateCommandApiInfoResponseParamList struct {
 	//
 	// example:
 	//
-	// test
+	// test value
 	Descr *string `json:"Descr,omitempty" xml:"Descr,omitempty"`
 	// Specifies whether the parameter is a URL parameter.
+	//
+	// example:
+	//
+	// false
 	IsUrl *bool `json:"IsUrl,omitempty" xml:"IsUrl,omitempty"`
-	// The name of the parameter.
+	// The parameter name.
 	//
 	// example:
 	//
-	// col01
+	// test
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
-	// The type of the parameter.
+	// The parameter type.
 	//
 	// example:
 	//
-	// int
+	// string
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
 	// The sample value.
 	//
@@ -701,7 +709,7 @@ type CreateDatasetRequestCreateCommandVersionConfig struct {
 	FileStorageConfig *CreateDatasetRequestCreateCommandVersionConfigFileStorageConfig `json:"FileStorageConfig,omitempty" xml:"FileStorageConfig,omitempty" type:"Struct"`
 	// The metastore configuration.
 	MetadataStorageConfig *CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig `json:"MetadataStorageConfig,omitempty" xml:"MetadataStorageConfig,omitempty" type:"Struct"`
-	// The real-time meta table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
+	// The real-time metadata table configuration. This configuration takes effect only when the metadata storage type is STREAM_TABLE.
 	RealtimeMetaTableConfig *CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig `json:"RealtimeMetaTableConfig,omitempty" xml:"RealtimeMetaTableConfig,omitempty" type:"Struct"`
 	// **The version description.**
 	//
@@ -871,7 +879,7 @@ func (s *CreateDatasetRequestCreateCommandVersionConfigFileStorageConfig) Valida
 }
 
 type CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig struct {
-	// The data source ID. The data source must match the metadata storage type.
+	// The data source ID.
 	//
 	// This parameter is required.
 	//
@@ -913,7 +921,7 @@ type CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfig struct 
 	//
 	// HTML body extraction/test423/
 	ProdSchema *string `json:"ProdSchema,omitempty" xml:"ProdSchema,omitempty"`
-	// The table name. Only lowercase letters, digits, and underscores (_) are allowed. The name must start with a lowercase letter and can be up to 64 characters in length.
+	// The table name.
 	//
 	// This parameter is required.
 	//
@@ -1096,7 +1104,7 @@ type CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSch
 	//
 	// false
 	Url *bool `json:"Url,omitempty" xml:"Url,omitempty"`
-	// The vector index configuration. This configuration is applied when the column type is FLOAT_VECTOR, FLOAT16_VECTOR, or BFLOAT16_VECTOR to set the dimensions, index type, and similarity metric.
+	// The vector index configuration.
 	VectorIndexConfig *CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSchemaColumnsVectorIndexConfig `json:"VectorIndexConfig,omitempty" xml:"VectorIndexConfig,omitempty" type:"Struct"`
 }
 
@@ -1196,7 +1204,7 @@ type CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSch
 	//
 	// example:
 	//
-	// instance:mongodb
+	// 1024
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -1210,9 +1218,9 @@ type CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSch
 	//
 	// example:
 	//
-	// {M:30, efConstruction:360}
+	// {"M":30,"efConstruction":360}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
-	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
 	//
 	// This parameter is required.
 	//
@@ -1220,7 +1228,7 @@ type CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTableSch
 	//
 	// AUTOINDEX
 	IndexType *string `json:"IndexType,omitempty" xml:"IndexType,omitempty"`
-	// The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+	// The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
 	//
 	// This parameter is required.
 	//
@@ -1288,7 +1296,7 @@ func (s *CreateDatasetRequestCreateCommandVersionConfigMetadataStorageConfigTabl
 }
 
 type CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig struct {
-	// The data source type of the meta table. Only KAFKA is supported in the current phase.
+	// The data source type of the metadata table. Only KAFKA is supported in the current phase.
 	//
 	// This parameter is required.
 	//
@@ -1296,15 +1304,15 @@ type CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfig struc
 	//
 	// KAFKA
 	DatasourceType *string `json:"DatasourceType,omitempty" xml:"DatasourceType,omitempty"`
-	// The name of the meta table.
+	// The name of the metadata table.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Test meta table
+	// Test metadata table
 	MetaTableName *string `json:"MetaTableName,omitempty" xml:"MetaTableName,omitempty"`
-	// The ID of the project to which the meta table belongs. Cross-project access is supported.
+	// The ID of the project to which the metadata table belongs. Cross-project access is supported.
 	//
 	// This parameter is required.
 	//
@@ -1551,7 +1559,7 @@ type CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfigTableS
 	//
 	// example:
 	//
-	// instance:MySQL.monitor
+	// 1024
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -1565,9 +1573,9 @@ type CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfigTableS
 	//
 	// example:
 	//
-	// {M:30, efConstruction:360}
+	// {"M":30,"efConstruction":360}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
-	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types. Valid values: AUTOINDEX, FLAT, IVF_FLAT, IVF_SQ8, IVF_PQ, IVF_RABITQ, HNSW, HNSW_SQ, HNSW_PQ, HNSW_PRQ, DISKANN, SCANN, AISAQ, and IVFFlat.
+	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
 	//
 	// This parameter is required.
 	//
@@ -1575,7 +1583,7 @@ type CreateDatasetRequestCreateCommandVersionConfigRealtimeMetaTableConfigTableS
 	//
 	// AUTOINDEX
 	IndexType *string `json:"IndexType,omitempty" xml:"IndexType,omitempty"`
-	// The similarity type. Default value: COSINE. Valid values: COSINE, L2, and IP.
+	// The similarity type. Valid values: COSINE, L2, and IP. Default value: COSINE.
 	//
 	// This parameter is required.
 	//

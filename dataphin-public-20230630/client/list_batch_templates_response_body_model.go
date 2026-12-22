@@ -188,7 +188,7 @@ type ListBatchTemplatesResponseBodyPageResultTemplateList struct {
 	//
 	// #!/bin/bash
 	//
-	// echo \\"hello world\\"
+	// echo \"hello world\"
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The current latest version.
 	//

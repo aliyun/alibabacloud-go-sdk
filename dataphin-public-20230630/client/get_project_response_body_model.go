@@ -140,13 +140,13 @@ type GetProjectResponseBodyProjectInfo struct {
 	//
 	// example:
 	//
-	// Business unit ID
+	// 8798110261502316
 	BizUnitId *int64 `json:"BizUnitId,omitempty" xml:"BizUnitId,omitempty"`
 	// The compute source ID.
 	//
 	// example:
 	//
-	// Dependent compute source ID
+	// 2069892475239384
 	ComputeSourceId *int64 `json:"ComputeSourceId,omitempty" xml:"ComputeSourceId,omitempty"`
 	// The compute source name.
 	//
@@ -228,7 +228,7 @@ type GetProjectResponseBodyProjectInfo struct {
 	//
 	// example:
 	//
-	// Dependent real-time compute source ID
+	// 2663991483850497
 	StreamComputeSourceId *int64 `json:"StreamComputeSourceId,omitempty" xml:"StreamComputeSourceId,omitempty"`
 	// The real-time compute source name.
 	//

@@ -34,7 +34,7 @@ type UpdateDatasetResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The details of the backend error.
+	// The details of the backend exception.
 	//
 	// example:
 	//

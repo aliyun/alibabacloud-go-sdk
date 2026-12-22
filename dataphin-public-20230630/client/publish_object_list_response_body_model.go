@@ -24,7 +24,7 @@ type iPublishObjectListResponseBody interface {
 }
 
 type PublishObjectListResponseBody struct {
-	// The error code. A value of OK indicates that the request is normal.
+	// The error code. A value of OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -126,7 +126,7 @@ func (s *PublishObjectListResponseBody) Validate() error {
 }
 
 type PublishObjectListResponseBodyPublishResult struct {
-	// The list of submit record IDs.
+	// The list of pending publish record IDs.
 	SubmitIdList []*int64 `json:"SubmitIdList,omitempty" xml:"SubmitIdList,omitempty" type:"Repeated"`
 }
 

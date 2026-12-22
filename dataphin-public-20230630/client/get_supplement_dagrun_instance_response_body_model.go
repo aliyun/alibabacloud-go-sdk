@@ -138,13 +138,13 @@ type GetSupplementDagrunInstanceResponseBodyInstanceList struct {
 	//
 	// example:
 	//
-	// 2024-04-01
+	// 1767323045000
 	BizDate *int64 `json:"BizDate,omitempty" xml:"BizDate,omitempty"`
 	// The scheduled date. The format is YYYY-MM-DD.
 	//
 	// example:
 	//
-	// 2024-04-02
+	// 1767323045000
 	DueTime *int64 `json:"DueTime,omitempty" xml:"DueTime,omitempty"`
 	// The execution duration. Unit: seconds.
 	//
@@ -156,7 +156,7 @@ type GetSupplementDagrunInstanceResponseBodyInstanceList struct {
 	//
 	// example:
 	//
-	// 2024-04-12 00:25:02
+	// 1767323105000
 	EndExecuteTime *int64 `json:"EndExecuteTime,omitempty" xml:"EndExecuteTime,omitempty"`
 	// The extended information. This includes specific information for instances of different business systems, such as the fileId of a pipeline, whether a logical table is a hierarchy dimension table, mid node information, and the instance output name.
 	//
@@ -182,7 +182,7 @@ type GetSupplementDagrunInstanceResponseBodyInstanceList struct {
 	//
 	// example:
 	//
-	// 2024-04-12 00:00:00
+	// 1767323045000
 	StartExecuteTime *int64 `json:"StartExecuteTime,omitempty" xml:"StartExecuteTime,omitempty"`
 	// The list of instance statuses. A physical instance list contains only one status. Valid values:
 	//

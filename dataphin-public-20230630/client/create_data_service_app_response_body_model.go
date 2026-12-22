@@ -34,7 +34,7 @@ type CreateDataServiceAppResponseBody struct {
 	//
 	// example:
 	//
-	// -809333788831
+	// 770
 	Data *int32 `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code.
 	//

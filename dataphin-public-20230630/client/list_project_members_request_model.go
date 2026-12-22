@@ -34,7 +34,7 @@ type ListProjectMembersRequest struct {
 	//
 	// example:
 	//
-	// 1030111021
+	// {"Env":"DEV","PageNo":1,"PageSize":20}
 	ListQuery *ListProjectMembersRequestListQuery `json:"ListQuery,omitempty" xml:"ListQuery,omitempty" type:"Struct"`
 	// The tenant ID.
 	//
@@ -106,7 +106,7 @@ func (s *ListProjectMembersRequest) Validate() error {
 }
 
 type ListProjectMembersRequestListQuery struct {
-	// The project environment.
+	// The environment identifier. Valid values: DEV and PROD. Set this parameter to DEV for DEV projects, and to PROD for PROD and BASIC projects.
 	//
 	// This parameter is required.
 	//
@@ -120,7 +120,7 @@ type ListProjectMembersRequestListQuery struct {
 	//
 	// 1
 	PageNo *int32 `json:"PageNo,omitempty" xml:"PageNo,omitempty"`
-	// The number of records per page.
+	// The number of entries per page.
 	//
 	// example:
 	//

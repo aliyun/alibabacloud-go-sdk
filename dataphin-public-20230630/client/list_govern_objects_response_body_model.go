@@ -36,7 +36,7 @@ type ListGovernObjectsResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The backend response exception details.
+	// The details of the backend response exception.
 	//
 	// example:
 	//
@@ -180,19 +180,19 @@ func (s *ListGovernObjectsResponseBodyPageResult) Validate() error {
 }
 
 type ListGovernObjectsResponseBodyPageResultData struct {
-	// The submission time.
+	// The time when the report was submitted.
 	//
 	// example:
 	//
 	// 2026-08-31 10:10:59
 	CommitTime *string `json:"CommitTime,omitempty" xml:"CommitTime,omitempty"`
-	// The governance object ID.
+	// The ID of the governance object.
 	//
 	// example:
 	//
 	// 139487419630
 	GovernItemId *int64 `json:"GovernItemId,omitempty" xml:"GovernItemId,omitempty"`
-	// The governance object ID.
+	// The ID of the governance object.
 	//
 	// example:
 	//
@@ -202,207 +202,27 @@ type ListGovernObjectsResponseBodyPageResultData struct {
 	IsRectify *bool `json:"IsRectify,omitempty" xml:"IsRectify,omitempty"`
 	// The list of owners.
 	Owners []*ListGovernObjectsResponseBodyPageResultDataOwners `json:"Owners,omitempty" xml:"Owners,omitempty" type:"Repeated"`
-	// The governance problem object.
+	// The governance issue object.
 	Problem *ListGovernObjectsResponseBodyPageResultDataProblem `json:"Problem,omitempty" xml:"Problem,omitempty" type:"Struct"`
 	// The property values.
 	//
 	// example:
 	//
-	// {
-	//
-	//                     "gmt_create": "2026-08-31 06:00:22.296",
-	//
-	//                     "index_compute_type": "",
-	//
-	//                     "table_env": "PROD",
-	//
-	//                     "table_datasource_id": "1",
-	//
-	//                     "owner_id": "300006218",
-	//
-	//                     "index_catalog": "",
-	//
-	//                     "qd_feature_owner": "",
-	//
-	//                     "rule_task_start_time": "2026-08-31 06:00:00",
-	//
-	//                     "table_id": "odps.300023201.fashion_ads.api2mysql_demo",
-	//
-	//                     "rule_strength": "WEAK",
-	//
-	//                     "table_biz_unit_name": "LD_Fashion",
-	//
-	//                     "table_name": "fashion_ads.api2mysql_demo",
-	//
-	//                     "index_type": "",
-	//
-	//                     "table_datasource_from": "META_DATA",
-	//
-	//                     "datasource_type": "MaxCompute",
-	//
-	//                     "datasource_scope": "OFFLINE",
-	//
-	//                     "template_zh_tw_name": "欄位空值校正",
-	//
-	//                     "problem_submit_type": "SYSTEM",
-	//
-	//                     "template_type": "FIELD_NULL_VALUE_VALIDATE",
-	//
-	//                     "index_name_cn": "",
-	//
-	//                     "datasource_name": "Dataphin",
-	//
-	//                     "id": "918363",
-	//
-	//                     "index_id": "",
-	//
-	//                     "validate_partition": "ds=\\"20260831\\"",
-	//
-	//                     "index_owner_id": "",
-	//
-	//                     "datasource_owner": "300006218",
-	//
-	//                     "rule_name": "date_odps_test_2025-09-22 20:32:07",
-	//
-	//                     "watch_type": "TABLE",
-	//
-	//                     "validate_status": "NOT_PASS",
-	//
-	//                     "qd_feature_id": "",
-	//
-	//                     "table_desc": "api2mysql_demo",
-	//
-	//                     "is_ignore": "false",
-	//
-	//                     "rule_desc": "",
-	//
-	//                     "table_partitioned": "true",
-	//
-	//                     "template_owner": "300006218",
-	//
-	//                     "index_biz_unit_id": "",
-	//
-	//                     "table_biz_unit_id": "6865277495315392",
-	//
-	//                     "index_biz_unit_name": "",
-	//
-	//                     "watch_env": "PROD",
-	//
-	//                     "problem_contact_other": "",
-	//
-	//                     "status": "NEW",
-	//
-	//                     "datasource_from": "META_DATA",
-	//
-	//                     "table_project_name": "fashion_ads",
-	//
-	//                     "tenant_id": "300023201",
-	//
-	//                     "datasource_env": "PROD",
-	//
-	//                     "template_en_name": "Verify Field Null Values",
-	//
-	//                     "commit_time": "2026-08-31 06:00:21.135",
-	//
-	//                     "gmt_modified": "2026-08-31 06:00:22.296",
-	//
-	//                     "qd_feature_name": "",
-	//
-	//                     "table_catalog": "fashion_ads",
-	//
-	//                     "rule_status": "ENABLE",
-	//
-	//                     "problem_contact_mail": "",
-	//
-	//                     "rule_task_status": "SUCCESS",
-	//
-	//                     "rule_validate_object_type": "COLUMN",
-	//
-	//                     "watch_status": "ENABLE",
-	//
-	//                     "index_guid": "",
-	//
-	//                     "system_template": "true",
-	//
-	//                     "quality_owners": "300006218",
-	//
-	//                     "index_name": "",
-	//
-	//                     "problem_contact_phone": "",
-	//
-	//                     "watch_task_id": "8325922",
-	//
-	//                     "rule_task_id": "8328383",
-	//
-	//                     "index_desc": "",
-	//
-	//                     "table_type": "PHYSICAL_TABLE",
-	//
-	//                     "table_project_id": "6865331520706176",
-	//
-	//                     "trace_id": "time:4326023",
-	//
-	//                     "datasource_id": "1",
-	//
-	//                     "qd_feature_code": "",
-	//
-	//                     "rule_validate_object_name": "date_odps",
-	//
-	//                     "problem_desc": "date_odps_test_2025-09-22 20:32:07",
-	//
-	//                     "table_owner": "300006218",
-	//
-	//                     "quality_owner_groups": "",
-	//
-	//                     "govern_item_id": "100",
-	//
-	//                     "rule_catalogs": "COMPLETENESS",
-	//
-	//                     "table_datasource_type": "MAX_COMPUTE",
-	//
-	//                     "template_zh_cn_name": "字段空值校验",
-	//
-	//                     "rule_task_biz_date": "20260831 06:00:00",
-	//
-	//                     "problem_types": "[{\\"value\\":\\"COMPLETENESS\\"}]",
-	//
-	//                     "rule_id": "4322944",
-	//
-	//                     "problem_attachment_file_ids": "null",
-	//
-	//                     "watch_name": "",
-	//
-	//                     "template_name": "",
-	//
-	//                     "schedule_params": "",
-	//
-	//                     "is_rectify": "false",
-	//
-	//                     "rule_task_end_time": "",
-	//
-	//                     "watch_id": "3841908",
-	//
-	//                     "validate_result": "false",
-	//
-	//                     "qd_feature_guid": "",
-	//
-	//                     "govern_object_id": "913836",
-	//
-	//                     "template_id": "100"
+	// {"status":"NEW","govern_object_id":"913836"}
 	Properties map[string]interface{} `json:"Properties,omitempty" xml:"Properties,omitempty"`
-	// The rectification ID.
+	// The ID of the rectification.
 	//
 	// example:
 	//
 	// -787032739353
 	RectifyId *int64 `json:"RectifyId,omitempty" xml:"RectifyId,omitempty"`
-	// The rectification name.
+	// The name of the rectification.
 	//
 	// example:
 	//
 	// Test rectification
 	RectifyName *string `json:"RectifyName,omitempty" xml:"RectifyName,omitempty"`
-	// The rectification status.
+	// The remediation status.
 	//
 	// example:
 	//
@@ -568,7 +388,7 @@ type ListGovernObjectsResponseBodyPageResultDataOwners struct {
 	//
 	// Yang Jing2088252351182803
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The user ID.
+	// The ID of the user.
 	//
 	// example:
 	//
@@ -607,7 +427,7 @@ func (s *ListGovernObjectsResponseBodyPageResultDataOwners) Validate() error {
 }
 
 type ListGovernObjectsResponseBodyPageResultDataProblem struct {
-	// The object ID.
+	// The ID of the object.
 	//
 	// example:
 	//
@@ -619,49 +439,49 @@ type ListGovernObjectsResponseBodyPageResultDataProblem struct {
 	//
 	// 913836
 	ParentObjectId *string `json:"ParentObjectId,omitempty" xml:"ParentObjectId,omitempty"`
-	// The contact email for governance issues.
+	// The contact email for the governance issue.
 	//
 	// example:
 	//
 	// 126983612986391@gamail.com
 	ProblemContactMail *string `json:"ProblemContactMail,omitempty" xml:"ProblemContactMail,omitempty"`
-	// Other contact information for the governance problem.
+	// The other contact information for the governance issue.
 	//
 	// example:
 	//
 	// Li Si
 	ProblemContactOther *string `json:"ProblemContactOther,omitempty" xml:"ProblemContactOther,omitempty"`
-	// The contact phone number for the governance problem.
+	// The contact phone number for the governance issue.
 	//
 	// example:
 	//
 	// 16278902467
 	ProblemContactPhone *string `json:"ProblemContactPhone,omitempty" xml:"ProblemContactPhone,omitempty"`
-	// The description of the governance problem.
+	// The description of the governance issue.
 	//
 	// example:
 	//
-	// Governance problem description
+	// Governance issue description
 	ProblemDesc *string `json:"ProblemDesc,omitempty" xml:"ProblemDesc,omitempty"`
-	// The submission method of the problem.
+	// The method used to submit the issue.
 	//
 	// example:
 	//
 	// SYSTEM
 	ProblemSubmitType *string `json:"ProblemSubmitType,omitempty" xml:"ProblemSubmitType,omitempty"`
-	// The user who submitted the problem.
+	// The user who submitted the issue.
 	//
 	// example:
 	//
 	// 123456
 	ProblemSubmitter *string `json:"ProblemSubmitter,omitempty" xml:"ProblemSubmitter,omitempty"`
-	// The username of the user who submitted the problem.
+	// The username of the user who submitted the issue.
 	//
 	// example:
 	//
 	// Zhang San
 	ProblemSubmitterUserName *string `json:"ProblemSubmitterUserName,omitempty" xml:"ProblemSubmitterUserName,omitempty"`
-	// The type of the governance problem.
+	// The type of the governance issue.
 	ProblemTypes []*string `json:"ProblemTypes,omitempty" xml:"ProblemTypes,omitempty" type:"Repeated"`
 }
 
@@ -768,19 +588,19 @@ func (s *ListGovernObjectsResponseBodyPageResultDataProblem) Validate() error {
 }
 
 type ListGovernObjectsResponseBodyPageResultDataRelatedKnowledge struct {
-	// The cause of the problem.
+	// The cause of the issue.
 	//
 	// example:
 	//
-	// Host exception, lossy instance migration
+	// Host exception, instance migrated with data loss
 	Cause *string `json:"Cause,omitempty" xml:"Cause,omitempty"`
 	// The description.
 	//
 	// example:
 	//
-	// Canary release list for the scheduled startup and shutdown business domain of stores\\n
+	// Store scheduled power-on and power-off business domain grayscale list\n
 	Desc *string `json:"Desc,omitempty" xml:"Desc,omitempty"`
-	// The knowledge ID.
+	// The ID of the knowledge.
 	//
 	// example:
 	//
@@ -792,7 +612,7 @@ type ListGovernObjectsResponseBodyPageResultDataRelatedKnowledge struct {
 	//
 	// -mnneiiwtemj-wjuggee
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The owner name.
+	// The name of the owner.
 	//
 	// example:
 	//

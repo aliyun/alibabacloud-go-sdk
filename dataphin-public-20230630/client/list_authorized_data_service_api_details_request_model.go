@@ -21,10 +21,6 @@ type ListAuthorizedDataServiceApiDetailsRequest struct {
 	// The query request.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 30001011
 	ListQuery *ListAuthorizedDataServiceApiDetailsRequestListQuery `json:"ListQuery,omitempty" xml:"ListQuery,omitempty" type:"Struct"`
 	// The tenant ID.
 	//
@@ -34,7 +30,7 @@ type ListAuthorizedDataServiceApiDetailsRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator ID.
+	// The operator user ID.
 	//
 	// example:
 	//
@@ -91,7 +87,7 @@ type ListAuthorizedDataServiceApiDetailsRequestListQuery struct {
 	//
 	// The application key.
 	//
-	// 	Notice: Deprecated. Use AppKeyStr.</notice>
+	// 	Notice: Deprecated. Use AppKeyStr instead.
 	//
 	// example:
 	//

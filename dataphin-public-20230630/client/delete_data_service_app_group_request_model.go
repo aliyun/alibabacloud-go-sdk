@@ -24,7 +24,7 @@ type DeleteDataServiceAppGroupRequest struct {
 	//
 	// example:
 	//
-	// 550980364236
+	// 2862
 	GroupId *int32 `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
 	// The tenant ID.
 	//

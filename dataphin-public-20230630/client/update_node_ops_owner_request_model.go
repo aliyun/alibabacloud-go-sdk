@@ -93,7 +93,7 @@ type UpdateNodeOpsOwnerRequestCommand struct {
 	//
 	// example:
 	//
-	// 123456
+	// ["30010012"]
 	OpsOwnerList []*string `json:"OpsOwnerList,omitempty" xml:"OpsOwnerList,omitempty" type:"Repeated"`
 }
 

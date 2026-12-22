@@ -26,7 +26,7 @@ type UpdateRowPermissionRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator user ID.
+	// The ID of the operator.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *UpdateRowPermissionRequest) Validate() error {
 }
 
 type UpdateRowPermissionRequestUpdateRowPermissionCommand struct {
-	// The mapping columns.
+	// The mapped columns.
 	//
 	// This parameter is required.
 	MappingColumns []*UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns `json:"MappingColumns,omitempty" xml:"MappingColumns,omitempty" type:"Repeated"`
@@ -209,13 +209,13 @@ func (s *UpdateRowPermissionRequestUpdateRowPermissionCommand) Validate() error 
 }
 
 type UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns struct {
-	// The mapping column description.
+	// The description of the mapped column.
 	//
 	// example:
 	//
 	// Business ID
 	ColumnDesc *string `json:"ColumnDesc,omitempty" xml:"ColumnDesc,omitempty"`
-	// The mapping column name.
+	// The name of the mapped column.
 	//
 	// This parameter is required.
 	//
@@ -223,7 +223,7 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns struct {
 	//
 	// business_id
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The mapping column type.
+	// The type of the mapped column.
 	//
 	// This parameter is required.
 	//
@@ -273,7 +273,7 @@ func (s *UpdateRowPermissionRequestUpdateRowPermissionCommandMappingColumns) Val
 }
 
 type UpdateRowPermissionRequestUpdateRowPermissionCommandRules struct {
-	// The rule expression.
+	// The rule expressions.
 	//
 	// This parameter is required.
 	Expressions []*UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions `json:"Expressions,omitempty" xml:"Expressions,omitempty" type:"Repeated"`
@@ -281,17 +281,17 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandRules struct {
 	//
 	// example:
 	//
-	// 0
+	// true
 	IsDelete *bool `json:"IsDelete,omitempty" xml:"IsDelete,omitempty"`
-	// The rule name.
+	// The name of the rule.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Control business ID greater than 100
+	// Control business IDs greater than 100
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The rule scope type.
+	// The scope type of the rule.
 	//
 	// This parameter is required.
 	//
@@ -299,7 +299,7 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandRules struct {
 	//
 	// SELECT_COLUMN
 	ScopeType *string `json:"ScopeType,omitempty" xml:"ScopeType,omitempty"`
-	// The rule status.
+	// The status of the rule.
 	//
 	// example:
 	//
@@ -394,7 +394,7 @@ func (s *UpdateRowPermissionRequestUpdateRowPermissionCommandRules) Validate() e
 }
 
 type UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions struct {
-	// The mapping column name.
+	// The name of the mapped column.
 	//
 	// This parameter is required.
 	//
@@ -402,7 +402,7 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions struct
 	//
 	// business_id
 	MappingColumnName *string `json:"MappingColumnName,omitempty" xml:"MappingColumnName,omitempty"`
-	// The expression operator.
+	// The operator of the expression.
 	//
 	// This parameter is required.
 	//
@@ -414,7 +414,7 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions struct
 	//
 	// This parameter is required.
 	SubConditions []interface{} `json:"SubConditions,omitempty" xml:"SubConditions,omitempty" type:"Repeated"`
-	// The expression type.
+	// The type of the expression.
 	//
 	// This parameter is required.
 	//
@@ -422,7 +422,7 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandRulesExpressions struct
 	//
 	// EXPRESSION
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The expression operand value.
+	// The values of the expression operands.
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 
@@ -570,7 +570,7 @@ func (s *UpdateRowPermissionRequestUpdateRowPermissionCommandRulesUserMappingLis
 }
 
 type UpdateRowPermissionRequestUpdateRowPermissionCommandTables struct {
-	// The table column.
+	// The column of the table.
 	//
 	// This parameter is required.
 	//
@@ -578,7 +578,7 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandTables struct {
 	//
 	// business_id
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The mapping column name.
+	// The name of the mapped column.
 	//
 	// This parameter is required.
 	//
@@ -586,7 +586,7 @@ type UpdateRowPermissionRequestUpdateRowPermissionCommandTables struct {
 	//
 	// business_id
 	MappingColumnName *string `json:"MappingColumnName,omitempty" xml:"MappingColumnName,omitempty"`
-	// The table GUID.
+	// The GUID of the table.
 	//
 	// This parameter is required.
 	//

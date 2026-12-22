@@ -22,9 +22,9 @@ type iPausePhysicalNodeRequest interface {
 type PausePhysicalNodeRequest struct {
 	// The environment identifier. Valid values:
 	//
-	// - DEV: Development environment.
+	// - DEV: development environment.
 	//
-	// - PROD: Production environment. This is the default value.
+	// - PROD: production environment. This is the default value.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type PausePhysicalNodeRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator user ID.
+	// The ID of the operator.
 	//
 	// example:
 	//

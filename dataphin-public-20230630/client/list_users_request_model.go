@@ -18,7 +18,7 @@ type iListUsersRequest interface {
 }
 
 type ListUsersRequest struct {
-	// The paged query for paging.
+	// The paging query.
 	//
 	// This parameter is required.
 	ListQuery *ListUsersRequestListQuery `json:"ListQuery,omitempty" xml:"ListQuery,omitempty" type:"Struct"`

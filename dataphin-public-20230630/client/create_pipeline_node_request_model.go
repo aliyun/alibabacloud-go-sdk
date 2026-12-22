@@ -190,7 +190,7 @@ type CreatePipelineNodeRequestCreatePipelineNodeCommandFileInfo struct {
 	//
 	// desc
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The full path of the parent directory of the file. If this parameter is left empty, the root directory \\"/\\" is used.
+	// The full path of the parent directory of the file. If this parameter is left empty, the root directory \"/\" is used.
 	//
 	// example:
 	//

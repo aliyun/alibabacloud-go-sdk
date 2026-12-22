@@ -34,7 +34,7 @@ type ListProjectMembersShrinkRequest struct {
 	//
 	// example:
 	//
-	// 1030111021
+	// {"Env":"DEV","PageNo":1,"PageSize":20}
 	ListQueryShrink *string `json:"ListQuery,omitempty" xml:"ListQuery,omitempty"`
 	// The tenant ID.
 	//

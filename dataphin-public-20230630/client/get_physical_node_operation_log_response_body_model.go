@@ -138,7 +138,7 @@ type GetPhysicalNodeOperationLogResponseBodyOperationLogList struct {
 	//
 	// example:
 	//
-	// xx
+	// gquag: 据务数例业示qrti_dkgg务务，示示数务，数业业业业
 	Context *string `json:"Context,omitempty" xml:"Context,omitempty"`
 	// The operation time. The format is YYYY-MM-DD HH:mm:ss.
 	//

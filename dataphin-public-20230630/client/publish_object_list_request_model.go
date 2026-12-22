@@ -26,7 +26,7 @@ type PublishObjectListRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator ID.
+	// The ID of the operator.
 	//
 	// example:
 	//
@@ -83,7 +83,7 @@ func (s *PublishObjectListRequest) Validate() error {
 }
 
 type PublishObjectListRequestPublishCommand struct {
-	// The publish comment. The maximum length is 1,024 characters.
+	// The publish information. The maximum length of the string is 1,024 characters.
 	//
 	// This parameter is required.
 	//
@@ -91,6 +91,12 @@ type PublishObjectListRequestPublishCommand struct {
 	//
 	// Publish
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
+	// Specifies whether to enable publish approval. Default value: false.
+	//
+	// example:
+	//
+	// true
+	OpenPublishApprove *bool `json:"OpenPublishApprove,omitempty" xml:"OpenPublishApprove,omitempty"`
 	// The project ID.
 	//
 	// This parameter is required.
@@ -99,7 +105,7 @@ type PublishObjectListRequestPublishCommand struct {
 	//
 	// 1234567
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of submit record IDs for the items to be published. A maximum of 50 submit IDs are supported.
+	// The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.
 	//
 	// This parameter is required.
 	SubmitIdList []*int64 `json:"SubmitIdList,omitempty" xml:"SubmitIdList,omitempty" type:"Repeated"`
@@ -117,6 +123,10 @@ func (s *PublishObjectListRequestPublishCommand) GetComment() *string {
 	return s.Comment
 }
 
+func (s *PublishObjectListRequestPublishCommand) GetOpenPublishApprove() *bool {
+	return s.OpenPublishApprove
+}
+
 func (s *PublishObjectListRequestPublishCommand) GetProjectId() *int64 {
 	return s.ProjectId
 }
@@ -127,6 +137,11 @@ func (s *PublishObjectListRequestPublishCommand) GetSubmitIdList() []*int64 {
 
 func (s *PublishObjectListRequestPublishCommand) SetComment(v string) *PublishObjectListRequestPublishCommand {
 	s.Comment = &v
+	return s
+}
+
+func (s *PublishObjectListRequestPublishCommand) SetOpenPublishApprove(v bool) *PublishObjectListRequestPublishCommand {
+	s.OpenPublishApprove = &v
 	return s
 }
 

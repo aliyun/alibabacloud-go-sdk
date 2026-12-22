@@ -34,7 +34,7 @@ type CreateRowPermissionResponseBody struct {
 	//
 	// example:
 	//
-	// true
+	// 482706153
 	Data *int64 `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The HTTP status code returned by the backend.
 	//

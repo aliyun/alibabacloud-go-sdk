@@ -50,9 +50,9 @@ type CreateNodeSupplementResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The submit ID.
 	//
-	// - Normal mode: The flow ID is returned.
+	// - Normal mode: the flow ID.
 	//
-	// - Massive mode: The submitted job ID is returned. You can call GetOperationSubmitStatus to query the submission status. After the submission succeeds, the flow ID is returned.
+	// - Massive mode: the submitted job ID. You can call GetOperationSubmitStatus to query the submission status. The flow ID is returned after the submission succeeds.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type CreateNodeSupplementResponseBody struct {
 	//
 	// example:
 	//
-	// true/false
+	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 

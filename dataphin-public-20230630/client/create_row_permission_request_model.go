@@ -260,11 +260,11 @@ type CreateRowPermissionRequestCreateRowPermissionCommandRules struct {
 	//
 	// This parameter is required.
 	Expressions []*CreateRowPermissionRequestCreateRowPermissionCommandRulesExpressions `json:"Expressions,omitempty" xml:"Expressions,omitempty" type:"Repeated"`
-	// Specifies whether to delete the rule.
+	// Indicates whether the rule is deleted.
 	//
 	// example:
 	//
-	// 1
+	// true
 	IsDelete *bool `json:"IsDelete,omitempty" xml:"IsDelete,omitempty"`
 	// The name of the rule.
 	//
@@ -272,7 +272,7 @@ type CreateRowPermissionRequestCreateRowPermissionCommandRules struct {
 	//
 	// example:
 	//
-	// Mid-end
+	// Middle platform
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
 	// The scope type of the rule.
 	//
@@ -478,10 +478,6 @@ type CreateRowPermissionRequestCreateRowPermissionCommandRulesUserMappingList st
 	// The accounts bound to the rule.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// PERSONAL
 	Accounts []*CreateRowPermissionRequestCreateRowPermissionCommandRulesUserMappingListAccounts `json:"Accounts,omitempty" xml:"Accounts,omitempty" type:"Repeated"`
 }
 

@@ -24,7 +24,7 @@ type iGetUserGroupResponseBody interface {
 }
 
 type GetUserGroupResponseBody struct {
-	// The error code. OK indicates that the request is normal.
+	// The error code. OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -138,11 +138,11 @@ type GetUserGroupResponseBodyUserGroupInfo struct {
 	Active *bool `json:"Active,omitempty" xml:"Active,omitempty"`
 	// The administrators of the user group.
 	AdminList []*GetUserGroupResponseBodyUserGroupInfoAdminList `json:"AdminList,omitempty" xml:"AdminList,omitempty" type:"Repeated"`
-	// The user group description.
+	// The description of the user group.
 	//
 	// example:
 	//
-	// xx
+	// Sample user group description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The user group ID.
 	//
@@ -154,9 +154,9 @@ type GetUserGroupResponseBodyUserGroupInfo struct {
 	//
 	// example:
 	//
-	// xx
+	// SECURITY_ADMIN
 	MyRole *string `json:"MyRole,omitempty" xml:"MyRole,omitempty"`
-	// The user group name.
+	// The name of the user group.
 	//
 	// example:
 	//
@@ -244,7 +244,7 @@ type GetUserGroupResponseBodyUserGroupInfoAdminList struct {
 	//
 	// example:
 	//
-	// xx
+	// example-user
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
 	// The username.
 	//

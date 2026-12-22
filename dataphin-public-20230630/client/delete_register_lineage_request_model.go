@@ -30,7 +30,7 @@ type DeleteRegisterLineageRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator.
+	// The operator ID.
 	//
 	// example:
 	//
@@ -85,7 +85,7 @@ func (s *DeleteRegisterLineageRequest) Validate() error {
 type DeleteRegisterLineageRequestDeleteRegisterLineageCommand struct {
 	// Specifies whether to automatically delete the object lineage after all detailed lineages are deleted. Default value: true.
 	CascadeDeleteLineage *bool `json:"CascadeDeleteLineage,omitempty" xml:"CascadeDeleteLineage,omitempty"`
-	// The detailed lineage. For tables, the detailed lineage refers to field lineage.
+	// The detailed lineages. For tables, detailed lineages refer to column lineages.
 	DetailedLineages []*DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineages `json:"DetailedLineages,omitempty" xml:"DetailedLineages,omitempty" type:"Repeated"`
 	// The source of the lineage.
 	//
@@ -101,7 +101,7 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommand struct {
 	//
 	// 300001234
 	TenantId *int64 `json:"TenantId,omitempty" xml:"TenantId,omitempty"`
-	// The ID of the current user.
+	// The current user ID.
 	//
 	// example:
 	//
@@ -270,6 +270,10 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesSou
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//
@@ -277,7 +281,7 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesSou
 	//
 	// odps.300000001.project1.table1
 	Guid *string `json:"Guid,omitempty" xml:"Guid,omitempty"`
-	// The asset type. Specify this parameter as needed.
+	// The asset type. Specify this parameter based on the actual scenario.
 	//
 	// example:
 	//
@@ -289,7 +293,7 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesSou
 	//
 	// column1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+	// The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
 	//
 	// example:
 	//
@@ -416,6 +420,10 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesTar
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//
@@ -423,7 +431,7 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesTar
 	//
 	// odps.300000001.project1.table1
 	Guid *string `json:"Guid,omitempty" xml:"Guid,omitempty"`
-	// The asset type. Specify this parameter as needed.
+	// The asset type. Specify this parameter based on the actual scenario.
 	//
 	// example:
 	//
@@ -435,7 +443,7 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandDetailedLineagesTar
 	//
 	// column1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The GUID of the parent asset. If the current object is a field, the parent GUID is the GUID of the table to which the field belongs.
+	// The GUID of the parent asset. If the current object is a column, the parent GUID is the GUID of the table to which the column belongs.
 	//
 	// example:
 	//
@@ -562,6 +570,10 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandSource struct {
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//
@@ -712,6 +724,10 @@ type DeleteRegisterLineageRequestDeleteRegisterLineageCommandTarget struct {
 	// DEV, PROD
 	Env *string `json:"Env,omitempty" xml:"Env,omitempty"`
 	// The extended properties.
+	//
+	// example:
+	//
+	// {"key":"value"}
 	ExtProperties map[string]interface{} `json:"ExtProperties,omitempty" xml:"ExtProperties,omitempty"`
 	// The GUID of the asset. This parameter is required when ReferenceType is set to BY_GUID.
 	//

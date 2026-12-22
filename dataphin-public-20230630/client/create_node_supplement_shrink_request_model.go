@@ -26,9 +26,9 @@ type CreateNodeSupplementShrinkRequest struct {
 	CreateCommandShrink *string `json:"CreateCommand,omitempty" xml:"CreateCommand,omitempty"`
 	// The environment identifier. Valid values:
 	//
-	// - DEV: development environment
+	// - DEV: development environment.
 	//
-	// - PROD: production environment (default)
+	// - PROD: production environment. This is the default value.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreateNodeSupplementShrinkRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator.
+	// The operator user ID.
 	//
 	// example:
 	//

@@ -24,25 +24,25 @@ type iPausePhysicalNodeResponseBody interface {
 }
 
 type PausePhysicalNodeResponseBody struct {
-	// The error code of the request. A value of OK indicates that the request is normal.
+	// The error code. A value of OK indicates that the request is normal.
 	//
 	// example:
 	//
 	// OK
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The HTTP status code of the backend response.
+	// The HTTP status code returned by the backend.
 	//
 	// example:
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message of the request.
+	// The error message.
 	//
 	// example:
 	//
 	// successful
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The results of pausing node scheduling.
+	// The results of the node scheduling pause operations.
 	NodeOperateResultList []*PausePhysicalNodeResponseBodyNodeOperateResultList `json:"NodeOperateResultList,omitempty" xml:"NodeOperateResultList,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -138,7 +138,7 @@ type PausePhysicalNodeResponseBodyNodeOperateResultList struct {
 	//
 	// example:
 	//
-	// xx
+	// Failed to pause node scheduling
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
 	// The node ID.
 	//

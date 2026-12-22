@@ -24,7 +24,7 @@ type iListProjectMembersResponseBody interface {
 }
 
 type ListProjectMembersResponseBody struct {
-	// The request error code. A value of OK indicates that the request is successful.
+	// The error code. OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -36,7 +36,7 @@ type ListProjectMembersResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The request error message.
+	// The error message.
 	//
 	// example:
 	//
@@ -198,21 +198,21 @@ type ListProjectMembersResponseBodyPageResultProjectMemberList struct {
 	//
 	// 12356
 	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the editor.
+	// The ID of the last editor.
 	//
 	// example:
 	//
 	// 101111
 	LastModifier *string `json:"LastModifier,omitempty" xml:"LastModifier,omitempty"`
-	// The name of the editor.
+	// The username of the last editor.
 	//
 	// example:
 	//
-	// Test User
+	// Test user
 	LastModifierName *string `json:"LastModifierName,omitempty" xml:"LastModifierName,omitempty"`
-	// The list of role codes bound to the member, including system and custom project roles. This list can be used to add or edit project members.
+	// The list of role codes for the member. This list includes the codes of all system roles and custom project roles, which correspond to the RoleList[].RoleKey values returned by ListProjectRoles. You can use these role codes as the RoleCodeList input parameter for AddProjectMember or UpdateProjectMember. If the member has only custom roles, RoleIdList is an empty list. In this case, read this field to obtain the complete role information.
 	RoleCodeList []*string `json:"RoleCodeList,omitempty" xml:"RoleCodeList,omitempty" type:"Repeated"`
-	// The roles.
+	// The list of numeric IDs for system roles. This list returns only system roles that can be converted to numeric IDs and is used for backward compatibility. Custom roles are not mapped to numeric IDs. If the member has only custom roles, an empty list is returned. Read RoleCodeList to obtain the complete codes of system roles and custom roles.
 	RoleIdList []*int32 `json:"RoleIdList,omitempty" xml:"RoleIdList,omitempty" type:"Repeated"`
 	// The user ID of the member.
 	//
@@ -224,7 +224,7 @@ type ListProjectMembersResponseBodyPageResultProjectMemberList struct {
 	//
 	// example:
 	//
-	// Test User
+	// Test user
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
 }
 

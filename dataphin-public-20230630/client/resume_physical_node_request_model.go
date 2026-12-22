@@ -22,9 +22,9 @@ type iResumePhysicalNodeRequest interface {
 type ResumePhysicalNodeRequest struct {
 	// The environment identifier. Valid values:
 	//
-	// - DEV: development environment
+	// - DEV: Development environment.
 	//
-	// - PROD: production environment. This is the default value.
+	// - PROD: Production environment. This is the default value.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ResumePhysicalNodeRequest struct {
 	//
 	// 30001011
 	OpUserId *string `json:"OpUserId,omitempty" xml:"OpUserId,omitempty"`
-	// The request to resume scheduling.
+	// The resume scheduling request.
 	//
 	// This parameter is required.
 	ResumeCommand *ResumePhysicalNodeRequestResumeCommand `json:"ResumeCommand,omitempty" xml:"ResumeCommand,omitempty" type:"Struct"`

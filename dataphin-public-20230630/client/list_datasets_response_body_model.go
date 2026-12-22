@@ -136,7 +136,7 @@ type ListDatasetsResponseBodyPageResult struct {
 	//
 	// 12
 	Count *int32 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The objects.
+	// The object.
 	ResultData []*ListDatasetsResponseBodyPageResultResultData `json:"ResultData,omitempty" xml:"ResultData,omitempty" type:"Repeated"`
 }
 
@@ -198,17 +198,17 @@ type ListDatasetsResponseBodyPageResultResultData struct {
 	//
 	// Zhang San
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
-	// The subject area ID.
+	// The data domain ID.
 	//
 	// example:
 	//
 	// 74280
 	DataCellId *string `json:"DataCellId,omitempty" xml:"DataCellId,omitempty"`
-	// **The subject area name.**
+	// **The data domain name.**
 	//
 	// example:
 	//
-	// Offline data subject area
+	// Offline data domain
 	DataCellName *string `json:"DataCellName,omitempty" xml:"DataCellName,omitempty"`
 	// The description.
 	//
@@ -252,7 +252,7 @@ type ListDatasetsResponseBodyPageResultResultData struct {
 	//
 	// 300001391
 	LockOwner *string `json:"LockOwner,omitempty" xml:"LockOwner,omitempty"`
-	// The name of the development owner (Displayed Fields on the interface).
+	// The name of the development owner (Displayed Fields in the interface).
 	//
 	// example:
 	//
@@ -284,7 +284,7 @@ type ListDatasetsResponseBodyPageResultResultData struct {
 	//
 	// ds_tm
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The Scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+	// The dataset scenarios. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
 	//
 	// example:
 	//
@@ -595,7 +595,7 @@ func (s *ListDatasetsResponseBodyPageResultResultDataOwnerList) Validate() error
 }
 
 type ListDatasetsResponseBodyPageResultResultDataVersionList struct {
-	// The API information for the online dataset.
+	// The API information of the online dataset.
 	ApiInfo *ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo `json:"ApiInfo,omitempty" xml:"ApiInfo,omitempty" type:"Struct"`
 	// The ID of the creator.
 	//
@@ -746,7 +746,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo struct {
 	//
 	// 60
 	ExecTimeout *int32 `json:"ExecTimeout,omitempty" xml:"ExecTimeout,omitempty"`
-	// The execution mode: 1-synchronous, 2-asynchronous.
+	// The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
 	//
 	// This parameter is required.
 	//
@@ -782,7 +782,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo struct {
 	//
 	// test
 	OsProjectName *string `json:"OsProjectName,omitempty" xml:"OsProjectName,omitempty"`
-	// The protocol type: 1. HTTPS, 2. HTTP, 3. HTTP and HTTPS.
+	// The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
 	//
 	// This parameter is required.
 	//
@@ -790,7 +790,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListApiInfo struct {
 	//
 	// 1
 	Protocol *int32 `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The request method: 1-GET, 2-LIST.
+	// The request method. Valid values: 1: GET. 2: LIST.
 	//
 	// This parameter is required.
 	//
@@ -1301,7 +1301,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfig st
 	FileStorageConfig *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigFileStorageConfig `json:"FileStorageConfig,omitempty" xml:"FileStorageConfig,omitempty" type:"Struct"`
 	// The metastore configuration.
 	MetadataStorageConfig *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfig `json:"MetadataStorageConfig,omitempty" xml:"MetadataStorageConfig,omitempty" type:"Struct"`
-	// The real-time metatable configuration. Effective only when `metadataStorageType=REALTIME_META_TABLE`.
+	// The real-time metatable configuration. This configuration takes effect only when `metadataStorageType` is set to `REALTIME_META_TABLE`.
 	RealtimeMetaTableConfig *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfig `json:"RealtimeMetaTableConfig,omitempty" xml:"RealtimeMetaTableConfig,omitempty" type:"Struct"`
 	// The version description.
 	//
@@ -1485,13 +1485,13 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMet
 	//
 	// Test data source
 	DataSourceName *string `json:"DataSourceName,omitempty" xml:"DataSourceName,omitempty"`
-	// The development database/schema.
+	// The development database or schema.
 	//
 	// example:
 	//
 	// HTML content extraction/test423/
 	DevSchema *string `json:"DevSchema,omitempty" xml:"DevSchema,omitempty"`
-	// The storage destination (new table or existing table).
+	// The storage destination, such as a new table or an existing table.
 	//
 	// This parameter is required.
 	//
@@ -1505,7 +1505,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMet
 	//
 	// MILVUS
 	MetadataStorageType *string `json:"MetadataStorageType,omitempty" xml:"MetadataStorageType,omitempty"`
-	// The production database/schema.
+	// The production database or schema.
 	//
 	// This parameter is required.
 	//
@@ -1615,7 +1615,7 @@ func (s *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfi
 }
 
 type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfigTableSchema struct {
-	// The column list.
+	// The list of columns.
 	Columns []*ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMetadataStorageConfigTableSchemaColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
 }
 
@@ -1656,13 +1656,13 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMet
 	//
 	// Primary key
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The subtype of array elements. Valid only when type=ARRAY.
+	// The subtype of the array element. This parameter is valid only when the type is ARRAY.
 	//
 	// example:
 	//
 	// INT64
 	ElementType *string `json:"ElementType,omitempty" xml:"ElementType,omitempty"`
-	// The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.
+	// The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
 	//
 	// example:
 	//
@@ -1676,7 +1676,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMet
 	//
 	// id
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Indicates whether the column is a primary key.
+	// Specifies whether the column is a primary key.
 	//
 	// This parameter is required.
 	//
@@ -1692,7 +1692,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMet
 	//
 	// int8
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// Indicates whether the column is a URL.
+	// Specifies whether the column is a URL.
 	//
 	// example:
 	//
@@ -1798,7 +1798,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMet
 	//
 	// example:
 	//
-	// instance:mongodb
+	// 0
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -1809,6 +1809,10 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigMet
 	// MultiModal-Embedding
 	EmbeddingModel *string `json:"EmbeddingModel,omitempty" xml:"EmbeddingModel,omitempty"`
 	// The index build parameters.
+	//
+	// example:
+	//
+	// {"test":"test","test2":1}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
 	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
 	//
@@ -1886,7 +1890,7 @@ func (s *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfi
 }
 
 type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfig struct {
-	// The data source type of the metatable. Only KAFKA is currently supported.
+	// The data source type of the metatable. Only KAFKA is supported in the current phase.
 	//
 	// This parameter is required.
 	//
@@ -1902,7 +1906,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRea
 	//
 	// Test metatable
 	MetaTableName *string `json:"MetaTableName,omitempty" xml:"MetaTableName,omitempty"`
-	// The project ID of the metatable. Cross-project access is supported.
+	// The ID of the project to which the metatable belongs. Cross-project access is supported.
 	//
 	// This parameter is required.
 	//
@@ -1910,7 +1914,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRea
 	//
 	// 7128268454335680
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The table schema configuration. Reuses `MetadataStorageConfigDTO.TableSchemaDTO`.
+	// The table schema configuration. This configuration reuses `MetadataStorageConfigDTO.TableSchemaDTO`.
 	TableSchema *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema `json:"TableSchema,omitempty" xml:"TableSchema,omitempty" type:"Struct"`
 }
 
@@ -1968,7 +1972,7 @@ func (s *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfi
 }
 
 type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema struct {
-	// The column list.
+	// The list of columns.
 	Columns []*ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
 }
 
@@ -2003,19 +2007,19 @@ func (s *ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfi
 }
 
 type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumns struct {
-	// **Field description**
+	// **The field description.**
 	//
 	// example:
 	//
 	// Entry time
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// **The subtype of array elements. Valid only when type=ARRAY.**
+	// **The subtype of the array element. This parameter is valid only when the type is ARRAY.**
 	//
 	// example:
 	//
 	// INT64
 	ElementType *string `json:"ElementType,omitempty" xml:"ElementType,omitempty"`
-	// **The maximum capacity of the array. Valid only when type=ARRAY. Default value: 4096.**
+	// **The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.**
 	//
 	// example:
 	//
@@ -2029,7 +2033,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRea
 	//
 	// happen_time
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Indicates whether the column is a primary key.
+	// Specifies whether the column is a primary key.
 	//
 	// This parameter is required.
 	//
@@ -2045,7 +2049,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRea
 	//
 	// date
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// Indicates whether the column is a URL.
+	// Specifies whether the column is a URL.
 	//
 	// example:
 	//
@@ -2151,7 +2155,7 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRea
 	//
 	// example:
 	//
-	// instance
+	// 0
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -2162,6 +2166,10 @@ type ListDatasetsResponseBodyPageResultResultDataVersionListDataVersionConfigRea
 	// multimodal-embedding-v1
 	EmbeddingModel *string `json:"EmbeddingModel,omitempty" xml:"EmbeddingModel,omitempty"`
 	// The index build parameters.
+	//
+	// example:
+	//
+	// {"test":"test","test2":1}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
 	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
 	//

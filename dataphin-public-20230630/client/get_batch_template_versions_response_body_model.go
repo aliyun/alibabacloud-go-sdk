@@ -173,7 +173,7 @@ type GetBatchTemplateVersionsResponseBodyDataTemplateVersionList struct {
 	//
 	// #!/bin/bash
 	//
-	// echo \\"hello world\\"
+	// echo \"hello world\"
 	Content *string `json:"Content,omitempty" xml:"Content,omitempty"`
 	// The datasource config for the database SQL template.
 	DataSourceConfig *GetBatchTemplateVersionsResponseBodyDataTemplateVersionListDataSourceConfig `json:"DataSourceConfig,omitempty" xml:"DataSourceConfig,omitempty" type:"Struct"`

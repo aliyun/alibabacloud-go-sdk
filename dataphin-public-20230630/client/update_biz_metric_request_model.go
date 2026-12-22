@@ -85,7 +85,7 @@ func (s *UpdateBizMetricRequest) Validate() error {
 type UpdateBizMetricRequestUpdateBizMetricCommand struct {
 	// The associated technical metrics. Enter the technical metric in the "Full table name.Metric name" format, where the "Full table name" is equal to "Asset source.Table name". A technical metric can be associated with only one business metric and cannot be repeatedly associated.
 	AssociatedTechMetricFullNames []*string `json:"AssociatedTechMetricFullNames,omitempty" xml:"AssociatedTechMetricFullNames,omitempty" type:"Repeated"`
-	// The business owner. Enter the username of the owner\\"s account.
+	// The business owner. Enter the username of the owner\"s account.
 	//
 	// example:
 	//

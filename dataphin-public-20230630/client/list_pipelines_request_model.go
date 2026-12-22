@@ -103,7 +103,11 @@ func (s *ListPipelinesRequest) Validate() error {
 }
 
 type ListPipelinesRequestContext struct {
-	// The environment identifier. Valid values: DEV: development environment. PROD: production environment. Default value: PROD.
+	// The environment identifier. Valid values:
+	//
+	// - DEV: Development environment.
+	//
+	// - PROD: Production environment. This is the default value.
 	//
 	// example:
 	//
@@ -150,15 +154,15 @@ func (s *ListPipelinesRequestContext) Validate() error {
 }
 
 type ListPipelinesRequestListCommand struct {
-	// The user IDs of the creators used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+	// The list of creator user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
 	CreatorList []*string `json:"CreatorList,omitempty" xml:"CreatorList,omitempty" type:"Repeated"`
-	// The user IDs of the development owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+	// The list of development owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
 	DevelopOwnerList []*string `json:"DevelopOwnerList,omitempty" xml:"DevelopOwnerList,omitempty" type:"Repeated"`
-	// The full paths of the directories to query. If this parameter is left empty, the root directory is queried.
+	// The list of full paths of the directories to query. If this parameter is left empty, the root directory is queried.
 	Directories []*string `json:"Directories,omitempty" xml:"Directories,omitempty" type:"Repeated"`
-	// Specifies whether an exact match is performed on the node name. Default value: false.
+	// Specifies whether it is an exact match for the node name. Default value: false.
 	ExactMatch *bool `json:"ExactMatch,omitempty" xml:"ExactMatch,omitempty"`
-	// The keywords used to filter task names. This parameter is optional. If this parameter is left empty, tasks are not filtered by name. If exact match is enabled, this parameter specifies a list of full names. If fuzzy match is used, this parameter specifies a list of keywords. If multiple keywords are specified, they are evaluated by using the OR operator.
+	// The list of keywords for the task name. This parameter is optional. If it is left empty, no filtering by name is applied. For exact match, this is a list of full names. For fuzzy match, this is a list of keywords. If multiple keywords are specified, they are evaluated with an OR logical operator.
 	Keywords []*string `json:"Keywords,omitempty" xml:"Keywords,omitempty" type:"Repeated"`
 	// The cursor for the next page. Leave this parameter empty for the first page. For subsequent pages, pass the NextCursor value returned from the previous page.
 	//
@@ -166,7 +170,7 @@ type ListPipelinesRequestListCommand struct {
 	//
 	// 123
 	NextCursor *int64 `json:"NextCursor,omitempty" xml:"NextCursor,omitempty"`
-	// The user IDs of the O&M owners used for filtering. If this parameter is left empty, no filtering is performed. If multiple IDs are specified, they are evaluated by using the OR operator.
+	// The list of O&M owner user IDs used for filtering. If this parameter is left empty, no filtering is applied. If multiple IDs are specified, they are evaluated with an OR logical operator.
 	OpsOwnerList []*string `json:"OpsOwnerList,omitempty" xml:"OpsOwnerList,omitempty" type:"Repeated"`
 	// The page number. Default value: 1. The value starts from 1.
 	//
@@ -180,7 +184,21 @@ type ListPipelinesRequestListCommand struct {
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The task types. Default value: [0]. Valid values: 0: offline integration. 1: real-time integration. 13: data ingestion. 14: offline unstructured workflow. 15: real-time unstructured workflow. 16: online unstructured workflow. If you pass null or an empty list, the default value [0] is used.
+	// The list of task types. Default value: [0]. Valid values:
+	//
+	// - 0: Offline integration.
+	//
+	// - 1: Real-time integration.
+	//
+	// - 13: Data ingestion.
+	//
+	// - 14: Offline unstructured workflow.
+	//
+	// - 15: Real-time unstructured workflow.
+	//
+	// - 16: Online unstructured workflow.
+	//
+	// If null or an empty list is passed, the default value [0] is used.
 	PipelineTypeList []*int32 `json:"PipelineTypeList,omitempty" xml:"PipelineTypeList,omitempty" type:"Repeated"`
 	// Specifies whether to recursively query subdirectories. Default value: false.
 	//
@@ -188,11 +206,27 @@ type ListPipelinesRequestListCommand struct {
 	//
 	// true
 	Recursive *bool `json:"Recursive,omitempty" xml:"Recursive,omitempty"`
-	// The schedule types used for filtering. If this parameter is left empty, no filtering is performed. Valid values: 1: periodic scheduling. 3: manual scheduling. 5: real-time scheduling. 7: online workflow.
+	// The list of schedule types used for filtering. If this parameter is left empty, no filtering is applied. Valid values:
+	//
+	// - 1: Periodic scheduling.
+	//
+	// - 3: Manual scheduling.
+	//
+	// - 5: Real-time scheduling.
+	//
+	// - 7: Online workflow.
 	ScheduleTypeList []*int32 `json:"ScheduleTypeList,omitempty" xml:"ScheduleTypeList,omitempty" type:"Repeated"`
-	// The submit statuses used for filtering. If this parameter is left empty, no filtering is performed. Valid values: DRAFT: draft. SUBMITTING: submitting. SUBMITTED: submitted. PUBLISHED: published.
+	// The list of submit statuses used for filtering. If this parameter is left empty, no filtering is applied. Valid values:
+	//
+	// - DRAFT: Draft.
+	//
+	// - SUBMITTING: Submitting.
+	//
+	// - SUBMITTED: Submitted.
+	//
+	// - PUBLISHED: Published.
 	SubmitStatusList []*string `json:"SubmitStatusList,omitempty" xml:"SubmitStatusList,omitempty" type:"Repeated"`
-	// The tag names used for filtering. If this parameter is left empty, no filtering is performed. If multiple names are specified, they are evaluated by using the OR operator.
+	// The list of tag names used for filtering. If this parameter is left empty, no filtering is applied. If multiple tag names are specified, they are evaluated with an OR logical operator.
 	TagList []*string `json:"TagList,omitempty" xml:"TagList,omitempty" type:"Repeated"`
 	// The total number of records.
 	//

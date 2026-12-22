@@ -99,7 +99,7 @@ type ListAddableUsersRequestListQuery struct {
 	//
 	// example:
 	//
-	// xx
+	// Sample user
 	SearchText *string `json:"SearchText,omitempty" xml:"SearchText,omitempty"`
 }
 

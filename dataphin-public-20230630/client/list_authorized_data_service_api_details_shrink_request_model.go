@@ -21,10 +21,6 @@ type ListAuthorizedDataServiceApiDetailsShrinkRequest struct {
 	// The query request.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// 30001011
 	ListQueryShrink *string `json:"ListQuery,omitempty" xml:"ListQuery,omitempty"`
 	// The tenant ID.
 	//
@@ -34,7 +30,7 @@ type ListAuthorizedDataServiceApiDetailsShrinkRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The operator ID.
+	// The operator user ID.
 	//
 	// example:
 	//

@@ -192,13 +192,13 @@ type ListAddableUsersResponseBodyPageResultUserList struct {
 	//
 	// example:
 	//
-	// xx
+	// Sample user
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
-	// The display name of the user without the status.
+	// The display name of the user, excluding the status.
 	//
 	// example:
 	//
-	// xx
+	// Sample user
 	DisplayNameWithoutStatus *string `json:"DisplayNameWithoutStatus,omitempty" xml:"DisplayNameWithoutStatus,omitempty"`
 	// Indicates whether the IP whitelist is enabled.
 	//
@@ -210,7 +210,7 @@ type ListAddableUsersResponseBodyPageResultUserList struct {
 	//
 	// example:
 	//
-	// xx
+	// https://example.com/webhook/feishu
 	FeiShuRobot *string `json:"FeiShuRobot,omitempty" xml:"FeiShuRobot,omitempty"`
 	// The time when the user was created.
 	//
@@ -218,7 +218,7 @@ type ListAddableUsersResponseBodyPageResultUserList struct {
 	//
 	// 1717343597000
 	GmtCreate *int64 `json:"GmtCreate,omitempty" xml:"GmtCreate,omitempty"`
-	// The time when the user was modified.
+	// The modification time.
 	//
 	// example:
 	//
@@ -246,15 +246,15 @@ type ListAddableUsersResponseBodyPageResultUserList struct {
 	//
 	// example:
 	//
-	// xx
+	// example-user
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The nickname of the user.
 	//
 	// example:
 	//
-	// xx
+	// Sample nickname
 	NickName *string `json:"NickName,omitempty" xml:"NickName,omitempty"`
-	// The ID of the parent Alibaba Cloud account to which the user belongs.
+	// The ID of the primary account to which the user belongs.
 	//
 	// example:
 	//
@@ -264,9 +264,9 @@ type ListAddableUsersResponseBodyPageResultUserList struct {
 	//
 	// example:
 	//
-	// xx
+	// John Doe
 	RealName *string `json:"RealName,omitempty" xml:"RealName,omitempty"`
-	// The ID of the user source.
+	// The source ID of the user.
 	//
 	// example:
 	//
@@ -282,13 +282,13 @@ type ListAddableUsersResponseBodyPageResultUserList struct {
 	//
 	// example:
 	//
-	// xx
+	// https://example.com/webhook/wecom
 	WeChatRobot *string `json:"WeChatRobot,omitempty" xml:"WeChatRobot,omitempty"`
-	// The IP address whitelist.
+	// The IP whitelist.
 	//
 	// example:
 	//
-	// *
+	// 192.168.0.1
 	WhiteIp *string `json:"WhiteIp,omitempty" xml:"WhiteIp,omitempty"`
 }
 

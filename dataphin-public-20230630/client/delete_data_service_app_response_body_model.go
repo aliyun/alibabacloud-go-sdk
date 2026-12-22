@@ -34,7 +34,7 @@ type DeleteDataServiceAppResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The backend response error details.
+	// The backend response exception details.
 	//
 	// example:
 	//

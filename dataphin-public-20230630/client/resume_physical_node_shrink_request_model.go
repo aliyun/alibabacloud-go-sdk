@@ -22,9 +22,9 @@ type iResumePhysicalNodeShrinkRequest interface {
 type ResumePhysicalNodeShrinkRequest struct {
 	// The environment identifier. Valid values:
 	//
-	// - DEV: development environment
+	// - DEV: Development environment.
 	//
-	// - PROD: production environment. This is the default value.
+	// - PROD: Production environment. This is the default value.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ResumePhysicalNodeShrinkRequest struct {
 	//
 	// 30001011
 	OpUserId *string `json:"OpUserId,omitempty" xml:"OpUserId,omitempty"`
-	// The request to resume scheduling.
+	// The resume scheduling request.
 	//
 	// This parameter is required.
 	ResumeCommandShrink *string `json:"ResumeCommand,omitempty" xml:"ResumeCommand,omitempty"`

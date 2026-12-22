@@ -18,7 +18,7 @@ type iListUsersShrinkRequest interface {
 }
 
 type ListUsersShrinkRequest struct {
-	// The paged query for paging.
+	// The paging query.
 	//
 	// This parameter is required.
 	ListQueryShrink *string `json:"ListQuery,omitempty" xml:"ListQuery,omitempty"`

@@ -26,9 +26,9 @@ type CreateNodeSupplementRequest struct {
 	CreateCommand *CreateNodeSupplementRequestCreateCommand `json:"CreateCommand,omitempty" xml:"CreateCommand,omitempty" type:"Struct"`
 	// The environment identifier. Valid values:
 	//
-	// - DEV: development environment
+	// - DEV: development environment.
 	//
-	// - PROD: production environment (default)
+	// - PROD: production environment. This is the default value.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type CreateNodeSupplementRequest struct {
 	//
 	// 30001011
 	OpTenantId *int64 `json:"OpTenantId,omitempty" xml:"OpTenantId,omitempty"`
-	// The ID of the operator.
+	// The operator user ID.
 	//
 	// example:
 	//
@@ -120,13 +120,13 @@ type CreateNodeSupplementRequestCreateCommand struct {
 	//
 	// 2024-05-21
 	EndBizDate *string `json:"EndBizDate,omitempty" xml:"EndBizDate,omitempty"`
-	// The execution status of idle nodes. Valid values: NORMAL, PAUSED, and IDLE.
+	// The execution status of idle nodes, such as NORMAL, PAUSED, and IDLE.
 	//
 	// example:
 	//
 	// NORMAL
 	ExecuteStatusOfIdleNode *string `json:"ExecuteStatusOfIdleNode,omitempty" xml:"ExecuteStatusOfIdleNode,omitempty"`
-	// The execution status of paused nodes. Valid values: NORMAL, PAUSED, and IDLE.
+	// The execution status of paused nodes, such as NORMAL, PAUSED, and IDLE.
 	//
 	// example:
 	//
@@ -134,15 +134,15 @@ type CreateNodeSupplementRequestCreateCommand struct {
 	ExecuteStatusOfPauseNode *string `json:"ExecuteStatusOfPauseNode,omitempty" xml:"ExecuteStatusOfPauseNode,omitempty"`
 	// The filter list. This parameter is used together with ContainAllDownStream to include or exclude items such as projects and nodes. Default value: empty.
 	FilterList []*CreateNodeSupplementRequestCreateCommandFilterList `json:"FilterList,omitempty" xml:"FilterList,omitempty" type:"Repeated"`
-	// The global parameters at runtime.
+	// The runtime global parameters.
 	GlobalParamList []*CreateNodeSupplementRequestCreateCommandGlobalParamList `json:"GlobalParamList,omitempty" xml:"GlobalParamList,omitempty" type:"Repeated"`
-	// The latest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+	// The latest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
 	//
 	// example:
 	//
 	// 20:59
 	MaxDueTime *string `json:"MaxDueTime,omitempty" xml:"MaxDueTime,omitempty"`
-	// The earliest trigger time. Format: HH:MM. This parameter is dedicated to hourly nodes.
+	// The earliest trigger time in the HH:MM format. This parameter is dedicated to hourly nodes.
 	//
 	// example:
 	//
@@ -152,13 +152,13 @@ type CreateNodeSupplementRequestCreateCommand struct {
 	//
 	// example:
 	//
-	// xx test
+	// xx_test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The IDs of the root nodes for data backfill. Multiple root nodes are supported.
+	// The root nodes for the data backfill task. Multiple root nodes are supported.
 	//
 	// This parameter is required.
 	NodeIdList []*CreateNodeSupplementRequestCreateCommandNodeIdList `json:"NodeIdList,omitempty" xml:"NodeIdList,omitempty" type:"Repeated"`
-	// The custom parameters at runtime, configured by node.
+	// The custom parameters for runtime, configured by node.
 	NodeParamsList []*CreateNodeSupplementRequestCreateCommandNodeParamsList `json:"NodeParamsList,omitempty" xml:"NodeParamsList,omitempty" type:"Repeated"`
 	// The concurrency. Default value: 1.
 	//
@@ -174,11 +174,11 @@ type CreateNodeSupplementRequestCreateCommand struct {
 	//
 	// 101121
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// Corresponds to the Task Run Time option in the data backfill dialog box on the page. Valid values:
+	// Specifies whether to run the instances immediately. This parameter corresponds to the Task Run Time option in the data backfill dialog box. Valid values:
 	//
-	// - true: ignores the scheduled run time of instances and runs all instances immediately.
+	// - true: ignores the scheduled run time of the instances and runs all instances immediately.
 	//
-	// - false: waits for the scheduled run time of instances and runs each instance only when its scheduled time is reached.
+	// - false: waits for the scheduled run time of the instances and runs each instance only when its scheduled time arrives.
 	//
 	// Default value: true.
 	RunImmediately *bool `json:"RunImmediately,omitempty" xml:"RunImmediately,omitempty"`
@@ -458,17 +458,17 @@ type CreateNodeSupplementRequestCreateCommandFilterList struct {
 	Exclude *bool `json:"Exclude,omitempty" xml:"Exclude,omitempty"`
 	// The filter key. Valid values:
 	//
-	// - PROJECT: project
+	// - PROJECT: Project.
 	//
-	// - NODE_OUTPUT_NAME: node output name
+	// - NODE_OUTPUT_NAME: Node output name.
 	//
-	// - NODE_NAME: node name
+	// - NODE_NAME: Node name.
 	//
-	// - NODE_ID: node ID
+	// - NODE_ID: Node ID.
 	//
-	// - TARGETS: specified destination
+	// - TARGETS: Specified destination.
 	//
-	// - SOURCES: specified source
+	// - SOURCES: Specified source.
 	//
 	// example:
 	//
@@ -563,7 +563,7 @@ func (s *CreateNodeSupplementRequestCreateCommandGlobalParamList) Validate() err
 }
 
 type CreateNodeSupplementRequestCreateCommandNodeIdList struct {
-	// The list of field IDs. This parameter can be specified when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
+	// The list of field IDs. This parameter is applicable when the node is a logical table node. If you do not specify this parameter, all fields in the table are used by default.
 	FieldIdList []*string `json:"FieldIdList,omitempty" xml:"FieldIdList,omitempty" type:"Repeated"`
 	// The node ID.
 	//

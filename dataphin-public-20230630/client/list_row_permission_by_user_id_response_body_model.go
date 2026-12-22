@@ -318,7 +318,7 @@ type ListRowPermissionByUserIdResponseBodyPageResultDataRules struct {
 	//
 	// example:
 	//
-	// 0
+	// false
 	IsDelete *bool `json:"IsDelete,omitempty" xml:"IsDelete,omitempty"`
 	// The name of the rule.
 	//
@@ -436,7 +436,7 @@ func (s *ListRowPermissionByUserIdResponseBodyPageResultDataRules) Validate() er
 }
 
 type ListRowPermissionByUserIdResponseBodyPageResultDataRulesExpressions struct {
-	// The name of the mapped field.
+	// The name of the mapped column.
 	//
 	// example:
 	//
@@ -518,7 +518,7 @@ func (s *ListRowPermissionByUserIdResponseBodyPageResultDataRulesExpressions) Va
 }
 
 type ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingList struct {
-	// The type of the account bound to the rule.
+	// The type of the bound account.
 	//
 	// example:
 	//
@@ -568,7 +568,7 @@ func (s *ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingList
 }
 
 type ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingListAccounts struct {
-	// The ID of the account bound to the rule.
+	// The ID of the bound account.
 	//
 	// example:
 	//
@@ -598,13 +598,13 @@ func (s *ListRowPermissionByUserIdResponseBodyPageResultDataRulesUserMappingList
 }
 
 type ListRowPermissionByUserIdResponseBodyPageResultDataTables struct {
-	// The field of the table.
+	// The table column.
 	//
 	// example:
 	//
 	// business_id
 	ColumnName *string `json:"ColumnName,omitempty" xml:"ColumnName,omitempty"`
-	// The name of the mapped field.
+	// The name of the mapped column.
 	//
 	// example:
 	//

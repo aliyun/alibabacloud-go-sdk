@@ -34,7 +34,7 @@ type AddRegisterLineageResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The backend response exception details.
+	// The backend response error details.
 	//
 	// example:
 	//

@@ -24,7 +24,7 @@ type iListPipelinesResponseBody interface {
 }
 
 type ListPipelinesResponseBody struct {
-	// The error code. OK indicates that the request is successful.
+	// The request error code. OK indicates that the request is successful.
 	//
 	// example:
 	//
@@ -38,7 +38,7 @@ type ListPipelinesResponseBody struct {
 	//
 	// 200
 	HttpStatusCode *int32 `json:"HttpStatusCode,omitempty" xml:"HttpStatusCode,omitempty"`
-	// The error message.
+	// The error message of the request.
 	//
 	// example:
 	//
@@ -130,7 +130,7 @@ func (s *ListPipelinesResponseBody) Validate() error {
 }
 
 type ListPipelinesResponseBodyData struct {
-	// The list of task information on the current page.
+	// The list of tasks on the current page.
 	List []*ListPipelinesResponseBodyDataList `json:"List,omitempty" xml:"List,omitempty" type:"Repeated"`
 	// The cursor for the next page in cursor-based pagination. This is an opaque cursor and does not need to be parsed. A value of null indicates that there are no more pages. Otherwise, pass this value as the nextCursor parameter in the next request to retrieve the next page.
 	//
@@ -150,7 +150,7 @@ type ListPipelinesResponseBodyData struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The total number of records that meet the query conditions.
+	// The total number of records that meet the conditions.
 	//
 	// example:
 	//
@@ -225,13 +225,13 @@ func (s *ListPipelinesResponseBodyData) Validate() error {
 }
 
 type ListPipelinesResponseBodyDataList struct {
-	// The list of user IDs of the development owners.
+	// The list of user IDs of the developers.
 	DevelopOwners []*string `json:"DevelopOwners,omitempty" xml:"DevelopOwners,omitempty" type:"Repeated"`
 	// The directory.
 	//
 	// example:
 	//
-	// /dwd/Financial domain/
+	// /dwd/Finance domain/
 	Directory *string `json:"Directory,omitempty" xml:"Directory,omitempty"`
 	// The file ID.
 	//

@@ -130,7 +130,7 @@ func (s *GetDataAssetsGovernObjectResponseBody) Validate() error {
 }
 
 type GetDataAssetsGovernObjectResponseBodyGovernObjectInfo struct {
-	// The submission time.
+	// The report time in the YYYY-MM-DD HH:mm:ss format.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type GetDataAssetsGovernObjectResponseBodyGovernObjectInfo struct {
 	//
 	// example:
 	//
-	// "properties": {
+	// {
 	//
 	//                 "gmt_create": "2026-08-24 06:00:19.649",
 	//
@@ -204,7 +204,7 @@ type GetDataAssetsGovernObjectResponseBodyGovernObjectInfo struct {
 	//
 	//                 "index_id": "",
 	//
-	//                 "validate_partition": "ds=\\"20260824\\"",
+	//                 "validate_partition": "ds=\"20260824\"",
 	//
 	//                 "index_owner_id": "",
 	//
@@ -312,7 +312,7 @@ type GetDataAssetsGovernObjectResponseBodyGovernObjectInfo struct {
 	//
 	//                 "rule_task_biz_date": "20260824 06:00:00",
 	//
-	//                 "problem_types": "[{\\"value\\":\\"COMPLETENESS\\"}]",
+	//                 "problem_types": "[{\"value\":\"COMPLETENESS\"}]",
 	//
 	//                 "rule_id": "4322944",
 	//

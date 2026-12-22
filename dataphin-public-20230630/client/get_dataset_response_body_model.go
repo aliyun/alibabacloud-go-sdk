@@ -148,19 +148,19 @@ type GetDatasetResponseBodyDatasetDTO struct {
 	//
 	// Zhang San
 	CreatorName *string `json:"CreatorName,omitempty" xml:"CreatorName,omitempty"`
-	// The subject area ID.
+	// The data domain ID.
 	//
 	// example:
 	//
 	// 78201
 	DataCellId *string `json:"DataCellId,omitempty" xml:"DataCellId,omitempty"`
-	// The subject area name.
+	// The data domain name.
 	//
 	// example:
 	//
-	// Offline data subject area
+	// Offline data domain
 	DataCellName *string `json:"DataCellName,omitempty" xml:"DataCellName,omitempty"`
-	// The description.
+	// The description of the dataset.
 	//
 	// example:
 	//
@@ -234,7 +234,7 @@ type GetDatasetResponseBodyDatasetDTO struct {
 	//
 	// ds_tm
 	ProjectName *string `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The scenarios of the dataset. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
+	// The scenarios in which the dataset is used. Valid values: OFFLINE (offline, default) and REALTIME (real-time).
 	//
 	// example:
 	//
@@ -545,13 +545,13 @@ func (s *GetDatasetResponseBodyDatasetDTOOwnerList) Validate() error {
 }
 
 type GetDatasetResponseBodyDatasetDTOVersionList struct {
-	// The API information of the online dataset.
+	// The API information for the online dataset.
 	ApiInfo *GetDatasetResponseBodyDatasetDTOVersionListApiInfo `json:"ApiInfo,omitempty" xml:"ApiInfo,omitempty" type:"Struct"`
 	// The ID of the creator.
 	//
 	// example:
 	//
-	// ***
+	// 300001391
 	Creator *string `json:"Creator,omitempty" xml:"Creator,omitempty"`
 	// The dataset version configuration.
 	DataVersionConfig *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfig `json:"DataVersionConfig,omitempty" xml:"DataVersionConfig,omitempty" type:"Struct"`
@@ -686,7 +686,7 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfo struct {
 	//
 	// example:
 	//
-	// 1011
+	// 17234352
 	ApiNo *int64 `json:"ApiNo,omitempty" xml:"ApiNo,omitempty"`
 	// The execution timeout period in seconds.
 	//
@@ -696,7 +696,7 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfo struct {
 	//
 	// 60
 	ExecTimeout *int32 `json:"ExecTimeout,omitempty" xml:"ExecTimeout,omitempty"`
-	// The execution mode. Valid values: 1: Synchronous. 2: Asynchronous.
+	// The execution mode. Valid values: 1: Synchronous, 2: Asynchronous.
 	//
 	// This parameter is required.
 	//
@@ -710,13 +710,13 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfo struct {
 	//
 	// example:
 	//
-	// 1011
+	// 216
 	OsApiGroup *int32 `json:"OsApiGroup,omitempty" xml:"OsApiGroup,omitempty"`
 	// The name of the data service API group.
 	//
 	// example:
 	//
-	// test
+	// default-group
 	OsApiGroupName *string `json:"OsApiGroupName,omitempty" xml:"OsApiGroupName,omitempty"`
 	// The data service project.
 	//
@@ -724,15 +724,15 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfo struct {
 	//
 	// example:
 	//
-	// 1060
+	// 67
 	OsProject *int32 `json:"OsProject,omitempty" xml:"OsProject,omitempty"`
 	// The name of the data service project.
 	//
 	// example:
 	//
-	// 1012
+	// wm-project
 	OsProjectName *string `json:"OsProjectName,omitempty" xml:"OsProjectName,omitempty"`
-	// The protocol type. Valid values: 1: HTTPS. 2: HTTP. 3: HTTP and HTTPS.
+	// The protocol type. Valid values: 1: HTTPS, 2: HTTP, 3: HTTP and HTTPS.
 	//
 	// This parameter is required.
 	//
@@ -740,7 +740,7 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfo struct {
 	//
 	// 1
 	Protocol *int32 `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The request method. Valid values: 1: GET. 2: LIST.
+	// The request method. Valid values: 1: GET, 2: LIST.
 	//
 	// This parameter is required.
 	//
@@ -748,11 +748,11 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfo struct {
 	//
 	// 1
 	RequestMethod *int32 `json:"RequestMethod,omitempty" xml:"RequestMethod,omitempty"`
-	// The list of request parameters.
+	// The request parameter list.
 	//
 	// This parameter is required.
 	RequestParamList []*GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList `json:"RequestParamList,omitempty" xml:"RequestParamList,omitempty" type:"Repeated"`
-	// The list of response parameters.
+	// The response parameter list.
 	ResponseParamList []*GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList `json:"ResponseParamList,omitempty" xml:"ResponseParamList,omitempty" type:"Repeated"`
 	// The timeout period in seconds.
 	//
@@ -907,37 +907,49 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList struct {
 	//
 	// example:
 	//
-	// yyyyMMdd
+	// yyyy-mm-dd
 	DateFormat *string `json:"DateFormat,omitempty" xml:"DateFormat,omitempty"`
 	// The default value.
 	//
 	// example:
 	//
-	// 1
+	// text
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
-	// The description.
+	// The description of the dataset.
 	//
 	// example:
 	//
-	// test
+	// test value
 	Descr *string `json:"Descr,omitempty" xml:"Descr,omitempty"`
 	// Specifies whether the parameter is a URL parameter.
+	//
+	// example:
+	//
+	// false
 	IsUrl *bool `json:"IsUrl,omitempty" xml:"IsUrl,omitempty"`
 	// The mapping column.
 	//
 	// example:
 	//
-	// col01
+	// mapping-col
 	MappingColumn *string `json:"MappingColumn,omitempty" xml:"MappingColumn,omitempty"`
 	// Specifies whether the parameter is required.
+	//
+	// example:
+	//
+	// false
 	Must *bool `json:"Must,omitempty" xml:"Must,omitempty"`
 	// The operator.
 	//
 	// example:
 	//
-	// =
+	// equal
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
 	// Specifies whether the parameter is optional.
+	//
+	// example:
+	//
+	// false
 	Optional *bool `json:"Optional,omitempty" xml:"Optional,omitempty"`
 	// The original column name.
 	//
@@ -949,19 +961,19 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfoRequestParamList struct {
 	//
 	// example:
 	//
-	// col01
+	// text
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
 	// The parameter type.
 	//
 	// example:
 	//
-	// int
+	// STRING
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
 	// The sample value.
 	//
 	// example:
 	//
-	// 1
+	// text
 	Sample *string `json:"Sample,omitempty" xml:"Sample,omitempty"`
 	// The sequence number.
 	//
@@ -1105,45 +1117,49 @@ type GetDatasetResponseBodyDatasetDTOVersionListApiInfoResponseParamList struct 
 	//
 	// example:
 	//
-	// yyyyMMdd
+	// yyyy-mm-dd
 	DateFormat *string `json:"DateFormat,omitempty" xml:"DateFormat,omitempty"`
-	// The description.
+	// The description of the dataset.
 	//
 	// example:
 	//
-	// test
+	// test value
 	Descr *string `json:"Descr,omitempty" xml:"Descr,omitempty"`
 	// Specifies whether the parameter is a URL parameter.
+	//
+	// example:
+	//
+	// false
 	IsUrl *bool `json:"IsUrl,omitempty" xml:"IsUrl,omitempty"`
 	// The mapping column.
 	//
 	// example:
 	//
-	// col01
+	// map-col
 	MappingColumn *string `json:"MappingColumn,omitempty" xml:"MappingColumn,omitempty"`
 	// The original column name.
 	//
 	// example:
 	//
-	// col01
+	// original-col
 	OriginalColumn *string `json:"OriginalColumn,omitempty" xml:"OriginalColumn,omitempty"`
 	// The parameter name.
 	//
 	// example:
 	//
-	// col01
+	// text
 	ParamName *string `json:"ParamName,omitempty" xml:"ParamName,omitempty"`
 	// The parameter type.
 	//
 	// example:
 	//
-	// int
+	// string
 	ParamType *string `json:"ParamType,omitempty" xml:"ParamType,omitempty"`
 	// The sample value.
 	//
 	// example:
 	//
-	// 1
+	// text
 	Sample *string `json:"Sample,omitempty" xml:"Sample,omitempty"`
 	// The sequence number.
 	//
@@ -1251,7 +1267,7 @@ type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfig struct {
 	FileStorageConfig *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigFileStorageConfig `json:"FileStorageConfig,omitempty" xml:"FileStorageConfig,omitempty" type:"Struct"`
 	// The metastore configuration.
 	MetadataStorageConfig *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorageConfig `json:"MetadataStorageConfig,omitempty" xml:"MetadataStorageConfig,omitempty" type:"Struct"`
-	// The real-time metadata table configuration. Valid only when metadataStorageType is REALTIME_META_TABLE.
+	// The real-time meta table configuration. This configuration takes effect only when the metadataStorageType is REALTIME_META_TABLE.
 	RealtimeMetaTableConfig *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfig `json:"RealtimeMetaTableConfig,omitempty" xml:"RealtimeMetaTableConfig,omitempty" type:"Struct"`
 	// The version description.
 	//
@@ -1441,7 +1457,7 @@ type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorage
 	//
 	// HTML body extraction/test423/
 	DevSchema *string `json:"DevSchema,omitempty" xml:"DevSchema,omitempty"`
-	// The storage destination (new table or existing table).
+	// The storage destination, which can be a new table or an existing table.
 	//
 	// This parameter is required.
 	//
@@ -1606,13 +1622,13 @@ type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorage
 	//
 	// Primary key
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
-	// The subtype of the array element. Valid only when the type is ARRAY.
+	// The subtype of the array element. This parameter is valid only when the type is ARRAY.
 	//
 	// example:
 	//
 	// INT64
 	ElementType *string `json:"ElementType,omitempty" xml:"ElementType,omitempty"`
-	// The maximum capacity of the array. Valid only when the type is ARRAY. Default value: 4096.
+	// The maximum capacity of the array. This parameter is valid only when the type is ARRAY. Default value: 4096.
 	//
 	// example:
 	//
@@ -1742,13 +1758,13 @@ func (s *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataSto
 }
 
 type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorageConfigTableSchemaColumnsVectorIndexConfig struct {
-	// The vector dimension.
+	// The embedding dimension.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// instance:mongodb
+	// 0
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -1758,13 +1774,13 @@ type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataStorage
 	//
 	// MultiModal-Embedding
 	EmbeddingModel *string `json:"EmbeddingModel,omitempty" xml:"EmbeddingModel,omitempty"`
-	// The index build parameters. Specify different parameters based on the index type. For example, HNSW requires {M:30, efConstruction:360}, and IVF_FLAT requires {nlist:128}.
+	// The index building parameters. Specify different parameters based on the index type. For example, specify {M:30, efConstruction:360} for HNSW and {nlist:128} for IVF_FLAT.
 	//
 	// example:
 	//
-	// {M:30, efConstruction:360}
+	// {"test":"test","test2":1}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
-	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all types.
+	// The index type. PostgreSQL supports IVFFlat and HNSW. Milvus supports all index types.
 	//
 	// This parameter is required.
 	//
@@ -1840,7 +1856,7 @@ func (s *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigMetadataSto
 }
 
 type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfig struct {
-	// The data source type of the metadata table. Only KAFKA is available in the current phase.
+	// The data source type of the meta table. Only KAFKA is supported in the current phase.
 	//
 	// This parameter is required.
 	//
@@ -1848,15 +1864,15 @@ type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTab
 	//
 	// KAFKA
 	DatasourceType *string `json:"DatasourceType,omitempty" xml:"DatasourceType,omitempty"`
-	// The metadata table name.
+	// The meta table name.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Test metadata table
+	// Test meta table
 	MetaTableName *string `json:"MetaTableName,omitempty" xml:"MetaTableName,omitempty"`
-	// The ID of the project to which the metadata table belongs. Cross-project access is supported.
+	// The ID of the project to which the meta table belongs. Cross-project access is supported.
 	//
 	// This parameter is required.
 	//
@@ -1864,7 +1880,7 @@ type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTab
 	//
 	// 7255013756724992
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The table schema configuration. Reuses MetadataStorageConfigDTO.TableSchemaDTO.
+	// The table schema configuration. This configuration reuses MetadataStorageConfigDTO.TableSchemaDTO.
 	TableSchema *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfigTableSchema `json:"TableSchema,omitempty" xml:"TableSchema,omitempty" type:"Struct"`
 }
 
@@ -2099,13 +2115,13 @@ func (s *GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMet
 }
 
 type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTableConfigTableSchemaColumnsVectorIndexConfig struct {
-	// The vector dimension.
+	// The embedding dimension.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// instance
+	// 0
 	Dimension *int64 `json:"Dimension,omitempty" xml:"Dimension,omitempty"`
 	// The embedding model.
 	//
@@ -2115,7 +2131,11 @@ type GetDatasetResponseBodyDatasetDTOVersionListDataVersionConfigRealtimeMetaTab
 	//
 	// multimodal-embedding-v1
 	EmbeddingModel *string `json:"EmbeddingModel,omitempty" xml:"EmbeddingModel,omitempty"`
-	// The index construction parameters.
+	// The index building parameters.
+	//
+	// example:
+	//
+	// {"test":"test","test2":1}
 	IndexParams map[string]interface{} `json:"IndexParams,omitempty" xml:"IndexParams,omitempty"`
 	// The index type.
 	//
