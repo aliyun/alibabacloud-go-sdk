@@ -21,7 +21,7 @@ type iCreateCrossCloudImportPipelineRunAdvanceRequest interface {
 }
 
 type CreateCrossCloudImportPipelineRunAdvanceRequest struct {
-	// The release note.
+	// The release notes.
 	//
 	// example:
 	//

@@ -16,7 +16,10 @@ type iListDataSourceTablesResponseBody interface {
 }
 
 type ListDataSourceTablesResponseBody struct {
+	// The pagination information.
 	PagingInfo *ListDataSourceTablesResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
+	// The request ID. You can use the ID to locate logs and troubleshoot issues.
+	//
 	// example:
 	//
 	// 0000-ABCD-EFG****
@@ -59,15 +62,22 @@ func (s *ListDataSourceTablesResponseBody) Validate() error {
 }
 
 type ListDataSourceTablesResponseBodyPagingInfo struct {
+	// The list of tables in the data source.
 	DataSourceTables []*ListDataSourceTablesResponseBodyPagingInfoDataSourceTables `json:"DataSourceTables,omitempty" xml:"DataSourceTables,omitempty" type:"Repeated"`
+	// The page number.
+	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries returned per page.
+	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The total number of entries. Some data source types do not return the total number of entries.
+	//
 	// example:
 	//
 	// 1
@@ -132,14 +142,20 @@ func (s *ListDataSourceTablesResponseBodyPagingInfo) Validate() error {
 }
 
 type ListDataSourceTablesResponseBodyPagingInfoDataSourceTables struct {
+	// The database name.
+	//
 	// example:
 	//
 	// test_database_1
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
+	// The schema name.
+	//
 	// example:
 	//
 	// test_schema_1
 	Schema *string `json:"Schema,omitempty" xml:"Schema,omitempty"`
+	// The table name.
+	//
 	// example:
 	//
 	// test_table_1

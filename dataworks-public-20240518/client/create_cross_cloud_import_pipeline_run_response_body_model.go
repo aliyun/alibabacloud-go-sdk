@@ -18,7 +18,7 @@ type iCreateCrossCloudImportPipelineRunResponseBody interface {
 }
 
 type CreateCrossCloudImportPipelineRunResponseBody struct {
-	// The business response.
+	// The response data.
 	Data *CreateCrossCloudImportPipelineRunResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//

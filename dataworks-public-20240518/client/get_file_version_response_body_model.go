@@ -158,19 +158,19 @@ type GetFileVersionResponseBodyData struct {
 	//
 	// 7384234****
 	CommitUser *string `json:"CommitUser,omitempty" xml:"CommitUser,omitempty"`
-	// The file code in this version.
+	// The file code that generated this file version.
 	//
 	// example:
 	//
 	// SHOW TABLES;
 	FileContent *string `json:"FileContent,omitempty" xml:"FileContent,omitempty"`
-	// The file name in this version.
+	// The name of the file that generated this file version.
 	//
 	// example:
 	//
 	// ods_user_info_d
 	FileName *string `json:"FileName,omitempty" xml:"FileName,omitempty"`
-	// The basic properties of the file in this version.
+	// The basic information of the file that generated this file version.
 	//
 	// example:
 	//

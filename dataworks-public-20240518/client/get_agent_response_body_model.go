@@ -88,6 +88,12 @@ type GetAgentResponseBodyAgent struct {
 	//
 	// My assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The workspace environment variables configured for this version. This field may not be returned if no variables are configured. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+	//
+	// example:
+	//
+	// {"reportMode":"compact"}
+	EnvVars map[string]*string `json:"EnvVars,omitempty" xml:"EnvVars,omitempty"`
 	// The expert suites associated with the agent definition, including fixed integer revision numbers or version selection policies. Official resources continue to use PackageVersion to indicate the artifact version.
 	ExpertSuites []*GetAgentResponseBodyAgentExpertSuites `json:"ExpertSuites,omitempty" xml:"ExpertSuites,omitempty" type:"Repeated"`
 	// The creation time (millisecond timestamp).
@@ -174,6 +180,10 @@ func (s *GetAgentResponseBodyAgent) GetDisplayName() *string {
 	return s.DisplayName
 }
 
+func (s *GetAgentResponseBodyAgent) GetEnvVars() map[string]*string {
+	return s.EnvVars
+}
+
 func (s *GetAgentResponseBodyAgent) GetExpertSuites() []*GetAgentResponseBodyAgentExpertSuites {
 	return s.ExpertSuites
 }
@@ -252,6 +262,11 @@ func (s *GetAgentResponseBodyAgent) SetDescription(v string) *GetAgentResponseBo
 
 func (s *GetAgentResponseBodyAgent) SetDisplayName(v string) *GetAgentResponseBodyAgent {
 	s.DisplayName = &v
+	return s
+}
+
+func (s *GetAgentResponseBodyAgent) SetEnvVars(v map[string]*string) *GetAgentResponseBodyAgent {
+	s.EnvVars = v
 	return s
 }
 
@@ -480,7 +495,7 @@ type GetAgentResponseBodyAgentExpertSuites struct {
 	//
 	// 0.1.0.202610211408
 	PackageVersion *string `json:"PackageVersion,omitempty" xml:"PackageVersion,omitempty"`
-	// An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
+	// An optional suite summary field. Not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.
 	//
 	// example:
 	//

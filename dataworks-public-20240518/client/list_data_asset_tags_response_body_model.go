@@ -18,7 +18,7 @@ type iListDataAssetTagsResponseBody interface {
 type ListDataAssetTagsResponseBody struct {
 	// The paginated query results for the tag list.
 	PagingInfo *ListDataAssetTagsResponseBodyPagingInfo `json:"PagingInfo,omitempty" xml:"PagingInfo,omitempty" type:"Struct"`
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//

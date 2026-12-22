@@ -20,25 +20,32 @@ type iBatchGetDataSourceTablesRequest interface {
 }
 
 type BatchGetDataSourceTablesRequest struct {
+	// The ID of the data source.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 144544
 	DataSourceId *int64 `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
+	// The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The unique identifier of the resource group.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// Serverless_res_group_123456789012345_9876543210****
-	ResourceGroupId *string                                  `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	Tables          []*BatchGetDataSourceTablesRequestTables `json:"Tables,omitempty" xml:"Tables,omitempty" type:"Repeated"`
+	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The table query conditions. Some data source types such as MySQL, Hologres, and MaxCompute support batch queries, with a maximum of 100 tables per batch. Some data source types support only single-table queries.
+	Tables []*BatchGetDataSourceTablesRequestTables `json:"Tables,omitempty" xml:"Tables,omitempty" type:"Repeated"`
 }
 
 func (s BatchGetDataSourceTablesRequest) String() string {
@@ -99,14 +106,20 @@ func (s *BatchGetDataSourceTablesRequest) Validate() error {
 }
 
 type BatchGetDataSourceTablesRequestTables struct {
+	// The name of the database. Exact match.
+	//
 	// example:
 	//
 	// test_db_1
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
+	// The name of the schema. Exact match.
+	//
 	// example:
 	//
 	// test_schema_1
 	Schema *string `json:"Schema,omitempty" xml:"Schema,omitempty"`
+	// The name of the table. Exact match.
+	//
 	// example:
 	//
 	// test_table_1

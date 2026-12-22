@@ -15,6 +15,8 @@ type iUpdateAgentShrinkRequest interface {
 	GetDescription() *string
 	SetDisplayName(v string) *UpdateAgentShrinkRequest
 	GetDisplayName() *string
+	SetEnvVarsShrink(v string) *UpdateAgentShrinkRequest
+	GetEnvVarsShrink() *string
 	SetExpectedVersion(v int32) *UpdateAgentShrinkRequest
 	GetExpectedVersion() *int32
 	SetExpertSuitesShrink(v string) *UpdateAgentShrinkRequest
@@ -60,6 +62,12 @@ type UpdateAgentShrinkRequest struct {
 	//
 	// My Assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The optional workspace environment variables. If omitted, the original values are retained. Passing an empty object clears the values, and passing a non-empty object replaces them entirely. The changes take effect for new managed sessions after publication. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+	//
+	// example:
+	//
+	// {"reportMode":"compact"}
+	EnvVarsShrink *string `json:"EnvVars,omitempty" xml:"EnvVars,omitempty"`
 	// The agent definition version used for concurrency control. We recommend that you explicitly specify the AgentVersion obtained from GetAgent for each call. The update is rejected if the version does not match the current version on the server. To ensure compatibility with different deployment versions, do not rely on the server-side processing when this parameter is omitted.
 	//
 	// example:
@@ -158,6 +166,10 @@ func (s *UpdateAgentShrinkRequest) GetDisplayName() *string {
 	return s.DisplayName
 }
 
+func (s *UpdateAgentShrinkRequest) GetEnvVarsShrink() *string {
+	return s.EnvVarsShrink
+}
+
 func (s *UpdateAgentShrinkRequest) GetExpectedVersion() *int32 {
 	return s.ExpectedVersion
 }
@@ -218,6 +230,11 @@ func (s *UpdateAgentShrinkRequest) SetDescription(v string) *UpdateAgentShrinkRe
 
 func (s *UpdateAgentShrinkRequest) SetDisplayName(v string) *UpdateAgentShrinkRequest {
 	s.DisplayName = &v
+	return s
+}
+
+func (s *UpdateAgentShrinkRequest) SetEnvVarsShrink(v string) *UpdateAgentShrinkRequest {
+	s.EnvVarsShrink = &v
 	return s
 }
 

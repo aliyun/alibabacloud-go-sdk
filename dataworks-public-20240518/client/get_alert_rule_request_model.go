@@ -14,7 +14,7 @@ type iGetAlertRuleRequest interface {
 }
 
 type GetAlertRuleRequest struct {
-	// The ID of the alert rule to query, specified as a string. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter in the response of the [ListAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules) operation.
+	// The ID of the alert rule to query. Pass the ID as a string. You can obtain the ID from the PagingInfo.AlertRules[].Id parameter returned by the [ListAlertRules](https://api.aliyun.com/document/dataworks-public/2024-05-18/ListAlertRules) operation.
 	//
 	// example:
 	//

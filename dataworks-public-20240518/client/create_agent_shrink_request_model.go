@@ -15,6 +15,8 @@ type iCreateAgentShrinkRequest interface {
 	GetDescription() *string
 	SetDisplayName(v string) *CreateAgentShrinkRequest
 	GetDisplayName() *string
+	SetEnvVarsShrink(v string) *CreateAgentShrinkRequest
+	GetEnvVarsShrink() *string
 	SetExpertSuitesShrink(v string) *CreateAgentShrinkRequest
 	GetExpertSuitesShrink() *string
 	SetInitialConfigOptionsShrink(v string) *CreateAgentShrinkRequest
@@ -40,7 +42,7 @@ type iCreateAgentShrinkRequest interface {
 }
 
 type CreateAgentShrinkRequest struct {
-	// The list of sub-agents that this agent can call.
+	// The list of child agents that can be called by this agent.
 	CallableAgentsShrink *string `json:"CallableAgents,omitempty" xml:"CallableAgents,omitempty"`
 	// The description of the agent.
 	//
@@ -54,6 +56,12 @@ type CreateAgentShrinkRequest struct {
 	//
 	// My Assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+	//
+	// example:
+	//
+	// {"reportMode":"compact"}
+	EnvVarsShrink *string `json:"EnvVars,omitempty" xml:"EnvVars,omitempty"`
 	// The list of expert suite references.
 	//
 	// example:
@@ -152,6 +160,10 @@ func (s *CreateAgentShrinkRequest) GetDisplayName() *string {
 	return s.DisplayName
 }
 
+func (s *CreateAgentShrinkRequest) GetEnvVarsShrink() *string {
+	return s.EnvVarsShrink
+}
+
 func (s *CreateAgentShrinkRequest) GetExpertSuitesShrink() *string {
 	return s.ExpertSuitesShrink
 }
@@ -208,6 +220,11 @@ func (s *CreateAgentShrinkRequest) SetDescription(v string) *CreateAgentShrinkRe
 
 func (s *CreateAgentShrinkRequest) SetDisplayName(v string) *CreateAgentShrinkRequest {
 	s.DisplayName = &v
+	return s
+}
+
+func (s *CreateAgentShrinkRequest) SetEnvVarsShrink(v string) *CreateAgentShrinkRequest {
+	s.EnvVarsShrink = &v
 	return s
 }
 

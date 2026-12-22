@@ -62,7 +62,7 @@ func (s *ListAlertRulesResponseBody) Validate() error {
 }
 
 type ListAlertRulesResponseBodyPagingInfo struct {
-	// The list of alert rules that meet the query conditions. You can pass the Id of a list item to [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) to query details such as the notification configuration.
+	// The list of alert rules that meet the query conditions. You can pass the `Id` of a list item to the [GetAlertRule](https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule) operation to query details such as the notification configuration.
 	AlertRules []*ListAlertRulesResponseBodyPagingInfoAlertRules `json:"AlertRules,omitempty" xml:"AlertRules,omitempty" type:"Repeated"`
 	// The page number of the requested data.
 	//
@@ -239,27 +239,27 @@ type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition struct {
 	Target *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
 	// The alert trigger type. Valid values:
 	//
-	// - Finished: instance completion
+	// - Finished: instance completed
 	//
-	// - UnFinished: instance incompletion
+	// - UnFinished: instance not completed
 	//
-	// - Error: instance error
+	// - Error: instance failed
 	//
-	// - CycleUnfinished: uncompleted instance cycle
+	// - CycleUnfinished: instance cycle not completed
 	//
 	// - Timeout: instance timeout
 	//
-	// - InstanceTransferComplete: completed task-to-instance transfer
+	// - InstanceTransferComplete: task-to-instance transfer completed
 	//
-	// - InstanceTransferFluctuate: instance quantity fluctuation
+	// - InstanceTransferFluctuate: instance count fluctuation
 	//
-	// - ExhaustedError: error after automatic reruns
+	// - ExhaustedError: error persists after automatic reruns
 	//
-	// - InstanceKeyword: keyword in errored instance
+	// - InstanceKeyword: failed instance contains a keyword
 	//
-	// - InstanceErrorCount: number of errored instances
+	// - InstanceErrorCount: number of failed instances
 	//
-	// - InstanceErrorPercentage: percentage of errored instances
+	// - InstanceErrorPercentage: percentage of failed instances
 	//
 	// - ResourceGroupPercentage: resource group utilization rate
 	//
@@ -321,19 +321,19 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerCondition) Validat
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension struct {
-	// The alert configuration for uncompleted cycles.
+	// The alert configuration for unfinished cycles.
 	CycleUnfinished *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycleUnfinished `json:"CycleUnfinished,omitempty" xml:"CycleUnfinished,omitempty" type:"Struct"`
 	// The error alert configuration.
 	Error *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
-	// The alert configuration for the number of errored task instances.
+	// The alert configuration for the number of failed task instances.
 	InstanceErrorCount *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount `json:"InstanceErrorCount,omitempty" xml:"InstanceErrorCount,omitempty" type:"Struct"`
-	// The alert configuration for the percentage of errored task instances.
+	// The alert configuration for the percentage of failed task instances.
 	InstanceErrorPercentage *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage `json:"InstanceErrorPercentage,omitempty" xml:"InstanceErrorPercentage,omitempty" type:"Struct"`
-	// The alert configuration for the fluctuation in the number of transferred instances.
+	// The task-to-instance transfer count fluctuation alert configuration.
 	InstanceTransferFluctuate *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate `json:"InstanceTransferFluctuate,omitempty" xml:"InstanceTransferFluctuate,omitempty" type:"Struct"`
 	// The timeout alert configuration.
 	Timeout *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionTimeout `json:"Timeout,omitempty" xml:"Timeout,omitempty" type:"Struct"`
-	// The uncompleted alert configuration.
+	// The alert configuration for unfinished instances.
 	UnFinished *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished `json:"UnFinished,omitempty" xml:"UnFinished,omitempty" type:"Struct"`
 }
 
@@ -489,7 +489,7 @@ type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionCycl
 	//
 	// 1
 	CycleId *int32 `json:"CycleId,omitempty" xml:"CycleId,omitempty"`
-	// The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
+	// The time for triggering an unfinished-cycle alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
 	//
 	// example:
 	//
@@ -569,7 +569,7 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorCount struct {
-	// The number of errored task instances. Valid values: 1 to 10000.
+	// The number of failed task instances. Valid values: 1 to 10000.
 	//
 	// example:
 	//
@@ -599,7 +599,7 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceErrorPercentage struct {
-	// The percentage of errored instances. Valid values: 1 to 100.
+	// The percentage of failed instances. Valid values: 1 to 100.
 	//
 	// example:
 	//
@@ -629,13 +629,13 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionInstanceTransferFluctuate struct {
-	// The fluctuation percentage of transferred instances. Valid values: 1 to 100.
+	// The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 10
 	Percentage *int32 `json:"Percentage,omitempty" xml:"Percentage,omitempty"`
-	// The fluctuation type of transferred instances. Valid values:
+	// The type of the task-to-instance transfer count fluctuation. Valid values:
 	//
 	// - abs: absolute value
 	//
@@ -710,7 +710,7 @@ func (s *ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtension
 }
 
 type ListAlertRulesResponseBodyPagingInfoAlertRulesTriggerConditionExtensionUnFinished struct {
-	// The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.
+	// The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
 	//
 	// example:
 	//

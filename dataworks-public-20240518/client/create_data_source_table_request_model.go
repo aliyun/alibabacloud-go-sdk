@@ -20,24 +20,32 @@ type iCreateDataSourceTableRequest interface {
 }
 
 type CreateDataSourceTableRequest struct {
+	// The ID of the data source.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 144544
 	DataSourceId *int64 `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
+	// The DDL statement for creating the table.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// Create Table ...
 	Ddl *string `json:"Ddl,omitempty" xml:"Ddl,omitempty"`
+	// The ID of the DataWorks workspace. You can log on to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the workspace configuration page to obtain the workspace ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The unique identifier of the resource group.
+	//
 	// This parameter is required.
 	//
 	// example:

@@ -22,7 +22,7 @@ type ResumeTaskInstancesResponseBody struct {
 	//
 	// 22C97E95-F023-56B5-8852-B1A77A17****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The batch operation results keyed by task instance ID. The `Success` field in each item indicates whether the instance was resumed successfully. If the operation fails, check the `Message` field for details.
+	// The batch operation results with the task instance ID as the key. The `Success` field in each item indicates whether the instance was resumed successfully. If the operation fails, you can view the `Message` field for details.
 	//
 	// example:
 	//

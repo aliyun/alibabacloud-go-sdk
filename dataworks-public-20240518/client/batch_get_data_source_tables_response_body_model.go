@@ -16,7 +16,10 @@ type iBatchGetDataSourceTablesResponseBody interface {
 }
 
 type BatchGetDataSourceTablesResponseBody struct {
+	// The list of tables in the data source.
 	DataSourceTables []*BatchGetDataSourceTablesResponseBodyDataSourceTables `json:"DataSourceTables,omitempty" xml:"DataSourceTables,omitempty" type:"Repeated"`
+	// The ID of the request. You can use the ID to locate logs and troubleshoot issues.
+	//
 	// example:
 	//
 	// E6F0DBDD-5AD****
@@ -63,24 +66,40 @@ func (s *BatchGetDataSourceTablesResponseBody) Validate() error {
 }
 
 type BatchGetDataSourceTablesResponseBodyDataSourceTables struct {
+	// The column information.
 	Columns []*BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns `json:"Columns,omitempty" xml:"Columns,omitempty" type:"Repeated"`
+	// The comment of the table.
+	//
 	// example:
 	//
 	// table for testing
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
+	// The name of the database.
+	//
 	// example:
 	//
 	// test_db_1
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
+	// Indicates whether the table exists. Valid values:
+	//
+	// - true: The table exists.
+	//
+	// - false: The table does not exist.
+	//
 	// example:
 	//
 	// true
-	Exist      *string                                                           `json:"Exist,omitempty" xml:"Exist,omitempty"`
+	Exist *string `json:"Exist,omitempty" xml:"Exist,omitempty"`
+	// The properties of the table.
 	Properties []*BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties `json:"Properties,omitempty" xml:"Properties,omitempty" type:"Repeated"`
+	// The name of the schema.
+	//
 	// example:
 	//
 	// test_schema_1
 	Schema *string `json:"Schema,omitempty" xml:"Schema,omitempty"`
+	// The name of the table.
+	//
 	// example:
 	//
 	// test_table_1
@@ -181,26 +200,46 @@ func (s *BatchGetDataSourceTablesResponseBodyDataSourceTables) Validate() error 
 }
 
 type BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns struct {
+	// The comment of the column.
+	//
 	// example:
 	//
 	// unique id
 	Comment *string `json:"Comment,omitempty" xml:"Comment,omitempty"`
+	// The data type of the column.
+	//
 	// example:
 	//
 	// bigint
 	DataType *string `json:"DataType,omitempty" xml:"DataType,omitempty"`
+	// The name of the column.
+	//
 	// example:
 	//
 	// id
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// Indicates whether the column is nullable.
+	//
 	// example:
 	//
 	// false
 	Nullable *bool `json:"Nullable,omitempty" xml:"Nullable,omitempty"`
+	// Indicates whether the column is a partition key column. Valid values:
+	//
+	// - true: Yes.
+	//
+	// - false: No.
+	//
 	// example:
 	//
 	// false
 	PartitionKey *bool `json:"PartitionKey,omitempty" xml:"PartitionKey,omitempty"`
+	// Indicates whether the column is a primary key column. Valid values:
+	//
+	// - true: Yes.
+	//
+	// - false: No.
+	//
 	// example:
 	//
 	// true
@@ -274,10 +313,14 @@ func (s *BatchGetDataSourceTablesResponseBodyDataSourceTablesColumns) Validate()
 }
 
 type BatchGetDataSourceTablesResponseBodyDataSourceTablesProperties struct {
+	// The name of the property.
+	//
 	// example:
 	//
 	// key1
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The value of the property.
+	//
 	// example:
 	//
 	// value1

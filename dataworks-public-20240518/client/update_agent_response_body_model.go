@@ -197,7 +197,7 @@ type UpdateAgentResponseBodyAgentExpertSuites struct {
 	//
 	// example:
 	//
-	// Data analytics expert capability set
+	// Data analytics expert capability collection
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The display name of the bound version.
 	//

@@ -15,6 +15,8 @@ type iCreateAgentRequest interface {
 	GetDescription() *string
 	SetDisplayName(v string) *CreateAgentRequest
 	GetDisplayName() *string
+	SetEnvVars(v map[string]*string) *CreateAgentRequest
+	GetEnvVars() map[string]*string
 	SetExpertSuites(v []*CreateAgentRequestExpertSuites) *CreateAgentRequest
 	GetExpertSuites() []*CreateAgentRequestExpertSuites
 	SetInitialConfigOptions(v *CreateAgentRequestInitialConfigOptions) *CreateAgentRequest
@@ -40,7 +42,7 @@ type iCreateAgentRequest interface {
 }
 
 type CreateAgentRequest struct {
-	// The list of sub-agents that this agent can call.
+	// The list of child agents that can be called by this agent.
 	CallableAgents []*CreateAgentRequestCallableAgents `json:"CallableAgents,omitempty" xml:"CallableAgents,omitempty" type:"Repeated"`
 	// The description of the agent.
 	//
@@ -54,6 +56,12 @@ type CreateAgentRequest struct {
 	//
 	// My Assistant
 	DisplayName *string `json:"DisplayName,omitempty" xml:"DisplayName,omitempty"`
+	// The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.
+	//
+	// example:
+	//
+	// {"reportMode":"compact"}
+	EnvVars map[string]*string `json:"EnvVars,omitempty" xml:"EnvVars,omitempty"`
 	// The list of expert suite references.
 	//
 	// example:
@@ -152,6 +160,10 @@ func (s *CreateAgentRequest) GetDisplayName() *string {
 	return s.DisplayName
 }
 
+func (s *CreateAgentRequest) GetEnvVars() map[string]*string {
+	return s.EnvVars
+}
+
 func (s *CreateAgentRequest) GetExpertSuites() []*CreateAgentRequestExpertSuites {
 	return s.ExpertSuites
 }
@@ -208,6 +220,11 @@ func (s *CreateAgentRequest) SetDescription(v string) *CreateAgentRequest {
 
 func (s *CreateAgentRequest) SetDisplayName(v string) *CreateAgentRequest {
 	s.DisplayName = &v
+	return s
+}
+
+func (s *CreateAgentRequest) SetEnvVars(v map[string]*string) *CreateAgentRequest {
+	s.EnvVars = v
 	return s
 }
 
@@ -590,7 +607,7 @@ type CreateAgentRequestTools struct {
 	//
 	// ["only-this-tool"]
 	McpItems []*string `json:"McpItems,omitempty" xml:"McpItems,omitempty" type:"Repeated"`
-	// The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.
+	// The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.
 	//
 	// example:
 	//

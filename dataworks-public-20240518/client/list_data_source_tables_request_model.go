@@ -28,40 +28,56 @@ type iListDataSourceTablesRequest interface {
 }
 
 type ListDataSourceTablesRequest struct {
+	// The ID of the data source.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 144544
 	DataSourceId *int64 `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
+	// The database name. Fuzzy match is supported for some data source types.
+	//
 	// example:
 	//
 	// test_db_1
 	Database *string `json:"Database,omitempty" xml:"Database,omitempty"`
+	// The page number. Minimum value: 1. Default value: 1.
+	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries to return per page. Default value: 10. Maximum value: 100.
+	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 1000011
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The unique identifier of the resource group.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// Serverless_res_group_524257424564736_6831777003****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The schema name. Fuzzy match is supported for some data source types.
+	//
 	// example:
 	//
 	// test_schema_1
 	Schema *string `json:"Schema,omitempty" xml:"Schema,omitempty"`
+	// The table name. Fuzzy match is supported.
+	//
 	// example:
 	//
 	// test_table_1

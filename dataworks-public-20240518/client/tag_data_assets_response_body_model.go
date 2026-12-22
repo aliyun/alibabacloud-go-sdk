@@ -16,7 +16,7 @@ type iTagDataAssetsResponseBody interface {
 }
 
 type TagDataAssetsResponseBody struct {
-	// Id of the request
+	// The request ID.
 	//
 	// example:
 	//

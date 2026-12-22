@@ -24,7 +24,7 @@ type iTagDataAssetsShrinkRequest interface {
 }
 
 type TagDataAssetsShrinkRequest struct {
-	// Specifies whether to enable automatic data lineage backtracking.
+	// Specifies whether to enable automatic lineage tracing.
 	//
 	// example:
 	//
@@ -34,11 +34,11 @@ type TagDataAssetsShrinkRequest struct {
 	//
 	// This parameter is required.
 	DataAssetIdsShrink *string `json:"DataAssetIds,omitempty" xml:"DataAssetIds,omitempty"`
-	// The data asset type.
+	// The data asset type. Valid values:
 	//
-	// - DataWorks table (`ACS::DataWorks::Table`)
+	// - Data table (ACS::DataWorks::Table)
 	//
-	// - DataWorks scheduled task (`ACS::DataWorks::Task`)
+	// - Scheduling node (ACS::DataWorks::Task)
 	//
 	// This parameter is required.
 	//
@@ -48,9 +48,9 @@ type TagDataAssetsShrinkRequest struct {
 	DataAssetType *string `json:"DataAssetType,omitempty" xml:"DataAssetType,omitempty"`
 	// The workspace environment to which the data asset belongs. Valid values:
 	//
-	// - Dev (development environment)
+	// - Dev: development environment.
 	//
-	// - Prod (production environment)
+	// - Prod: production environment.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type TagDataAssetsShrinkRequest struct {
 	//
 	// 10000
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
-	// The list of tags to attach to the data assets.
+	// The list of data asset tags to be attached.
 	//
 	// This parameter is required.
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`

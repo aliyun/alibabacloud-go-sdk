@@ -22,7 +22,7 @@ type iGetKnowledgePointResponseBody interface {
 }
 
 type GetKnowledgePointResponseBody struct {
-	// The business error code. This field may be omitted when the request is successful. For failures, the common error response protocol applies.
+	// The business error code. This field is omitted when the request is successful. For failures, the common error response protocol applies.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type GetKnowledgePointResponseBody struct {
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The typed details of a single knowledge point. Only the item corresponding to the Type value is returned among Graph, Wiki, and KnowledgeContent.
 	Data *GetKnowledgePointResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The readable description of the business error. This field may be omitted when the request is successful. Provide the RequestId when troubleshooting failures.
+	// The readable description of the business error. This field is omitted when the request is successful. Provide the RequestId when troubleshooting failures.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ type GetKnowledgePointResponseBodyData struct {
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
 	// The title, Markdown body, and optional sources of the knowledge content. This field is returned only when Type is set to KNOWLEDGE_CONTENT.
 	KnowledgeContent *GetKnowledgePointResponseBodyDataKnowledgeContent `json:"KnowledgeContent,omitempty" xml:"KnowledgeContent,omitempty" type:"Struct"`
-	// The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty NextToken value in the response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
+	// The pagination cursor. Do not specify this parameter when you request the first page. For subsequent pages, use the NextToken value returned in the previous response. An empty response indicates that no more pages are available. If the current page is empty but the cursor is not empty, continue requesting. This parameter is used only when Type is set to GRAPH. You must keep the same knowledge base, entry point, and MaxResults values.
 	//
 	// example:
 	//
@@ -479,7 +479,7 @@ type GetKnowledgePointResponseBodyDataGraphEdgesJoin struct {
 	//
 	// MANY_TO_ONE
 	Cardinality *string `json:"Cardinality,omitempty" xml:"Cardinality,omitempty"`
-	// The pairs of fields used to join the two endpoint nodes on equal values. Composite keys are returned in full.
+	// The equivalent association field pairing of the nodes at both ends. Composite keys are returned in full.
 	JoinKeys []*GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys `json:"JoinKeys,omitempty" xml:"JoinKeys,omitempty" type:"Repeated"`
 }
 
@@ -568,7 +568,7 @@ func (s *GetKnowledgePointResponseBodyDataGraphEdgesJoinJoinKeys) Validate() err
 }
 
 type GetKnowledgePointResponseBodyDataGraphNodes struct {
-	// The list of reliable aliases for the node. This field may be omitted when no aliases are available.
+	// The list of reliable aliases for the node. This field is omitted when no aliases are available.
 	Aliases []*string `json:"Aliases,omitempty" xml:"Aliases,omitempty" type:"Repeated"`
 	// The reliable business definition of the graph node. This field is omitted when no public definition is available.
 	//
@@ -588,13 +588,13 @@ type GetKnowledgePointResponseBodyDataGraphNodes struct {
 	//
 	// maxcompute-table:::sales:public:orders
 	EntityId *string `json:"EntityId,omitempty" xml:"EntityId,omitempty"`
-	// The published and verifiable complete metric calculation expression. This field is omitted when no reliable formula is available.
+	// The calculation expression of the metric node, such as COUNT(DISTINCT refund_id). Omitted when no expression is available.
 	//
 	// example:
 	//
-	// COUNT(DISTINCT refund_id)
+	// SUM(paid_amount)
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
-	// The expression dialect explicitly marked in the published definition. This field is omitted when no dialect is marked.
+	// The language or dialect used for the metric calculation expression, such as SQL. Omitted when no dialect is specified.
 	//
 	// example:
 	//
@@ -618,11 +618,17 @@ type GetKnowledgePointResponseBodyDataGraphNodes struct {
 	//
 	// node-sales
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
+	// The semantic context of the metric node in the graph. The object can include the following string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specification, such as deduplication rules and filter conditions). Only fields with values are returned. This object is omitted if no semantic information is available.
+	//
+	// example:
+	//
+	// {"Definition": "The sum of the actual payment amounts of successfully paid orders.", "Expression": "SUM(paid_amount)", "ExpressionDialect": "sql", "CalculationInstructions": "Only counts successfully paid orders, with each order counted once."}
+	SemanticContext map[string]interface{} `json:"SemanticContext,omitempty" xml:"SemanticContext,omitempty"`
 	// The business category of the graph node. For example, TABLE indicates a data table. This is not the read category of the knowledge point.
 	//
 	// example:
 	//
-	// TABLE
+	// METRIC
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
@@ -668,6 +674,10 @@ func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetName() *string {
 
 func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetNodeId() *string {
 	return s.NodeId
+}
+
+func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetSemanticContext() map[string]interface{} {
+	return s.SemanticContext
 }
 
 func (s *GetKnowledgePointResponseBodyDataGraphNodes) GetType() *string {
@@ -719,6 +729,11 @@ func (s *GetKnowledgePointResponseBodyDataGraphNodes) SetNodeId(v string) *GetKn
 	return s
 }
 
+func (s *GetKnowledgePointResponseBodyDataGraphNodes) SetSemanticContext(v map[string]interface{}) *GetKnowledgePointResponseBodyDataGraphNodes {
+	s.SemanticContext = v
+	return s
+}
+
 func (s *GetKnowledgePointResponseBodyDataGraphNodes) SetType(v string) *GetKnowledgePointResponseBodyDataGraphNodes {
 	s.Type = &v
 	return s
@@ -729,7 +744,7 @@ func (s *GetKnowledgePointResponseBodyDataGraphNodes) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataKnowledgeContent struct {
-	// The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+	// The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
 	//
 	// example:
 	//
@@ -899,7 +914,7 @@ func (s *GetKnowledgePointResponseBodyDataWarnings) Validate() error {
 }
 
 type GetKnowledgePointResponseBodyDataWiki struct {
-	// The Markdown body that can currently be disclosed. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
+	// The currently public Markdown body. The knowledge content may be a document fragment or a readable projection of structured knowledge, and is not guaranteed to be the full text of the original file.
 	//
 	// example:
 	//

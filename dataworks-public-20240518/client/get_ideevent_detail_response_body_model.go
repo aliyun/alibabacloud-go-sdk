@@ -64,13 +64,15 @@ func (s *GetIDEEventDetailResponseBody) Validate() error {
 }
 
 type GetIDEEventDetailResponseBodyEventDetail struct {
-	// The snapshot captured when a file is committed or deployed. This field applies only to `IDE_FILE_SUBMIT_BEFORE` and `IDE_FILE_DEPLOY_BEFORE` messages.
+	// The snapshot when a file is committed and deployed.
+	//
+	// This field is valid only when the Message type is IDE_FILE_SUBMIT_BEFORE or IDE_FILE_DEPLOY_BEFORE.
 	CommittedFile *GetIDEEventDetailResponseBodyEventDetailCommittedFile `json:"CommittedFile,omitempty" xml:"CommittedFile,omitempty" type:"Struct"`
 	// The snapshot information when a file is deleted. This field is valid when the Message type is IDE_FILE_DELETE_BEFORE.
 	DeletedFile *GetIDEEventDetailResponseBodyEventDetailDeletedFile `json:"DeletedFile,omitempty" xml:"DeletedFile,omitempty" type:"Struct"`
 	// The snapshot when the file code is executed. This field is valid when the Message type is IDE_FILE_EXECUTE_BEFORE.
 	FileExecutionCommand *GetIDEEventDetailResponseBodyEventDetailFileExecutionCommand `json:"FileExecutionCommand,omitempty" xml:"FileExecutionCommand,omitempty" type:"Struct"`
-	// The snapshot captured when a table is committed or deployed. This field applies to `IDE_TABLE_SUBMIT_BEFORE` and `IDE_TABLE_DEPLOY_BEFORE` messages.
+	// The snapshot when a table is committed and deployed. This field is valid when the Message type is IDE_TABLE_SUBMIT_BEFORE or IDE_TABLE_DEPLOY_BEFORE.
 	TableModel *GetIDEEventDetailResponseBodyEventDetailTableModel `json:"TableModel,omitempty" xml:"TableModel,omitempty" type:"Struct"`
 }
 
@@ -468,7 +470,9 @@ type GetIDEEventDetailResponseBodyEventDetailCommittedFileNodeConfiguration stru
 	//
 	// DAY
 	CycleType *string `json:"CycleType,omitempty" xml:"CycleType,omitempty"`
-	// The IDs of the nodes on which the current file depends when `DependentType` is set to `USER_DEFINE`. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).
+	// The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).
+	//
+	// This parameter corresponds to the Settings in "Scheduling Settings > Scheduling dependencies > Cross-epoch dependencies (formerly Previous epoch)" for data development tasks in the [DataWorks console](https://workbench.data.aliyun.com/console) when "Other nodes" is selected for the dependent item.
 	//
 	// example:
 	//

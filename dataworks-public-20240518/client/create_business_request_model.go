@@ -44,7 +44,7 @@ type CreateBusinessRequest struct {
 	//
 	// 1000000000001
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The DataWorks workspace ID. You can find it on the workspace management page in the DataWorks console.
+	// The ID of the DataWorks workspace. You can logon to the [DataWorks console](https://workbench.data.aliyun.com/console) and go to the storage management page to view the ID.
 	//
 	// example:
 	//
@@ -56,7 +56,11 @@ type CreateBusinessRequest struct {
 	//
 	// dw_project
 	ProjectIdentifier *string `json:"ProjectIdentifier,omitempty" xml:"ProjectIdentifier,omitempty"`
-	// The functional module to which the workflow belongs. Valid values: `NORMAL` (Data Studio) and `MANUAL_BIZ` (manual workflow).
+	// The functional module to which the workflow belongs. Valid values:
+	//
+	// - NORMAL: DataStudio.
+	//
+	// - MANUAL_BIZ: Manual workflow.
 	//
 	// example:
 	//

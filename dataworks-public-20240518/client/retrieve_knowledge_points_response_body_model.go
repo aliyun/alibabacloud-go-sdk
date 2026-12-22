@@ -22,15 +22,15 @@ type iRetrieveKnowledgePointsResponseBody interface {
 }
 
 type RetrieveKnowledgePointsResponseBody struct {
-	// The business error code. This field may be omitted on success. Failures follow the standard error response format.
+	// The business error code. This parameter is omitted if the request is successful. If the request fails, the common error response protocol is followed.
 	//
 	// example:
 	//
 	// InvalidParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The knowledge point summaries, relationship paths, candidates for ambiguous matches, and warnings for this search.
+	// The knowledge point summaries, relationship paths, ambiguity candidates, and warnings for the current search.
 	Data *RetrieveKnowledgePointsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The human-readable description of the business error. This field may be omitted on success. Include `RequestId` when troubleshooting a failure.
+	// The human-readable explanation of the business error. This parameter is omitted if the request is successful. When troubleshooting a failure, provide the RequestId as well.
 	//
 	// example:
 	//
@@ -43,6 +43,10 @@ type RetrieveKnowledgePointsResponseBody struct {
 	// 00000000-0000-4000-8000-000000000001
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the request is successful.
+	//
+	// example:
+	//
+	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
 }
 
@@ -111,11 +115,11 @@ func (s *RetrieveKnowledgePointsResponseBody) Validate() error {
 type RetrieveKnowledgePointsResponseBodyData struct {
 	// The ambiguity descriptions and candidate objects returned when the target is not yet confirmed.
 	Ambiguities []*RetrieveKnowledgePointsResponseBodyDataAmbiguities `json:"Ambiguities,omitempty" xml:"Ambiguities,omitempty" type:"Repeated"`
-	// The relationship paths between objects matched by this search. Path indexes do not correspond to indexes in `Results`. The search may return only some of the relationships.
+	// The object relationship paths matched in the current search. These paths do not correspond to the Results array by index, and the system does not guarantee that all relationships are exhaustively listed.
 	Paths []*RetrieveKnowledgePointsResponseBodyDataPaths `json:"Paths,omitempty" xml:"Paths,omitempty" type:"Repeated"`
-	// Knowledge point summaries ranked by relevance across all knowledge bases. The total number of results does not exceed `MaxResults`. Results can include `GRAPH`, `WIKI`, and `KNOWLEDGE_CONTENT`.
+	// The knowledge point summaries returned by unified relevance, with the total count across knowledge bases not exceeding MaxResults. The results can include GRAPH, WIKI, and KNOWLEDGE_CONTENT.
 	Results []*RetrieveKnowledgePointsResponseBodyDataResults `json:"Results,omitempty" xml:"Results,omitempty" type:"Repeated"`
-	// Warnings about truncation, scope restrictions, or degraded operation for this request. Use `Code` for programmatic checks. `Message` provides a human-readable explanation.
+	// The truncation, scope limitation, or degradation warnings for the current call. Use Code for programmatic judgment, and use Message only for human-readable explanations.
 	Warnings []*RetrieveKnowledgePointsResponseBodyDataWarnings `json:"Warnings,omitempty" xml:"Warnings,omitempty" type:"Repeated"`
 }
 
@@ -204,9 +208,9 @@ func (s *RetrieveKnowledgePointsResponseBodyData) Validate() error {
 }
 
 type RetrieveKnowledgePointsResponseBodyDataAmbiguities struct {
-	// Candidate graph nodes for an ambiguous match. For each candidate, use its `KnowledgeBaseId`, `Type`, and `Id` to read its details. The presence of a candidate does not indicate that the user selected it.
+	// The candidate graph nodes when ambiguity exists. Each candidate carries a KnowledgeBaseId, Type, and Id for retrieving details, which does not indicate that the user has confirmed the selection.
 	Candidates []*RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates `json:"Candidates,omitempty" xml:"Candidates,omitempty" type:"Repeated"`
-	// The name or description in the query whose referenced object has yet to be identified.
+	// The name or description of the unresolved referent in the query.
 	//
 	// example:
 	//
@@ -254,13 +258,13 @@ func (s *RetrieveKnowledgePointsResponseBodyDataAmbiguities) Validate() error {
 }
 
 type RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates struct {
-	// The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
+	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
 	// example:
 	//
 	// node-sales
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
+	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
 	//
 	// example:
 	//
@@ -272,7 +276,7 @@ type RetrieveKnowledgePointsResponseBodyDataAmbiguitiesCandidates struct {
 	//
 	// Sales revenue
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
+	// The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
 	//
 	// example:
 	//
@@ -384,7 +388,7 @@ func (s *RetrieveKnowledgePointsResponseBodyDataPaths) Validate() error {
 }
 
 type RetrieveKnowledgePointsResponseBodyDataPathsEdges struct {
-	// The `Id` of the start node in `Nodes` for this path.
+	// The Id of the source node in the Nodes array of the same path.
 	//
 	// example:
 	//
@@ -396,7 +400,7 @@ type RetrieveKnowledgePointsResponseBodyDataPathsEdges struct {
 	//
 	// CALCULATED_FROM
 	RelationType *string `json:"RelationType,omitempty" xml:"RelationType,omitempty"`
-	// The `Id` of the end node in `Nodes` for this path.
+	// The Id of the destination node in the Nodes array of the same path.
 	//
 	// example:
 	//
@@ -444,13 +448,13 @@ func (s *RetrieveKnowledgePointsResponseBodyDataPathsEdges) Validate() error {
 }
 
 type RetrieveKnowledgePointsResponseBodyDataPathsNodes struct {
-	// The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
+	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
 	// example:
 	//
 	// node-sales
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
+	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
 	//
 	// example:
 	//
@@ -462,7 +466,7 @@ type RetrieveKnowledgePointsResponseBodyDataPathsNodes struct {
 	//
 	// Sales revenue
 	Title *string `json:"Title,omitempty" xml:"Title,omitempty"`
-	// The category used to read the knowledge point. Use `GRAPH` for current focus objects and graph nodes.
+	// The read category of the knowledge point. Use GRAPH for the current focus objects and graph nodes.
 	//
 	// example:
 	//
@@ -523,13 +527,13 @@ type RetrieveKnowledgePointsResponseBodyDataResults struct {
 	//
 	// example:
 	//
-	// Distinct count by refund order number.
+	// The sum of the actual payment amounts of paid orders
 	Definition *string `json:"Definition,omitempty" xml:"Definition,omitempty"`
 	// The published and verifiable complete calculation expression of the metric. This parameter is omitted if no reliable formula is available.
 	//
 	// example:
 	//
-	// COUNT(DISTINCT refund_id)
+	// SUM(paid_amount)
 	Expression *string `json:"Expression,omitempty" xml:"Expression,omitempty"`
 	// The explicitly annotated expression dialect of the published definition. This parameter is omitted if no dialect is annotated.
 	//
@@ -537,18 +541,24 @@ type RetrieveKnowledgePointsResponseBodyDataResults struct {
 	//
 	// sql
 	ExpressionDialect *string `json:"ExpressionDialect,omitempty" xml:"ExpressionDialect,omitempty"`
-	// The ID used to locate the knowledge point. Copy it exactly as shown in the search results and use it with the associated `KnowledgeBaseId` and `Type`. Do not parse or convert it.
+	// The location ID of the knowledge point. Copy this value exactly as it appears in the search results and use it together with the corresponding KnowledgeBaseId and Type. Do not parse or convert this value.
 	//
 	// example:
 	//
 	// node-sales
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The ID of the knowledge base that contains the knowledge point. Use it with `Type` and `Id` to locate the knowledge point.
+	// The ID of the knowledge base to which the knowledge point belongs. This parameter is used together with Type and Id to locate the knowledge point.
 	//
 	// example:
 	//
 	// 12345678-1234-4234-8234-123456789abc
 	KnowledgeBaseId *string `json:"KnowledgeBaseId,omitempty" xml:"KnowledgeBaseId,omitempty"`
+	// The semantics context returned when a metric in the knowledge graph is hit. The object can contain the following character string fields: Definition (business definition), Expression (calculation expression), ExpressionDialect (expression dialect), and CalculationInstructions (calculation specifications, such as deduplicate rules and filter conditions). Only fields with values are returned. This object is omitted if no semantics information is active. The retrieved summary may be incomplete. To view details, invoke GetKnowledgePoint by using the KnowledgeBaseId, Type, and Id from the result.
+	//
+	// example:
+	//
+	// {"Definition": "The sum of the actual payment amounts of paid orders.", "Expression": "SUM(paid_amount)", "ExpressionDialect": "sql", "CalculationInstructions": "Only successfully paid orders are counted, and each order is counted once."}
+	SemanticContext map[string]interface{} `json:"SemanticContext,omitempty" xml:"SemanticContext,omitempty"`
 	// The download information of the uploaded original documents explicitly associated with the current content. This parameter is omitted if no reliable source is available or if the caller lacks read permissions for the original files. The ability to retrieve a knowledge point does not imply the permission to download the complete original file.
 	Sources []*RetrieveKnowledgePointsResponseBodyDataResultsSources `json:"Sources,omitempty" xml:"Sources,omitempty" type:"Repeated"`
 	// The readable summary of the knowledge point. The summary is not guaranteed to contain the complete content. To obtain details, call GetKnowledgePoint.
@@ -599,6 +609,10 @@ func (s *RetrieveKnowledgePointsResponseBodyDataResults) GetKnowledgeBaseId() *s
 	return s.KnowledgeBaseId
 }
 
+func (s *RetrieveKnowledgePointsResponseBodyDataResults) GetSemanticContext() map[string]interface{} {
+	return s.SemanticContext
+}
+
 func (s *RetrieveKnowledgePointsResponseBodyDataResults) GetSources() []*RetrieveKnowledgePointsResponseBodyDataResultsSources {
 	return s.Sources
 }
@@ -637,6 +651,11 @@ func (s *RetrieveKnowledgePointsResponseBodyDataResults) SetId(v string) *Retrie
 
 func (s *RetrieveKnowledgePointsResponseBodyDataResults) SetKnowledgeBaseId(v string) *RetrieveKnowledgePointsResponseBodyDataResults {
 	s.KnowledgeBaseId = &v
+	return s
+}
+
+func (s *RetrieveKnowledgePointsResponseBodyDataResults) SetSemanticContext(v map[string]interface{}) *RetrieveKnowledgePointsResponseBodyDataResults {
+	s.SemanticContext = v
 	return s
 }
 
@@ -686,7 +705,7 @@ type RetrieveKnowledgePointsResponseBodyDataResultsSources struct {
 	//
 	// 1794376800000
 	ExpirationTime *int64 `json:"ExpirationTime,omitempty" xml:"ExpirationTime,omitempty"`
-	// The full file name of the original document used to build the knowledge base. This field does not give the name of the current knowledge point snippet.
+	// The full file name of the original document used for building, not the name of the current knowledge point snippet.
 	//
 	// example:
 	//
@@ -740,7 +759,7 @@ type RetrieveKnowledgePointsResponseBodyDataWarnings struct {
 	//
 	// CONTENT_TRUNCATED
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// A sanitized, human-readable explanation of the warning. Use `Code` for programmatic checks.
+	// The sanitized human-readable explanation of the current warning. Use Code for programmatic judgment instead of relying on the text.
 	//
 	// example:
 	//

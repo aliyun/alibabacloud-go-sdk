@@ -20,25 +20,32 @@ type iBatchGetDataSourceTablesShrinkRequest interface {
 }
 
 type BatchGetDataSourceTablesShrinkRequest struct {
+	// The ID of the data source.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 144544
 	DataSourceId *int64 `json:"DataSourceId,omitempty" xml:"DataSourceId,omitempty"`
+	// The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 10001
 	ProjectId *int64 `json:"ProjectId,omitempty" xml:"ProjectId,omitempty"`
+	// The unique identifier of the resource group.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// Serverless_res_group_123456789012345_9876543210****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	TablesShrink    *string `json:"Tables,omitempty" xml:"Tables,omitempty"`
+	// The table query conditions. Some data source types such as MySQL, Hologres, and MaxCompute support batch queries, with a maximum of 100 tables per batch. Some data source types support only single-table queries.
+	TablesShrink *string `json:"Tables,omitempty" xml:"Tables,omitempty"`
 }
 
 func (s BatchGetDataSourceTablesShrinkRequest) String() string {

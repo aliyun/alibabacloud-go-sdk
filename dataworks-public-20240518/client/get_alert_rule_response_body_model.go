@@ -88,7 +88,7 @@ type GetAlertRuleResponseBodyAlertRule struct {
 	//
 	// 279961421580845157
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The conditions that trigger the alert.
+	// The condition that triggers the alert.
 	TriggerCondition *GetAlertRuleResponseBodyAlertRuleTriggerCondition `json:"TriggerCondition,omitempty" xml:"TriggerCondition,omitempty" type:"Struct"`
 }
 
@@ -177,7 +177,7 @@ type GetAlertRuleResponseBodyAlertRuleNotification struct {
 	//
 	// 30
 	IntervalInMinutes *int32 `json:"IntervalInMinutes,omitempty" xml:"IntervalInMinutes,omitempty"`
-	// The maximum number of alerts per calendar day. Valid values: 1 to 10000.
+	// The maximum number of alerts that can be triggered within a calendar day. Valid values: 1 to 10000.
 	//
 	// example:
 	//
@@ -185,13 +185,13 @@ type GetAlertRuleResponseBodyAlertRuleNotification struct {
 	Maximum *int32 `json:"Maximum,omitempty" xml:"Maximum,omitempty"`
 	// The alert recipients.
 	Receivers []*GetAlertRuleResponseBodyAlertRuleNotificationReceivers `json:"Receivers,omitempty" xml:"Receivers,omitempty" type:"Repeated"`
-	// The end time of the alert silence period, in the 24-hour format `HH:mm`.
+	// The end time of the alert silence period, in 24-hour `HH:mm` format.
 	//
 	// example:
 	//
 	// 23:00
 	SilenceEndTime *string `json:"SilenceEndTime,omitempty" xml:"SilenceEndTime,omitempty"`
-	// The start time of the alert silence period, in the 24-hour format `HH:mm`.
+	// The start time of the alert silence period, in 24-hour `HH:mm` format.
 	//
 	// example:
 	//
@@ -275,7 +275,7 @@ func (s *GetAlertRuleResponseBodyAlertRuleNotification) Validate() error {
 }
 
 type GetAlertRuleResponseBodyAlertRuleNotificationReceivers struct {
-	// The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to mention all members.
+	// The additional configuration required for the alert recipient. If ReceiverType is set to DingdingUrl, you can set this parameter to {"atAll":true} to notify all members.
 	//
 	// example:
 	//
@@ -287,9 +287,9 @@ type GetAlertRuleResponseBodyAlertRuleNotificationReceivers struct {
 	//
 	// - ShiftSchedule: shift schedule
 	//
-	// - TaskOwner: node owner, applicable to custom alerting and event alerting
+	// - TaskOwner: task owner, applicable to custom alerts and event alerts
 	//
-	// - Owner: owner, applicable to baseline alerting
+	// - Owner: owner, applicable to baseline alerts
 	//
 	// - WebhookUrl: custom webhook URL
 	//
@@ -347,37 +347,37 @@ func (s *GetAlertRuleResponseBodyAlertRuleNotificationReceivers) Validate() erro
 }
 
 type GetAlertRuleResponseBodyAlertRuleTriggerCondition struct {
-	// The extension information. This parameter is required for some trigger conditions.
+	// The extension information. This parameter is required for specific trigger conditions.
 	Extension *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension `json:"Extension,omitempty" xml:"Extension,omitempty" type:"Struct"`
 	// The monitored object.
 	Target *GetAlertRuleResponseBodyAlertRuleTriggerConditionTarget `json:"Target,omitempty" xml:"Target,omitempty" type:"Struct"`
 	// The type of the trigger condition. Valid values:
 	//
-	// - Finished: the instance is completed
+	// - Finished: instance completed
 	//
-	// - UnFinished: the instance is not completed
+	// - UnFinished: instance not completed
 	//
-	// - Error: an error occurs on the instance
+	// - Error: instance failed
 	//
-	// - CycleUnfinished: the instance cycle is not completed
+	// - CycleUnfinished: instance cycle not completed
 	//
-	// - Timeout: the instance times out
+	// - Timeout: instance timeout
 	//
-	// - InstanceTransferComplete: the task-to-instance transfer is completed
+	// - InstanceTransferComplete: task-to-instance transfer completed
 	//
-	// - InstanceTransferFluctuate: the number of instances fluctuates
+	// - InstanceTransferFluctuate: instance count fluctuation
 	//
-	// - ExhaustedError: an error still occurs after automatic reruns
+	// - ExhaustedError: error persists after automatic reruns
 	//
-	// - InstanceKeyword: the error instance contains a keyword
+	// - InstanceKeyword: failed instance contains a keyword
 	//
-	// - InstanceErrorCount: the number of error instances
+	// - InstanceErrorCount: number of failed instances
 	//
-	// - InstanceErrorPercentage: the proportion of error instances
+	// - InstanceErrorPercentage: percentage of failed instances
 	//
-	// - ResourceGroupPercentage: the resource group utilization rate
+	// - ResourceGroupPercentage: resource group utilization rate
 	//
-	// - ResourceGroupWaitCount: the number of instances waiting for resources in the resource group
+	// - ResourceGroupWaitCount: number of instances waiting for resources in the resource group
 	//
 	// example:
 	//
@@ -435,7 +435,7 @@ func (s *GetAlertRuleResponseBodyAlertRuleTriggerCondition) Validate() error {
 }
 
 type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension struct {
-	// The settings for alerts when a cycle has not finished.
+	// The alert configuration for unfinished cycles.
 	CycleUnfinished *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfinished `json:"CycleUnfinished,omitempty" xml:"CycleUnfinished,omitempty" type:"Struct"`
 	// The error alert configuration.
 	Error *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError `json:"Error,omitempty" xml:"Error,omitempty" type:"Struct"`
@@ -443,11 +443,11 @@ type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtension struct {
 	InstanceErrorCount *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorCount `json:"InstanceErrorCount,omitempty" xml:"InstanceErrorCount,omitempty" type:"Struct"`
 	// The instance error percentage alert configuration.
 	InstanceErrorPercentage *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorPercentage `json:"InstanceErrorPercentage,omitempty" xml:"InstanceErrorPercentage,omitempty" type:"Struct"`
-	// The task-to-instance transfer fluctuation alert configuration.
+	// The task-to-instance transfer count fluctuation alert configuration.
 	InstanceTransferFluctuate *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceTransferFluctuate `json:"InstanceTransferFluctuate,omitempty" xml:"InstanceTransferFluctuate,omitempty" type:"Struct"`
 	// The timeout alert configuration.
 	Timeout *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionTimeout `json:"Timeout,omitempty" xml:"Timeout,omitempty" type:"Struct"`
-	// The settings for alerts when an instance has not finished.
+	// The alert configuration for unfinished instances.
 	UnFinished *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished `json:"UnFinished,omitempty" xml:"UnFinished,omitempty" type:"Struct"`
 }
 
@@ -603,7 +603,7 @@ type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfinishedCy
 	//
 	// 1
 	CycleId *int32 `json:"CycleId,omitempty" xml:"CycleId,omitempty"`
-	// The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+	// The timeout period. The time is specified in the hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
 	//
 	// example:
 	//
@@ -642,7 +642,7 @@ func (s *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionCycleUnfinish
 }
 
 type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError struct {
-	// Specifies whether to generate an alert when an offline task is automatically rerun due to a failure.
+	// Specifies whether to trigger an alert when an offline task is automatically rerun due to a failure.
 	//
 	// example:
 	//
@@ -683,7 +683,7 @@ func (s *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionError) Valida
 }
 
 type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorCount struct {
-	// The number of error instances. Valid values: 1 to 10000.
+	// The number of failed instances. Valid values: 1 to 10000.
 	//
 	// example:
 	//
@@ -713,7 +713,7 @@ func (s *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceError
 }
 
 type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceErrorPercentage struct {
-	// The percentage of error instances. Valid values: 1 to 100.
+	// The percentage of failed instances. Valid values: 1 to 100.
 	//
 	// example:
 	//
@@ -743,13 +743,13 @@ func (s *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceError
 }
 
 type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionInstanceTransferFluctuate struct {
-	// The fluctuation percentage of the task-to-instance transfer. Valid values: 1 to 100.
+	// The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 10
 	Percentage *int32 `json:"Percentage,omitempty" xml:"Percentage,omitempty"`
-	// The fluctuation type of the task-to-instance transfer. Valid values:
+	// The type of the task-to-instance transfer count fluctuation. Valid values:
 	//
 	// - abs: absolute value
 	//
@@ -824,7 +824,7 @@ func (s *GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionTimeout) Vali
 }
 
 type GetAlertRuleResponseBodyAlertRuleTriggerConditionExtensionUnFinished struct {
-	// The deadline for completion, in `hh:mm` format. Valid values for `hh`: 0 to 47. Valid values for `mm`: 0 to 59.
+	// The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.
 	//
 	// example:
 	//
