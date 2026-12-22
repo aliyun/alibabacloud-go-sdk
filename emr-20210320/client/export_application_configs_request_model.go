@@ -38,8 +38,13 @@ type ExportApplicationConfigsRequest struct {
   // 
   // c-b933c5aac8fe****
   ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+  // The configuration scope. Valid values: CLUSTER, NODE_GROUP, NODE, and ALL.
+  // 
+  // example:
+  // 
+  // CLUSTER
   ConfigScope *string `json:"ConfigScope,omitempty" xml:"ConfigScope,omitempty"`
-  // The mode for exporting service configurations. Valid values:
+  // The export mode for service configurations. Valid values:
   // 
   // - MODIFICATION
   // 
@@ -49,7 +54,7 @@ type ExportApplicationConfigsRequest struct {
   // 
   // MODIFICATION
   ExportMode *string `json:"ExportMode,omitempty" xml:"ExportMode,omitempty"`
-  // The file format of the exported application configurations. Valid values:
+  // The file format for exporting application configurations. Valid values:
   // 
   // - JSON
   // 
@@ -59,7 +64,9 @@ type ExportApplicationConfigsRequest struct {
   // 
   // XML
   FileFormat *string `json:"FileFormat,omitempty" xml:"FileFormat,omitempty"`
+  // The list of node group IDs.
   NodeGroupIds []*string `json:"NodeGroupIds,omitempty" xml:"NodeGroupIds,omitempty" type:"Repeated"`
+  // The list of node IDs.
   NodeIds []*string `json:"NodeIds,omitempty" xml:"NodeIds,omitempty" type:"Repeated"`
   // The region ID.
   // 

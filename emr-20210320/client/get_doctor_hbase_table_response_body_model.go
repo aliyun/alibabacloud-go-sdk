@@ -16,9 +16,9 @@ type iGetDoctorHBaseTableResponseBody interface {
 }
 
 type GetDoctorHBaseTableResponseBody struct {
-	// Returned data.
+	// The response data.
 	Data *GetDoctorHBaseTableResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -62,9 +62,9 @@ func (s *GetDoctorHBaseTableResponseBody) Validate() error {
 }
 
 type GetDoctorHBaseTableResponseBodyData struct {
-	// Diagnostic results.
+	// The diagnostic result.
 	Analysis *GetDoctorHBaseTableResponseBodyDataAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
-	// Metrics information.
+	// The metric information.
 	Metrics *GetDoctorHBaseTableResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
 }
 
@@ -109,47 +109,47 @@ func (s *GetDoctorHBaseTableResponseBodyData) Validate() error {
 }
 
 type GetDoctorHBaseTableResponseBodyDataAnalysis struct {
-	// List of read hotspot regions.
+	// The list of regions with read hotspots.
 	//
 	// example:
 	//
-	// null
+	// ["5f019e8cf7c16be9768634cb99ccbe05"]
 	ReadRequestHotspotRegionList []*string `json:"ReadRequestHotspotRegionList,omitempty" xml:"ReadRequestHotspotRegionList,omitempty" type:"Repeated"`
-	// Description of read imbalance.
+	// The description of read request imbalance.
 	//
 	// example:
 	//
-	// read request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为14，分区平均读请求数量为5032486，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 4ac818a3ab3fd727490a5b4d4dac7667 读请求数量： 15485664</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 021b387ae92959def65041e25eade3aa 读请求数量： 7731980</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d58f33abfe857e5fd0045eaa31c93df8 读请求数量： 7705237</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 4ca84757a7d0948b8552cfeebefa25a9 读请求数量： 7703492</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 1018192dae42995fc75c6d5b5981a9b7 读请求数量： 7695284</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+	// read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 14, and the average number of read requests per partition is 5,032,486. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 4ac818a3ab3fd727490a5b4d4dac7667 Number of read requests: 15,485,664</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 021b387ae92959def65041e25eade3aa Number of read requests: 7,731,980</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: d58f33abfe857e5fd0045eaa31c93df8 Number of read requests: 7,705,237</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 4ca84757a7d0948b8552cfeebefa25a9 Number of read requests: 7,703,492</li><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 1018192dae42995fc75c6d5b5981a9b7 Number of read requests: 7,695,284</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
 	ReadRequestUnbalanceSuggestion *string `json:"ReadRequestUnbalanceSuggestion,omitempty" xml:"ReadRequestUnbalanceSuggestion,omitempty"`
-	// List of read/write hotspot regions.
+	// The list of regions with read and write hotspots.
 	//
 	// example:
 	//
-	// null
+	// ["5f019e8cf7c16be9768634cb99ccbe05"]
 	RequestHotspotRegionList []*string `json:"RequestHotspotRegionList,omitempty" xml:"RequestHotspotRegionList,omitempty" type:"Repeated"`
-	// Description of read/write imbalance.
+	// The description of read and write request imbalance.
 	//
 	// example:
 	//
-	// read request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为14，分区平均读请求数量为5032486，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 4ac818a3ab3fd727490a5b4d4dac7667 读请求数量： 15485664</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 021b387ae92959def65041e25eade3aa 读请求数量： 7731980</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d58f33abfe857e5fd0045eaa31c93df8 读请求数量： 7705237</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 4ca84757a7d0948b8552cfeebefa25a9 读请求数量： 7703492</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-4 Region Id： 1018192dae42995fc75c6d5b5981a9b7 读请求数量： 7695284</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+	// read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 14, and the average number of read requests per partition is 5,032,486. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 4ac818a3ab3fd727490a5b4d4dac7667 Number of read requests: 15,485,664</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 021b387ae92959def65041e25eade3aa Number of read requests: 7,731,980</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: d58f33abfe857e5fd0045eaa31c93df8 Number of read requests: 7,705,237</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 4ca84757a7d0948b8552cfeebefa25a9 Number of read requests: 7,703,492</li><li class=\".report-detail-li\">RegionServer: emr-worker-4 Region ID: 1018192dae42995fc75c6d5b5981a9b7 Number of read requests: 7,695,284</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
 	RequestUnbalanceSuggestion *string `json:"RequestUnbalanceSuggestion,omitempty" xml:"RequestUnbalanceSuggestion,omitempty"`
-	// Table score.
+	// The table score.
 	//
 	// example:
 	//
 	// 85
 	TableScore *int32 `json:"TableScore,omitempty" xml:"TableScore,omitempty"`
-	// List of write hotspot regions.
+	// The list of regions with write hotspots.
 	//
 	// example:
 	//
-	// null
+	// ["5f019e8cf7c16be9768634cb99ccbe05"]
 	WriteRequestHotspotRegionList []*string `json:"WriteRequestHotspotRegionList,omitempty" xml:"WriteRequestHotspotRegionList,omitempty" type:"Repeated"`
-	// Description of write imbalance.
+	// The description of write request imbalance.
 	//
 	// example:
 	//
-	// write request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均写请求数量为769954，以下分区存在写请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 4a938c08750869c47b7a92edeeec2ccc 写请求数量： 2115051</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： b4d21974df92bdf3589e63e4da1fc923 写请求数量： 1592509</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 25eb6717470f4ddbabe9187ff0fc0cb3 写请求数量： 1585420</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+	// write request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of write requests per partition is 769,954. The following partitions have write request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 4a938c08750869c47b7a92edeeec2ccc Number of write requests: 2,115,051</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: b4d21974df92bdf3589e63e4da1fc923 Number of write requests: 1,592,509</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region ID: 25eb6717470f4ddbabe9187ff0fc0cb3 Number of write requests: 1,585,420</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
 	WriteRequestUnbalanceSuggestion *string `json:"WriteRequestUnbalanceSuggestion,omitempty" xml:"WriteRequestUnbalanceSuggestion,omitempty"`
 }
 
@@ -229,53 +229,53 @@ func (s *GetDoctorHBaseTableResponseBodyDataAnalysis) Validate() error {
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetrics struct {
-	// Number of days the table has not been accessed.
+	// The number of days the table has not been accessed.
 	ColdAccessDay *GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay `json:"ColdAccessDay,omitempty" xml:"ColdAccessDay,omitempty" type:"Struct"`
-	// Cold data access days configuration.
+	// The configured access days for cold data.
 	ColdConfigDay *GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay `json:"ColdConfigDay,omitempty" xml:"ColdConfigDay,omitempty" type:"Struct"`
-	// Cold data size.
+	// The cold data size.
 	ColdDataSize *GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize `json:"ColdDataSize,omitempty" xml:"ColdDataSize,omitempty" type:"Struct"`
-	// Number of read requests per day.
+	// The number of daily read requests.
 	DailyReadRequest *GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest `json:"DailyReadRequest,omitempty" xml:"DailyReadRequest,omitempty" type:"Struct"`
-	// Daily growth ratio of daily read requests.
+	// The daily growth ratio of the daily read request count.
 	DailyReadRequestDayGrowthRatio *GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowthRatio `json:"DailyReadRequestDayGrowthRatio,omitempty" xml:"DailyReadRequestDayGrowthRatio,omitempty" type:"Struct"`
-	// Number of write requests per day.
+	// The number of daily write requests.
 	DailyWriteRequest *GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest `json:"DailyWriteRequest,omitempty" xml:"DailyWriteRequest,omitempty" type:"Struct"`
-	// Daily write request growth ratio.
+	// The daily growth ratio of the daily write request count.
 	DailyWriteRequestDayGrowthRatio *GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio `json:"DailyWriteRequestDayGrowthRatio,omitempty" xml:"DailyWriteRequestDayGrowthRatio,omitempty" type:"Struct"`
-	// Configuration for the number of days cold data is accessed.
+	// The configured access days for cold data.
 	FreezeConfigDay *GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay `json:"FreezeConfigDay,omitempty" xml:"FreezeConfigDay,omitempty" type:"Struct"`
-	// Frozen data size.
+	// The frozen data size.
 	FreezeDataSize *GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize `json:"FreezeDataSize,omitempty" xml:"FreezeDataSize,omitempty" type:"Struct"`
-	// Hot data size.
+	// The hot data size.
 	HotDataSize *GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize `json:"HotDataSize,omitempty" xml:"HotDataSize,omitempty" type:"Struct"`
-	// Locality rate.
+	// The localization rate.
 	Locality *GetDoctorHBaseTableResponseBodyDataMetricsLocality `json:"Locality,omitempty" xml:"Locality,omitempty" type:"Struct"`
-	// Read request balance.
+	// The read request balance.
 	ReadRequestBalance *GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance `json:"ReadRequestBalance,omitempty" xml:"ReadRequestBalance,omitempty" type:"Struct"`
-	// Region balance.
+	// The region balance.
 	RegionBalance *GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance `json:"RegionBalance,omitempty" xml:"RegionBalance,omitempty" type:"Struct"`
-	// Number of regions.
+	// The number of regions.
 	RegionCount *GetDoctorHBaseTableResponseBodyDataMetricsRegionCount `json:"RegionCount,omitempty" xml:"RegionCount,omitempty" type:"Struct"`
-	// Daily incremental ratio of regions
+	// The daily growth ratio of the number of regions.
 	RegionCountDayGrowthRatio *GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio `json:"RegionCountDayGrowthRatio,omitempty" xml:"RegionCountDayGrowthRatio,omitempty" type:"Struct"`
-	// Number of RegionServers.
+	// The number of RegionServers.
 	RegionServerCount *GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount `json:"RegionServerCount,omitempty" xml:"RegionServerCount,omitempty" type:"Struct"`
-	// Request balance.
+	// The request balance.
 	RequestBalance *GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance `json:"RequestBalance,omitempty" xml:"RequestBalance,omitempty" type:"Struct"`
-	// Number of store files.
+	// The number of store files.
 	StoreFileCount *GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount `json:"StoreFileCount,omitempty" xml:"StoreFileCount,omitempty" type:"Struct"`
-	// Daily growth ratio of store file count.
+	// The daily growth ratio of the number of store files.
 	StoreFileCountDayGrowthRatio *GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRatio `json:"StoreFileCountDayGrowthRatio,omitempty" xml:"StoreFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// Table size.
+	// The table size.
 	TableSize *GetDoctorHBaseTableResponseBodyDataMetricsTableSize `json:"TableSize,omitempty" xml:"TableSize,omitempty" type:"Struct"`
-	// Daily growth ratio of table size.
+	// The daily growth ratio of the table size.
 	TableSizeDayGrowthRatio *GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio `json:"TableSizeDayGrowthRatio,omitempty" xml:"TableSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// Warm data access days configuration.
+	// The configured access days for hot data.
 	WarmConfigDay *GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay `json:"WarmConfigDay,omitempty" xml:"WarmConfigDay,omitempty" type:"Struct"`
-	// Warm data size.
+	// The warm data size.
 	WarmDataSize *GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize `json:"WarmDataSize,omitempty" xml:"WarmDataSize,omitempty" type:"Struct"`
-	// Write request balance.
+	// The write request balance.
 	WriteRequestBalance *GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance `json:"WriteRequestBalance,omitempty" xml:"WriteRequestBalance,omitempty" type:"Struct"`
 }
 
@@ -628,25 +628,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetrics) Validate() error {
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Cold access day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// coldAccessDay
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// day
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -703,25 +703,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsColdAccessDay) Validate() err
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Cold config day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// coldConfigDay
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// day
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -778,25 +778,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsColdConfigDay) Validate() err
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Size of the cold data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// coldDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -853,25 +853,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsColdDataSize) Validate() erro
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// test-update
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the item.
+	// The project name.
 	//
 	// example:
 	//
 	// dailyReadRequest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -928,25 +928,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequest) Validate() 
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowthRatio struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of table size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// dailyReadRequestDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1003,25 +1003,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsDailyReadRequestDayGrowthRati
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of write requests per day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// dailyWriteRequest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1078,25 +1078,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequest) Validate()
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The balance of distributing requests
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// dailyWriteRequestDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1153,25 +1153,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsDailyWriteRequestDayGrowthRat
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Freeze config day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// freezeConfigDay
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// day
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1228,25 +1228,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsFreezeConfigDay) Validate() e
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Size of the freeze data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// freezeDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1303,19 +1303,19 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsFreezeDataSize) Validate() er
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Size of the hot data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// hotDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
@@ -1378,25 +1378,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsHotDataSize) Validate() error
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsLocality struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The locality of data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// locality
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1453,25 +1453,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsLocality) Validate() error {
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The balance of distributing read requests
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// readRequestBalance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1528,19 +1528,19 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsReadRequestBalance) Validate(
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The ability to evenly distribute Regions on different RegionServer nodes
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// regionBalance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
@@ -1603,25 +1603,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsRegionBalance) Validate() err
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsRegionCount struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of regions count
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// regionCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1678,25 +1678,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsRegionCount) Validate() error
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of region count
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// regionCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1753,25 +1753,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsRegionCountDayGrowthRatio) Va
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of region servers count
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// regionServerCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// “”
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Usage.
+	// The usage.
 	//
 	// example:
 	//
@@ -1828,19 +1828,19 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsRegionServerCount) Validate()
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The balance of distributing requests
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// requestBalance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
@@ -1903,25 +1903,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsRequestBalance) Validate() er
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of store files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// storeFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1978,25 +1978,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCount) Validate() er
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRatio struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of store file count
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// storeFileCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2053,29 +2053,29 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsStoreFileCountDayGrowthRatio)
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsTableSize struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Size of the table
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// tableSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
-	// tb_item
+	// 678
 	Value *int64 `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
@@ -2128,25 +2128,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsTableSize) Validate() error {
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of table size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// tableSizeDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2203,25 +2203,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsTableSizeDayGrowthRatio) Vali
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay struct {
-	// Metric description.
+	// The metric description.
 	//
 	// example:
 	//
 	// Size of the warm data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Metric name.
+	// The metric name.
 	//
 	// example:
 	//
 	// warmConfigDay
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Metric unit.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Metric value.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2278,25 +2278,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsWarmConfigDay) Validate() err
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Size of the warm data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// warmDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// Usage rate.
+	// The utilization rate.
 	//
 	// example:
 	//
@@ -2353,25 +2353,25 @@ func (s *GetDoctorHBaseTableResponseBodyDataMetricsWarmDataSize) Validate() erro
 }
 
 type GetDoctorHBaseTableResponseBodyDataMetricsWriteRequestBalance struct {
-	// Description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The balance of distributing write requests
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// Name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// writeRequestBalance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// Unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//

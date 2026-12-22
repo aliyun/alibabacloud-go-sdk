@@ -27,8 +27,16 @@ type iDecreaseNodesRequest interface {
 
 type DecreaseNodesRequest struct {
 	// The cooldown time between batches.
+	//
+	// example:
+	//
+	// 0
 	BatchInterval *int32 `json:"BatchInterval,omitempty" xml:"BatchInterval,omitempty"`
-	// The number of nodes to concurrently take offline in a single batch.
+	// The number of nodes to take offline concurrently per batch.
+	//
+	// example:
+	//
+	// 1
 	BatchSize *int32 `json:"BatchSize,omitempty" xml:"BatchSize,omitempty"`
 	// The cluster ID.
 	//
@@ -38,7 +46,7 @@ type DecreaseNodesRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The number of nodes to remove. The value must be less than the number of active nodes in the node group.
+	// The number of nodes to scale in. The value must be less than the number of active nodes in the current node group.
 	//
 	// example:
 	//
@@ -52,7 +60,7 @@ type DecreaseNodesRequest struct {
 	//
 	// ng-869471354ecd****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// An array of node IDs. The array can contain from 1 to 500 elements.
+	// The array of node IDs. Valid values for N: 1 to 500.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type GetDoctorHBaseRegionServerRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The date.
+	// The date. Format: YYYY-MM-DD.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type GetDoctorHBaseRegionServerRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The host of the region server.
+	// The host of the RegionServer.
 	//
 	// This parameter is required.
 	//

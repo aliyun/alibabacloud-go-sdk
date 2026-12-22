@@ -16,8 +16,18 @@ type iIntegerMetric interface {
 }
 
 type IntegerMetric struct {
-	Unit  *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	Value *int32  `json:"Value,omitempty" xml:"Value,omitempty"`
+	// The unit.
+	//
+	// example:
+	//
+	// vcore
+	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
+	// The value.
+	//
+	// example:
+	//
+	// 16
+	Value *int32 `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
 func (s IntegerMetric) String() string {

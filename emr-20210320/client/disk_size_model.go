@@ -16,7 +16,7 @@ type iDiskSize interface {
 }
 
 type DiskSize struct {
-	// 磁盘类型。
+	// The cloud disk type.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type DiskSize struct {
 	//
 	// cloud_essd
 	Category *string `json:"Category,omitempty" xml:"Category,omitempty"`
-	// 单位GB。
+	// The cloud disk size in GB.
 	//
 	// example:
 	//

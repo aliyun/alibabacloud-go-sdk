@@ -56,37 +56,116 @@ type iDRPlanConfigurationDetail interface {
 }
 
 type DRPlanConfigurationDetail struct {
+	// The application configurations.
 	ApplicationConfigs []*ApplicationConfig `json:"ApplicationConfigs,omitempty" xml:"ApplicationConfigs,omitempty" type:"Repeated"`
-	Applications       []*Application       `json:"Applications,omitempty" xml:"Applications,omitempty" type:"Repeated"`
-	BootstrapScripts   []*Script            `json:"BootstrapScripts,omitempty" xml:"BootstrapScripts,omitempty" type:"Repeated"`
-	ClusterName        *string              `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The list of cluster applications.
+	Applications []*Application `json:"Applications,omitempty" xml:"Applications,omitempty" type:"Repeated"`
+	// The list of bootstrap scripts.
+	BootstrapScripts []*Script `json:"BootstrapScripts,omitempty" xml:"BootstrapScripts,omitempty" type:"Repeated"`
+	// The disaster recovery cluster name.
+	//
+	// example:
+	//
+	// dr-cluster-1
+	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The cluster type.
+	//
 	// This parameter is required.
-	ClusterType        *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	DeletionProtection *bool   `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
+	//
+	// example:
+	//
+	// DATALAKE
+	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
+	// Specifies whether to enable deletion protection for the cluster.
+	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
+	// The deployment mode.
+	//
 	// This parameter is required.
-	DeployMode  *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
+	//
+	// example:
+	//
+	// NORMAL
+	DeployMode *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
+	// The cluster description.
+	//
+	// example:
+	//
+	// Big data ETL cluster
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The log collection switch policy.
+	//
 	// This parameter is required.
-	LogCollectStrategy   *string                                        `json:"LogCollectStrategy,omitempty" xml:"LogCollectStrategy,omitempty"`
+	//
+	// example:
+	//
+	// {"open":["all"],"close":[]}
+	LogCollectStrategy *string `json:"LogCollectStrategy,omitempty" xml:"LogCollectStrategy,omitempty"`
+	// The managed auto scaling policy configuration.
 	ManagedScalingPolicy *DRPlanConfigurationDetailManagedScalingPolicy `json:"ManagedScalingPolicy,omitempty" xml:"ManagedScalingPolicy,omitempty" type:"Struct"`
+	// The metastore type.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// USER_RDS
 	MetaStoreType *string `json:"MetaStoreType,omitempty" xml:"MetaStoreType,omitempty"`
+	// The node attributes.
+	//
 	// This parameter is required.
-	NodeAttributes *NodeAttributes    `json:"NodeAttributes,omitempty" xml:"NodeAttributes,omitempty"`
-	NodeGroups     []*NodeGroupConfig `json:"NodeGroups,omitempty" xml:"NodeGroups,omitempty" type:"Repeated"`
+	NodeAttributes *NodeAttributes `json:"NodeAttributes,omitempty" xml:"NodeAttributes,omitempty"`
+	// The node group configurations.
+	NodeGroups []*NodeGroupConfig `json:"NodeGroups,omitempty" xml:"NodeGroups,omitempty" type:"Repeated"`
+	// The billing method.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// PayAsYouGo
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The EMR release version.
+	//
 	// This parameter is required.
-	ReleaseVersion  *string          `json:"ReleaseVersion,omitempty" xml:"ReleaseVersion,omitempty"`
-	ResourceGroupId *string          `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	//
+	// example:
+	//
+	// EMR-5.19.0
+	ReleaseVersion *string `json:"ReleaseVersion,omitempty" xml:"ReleaseVersion,omitempty"`
+	// The ID of the enterprise resource group to which the cluster belongs.
+	//
+	// example:
+	//
+	// rg-acfmzabjyop****
+	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The list of auto scaling policies.
 	ScalingPolicies []*ScalingPolicy `json:"ScalingPolicies,omitempty" xml:"ScalingPolicies,omitempty" type:"Repeated"`
-	ScalingTimeZone *string          `json:"ScalingTimeZone,omitempty" xml:"ScalingTimeZone,omitempty"`
+	// The cluster time zone, which uses an IANA time zone identifier. This setting affects time-related features such as auto scaling. If not specified, the default value is Asia/Shanghai.
+	//
+	// example:
+	//
+	// Asia/Shanghai
+	ScalingTimeZone *string `json:"ScalingTimeZone,omitempty" xml:"ScalingTimeZone,omitempty"`
+	// The Kerberos safe pattern.
+	//
 	// This parameter is required.
-	SecurityMode       *string             `json:"SecurityMode,omitempty" xml:"SecurityMode,omitempty"`
+	//
+	// example:
+	//
+	// NORMAL
+	SecurityMode *string `json:"SecurityMode,omitempty" xml:"SecurityMode,omitempty"`
+	// The subscription configuration, which takes effect when PaymentType is set to Subscription.
 	SubscriptionConfig *SubscriptionConfig `json:"SubscriptionConfig,omitempty" xml:"SubscriptionConfig,omitempty"`
-	Tags               []*Tag              `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	// The list of tags.
+	Tags []*Tag `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
 func (s DRPlanConfigurationDetail) String() string {
@@ -369,6 +448,7 @@ func (s *DRPlanConfigurationDetail) Validate() error {
 }
 
 type DRPlanConfigurationDetailManagedScalingPolicy struct {
+	// The minimum and maximum node count constraints for the managed auto scaling policy.
 	Constraints *ManagedScalingConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty"`
 }
 

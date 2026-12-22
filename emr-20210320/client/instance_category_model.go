@@ -18,19 +18,23 @@ type iInstanceCategory interface {
 }
 
 type InstanceCategory struct {
-	// 默认值。
+	// The default value.
 	//
 	// example:
 	//
 	// CLUSTER
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
+	// The list of applicable instance families.
+	//
 	// example:
 	//
-	// null
+	// ["BIG_DATA"]
 	Keys []*string `json:"Keys,omitempty" xml:"Keys,omitempty" type:"Repeated"`
+	// The list of deployment set strategies available for these instance families.
+	//
 	// example:
 	//
-	// null
+	// ["CLUSTER"]
 	Values []*string `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

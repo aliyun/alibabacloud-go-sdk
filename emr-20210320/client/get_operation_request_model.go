@@ -18,7 +18,7 @@ type iGetOperationRequest interface {
 }
 
 type GetOperationRequest struct {
-	// The ID of the cluster that you want to query.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -28,11 +28,11 @@ type GetOperationRequest struct {
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
 	// The operation ID.
 	//
-	// References:
+	// Reference values:
 	//
-	// 	- [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
+	// - [CreateCluster](https://help.aliyun.com/document_detail/454393.html)
 	//
-	// 	- [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
+	// - [IncreaseNodes](https://help.aliyun.com/document_detail/454397.html)
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type GetOperationRequest struct {
 	//
 	// op-13c37a77c505****
 	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
-	// The district ID.
+	// The region ID.
 	//
 	// This parameter is required.
 	//

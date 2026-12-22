@@ -16,7 +16,7 @@ type iGetApiTemplateRequest interface {
 }
 
 type GetApiTemplateRequest struct {
-	// Region ID.
+	// The region ID.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type GetApiTemplateRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// Cluster template ID.
+	// The cluster template ID.
 	//
 	// This parameter is required.
 	//

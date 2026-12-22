@@ -78,7 +78,7 @@ type ExportApplicationConfigsResponseBodyApplicationConfigs struct {
   // 
   // yarn-site.xml
   ConfigFileName *string `json:"ConfigFileName,omitempty" xml:"ConfigFileName,omitempty"`
-  // The file content. The content is Base64-encoded.
+  // The file content, encoded in Base64.
   // 
   // example:
   // 

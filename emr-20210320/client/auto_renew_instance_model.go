@@ -24,37 +24,51 @@ type iAutoRenewInstance interface {
 }
 
 type AutoRenewInstance struct {
-	// 自动续费。
+	// Specifies whether to enable auto-renewal. Valid values:
+	//
+	// - true: Enabled.
+	//
+	// - false: Disabled.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// 自动续费时长。
+	// The auto-renewal duration. If AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
 	//
 	// example:
 	//
 	// 12
 	AutoRenewDuration *int32 `json:"AutoRenewDuration,omitempty" xml:"AutoRenewDuration,omitempty"`
-	// 自动付费时长单位。
+	// The unit of the auto-renewal duration. Valid values:
+	//
+	// - Month: months.
+	//
+	// - Year: years.
 	//
 	// example:
 	//
 	// Month
 	AutoRenewDurationUnit *string `json:"AutoRenewDurationUnit,omitempty" xml:"AutoRenewDurationUnit,omitempty"`
-	// emr实例自动续费时长。
+	// The auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. If EmrAutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, and 36.
 	//
 	// example:
 	//
 	// 12
 	EmrAutoRenewDuration *int32 `json:"EmrAutoRenewDuration,omitempty" xml:"EmrAutoRenewDuration,omitempty"`
-	// emr实例自动续费时长单位。
+	// The unit of the auto-renewal duration for EMR instances. This parameter takes effect only for Hadoop clusters. Valid values:
+	//
+	// - Month: months.
+	//
+	// - Year: years.
 	//
 	// example:
 	//
 	// Month
 	EmrAutoRenewDurationUnit *string `json:"EmrAutoRenewDurationUnit,omitempty" xml:"EmrAutoRenewDurationUnit,omitempty"`
-	// 节点ID。
+	// The node ID.
 	//
 	// This parameter is required.
 	//

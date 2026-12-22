@@ -20,25 +20,25 @@ type iScalingAnalyzeResult interface {
 }
 
 type ScalingAnalyzeResult struct {
-	// 实际资源利用率。
+	// The actual resource utilization.
 	//
 	// example:
 	//
 	// 0.12
 	ActualUsage *float32 `json:"ActualUsage,omitempty" xml:"ActualUsage,omitempty"`
-	// 理想资源用量。
+	// The ideal resource usage.
 	//
 	// example:
 	//
 	// 0.12
 	IdealUsage *float32 `json:"IdealUsage,omitempty" xml:"IdealUsage,omitempty"`
-	// 固定资源释放核数（非master）core。
+	// The number of released cores for fixed resources (non-master).
 	//
 	// example:
 	//
 	// 1
 	ReleaseCores *int32 `json:"ReleaseCores,omitempty" xml:"ReleaseCores,omitempty"`
-	// 固定资源保留核数（非master）core。
+	// The number of reserved cores for fixed resources (non-master).
 	//
 	// example:
 	//

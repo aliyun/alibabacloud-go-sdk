@@ -22,15 +22,15 @@ type iListDoctorJobsStatsResponseBody interface {
 }
 
 type ListDoctorJobsStatsResponseBody struct {
-	// The summary of job information.
+	// The list of task summary information.
 	Data []*ListDoctorJobsStatsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of entries returned.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token.
+	// The pagination token that indicates the position from which to start the next read.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListDoctorJobsStatsResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records that meet the request conditions.
 	//
 	// example:
 	//
@@ -117,29 +117,29 @@ func (s *ListDoctorJobsStatsResponseBody) Validate() error {
 }
 
 type ListDoctorJobsStatsResponseBodyData struct {
-	// The total number of jobs.
+	// The total number of tasks.
 	AppsCount *ListDoctorJobsStatsResponseBodyDataAppsCount `json:"AppsCount,omitempty" xml:"AppsCount,omitempty" type:"Struct"`
-	// The aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running.
+	// The total memory usage.
 	MemSeconds *ListDoctorJobsStatsResponseBodyDataMemSeconds `json:"MemSeconds,omitempty" xml:"MemSeconds,omitempty" type:"Struct"`
-	// The YARN queue to which the job was submitted.
+	// The YARN queue to which the task is submitted.
 	//
 	// example:
 	//
 	// DW
 	Queue *string `json:"Queue,omitempty" xml:"Queue,omitempty"`
-	// The type of the compute engine.
+	// The computing engine type.
 	//
 	// example:
 	//
 	// SPARK
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The username that is used to submit the job.
+	// The username of the user who submitted the task.
 	//
 	// example:
 	//
 	// DW
 	User *string `json:"User,omitempty" xml:"User,omitempty"`
-	// The aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running.
+	// The total CPU usage.
 	VcoreSeconds *ListDoctorJobsStatsResponseBodyDataVcoreSeconds `json:"VcoreSeconds,omitempty" xml:"VcoreSeconds,omitempty" type:"Struct"`
 }
 
@@ -225,25 +225,25 @@ func (s *ListDoctorJobsStatsResponseBodyData) Validate() error {
 }
 
 type ListDoctorJobsStatsResponseBodyDataAppsCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total apps count
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// appsCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -300,25 +300,25 @@ func (s *ListDoctorJobsStatsResponseBodyDataAppsCount) Validate() error {
 }
 
 type ListDoctorJobsStatsResponseBodyDataMemSeconds struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total memory usage over time in seconds
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// memSeconds
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB 	- Sec
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -375,25 +375,25 @@ func (s *ListDoctorJobsStatsResponseBodyDataMemSeconds) Validate() error {
 }
 
 type ListDoctorJobsStatsResponseBodyDataVcoreSeconds struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total vcore usage over time in seconds
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// vcoreSeconds
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// VCores 	- Sec
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//

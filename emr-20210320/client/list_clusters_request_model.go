@@ -32,11 +32,11 @@ type iListClustersRequest interface {
 }
 
 type ListClustersRequest struct {
-	// A list of cluster IDs. The number of array elements N can range from 1 to 100.
+	// The list of cluster IDs. The array element count N ranges from 1 to 100.
 	//
 	// example:
 	//
-	// rg-acfmzabjyop****
+	// ["c-b933c5aac8fe****"]
 	ClusterIds []*string `json:"ClusterIds,omitempty" xml:"ClusterIds,omitempty" type:"Repeated"`
 	// The name of the cluster.
 	//
@@ -44,31 +44,31 @@ type ListClustersRequest struct {
 	//
 	// emrtest
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// An array of cluster states. The number of array elements N can range from 1 to 100.
+	// The array of cluster states. The array element count N ranges from 1 to 100.
 	//
 	// example:
 	//
 	// ["HADOOP"]
 	ClusterStates []*string `json:"ClusterStates,omitempty" xml:"ClusterStates,omitempty" type:"Repeated"`
-	// A list of cluster types. The number of array elements N can range from 1 to 100.
+	// The list of cluster types. The array element count N ranges from 1 to 100.
 	//
 	// example:
 	//
 	// ["c-b933c5aac8fe****"]
 	ClusterTypes []*string `json:"ClusterTypes,omitempty" xml:"ClusterTypes,omitempty" type:"Repeated"`
-	// The maximum number of entries to return on each page. Valid values: 1 to 100.
+	// The maximum number of records to return in a single request. Valid values: 1 to 100.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that specifies the position from which to start the query. If you leave this parameter empty, the query starts from the beginning.
+	// The position from which the read operation starts. If this parameter is left empty, the read operation starts from the beginning.
 	//
 	// example:
 	//
 	// eyJlY21OZXh0VG9rZW4iOiIxIiwidGFpaGFvTmV4dFRva2VuIjoiNTYiLCJ0YWloYW9OZXh0VG9rZW5JbnQiOjU2LCJlY21OZXh0VG9rZW5JbnQiOjF9
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The billing methods. The number of array elements N can be 1 or 2.
+	// The billing methods. Valid values of N: 1 to 2.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type ListClustersRequest struct {
 	//
 	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// A list of tags. The number of array elements N can range from 1 to 20.
+	// The list of labels. The array element count N ranges from 1 to 20.
 	//
 	// example:
 	//

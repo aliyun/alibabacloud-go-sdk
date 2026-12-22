@@ -22,15 +22,15 @@ type iListInstanceTypesResponseBody interface {
 }
 
 type ListInstanceTypesResponseBody struct {
-	// The instance types.
+	// The list of instance types.
 	InstanceTypes []*InstanceType `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
-	// The maximum number of entries per page.
+	// The maximum number of entries returned for the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The token that indicates the position of the data read.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListInstanceTypesResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the conditions of the current request.
 	//
 	// example:
 	//

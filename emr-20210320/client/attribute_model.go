@@ -16,13 +16,13 @@ type iAttribute interface {
 }
 
 type Attribute struct {
-	// 键。
+	// The key.
 	//
 	// example:
 	//
 	// currentYarnRangerPluginState
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// 值。
+	// The value.
 	//
 	// example:
 	//

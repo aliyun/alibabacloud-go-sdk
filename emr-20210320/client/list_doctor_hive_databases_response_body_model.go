@@ -22,15 +22,15 @@ type iListDoctorHiveDatabasesResponseBody interface {
 }
 
 type ListDoctorHiveDatabasesResponseBody struct {
-	// The analysis results of Hive databases.
+	// The Hive batch database analysis data.
 	Data []*ListDoctorHiveDatabasesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of entries that are returned.
+	// The maximum number of records returned for this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token.
+	// The position of the read data.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListDoctorHiveDatabasesResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records that match the request conditions.
 	//
 	// example:
 	//
@@ -125,7 +125,7 @@ type ListDoctorHiveDatabasesResponseBodyData struct {
 	//
 	// db1
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
-	// The information from the perspective of storage formats.
+	// The storage format information.
 	Formats []*ListDoctorHiveDatabasesResponseBodyDataFormats `json:"Formats,omitempty" xml:"Formats,omitempty" type:"Repeated"`
 	// The metric information.
 	Metrics *ListDoctorHiveDatabasesResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
@@ -199,19 +199,19 @@ func (s *ListDoctorHiveDatabasesResponseBodyData) Validate() error {
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataAnalysis struct {
-	// The score for the distribution of files of different sizes stored in the Hive database.
+	// The file size score of the Hive database.
 	//
 	// example:
 	//
 	// 85
 	HiveDistributionScore *int32 `json:"HiveDistributionScore,omitempty" xml:"HiveDistributionScore,omitempty"`
-	// The score for the distribution of files stored in different formats in the Hive database.
+	// The format score of the Hive database.
 	//
 	// example:
 	//
 	// 85
 	HiveFormatScore *int32 `json:"HiveFormatScore,omitempty" xml:"HiveFormatScore,omitempty"`
-	// The score for the access frequency of the Hive database.
+	// The access frequency score of the Hive database.
 	//
 	// example:
 	//
@@ -274,37 +274,37 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataAnalysis) Validate() error {
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataFormats struct {
-	// The daily increment of storage format-specific data.
+	// The daily increment of the data volume for the format.
 	//
 	// example:
 	//
 	// 1000
 	FormatDayGrowthSize *int64 `json:"FormatDayGrowthSize,omitempty" xml:"FormatDayGrowthSize,omitempty"`
-	// The name of the storage format.
+	// The storage format name.
 	//
 	// example:
 	//
 	// TextInputFormat
 	FormatName *string `json:"FormatName,omitempty" xml:"FormatName,omitempty"`
-	// The proportion of data in a specific storage format.
+	// The proportion of the format.
 	//
 	// example:
 	//
 	// 0.5
 	FormatRatio *float32 `json:"FormatRatio,omitempty" xml:"FormatRatio,omitempty"`
-	// The amount of storage format-specific data.
+	// The data volume of the format.
 	//
 	// example:
 	//
 	// 1000
 	FormatSize *int64 `json:"FormatSize,omitempty" xml:"FormatSize,omitempty"`
-	// The day-to-day growth rate of storage format-specific data.
+	// The day-over-day growth rate of the data volume for the format.
 	//
 	// example:
 	//
 	// 0.5
 	FormatSizeDayGrowthRatio *float32 `json:"FormatSizeDayGrowthRatio,omitempty" xml:"FormatSizeDayGrowthRatio,omitempty"`
-	// The unit of the amount of storage format-specific data.
+	// The unit of the data volume for the format.
 	//
 	// example:
 	//
@@ -379,93 +379,93 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataFormats) Validate() error {
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetrics struct {
-	// The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+	// The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
 	ColdDataDayGrowthSize *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize `json:"ColdDataDayGrowthSize,omitempty" xml:"ColdDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+	// The proportion of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
 	ColdDataRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio `json:"ColdDataRatio,omitempty" xml:"ColdDataRatio,omitempty" type:"Struct"`
-	// The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+	// The size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
 	ColdDataSize *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize `json:"ColdDataSize,omitempty" xml:"ColdDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in 90 days.
+	// The day-over-day growth ratio of the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
 	ColdDataSizeDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowthRatio `json:"ColdDataSizeDayGrowthRatio,omitempty" xml:"ColdDataSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// The number of empty files. Empty files are those with a size of 0 MB.
+	// The number of empty files. Empty files are files with a size of 0 MB.
 	EmptyFileCount *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount `json:"EmptyFileCount,omitempty" xml:"EmptyFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+	// The day-over-day growth ratio of the number of empty files. Empty files refer to files that are 0 MB in size.
 	EmptyFileCountDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrowthRatio `json:"EmptyFileCountDayGrowthRatio,omitempty" xml:"EmptyFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+	// The daily increase in the number of empty files. Empty files refer to files that are 0 MB in size.
 	EmptyFileDayGrowthCount *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCount `json:"EmptyFileDayGrowthCount,omitempty" xml:"EmptyFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of empty files. Empty files are those with a size of 0 MB.
+	// The proportion of empty files. Empty files are files with a size of 0 MB.
 	EmptyFileRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio `json:"EmptyFileRatio,omitempty" xml:"EmptyFileRatio,omitempty" type:"Struct"`
-	// The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
 	FreezeDataDayGrowthSize *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSize `json:"FreezeDataDayGrowthSize,omitempty" xml:"FreezeDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The proportion of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
 	FreezeDataRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio `json:"FreezeDataRatio,omitempty" xml:"FreezeDataRatio,omitempty" type:"Struct"`
-	// The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
 	FreezeDataSize *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize `json:"FreezeDataSize,omitempty" xml:"FreezeDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The day-over-day growth ratio of the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
 	FreezeDataSizeDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrowthRatio `json:"FreezeDataSizeDayGrowthRatio,omitempty" xml:"FreezeDataSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+	// The daily increase in the hot data size. Hot data refers to data that has been accessed within the last 7 days.
 	HotDataDayGrowthSize *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize `json:"HotDataDayGrowthSize,omitempty" xml:"HotDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of hot data. Hot data refers to data that is accessed in recent seven days.
+	// The proportion of hot data. Hot data refers to data that has been accessed within the last 7 days.
 	HotDataRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio `json:"HotDataRatio,omitempty" xml:"HotDataRatio,omitempty" type:"Struct"`
-	// The amount of hot data. Hot data refers to data that is accessed in recent seven days.
+	// The size of hot data. Hot data is data that has been accessed within the last 7 days.
 	HotDataSize *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize `json:"HotDataSize,omitempty" xml:"HotDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in recent seven days.
+	// The day-over-day growth ratio of the size of hot data. Hot data refers to data that has been accessed within the last 7 days.
 	HotDataSizeDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthRatio `json:"HotDataSizeDayGrowthRatio,omitempty" xml:"HotDataSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// The number of large files. Large files are those with a size greater than 1 GB.
+	// The number of large files. Large files are files larger than 1 GB.
 	LargeFileCount *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount `json:"LargeFileCount,omitempty" xml:"LargeFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+	// The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.
 	LargeFileCountDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrowthRatio `json:"LargeFileCountDayGrowthRatio,omitempty" xml:"LargeFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+	// The daily increase in the number of large files. Large files refer to files larger than 1 GB.
 	LargeFileDayGrowthCount *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCount `json:"LargeFileDayGrowthCount,omitempty" xml:"LargeFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of large files. Large files are those with a size greater than 1 GB.
+	// The proportion of large files. Large files are files larger than 1 GB.
 	LargeFileRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio `json:"LargeFileRatio,omitempty" xml:"LargeFileRatio,omitempty" type:"Struct"`
-	// The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The number of medium files. Medium files are files between 128 MB and 1 GB in size.
 	MediumFileCount *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount `json:"MediumFileCount,omitempty" xml:"MediumFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
 	MediumFileCountDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGrowthRatio `json:"MediumFileCountDayGrowthRatio,omitempty" xml:"MediumFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The daily increase in the number of medium files. Medium files refer to files larger than 128 MB and smaller than 1 GB.
 	MediumFileDayGrowthCount *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCount `json:"MediumFileDayGrowthCount,omitempty" xml:"MediumFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The proportion of medium files. Medium files are files between 128 MB and 1 GB in size.
 	MediumFileRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio `json:"MediumFileRatio,omitempty" xml:"MediumFileRatio,omitempty" type:"Struct"`
 	// The number of partitions.
 	PartitionNum *ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum `json:"PartitionNum,omitempty" xml:"PartitionNum,omitempty" type:"Struct"`
-	// The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The number of small files. Small files are files between 10 MB and 128 MB in size.
 	SmallFileCount *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount `json:"SmallFileCount,omitempty" xml:"SmallFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
 	SmallFileCountDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrowthRatio `json:"SmallFileCountDayGrowthRatio,omitempty" xml:"SmallFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The daily increase in the number of small files. Small files refer to files larger than 10 MB and smaller than 128 MB.
 	SmallFileDayGrowthCount *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCount `json:"SmallFileDayGrowthCount,omitempty" xml:"SmallFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The proportion of small files. Small files are files between 10 MB and 128 MB in size.
 	SmallFileRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio `json:"SmallFileRatio,omitempty" xml:"SmallFileRatio,omitempty" type:"Struct"`
 	// The number of tables.
 	TableCount *ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount `json:"TableCount,omitempty" xml:"TableCount,omitempty" type:"Struct"`
-	// The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
 	TinyFileCount *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount `json:"TinyFileCount,omitempty" xml:"TinyFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
 	TinyFileCountDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowthRatio `json:"TinyFileCountDayGrowthRatio,omitempty" xml:"TinyFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The daily increase in the number of tiny files. Tiny files refer to files larger than 0 MB and smaller than 10 MB.
 	TinyFileDayGrowthCount *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCount `json:"TinyFileDayGrowthCount,omitempty" xml:"TinyFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The proportion of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
 	TinyFileRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio `json:"TinyFileRatio,omitempty" xml:"TinyFileRatio,omitempty" type:"Struct"`
-	// The daily increment of the total data volume.
+	// The daily increment in the size of total data.
 	TotalDataDayGrowthSize *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSize `json:"TotalDataDayGrowthSize,omitempty" xml:"TotalDataDayGrowthSize,omitempty" type:"Struct"`
-	// The total amount of data.
+	// The total data size.
 	TotalDataSize *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize `json:"TotalDataSize,omitempty" xml:"TotalDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the total data volume.
+	// The day-over-day growth ratio of the total data size.
 	TotalDataSizeDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowthRatio `json:"TotalDataSizeDayGrowthRatio,omitempty" xml:"TotalDataSizeDayGrowthRatio,omitempty" type:"Struct"`
 	// The total number of files.
 	TotalFileCount *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount `json:"TotalFileCount,omitempty" xml:"TotalFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the total number of files.
+	// The day-over-day growth ratio of the total number of files.
 	TotalFileCountDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrowthRatio `json:"TotalFileCountDayGrowthRatio,omitempty" xml:"TotalFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the total number of files.
+	// The daily increase in the total number of files.
 	TotalFileDayGrowthCount *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCount `json:"TotalFileDayGrowthCount,omitempty" xml:"TotalFileDayGrowthCount,omitempty" type:"Struct"`
-	// The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+	// The daily increase in the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
 	WarmDataDayGrowthSize *ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize `json:"WarmDataDayGrowthSize,omitempty" xml:"WarmDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+	// The proportion of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
 	WarmDataRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio `json:"WarmDataRatio,omitempty" xml:"WarmDataRatio,omitempty" type:"Struct"`
-	// The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+	// The size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
 	WarmDataSize *ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize `json:"WarmDataSize,omitempty" xml:"WarmDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in 30 days.
+	// The day-over-day growth ratio of the size of warm data. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
 	WarmDataSizeDayGrowthRatio *ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio `json:"WarmDataSizeDayGrowthRatio,omitempty" xml:"WarmDataSizeDayGrowthRatio,omitempty" type:"Struct"`
 }
 
@@ -1098,25 +1098,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetrics) Validate() error {
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth size of cold data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// coldDataDayGrowthSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1173,25 +1173,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataDayGrowthSize) Va
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Cold data ratio
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// coldDataRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1248,25 +1248,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataRatio) Validate()
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of cold files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// coldDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1323,25 +1323,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSize) Validate() 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of cold data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// coldDataSizeDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1398,25 +1398,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsColdDataSizeDayGrowthRati
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of empty files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// emptyFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1473,25 +1473,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCount) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of empty files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// emptyFileCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1548,25 +1548,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileCountDayGrowthRa
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth count of empty files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// emptyFileDayGrowthCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1623,25 +1623,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileDayGrowthCount) 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of empty files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// emptyFileRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1698,25 +1698,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsEmptyFileRatio) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth size of freeze data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// freezeDataDayGrowthSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1773,25 +1773,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataDayGrowthSize) 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of freeze data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// freezeDataRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1848,25 +1848,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataRatio) Validate
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of freeze files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// freezeDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1923,25 +1923,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSize) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of freeze data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// freezeDataSizeDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1998,25 +1998,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsFreezeDataSizeDayGrowthRa
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth size of hot data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// hotDataDayGrowthSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2073,25 +2073,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataDayGrowthSize) Val
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Hot data ratio
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// hotDataRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2148,25 +2148,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataRatio) Validate() 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of hot files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// hotDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2223,25 +2223,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSize) Validate() e
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of hot data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// hotDataSizeDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2298,25 +2298,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsHotDataSizeDayGrowthRatio
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of large files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// largeFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// “”
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2373,25 +2373,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCount) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of large files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// largeFileCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2448,25 +2448,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileCountDayGrowthRa
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth count of large files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// largeFileDayGrowthCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2523,25 +2523,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileDayGrowthCount) 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of large files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// largeFileRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2598,25 +2598,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsLargeFileRatio) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of medium files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// mediumFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2673,25 +2673,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCount) Validate
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of medium files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// mediumFileCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2748,25 +2748,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileCountDayGrowthR
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth count of medium files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// mediumFileDayGrowthCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2823,25 +2823,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileDayGrowthCount)
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of medium files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// mediumFileRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2898,25 +2898,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsMediumFileRatio) Validate
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of partitions
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// ppartitionNum
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -2973,25 +2973,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsPartitionNum) Validate() 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of small files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// smallFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3048,25 +3048,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCount) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of small files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// smallFileCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3123,25 +3123,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileCountDayGrowthRa
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth count of small files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// smallFileDayGrowthCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3198,25 +3198,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileDayGrowthCount) 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of small files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// smallFileRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3273,25 +3273,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsSmallFileRatio) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of tables
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// TableCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3348,25 +3348,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTableCount) Validate() er
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of tiny files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// tinyFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3423,25 +3423,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCount) Validate()
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of tiny files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// tinyFileCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3498,25 +3498,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileCountDayGrowthRat
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth count of tiny files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// tinyFileDayGrowthCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3573,25 +3573,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileDayGrowthCount) V
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of tiny files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// tinyFileRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3648,25 +3648,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTinyFileRatio) Validate()
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth size of total data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalDataDayGrowthSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3723,25 +3723,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataDayGrowthSize) V
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total data size in megabytes (MB)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3798,25 +3798,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSize) Validate()
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of total data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalDataSizeDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3873,25 +3873,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalDataSizeDayGrowthRat
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of total files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -3948,25 +3948,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCount) Validate(
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of total files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalFileCountDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -4023,25 +4023,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileCountDayGrowthRa
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth count of total files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalFileDayGrowthCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -4098,25 +4098,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsTotalFileDayGrowthCount) 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth size of warm data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// warmDataDayGrowthSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -4173,25 +4173,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataDayGrowthSize) Va
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of warm data
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// warmDataRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -4248,25 +4248,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataRatio) Validate()
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of warm files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// warmDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -4323,25 +4323,25 @@ func (s *ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSize) Validate() 
 }
 
 type ListDoctorHiveDatabasesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Day growth ratio of warm data size
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// WarmDataSizeDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//

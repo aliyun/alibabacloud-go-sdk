@@ -18,19 +18,19 @@ type iFailedReason interface {
 }
 
 type FailedReason struct {
-	// 错误码。
+	// The error code.
 	//
 	// example:
 	//
 	// MissingParameter.InstanceType
 	ErrorCode *string `json:"ErrorCode,omitempty" xml:"ErrorCode,omitempty"`
-	// 错误信息。
+	// The error message.
 	//
 	// example:
 	//
 	// The instance type is required.
 	ErrorMessage *string `json:"ErrorMessage,omitempty" xml:"ErrorMessage,omitempty"`
-	// 请求ID。
+	// The request ID.
 	//
 	// example:
 	//

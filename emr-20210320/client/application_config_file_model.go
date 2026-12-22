@@ -16,7 +16,7 @@ type iApplicationConfigFile interface {
 }
 
 type ApplicationConfigFile struct {
-	// 应用名称。
+	// The application name.
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type ApplicationConfigFile struct {
 	//
 	// HDFS
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// 配置文件名称。
+	// The configuration file name.
 	//
 	// example:
 	//

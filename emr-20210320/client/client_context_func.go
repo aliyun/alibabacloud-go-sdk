@@ -237,7 +237,7 @@ func (client *Client) CreateNodeGroupWithContext(ctx context.Context, request *C
 
 // Summary:
 //
-// Creates a bootstrap script or a regular cluster script.
+// Creates a bootstrap script or a script for common clusters.
 //
 // @param request - CreateScriptRequest
 //
@@ -353,7 +353,7 @@ func (client *Client) CreateUsersWithContext(ctx context.Context, request *Creat
 
 // Summary:
 //
-// Scales in a target node group.
+// Scales in the specified node group.
 //
 // @param request - DecreaseNodesRequest
 //
@@ -525,7 +525,7 @@ func (client *Client) DeleteClusterWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
-// Deletes a created cluster node group.
+// Deletes a cluster node group.
 //
 // @param request - DeleteNodeGroupRequest
 //
@@ -701,7 +701,7 @@ func (client *Client) DeleteUsersWithContext(ctx context.Context, tmpReq *Delete
 
 // Summary:
 //
-// Exports the configurations of a specified service in a cluster.
+// Exports the specified service configurations of a cluster.
 //
 // @param request - ExportApplicationConfigsRequest
 //
@@ -773,7 +773,7 @@ func (client *Client) ExportApplicationConfigsWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Queries the detailed configuration information about an API operation template.
+// Retrieves the detailed configuration information of a specific API template.
 //
 // @param request - GetApiTemplateRequest
 //
@@ -877,7 +877,7 @@ func (client *Client) GetApplicationWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Retrieves the details of an Auto Scaling activity.
+// Retrieves the details of an elastic scaling activity.
 //
 // @param request - GetAutoScalingActivityRequest
 //
@@ -929,7 +929,7 @@ func (client *Client) GetAutoScalingActivityWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves the details of a custom Auto Scaling policy.
+// Queries the custom elastic scaling policy.
 //
 // @param request - GetAutoScalingPolicyRequest
 //
@@ -981,7 +981,7 @@ func (client *Client) GetAutoScalingPolicyWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Obtains the details of a cluster.
+// Retrieves the details of a cluster.
 //
 // @param request - GetClusterRequest
 //
@@ -1029,7 +1029,7 @@ func (client *Client) GetClusterWithContext(ctx context.Context, request *GetClu
 
 // Summary:
 //
-// Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+// Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
 //
 // @param request - GetClusterCloneMetaRequest
 //
@@ -1077,7 +1077,7 @@ func (client *Client) GetClusterCloneMetaWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Obtains job analysis information on E-MapReduce (EMR) Doctor.
+// Retrieves task analysis information through EMR Doctor.
 //
 // Description:
 //
@@ -1197,7 +1197,7 @@ func (client *Client) GetDoctorComputeSummaryWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Obtains the metrics of an HBase cluster.
+// Retrieves the cluster-level metrics for an HBase cluster.
 //
 // Description:
 //
@@ -1253,11 +1253,11 @@ func (client *Client) GetDoctorHBaseClusterWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Get HBase Region information.
+// Retrieves HBase region information.
 //
 // Description:
 //
-// # List Doctor HBase Regions
+// list Doctor HBaseRegions
 //
 // @param request - GetDoctorHBaseRegionRequest
 //
@@ -1313,7 +1313,7 @@ func (client *Client) GetDoctorHBaseRegionWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Obtains the information about an HBase region server.
+// Retrieves HBase RegionServer information.
 //
 // Description:
 //
@@ -1373,7 +1373,7 @@ func (client *Client) GetDoctorHBaseRegionServerWithContext(ctx context.Context,
 
 // Summary:
 //
-// Get HBase Table information.
+// Retrieves HBase table information.
 //
 // Description:
 //
@@ -1605,7 +1605,7 @@ func (client *Client) GetDoctorHiveClusterWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Obtains the analysis results of a Hive database.
+// Retrieves the dimension analysis results of a Hive database.
 //
 // Description:
 //
@@ -1781,11 +1781,11 @@ func (client *Client) GetDoctorJobWithContext(ctx context.Context, request *GetD
 
 // Summary:
 //
-// Obtain the analysis result report of a specified component from EMR Doctor.
+// Retrieves the analysis report for a specified component in EMR Doctor.
 //
 // Description:
 //
-// get specify component\\"s report analysis by EMR Doctor
+// get specify component\\"s report analysis by emr doctor
 //
 // @param request - GetDoctorReportComponentSummaryRequest
 //
@@ -1889,11 +1889,11 @@ func (client *Client) GetManagedScalingPolicyWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of a node group.
+// Retrieves the details of a node group.
 //
 // Description:
 //
-// Queries the details of a node group.
+// Retrieves the details of a node group.
 //
 // @param request - GetNodeGroupRequest
 //
@@ -1945,7 +1945,7 @@ func (client *Client) GetNodeGroupWithContext(ctx context.Context, request *GetN
 
 // Summary:
 //
-// Gets the details of an asynchronous operation.
+// Retrieves the details of an asynchronous operation.
 //
 // @param request - GetOperationRequest
 //
@@ -1997,7 +1997,7 @@ func (client *Client) GetOperationWithContext(ctx context.Context, request *GetO
 
 // Summary:
 //
-// Scales out a target node group.
+// Scales out the target node group.
 //
 // @param request - IncreaseNodesRequest
 //
@@ -2137,7 +2137,7 @@ func (client *Client) JoinResourceGroupWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Lists API templates.
+// Queries API templates.
 //
 // @param request - ListApiTemplatesRequest
 //
@@ -2209,7 +2209,7 @@ func (client *Client) ListApiTemplatesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the configurations of the application.
+// Queries the application configuration items of a specified cluster.
 //
 // Description:
 //
@@ -2293,7 +2293,7 @@ func (client *Client) ListApplicationConfigsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Queries a list of applications.
+// Queries the list of applications.
 //
 // @param request - ListApplicationsRequest
 //
@@ -2353,7 +2353,7 @@ func (client *Client) ListApplicationsWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Lists Auto Scaling activities.
+// Queries auto scaling activities.
 //
 // @param request - ListAutoScalingActivitiesRequest
 //
@@ -2441,7 +2441,7 @@ func (client *Client) ListAutoScalingActivitiesWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Lists EMR clusters.
+// Queries EMR clusters.
 //
 // @param request - ListClustersRequest
 //
@@ -2601,7 +2601,7 @@ func (client *Client) ListComponentInstancesWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Retrieves a list of components.
+// Queries the list of components.
 //
 // @param request - ListComponentsRequest
 //
@@ -2669,7 +2669,7 @@ func (client *Client) ListComponentsWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+// Retrieves the analysis results of batch tasks from EMR Doctor.
 //
 // Description:
 //
@@ -2757,7 +2757,7 @@ func (client *Client) ListDoctorApplicationsWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+// Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
 //
 // Description:
 //
@@ -2833,7 +2833,7 @@ func (client *Client) ListDoctorComputeSummaryWithContext(ctx context.Context, r
 
 // Summary:
 //
-// Obtains the information about multiple HBase RegionServers at a time.
+// Retrieves HBase RegionServer information in batches.
 //
 // Description:
 //
@@ -2909,7 +2909,7 @@ func (client *Client) ListDoctorHBaseRegionServersWithContext(ctx context.Contex
 
 // Summary:
 //
-// Obtains the information about multiple HBase tables at a time.
+// Retrieves information about multiple HBase tables.
 //
 // Description:
 //
@@ -3137,7 +3137,7 @@ func (client *Client) ListDoctorHDFSUGIWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Obtains the analysis results of multiple Hive databases at a time.
+// Retrieves the dimension analysis results of Hive databases in batches.
 //
 // Description:
 //
@@ -3213,7 +3213,7 @@ func (client *Client) ListDoctorHiveDatabasesWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+// Retrieves Hive table analysis results in batches by using EMR Doctor.
 //
 // Description:
 //
@@ -3289,7 +3289,7 @@ func (client *Client) ListDoctorHiveTablesWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+// Retrieves the basic execution information of multiple tasks by using EMR Doctor.
 //
 // Description:
 //
@@ -3381,7 +3381,7 @@ func (client *Client) ListDoctorJobsWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+// Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
 //
 // Description:
 //
@@ -3461,7 +3461,7 @@ func (client *Client) ListDoctorJobsStatsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+// Retrieves the overall analysis reports of EMR Doctor in batches.
 //
 // Description:
 //
@@ -3681,7 +3681,7 @@ func (client *Client) ListNodeGroupsWithContext(ctx context.Context, request *Li
 
 // Summary:
 //
-// Queries the node list of an EMR cluster.
+// Queries the nodes in an EMR cluster.
 //
 // @param request - ListNodesRequest
 //
@@ -3765,6 +3765,106 @@ func (client *Client) ListNodesWithContext(ctx context.Context, request *ListNod
 
 // Summary:
 //
+// Queries the operations of a specified cluster.
+//
+// @param request - ListOperationsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListOperationsResponse
+func (client *Client) ListOperationsWithContext(ctx context.Context, request *ListOperationsRequest, runtime *dara.RuntimeOptions) (_result *ListOperationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClusterId) {
+		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.OperateUserId) {
+		query["OperateUserId"] = request.OperateUserId
+	}
+
+	if !dara.IsNil(request.OperationIds) {
+		query["OperationIds"] = request.OperationIds
+	}
+
+	if !dara.IsNil(request.OperationState) {
+		query["OperationState"] = request.OperationState
+	}
+
+	if !dara.IsNil(request.OperationStates) {
+		query["OperationStates"] = request.OperationStates
+	}
+
+	if !dara.IsNil(request.OperationType) {
+		query["OperationType"] = request.OperationType
+	}
+
+	if !dara.IsNil(request.ParentActivityId) {
+		query["ParentActivityId"] = request.ParentActivityId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.StatusSummary) {
+		query["StatusSummary"] = request.StatusSummary
+	}
+
+	if !dara.IsNil(request.Tags) {
+		query["Tags"] = request.Tags
+	}
+
+	if !dara.IsNil(request.TargetResourceType) {
+		query["TargetResourceType"] = request.TargetResourceType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListOperations"),
+		Version:     dara.String("2021-03-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListOperationsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the major E-MapReduce (EMR) versions.
 //
 // Description:
@@ -3821,7 +3921,7 @@ func (client *Client) ListReleaseVersionsWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Queries the bootstrap or normal scripts of an EMR cluster.
+// Queries the bootstrap or common scripts of an EMR cluster.
 //
 // @param request - ListScriptsRequest
 //
@@ -3957,11 +4057,11 @@ func (client *Client) ListTagResourcesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries a user.
+// Queries users.
 //
 // Description:
 //
-// Queries a user.
+// Queries users.
 //
 // @param request - ListUsersRequest
 //
@@ -4087,6 +4187,10 @@ func (client *Client) PutAutoScalingPolicyWithContext(ctx context.Context, reque
 	return _result, _err
 }
 
+// Summary:
+//
+// Configures a managed elastic scaling policy.
+//
 // @param request - PutManagedScalingPolicyRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -4325,7 +4429,7 @@ func (client *Client) RunApplicationActionWithContext(ctx context.Context, reque
 //
 // Description:
 //
-// RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+// RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
 //
 // @param tmpReq - RunClusterRequest
 //
@@ -4661,7 +4765,7 @@ func (client *Client) UpdateApiTemplateWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// Updates the configurations of an application.
+// Updates the application configuration.
 //
 // @param request - UpdateApplicationConfigsRequest
 //
@@ -4806,11 +4910,11 @@ func (client *Client) UpdateClusterAttributeWithContext(ctx context.Context, req
 
 // Summary:
 //
-// Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+// Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
 //
 // Description:
 //
-// Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+// Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
 //
 // @param request - UpdateClusterAutoRenewRequest
 //

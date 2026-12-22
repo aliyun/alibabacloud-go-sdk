@@ -22,27 +22,27 @@ type iListDoctorHBaseTablesResponseBody interface {
 }
 
 type ListDoctorHBaseTablesResponseBody struct {
-	// The data returned.
+	// The response data.
 	Data []*ListDoctorHBaseTablesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of entries returned.
+	// The maximum number of records returned for the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The page number of the next page returned.
+	// The position of the returned data.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records that meet the request conditions.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *ListDoctorHBaseTablesResponseBody) Validate() error {
 }
 
 type ListDoctorHBaseTablesResponseBodyData struct {
-	// The diagnosis result.
+	// The diagnostic result.
 	Analysis *ListDoctorHBaseTablesResponseBodyDataAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
 	// The metric information.
 	Metrics *ListDoctorHBaseTablesResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
@@ -179,47 +179,47 @@ func (s *ListDoctorHBaseTablesResponseBodyData) Validate() error {
 }
 
 type ListDoctorHBaseTablesResponseBodyDataAnalysis struct {
-	// The regions that have read hotspot issues.
+	// The list of read hotspot regions.
 	//
 	// example:
 	//
-	// null
+	// ["5f019e8cf7c16be9768634cb99ccbe05"]
 	ReadRequestHotspotRegionList []*string `json:"ReadRequestHotspotRegionList,omitempty" xml:"ReadRequestHotspotRegionList,omitempty" type:"Repeated"`
-	// The description of read imbalance.
+	// The description of the read request imbalance.
 	//
 	// example:
 	//
-	// ead request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+	// Read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
 	ReadRequestUnbalanceSuggestion *string `json:"ReadRequestUnbalanceSuggestion,omitempty" xml:"ReadRequestUnbalanceSuggestion,omitempty"`
-	// The regions that have read/write hotspot issues.
+	// The list of read and write hotspot regions.
 	//
 	// example:
 	//
-	// null
+	// ["5f019e8cf7c16be9768634cb99ccbe05"]
 	RequestHotspotRegionList []*string `json:"RequestHotspotRegionList,omitempty" xml:"RequestHotspotRegionList,omitempty" type:"Repeated"`
-	// The description of read/write imbalance.
+	// The description of the read and write request imbalance.
 	//
 	// example:
 	//
-	// ead request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均读请求数量为764361，以下分区存在读请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 读请求数量： 1543919</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 读请求数量： 1512817</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 读请求数量： 1504293</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+	// Read request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of read requests per partition is 764361. The following partitions have read request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of read requests: 1543919</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of read requests: 1512817</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of read requests: 1504293</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
 	RequestUnbalanceSuggestion *string `json:"RequestUnbalanceSuggestion,omitempty" xml:"RequestUnbalanceSuggestion,omitempty"`
-	// The score of the table.
+	// The table score.
 	//
 	// example:
 	//
 	// 67
 	TableScore *int32 `json:"TableScore,omitempty" xml:"TableScore,omitempty"`
-	// The regions that have write hotspot issues.
+	// The list of write hotspot regions.
 	//
 	// example:
 	//
-	// null
+	// ["5f019e8cf7c16be9768634cb99ccbe05"]
 	WriteRequestHotspotRegionList []*string `json:"WriteRequestHotspotRegionList,omitempty" xml:"WriteRequestHotspotRegionList,omitempty" type:"Repeated"`
-	// The description of write imbalance.
+	// The description of the write request imbalance.
 	//
 	// example:
 	//
-	// write request unbalance is <p class=\\"report-detail-topic\\">表分区总数量为15，分区平均写请求数量为786142，以下分区存在写请求热点访问：</p><ul class=\\"report-detail-ul\\"><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： f1c922d41529785e21b61cf4c672b98a 写请求数量： 1588305</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： 5f019e8cf7c16be9768634cb99ccbe05 写请求数量： 1556984</li><li class=\\".report-detail-li\\">RegionServer： emr-worker-2 Region Id： d113992fea3a457f60b8b8aa5d6fa037 写请求数量： 1548764</li></ul><p style=\\"line-height： 16px; font-size： 16px; margin： 0 auto\\">&nbsp;</p>
+	// Write request unbalance is <p class=\"report-detail-topic\">The total number of table partitions is 15, and the average number of write requests per partition is 786142. The following partitions have write request hotspots:</p><ul class=\"report-detail-ul\"><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: f1c922d41529785e21b61cf4c672b98a Number of write requests: 1588305</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: 5f019e8cf7c16be9768634cb99ccbe05 Number of write requests: 1556984</li><li class=\".report-detail-li\">RegionServer: emr-worker-2 Region Id: d113992fea3a457f60b8b8aa5d6fa037 Number of write requests: 1548764</li></ul><p style=\"line-height: 16px; font-size: 16px; margin: 0 auto\">&nbsp;</p>
 	WriteRequestUnbalanceSuggestion *string `json:"WriteRequestUnbalanceSuggestion,omitempty" xml:"WriteRequestUnbalanceSuggestion,omitempty"`
 }
 
@@ -299,53 +299,53 @@ func (s *ListDoctorHBaseTablesResponseBodyDataAnalysis) Validate() error {
 }
 
 type ListDoctorHBaseTablesResponseBodyDataMetrics struct {
-	// The number of days during which the table was not accessed.
+	// The number of days the table has not been accessed.
 	ColdAccessDay *ListDoctorHBaseTablesResponseBodyDataMetricsColdAccessDay `json:"ColdAccessDay,omitempty" xml:"ColdAccessDay,omitempty" type:"Struct"`
-	// The number of consecutive days without access to data before the data is considered as very cold data.
+	// The configured number of access days for cold data.
 	ColdConfigDay *ListDoctorHBaseTablesResponseBodyDataMetricsColdConfigDay `json:"ColdConfigDay,omitempty" xml:"ColdConfigDay,omitempty" type:"Struct"`
 	// The size of cold data.
 	ColdDataSize *ListDoctorHBaseTablesResponseBodyDataMetricsColdDataSize `json:"ColdDataSize,omitempty" xml:"ColdDataSize,omitempty" type:"Struct"`
-	// The total number of read requests for the table in a day.
+	// The total number of daily read requests for the table.
 	DailyReadRequest *ListDoctorHBaseTablesResponseBodyDataMetricsDailyReadRequest `json:"DailyReadRequest,omitempty" xml:"DailyReadRequest,omitempty" type:"Struct"`
-	// The daily increment ratio of the number of read requests in a day.
+	// The daily growth ratio of the daily read request count.
 	DailyReadRequestDayGrowthRatio *ListDoctorHBaseTablesResponseBodyDataMetricsDailyReadRequestDayGrowthRatio `json:"DailyReadRequestDayGrowthRatio,omitempty" xml:"DailyReadRequestDayGrowthRatio,omitempty" type:"Struct"`
-	// The total number of write requests for the table in a day.
+	// The total number of daily write requests for the table.
 	DailyWriteRequest *ListDoctorHBaseTablesResponseBodyDataMetricsDailyWriteRequest `json:"DailyWriteRequest,omitempty" xml:"DailyWriteRequest,omitempty" type:"Struct"`
-	// The daily increment ratio of the number of write requests in a day.
+	// The daily growth ratio of the daily write request count.
 	DailyWriteRequestDayGrowthRatio *ListDoctorHBaseTablesResponseBodyDataMetricsDailyWriteRequestDayGrowthRatio `json:"DailyWriteRequestDayGrowthRatio,omitempty" xml:"DailyWriteRequestDayGrowthRatio,omitempty" type:"Struct"`
-	// The number of consecutive days without access to data before the data was considered as very cold data.
+	// The configured number of access days for frozen data.
 	FreezeConfigDay *ListDoctorHBaseTablesResponseBodyDataMetricsFreezeConfigDay `json:"FreezeConfigDay,omitempty" xml:"FreezeConfigDay,omitempty" type:"Struct"`
-	// The size of very cold data.
+	// The size of frozen data.
 	FreezeDataSize *ListDoctorHBaseTablesResponseBodyDataMetricsFreezeDataSize `json:"FreezeDataSize,omitempty" xml:"FreezeDataSize,omitempty" type:"Struct"`
 	// The size of hot data.
 	HotDataSize *ListDoctorHBaseTablesResponseBodyDataMetricsHotDataSize `json:"HotDataSize,omitempty" xml:"HotDataSize,omitempty" type:"Struct"`
-	// The localization rate.
+	// The locality rate.
 	Locality *ListDoctorHBaseTablesResponseBodyDataMetricsLocality `json:"Locality,omitempty" xml:"Locality,omitempty" type:"Struct"`
-	// The read balancing degree.
+	// The read request balance.
 	ReadRequestBalance *ListDoctorHBaseTablesResponseBodyDataMetricsReadRequestBalance `json:"ReadRequestBalance,omitempty" xml:"ReadRequestBalance,omitempty" type:"Struct"`
-	// The balancing degree.
+	// The region balance.
 	RegionBalance *ListDoctorHBaseTablesResponseBodyDataMetricsRegionBalance `json:"RegionBalance,omitempty" xml:"RegionBalance,omitempty" type:"Struct"`
 	// The number of regions that host the table.
 	RegionCount *ListDoctorHBaseTablesResponseBodyDataMetricsRegionCount `json:"RegionCount,omitempty" xml:"RegionCount,omitempty" type:"Struct"`
-	// The daily increment ratio of the number of regions.
+	// The daily growth ratio of the region count.
 	RegionCountDayGrowthRatio *ListDoctorHBaseTablesResponseBodyDataMetricsRegionCountDayGrowthRatio `json:"RegionCountDayGrowthRatio,omitempty" xml:"RegionCountDayGrowthRatio,omitempty" type:"Struct"`
 	// The number of region servers that host the table.
 	RegionServerCount *ListDoctorHBaseTablesResponseBodyDataMetricsRegionServerCount `json:"RegionServerCount,omitempty" xml:"RegionServerCount,omitempty" type:"Struct"`
-	// The request balancing degree.
+	// The request balance.
 	RequestBalance *ListDoctorHBaseTablesResponseBodyDataMetricsRequestBalance `json:"RequestBalance,omitempty" xml:"RequestBalance,omitempty" type:"Struct"`
-	// The number of StoreFiles.
+	// The number of store files.
 	StoreFileCount *ListDoctorHBaseTablesResponseBodyDataMetricsStoreFileCount `json:"StoreFileCount,omitempty" xml:"StoreFileCount,omitempty" type:"Struct"`
-	// The daily increment ratio of the number of StoreFiles.
+	// The daily growth ratio of the store file count.
 	StoreFileCountDayGrowthRatio *ListDoctorHBaseTablesResponseBodyDataMetricsStoreFileCountDayGrowthRatio `json:"StoreFileCountDayGrowthRatio,omitempty" xml:"StoreFileCountDayGrowthRatio,omitempty" type:"Struct"`
 	// The size of the table.
 	TableSize *ListDoctorHBaseTablesResponseBodyDataMetricsTableSize `json:"TableSize,omitempty" xml:"TableSize,omitempty" type:"Struct"`
-	// The daily increment ratio of the table size.
+	// The daily growth ratio of the table size.
 	TableSizeDayGrowthRatio *ListDoctorHBaseTablesResponseBodyDataMetricsTableSizeDayGrowthRatio `json:"TableSizeDayGrowthRatio,omitempty" xml:"TableSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// The number of consecutive days without access to data before the data is considered as cold data.
+	// The configured number of access days for warm data.
 	WarmConfigDay *ListDoctorHBaseTablesResponseBodyDataMetricsWarmConfigDay `json:"WarmConfigDay,omitempty" xml:"WarmConfigDay,omitempty" type:"Struct"`
 	// The size of warm data.
 	WarmDataSize *ListDoctorHBaseTablesResponseBodyDataMetricsWarmDataSize `json:"WarmDataSize,omitempty" xml:"WarmDataSize,omitempty" type:"Struct"`
-	// The write balancing degree.
+	// The write request balance.
 	WriteRequestBalance *ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance `json:"WriteRequestBalance,omitempty" xml:"WriteRequestBalance,omitempty" type:"Struct"`
 }
 
@@ -2214,7 +2214,7 @@ type ListDoctorHBaseTablesResponseBodyDataMetricsTableSizeDayGrowthRatio struct 
 	//
 	// example:
 	//
-	// \\""
+	// \""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
 	// The value of the metric.
 	//
@@ -2423,7 +2423,7 @@ func (s *ListDoctorHBaseTablesResponseBodyDataMetricsWarmDataSize) Validate() er
 }
 
 type ListDoctorHBaseTablesResponseBodyDataMetricsWriteRequestBalance struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//

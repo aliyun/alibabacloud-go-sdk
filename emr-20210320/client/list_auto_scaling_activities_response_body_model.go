@@ -22,27 +22,27 @@ type iListAutoScalingActivitiesResponseBody interface {
 }
 
 type ListAutoScalingActivitiesResponseBody struct {
-	// The maximum number of entries returned for this request.
+	// The maximum number of records returned for this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to start the next query.
+	// The position of the returned data.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of scaling activities.
+	// The scaling activity list.
 	ScalingActivities []*ListAutoScalingActivitiesResponseBodyScalingActivities `json:"ScalingActivities,omitempty" xml:"ScalingActivities,omitempty" type:"Repeated"`
-	// The total number of entries that meet the query conditions.
+	// The total number of entries that meet the request conditions.
 	//
 	// example:
 	//
@@ -123,15 +123,15 @@ type ListAutoScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// asa-36373b084d6b4b13aa50f4129a9e****
 	ActivityId *string `json:"ActivityId,omitempty" xml:"ActivityId,omitempty"`
-	// The status of the scaling activity. Valid values:
+	// The state of the scaling activity. Valid values:
 	//
-	// - REJECTED: The scaling activity is rejected.
+	// - REJECTED: Rejected.
 	//
-	// - SUCCESSFUL: The scaling activity is successful.
+	// - SUCCESSFUL: Successful.
 	//
-	// - FAILED: The scaling activity failed.
+	// - FAILED: Failed.
 	//
-	// - IN_PROGRESS: The scaling activity is in progress.
+	// - IN_PROGRESS: In progress.
 	//
 	// example:
 	//
@@ -159,20 +159,26 @@ type ListAutoScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// clusterId not exist
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end time of the scaling activity. The unit is milliseconds.
+	// The end time of the scaling activity. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1639715634819
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of instances to be added or removed in this scaling activity.
+	// The expected number of instances to be scaled.
 	//
 	// example:
 	//
 	// 10
-	ExpectNum           *int32                                                                       `json:"ExpectNum,omitempty" xml:"ExpectNum,omitempty"`
+	ExpectNum *int32 `json:"ExpectNum,omitempty" xml:"ExpectNum,omitempty"`
+	// The details of the instance types.
 	InstanceTypeDetails []*ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails `json:"InstanceTypeDetails,omitempty" xml:"InstanceTypeDetails,omitempty" type:"Repeated"`
-	InstanceTypeToNum   map[string]*int32                                                            `json:"InstanceTypeToNum,omitempty" xml:"InstanceTypeToNum,omitempty"`
+	// The number of instances for each instance type.
+	//
+	// example:
+	//
+	// {"ecs.r6.xlarge":2}
+	InstanceTypeToNum map[string]*int32 `json:"InstanceTypeToNum,omitempty" xml:"InstanceTypeToNum,omitempty"`
 	// The node group ID.
 	//
 	// example:
@@ -185,12 +191,14 @@ type ListAutoScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// task-01
 	NodeGroupName *string `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
-	// The operation ID.
+	// The ID of the operation.
 	//
 	// example:
 	//
 	// op-13c37a77c505****
 	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
+	// The type of the policy.
+	//
 	// example:
 	//
 	// PRIORITY
@@ -201,7 +209,7 @@ type ListAutoScalingActivitiesResponseBodyScalingActivities struct {
 	//
 	// scaling-out-memory
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The start time of the scaling activity. The unit is milliseconds.
+	// The start time of the scaling activity. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -366,12 +374,16 @@ func (s *ListAutoScalingActivitiesResponseBodyScalingActivities) Validate() erro
 }
 
 type ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails struct {
+	// The name of the instance type.
+	//
 	// example:
 	//
 	// ecs.g6.xlarge
-	InstanceType        *string   `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
+	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
+	// The list of pay-as-you-go instance IDs.
 	OnDemandInstanceIds []*string `json:"OnDemandInstanceIds,omitempty" xml:"OnDemandInstanceIds,omitempty" type:"Repeated"`
-	SpotInstanceIds     []*string `json:"SpotInstanceIds,omitempty" xml:"SpotInstanceIds,omitempty" type:"Repeated"`
+	// The list of spot instance IDs.
+	SpotInstanceIds []*string `json:"SpotInstanceIds,omitempty" xml:"SpotInstanceIds,omitempty" type:"Repeated"`
 }
 
 func (s ListAutoScalingActivitiesResponseBodyScalingActivitiesInstanceTypeDetails) String() string {

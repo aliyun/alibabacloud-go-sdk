@@ -22,15 +22,15 @@ type iListComponentsResponseBody interface {
 }
 
 type ListComponentsResponseBody struct {
-	// The list of component information.
+	// The list of components.
 	Components []*ListComponentsResponseBodyComponents `json:"Components,omitempty" xml:"Components,omitempty" type:"Repeated"`
-	// The maximum number of entries returned.
+	// The maximum number of records returned for the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The pagination token that indicates the position of the returned data.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListComponentsResponseBody struct {
 	//
 	// FFAC608A-5DC3-174F-93C6-9F88CA6D5875
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -137,7 +137,7 @@ type ListComponentsResponseBodyComponents struct {
 	//
 	// “”
 	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
-	// The total number of instances on which the component is installed.
+	// The total number of ECS instances on which the component is installed.
 	//
 	// example:
 	//

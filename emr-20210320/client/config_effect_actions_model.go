@@ -16,17 +16,17 @@ type iConfigEffectActions interface {
 }
 
 type ConfigEffectActions struct {
-	// 配置生效动作。
+	// The configuration effective action.
 	//
 	// example:
 	//
 	// restart
 	ConfigEffectAction *string `json:"ConfigEffectAction,omitempty" xml:"ConfigEffectAction,omitempty"`
-	// 配置生效配置文件。
+	// The effective configuration files.
 	//
 	// example:
 	//
-	// null
+	// ["hdfs-site.xml"]
 	ConfigFiles []*string `json:"ConfigFiles,omitempty" xml:"ConfigFiles,omitempty" type:"Repeated"`
 }
 

@@ -28,7 +28,7 @@ type GetDoctorHiveDatabaseRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type GetDoctorHiveDatabaseRequest struct {
 	//
 	// db1
 	DatabaseName *string `json:"DatabaseName,omitempty" xml:"DatabaseName,omitempty"`
-	// The query date.
+	// The date in the YYYY-MM-DD format.
 	//
 	// This parameter is required.
 	//

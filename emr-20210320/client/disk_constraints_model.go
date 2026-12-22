@@ -18,15 +18,15 @@ type iDiskConstraints interface {
 }
 
 type DiskConstraints struct {
-	// 支持的磁盘类型。
+	// The supported disk types.
 	//
 	// example:
 	//
 	// ["cloud_efficiency","cloud_ssd","cloud_essd","local_disk"]
 	Categories []*string `json:"Categories,omitempty" xml:"Categories,omitempty" type:"Repeated"`
-	// 磁盘数量最小值。
+	// The minimum disk count.
 	CountConstraint *ValueConstraints `json:"CountConstraint,omitempty" xml:"CountConstraint,omitempty"`
-	// 磁盘容量限制。
+	// The disk capacity limit.
 	SizeConstraint *ValueConstraints `json:"SizeConstraint,omitempty" xml:"SizeConstraint,omitempty"`
 }
 

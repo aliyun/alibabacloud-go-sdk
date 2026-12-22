@@ -66,23 +66,23 @@ type Cluster struct {
 	//
 	// emrtest
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The cluster state. Valid values:
+	// The cluster status. Valid values:
 	//
-	// - `STARTING`: The cluster is starting.
+	// - STARTING: Starting.
 	//
-	// - `START_FAILED`: The cluster failed to start.
+	// - START_FAILED: Start failed.
 	//
-	// - `BOOTSTRAPPING`: The cluster is running bootstrap actions.
+	// - BOOTSTRAPPING: Bootstrap action initialization.
 	//
-	// - `RUNNING`: The cluster is running.
+	// - RUNNING: Running.
 	//
-	// - `TERMINATING`: The cluster is terminating.
+	// - TERMINATING: Terminating.
 	//
-	// - `TERMINATED`: The cluster is terminated.
+	// - TERMINATED: Terminated.
 	//
-	// - `TERMINATED_WITH_ERRORS`: The cluster terminated due to errors.
+	// - TERMINATED_WITH_ERRORS: Terminated due to exceptions.
 	//
-	// - `TERMINATE_FAILED`: The cluster failed to terminate.
+	// - TERMINATE_FAILED: Termination failed.
 	//
 	// example:
 	//
@@ -90,39 +90,39 @@ type Cluster struct {
 	ClusterState *string `json:"ClusterState,omitempty" xml:"ClusterState,omitempty"`
 	// The cluster type. Valid values:
 	//
-	// - `DATALAKE`: New data lake.
+	// - DATALAKE: New-version data lake.
 	//
-	// - `OLAP`: Data analysis.
+	// - OLAP: Data analytics.
 	//
-	// - `DATAFLOW`: Real-time data flow.
+	// - DATAFLOW: Real-time data stream.
 	//
-	// - `DATASERVING`: Data serving.
+	// - DATASERVING: Data serving.
 	//
-	// - `CUSTOM`: Custom cluster.
+	// - CUSTOM: Custom hybrid cluster.
 	//
-	// - `HADOOP`: Legacy data lake.
+	// - HADOOP: Legacy data lake.
 	//
 	// example:
 	//
 	// DATALAKE
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	// The time when the cluster was created. The time is a Unix timestamp in milliseconds.
+	// The timestamp when the cluster was created. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was created.
 	//
 	// example:
 	//
 	// 1592837465784
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether deletion protection is enabled for the cluster.
+	// The deletion protection.
 	//
 	// example:
 	//
 	// false
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The application deployment mode. Valid values:
+	// The application deployment mode of the cluster. Valid values:
 	//
-	// - `NORMAL`: Standard deployment.
+	// - NORMAL: Non-high-availability deployment.
 	//
-	// - `HA`: High-availability deployment.
+	// - HA: High-availability deployment.
 	//
 	// example:
 	//
@@ -134,19 +134,19 @@ type Cluster struct {
 	//
 	// EMR cluster
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The default role for E-MapReduce.
+	// The EMR default role.
 	//
 	// example:
 	//
 	// AliyunEMRDefaultRole
 	EmrDefaultRole *string `json:"EmrDefaultRole,omitempty" xml:"EmrDefaultRole,omitempty"`
-	// The time when the cluster was deleted. The time is a Unix timestamp in milliseconds.
+	// The timestamp when the cluster was deleted. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster was deleted.
 	//
 	// example:
 	//
 	// 1592837465784
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The time when the cluster is scheduled to expire. The time is a Unix timestamp in milliseconds.
+	// The timestamp when the cluster expires. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the time when the cluster expires.
 	//
 	// example:
 	//
@@ -154,51 +154,51 @@ type Cluster struct {
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
 	// The node attributes.
 	NodeAttributes *NodeAttributes `json:"NodeAttributes,omitempty" xml:"NodeAttributes,omitempty"`
-	// The billing method. Valid values:
+	// The payment type. Valid values:
 	//
-	// - `PayAsYouGo`: Pay-as-you-go.
+	// - PayAsYouGo: Pay-as-you-go.
 	//
-	// - `Subscription`: Subscription.
+	// - Subscription: Subscription.
 	//
 	// example:
 	//
 	// PayAsYouGo
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	// The time when the cluster became ready. The time is a Unix timestamp in milliseconds.
+	// The UNIX timestamp when the cluster became active. The value is the total number of milliseconds from January 1, 1970 (00:00:00 GMT) to the available time of the cluster.
 	//
 	// example:
 	//
 	// 1592837465784
 	ReadyTime *int64 `json:"ReadyTime,omitempty" xml:"ReadyTime,omitempty"`
-	// The ID of the region.
+	// The region ID.
 	//
 	// example:
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The release version of E-MapReduce.
+	// The EMR release version.
 	//
 	// example:
 	//
 	// EMR-5.8.0
 	ReleaseVersion *string `json:"ReleaseVersion,omitempty" xml:"ReleaseVersion,omitempty"`
-	// The ID of the resource group.
+	// The resource group ID.
 	//
 	// example:
 	//
 	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The security mode of the cluster. Valid values:
+	// The Kerberos safe mode pattern of the cluster. Valid values:
 	//
-	// - `NORMAL`: Kerberos is disabled.
+	// - NORMAL: Normal pattern. Kerberos is not enabled.
 	//
-	// - `KERBEROS`: Kerberos is enabled.
+	// - KERBEROS: Kerberos pattern is enabled.
 	//
 	// example:
 	//
 	// NORMAL
 	SecurityMode *string `json:"SecurityMode,omitempty" xml:"SecurityMode,omitempty"`
-	// The reason for the cluster state change.
+	// The reason for the cluster status change.
 	StateChangeReason *ClusterStateChangeReason `json:"StateChangeReason,omitempty" xml:"StateChangeReason,omitempty"`
 	// The subscription configuration.
 	SubscriptionConfig *SubscriptionConfig `json:"SubscriptionConfig,omitempty" xml:"SubscriptionConfig,omitempty"`

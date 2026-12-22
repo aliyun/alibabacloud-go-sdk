@@ -20,25 +20,25 @@ type iConvertNodeGroup interface {
 }
 
 type ConvertNodeGroup struct {
-	// 节点组ID。
+	// The node group ID.
 	//
 	// example:
 	//
 	// ng-869471354ecd****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// 付费时长。
+	// The billing duration.
 	//
 	// example:
 	//
 	// 12
 	PaymentDuration *int32 `json:"PaymentDuration,omitempty" xml:"PaymentDuration,omitempty"`
-	// 付费时长单位。
+	// The billing duration unit.
 	//
 	// example:
 	//
 	// Month
 	PaymentDurationUnit *string `json:"PaymentDurationUnit,omitempty" xml:"PaymentDurationUnit,omitempty"`
-	// 付费类型。
+	// The billing method.
 	//
 	// example:
 	//

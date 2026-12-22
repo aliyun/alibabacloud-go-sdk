@@ -36,7 +36,7 @@ type ListDoctorHBaseRegionServersRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The query date.
+	// The date in YYYY-MM-DD format.
 	//
 	// This parameter is required.
 	//
@@ -44,31 +44,31 @@ type ListDoctorHBaseRegionServersRequest struct {
 	//
 	// 2023-01-01
 	DateTime *string `json:"DateTime,omitempty" xml:"DateTime,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of records to return per request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the request to retrieve a new page of results.
+	// The token that indicates the starting position for reading.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The field that you use to sort the query results. Valid value:
+	// The field by which to sort. Valid values:
 	//
-	// 	- regionCount: the number of regions.
+	// - regionCount: The number of regions.
 	//
 	// example:
 	//
 	// regionCount
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The order in which you want to sort the query results. Valid value:
+	// The sort order. Valid values:
 	//
-	// 	- ASC: in ascending order
+	// - ASC: Ascending order.
 	//
-	// 	- DESC: in descending order
+	// - DESC: Descending order.
 	//
 	// example:
 	//
@@ -82,11 +82,11 @@ type ListDoctorHBaseRegionServersRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The RegionServer hosts.
+	// The list of RegionServer hosts.
 	//
 	// example:
 	//
-	// null
+	// ["emr-worker-4.cluster-20****"]
 	RegionServerHosts []*string `json:"RegionServerHosts,omitempty" xml:"RegionServerHosts,omitempty" type:"Repeated"`
 }
 

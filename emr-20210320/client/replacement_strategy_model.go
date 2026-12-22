@@ -14,6 +14,7 @@ type iReplacementStrategy interface {
 }
 
 type ReplacementStrategy struct {
+	// The list of instance categories available for the replacement policy.
 	InstanceCategories []*InstanceCategory `json:"InstanceCategories,omitempty" xml:"InstanceCategories,omitempty" type:"Repeated"`
 }
 

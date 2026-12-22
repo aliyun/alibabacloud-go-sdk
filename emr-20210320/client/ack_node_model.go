@@ -16,13 +16,13 @@ type iAckNode interface {
 }
 
 type AckNode struct {
-	// 节点ID。
+	// The node ID.
 	//
 	// example:
 	//
 	// i-bp1cudc25w2bfwl5****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// ACK节点选择器。
+	// The ACK node selector.
 	NodeSelector *AckNodeSelector `json:"NodeSelector,omitempty" xml:"NodeSelector,omitempty"`
 }
 

@@ -44,21 +44,25 @@ type ListAutoScalingActivitiesRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The end timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+	// The end timestamp for querying the creation time of scaling activities. Unit: milliseconds.
 	//
 	// example:
 	//
 	// 1639718634819
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The billing method of the instance. Valid values:
+	// The billing types of the instances. Valid values:
 	//
 	// - ONDEMAND: Pay-as-you-go instance.
 	//
-	// - SPOT: Spot instance.The default value is null, which means all billing methods are selected.Example: ["ONDEMAND", "SPOT"]
+	// - SPOT: Spot instance.
+	//
+	// Default value: null, which indicates all types.
+	//
+	// Example: ["ONDEMAND", "SPOT"]
 	//
 	// example:
 	//
-	// ONDEMAND
+	// ["ONDEMAND"]
 	InstanceChargeTypes []*string `json:"InstanceChargeTypes,omitempty" xml:"InstanceChargeTypes,omitempty" type:"Repeated"`
 	// The maximum number of records to return in a single request.
 	//
@@ -66,7 +70,7 @@ type ListAutoScalingActivitiesRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that marks the position from which the query starts.
+	// The token that specifies the starting position for the query.
 	//
 	// example:
 	//
@@ -86,7 +90,7 @@ type ListAutoScalingActivitiesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The status of the scaling activity. The number of elements in the array can range from 1 to 20.
+	// The states of the scaling activities. The number of array elements N ranges from 1 to 20.
 	//
 	// example:
 	//
@@ -102,6 +106,8 @@ type ListAutoScalingActivitiesRequest struct {
 	//
 	// SCALE_IN
 	ScalingActivityType *string `json:"ScalingActivityType,omitempty" xml:"ScalingActivityType,omitempty"`
+	// The elastic policy type.
+	//
 	// example:
 	//
 	// MANAGED
@@ -112,7 +118,7 @@ type ListAutoScalingActivitiesRequest struct {
 	//
 	// scale-out-by-memroy
 	ScalingRuleName *string `json:"ScalingRuleName,omitempty" xml:"ScalingRuleName,omitempty"`
-	// The start timestamp for querying the creation time of scaling activities. The unit is milliseconds.
+	// The start timestamp for querying the creation time of scaling activities. Unit: milliseconds.
 	//
 	// example:
 	//

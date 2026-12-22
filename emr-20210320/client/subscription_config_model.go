@@ -22,31 +22,33 @@ type iSubscriptionConfig interface {
 }
 
 type SubscriptionConfig struct {
-	// Specifies whether auto-renewal is enabled. Valid values:
+	// The auto-renewal setting. Valid values:
 	//
-	// - true: Auto-renewal is enabled.
+	// - true: Enables auto-renewal.
 	//
-	// - false: Auto-renewal is disabled (default).
+	// - false: Disables auto-renewal.
+	//
+	// Default value: false.
 	//
 	// example:
 	//
 	// true
 	AutoRenew *bool `json:"AutoRenew,omitempty" xml:"AutoRenew,omitempty"`
-	// The auto-renewal duration. This parameter takes effect only when AutoRenew is set to true. When AutoRenewDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+	// The auto-renewal duration. This parameter takes effect when AutoRenew is set to true. When AutoRenewDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
 	//
 	// example:
 	//
 	// 12
 	AutoRenewDuration *int32 `json:"AutoRenewDuration,omitempty" xml:"AutoRenewDuration,omitempty"`
-	// The auto-renewal duration unit. Valid value:
+	// The auto-renewal duration unit. Valid values:
 	//
-	// - Month
+	// - Month: month
 	//
 	// example:
 	//
 	// Month
 	AutoRenewDurationUnit *string `json:"AutoRenewDurationUnit,omitempty" xml:"AutoRenewDurationUnit,omitempty"`
-	// The payment duration. When PaymentDurationUnit is Month, valid values are: 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
+	// The payment duration. When PaymentDurationUnit is set to Month, valid values are 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 48, and 60.
 	//
 	// This parameter is required.
 	//
@@ -54,9 +56,9 @@ type SubscriptionConfig struct {
 	//
 	// 12
 	PaymentDuration *int32 `json:"PaymentDuration,omitempty" xml:"PaymentDuration,omitempty"`
-	// The payment duration unit. Valid value:
+	// The payment duration unit. Valid values:
 	//
-	// - Month
+	// - Month: month
 	//
 	// This parameter is required.
 	//

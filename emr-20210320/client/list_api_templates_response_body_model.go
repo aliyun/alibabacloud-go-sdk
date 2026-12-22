@@ -24,27 +24,27 @@ type iListApiTemplatesResponseBody interface {
 type ListApiTemplatesResponseBody struct {
 	// Deprecated
 	//
-	// The array of API templates.
+	// The list of API templates.
 	ApiTemplates []*ApiTemplate `json:"ApiTemplates,omitempty" xml:"ApiTemplates,omitempty" type:"Repeated"`
-	// The maximum number of entries returned for the current request.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token to use to retrieve the next page of results. This value is empty when there are no more results to return.
+	// The token that indicates the position of the returned data.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that meet the filter criteria.
+	// The total number of records that meet the query conditions.
 	//
 	// example:
 	//

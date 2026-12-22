@@ -58,7 +58,7 @@ type CreateApiTemplateRequest struct {
 	//
 	// example:
 	//
-	// DATALAKE template
+	// DATALAKE模板
 	TemplateName *string `json:"TemplateName,omitempty" xml:"TemplateName,omitempty"`
 }
 

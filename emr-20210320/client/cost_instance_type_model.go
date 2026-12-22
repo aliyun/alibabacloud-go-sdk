@@ -22,19 +22,27 @@ type iCostInstanceType interface {
 }
 
 type CostInstanceType struct {
-	// CPU核数。
+	// The number of CPU cores.
+	//
+	// example:
+	//
+	// 16
 	Cpu *int32 `json:"Cpu,omitempty" xml:"Cpu,omitempty"`
-	// 数据盘列表。
+	// The list of data cloud disks.
 	DataDisks []*DataDisk `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Repeated"`
-	// 实例类型列表。
+	// The list of instance types.
 	//
 	// example:
 	//
 	// ["ecs.g6.4xlarge"]
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// 内存大小。
+	// The memory size.
+	//
+	// example:
+	//
+	// 64
 	Memory *int32 `json:"Memory,omitempty" xml:"Memory,omitempty"`
-	// 系统盘信息。
+	// The system cloud disk information.
 	SystemDisk *SystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty"`
 }
 

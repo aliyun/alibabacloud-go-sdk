@@ -20,13 +20,13 @@ type iUpdateApplicationConfig interface {
 }
 
 type UpdateApplicationConfig struct {
-	// A description of the modification.
+	// The update description.
 	//
 	// example:
 	//
 	// dfs.namenode.checkpoint.period
 	ConfigDescription *string `json:"ConfigDescription,omitempty" xml:"ConfigDescription,omitempty"`
-	// The name of the application configuration file.
+	// The application configuration file name.
 	//
 	// example:
 	//

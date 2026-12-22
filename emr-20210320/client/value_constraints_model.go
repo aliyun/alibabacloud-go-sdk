@@ -24,21 +24,41 @@ type iValueConstraints interface {
 }
 
 type ValueConstraints struct {
-	// 默认值。
-	DefaultValue *int32 `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
-	// 结束值。
-	End *int32 `json:"End,omitempty" xml:"End,omitempty"`
-	// 起始值。
-	Start *int32 `json:"Start,omitempty" xml:"Start,omitempty"`
-	// 步长。
-	Step *int32 `json:"Step,omitempty" xml:"Step,omitempty"`
-	// 值限制类型。
-	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// 枚举值。
+	// The default value.
 	//
 	// example:
 	//
-	// null
+	// 1
+	DefaultValue *int32 `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
+	// The end value.
+	//
+	// example:
+	//
+	// 5000
+	End *int32 `json:"End,omitempty" xml:"End,omitempty"`
+	// The start value.
+	//
+	// example:
+	//
+	// 0
+	Start *int32 `json:"Start,omitempty" xml:"Start,omitempty"`
+	// The step size.
+	//
+	// example:
+	//
+	// 1
+	Step *int32 `json:"Step,omitempty" xml:"Step,omitempty"`
+	// The value constraint type.
+	//
+	// example:
+	//
+	// STEP
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The enumeration values.
+	//
+	// example:
+	//
+	// [1]
 	Values []*int32 `json:"Values,omitempty" xml:"Values,omitempty" type:"Repeated"`
 }
 

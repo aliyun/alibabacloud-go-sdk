@@ -48,21 +48,21 @@ type iCreateClusterRequest interface {
 }
 
 type CreateClusterRequest struct {
-	// The application configurations. The number of array elements N must be in the range of 1 to 1000.
+	// The application configurations. Valid values for the number of array elements N: 1 to 1000.
 	ApplicationConfigs []*ApplicationConfig `json:"ApplicationConfigs,omitempty" xml:"ApplicationConfigs,omitempty" type:"Repeated"`
-	// The list of applications. The number of array elements N must be in the range of 1 to 100.
+	// The application list. Valid values for the number of array elements N: 1 to 100.
 	//
 	// This parameter is required.
 	Applications []*Application `json:"Applications,omitempty" xml:"Applications,omitempty" type:"Repeated"`
-	// The array of bootstrap scripts. The number of array elements N must be in the range of 1 to 10.
+	// The bootstrap script array. Valid values for the number of array elements N: 1 to 10.
 	BootstrapScripts []*Script `json:"BootstrapScripts,omitempty" xml:"BootstrapScripts,omitempty" type:"Repeated"`
-	// The client token that is used to ensure the idempotence of the request. The results of multiple calls that use the same client token are the same. A maximum of one cluster can be created with the same client token.
+	// The client token for idempotence. Calls with the same client token return the same result. A maximum of one cluster can be created for each client token.
 	//
 	// example:
 	//
 	// A7D960FA-6DBA-5E07-8746-A63E3E4D****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with http\\:// or https\\://. It can contain letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).
+	// The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -76,15 +76,15 @@ type CreateClusterRequest struct {
 	//
 	// - OLAP: data analytics.
 	//
-	// - DATAFLOW: real-time data stream.
+	// - DATAFLOW: real-time data streaming.
 	//
-	// - DATASERVING: data serving.
+	// - DATASERVING: data service.
 	//
-	// - CUSTOM: custom cluster.
+	// - CUSTOM: custom colocation cluster.
 	//
-	// - HADOOP: earlier-version data lake. We recommend that you use the new data lake.
+	// - HADOOP: legacy data lake. We recommend that you use the new data lake instead.
 	//
-	// If you create an EMR cluster for the first time after 17:00 (UTC+8) on December 19, 2022, you cannot select HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER as the cluster type.
+	// If you create an E-MapReduce (EMR) cluster for the first time after 17:00:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.
 	//
 	// This parameter is required.
 	//
@@ -104,33 +104,35 @@ type CreateClusterRequest struct {
 	//
 	// false
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The deployment mode of applications in the cluster. Valid values:
+	// The application deployment mode in the cluster. Valid values:
 	//
-	// - NORMAL (default): non-high availability (HA) deployment. The cluster has one master node.
+	// - NORMAL: non-high-availability deployment. The cluster has one master node.
 	//
-	// - HA: HA deployment. An HA deployment requires at least three master nodes.
+	// - HA: high-availability deployment. High-availability deployment requires at least three master nodes.
+	//
+	// Default value: NORMAL.
 	//
 	// example:
 	//
 	// HA
 	DeployMode *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
-	// The description of the cluster.
+	// The cluster description.
 	//
 	// example:
 	//
 	// Emr cluster for ETL
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The node attributes. This parameter specifies the basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.
+	// The node attributes. The basic attributes of all Elastic Compute Service (ECS) nodes in the cluster.
 	//
 	// This parameter is required.
 	NodeAttributes *NodeAttributes `json:"NodeAttributes,omitempty" xml:"NodeAttributes,omitempty"`
-	// The array of node group configurations. The number of array elements N must be in the range of 1 to 100.
+	// The node group configuration array. Valid values for the number of array elements N: 1 to 100.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// NORMAL
+	// [{"NodeGroupType":"CORE","NodeGroupName":"core-1","NodeCount":3,"InstanceTypes":["ecs.g7.2xlarge"]}]
 	NodeGroups []*NodeGroupConfig `json:"NodeGroups,omitempty" xml:"NodeGroups,omitempty" type:"Repeated"`
 	// The billing method. Valid values:
 	//
@@ -152,7 +154,7 @@ type CreateClusterRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The EMR release version. You can find the EMR release versions on the EMR cluster purchase page.
+	// The EMR release version. You can view the EMR release versions on the EMR cluster buy page.
 	//
 	// This parameter is required.
 	//
@@ -166,23 +168,25 @@ type CreateClusterRequest struct {
 	//
 	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The Kerberos security mode of the cluster. Valid values:
+	// The Kerberos safe mode of the cluster. Valid values:
 	//
-	// - NORMAL (default): normal mode. Kerberos is disabled.
+	// - NORMAL: normal pattern. Kerberos is disabled.
 	//
-	// - KERBEROS: Kerberos mode. Kerberos is enabled.
+	// - KERBEROS: Kerberos pattern. Kerberos is enabled.
+	//
+	// Default value: NORMAL.
 	//
 	// example:
 	//
 	// NORMAL
 	SecurityMode *string `json:"SecurityMode,omitempty" xml:"SecurityMode,omitempty"`
-	// The subscription configurations. This parameter is required if you set PaymentType to Subscription.
+	// The subscription configuration. This parameter is required when PaymentType is set to Subscription.
 	SubscriptionConfig *SubscriptionConfig `json:"SubscriptionConfig,omitempty" xml:"SubscriptionConfig,omitempty"`
-	// The tags. The number of array elements N must be in the range of 0 to 20.
+	// The tags. Valid values of N: 0 to 20.
 	//
 	// example:
 	//
-	// A7D960FA-6DBA-5E07-8746-A63E3E4D****
+	// [{"Key":"department","Value":"IT"}]
 	Tags []*Tag `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

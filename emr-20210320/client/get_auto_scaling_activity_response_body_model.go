@@ -16,13 +16,13 @@ type iGetAutoScalingActivityResponseBody interface {
 }
 
 type GetAutoScalingActivityResponseBody struct {
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The details of the scaling activity.
+	// The scaling activity information.
 	ScalingActivity *GetAutoScalingActivityResponseBodyScalingActivity `json:"ScalingActivity,omitempty" xml:"ScalingActivity,omitempty" type:"Struct"`
 }
 
@@ -62,7 +62,7 @@ func (s *GetAutoScalingActivityResponseBody) Validate() error {
 }
 
 type GetAutoScalingActivityResponseBodyScalingActivity struct {
-	// The ID of the scaling activity.
+	// The scaling activity ID.
 	//
 	// example:
 	//
@@ -72,13 +72,13 @@ type GetAutoScalingActivityResponseBodyScalingActivity struct {
 	ActivityResults []*ScalingActivityResult `json:"ActivityResults,omitempty" xml:"ActivityResults,omitempty" type:"Repeated"`
 	// The state of the scaling activity. Valid values:
 	//
-	// - REJECTED: rejected.
+	// - REJECTED: Rejected.
 	//
-	// - SUCCESSFUL: successful.
+	// - SUCCESSFUL: Successful.
 	//
-	// - FAILED: failed.
+	// - FAILED: Failed.
 	//
-	// - IN_PROGRESS: in progress.
+	// - IN_PROGRESS: In progress.
 	//
 	// example:
 	//
@@ -86,9 +86,9 @@ type GetAutoScalingActivityResponseBodyScalingActivity struct {
 	ActivityState *string `json:"ActivityState,omitempty" xml:"ActivityState,omitempty"`
 	// The type of the scaling activity. Valid values:
 	//
-	// - SCALE_OUT: scale-out.
+	// - SCALE_OUT: Scale-out.
 	//
-	// - SCALE_IN: scale-in.
+	// - SCALE_IN: Scale-in.
 	//
 	// example:
 	//
@@ -106,19 +106,19 @@ type GetAutoScalingActivityResponseBodyScalingActivity struct {
 	//
 	// clusterId not exist
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The end time of the scaling activity.
+	// The end time of the scaling activity. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1639715634819
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The number of instances that are added or removed.
+	// The expected number of instances to scale.
 	//
 	// example:
 	//
 	// 10
 	ExpectNum *int32 `json:"ExpectNum,omitempty" xml:"ExpectNum,omitempty"`
-	// The node group ID.
+	// The ID of the node group.
 	//
 	// example:
 	//
@@ -130,13 +130,13 @@ type GetAutoScalingActivityResponseBodyScalingActivity struct {
 	//
 	// task-01
 	NodeGroupName *string `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
-	// The operation ID.
+	// The ID of the operation.
 	//
 	// example:
 	//
 	// op-13c37a77c505****
 	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
-	// The policy type.
+	// The type of the policy.
 	//
 	// example:
 	//
@@ -150,7 +150,7 @@ type GetAutoScalingActivityResponseBodyScalingActivity struct {
 	//
 	// scaling-out-memory
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The start time of the scaling activity.
+	// The start time of the scaling activity. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

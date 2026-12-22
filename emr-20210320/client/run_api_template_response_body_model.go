@@ -20,7 +20,7 @@ type RunApiTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"clusterId\\":\\"c-b7be171f1928****\\",\\"operationId\\":\\"op-61126efe629d****\\"}
+	// {\"clusterId\":\"c-b7be171f1928****\",\"operationId\":\"op-61126efe629d****\"}
 	Data *string `json:"Data,omitempty" xml:"Data,omitempty"`
 	// The request ID.
 	//

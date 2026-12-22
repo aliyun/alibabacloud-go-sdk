@@ -28,7 +28,7 @@ type iListApiTemplatesRequest interface {
 }
 
 type ListApiTemplatesRequest struct {
-	// The API operation name.
+	// The name of the API operation.
 	//
 	// This parameter is required.
 	//
@@ -36,13 +36,13 @@ type ListApiTemplatesRequest struct {
 	//
 	// CreateCluster
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
-	// The maximum number of records to return in a single request.
+	// The maximum number of records to return per request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The starting position for the read operation.
+	// The token that specifies the position from which to start reading.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type ListApiTemplatesRequest struct {
 	//
 	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The cluster template ID.
+	// The ID of the cluster template.
 	//
 	// example:
 	//
 	// at-41b4c6a0fc63****
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// A list of API template IDs.
+	// The list of API template IDs.
 	//
 	// example:
 	//

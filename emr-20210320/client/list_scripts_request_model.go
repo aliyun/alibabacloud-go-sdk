@@ -36,7 +36,7 @@ type ListScriptsRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of records to return in a single request.
 	//
 	// example:
 	//
@@ -56,15 +56,23 @@ type ListScriptsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The ID of the cluster script. This parameter is valid only for NORMAL scripts.
+	// The ID of the cluster script. This parameter is only applicable to NORMAL scripts.
+	//
+	// example:
+	//
+	// cs-bf25219d103043a0820613e32781****
 	ScriptId *string `json:"ScriptId,omitempty" xml:"ScriptId,omitempty"`
-	// The name of the cluster script. This parameter is valid only for NORMAL scripts and supports fuzzy search.
+	// The name of the cluster script. This parameter is only applicable to NORMAL scripts and supports fuzzy search.
+	//
+	// example:
+	//
+	// script-A
 	ScriptName *string `json:"ScriptName,omitempty" xml:"ScriptName,omitempty"`
 	// The type of the cluster script. Valid values:
 	//
-	// - BOOTSTRAP: a bootstrap script.
+	// - BOOTSTRAP: Bootstrap script.
 	//
-	// - NORMAL: a normal cluster script.
+	// - NORMAL: Script for common clusters.
 	//
 	// This parameter is required.
 	//

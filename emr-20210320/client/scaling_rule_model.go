@@ -26,7 +26,7 @@ type iScalingRule interface {
 }
 
 type ScalingRule struct {
-	// The type of the scaling activity. This parameter is required. Valid values:
+	// The scaling activity type. This parameter is required. Valid values:
 	//
 	// - SCALE_OUT: scale-out.
 	//
@@ -38,7 +38,7 @@ type ScalingRule struct {
 	//
 	// SCALE_IN
 	ActivityType *string `json:"ActivityType,omitempty" xml:"ActivityType,omitempty"`
-	// The adjustment value. This parameter is required and must be a positive integer. It specifies the number of instances to add for a scale-out activity or remove for a scale-in activity.
+	// The adjustment value. This parameter is required and must be a positive number that represents the number of instances to scale out or scale in.
 	//
 	// This parameter is required.
 	//
@@ -46,15 +46,17 @@ type ScalingRule struct {
 	//
 	// 100
 	AdjustmentValue *int32 `json:"AdjustmentValue,omitempty" xml:"AdjustmentValue,omitempty"`
-	// The configurations for load-based scaling.
+	// The load-based scaling description.
+	//
+	// <p>
 	MetricsTrigger *MetricsTrigger `json:"MetricsTrigger,omitempty" xml:"MetricsTrigger,omitempty"`
-	// The minimum number of instances to add during a scale-out activity.
+	// The minimum delivery quantity for scale-out.
 	//
 	// example:
 	//
 	// 1
 	MinAdjustmentValue *int32 `json:"MinAdjustmentValue,omitempty" xml:"MinAdjustmentValue,omitempty"`
-	// The name of the rule. This parameter is required and cannot be an empty string.
+	// The rule name. This parameter is required and cannot be an empty string.
 	//
 	// This parameter is required.
 	//
@@ -62,9 +64,11 @@ type ScalingRule struct {
 	//
 	// scalingByYarnMemory
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The configurations for time-based scaling.
+	// The time-based scaling description.
+	//
+	// <p>
 	TimeTrigger *TimeTrigger `json:"TimeTrigger,omitempty" xml:"TimeTrigger,omitempty"`
-	// The type of the scaling rule. This parameter is required. Valid values:
+	// The scaling rule type. This parameter is required. Valid values:
 	//
 	// - TIME_TRIGGER: time-based scaling.
 	//

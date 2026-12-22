@@ -28,17 +28,42 @@ type iScalingPolicy interface {
 }
 
 type ScalingPolicy struct {
-	ClusterId       *string                    `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	Constraints     *ManagedScalingConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty"`
-	Disabled        *bool                      `json:"Disabled,omitempty" xml:"Disabled,omitempty"`
-	NodeGroupId     *string                    `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	NodeGroupName   *string                    `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
-	ScalingPolicyId *string                    `json:"ScalingPolicyId,omitempty" xml:"ScalingPolicyId,omitempty"`
+	// The cluster ID.
+	//
+	// example:
+	//
+	// c-b933c5aac8fe****
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// The constraints on the minimum and maximum number of nodes in the node group.
+	Constraints *ManagedScalingConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty"`
+	// Specifies whether it is enabled.
+	Disabled *bool `json:"Disabled,omitempty" xml:"Disabled,omitempty"`
+	// The node group ID.
+	//
+	// example:
+	//
+	// ng-869471354ecd****
+	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
+	// The node group name.
+	//
+	// example:
+	//
+	// core-1
+	NodeGroupName *string `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
+	// The elastic scaling policy ID.
+	//
+	// example:
+	//
+	// asp-asduwe23znl***
+	ScalingPolicyId *string `json:"ScalingPolicyId,omitempty" xml:"ScalingPolicyId,omitempty"`
+	// The elastic scaling type.
+	//
 	// example:
 	//
 	// AUTO / MANAGED
-	ScalingPolicyType *string        `json:"ScalingPolicyType,omitempty" xml:"ScalingPolicyType,omitempty"`
-	ScalingRules      []*ScalingRule `json:"ScalingRules,omitempty" xml:"ScalingRules,omitempty" type:"Repeated"`
+	ScalingPolicyType *string `json:"ScalingPolicyType,omitempty" xml:"ScalingPolicyType,omitempty"`
+	// The elastic scaling rules.
+	ScalingRules []*ScalingRule `json:"ScalingRules,omitempty" xml:"ScalingRules,omitempty" type:"Repeated"`
 }
 
 func (s ScalingPolicy) String() string {

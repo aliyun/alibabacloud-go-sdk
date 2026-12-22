@@ -16,7 +16,17 @@ type iDoubleMetric interface {
 }
 
 type DoubleMetric struct {
-	Unit  *string  `json:"Unit,omitempty" xml:"Unit,omitempty"`
+	// The unit of the metric.
+	//
+	// example:
+	//
+	// %
+	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
+	// The value of the metric.
+	//
+	// example:
+	//
+	// 12.5
 	Value *float64 `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 

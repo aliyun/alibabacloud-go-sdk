@@ -20,7 +20,7 @@ type iGetDoctorReportComponentSummaryRequest interface {
 }
 
 type GetDoctorReportComponentSummaryRequest struct {
-	// Cluster ID.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type GetDoctorReportComponentSummaryRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Select component filter type. Values:
+	// The component filter type. Valid values:
 	//
 	// - compute
 	//
@@ -48,7 +48,7 @@ type GetDoctorReportComponentSummaryRequest struct {
 	//
 	// compute
 	ComponentType *string `json:"ComponentType,omitempty" xml:"ComponentType,omitempty"`
-	// Report date.
+	// The date in the YYYY-MM-DD format.
 	//
 	// This parameter is required.
 	//
@@ -56,7 +56,7 @@ type GetDoctorReportComponentSummaryRequest struct {
 	//
 	// 2023-01-01
 	DateTime *string `json:"DateTime,omitempty" xml:"DateTime,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
 	// This parameter is required.
 	//

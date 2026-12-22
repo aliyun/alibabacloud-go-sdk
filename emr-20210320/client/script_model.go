@@ -26,53 +26,55 @@ type iScript interface {
 }
 
 type Script struct {
-	// The execution failure strategy. Valid values:
+	// The execution failure policy. Valid values:
 	//
-	// - `FAILED_CONTINUE`: If the script fails, cluster creation or scaling continues.
+	// - FAILED_CONTINUE: Does not block cluster creation or cluster scaling upon failure.
 	//
-	// - `FAILED_BLOCK`: If the script fails, cluster creation or scaling is blocked.
+	// - FAILED_BLOCK: Blocks cluster creation or cluster scaling upon failure.
 	//
 	// example:
 	//
 	// FAILED_CONTINUE
 	ExecutionFailStrategy *string `json:"ExecutionFailStrategy,omitempty" xml:"ExecutionFailStrategy,omitempty"`
-	// The execution timing for the script. Valid values:
+	// The execution timing of the script. Valid values:
 	//
-	// - `BEFORE_INSTALL`: The script runs before applications are installed.
+	// - BEFORE_INSTALL: Before the application is installed.
 	//
-	// - `AFTER_STARTED`: The script runs after applications start.
+	// - BEFORE_START: Before the application is started.
+	//
+	// - AFTER_STARTED: After the application is started.
 	//
 	// example:
 	//
 	// BEFORE_INSTALL
 	ExecutionMoment *string `json:"ExecutionMoment,omitempty" xml:"ExecutionMoment,omitempty"`
-	// Specifies the nodes on which the script runs.
+	// The node selector.
 	//
 	// This parameter is required.
 	NodeSelector *NodeSelector `json:"NodeSelector,omitempty" xml:"NodeSelector,omitempty"`
 	// Deprecated
 	//
-	// > This parameter is deprecated. Scripts run in the order they are defined.
+	// > **[Deprecated]*	- Scripts are executed in the order in which they are defined.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The optional script execution arguments.
+	// The execution parameters of the script. Optional.
 	//
 	// example:
 	//
 	// -host 10.0.10.5 -m 30
 	ScriptArgs *string `json:"ScriptArgs,omitempty" xml:"ScriptArgs,omitempty"`
-	// The required script name. The name must be 1 to 64 characters long and start with a letter or a Chinese character. It cannot start with `http://` or `https://`. It can contain Chinese characters, letters, numbers, underscores (`_`), or hyphens (`-`).
+	// The name of the script. Required. The name must be 1 to 64 characters in length and must start with a letter or a Chinese character. It cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, underscores (_), and hyphens (-).
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 脚本名-1
+	// ScriptName-1
 	ScriptName *string `json:"ScriptName,omitempty" xml:"ScriptName,omitempty"`
-	// The required path to the script in Object Storage Service (OSS). The path must start with `oss://`.
+	// The OSS path of the script. Required. Must start with oss://.
 	//
 	// This parameter is required.
 	//

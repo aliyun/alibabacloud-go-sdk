@@ -16,7 +16,7 @@ type iGetClusterCloneMetaResponseBody interface {
 }
 
 type GetClusterCloneMetaResponseBody struct {
-	// The clone metadata of the cluster.
+	// The cluster clone metadata.
 	ClusterCloneMeta *GetClusterCloneMetaResponseBodyClusterCloneMeta `json:"ClusterCloneMeta,omitempty" xml:"ClusterCloneMeta,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -66,7 +66,7 @@ type GetClusterCloneMetaResponseBodyClusterCloneMeta struct {
 	ApplicationConfigs []*ApplicationConfig `json:"ApplicationConfigs,omitempty" xml:"ApplicationConfigs,omitempty" type:"Repeated"`
 	// The cluster applications.
 	Applications []*Application `json:"Applications,omitempty" xml:"Applications,omitempty" type:"Repeated"`
-	// An array of bootstrap scripts. The number of array elements N can be from 1 to 10.
+	// The array of bootstrap scripts. The number of array elements N ranges from 1 to 10.
 	BootstrapScripts []*Script `json:"BootstrapScripts,omitempty" xml:"BootstrapScripts,omitempty" type:"Repeated"`
 	// The cluster ID.
 	//
@@ -74,7 +74,7 @@ type GetClusterCloneMetaResponseBodyClusterCloneMeta struct {
 	//
 	// c-b933c5aac7f7****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The cluster name.
+	// The name of the cluster.
 	//
 	// example:
 	//
@@ -86,17 +86,17 @@ type GetClusterCloneMetaResponseBodyClusterCloneMeta struct {
 	//
 	// - START_FAILED: The cluster failed to start.
 	//
-	// - BOOTSTRAPPING: The cluster is performing bootstrap actions.
+	// - BOOTSTRAPPING: Bootstrap actions are being initialized.
 	//
 	// - RUNNING: The cluster is running.
 	//
-	// - TERMINATING: The cluster is being terminated.
+	// - TERMINATING: The cluster is terminating.
 	//
 	// - TERMINATED: The cluster is terminated.
 	//
 	// - TERMINATED_WITH_ERRORS: The cluster is terminated due to an exception.
 	//
-	// - TERMINATE_FAILED: The cluster failed to be terminated.
+	// - TERMINATE_FAILED: The cluster failed to terminate.
 	//
 	// example:
 	//
@@ -104,24 +104,25 @@ type GetClusterCloneMetaResponseBodyClusterCloneMeta struct {
 	ClusterState *string `json:"ClusterState,omitempty" xml:"ClusterState,omitempty"`
 	// The type of the cluster. Valid values:
 	//
-	// - DATALAKE: data lake.
+	// - DATALAKE: new data lake
 	//
-	// - OLAP: data analytics.
+	// - OLAP: data analytics
 	//
-	// - DATAFLOW: real-time data stream.
+	// - DATAFLOW: real-time data stream
 	//
-	// - DATASERVING: data service.
+	// - DATASERVING: data service
 	//
-	// - CUSTOM: custom cluster.
+	// - CUSTOM: custom mixed-deployment cluster
 	//
-	// - HADOOP: Hadoop.
+	// - HADOOP: legacy data lake
 	//
 	// example:
 	//
 	// DATALAKE
-	ClusterType       *string            `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
+	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
+	// The time zone for elastic scaling.
 	CollationTimeZone *CollationTimeZone `json:"CollationTimeZone,omitempty" xml:"CollationTimeZone,omitempty"`
-	// Indicates whether deletion protection is enabled for the cluster. Valid values:
+	// Specifies whether deletion protection is enabled for the cluster. Valid values:
 	//
 	// - true: Deletion protection is enabled.
 	//
@@ -135,25 +136,25 @@ type GetClusterCloneMetaResponseBodyClusterCloneMeta struct {
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
 	// The deployment mode of applications in the cluster. Valid values:
 	//
-	// - NORMAL: standard deployment.
+	// - NORMAL: non-high-availability deployment
 	//
-	// - HA: high-availability deployment.
+	// - HA: high-availability deployment
 	//
 	// example:
 	//
 	// HA
 	DeployMode *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
-	// The EMR server role.
+	// The EMR service role.
 	//
 	// example:
 	//
 	// AliyunEMRDefaultRole
 	EmrDefaultRole *string `json:"EmrDefaultRole,omitempty" xml:"EmrDefaultRole,omitempty"`
-	// Indicates whether the application configurations can be passed in when you clone a HADOOP cluster. Valid values:
+	// Specifies whether a HADOOP cluster supports passing application configurations when creating a cluster by cloning. Valid values:
 	//
-	// - False: Not supported.
+	// - False: not supported
 	//
-	// - True: Supported.
+	// - True: supported
 	//
 	// example:
 	//
@@ -161,13 +162,13 @@ type GetClusterCloneMetaResponseBodyClusterCloneMeta struct {
 	ExistCloneConfig *bool `json:"ExistCloneConfig,omitempty" xml:"ExistCloneConfig,omitempty"`
 	// The node attributes.
 	NodeAttributes *NodeAttributes `json:"NodeAttributes,omitempty" xml:"NodeAttributes,omitempty"`
-	// An array of node group configurations. The number of array elements N can be from 1 to 100.
+	// The array of node group configurations. The number of array elements N ranges from 1 to 100.
 	NodeGroups []*NodeGroup `json:"NodeGroups,omitempty" xml:"NodeGroups,omitempty" type:"Repeated"`
 	// The billing method. Valid values:
 	//
-	// - PayAsYouGo: pay-as-you-go.
+	// - PayAsYouGo: pay-as-you-go
 	//
-	// - Subscription: subscription.
+	// - Subscription: subscription
 	//
 	// example:
 	//
@@ -179,25 +180,25 @@ type GetClusterCloneMetaResponseBodyClusterCloneMeta struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The EMR release.
+	// The EMR release version.
 	//
 	// example:
 	//
 	// EMR-5.6.0
 	ReleaseVersion *string `json:"ReleaseVersion,omitempty" xml:"ReleaseVersion,omitempty"`
-	// The resource group ID.
+	// The ID of the resource group.
 	//
 	// example:
 	//
 	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The Auto Scaling policies for each node group in the cluster.
+	// The elastic scaling policies for each node group in the cluster.
 	ScalingPolicies []*GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies `json:"ScalingPolicies,omitempty" xml:"ScalingPolicies,omitempty" type:"Repeated"`
-	// The Kerberos security mode of the cluster. Valid values:
+	// The Kerberos safe mode of the cluster. Valid values:
 	//
-	// - NORMAL: The Kerberos mode is disabled.
+	// - NORMAL: normal pattern, Kerberos is not enabled.
 	//
-	// - KERBEROS: The Kerberos mode is enabled.
+	// - KERBEROS: Kerberos pattern is enabled.
 	//
 	// example:
 	//
@@ -495,29 +496,33 @@ type GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPolicies struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The constraints on the maximum and minimum number of nodes in the node group.
+	// The maximum and minimum constraints on the number of nodes in the node group.
 	Constraints *GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty" type:"Struct"`
-	// The node group ID.
+	// The ID of the node group.
 	//
 	// example:
 	//
 	// ng-869471354ecd****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The node group name.
+	// The name of the node group.
 	//
 	// example:
 	//
 	// emr-etltask
 	NodeGroupName *string `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
-	// The scaling policy ID.
+	// The ID of the scaling policy.
 	//
 	// example:
 	//
 	// asp-asduwe23znl***
 	ScalingPolicyId *string `json:"ScalingPolicyId,omitempty" xml:"ScalingPolicyId,omitempty"`
 	// The type of the elastic policy.
+	//
+	// example:
+	//
+	// AUTO
 	ScalingPolicyType *string `json:"ScalingPolicyType,omitempty" xml:"ScalingPolicyType,omitempty"`
-	// The list of scaling rules.
+	// The list of elastic scaling rules.
 	ScalingRules []*GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScalingRules `json:"ScalingRules,omitempty" xml:"ScalingRules,omitempty" type:"Repeated"`
 }
 
@@ -617,7 +622,7 @@ type GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesConstraints s
 	//
 	// 200
 	MaxCapacity *int32 `json:"MaxCapacity,omitempty" xml:"MaxCapacity,omitempty"`
-	// The maximum number of pay-as-you-go instances.
+	// The maximum on-demand capacity.
 	//
 	// example:
 	//
@@ -673,35 +678,35 @@ func (s *GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesConstrain
 type GetClusterCloneMetaResponseBodyClusterCloneMetaScalingPoliciesScalingRules struct {
 	// The type of the scaling activity. This parameter is required. Valid values:
 	//
-	// - SCALE_OUT: scale-out.
+	// - SCALE_OUT: scale-out
 	//
-	// - SCALE_IN: scale-in.
+	// - SCALE_IN: scale-in
 	//
 	// example:
 	//
 	// SCALE_OUT
 	ActivityType *string `json:"ActivityType,omitempty" xml:"ActivityType,omitempty"`
-	// The adjustment value. This parameter is required. It must be a positive integer. It specifies the number of instances to add or remove.
+	// The adjustment value. This parameter is required and must be a positive integer that represents the number of instances to be added or removed.
 	//
 	// example:
 	//
 	// 100
 	AdjustmentValue *int32 `json:"AdjustmentValue,omitempty" xml:"AdjustmentValue,omitempty"`
-	// The description of the metric-based scaling rule.
+	// The description of metric-based scaling.
 	MetricsTrigger *MetricsTrigger `json:"MetricsTrigger,omitempty" xml:"MetricsTrigger,omitempty"`
-	// The name of the scaling rule.
+	// The name of the elastic scaling rule.
 	//
 	// example:
 	//
 	// scaling-out-memory
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The description of the time-based scaling rule.
+	// The description of time-based scaling.
 	TimeTrigger *TimeTrigger `json:"TimeTrigger,omitempty" xml:"TimeTrigger,omitempty"`
 	// The type of the scaling rule. This parameter is required. Valid values:
 	//
-	// - TIME_TRIGGER: time-based scaling.
+	// - TIME_TRIGGER: time-based scaling
 	//
-	// - METRICS_TRIGGER: metric-based scaling.
+	// - METRICS_TRIGGER: metric-based scaling
 	//
 	// example:
 	//

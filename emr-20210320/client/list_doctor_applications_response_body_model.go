@@ -22,15 +22,15 @@ type iListDoctorApplicationsResponseBody interface {
 }
 
 type ListDoctorApplicationsResponseBody struct {
-	// The details of jobs.
+	// The details of the task list.
 	Data []*ListDoctorApplicationsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of entries returned.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token.
+	// The token that indicates the position up to which data has been read.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListDoctorApplicationsResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records that meet the conditions of the current request.
 	//
 	// example:
 	//
@@ -117,59 +117,59 @@ func (s *ListDoctorApplicationsResponseBody) Validate() error {
 }
 
 type ListDoctorApplicationsResponseBodyData struct {
-	// The analysis results of the jobs.
+	// The task analysis.
 	Analysis *ListDoctorApplicationsResponseBodyDataAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
-	// The job ID in YARN. The value of QueryID or SessionID is returned for a Hive job.
+	// The YARN task ID. For Hive tasks, this is the query ID or session ID.
 	//
 	// example:
 	//
 	// application_1665056147236_*****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The name of the job.
+	// The task name.
 	//
 	// example:
 	//
 	// data-upload
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The time when the job ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The task end time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1682049088086
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The job IDs. Multiple job IDs are separated with commas (,).
+	// The task IDs. Multiple IDs are separated by commas (,).
 	//
 	// example:
 	//
-	// null
+	// ["application_1665056147236_*****"]
 	Ids []*string `json:"Ids,omitempty" xml:"Ids,omitempty" type:"Repeated"`
-	// The data about metrics.
+	// The metric data.
 	Metrics *ListDoctorApplicationsResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
-	// The query statement. This parameter is left empty for non-SQL jobs.
+	// The query statement. This field is empty for non-SQL tasks.
 	//
 	// example:
 	//
 	// SELECT id, count(1) FROM test group by id;
 	QuerySql *string `json:"QuerySql,omitempty" xml:"QuerySql,omitempty"`
-	// The YARN queue to which the job was submitted.
+	// The YARN queue to which the task was submitted.
 	//
 	// example:
 	//
 	// DW
 	Queue *string `json:"Queue,omitempty" xml:"Queue,omitempty"`
-	// The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The task submission time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1677465658275
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The type of the compute engine.
+	// The compute engine type.
 	//
 	// example:
 	//
 	// TEZ
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The username that was used to submit the job.
+	// The username of the user who submitted the task.
 	//
 	// example:
 	//
@@ -299,24 +299,24 @@ func (s *ListDoctorApplicationsResponseBodyData) Validate() error {
 }
 
 type ListDoctorApplicationsResponseBodyDataAnalysis struct {
-	// The score of the job.
+	// The task score.
 	//
 	// example:
 	//
 	// 23
 	Score *int32 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The suggestion on executing the job.
+	// The task execution suggestions.
 	//
 	// example:
 	//
-	// ##### 当前节点：container
+	// ##### Current node: container
 	//
-	// ##### 存在问题：
+	// ##### Issue:
 	//
-	// 最大内存利用率为7.75%，利用率较低
+	// The maximum memory utilization is 7.75%, which is low.
 	//
 	//
-	// 尝试减小Tez Container内存，可通过hive.tez.container.size进行设置
+	// Try reducing the Tez container memory. You can configure this by setting hive.tez.container.size
 	Suggestion *string `json:"Suggestion,omitempty" xml:"Suggestion,omitempty"`
 }
 
@@ -351,13 +351,13 @@ func (s *ListDoctorApplicationsResponseBodyDataAnalysis) Validate() error {
 }
 
 type ListDoctorApplicationsResponseBodyDataMetrics struct {
-	// The amount of memory consumed.
+	// The memory usage.
 	MemSeconds *ListDoctorApplicationsResponseBodyDataMetricsMemSeconds `json:"MemSeconds,omitempty" xml:"MemSeconds,omitempty" type:"Struct"`
-	// The memory usage
+	// The memory utilization.
 	MemUtilization *ListDoctorApplicationsResponseBodyDataMetricsMemUtilization `json:"MemUtilization,omitempty" xml:"MemUtilization,omitempty" type:"Struct"`
 	// The CPU usage.
 	VcoreSeconds *ListDoctorApplicationsResponseBodyDataMetricsVcoreSeconds `json:"VcoreSeconds,omitempty" xml:"VcoreSeconds,omitempty" type:"Struct"`
-	// The CPU utilization. This parameter has the same meaning as %CPU in the Linux top command.
+	// The CPU utilization. This metric has the same meaning as %CPU in the Linux top command.
 	VcoreUtilization *ListDoctorApplicationsResponseBodyDataMetricsVcoreUtilization `json:"VcoreUtilization,omitempty" xml:"VcoreUtilization,omitempty" type:"Struct"`
 }
 
@@ -430,25 +430,25 @@ func (s *ListDoctorApplicationsResponseBodyDataMetrics) Validate() error {
 }
 
 type ListDoctorApplicationsResponseBodyDataMetricsMemSeconds struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total memory usage over time in seconds
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// memSeconds
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB 	- Sec
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -505,25 +505,25 @@ func (s *ListDoctorApplicationsResponseBodyDataMetricsMemSeconds) Validate() err
 }
 
 type ListDoctorApplicationsResponseBodyDataMetricsMemUtilization struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of used memory to total available memory
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// memUtilization
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -580,25 +580,25 @@ func (s *ListDoctorApplicationsResponseBodyDataMetricsMemUtilization) Validate()
 }
 
 type ListDoctorApplicationsResponseBodyDataMetricsVcoreSeconds struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total vcore usage over time in seconds
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// vcoreSeconds
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// VCores 	- Sec
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -655,25 +655,25 @@ func (s *ListDoctorApplicationsResponseBodyDataMetricsVcoreSeconds) Validate() e
 }
 
 type ListDoctorApplicationsResponseBodyDataMetricsVcoreUtilization struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of used vcore to total available cores
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// vcoreUtilization
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//

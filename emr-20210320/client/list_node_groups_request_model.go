@@ -44,35 +44,35 @@ type ListNodeGroupsRequest struct {
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that marks the start of the query. Leave this parameter empty to start from the beginning.
+	// The token that specifies the starting position for the query. If this parameter is left empty, the query starts from the beginning.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// A list of node group IDs. The number of array elements N can range from 1 to 100.
+	// The IDs of the node groups. The number of array elements N ranges from 1 to 100.
 	//
 	// example:
 	//
-	// c-b933c5aac8fe****
+	// ["ng-869471354ecd****"]
 	NodeGroupIds []*string `json:"NodeGroupIds,omitempty" xml:"NodeGroupIds,omitempty" type:"Repeated"`
-	// A list of node group names. The number of array elements N can range from 1 to 100.
+	// The names of the node groups. The number of array elements N ranges from 1 to 100.
 	//
 	// example:
 	//
-	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
+	// ["core-1"]
 	NodeGroupNames []*string `json:"NodeGroupNames,omitempty" xml:"NodeGroupNames,omitempty" type:"Repeated"`
-	// The state of the node group. The number of array elements N can range from 1 to 100.
+	// The states of the node groups. The number of array elements N ranges from 1 to 100.
 	//
 	// example:
 	//
 	// ["CORE"]
 	NodeGroupStates []*string `json:"NodeGroupStates,omitempty" xml:"NodeGroupStates,omitempty" type:"Repeated"`
-	// A list of node group types. The number of array elements N can range from 1 to 100.
+	// The types of the node groups. The number of array elements N ranges from 1 to 100.
 	//
 	// example:
 	//
-	// 20
+	// ["CORE"]
 	NodeGroupTypes []*string `json:"NodeGroupTypes,omitempty" xml:"NodeGroupTypes,omitempty" type:"Repeated"`
 	// The region ID.
 	//
@@ -82,7 +82,12 @@ type ListNodeGroupsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	ZoneId   *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
+	// The zone ID used to filter node groups.
+	//
+	// example:
+	//
+	// cn-beijing-h
+	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
 }
 
 func (s ListNodeGroupsRequest) String() string {

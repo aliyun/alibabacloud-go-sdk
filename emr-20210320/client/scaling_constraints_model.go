@@ -22,7 +22,9 @@ type ScalingConstraints struct {
 	//
 	// 2000
 	MaxCapacity *int32 `json:"MaxCapacity,omitempty" xml:"MaxCapacity,omitempty"`
-	// The minimum number of nodes in the node group. Default value: 0
+	// The minimum number of nodes in the node group.
+	//
+	// Default value: 0.
 	//
 	// example:
 	//

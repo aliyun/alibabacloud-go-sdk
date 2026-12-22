@@ -56,23 +56,23 @@ type ClusterSummary struct {
 	//
 	// emrtest
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
-	// The state of the cluster. Valid values:
+	// The cluster state. Valid values:
 	//
-	// - `STARTING`: The cluster is starting.
+	// - STARTING: Starting.
 	//
-	// - `START_FAILED`: The cluster fails to be started.
+	// - START_FAILED: Start failed.
 	//
-	// - `BOOTSTRAPPING`: The cluster is being initialized.
+	// - BOOTSTRAPPING: Initializing bootstrap actions.
 	//
-	// - `RUNNING`: The cluster is running.
+	// - RUNNING: Running.
 	//
-	// - `TERMINATING`: The cluster is being terminated.
+	// - TERMINATING: Terminating.
 	//
-	// - `TERMINATED`: The cluster is terminated.
+	// - TERMINATED: Terminated.
 	//
-	// - `TERMINATED_WITH_ERRORS`: The cluster is terminated with errors.
+	// - TERMINATED_WITH_ERRORS: Terminated due to an exception.
 	//
-	// - `TERMINATE_FAILED`: The cluster fails to be terminated.
+	// - TERMINATE_FAILED: Termination failed.
 	//
 	// example:
 	//
@@ -80,31 +80,31 @@ type ClusterSummary struct {
 	ClusterState *string `json:"ClusterState,omitempty" xml:"ClusterState,omitempty"`
 	// The cluster type. Valid values:
 	//
-	// - `DATALAKE`: data lake.
+	// - DATALAKE: New data lake.
 	//
-	// - `OLAP`: data analytics.
+	// - OLAP: Data analytics.
 	//
-	// - `DATAFLOW`: real-time dataflow.
+	// - DATAFLOW: Real-time data streaming.
 	//
-	// - `DATASERVING`: data serving.
+	// - DATASERVING: Data serving.
 	//
 	// example:
 	//
 	// DATALAKE
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	// The time when the cluster was created.
+	// The creation time.
 	//
 	// example:
 	//
 	// 1592837465788
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The release protection feature.
+	// The deletion protection.
 	//
 	// example:
 	//
 	// false
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The description of the cluster.
+	// The cluster description.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type ClusterSummary struct {
 	//
 	// AliyunEMRDefaultRole
 	EmrDefaultRole *string `json:"EmrDefaultRole,omitempty" xml:"EmrDefaultRole,omitempty"`
-	// The time when the cluster was deleted.
+	// The deletion time.
 	//
 	// example:
 	//
@@ -130,21 +130,21 @@ type ClusterSummary struct {
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - `PayAsYouGo`: pay-as-you-go.
+	// - PayAsYouGo: Pay-as-you-go.
 	//
-	// - `Subscription`: subscription.
+	// - Subscription: Subscription.
 	//
 	// example:
 	//
 	// PayAsYouGo
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	// The time when the cluster is available.
+	// The active time.
 	//
 	// example:
 	//
 	// 1592837465788
 	ReadyTime *int64 `json:"ReadyTime,omitempty" xml:"ReadyTime,omitempty"`
-	// The E-MapReduce (EMR) release version.
+	// The EMR release.
 	//
 	// example:
 	//
@@ -156,7 +156,7 @@ type ClusterSummary struct {
 	//
 	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The reason for the failure.
+	// The failure cause.
 	StateChangeReason *ClusterStateChangeReason `json:"StateChangeReason,omitempty" xml:"StateChangeReason,omitempty"`
 	// The list of tags.
 	Tags []*Tag `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`

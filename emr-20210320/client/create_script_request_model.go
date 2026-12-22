@@ -40,9 +40,9 @@ type CreateScriptRequest struct {
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
 	// The script type. Valid values:
 	//
-	// - BOOTSTRAP: an ECS instance bootstrap script.
+	// - BOOTSTRAP: bootstrap script for ECS instances
 	//
-	// - NORMAL: a normal script.
+	// - NORMAL: normal script
 	//
 	// This parameter is required.
 	//
@@ -54,7 +54,11 @@ type CreateScriptRequest struct {
 	//
 	// This parameter is required.
 	Scripts []*Script `json:"Scripts,omitempty" xml:"Scripts,omitempty" type:"Repeated"`
-	// The timeout period for manually executing the script. This parameter is not supported for bootstrap scripts.
+	// The timeout period for manually executing a script, in seconds. Valid values: 1 to 300. Default value: 180. This parameter is not supported for bootstrap scripts.
+	//
+	// example:
+	//
+	// 180
 	TimeoutSecs *string `json:"TimeoutSecs,omitempty" xml:"TimeoutSecs,omitempty"`
 }
 

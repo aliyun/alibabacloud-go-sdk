@@ -36,19 +36,19 @@ type Operation struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The time when the operation was created. This value is a UNIX timestamp, measured in milliseconds.
+	// The creation time.
 	//
 	// example:
 	//
 	// 1628589439114
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The description of the operation.
+	// The description.
 	//
 	// example:
 	//
 	// start
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The time when the operation ended. This value is a UNIX timestamp, measured in milliseconds.
+	// The end time.
 	//
 	// example:
 	//
@@ -62,13 +62,13 @@ type Operation struct {
 	OperationId *string `json:"OperationId,omitempty" xml:"OperationId,omitempty"`
 	// The operation state. Valid values:
 	//
-	// - `IN_PROGRESS`: The operation is in progress.
+	// - IN_PROGRESS: in progress
 	//
-	// - `COMPLETED`: The operation completed.
+	// - COMPLETED: completed
 	//
-	// - `HUMAN_PROCESSING`: The operation requires manual intervention.
+	// - HUMAN_PROCESSING: manual intervention
 	//
-	// - `FAILED`: The operation failed.
+	// - FAILED: failed
 	//
 	// example:
 	//
@@ -80,13 +80,13 @@ type Operation struct {
 	//
 	// CREATE_CLUSTER
 	OperationType *string `json:"OperationType,omitempty" xml:"OperationType,omitempty"`
-	// The time when the operation started. This value is a UNIX timestamp, measured in milliseconds.
+	// The start time.
 	//
 	// example:
 	//
 	// 1628589439114
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The reason for the state change.
+	// The reason for the operation state change.
 	StateChangeReason *OperationStateChangeReason `json:"StateChangeReason,omitempty" xml:"StateChangeReason,omitempty"`
 }
 

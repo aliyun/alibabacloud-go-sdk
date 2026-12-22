@@ -16,35 +16,35 @@ type iNodeGroupStateChangeReason interface {
 }
 
 type NodeGroupStateChangeReason struct {
-	// The status code for the state change. Valid values include:
+	// The status code. Valid values:
 	//
-	// - `UserRequest`: A user request triggered the change.
+	// - UserRequest: The change is triggered by a user request.
 	//
-	// - `OutOfStock`: The requested ECS instance type is out of stock.
+	// - OutOfStock: The requested ECS instance type is out of stock.
 	//
-	// - `NotAuthorized`: The request lacks the required permissions.
+	// - NotAuthorized: You are not authorized.
 	//
-	// - `QuotaExceeded`: The request exceeds the resource quota.
+	// - QuotaExceeded: The quota is exceeded.
 	//
-	// - `OperationDenied`: The system denied the operation.
+	// - OperationDenied: The operation is denied.
 	//
-	// - `AccountException`: An account exception occurred.
+	// - AccountException: An account exception occurred.
 	//
-	// - `NodeFailure`: An ECS node failed.
+	// - NodeFailure: An ECS node failure occurred.
 	//
-	// - `BootstrapFailure`: The bootstrap process failed.
+	// - BootstrapFailure: The bootstrap failed.
 	//
-	// - `ValidationFail`: The request parameters failed validation.
+	// - ValidationFail: Business logic validation failed.
 	//
-	// - `ServiceFailure`: A dependent service failed.
+	// - ServiceFailure: A dependent service failed.
 	//
-	// - `InternalError`: An unexpected internal error occurred.
+	// - InternalError: An internal error occurred.
 	//
 	// example:
 	//
 	// UserRequest
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// A human-readable message that provides details about the state change.
+	// The detailed description of the status change.
 	//
 	// example:
 	//

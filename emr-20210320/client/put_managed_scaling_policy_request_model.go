@@ -26,7 +26,7 @@ type PutManagedScalingPolicyRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The maximum and minimum value constraints for the cluster.
+	// The maximum and minimum value constraints of the cluster.
 	Constraints *ManagedScalingConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty"`
 	// The region ID.
 	//

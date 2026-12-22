@@ -72,7 +72,7 @@ type RunApplicationActionRequest struct {
 	//
 	// example:
 	//
-	// Running description
+	// 运行描述
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The execution policy. Valid values:
 	//

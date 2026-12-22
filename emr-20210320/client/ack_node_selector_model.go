@@ -16,9 +16,9 @@ type iAckNodeSelector interface {
 }
 
 type AckNodeSelector struct {
-	// 污点列表。
+	// The list of node labels.
 	Labels []*AckNodeSelectorLabels `json:"Labels,omitempty" xml:"Labels,omitempty" type:"Repeated"`
-	// 污点列表。
+	// The list of node taints.
 	Taints []*AckNodeSelectorTaints `json:"Taints,omitempty" xml:"Taints,omitempty" type:"Repeated"`
 }
 
@@ -71,13 +71,13 @@ func (s *AckNodeSelector) Validate() error {
 }
 
 type AckNodeSelectorLabels struct {
-	// 标签键。
+	// The label key.
 	//
 	// example:
 	//
 	// emr
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// 标签值。
+	// The label value.
 	//
 	// example:
 	//
@@ -116,15 +116,19 @@ func (s *AckNodeSelectorLabels) Validate() error {
 }
 
 type AckNodeSelectorTaints struct {
-	// 污点效果。
+	// The taint effect.
+	//
+	// example:
+	//
+	// NoSchedule
 	Effect *string `json:"Effect,omitempty" xml:"Effect,omitempty"`
-	// 污点键。
+	// The taint key.
 	//
 	// example:
 	//
 	// emr
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// 污点值。
+	// The taint value.
 	//
 	// example:
 	//

@@ -16,13 +16,13 @@ type iAckNodePool interface {
 }
 
 type AckNodePool struct {
-	// 节点池ID。
+	// The node pool ID.
 	//
 	// example:
 	//
 	// npe76629caa1b14a73bf3e47c6d481****
 	NodePoolId *string `json:"NodePoolId,omitempty" xml:"NodePoolId,omitempty"`
-	// ACK节点选择器。
+	// The ACK node selector.
 	NodeSelector *AckNodeSelector `json:"NodeSelector,omitempty" xml:"NodeSelector,omitempty"`
 }
 

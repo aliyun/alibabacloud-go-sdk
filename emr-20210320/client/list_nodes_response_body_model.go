@@ -22,27 +22,27 @@ type iListNodesResponseBody interface {
 }
 
 type ListNodesResponseBody struct {
-	// The maximum number of entries returned.
+	// The maximum number of entries returned per request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The position at which the next read starts. If null is returned, the data has been read.
+	// The position from which to start the next query. An empty value indicates that all data has been returned.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The node list.
+	// The list of nodes.
 	Nodes []*Node `json:"Nodes,omitempty" xml:"Nodes,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records in this request.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//

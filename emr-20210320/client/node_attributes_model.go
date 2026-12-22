@@ -32,43 +32,41 @@ type iNodeAttributes interface {
 }
 
 type NodeAttributes struct {
-	// Specifies whether to enable encryption for the data disk. For more information, see <props="china">[Encrypt a data disk](https://help.aliyun.com/zh/ecs/user-guide/encrypt-a-data-disk)<props="intl">[Encrypt a data disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview). Valid values:
+	// Specifies whether to enable encryption for the data cloud disk. For more information, see <props="china">[Encrypt encrypted data cloud disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encrypt-a-data-disk)<props="intl">[Encrypt encrypted data cloud disk](https://www.alibabacloud.com/help/en/ecs/user-guide/encryption-overview). Valid values:
 	//
 	// - true: Enables encryption.
 	//
-	// - false (default): Disables encryption.
+	// - false: Disables encryption. This is the default value.
 	//
 	// example:
 	//
 	// false
 	DataDiskEncrypted *bool `json:"DataDiskEncrypted,omitempty" xml:"DataDiskEncrypted,omitempty"`
-	// The ID of the KMS key for the data disk.
+	// The KMS key ID for the data cloud disk.
 	//
 	// example:
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	DataDiskKMSKeyId *string `json:"DataDiskKMSKeyId,omitempty" xml:"DataDiskKMSKeyId,omitempty"`
-	// The SSH key pair for logging on to the ECS instances.
+	// The ECS SSH logon key.
 	//
 	// example:
 	//
 	// emr_login
 	KeyPairName *string `json:"KeyPairName,omitempty" xml:"KeyPairName,omitempty"`
-	// The password of the root user for the master node. This parameter is left empty in the response of an API call.
+	// The root password of the master node. This parameter is returned as empty in API responses.
 	//
 	// example:
 	//
 	// EAQ#86****
 	MasterRootPassword *string `json:"MasterRootPassword,omitempty" xml:"MasterRootPassword,omitempty"`
-	// The RAM role that is attached to the ECS instances to access other cloud resources.
-	//
-	// Default value: AliyunECSInstanceForEMRRole.
+	// The RAM role bound for ECS resource access. Default value: AliyunECSInstanceForEMRRole.
 	//
 	// example:
 	//
 	// AliyunECSInstanceForEMRRole
 	RamRole *string `json:"RamRole,omitempty" xml:"RamRole,omitempty"`
-	// The ID of the security group. EMR supports only basic security groups and does not support enterprise security groups.
+	// The security group ID. EMR supports only common security groups and does not support advanced security groups.
 	//
 	// This parameter is required.
 	//
@@ -76,23 +74,23 @@ type NodeAttributes struct {
 	//
 	// sg-hp3abbae8lb6lmb1****
 	SecurityGroupId *string `json:"SecurityGroupId,omitempty" xml:"SecurityGroupId,omitempty"`
-	// Specifies whether to enable disk encryption for the system disk. Valid values:
+	// Specifies whether to enable encryption for the system cloud disk. Valid values:
 	//
 	// - true: Enables encryption.
 	//
-	// - false (default): Disables encryption.
+	// - false: Disables encryption. This is the default value.
 	//
 	// example:
 	//
 	// false
 	SystemDiskEncrypted *bool `json:"SystemDiskEncrypted,omitempty" xml:"SystemDiskEncrypted,omitempty"`
-	// The ID of the KMS key.
+	// The KMS key ID.
 	//
 	// example:
 	//
 	// 0e478b7a-4262-4802-b8cb-00d3fb40****
 	SystemDiskKMSKeyId *string `json:"SystemDiskKMSKeyId,omitempty" xml:"SystemDiskKMSKeyId,omitempty"`
-	// The ID of the VPC.
+	// The VPC ID.
 	//
 	// This parameter is required.
 	//
@@ -100,7 +98,7 @@ type NodeAttributes struct {
 	//
 	// vpc-bp1tgey2p0ytxmdo5****
 	VpcId *string `json:"VpcId,omitempty" xml:"VpcId,omitempty"`
-	// The ID of the zone.
+	// The zone ID.
 	//
 	// This parameter is required.
 	//

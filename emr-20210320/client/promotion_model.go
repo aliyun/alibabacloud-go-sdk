@@ -22,31 +22,31 @@ type iPromotion interface {
 }
 
 type Promotion struct {
-	// 产品码。
+	// The product code.
 	//
 	// example:
 	//
 	// ecs
 	ProductCode *string `json:"ProductCode,omitempty" xml:"ProductCode,omitempty"`
-	// 优惠券描述。
+	// The coupon description.
 	//
 	// example:
 	//
-	// 5元优惠券（有效期至23年8月11日）
+	// 5 CNY coupon (valid until August 11, 2023)
 	PromotionDesc *string `json:"PromotionDesc,omitempty" xml:"PromotionDesc,omitempty"`
-	// 优惠券名称。
+	// The coupon name.
 	//
 	// example:
 	//
-	// 5元优惠券
+	// 5 CNY coupon
 	PromotionName *string `json:"PromotionName,omitempty" xml:"PromotionName,omitempty"`
-	// 优惠券码。
+	// The coupon code.
 	//
 	// example:
 	//
 	// youhui_quan
 	PromotionOptionCode *string `json:"PromotionOptionCode,omitempty" xml:"PromotionOptionCode,omitempty"`
-	// 优惠券号。
+	// The coupon number.
 	//
 	// This parameter is required.
 	//

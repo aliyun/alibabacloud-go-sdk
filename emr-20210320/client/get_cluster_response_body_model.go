@@ -16,9 +16,9 @@ type iGetClusterResponseBody interface {
 }
 
 type GetClusterResponseBody struct {
-	// The details of the cluster.
+	// The cluster details.
 	Cluster *Cluster `json:"Cluster,omitempty" xml:"Cluster,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

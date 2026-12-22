@@ -36,13 +36,13 @@ type ListDoctorHiveDatabasesRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The database names.
+	// The list of database names.
 	//
 	// example:
 	//
-	// null
+	// ["db1"]
 	DatabaseNames []*string `json:"DatabaseNames,omitempty" xml:"DatabaseNames,omitempty" type:"Repeated"`
-	// The query date.
+	// The date. Format: YYYY-MM-DD.
 	//
 	// This parameter is required.
 	//
@@ -50,31 +50,31 @@ type ListDoctorHiveDatabasesRequest struct {
 	//
 	// 2023-01-01
 	DateTime *string `json:"DateTime,omitempty" xml:"DateTime,omitempty"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of records to retrieve at a time.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the request to retrieve a new page of results.
+	// The token that indicates the starting position for reading.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The basis on which you want to sort the query results. Valid values:
+	// The sort criterion. Valid values:
 	//
-	// 	- tableCount: the number of tables
+	// - tableCount: The number of tables.
 	//
 	// example:
 	//
 	// tableCount
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The order in which you want to sort the query results. Valid values:
+	// The sort order. Valid values:
 	//
-	// 	- ASC: in ascending order
+	// - ASC: Ascending order.
 	//
-	// 	- DESC: in descending order
+	// - DESC: Descending order.
 	//
 	// example:
 	//

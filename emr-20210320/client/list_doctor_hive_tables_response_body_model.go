@@ -22,15 +22,15 @@ type iListDoctorHiveTablesResponseBody interface {
 }
 
 type ListDoctorHiveTablesResponseBody struct {
-	// The analysis results of Hive tables.
+	// The Hive batch table analysis data.
 	Data []*ListDoctorHiveTablesResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of entries that are returned.
+	// The maximum number of records returned for this request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token.
+	// The position of the data read.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListDoctorHiveTablesResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records that meet the request conditions.
 	//
 	// example:
 	//
@@ -119,7 +119,7 @@ func (s *ListDoctorHiveTablesResponseBody) Validate() error {
 type ListDoctorHiveTablesResponseBodyData struct {
 	// The analysis results.
 	Analysis *ListDoctorHiveTablesResponseBodyDataAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
-	// The table format information.
+	// The table format data.
 	Formats []*ListDoctorHiveTablesResponseBodyDataFormats `json:"Formats,omitempty" xml:"Formats,omitempty" type:"Repeated"`
 	// The metric information.
 	Metrics *ListDoctorHiveTablesResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
@@ -129,7 +129,7 @@ type ListDoctorHiveTablesResponseBodyData struct {
 	//
 	// DW
 	Owner *string `json:"Owner,omitempty" xml:"Owner,omitempty"`
-	// The table name. The table name must follow the naming rule in Hive. A name in the {Database name.Table name} format uniquely identifies a table.
+	// The table name. The table name follows the standard Hive syntax and is uniquely identified in the {database_name.table_name} format.
 	//
 	// example:
 	//
@@ -214,25 +214,25 @@ func (s *ListDoctorHiveTablesResponseBodyData) Validate() error {
 }
 
 type ListDoctorHiveTablesResponseBodyDataAnalysis struct {
-	// The score for the file sizes of the Hive table.
+	// The score for the file size distribution of Hive tables.
 	//
 	// example:
 	//
 	// 80
 	HiveDistributionScore *int32 `json:"HiveDistributionScore,omitempty" xml:"HiveDistributionScore,omitempty"`
-	// The score for the data formats of the Hive table.
+	// The score for the format of Hive tables.
 	//
 	// example:
 	//
 	// 60
 	HiveFormatScore *int32 `json:"HiveFormatScore,omitempty" xml:"HiveFormatScore,omitempty"`
-	// The score for the access frequency of the Hive table.
+	// The score for the access frequency of Hive tables.
 	//
 	// example:
 	//
 	// 70
 	HiveFrequencyScore *int32 `json:"HiveFrequencyScore,omitempty" xml:"HiveFrequencyScore,omitempty"`
-	// The overall score of the Hive table.
+	// The overall score for Hive tables.
 	//
 	// example:
 	//
@@ -289,7 +289,7 @@ func (s *ListDoctorHiveTablesResponseBodyDataAnalysis) Validate() error {
 }
 
 type ListDoctorHiveTablesResponseBodyDataFormats struct {
-	// The daily increment of data in the format.
+	// The daily increase in the data volume of the format.
 	//
 	// example:
 	//
@@ -301,25 +301,25 @@ type ListDoctorHiveTablesResponseBodyDataFormats struct {
 	//
 	// TextInputFormat
 	FormatName *string `json:"FormatName,omitempty" xml:"FormatName,omitempty"`
-	// The proportion of the data in the format.
+	// The proportion of the format.
 	//
 	// example:
 	//
 	// 0.23
 	FormatRatio *float32 `json:"FormatRatio,omitempty" xml:"FormatRatio,omitempty"`
-	// The amount of data in the format.
+	// The data volume of the format.
 	//
 	// example:
 	//
 	// 506930200
 	FormatSize *int64 `json:"FormatSize,omitempty" xml:"FormatSize,omitempty"`
-	// The day-to-day growth rate of data in the format.
+	// The day-over-day growth rate of the data volume of the format.
 	//
 	// example:
 	//
 	// 0.04
 	FormatSizeDayGrowthRatio *float32 `json:"FormatSizeDayGrowthRatio,omitempty" xml:"FormatSizeDayGrowthRatio,omitempty"`
-	// The unit of the amount of data in the format.
+	// The unit of the data volume of the format.
 	//
 	// example:
 	//
@@ -394,91 +394,91 @@ func (s *ListDoctorHiveTablesResponseBodyDataFormats) Validate() error {
 }
 
 type ListDoctorHiveTablesResponseBodyDataMetrics struct {
-	// The daily increment of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+	// The daily increment in the size of cold data. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
 	ColdDataDayGrowthSize *ListDoctorHiveTablesResponseBodyDataMetricsColdDataDayGrowthSize `json:"ColdDataDayGrowthSize,omitempty" xml:"ColdDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+	// The size proportion of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.
 	ColdDataRatio *ListDoctorHiveTablesResponseBodyDataMetricsColdDataRatio `json:"ColdDataRatio,omitempty" xml:"ColdDataRatio,omitempty" type:"Struct"`
-	// The amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+	// The size of cold data. Cold data is data that has not been accessed in the past 30 days but was accessed within the past 90 days.
 	ColdDataSize *ListDoctorHiveTablesResponseBodyDataMetricsColdDataSize `json:"ColdDataSize,omitempty" xml:"ColdDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of cold data. Cold data refers to data that is not accessed for more than 30 days but is accessed in previous 90 days.
+	// The day-over-day growth ratio of the cold data size. Cold data refers to data that has not been accessed within the last 30 days but has been accessed within the last 90 days.
 	ColdDataSizeDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsColdDataSizeDayGrowthRatio `json:"ColdDataSizeDayGrowthRatio,omitempty" xml:"ColdDataSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// The number of empty files. Empty files are those with a size of 0 MB.
+	// The number of empty files. An empty file is 0 MB in size.
 	EmptyFileCount *ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileCount `json:"EmptyFileCount,omitempty" xml:"EmptyFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of empty files. Empty files are those with a size of 0 MB.
+	// The day-over-day growth ratio of the number of empty files. Empty files refer to files with a size of 0 MB.
 	EmptyFileCountDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileCountDayGrowthRatio `json:"EmptyFileCountDayGrowthRatio,omitempty" xml:"EmptyFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of empty files. Empty files are those with a size of 0 MB.
+	// The daily increase in the number of empty files. Empty files are files with a size of 0 MB.
 	EmptyFileDayGrowthCount *ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileDayGrowthCount `json:"EmptyFileDayGrowthCount,omitempty" xml:"EmptyFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of empty files. Empty files are those with a size of 0 MB.
+	// The proportion of empty files. An empty file is 0 MB in size.
 	EmptyFileRatio *ListDoctorHiveTablesResponseBodyDataMetricsEmptyFileRatio `json:"EmptyFileRatio,omitempty" xml:"EmptyFileRatio,omitempty" type:"Struct"`
-	// The daily increment of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The daily increment in the size of frozen data. Frozen data refers to data that has not been accessed within the last 90 days.
 	FreezeDataDayGrowthSize *ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataDayGrowthSize `json:"FreezeDataDayGrowthSize,omitempty" xml:"FreezeDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The size proportion of frozen data. Frozen data is data that has not been accessed in the past 90 days.
 	FreezeDataRatio *ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataRatio `json:"FreezeDataRatio,omitempty" xml:"FreezeDataRatio,omitempty" type:"Struct"`
-	// The amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The size of frozen data. Frozen data is data that has not been accessed in the past 90 days.
 	FreezeDataSize *ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataSize `json:"FreezeDataSize,omitempty" xml:"FreezeDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of very cold data. Very cold data refers to data that is not accessed for more than 90 days.
+	// The day-over-day growth ratio of the frozen data size. Frozen data refers to data that has not been accessed within the last 90 days.
 	FreezeDataSizeDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsFreezeDataSizeDayGrowthRatio `json:"FreezeDataSizeDayGrowthRatio,omitempty" xml:"FreezeDataSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+	// The daily increase in the size of hot data. Hot data is data that has been accessed within the past 7 days.
 	HotDataDayGrowthSize *ListDoctorHiveTablesResponseBodyDataMetricsHotDataDayGrowthSize `json:"HotDataDayGrowthSize,omitempty" xml:"HotDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of hot data. Hot data refers to data that is accessed in previous seven days.
+	// The size proportion of hot data. Hot data is data that has been accessed within the past 7 days.
 	HotDataRatio *ListDoctorHiveTablesResponseBodyDataMetricsHotDataRatio `json:"HotDataRatio,omitempty" xml:"HotDataRatio,omitempty" type:"Struct"`
-	// The amount of hot data. Hot data refers to data that is accessed in previous seven days.
+	// The volume of hot data. Hot data is data that has been accessed within the last 7 days.
 	HotDataSize *ListDoctorHiveTablesResponseBodyDataMetricsHotDataSize `json:"HotDataSize,omitempty" xml:"HotDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of hot data. Hot data refers to data that is accessed in previous seven days.
+	// The day-over-day growth ratio of the hot data size. Hot data refers to data that has been accessed within the last 7 days.
 	HotDataSizeDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsHotDataSizeDayGrowthRatio `json:"HotDataSizeDayGrowthRatio,omitempty" xml:"HotDataSizeDayGrowthRatio,omitempty" type:"Struct"`
-	// The number of large files. Large files are those with a size greater than 1 GB.
+	// The number of large files. A large file is larger than 1 GB in size.
 	LargeFileCount *ListDoctorHiveTablesResponseBodyDataMetricsLargeFileCount `json:"LargeFileCount,omitempty" xml:"LargeFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of large files. Large files are those with a size greater than 1 GB.
+	// The day-over-day growth ratio of the number of large files. Large files refer to files larger than 1 GB.
 	LargeFileCountDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsLargeFileCountDayGrowthRatio `json:"LargeFileCountDayGrowthRatio,omitempty" xml:"LargeFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of large files. Large files are those with a size greater than 1 GB.
+	// The daily increase in the number of large files. Large files are files larger than 1 GB.
 	LargeFileDayGrowthCount *ListDoctorHiveTablesResponseBodyDataMetricsLargeFileDayGrowthCount `json:"LargeFileDayGrowthCount,omitempty" xml:"LargeFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of large files. Large files are those with a size greater than 1 GB.
+	// The proportion of large files. A large file is larger than 1 GB in size.
 	LargeFileRatio *ListDoctorHiveTablesResponseBodyDataMetricsLargeFileRatio `json:"LargeFileRatio,omitempty" xml:"LargeFileRatio,omitempty" type:"Struct"`
-	// The number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The number of medium files. A medium file is between 128 MB and 1 GB in size.
 	MediumFileCount *ListDoctorHiveTablesResponseBodyDataMetricsMediumFileCount `json:"MediumFileCount,omitempty" xml:"MediumFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The day-over-day growth ratio of the number of medium files. Medium files refer to files larger than 128 MB but smaller than 1 GB.
 	MediumFileCountDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsMediumFileCountDayGrowthRatio `json:"MediumFileCountDayGrowthRatio,omitempty" xml:"MediumFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The daily increase in the number of medium files. Medium files are files larger than 128 MB and smaller than 1 GB.
 	MediumFileDayGrowthCount *ListDoctorHiveTablesResponseBodyDataMetricsMediumFileDayGrowthCount `json:"MediumFileDayGrowthCount,omitempty" xml:"MediumFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of medium files. Medium files are those with a size greater than or equal to 128 MB and less than or equal to 1 GB.
+	// The proportion of medium files. A medium file is between 128 MB and 1 GB in size.
 	MediumFileRatio *ListDoctorHiveTablesResponseBodyDataMetricsMediumFileRatio `json:"MediumFileRatio,omitempty" xml:"MediumFileRatio,omitempty" type:"Struct"`
 	// The number of partitions.
 	PartitionNum *ListDoctorHiveTablesResponseBodyDataMetricsPartitionNum `json:"PartitionNum,omitempty" xml:"PartitionNum,omitempty" type:"Struct"`
-	// The number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The number of small files. A small file is between 10 MB and 128 MB in size.
 	SmallFileCount *ListDoctorHiveTablesResponseBodyDataMetricsSmallFileCount `json:"SmallFileCount,omitempty" xml:"SmallFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The day-over-day growth ratio of the number of small files. Small files refer to files larger than 10 MB but smaller than 128 MB.
 	SmallFileCountDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsSmallFileCountDayGrowthRatio `json:"SmallFileCountDayGrowthRatio,omitempty" xml:"SmallFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The daily increase in the number of small files. Small files are files larger than 10 MB and smaller than 128 MB.
 	SmallFileDayGrowthCount *ListDoctorHiveTablesResponseBodyDataMetricsSmallFileDayGrowthCount `json:"SmallFileDayGrowthCount,omitempty" xml:"SmallFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of small files. Small files are those with a size greater than or equal to 10 MB and less than 128 MB.
+	// The proportion of small files. A small file is between 10 MB and 128 MB in size.
 	SmallFileRatio *ListDoctorHiveTablesResponseBodyDataMetricsSmallFileRatio `json:"SmallFileRatio,omitempty" xml:"SmallFileRatio,omitempty" type:"Struct"`
-	// The number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The number of tiny files. A tiny file is between 0 MB and 10 MB in size.
 	TinyFileCount *ListDoctorHiveTablesResponseBodyDataMetricsTinyFileCount `json:"TinyFileCount,omitempty" xml:"TinyFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The day-over-day growth ratio of the number of tiny files. Tiny files refer to files larger than 0 MB but smaller than 10 MB.
 	TinyFileCountDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsTinyFileCountDayGrowthRatio `json:"TinyFileCountDayGrowthRatio,omitempty" xml:"TinyFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the number of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The daily increase in the number of tiny files. Tiny files are files larger than 0 MB and smaller than 10 MB.
 	TinyFileDayGrowthCount *ListDoctorHiveTablesResponseBodyDataMetricsTinyFileDayGrowthCount `json:"TinyFileDayGrowthCount,omitempty" xml:"TinyFileDayGrowthCount,omitempty" type:"Struct"`
-	// The proportion of very small files. Very small files are those with a size greater than 0 MB and less than 10 MB.
+	// The proportion of tiny files. A tiny file is between 0 MB and 10 MB in size.
 	TinyFileRatio *ListDoctorHiveTablesResponseBodyDataMetricsTinyFileRatio `json:"TinyFileRatio,omitempty" xml:"TinyFileRatio,omitempty" type:"Struct"`
-	// The daily increment of the total amount of data.
+	// The daily increment in the total data size.
 	TotalDataDayGrowthSize *ListDoctorHiveTablesResponseBodyDataMetricsTotalDataDayGrowthSize `json:"TotalDataDayGrowthSize,omitempty" xml:"TotalDataDayGrowthSize,omitempty" type:"Struct"`
-	// The total amount of data.
+	// The total data size.
 	TotalDataSize *ListDoctorHiveTablesResponseBodyDataMetricsTotalDataSize `json:"TotalDataSize,omitempty" xml:"TotalDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the total amount of data.
+	// The day-over-day growth ratio of the total data size.
 	TotalDataSizeDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsTotalDataSizeDayGrowthRatio `json:"TotalDataSizeDayGrowthRatio,omitempty" xml:"TotalDataSizeDayGrowthRatio,omitempty" type:"Struct"`
 	// The total number of files.
 	TotalFileCount *ListDoctorHiveTablesResponseBodyDataMetricsTotalFileCount `json:"TotalFileCount,omitempty" xml:"TotalFileCount,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the total number of files.
+	// The day-over-day growth ratio of the total file count.
 	TotalFileCountDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsTotalFileCountDayGrowthRatio `json:"TotalFileCountDayGrowthRatio,omitempty" xml:"TotalFileCountDayGrowthRatio,omitempty" type:"Struct"`
-	// The daily increment of the total number of files.
+	// The daily increase in the total number of files.
 	TotalFileDayGrowthCount *ListDoctorHiveTablesResponseBodyDataMetricsTotalFileDayGrowthCount `json:"TotalFileDayGrowthCount,omitempty" xml:"TotalFileDayGrowthCount,omitempty" type:"Struct"`
-	// The daily increment of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+	// The daily increase in the size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
 	WarmDataDayGrowthSize *ListDoctorHiveTablesResponseBodyDataMetricsWarmDataDayGrowthSize `json:"WarmDataDayGrowthSize,omitempty" xml:"WarmDataDayGrowthSize,omitempty" type:"Struct"`
-	// The proportion of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+	// The size proportion of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
 	WarmDataRatio *ListDoctorHiveTablesResponseBodyDataMetricsWarmDataRatio `json:"WarmDataRatio,omitempty" xml:"WarmDataRatio,omitempty" type:"Struct"`
-	// The amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+	// The size of warm data. Warm data is data that has not been accessed in the past 7 days but was accessed within the past 30 days.
 	WarmDataSize *ListDoctorHiveTablesResponseBodyDataMetricsWarmDataSize `json:"WarmDataSize,omitempty" xml:"WarmDataSize,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the amount of warm data. Warm data refers to data that is not accessed for more than 7 days but is accessed in previous 30 days.
+	// The day-over-day growth ratio of the warm data size. Warm data refers to data that has not been accessed within the last 7 days but has been accessed within the last 30 days.
 	WarmDataSizeDayGrowthRatio *ListDoctorHiveTablesResponseBodyDataMetricsWarmDataSizeDayGrowthRatio `json:"WarmDataSizeDayGrowthRatio,omitempty" xml:"WarmDataSizeDayGrowthRatio,omitempty" type:"Struct"`
 }
 

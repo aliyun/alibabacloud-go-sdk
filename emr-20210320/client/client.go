@@ -2,6 +2,7 @@
 package client
 
 import (
+	gatewayclient "github.com/alibabacloud-go/alibabacloud-gateway-pop/client"
 	openapi "github.com/alibabacloud-go/darabonba-openapi/v2/client"
 	openapiutil "github.com/alibabacloud-go/darabonba-openapi/v2/utils"
 	"github.com/alibabacloud-go/tea/dara"
@@ -24,6 +25,13 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 	if _err != nil {
 		return _err
 	}
+	client.ProductId = dara.String("Emr")
+	gatewayClient, _err := gatewayclient.NewClient()
+	if _err != nil {
+		return _err
+	}
+
+	client.Spi = gatewayClient
 	client.EndpointRule = dara.String("regional")
 	client.EndpointMap = map[string]*string{
 		"cn-beijing":                  dara.String("emr.aliyuncs.com"),
@@ -68,21 +76,6 @@ func (client *Client) Init(config *openapiutil.Config) (_err error) {
 		"cn-zhengzhou-nebula-1":       dara.String("emr.aliyuncs.com"),
 		"eu-west-1-oxs":               dara.String("emr.aliyuncs.com"),
 		"rus-west-1-pop":              dara.String("emr.aliyuncs.com"),
-		"us-east-1":                   dara.String("emr.us-east-1.aliyuncs.com"),
-		"me-east-1":                   dara.String("emr.me-east-1.aliyuncs.com"),
-		"me-central-1":                dara.String("emr.me-central-1.aliyuncs.com"),
-		"eu-west-1":                   dara.String("emr.eu-west-1.aliyuncs.com"),
-		"eu-central-1":                dara.String("emr.eu-central-1.aliyuncs.com"),
-		"cn-zhangjiakou":              dara.String("emr.cn-zhangjiakou.aliyuncs.com"),
-		"cn-wulanchabu":               dara.String("emr.cn-wulanchabu.aliyuncs.com"),
-		"cn-qingdao":                  dara.String("emr.cn-qingdao.aliyuncs.com"),
-		"cn-huhehaote":                dara.String("emr.cn-huhehaote.aliyuncs.com"),
-		"cn-hongkong":                 dara.String("emr.cn-hongkong.aliyuncs.com"),
-		"cn-heyuan-acdr-1":            dara.String("emr.cn-heyuan-acdr-1.aliyuncs.com"),
-		"cn-chengdu":                  dara.String("emr.cn-chengdu.aliyuncs.com"),
-		"ap-southeast-5":              dara.String("emr.ap-southeast-5.aliyuncs.com"),
-		"ap-southeast-3":              dara.String("emr.ap-southeast-3.aliyuncs.com"),
-		"ap-northeast-1":              dara.String("emr.ap-northeast-1.aliyuncs.com"),
 	}
 	_err = client.CheckConfig(config)
 	if _err != nil {
@@ -403,7 +396,7 @@ func (client *Client) CreateNodeGroup(request *CreateNodeGroupRequest) (_result 
 
 // Summary:
 //
-// Creates a bootstrap script or a regular cluster script.
+// Creates a bootstrap script or a script for common clusters.
 //
 // @param request - CreateScriptRequest
 //
@@ -463,7 +456,7 @@ func (client *Client) CreateScriptWithOptions(request *CreateScriptRequest, runt
 
 // Summary:
 //
-// Creates a bootstrap script or a regular cluster script.
+// Creates a bootstrap script or a script for common clusters.
 //
 // @param request - CreateScriptRequest
 //
@@ -559,7 +552,7 @@ func (client *Client) CreateUsers(request *CreateUsersRequest) (_result *CreateU
 
 // Summary:
 //
-// Scales in a target node group.
+// Scales in the specified node group.
 //
 // @param request - DecreaseNodesRequest
 //
@@ -627,7 +620,7 @@ func (client *Client) DecreaseNodesWithOptions(request *DecreaseNodesRequest, ru
 
 // Summary:
 //
-// Scales in a target node group.
+// Scales in the specified node group.
 //
 // @param request - DecreaseNodesRequest
 //
@@ -785,7 +778,7 @@ func (client *Client) DeleteCluster(request *DeleteClusterRequest) (_result *Del
 
 // Summary:
 //
-// Deletes a created cluster node group.
+// Deletes a cluster node group.
 //
 // @param request - DeleteNodeGroupRequest
 //
@@ -841,7 +834,7 @@ func (client *Client) DeleteNodeGroupWithOptions(request *DeleteNodeGroupRequest
 
 // Summary:
 //
-// Deletes a created cluster node group.
+// Deletes a cluster node group.
 //
 // @param request - DeleteNodeGroupRequest
 //
@@ -1019,7 +1012,7 @@ func (client *Client) DeleteUsers(request *DeleteUsersRequest) (_result *DeleteU
 
 // Summary:
 //
-// Exports the configurations of a specified service in a cluster.
+// Exports the specified service configurations of a cluster.
 //
 // @param request - ExportApplicationConfigsRequest
 //
@@ -1091,7 +1084,7 @@ func (client *Client) ExportApplicationConfigsWithOptions(request *ExportApplica
 
 // Summary:
 //
-// Exports the configurations of a specified service in a cluster.
+// Exports the specified service configurations of a cluster.
 //
 // @param request - ExportApplicationConfigsRequest
 //
@@ -1109,7 +1102,7 @@ func (client *Client) ExportApplicationConfigs(request *ExportApplicationConfigs
 
 // Summary:
 //
-// Queries the detailed configuration information about an API operation template.
+// Retrieves the detailed configuration information of a specific API template.
 //
 // @param request - GetApiTemplateRequest
 //
@@ -1157,7 +1150,7 @@ func (client *Client) GetApiTemplateWithOptions(request *GetApiTemplateRequest, 
 
 // Summary:
 //
-// Queries the detailed configuration information about an API operation template.
+// Retrieves the detailed configuration information of a specific API template.
 //
 // @param request - GetApiTemplateRequest
 //
@@ -1253,7 +1246,7 @@ func (client *Client) GetApplication(request *GetApplicationRequest) (_result *G
 
 // Summary:
 //
-// Retrieves the details of an Auto Scaling activity.
+// Retrieves the details of an elastic scaling activity.
 //
 // @param request - GetAutoScalingActivityRequest
 //
@@ -1305,7 +1298,7 @@ func (client *Client) GetAutoScalingActivityWithOptions(request *GetAutoScalingA
 
 // Summary:
 //
-// Retrieves the details of an Auto Scaling activity.
+// Retrieves the details of an elastic scaling activity.
 //
 // @param request - GetAutoScalingActivityRequest
 //
@@ -1323,7 +1316,7 @@ func (client *Client) GetAutoScalingActivity(request *GetAutoScalingActivityRequ
 
 // Summary:
 //
-// Retrieves the details of a custom Auto Scaling policy.
+// Queries the custom elastic scaling policy.
 //
 // @param request - GetAutoScalingPolicyRequest
 //
@@ -1375,7 +1368,7 @@ func (client *Client) GetAutoScalingPolicyWithOptions(request *GetAutoScalingPol
 
 // Summary:
 //
-// Retrieves the details of a custom Auto Scaling policy.
+// Queries the custom elastic scaling policy.
 //
 // @param request - GetAutoScalingPolicyRequest
 //
@@ -1393,7 +1386,7 @@ func (client *Client) GetAutoScalingPolicy(request *GetAutoScalingPolicyRequest)
 
 // Summary:
 //
-// Obtains the details of a cluster.
+// Retrieves the details of a cluster.
 //
 // @param request - GetClusterRequest
 //
@@ -1441,7 +1434,7 @@ func (client *Client) GetClusterWithOptions(request *GetClusterRequest, runtime 
 
 // Summary:
 //
-// Obtains the details of a cluster.
+// Retrieves the details of a cluster.
 //
 // @param request - GetClusterRequest
 //
@@ -1459,7 +1452,7 @@ func (client *Client) GetCluster(request *GetClusterRequest) (_result *GetCluste
 
 // Summary:
 //
-// Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+// Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
 //
 // @param request - GetClusterCloneMetaRequest
 //
@@ -1507,7 +1500,7 @@ func (client *Client) GetClusterCloneMetaWithOptions(request *GetClusterCloneMet
 
 // Summary:
 //
-// Retrieves the clone metadata of an E-MapReduce (EMR) cluster. You can use this metadata to quickly create a cluster by calling the CreateCluster operation.
+// Retrieves the metadata for cloning an EMR cluster to facilitate quick cluster creation by using the CreateCluster API.
 //
 // @param request - GetClusterCloneMetaRequest
 //
@@ -1525,7 +1518,7 @@ func (client *Client) GetClusterCloneMeta(request *GetClusterCloneMetaRequest) (
 
 // Summary:
 //
-// Obtains job analysis information on E-MapReduce (EMR) Doctor.
+// Retrieves task analysis information through EMR Doctor.
 //
 // Description:
 //
@@ -1585,7 +1578,7 @@ func (client *Client) GetDoctorApplicationWithOptions(request *GetDoctorApplicat
 
 // Summary:
 //
-// Obtains job analysis information on E-MapReduce (EMR) Doctor.
+// Retrieves task analysis information through EMR Doctor.
 //
 // Description:
 //
@@ -1689,7 +1682,7 @@ func (client *Client) GetDoctorComputeSummary(request *GetDoctorComputeSummaryRe
 
 // Summary:
 //
-// Obtains the metrics of an HBase cluster.
+// Retrieves the cluster-level metrics for an HBase cluster.
 //
 // Description:
 //
@@ -1745,7 +1738,7 @@ func (client *Client) GetDoctorHBaseClusterWithOptions(request *GetDoctorHBaseCl
 
 // Summary:
 //
-// Obtains the metrics of an HBase cluster.
+// Retrieves the cluster-level metrics for an HBase cluster.
 //
 // Description:
 //
@@ -1767,11 +1760,11 @@ func (client *Client) GetDoctorHBaseCluster(request *GetDoctorHBaseClusterReques
 
 // Summary:
 //
-// Get HBase Region information.
+// Retrieves HBase region information.
 //
 // Description:
 //
-// # List Doctor HBase Regions
+// list Doctor HBaseRegions
 //
 // @param request - GetDoctorHBaseRegionRequest
 //
@@ -1827,11 +1820,11 @@ func (client *Client) GetDoctorHBaseRegionWithOptions(request *GetDoctorHBaseReg
 
 // Summary:
 //
-// Get HBase Region information.
+// Retrieves HBase region information.
 //
 // Description:
 //
-// # List Doctor HBase Regions
+// list Doctor HBaseRegions
 //
 // @param request - GetDoctorHBaseRegionRequest
 //
@@ -1849,7 +1842,7 @@ func (client *Client) GetDoctorHBaseRegion(request *GetDoctorHBaseRegionRequest)
 
 // Summary:
 //
-// Obtains the information about an HBase region server.
+// Retrieves HBase RegionServer information.
 //
 // Description:
 //
@@ -1909,7 +1902,7 @@ func (client *Client) GetDoctorHBaseRegionServerWithOptions(request *GetDoctorHB
 
 // Summary:
 //
-// Obtains the information about an HBase region server.
+// Retrieves HBase RegionServer information.
 //
 // Description:
 //
@@ -1931,7 +1924,7 @@ func (client *Client) GetDoctorHBaseRegionServer(request *GetDoctorHBaseRegionSe
 
 // Summary:
 //
-// Get HBase Table information.
+// Retrieves HBase table information.
 //
 // Description:
 //
@@ -1991,7 +1984,7 @@ func (client *Client) GetDoctorHBaseTableWithOptions(request *GetDoctorHBaseTabl
 
 // Summary:
 //
-// Get HBase Table information.
+// Retrieves HBase table information.
 //
 // Description:
 //
@@ -2251,7 +2244,7 @@ func (client *Client) GetDoctorHiveCluster(request *GetDoctorHiveClusterRequest)
 
 // Summary:
 //
-// Obtains the analysis results of a Hive database.
+// Retrieves the dimension analysis results of a Hive database.
 //
 // Description:
 //
@@ -2311,7 +2304,7 @@ func (client *Client) GetDoctorHiveDatabaseWithOptions(request *GetDoctorHiveDat
 
 // Summary:
 //
-// Obtains the analysis results of a Hive database.
+// Retrieves the dimension analysis results of a Hive database.
 //
 // Description:
 //
@@ -2493,11 +2486,11 @@ func (client *Client) GetDoctorJob(request *GetDoctorJobRequest) (_result *GetDo
 
 // Summary:
 //
-// Obtain the analysis result report of a specified component from EMR Doctor.
+// Retrieves the analysis report for a specified component in EMR Doctor.
 //
 // Description:
 //
-// get specify component\\"s report analysis by EMR Doctor
+// get specify component\\"s report analysis by emr doctor
 //
 // @param request - GetDoctorReportComponentSummaryRequest
 //
@@ -2553,11 +2546,11 @@ func (client *Client) GetDoctorReportComponentSummaryWithOptions(request *GetDoc
 
 // Summary:
 //
-// Obtain the analysis result report of a specified component from EMR Doctor.
+// Retrieves the analysis report for a specified component in EMR Doctor.
 //
 // Description:
 //
-// get specify component\\"s report analysis by EMR Doctor
+// get specify component\\"s report analysis by emr doctor
 //
 // @param request - GetDoctorReportComponentSummaryRequest
 //
@@ -2641,11 +2634,11 @@ func (client *Client) GetManagedScalingPolicy(request *GetManagedScalingPolicyRe
 
 // Summary:
 //
-// Queries the details of a node group.
+// Retrieves the details of a node group.
 //
 // Description:
 //
-// Queries the details of a node group.
+// Retrieves the details of a node group.
 //
 // @param request - GetNodeGroupRequest
 //
@@ -2697,11 +2690,11 @@ func (client *Client) GetNodeGroupWithOptions(request *GetNodeGroupRequest, runt
 
 // Summary:
 //
-// Queries the details of a node group.
+// Retrieves the details of a node group.
 //
 // Description:
 //
-// Queries the details of a node group.
+// Retrieves the details of a node group.
 //
 // @param request - GetNodeGroupRequest
 //
@@ -2719,7 +2712,7 @@ func (client *Client) GetNodeGroup(request *GetNodeGroupRequest) (_result *GetNo
 
 // Summary:
 //
-// Gets the details of an asynchronous operation.
+// Retrieves the details of an asynchronous operation.
 //
 // @param request - GetOperationRequest
 //
@@ -2771,7 +2764,7 @@ func (client *Client) GetOperationWithOptions(request *GetOperationRequest, runt
 
 // Summary:
 //
-// Gets the details of an asynchronous operation.
+// Retrieves the details of an asynchronous operation.
 //
 // @param request - GetOperationRequest
 //
@@ -2789,7 +2782,7 @@ func (client *Client) GetOperation(request *GetOperationRequest) (_result *GetOp
 
 // Summary:
 //
-// Scales out a target node group.
+// Scales out the target node group.
 //
 // @param request - IncreaseNodesRequest
 //
@@ -2873,7 +2866,7 @@ func (client *Client) IncreaseNodesWithOptions(request *IncreaseNodesRequest, ru
 
 // Summary:
 //
-// Scales out a target node group.
+// Scales out the target node group.
 //
 // @param request - IncreaseNodesRequest
 //
@@ -2965,7 +2958,7 @@ func (client *Client) JoinResourceGroup(request *JoinResourceGroupRequest) (_res
 
 // Summary:
 //
-// Lists API templates.
+// Queries API templates.
 //
 // @param request - ListApiTemplatesRequest
 //
@@ -3037,7 +3030,7 @@ func (client *Client) ListApiTemplatesWithOptions(request *ListApiTemplatesReque
 
 // Summary:
 //
-// Lists API templates.
+// Queries API templates.
 //
 // @param request - ListApiTemplatesRequest
 //
@@ -3055,7 +3048,7 @@ func (client *Client) ListApiTemplates(request *ListApiTemplatesRequest) (_resul
 
 // Summary:
 //
-// Queries the configurations of the application.
+// Queries the application configuration items of a specified cluster.
 //
 // Description:
 //
@@ -3139,7 +3132,7 @@ func (client *Client) ListApplicationConfigsWithOptions(request *ListApplication
 
 // Summary:
 //
-// Queries the configurations of the application.
+// Queries the application configuration items of a specified cluster.
 //
 // Description:
 //
@@ -3161,7 +3154,7 @@ func (client *Client) ListApplicationConfigs(request *ListApplicationConfigsRequ
 
 // Summary:
 //
-// Queries a list of applications.
+// Queries the list of applications.
 //
 // @param request - ListApplicationsRequest
 //
@@ -3221,7 +3214,7 @@ func (client *Client) ListApplicationsWithOptions(request *ListApplicationsReque
 
 // Summary:
 //
-// Queries a list of applications.
+// Queries the list of applications.
 //
 // @param request - ListApplicationsRequest
 //
@@ -3239,7 +3232,7 @@ func (client *Client) ListApplications(request *ListApplicationsRequest) (_resul
 
 // Summary:
 //
-// Lists Auto Scaling activities.
+// Queries auto scaling activities.
 //
 // @param request - ListAutoScalingActivitiesRequest
 //
@@ -3327,7 +3320,7 @@ func (client *Client) ListAutoScalingActivitiesWithOptions(request *ListAutoScal
 
 // Summary:
 //
-// Lists Auto Scaling activities.
+// Queries auto scaling activities.
 //
 // @param request - ListAutoScalingActivitiesRequest
 //
@@ -3345,7 +3338,7 @@ func (client *Client) ListAutoScalingActivities(request *ListAutoScalingActiviti
 
 // Summary:
 //
-// Lists EMR clusters.
+// Queries EMR clusters.
 //
 // @param request - ListClustersRequest
 //
@@ -3425,7 +3418,7 @@ func (client *Client) ListClustersWithOptions(request *ListClustersRequest, runt
 
 // Summary:
 //
-// Lists EMR clusters.
+// Queries EMR clusters.
 //
 // @param request - ListClustersRequest
 //
@@ -3541,7 +3534,7 @@ func (client *Client) ListComponentInstances(request *ListComponentInstancesRequ
 
 // Summary:
 //
-// Retrieves a list of components.
+// Queries the list of components.
 //
 // @param request - ListComponentsRequest
 //
@@ -3609,7 +3602,7 @@ func (client *Client) ListComponentsWithOptions(request *ListComponentsRequest, 
 
 // Summary:
 //
-// Retrieves a list of components.
+// Queries the list of components.
 //
 // @param request - ListComponentsRequest
 //
@@ -3627,7 +3620,7 @@ func (client *Client) ListComponents(request *ListComponentsRequest) (_result *L
 
 // Summary:
 //
-// Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+// Retrieves the analysis results of batch tasks from EMR Doctor.
 //
 // Description:
 //
@@ -3715,7 +3708,7 @@ func (client *Client) ListDoctorApplicationsWithOptions(request *ListDoctorAppli
 
 // Summary:
 //
-// Obtains the analysis results of multiple jobs on E-MapReduce (EMR) Doctor.
+// Retrieves the analysis results of batch tasks from EMR Doctor.
 //
 // Description:
 //
@@ -3737,7 +3730,7 @@ func (client *Client) ListDoctorApplications(request *ListDoctorApplicationsRequ
 
 // Summary:
 //
-// Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+// Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
 //
 // Description:
 //
@@ -3813,7 +3806,7 @@ func (client *Client) ListDoctorComputeSummaryWithOptions(request *ListDoctorCom
 
 // Summary:
 //
-// Obtains the information about resource usage by resource type in a cluster on E-MapReduce (EMR) Doctor.
+// Retrieves the cluster resource usage in batches based on filter conditions by using EMR Doctor.
 //
 // Description:
 //
@@ -3835,7 +3828,7 @@ func (client *Client) ListDoctorComputeSummary(request *ListDoctorComputeSummary
 
 // Summary:
 //
-// Obtains the information about multiple HBase RegionServers at a time.
+// Retrieves HBase RegionServer information in batches.
 //
 // Description:
 //
@@ -3911,7 +3904,7 @@ func (client *Client) ListDoctorHBaseRegionServersWithOptions(request *ListDocto
 
 // Summary:
 //
-// Obtains the information about multiple HBase RegionServers at a time.
+// Retrieves HBase RegionServer information in batches.
 //
 // Description:
 //
@@ -3933,7 +3926,7 @@ func (client *Client) ListDoctorHBaseRegionServers(request *ListDoctorHBaseRegio
 
 // Summary:
 //
-// Obtains the information about multiple HBase tables at a time.
+// Retrieves information about multiple HBase tables.
 //
 // Description:
 //
@@ -4009,7 +4002,7 @@ func (client *Client) ListDoctorHBaseTablesWithOptions(request *ListDoctorHBaseT
 
 // Summary:
 //
-// Obtains the information about multiple HBase tables at a time.
+// Retrieves information about multiple HBase tables.
 //
 // Description:
 //
@@ -4227,7 +4220,7 @@ func (client *Client) ListDoctorHDFSUGI(request *ListDoctorHDFSUGIRequest) (_res
 
 // Summary:
 //
-// Obtains the analysis results of multiple Hive databases at a time.
+// Retrieves the dimension analysis results of Hive databases in batches.
 //
 // Description:
 //
@@ -4303,7 +4296,7 @@ func (client *Client) ListDoctorHiveDatabasesWithOptions(request *ListDoctorHive
 
 // Summary:
 //
-// Obtains the analysis results of multiple Hive databases at a time.
+// Retrieves the dimension analysis results of Hive databases in batches.
 //
 // Description:
 //
@@ -4325,7 +4318,7 @@ func (client *Client) ListDoctorHiveDatabases(request *ListDoctorHiveDatabasesRe
 
 // Summary:
 //
-// Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+// Retrieves Hive table analysis results in batches by using EMR Doctor.
 //
 // Description:
 //
@@ -4401,7 +4394,7 @@ func (client *Client) ListDoctorHiveTablesWithOptions(request *ListDoctorHiveTab
 
 // Summary:
 //
-// Obtains the analysis results of multiple Hive tables at a time on E-MapReduce (EMR) Doctor.
+// Retrieves Hive table analysis results in batches by using EMR Doctor.
 //
 // Description:
 //
@@ -4423,7 +4416,7 @@ func (client *Client) ListDoctorHiveTables(request *ListDoctorHiveTablesRequest)
 
 // Summary:
 //
-// Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+// Retrieves the basic execution information of multiple tasks by using EMR Doctor.
 //
 // Description:
 //
@@ -4515,7 +4508,7 @@ func (client *Client) ListDoctorJobsWithOptions(request *ListDoctorJobsRequest, 
 
 // Summary:
 //
-// Obtains the basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+// Retrieves the basic execution information of multiple tasks by using EMR Doctor.
 //
 // Description:
 //
@@ -4537,7 +4530,7 @@ func (client *Client) ListDoctorJobs(request *ListDoctorJobsRequest) (_result *L
 
 // Summary:
 //
-// Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+// Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
 //
 // Description:
 //
@@ -4617,7 +4610,7 @@ func (client *Client) ListDoctorJobsStatsWithOptions(request *ListDoctorJobsStat
 
 // Summary:
 //
-// Obtains the summary of basic running information about multiple jobs at a time on E-MapReduce (EMR) Doctor.
+// Retrieves the basic execution summary of tasks in batches by using EMR Doctor.
 //
 // Description:
 //
@@ -4639,7 +4632,7 @@ func (client *Client) ListDoctorJobsStats(request *ListDoctorJobsStatsRequest) (
 
 // Summary:
 //
-// Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+// Retrieves the overall analysis reports of EMR Doctor in batches.
 //
 // Description:
 //
@@ -4699,7 +4692,7 @@ func (client *Client) ListDoctorReportsWithOptions(request *ListDoctorReportsReq
 
 // Summary:
 //
-// Obtains the overall analysis result reports of E-MapReduce (EMR) Doctor at a time.
+// Retrieves the overall analysis reports of EMR Doctor in batches.
 //
 // Description:
 //
@@ -4917,7 +4910,7 @@ func (client *Client) ListNodeGroups(request *ListNodeGroupsRequest) (_result *L
 
 // Summary:
 //
-// Queries the node list of an EMR cluster.
+// Queries the nodes in an EMR cluster.
 //
 // @param request - ListNodesRequest
 //
@@ -5001,7 +4994,7 @@ func (client *Client) ListNodesWithOptions(request *ListNodesRequest, runtime *d
 
 // Summary:
 //
-// Queries the node list of an EMR cluster.
+// Queries the nodes in an EMR cluster.
 //
 // @param request - ListNodesRequest
 //
@@ -5010,6 +5003,124 @@ func (client *Client) ListNodes(request *ListNodesRequest) (_result *ListNodesRe
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListNodesResponse{}
 	_body, _err := client.ListNodesWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the operations of a specified cluster.
+//
+// @param request - ListOperationsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListOperationsResponse
+func (client *Client) ListOperationsWithOptions(request *ListOperationsRequest, runtime *dara.RuntimeOptions) (_result *ListOperationsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.ClusterId) {
+		query["ClusterId"] = request.ClusterId
+	}
+
+	if !dara.IsNil(request.EndTime) {
+		query["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.OperateUserId) {
+		query["OperateUserId"] = request.OperateUserId
+	}
+
+	if !dara.IsNil(request.OperationIds) {
+		query["OperationIds"] = request.OperationIds
+	}
+
+	if !dara.IsNil(request.OperationState) {
+		query["OperationState"] = request.OperationState
+	}
+
+	if !dara.IsNil(request.OperationStates) {
+		query["OperationStates"] = request.OperationStates
+	}
+
+	if !dara.IsNil(request.OperationType) {
+		query["OperationType"] = request.OperationType
+	}
+
+	if !dara.IsNil(request.ParentActivityId) {
+		query["ParentActivityId"] = request.ParentActivityId
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		query["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		query["StartTime"] = request.StartTime
+	}
+
+	if !dara.IsNil(request.StatusSummary) {
+		query["StatusSummary"] = request.StatusSummary
+	}
+
+	if !dara.IsNil(request.Tags) {
+		query["Tags"] = request.Tags
+	}
+
+	if !dara.IsNil(request.TargetResourceType) {
+		query["TargetResourceType"] = request.TargetResourceType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListOperations"),
+		Version:     dara.String("2021-03-20"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListOperationsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the operations of a specified cluster.
+//
+// @param request - ListOperationsRequest
+//
+// @return ListOperationsResponse
+func (client *Client) ListOperations(request *ListOperationsRequest) (_result *ListOperationsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListOperationsResponse{}
+	_body, _err := client.ListOperationsWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
@@ -5097,7 +5208,7 @@ func (client *Client) ListReleaseVersions(request *ListReleaseVersionsRequest) (
 
 // Summary:
 //
-// Queries the bootstrap or normal scripts of an EMR cluster.
+// Queries the bootstrap or common scripts of an EMR cluster.
 //
 // @param request - ListScriptsRequest
 //
@@ -5169,7 +5280,7 @@ func (client *Client) ListScriptsWithOptions(request *ListScriptsRequest, runtim
 
 // Summary:
 //
-// Queries the bootstrap or normal scripts of an EMR cluster.
+// Queries the bootstrap or common scripts of an EMR cluster.
 //
 // @param request - ListScriptsRequest
 //
@@ -5269,11 +5380,11 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Queries a user.
+// Queries users.
 //
 // Description:
 //
-// Queries a user.
+// Queries users.
 //
 // @param request - ListUsersRequest
 //
@@ -5337,11 +5448,11 @@ func (client *Client) ListUsersWithOptions(request *ListUsersRequest, runtime *d
 
 // Summary:
 //
-// Queries a user.
+// Queries users.
 //
 // Description:
 //
-// Queries a user.
+// Queries users.
 //
 // @param request - ListUsersRequest
 //
@@ -5443,6 +5554,10 @@ func (client *Client) PutAutoScalingPolicy(request *PutAutoScalingPolicyRequest)
 	return _result, _err
 }
 
+// Summary:
+//
+// Configures a managed elastic scaling policy.
+//
 // @param request - PutManagedScalingPolicyRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
@@ -5491,6 +5606,10 @@ func (client *Client) PutManagedScalingPolicyWithOptions(request *PutManagedScal
 	return _result, _err
 }
 
+// Summary:
+//
+// Configures a managed elastic scaling policy.
+//
 // @param request - PutManagedScalingPolicyRequest
 //
 // @return PutManagedScalingPolicyResponse
@@ -5749,7 +5868,7 @@ func (client *Client) RunApplicationAction(request *RunApplicationActionRequest)
 //
 // Description:
 //
-// RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+// RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
 //
 // @param tmpReq - RunClusterRequest
 //
@@ -5905,7 +6024,7 @@ func (client *Client) RunClusterWithOptions(tmpReq *RunClusterRequest, runtime *
 //
 // Description:
 //
-// RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports larger parameter values. For complex parameters, such as objects and arrays, RunCluster uses the JSON format. This improves compatibility with command-line interface (CLI) tools.
+// RunCluster is an upgraded version of CreateCluster. It uses HTTPS POST requests and supports longer parameter content. For complex parameters such as objects and arrays, RunCluster uses the JSON format, making it more friendly to CLI tools.
 //
 // @param request - RunClusterRequest
 //
@@ -6165,7 +6284,7 @@ func (client *Client) UpdateApiTemplate(request *UpdateApiTemplateRequest) (_res
 
 // Summary:
 //
-// Updates the configurations of an application.
+// Updates the application configuration.
 //
 // @param request - UpdateApplicationConfigsRequest
 //
@@ -6250,7 +6369,7 @@ func (client *Client) UpdateApplicationConfigsWithOptions(request *UpdateApplica
 
 // Summary:
 //
-// Updates the configurations of an application.
+// Updates the application configuration.
 //
 // @param request - UpdateApplicationConfigsRequest
 //
@@ -6346,11 +6465,11 @@ func (client *Client) UpdateClusterAttribute(request *UpdateClusterAttributeRequ
 
 // Summary:
 //
-// Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+// Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
 //
 // Description:
 //
-// Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+// Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
 //
 // @param request - UpdateClusterAutoRenewRequest
 //
@@ -6418,11 +6537,11 @@ func (client *Client) UpdateClusterAutoRenewWithOptions(request *UpdateClusterAu
 
 // Summary:
 //
-// Enables or disables auto-renewal for an EMR cluster and its Elastic Compute Service (ECS) instances.
+// Modifies the auto-renewal attributes of an EMR cluster and its ECS instances, specifically enabling or disabling auto-renewal.
 //
 // Description:
 //
-// Before you call this operation, make sure you understand the billing methods and [pricing](https://www.aliyun.com/price/product?spm=openapi-amp.newDocPublishment.0.0.d54d281ftXTbvg#/emapreduce/detail/emrpre) of E-MapReduce. Note: Auto-renewal is different from manual renewal. If an instance has expired or will expire the next day, you must perform a manual renewal first.
+// Make sure that you are familiar with the billing methods and [pricing](https://help.aliyun.com/document_detail/447478.html) of E-MapReduce before you call this operation. Note: Auto-renewal does not take effect immediately. If your instance has expired or will expire tomorrow, manually renew the instance first.
 //
 // @param request - UpdateClusterAutoRenewRequest
 //

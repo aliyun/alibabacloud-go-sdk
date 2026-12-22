@@ -18,33 +18,33 @@ type iOperationStateChangeReason interface {
 type OperationStateChangeReason struct {
 	// The operation status code. Valid values:
 	//
-	// - `UserRequest`: The operation was initiated by a user.
+	// - UserRequest: user request
 	//
-	// - `OutOfStock`: The requested ECS instance type is out of stock.
+	// - OutOfStock: out of stock for the requested ECS instance type
 	//
-	// - `NotAuthorized`: You are not authorized to perform the operation.
+	// - NotAuthorized: not authorized
 	//
-	// - `QuotaExceeded`: A resource quota was exceeded.
+	// - QuotaExceeded: quota exceeded
 	//
-	// - `OperationDenied`: The operation was denied.
+	// - OperationDenied: operation denied
 	//
-	// - `AccountException`: An account exception occurred.
+	// - AccountException: account exception
 	//
-	// - `NodeFailure`: An ECS node failed.
+	// - NodeFailure: ECS node failure
 	//
-	// - `BootstrapFailure`: A bootstrap action failed.
+	// - BootstrapFailure: bootstrap failure
 	//
-	// - `ValidationFail`: The business logic validation failed.
+	// - ValidationFail: business logic validation failure
 	//
-	// - `ServiceFailure`: A dependent service failed.
+	// - ServiceFailure: dependent service failure
 	//
-	// - `InternalError`: An internal error occurred.
+	// - InternalError: internal error
 	//
 	// example:
 	//
 	// OutOfStock
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// A human-readable message that provides details about the state change.
+	// The operation status change message.
 	//
 	// example:
 	//

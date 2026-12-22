@@ -26,40 +26,49 @@ type iCostNodeGroupConfig interface {
 }
 
 type CostNodeGroupConfig struct {
-	// 实例类型列表。
+	// The list of instance types.
 	InstanceTypes []*CostInstanceType `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
-	// 最大节点数限制。
+	// The maximum number of nodes allowed.
 	//
 	// example:
 	//
 	// 100
 	MaximalNodeCount *int32 `json:"MaximalNodeCount,omitempty" xml:"MaximalNodeCount,omitempty"`
-	// 最小节点数限制。
+	// The minimum number of nodes allowed.
 	//
 	// example:
 	//
 	// 0
 	MinimalNodeCount *int32 `json:"MinimalNodeCount,omitempty" xml:"MinimalNodeCount,omitempty"`
-	// 节点数。
+	// The number of nodes.
 	//
 	// example:
 	//
 	// 1
-	NodeCount     *int32  `json:"NodeCount,omitempty" xml:"NodeCount,omitempty"`
+	NodeCount *int32 `json:"NodeCount,omitempty" xml:"NodeCount,omitempty"`
+	// The name of the node group.
+	//
+	// example:
+	//
+	// master-1-1
 	NodeGroupName *string `json:"NodeGroupName,omitempty" xml:"NodeGroupName,omitempty"`
-	// 节点组类型。取值范围：
+	// The node group type. Valid values:
 	//
-	// - MASTER：管理类型节点组。
+	// - MASTER: management node group.
 	//
-	// - CORE：存储类型节点组。
+	// - CORE: storage node group.
 	//
-	// - TASK：计算类型节点组。
+	// - TASK: compute node group.
 	//
 	// example:
 	//
 	// CORE
 	NodeGroupType *string `json:"NodeGroupType,omitempty" xml:"NodeGroupType,omitempty"`
-	// 付费类型。
+	// The billing method.
+	//
+	// example:
+	//
+	// PayAsYouGo
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
 }
 

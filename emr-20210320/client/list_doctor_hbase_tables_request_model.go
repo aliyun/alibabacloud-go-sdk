@@ -28,7 +28,7 @@ type iListDoctorHBaseTablesRequest interface {
 }
 
 type ListDoctorHBaseTablesRequest struct {
-	// The ID of the cluster.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type ListDoctorHBaseTablesRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The query date.
+	// The date in the YYYY-MM-DD format.
 	//
 	// This parameter is required.
 	//
@@ -44,39 +44,37 @@ type ListDoctorHBaseTablesRequest struct {
 	//
 	// 2023-01-01
 	DateTime *string `json:"DateTime,omitempty" xml:"DateTime,omitempty"`
-	// The maximum number of entries that are returned.
+	// The maximum number of records to return per request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// Marks the current position to start reading. If this field is empty, the data is read from the beginning.
+	// The pagination token that specifies the starting position.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The field that you use to sort the query results.
+	// The sort field. Valid values:
 	//
-	// Valid values:
-	//
-	// - tableSize
+	// - tableSize: Sorts by table size.
 	//
 	// example:
 	//
 	// tableSize
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The order in which you want to sort the query results. Valid value:
+	// The sort order. Valid values:
 	//
-	// - ASC: in ascending order
+	// - ASC: Sorts in ascending order.
 	//
-	// - DESC: in descending order
+	// - DESC: Sorts in descending order.
 	//
 	// example:
 	//
 	// ASC
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	// The ID of the region.
+	// The region ID.
 	//
 	// This parameter is required.
 	//
@@ -84,11 +82,11 @@ type ListDoctorHBaseTablesRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The table names, which are used to filter the query results.
+	// The list of table names.
 	//
 	// example:
 	//
-	// null
+	// ["namespace1:tb_item"]
 	TableNames []*string `json:"TableNames,omitempty" xml:"TableNames,omitempty" type:"Repeated"`
 }
 

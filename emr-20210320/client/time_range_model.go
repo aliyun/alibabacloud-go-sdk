@@ -16,13 +16,13 @@ type iTimeRange interface {
 }
 
 type TimeRange struct {
-	// 结束时间。
+	// The end time.
 	//
 	// example:
 	//
 	// 1676441972000
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// 起始时间。
+	// The start time.
 	//
 	// example:
 	//

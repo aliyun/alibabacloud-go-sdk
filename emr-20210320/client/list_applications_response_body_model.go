@@ -22,15 +22,15 @@ type iListApplicationsResponseBody interface {
 }
 
 type ListApplicationsResponseBody struct {
-	// The applications.
+	// The list of applications.
 	Applications []*ListApplicationsResponseBodyApplications `json:"Applications,omitempty" xml:"Applications,omitempty" type:"Repeated"`
-	// The number of entries per page.
+	// The maximum number of entries returned per page.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The page number of the next page returned.
+	// The next token.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListApplicationsResponseBody struct {
 	//
 	// 9E3A7161-EB7B-172B-8D18-FFB06BA3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of pages.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
@@ -117,19 +117,19 @@ func (s *ListApplicationsResponseBody) Validate() error {
 }
 
 type ListApplicationsResponseBodyApplications struct {
-	// The application name.
+	// The name of the application.
 	//
 	// example:
 	//
 	// HDFS
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// The status of the applications. Valid values:
+	// The aggregation operation status of component instances. Valid values:
 	//
-	// 	- STOPPED: At least one application is in the Stopped state.
+	// - STOPPED: At least one component instance is in the STOPPED state.
 	//
-	// 	- RUNNING: All applications are in the Running state.
+	// - RUNNING: All component instances are in the RUNNING state.
 	//
-	// This parameter is returned only for DataLake, OLAP, Dataflow, DataServing, and custom clusters. For other types of clusters, no value is returned for this parameter.
+	// This parameter is valid only for DATALAKE, OLAP, DATAFLOW, DATASERVING, and CUSTOM clusters. For other cluster types, an empty value is returned.
 	//
 	// example:
 	//
@@ -143,7 +143,7 @@ type ListApplicationsResponseBodyApplications struct {
 	//
 	// 2.8.5-20230620
 	ApplicationVersion *string `json:"ApplicationVersion,omitempty" xml:"ApplicationVersion,omitempty"`
-	// The community edition.
+	// The community version.
 	//
 	// example:
 	//

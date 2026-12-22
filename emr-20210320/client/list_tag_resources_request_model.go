@@ -50,7 +50,7 @@ type ListTagResourcesRequest struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	ResourceIds []*string `json:"ResourceIds,omitempty" xml:"ResourceIds,omitempty" type:"Repeated"`
-	// The resource type. Set the value to \\`cluster\\`.
+	// The resource type. Set the value to \`cluster\`.
 	//
 	// This parameter is required.
 	//

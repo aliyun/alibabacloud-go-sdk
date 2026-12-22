@@ -16,9 +16,9 @@ type iGetOperationResponseBody interface {
 }
 
 type GetOperationResponseBody struct {
-	// The operation that was performed.
+	// The operation.
 	Operation *Operation `json:"Operation,omitempty" xml:"Operation,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

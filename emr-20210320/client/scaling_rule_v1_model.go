@@ -26,39 +26,39 @@ type iScalingRuleV1 interface {
 }
 
 type ScalingRuleV1 struct {
-	// 调整类型。
+	// The adjustment type.
 	//
 	// example:
 	//
 	// QUANTITY_CHANGE_IN_CAPACITY
 	AdjustmentType *string `json:"AdjustmentType,omitempty" xml:"AdjustmentType,omitempty"`
-	// 调整值,正数为扩容,负数为缩容。
+	// The adjustment value. A positive value indicates scale-out, and a negative value indicates scale-in.
 	//
 	// example:
 	//
 	// 1
 	AdjustmentValue *int32 `json:"AdjustmentValue,omitempty" xml:"AdjustmentValue,omitempty"`
-	// 冷却时间,单位秒。
+	// The cooldown time in seconds.
 	//
 	// example:
 	//
 	// 4
 	CoolDownTime *int32 `json:"CoolDownTime,omitempty" xml:"CoolDownTime,omitempty"`
-	// 规则名称。
+	// The rule name.
 	//
 	// example:
 	//
 	// tule1
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// 规则参数。
+	// The rule parameters.
 	RuleParam *ScalingRuleV1RuleParam `json:"RuleParam,omitempty" xml:"RuleParam,omitempty" type:"Struct"`
-	// 规则类型。
+	// The rule type.
 	//
 	// example:
 	//
 	// BY_LOAD
 	RuleType *string `json:"RuleType,omitempty" xml:"RuleType,omitempty"`
-	// 弹性规则配置ID。
+	// The ID of the elastic scaling rule configuration.
 	//
 	// example:
 	//
@@ -147,67 +147,67 @@ func (s *ScalingRuleV1) Validate() error {
 }
 
 type ScalingRuleV1RuleParam struct {
-	// [负载触发参数] 比较符。
+	// [Load trigger parameter] The comparison operator.
 	//
 	// example:
 	//
 	// >
 	ComparisonOperator *string `json:"ComparisonOperator,omitempty" xml:"ComparisonOperator,omitempty"`
-	// [负载触发参数] 统计次数。
+	// [Load trigger parameter] The evaluation count.
 	//
 	// example:
 	//
 	// 1
 	EvaluationCount *int32 `json:"EvaluationCount,omitempty" xml:"EvaluationCount,omitempty"`
-	// [时间调度参数] 周期类型周期过期时间。
+	// [Time scheduling parameter] The recurrence expiration time.
 	//
 	// example:
 	//
 	// 0
 	LaunchExpirationTime *int32 `json:"LaunchExpirationTime,omitempty" xml:"LaunchExpirationTime,omitempty"`
-	// [时间调度参数] 周期类型周期开始时间。
+	// [Time scheduling parameter] The start time of the period.
 	//
 	// example:
 	//
 	// 2021-09-15T04:02Z
 	LaunchTime *string `json:"LaunchTime,omitempty" xml:"LaunchTime,omitempty"`
-	// [负载触发参数] 度量名称。
+	// [Load trigger parameter] The metric name.
 	//
 	// example:
 	//
 	// YarnRootAvailableVCores
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// [负载触发参数] 统计时长,单位分钟。
+	// [Load trigger parameter] The statistical period in minutes.
 	//
 	// example:
 	//
 	// 5
 	Period *int32 `json:"Period,omitempty" xml:"Period,omitempty"`
-	// [时间调度参数] 周期类型周期结束时间。
+	// [Time scheduling parameter] The end time of the recurrence.
 	//
 	// example:
 	//
 	// 2021-09-16T05:02Z
 	RecurrenceEndTime *string `json:"RecurrenceEndTime,omitempty" xml:"RecurrenceEndTime,omitempty"`
-	// [时间调度参数] 周期类型。
+	// [Time scheduling parameter] The recurrence type.
 	//
 	// example:
 	//
 	// Daily
 	RecurrenceType *string `json:"RecurrenceType,omitempty" xml:"RecurrenceType,omitempty"`
-	// [时间调度参数] 周期类型周期值。
+	// [Time scheduling parameter] The recurrence value.
 	//
 	// example:
 	//
 	// 1
 	RecurrenceValue *string `json:"RecurrenceValue,omitempty" xml:"RecurrenceValue,omitempty"`
-	// [负载触发参数] 统计方式。
+	// [Load trigger parameter] The statistical method.
 	//
 	// example:
 	//
 	// Average
 	Statistics *string `json:"Statistics,omitempty" xml:"Statistics,omitempty"`
-	// [负载触发参数] 阈值。
+	// [Load trigger parameter] The threshold.
 	//
 	// example:
 	//

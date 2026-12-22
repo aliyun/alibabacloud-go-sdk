@@ -16,35 +16,35 @@ type iClusterStateChangeReason interface {
 }
 
 type ClusterStateChangeReason struct {
-	// The status code for the state change. Valid values:
+	// The status code. Valid values:
 	//
-	// - UserRequest: A user request triggered the state change.
+	// - UserRequest: User request.
 	//
 	// - OutOfStock: The requested ECS instance type is out of stock.
 	//
-	// - NotAuthorized: The operation was denied due to insufficient permission.
+	// - NotAuthorized: Unauthorized.
 	//
-	// - QuotaExceeded: The request exceeded a service quota.
+	// - QuotaExceeded: Quota exceeded.
 	//
-	// - OperationDenied: The operation was denied.
+	// - OperationDenied: Operation denied.
 	//
-	// - AccountException: An account-related exception occurred.
+	// - AccountException: Account exception.
 	//
-	// - NodeFailure: An ECS node failed.
+	// - NodeFailure: ECS node failure.
 	//
-	// - BootstrapFailure: A bootstrap action failed.
+	// - BootstrapFailure: Bootstrap failure.
 	//
-	// - ValidationFail: The request failed business logic validation.
+	// - ValidationFail: Business logic validation failure.
 	//
-	// - ServiceFailure: A dependent service failed.
+	// - ServiceFailure: Dependent service failure.
 	//
-	// - InternalError: An internal error occurred.
+	// - InternalError: Internal error.
 	//
 	// example:
 	//
 	// OutOfStock
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// A human-readable message detailing the cluster state change.
+	// The status change message.
 	//
 	// example:
 	//

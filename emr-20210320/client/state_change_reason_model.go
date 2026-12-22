@@ -16,19 +16,19 @@ type iStateChangeReason interface {
 }
 
 type StateChangeReason struct {
-	// The status code. Possible values:
+	// The status code. Valid values:
 	//
-	// - UserRequest: The state change was initiated by the user.
+	// - UserRequest: user request
 	//
-	// - QuotaExceeded: A service or resource quota was exceeded.
+	// - QuotaExceeded: quota exceeded
 	//
-	// - InternalError: An internal error occurred.
+	// - InternalError: internal error
 	//
 	// example:
 	//
 	// MissingParameter
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// A message providing additional details about the status code.
+	// The description.
 	//
 	// example:
 	//

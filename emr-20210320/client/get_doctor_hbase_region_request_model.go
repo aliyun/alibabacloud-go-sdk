@@ -20,7 +20,7 @@ type iGetDoctorHBaseRegionRequest interface {
 }
 
 type GetDoctorHBaseRegionRequest struct {
-	// Cluster ID.
+	// The cluster ID.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type GetDoctorHBaseRegionRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Date.
+	// The date in YYYY-MM-DD format.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type GetDoctorHBaseRegionRequest struct {
 	//
 	// 2023-01-01
 	DateTime *string `json:"DateTime,omitempty" xml:"DateTime,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type GetDoctorHBaseRegionRequest struct {
 	//
 	// 67f6808f60a8c357103a3a95fe00610e
 	HbaseRegionId *string `json:"HbaseRegionId,omitempty" xml:"HbaseRegionId,omitempty"`
-	// Region ID.
+	// The region ID.
 	//
 	// This parameter is required.
 	//

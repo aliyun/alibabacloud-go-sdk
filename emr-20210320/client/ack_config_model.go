@@ -52,34 +52,132 @@ type iAckConfig interface {
 }
 
 type AckConfig struct {
-	// ack集群id
-	AckInstanceId        *string `json:"AckInstanceId,omitempty" xml:"AckInstanceId,omitempty"`
-	CustomAnnotations    []*Tag  `json:"CustomAnnotations,omitempty" xml:"CustomAnnotations,omitempty" type:"Repeated"`
-	CustomLabels         []*Tag  `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty" type:"Repeated"`
-	DataDiskSize         *int32  `json:"DataDiskSize,omitempty" xml:"DataDiskSize,omitempty"`
+	// The ACK cluster ID.
+	//
+	// example:
+	//
+	// c82e6987e2961451182edacd74faf****
+	AckInstanceId *string `json:"AckInstanceId,omitempty" xml:"AckInstanceId,omitempty"`
+	// annotations
+	CustomAnnotations []*Tag `json:"CustomAnnotations,omitempty" xml:"CustomAnnotations,omitempty" type:"Repeated"`
+	// label
+	CustomLabels []*Tag `json:"CustomLabels,omitempty" xml:"CustomLabels,omitempty" type:"Repeated"`
+	// The cloud disk size.
+	//
+	// example:
+	//
+	// 20
+	DataDiskSize *int32 `json:"DataDiskSize,omitempty" xml:"DataDiskSize,omitempty"`
+	// The storage class.
+	//
+	// example:
+	//
+	// alicloud-disk-essd
 	DataDiskStorageClass *string `json:"DataDiskStorageClass,omitempty" xml:"DataDiskStorageClass,omitempty"`
-	// Pod的CPU限制值。
+	// The CPU limit for the pod.
+	//
+	// example:
+	//
+	// 1
 	LimitCpu *float32 `json:"LimitCpu,omitempty" xml:"LimitCpu,omitempty"`
-	// Pod的内存限制值。
-	LimitMemory     *float32 `json:"LimitMemory,omitempty" xml:"LimitMemory,omitempty"`
-	MountHostCgroup *bool    `json:"MountHostCgroup,omitempty" xml:"MountHostCgroup,omitempty"`
-	// ack 命名空间
-	Namespace    *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
+	// The memory limit for the pod.
+	//
+	// example:
+	//
+	// 4
+	LimitMemory *float32 `json:"LimitMemory,omitempty" xml:"LimitMemory,omitempty"`
+	// Specifies whether to mount the host cgroup.
+	MountHostCgroup *bool `json:"MountHostCgroup,omitempty" xml:"MountHostCgroup,omitempty"`
+	// The ACK namespace.
+	//
+	// example:
+	//
+	// default
+	Namespace *string `json:"Namespace,omitempty" xml:"Namespace,omitempty"`
+	// The node affinity.
+	//
+	// example:
+	//
+	// requiredDuringSchedulingIgnoredDuringExecution:
+	//
+	//   nodeSelectorTerms:
+	//
+	//   - matchExpressions:
+	//
+	//     - key: disktype
+	//
+	//       operator: In
+	//
+	//       values:
+	//
+	//       - ssd
+	//
+	//       - nvme
 	NodeAffinity *string `json:"NodeAffinity,omitempty" xml:"NodeAffinity,omitempty"`
-	// ack的节点标签限制
-	NodeSelectors   []*Tag           `json:"NodeSelectors,omitempty" xml:"NodeSelectors,omitempty" type:"Repeated"`
-	PodAffinity     *string          `json:"PodAffinity,omitempty" xml:"PodAffinity,omitempty"`
-	PodAntiAffinity *string          `json:"PodAntiAffinity,omitempty" xml:"PodAntiAffinity,omitempty"`
-	PreStartCommand []*string        `json:"PreStartCommand,omitempty" xml:"PreStartCommand,omitempty" type:"Repeated"`
-	Pvcs            []*AckConfigPvcs `json:"Pvcs,omitempty" xml:"Pvcs,omitempty" type:"Repeated"`
-	// Pod的CPU请求值
+	// The node selectors for ACK.
+	NodeSelectors []*Tag `json:"NodeSelectors,omitempty" xml:"NodeSelectors,omitempty" type:"Repeated"`
+	// The pod affinity.
+	//
+	// example:
+	//
+	// requiredDuringSchedulingIgnoredDuringExecution:
+	//
+	// - labelSelector:
+	//
+	//     matchExpressions:
+	//
+	//     - key: app
+	//
+	//       operator: In
+	//
+	//       values:
+	//
+	//       - nginx
+	//
+	//   topologyKey: kubernetes.io/hostname
+	PodAffinity *string `json:"PodAffinity,omitempty" xml:"PodAffinity,omitempty"`
+	// The pod anti-affinity.
+	//
+	// example:
+	//
+	// requiredDuringSchedulingIgnoredDuringExecution:
+	//
+	// - labelSelector:
+	//
+	//     matchExpressions:
+	//
+	//     - key: app
+	//
+	//       operator: In
+	//
+	//       values:
+	//
+	//       - nginx
+	//
+	//   topologyKey: kubernetes.io/hostname
+	PodAntiAffinity *string `json:"PodAntiAffinity,omitempty" xml:"PodAntiAffinity,omitempty"`
+	// The pre-start command.
+	PreStartCommand []*string `json:"PreStartCommand,omitempty" xml:"PreStartCommand,omitempty" type:"Repeated"`
+	// The cloud storage claims.
+	Pvcs []*AckConfigPvcs `json:"Pvcs,omitempty" xml:"Pvcs,omitempty" type:"Repeated"`
+	// The CPU request for the pod.
+	//
+	// example:
+	//
+	// 1
 	RequestCpu *float32 `json:"RequestCpu,omitempty" xml:"RequestCpu,omitempty"`
-	// Pod的内存请求值。
+	// The memory request for the pod.
+	//
+	// example:
+	//
+	// 4
 	RequestMemory *float32 `json:"RequestMemory,omitempty" xml:"RequestMemory,omitempty"`
-	// ack的节点污点容忍
-	Tolerations  []*Toleration            `json:"Tolerations,omitempty" xml:"Tolerations,omitempty" type:"Repeated"`
+	// The taint tolerations for ACK nodes.
+	Tolerations []*Toleration `json:"Tolerations,omitempty" xml:"Tolerations,omitempty" type:"Repeated"`
+	// The volume mounts.
 	VolumeMounts []*AckConfigVolumeMounts `json:"VolumeMounts,omitempty" xml:"VolumeMounts,omitempty" type:"Repeated"`
-	Volumes      []*AckConfigVolumes      `json:"Volumes,omitempty" xml:"Volumes,omitempty" type:"Repeated"`
+	// The volume definitions.
+	Volumes []*AckConfigVolumes `json:"Volumes,omitempty" xml:"Volumes,omitempty" type:"Repeated"`
 }
 
 func (s AckConfig) String() string {
@@ -338,10 +436,30 @@ func (s *AckConfig) Validate() error {
 }
 
 type AckConfigPvcs struct {
-	DataDiskSize         *int64  `json:"DataDiskSize,omitempty" xml:"DataDiskSize,omitempty"`
+	// The cloud disk size.
+	//
+	// example:
+	//
+	// 20
+	DataDiskSize *int64 `json:"DataDiskSize,omitempty" xml:"DataDiskSize,omitempty"`
+	// The storage class.
+	//
+	// example:
+	//
+	// alicloud-disk-essd
 	DataDiskStorageClass *string `json:"DataDiskStorageClass,omitempty" xml:"DataDiskStorageClass,omitempty"`
-	Name                 *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	Path                 *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// The PVC name.
+	//
+	// example:
+	//
+	// disk-essd
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The mount path.
+	//
+	// example:
+	//
+	// /data
+	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
 }
 
 func (s AckConfigPvcs) String() string {
@@ -393,7 +511,17 @@ func (s *AckConfigPvcs) Validate() error {
 }
 
 type AckConfigVolumeMounts struct {
+	// The volume name.
+	//
+	// example:
+	//
+	// host-cgroup-root
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The mount path in the container.
+	//
+	// example:
+	//
+	// /sys/fs/cgroup/cpu,cpuacct
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
 }
 
@@ -428,8 +556,23 @@ func (s *AckConfigVolumeMounts) Validate() error {
 }
 
 type AckConfigVolumes struct {
+	// The volume name.
+	//
+	// example:
+	//
+	// host-cgroup-root
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The source path.
+	//
+	// example:
+	//
+	// /sys/fs/cgroup/cpu,cpuacct/offline.slice
 	Path *string `json:"Path,omitempty" xml:"Path,omitempty"`
+	// type
+	//
+	// example:
+	//
+	// Directory
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 

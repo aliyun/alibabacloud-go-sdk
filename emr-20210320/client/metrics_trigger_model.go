@@ -24,25 +24,25 @@ type iMetricsTrigger interface {
 }
 
 type MetricsTrigger struct {
-	// The logical relationship between multiple metrics. Valid values:
+	// The multi-metric logical relationship. Valid values:
 	//
-	// 	- And
+	// - And: AND.
 	//
-	// 	- Or (default)
+	// - Or: OR. Default value.
 	//
 	// example:
 	//
 	// Or
 	ConditionLogicOperator *string `json:"ConditionLogicOperator,omitempty" xml:"ConditionLogicOperator,omitempty"`
-	// The trigger conditions for the metric.
+	// The list of metric trigger conditions.
 	Conditions []*TriggerCondition `json:"Conditions,omitempty" xml:"Conditions,omitempty" type:"Repeated"`
-	// The cooldown interval. Unit: seconds. Valid values: 0 to 10800.
+	// The cooldown period. Unit: seconds. Valid values: 0 to 10800.
 	//
 	// example:
 	//
 	// 300
 	CoolDownInterval *int32 `json:"CoolDownInterval,omitempty" xml:"CoolDownInterval,omitempty"`
-	// The number of times that the statistics are collected. This parameter is required. Valid values: 1 to 5.
+	// The evaluation count. This parameter is required. Valid values: 1 to 5.
 	//
 	// This parameter is required.
 	//
@@ -50,9 +50,9 @@ type MetricsTrigger struct {
 	//
 	// 2
 	EvaluationCount *int32 `json:"EvaluationCount,omitempty" xml:"EvaluationCount,omitempty"`
-	// The limits on time.
+	// The time constraints.
 	TimeConstraints []*TimeConstraint `json:"TimeConstraints,omitempty" xml:"TimeConstraints,omitempty" type:"Repeated"`
-	// The time window for statistics. This parameter is required. Unit: seconds. Valid values: 30 to 1800.
+	// The time window. This parameter is required. Unit: seconds. Valid values: 30 to 1800.
 	//
 	// This parameter is required.
 	//

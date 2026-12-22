@@ -26,7 +26,7 @@ type GetDoctorHBaseClusterRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The date.
+	// The date in the YYYY-MM-DD format.
 	//
 	// This parameter is required.
 	//

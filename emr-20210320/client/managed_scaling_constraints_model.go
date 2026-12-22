@@ -18,7 +18,7 @@ type iManagedScalingConstraints interface {
 }
 
 type ManagedScalingConstraints struct {
-	// The maximum number of nodes in a node group.
+	// The maximum value.
 	//
 	// example:
 	//
@@ -30,7 +30,7 @@ type ManagedScalingConstraints struct {
 	//
 	// 0
 	MaxOnDemandCapacity *int32 `json:"MaxOnDemandCapacity,omitempty" xml:"MaxOnDemandCapacity,omitempty"`
-	// The minimum number of nodes in a node group.
+	// The minimum value.
 	//
 	// example:
 	//

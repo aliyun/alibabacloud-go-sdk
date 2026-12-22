@@ -22,19 +22,19 @@ type iListScriptsResponseBody interface {
 }
 
 type ListScriptsResponseBody struct {
-	// The maximum number of entries returned in the request.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token that is used to start the next query.
+	// The token that marks the position of the returned data.
 	//
 	// example:
 	//
 	// dd6b1b2a-5837-5237-abe4-ff0c89568982
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListScriptsResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The list of scripts.
 	Scripts []*ListScriptsResponseBodyScripts `json:"Scripts,omitempty" xml:"Scripts,omitempty" type:"Repeated"`
-	// The total number of entries that meet the request conditions.
+	// The total number of records that meet the query conditions.
 	//
 	// example:
 	//
@@ -123,37 +123,37 @@ type ListScriptsResponseBodyScripts struct {
 	//
 	// ListScripts
 	Action *string `json:"Action,omitempty" xml:"Action,omitempty"`
-	// The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL.
+	// The time when the execution ended. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1639715635819
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The policy used to handle an execution failure. Valid values:
+	// The strategy to use when execution fails. Valid values:
 	//
-	// - FAILED_CONTINUE: Continue the execution.
+	// - FAILED_CONTINUE: Continue execution after a failure.
 	//
-	// - FAILED_BLOCK: Block the execution.
+	// - FAILED_BLOCK: Block execution after a failure.
 	//
 	// example:
 	//
 	// FAILED_CONTINUE
 	ExecutionFailStrategy *string `json:"ExecutionFailStrategy,omitempty" xml:"ExecutionFailStrategy,omitempty"`
-	// The time to execute the script. Valid values:
+	// The timing of execution. Valid values:
 	//
-	// - BEFORE_INSTALL: before application installation.
+	// - BEFORE_INSTALL: Before application installation.
 	//
-	// - AFTER_STARTED: after application startup.
+	// - AFTER_STARTED: After application startup.
 	//
 	// example:
 	//
 	// BEFORE_INSTALL
 	ExecutionMoment *string `json:"ExecutionMoment,omitempty" xml:"ExecutionMoment,omitempty"`
-	// The execution status of the script. This parameter is returned only when `ScriptType` is set to `NORMAL`. Valid values:
+	// The execution state of the script. This parameter is returned only when ScriptType is set to NORMAL. Valid values:
 	//
-	// - SCRIPT_COMPLETED: The script is successfully executed.
+	// - SCRIPT_COMPLETED: The script is executed successfully.
 	//
-	// - SCRIPT_SUBMISSION_FAILED: The script fails to be executed.
+	// - SCRIPT_SUBMISSION_FAILED: The script execution failed.
 	//
 	// - SCRIPT_RUNNING: The script is being executed.
 	//
@@ -161,7 +161,7 @@ type ListScriptsResponseBodyScripts struct {
 	//
 	// SCRIPT_COMPLETED
 	ExecutionState *string `json:"ExecutionState,omitempty" xml:"ExecutionState,omitempty"`
-	// The time when the script was last updated.
+	// The time when the script was last modified. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -175,31 +175,31 @@ type ListScriptsResponseBodyScripts struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The runtime parameters of the script.
+	// The execution parameters of the script.
 	//
 	// example:
 	//
 	// --mode=client -h -p
 	ScriptArgs *string `json:"ScriptArgs,omitempty" xml:"ScriptArgs,omitempty"`
-	// The script ID.
+	// The ID of the script.
 	//
 	// example:
 	//
 	// cs-bf25219d103043a0820613e32781****
 	ScriptId *string `json:"ScriptId,omitempty" xml:"ScriptId,omitempty"`
-	// The script name.
+	// The name of the script.
 	//
 	// example:
 	//
 	// check_env
 	ScriptName *string `json:"ScriptName,omitempty" xml:"ScriptName,omitempty"`
-	// The script path.
+	// The path of the script.
 	//
 	// example:
 	//
 	// oss://bucket1/check_evn.sh
 	ScriptPath *string `json:"ScriptPath,omitempty" xml:"ScriptPath,omitempty"`
-	// The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL.
+	// The time when the execution started. This parameter is returned only when ScriptType is set to NORMAL. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

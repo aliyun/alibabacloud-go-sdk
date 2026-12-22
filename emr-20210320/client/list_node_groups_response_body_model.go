@@ -22,19 +22,19 @@ type iListNodeGroupsResponseBody interface {
 }
 
 type ListNodeGroupsResponseBody struct {
-	// The maximum number of entries returned for the request.
+	// The maximum number of records returned for the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token to retrieve the next page of results. An empty value indicates that all results have been returned.
+	// The token that indicates the position of the data read. An empty value indicates that all data has been read.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// An array of node groups.
+	// The array of node groups.
 	NodeGroups []*NodeGroup `json:"NodeGroups,omitempty" xml:"NodeGroups,omitempty" type:"Repeated"`
 	// The request ID.
 	//
@@ -42,7 +42,7 @@ type ListNodeGroupsResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that match the query conditions.
+	// The total number of records that meet the query conditions.
 	//
 	// example:
 	//

@@ -16,7 +16,7 @@ type iSpotBidPrice interface {
 }
 
 type SpotBidPrice struct {
-	// The maximum hourly bid price for the instance, with up to three decimal places. This parameter applies only when `SpotStrategy` is set to `SpotWithPriceLimit`.
+	// The maximum hourly bid price for the instance. The value supports up to three decimal places. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit.
 	//
 	// example:
 	//

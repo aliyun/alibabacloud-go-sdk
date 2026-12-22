@@ -28,37 +28,37 @@ type iAutoScalingConstraints interface {
 }
 
 type AutoScalingConstraints struct {
-	// 按负载伸缩指标单位描述。
+	// The load-based scaling metric unit descriptions.
 	AutoScalingMetricUnits []*MetricUnitValue `json:"AutoScalingMetricUnits,omitempty" xml:"AutoScalingMetricUnits,omitempty" type:"Repeated"`
-	// 默认按负载弹性伸缩规则列表
+	// The list of default load-based elastic scaling rules.
 	DefaultMetricTriggeredRules []*ScalingRule `json:"DefaultMetricTriggeredRules,omitempty" xml:"DefaultMetricTriggeredRules,omitempty" type:"Repeated"`
-	// 单次伸缩活动最大扩缩容节点数量。
+	// The maximum number of nodes adjusted per scaling activity.
 	//
 	// example:
 	//
 	// 1000
 	MaxAdjustmentValue *int32 `json:"MaxAdjustmentValue,omitempty" xml:"MaxAdjustmentValue,omitempty"`
-	// 按负载规则数量最大值。
+	// The maximum number of load-based rules.
 	//
 	// example:
 	//
 	// 10
 	MaxByLoadRuleCount *int32 `json:"MaxByLoadRuleCount,omitempty" xml:"MaxByLoadRuleCount,omitempty"`
-	// 按时间规则数量最大值。
+	// The maximum number of time-based rules.
 	//
 	// example:
 	//
 	// 10
 	MaxByTimeRuleCount *int32 `json:"MaxByTimeRuleCount,omitempty" xml:"MaxByTimeRuleCount,omitempty"`
-	// 支持的按负载弹性伸缩指标Tag列表。
+	// The list of supported load-based elastic scaling metric tags.
 	SupportMetricTags []*AutoScalingConstraintsSupportMetricTags `json:"SupportMetricTags,omitempty" xml:"SupportMetricTags,omitempty" type:"Repeated"`
-	// 支持的按负载弹性伸缩指标列表。
+	// The list of supported load-based elastic scaling metrics.
 	//
 	// example:
 	//
 	// ["YarnRootAvailableMemoryUsage","YarnRootAvailableVcores"]
 	SupportMetrics []*string `json:"SupportMetrics,omitempty" xml:"SupportMetrics,omitempty" type:"Repeated"`
-	// 支持的弹性伸缩规则类型。
+	// The supported elastic scaling rule types.
 	//
 	// example:
 	//
@@ -178,9 +178,13 @@ func (s *AutoScalingConstraints) Validate() error {
 }
 
 type AutoScalingConstraintsSupportMetricTags struct {
-	// 指标名称。
+	// The metric name.
+	//
+	// example:
+	//
+	// YarnRootAvailableMemoryUsage
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// 指标Tag。
+	// The metric tag.
 	Tags []*Tag `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 

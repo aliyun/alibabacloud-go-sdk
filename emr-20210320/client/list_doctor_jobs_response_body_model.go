@@ -22,15 +22,15 @@ type iListDoctorJobsResponseBody interface {
 }
 
 type ListDoctorJobsResponseBody struct {
-	// The information about the jobs.
+	// The task list information.
 	Data []*ListDoctorJobsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of entries returned.
+	// The maximum number of entries returned in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token.
+	// The pagination token that indicates the position of the next query.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListDoctorJobsResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of entries that meet the query conditions.
 	//
 	// example:
 	//
@@ -117,73 +117,73 @@ func (s *ListDoctorJobsResponseBody) Validate() error {
 }
 
 type ListDoctorJobsResponseBodyData struct {
-	// The ID of the job that was submitted to YARN.
+	// The ID of the task submitted to YARN.
 	//
 	// example:
 	//
 	// application_1607584549220_*****
 	AppId *string `json:"AppId,omitempty" xml:"AppId,omitempty"`
-	// The name of the job.
+	// The name of the task.
 	//
 	// example:
 	//
 	// tpcds
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
-	// The total running time of the job. Unit: milliseconds.
+	// The total running time of the task, in milliseconds.
 	//
 	// example:
 	//
 	// 242
 	ElapsedTime *int64 `json:"ElapsedTime,omitempty" xml:"ElapsedTime,omitempty"`
-	// The final state of the job. Valid values:
+	// The final execution status of the application. Valid values:
 	//
-	// 	- SUCCEEDED
+	// 	- SUCCEEDED: The application succeeded.
 	//
-	// 	- FAILED
+	// 	- FAILED: The application failed.
 	//
-	// 	- KILLED
+	// 	- KILLED: The application was killed.
 	//
-	// 	- ENDED
+	// 	- ENDED: The application ended.
 	//
-	// 	- UNDEFINED
+	// 	- UNDEFINED: The status is undefined.
 	//
 	// example:
 	//
 	// KILLED
 	FinalStatus *string `json:"FinalStatus,omitempty" xml:"FinalStatus,omitempty"`
-	// The end time of the job. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The time when the task was finished. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1683690929000
 	FinishTime *int64 `json:"FinishTime,omitempty" xml:"FinishTime,omitempty"`
-	// The time when the job was started. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The time when the task was started. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1672148400000
 	LaunchTime *int64 `json:"LaunchTime,omitempty" xml:"LaunchTime,omitempty"`
-	// The data about the metrics.
+	// The metric data.
 	Metrics *ListDoctorJobsResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
-	// The YARN queue to which the job was submitted.
+	// The YARN queue to which the task was submitted.
 	//
 	// example:
 	//
 	// DW
 	Queue *string `json:"Queue,omitempty" xml:"Queue,omitempty"`
-	// The time when the job was submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The time when the task was submitted. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1675180800000
 	StartTime *int64 `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The running state of the job. Valid values:
+	// The execution state of the application. Valid values:
 	//
-	// 	- FINISHED
+	// 	- FINISHED: The application is finished.
 	//
-	// 	- FAILED
+	// 	- FAILED: The application failed.
 	//
-	// 	- KILLED
+	// 	- KILLED: The application was killed.
 	//
 	// example:
 	//
@@ -195,7 +195,7 @@ type ListDoctorJobsResponseBodyData struct {
 	//
 	// SPARK
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The username that was used to submit the job.
+	// The username of the user who submitted the task.
 	//
 	// example:
 	//
@@ -329,7 +329,7 @@ func (s *ListDoctorJobsResponseBodyData) Validate() error {
 }
 
 type ListDoctorJobsResponseBodyDataMetrics struct {
-	// The amount of memory consumed.
+	// The memory usage.
 	MemSeconds *ListDoctorJobsResponseBodyDataMetricsMemSeconds `json:"MemSeconds,omitempty" xml:"MemSeconds,omitempty" type:"Struct"`
 	// The CPU usage.
 	VcoreSeconds *ListDoctorJobsResponseBodyDataMetricsVcoreSeconds `json:"VcoreSeconds,omitempty" xml:"VcoreSeconds,omitempty" type:"Struct"`

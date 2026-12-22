@@ -42,7 +42,7 @@ type iNode interface {
 }
 
 type Node struct {
-	// Whether auto-renewal is enabled for the node. Valid values:
+	// Specifies whether auto-renewal is enabled for the node. Valid values:
 	//
 	// - true: Auto-renewal is enabled.
 	//
@@ -58,37 +58,41 @@ type Node struct {
 	//
 	// 1
 	AutoRenewDuration *int32 `json:"AutoRenewDuration,omitempty" xml:"AutoRenewDuration,omitempty"`
-	// The unit of the auto-renewal duration.
+	// The unit of the auto-renewal duration for the node.
 	//
 	// example:
 	//
 	// Month
 	AutoRenewDurationUnit *string `json:"AutoRenewDurationUnit,omitempty" xml:"AutoRenewDurationUnit,omitempty"`
-	// The creation time of the node.
+	// The time when the node was created.
 	//
 	// example:
 	//
 	// 1603728394857
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The expiration time of the node.
+	// The time when the node expires.
 	//
 	// example:
 	//
 	// 1603728394857
 	ExpireTime *int64 `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The instance type of the node. This corresponds to an ECS instance type. You can call the ECS [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the available instance types.
+	// The instance type, which corresponds to the ECS instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation of ECS to retrieve available instance types.
 	//
 	// example:
 	//
 	// ecs.g7.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// The maintenance status of the node. Valid values:
+	// The O&M mode status. Valid values:
 	//
-	// - ON: The node is in maintenance mode.
+	// - ON: The node is in O&M mode.
 	//
-	// - OFF: The node is not in maintenance mode.
+	// - OFF: The node is not in O&M mode.
 	//
-	// If this parameter is empty, the node is not in maintenance mode.
+	// An empty value indicates that the node is not in O&M mode.
+	//
+	// example:
+	//
+	// ON
 	MaintenanceStatus *string `json:"MaintenanceStatus,omitempty" xml:"MaintenanceStatus,omitempty"`
 	// The ID of the node group.
 	//
@@ -98,11 +102,11 @@ type Node struct {
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
 	// The type of the node group. Valid values:
 	//
-	// - MASTER: A master node group.
+	// - MASTER: master node group
 	//
-	// - CORE: A core node group.
+	// - CORE: core node group
 	//
-	// - TASK: A task node group.
+	// - TASK: task node group
 	//
 	// example:
 	//
@@ -120,37 +124,37 @@ type Node struct {
 	//
 	// core1-1
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The state of the node. Valid values:
+	// The status of the node. Valid values:
 	//
 	// - Pending: The node is being created.
 	//
-	// - Starting: The node is starting up.
+	// - Starting: The node is starting.
 	//
-	// - Running: The node is operational and running services.
+	// - Running: The node is running.
 	//
-	// - Stopping: The node is shutting down.
+	// - Stopping: The node is stopping.
 	//
-	// - Stopped: The node is powered off.
+	// - Stopped: The node is stopped.
 	//
-	// - Terminated: The node has been permanently deleted.
+	// - Terminated: The node is terminated.
 	//
 	// example:
 	//
 	// Running
 	NodeState *string `json:"NodeState,omitempty" xml:"NodeState,omitempty"`
-	// The private IP address of the node.
+	// The private IP address.
 	//
 	// example:
 	//
-	// ``10.10.**.**``
+	// `10.10.**.**`
 	PrivateIp *string `json:"PrivateIp,omitempty" xml:"PrivateIp,omitempty"`
-	// The public IP address of the node.
+	// The public IP address.
 	//
 	// example:
 	//
 	// 42.1.1.**
 	PublicIp *string `json:"PublicIp,omitempty" xml:"PublicIp,omitempty"`
-	// The ID of the zone.
+	// The zone ID.
 	//
 	// example:
 	//

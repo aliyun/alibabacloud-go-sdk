@@ -16,7 +16,7 @@ type iGetDoctorHBaseClusterResponseBody interface {
 }
 
 type GetDoctorHBaseClusterResponseBody struct {
-	// The returned data.
+	// The response data.
 	Data *GetDoctorHBaseClusterResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
 	// The request ID.
 	//
@@ -62,7 +62,7 @@ func (s *GetDoctorHBaseClusterResponseBody) Validate() error {
 }
 
 type GetDoctorHBaseClusterResponseBodyData struct {
-	// The analysis result.
+	// The analysis results.
 	Analysis *GetDoctorHBaseClusterResponseBodyDataAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
 	// The metric information.
 	Metrics *GetDoctorHBaseClusterResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
@@ -141,29 +141,29 @@ func (s *GetDoctorHBaseClusterResponseBodyDataAnalysis) Validate() error {
 type GetDoctorHBaseClusterResponseBodyDataMetrics struct {
 	// The average load.
 	AvgLoad *GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad `json:"AvgLoad,omitempty" xml:"AvgLoad,omitempty" type:"Struct"`
-	// The number of read requests in a day.
+	// The number of daily read requests.
 	DailyReadRequest *GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest `json:"DailyReadRequest,omitempty" xml:"DailyReadRequest,omitempty" type:"Struct"`
-	// The number of write requests in a day.
+	// The number of daily write requests.
 	DailyWriteRequest *GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest `json:"DailyWriteRequest,omitempty" xml:"DailyWriteRequest,omitempty" type:"Struct"`
-	// The memory size.
+	// The heap memory size.
 	MemHeap *GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap `json:"MemHeap,omitempty" xml:"MemHeap,omitempty" type:"Struct"`
 	// The normal average load.
 	NormalAvgLoad *GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad `json:"NormalAvgLoad,omitempty" xml:"NormalAvgLoad,omitempty" type:"Struct"`
-	// The region balance degree.
+	// The region balance.
 	RegionBalance *GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance `json:"RegionBalance,omitempty" xml:"RegionBalance,omitempty" type:"Struct"`
 	// The number of regions.
 	RegionCount *GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount `json:"RegionCount,omitempty" xml:"RegionCount,omitempty" type:"Struct"`
-	// The number of region servers.
+	// The number of RegionServers.
 	RegionServerCount *GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount `json:"RegionServerCount,omitempty" xml:"RegionServerCount,omitempty" type:"Struct"`
-	// The number of StoreFiles.
+	// The number of store files.
 	StoreFileCount *GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount `json:"StoreFileCount,omitempty" xml:"StoreFileCount,omitempty" type:"Struct"`
 	// The number of tables.
 	TableCount *GetDoctorHBaseClusterResponseBodyDataMetricsTableCount `json:"TableCount,omitempty" xml:"TableCount,omitempty" type:"Struct"`
-	// The size of the cluster.
+	// The cluster size.
 	TotalDataSize *GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize `json:"TotalDataSize,omitempty" xml:"TotalDataSize,omitempty" type:"Struct"`
 	// The total number of read requests.
 	TotalReadRequest *GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest `json:"TotalReadRequest,omitempty" xml:"TotalReadRequest,omitempty" type:"Struct"`
-	// The total number of requests in the cluster.
+	// The total number of cluster requests.
 	TotalRequest *GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest `json:"TotalRequest,omitempty" xml:"TotalRequest,omitempty" type:"Struct"`
 	// The total number of write requests.
 	TotalWriteRequest *GetDoctorHBaseClusterResponseBodyDataMetricsTotalWriteRequest `json:"TotalWriteRequest,omitempty" xml:"TotalWriteRequest,omitempty" type:"Struct"`
@@ -378,25 +378,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetrics) Validate() error {
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The average load under normal working conditions
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// avgLoad
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -453,25 +453,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsAvgLoad) Validate() error {
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of read requests per day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// dailyReadRequest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -528,25 +528,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsDailyReadRequest) Validate(
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of write requests per day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// dailyWriteRequest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -603,25 +603,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsDailyWriteRequest) Validate
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Memory heap usage in megabytes (MB)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// memHeap
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -678,25 +678,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsMemHeap) Validate() error {
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The average load under normal working conditions
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// normalAvgLoad
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -753,25 +753,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsNormalAvgLoad) Validate() e
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// The ability to evenly distribute Regions on different RegionServer nodes
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// regionBalance
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -828,25 +828,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsRegionBalance) Validate() e
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of regions count
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// regionCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -903,25 +903,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsRegionCount) Validate() err
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of region servers count
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// regionServerCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -978,25 +978,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsRegionServerCount) Validate
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of store files
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// storeFileCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1053,25 +1053,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsStoreFileCount) Validate() 
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsTableCount struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Number of tables
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// tableCount
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1128,25 +1128,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsTableCount) Validate() erro
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total data size in megabytes (MB)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalDataSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1203,25 +1203,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsTotalDataSize) Validate() e
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total number of read requests
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalReadRequest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1278,25 +1278,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsTotalReadRequest) Validate(
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total number of requests
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalRequest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -1353,25 +1353,25 @@ func (s *GetDoctorHBaseClusterResponseBodyDataMetricsTotalRequest) Validate() er
 }
 
 type GetDoctorHBaseClusterResponseBodyDataMetricsTotalWriteRequest struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total number of write requests
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// totalWriteRequest
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// ""
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//

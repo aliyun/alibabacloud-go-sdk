@@ -22,27 +22,27 @@ type iListApplicationConfigsResponseBody interface {
 }
 
 type ListApplicationConfigsResponseBody struct {
-	// The application configurations.
+	// The list of application configurations.
 	ApplicationConfigs []*ListApplicationConfigsResponseBodyApplicationConfigs `json:"ApplicationConfigs,omitempty" xml:"ApplicationConfigs,omitempty" type:"Repeated"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The page number of the next page returned.
+	// The pagination token.
 	//
 	// example:
 	//
 	// 1
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 9E3A7161-EB7B-172B-8D18-FFB06BA3****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of pages returned.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type ListApplicationConfigsResponseBodyApplicationConfigs struct {
 	//
 	// HDFS
 	ApplicationName *string `json:"ApplicationName,omitempty" xml:"ApplicationName,omitempty"`
-	// The status of the configuration value.
+	// The effective status of the configuration value.
 	//
 	// example:
 	//
@@ -147,13 +147,13 @@ type ListApplicationConfigsResponseBodyApplicationConfigs struct {
 	//
 	// 2
 	ConfigItemValue *string `json:"ConfigItemValue,omitempty" xml:"ConfigItemValue,omitempty"`
-	// The creation time.
+	// The time when the configuration item was created. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1628589439114
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// Indicates whether the configurations are custom.
+	// Indicates whether the configuration is custom.
 	//
 	// example:
 	//
@@ -171,25 +171,25 @@ type ListApplicationConfigsResponseBodyApplicationConfigs struct {
 	//
 	// 2
 	InitValue *string `json:"InitValue,omitempty" xml:"InitValue,omitempty"`
-	// The person who modified the configurations.
+	// The user who modified the configuration item.
 	//
 	// example:
 	//
 	// 170906468757****
 	Modifier *string `json:"Modifier,omitempty" xml:"Modifier,omitempty"`
-	// The node group ID.
+	// The ID of the node group.
 	//
 	// example:
 	//
 	// ng-d555335ced5****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The node ID.
+	// The ID of the node.
 	//
 	// example:
 	//
 	// i-bp18y0ng3qqxog4mw****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// The update time.
+	// The time when the configuration item was updated. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

@@ -18,9 +18,9 @@ type iGetApiTemplateResponseBody interface {
 type GetApiTemplateResponseBody struct {
 	// Deprecated
 	//
-	// The content of the API operation template.
+	// The API template content.
 	Data *ApiTemplate `json:"Data,omitempty" xml:"Data,omitempty"`
-	// Request ID.
+	// The request ID.
 	//
 	// example:
 	//

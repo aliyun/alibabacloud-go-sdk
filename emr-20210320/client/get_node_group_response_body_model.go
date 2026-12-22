@@ -18,7 +18,7 @@ type iGetNodeGroupResponseBody interface {
 type GetNodeGroupResponseBody struct {
 	// The node group.
 	NodeGroup *NodeGroup `json:"NodeGroup,omitempty" xml:"NodeGroup,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

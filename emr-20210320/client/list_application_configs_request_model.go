@@ -64,13 +64,13 @@ type ListApplicationConfigsRequest struct {
 	//
 	// 2
 	ConfigItemValue *string `json:"ConfigItemValue,omitempty" xml:"ConfigItemValue,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The page number of the next page returned.
+	// The pagination token.
 	//
 	// example:
 	//
@@ -82,7 +82,7 @@ type ListApplicationConfigsRequest struct {
 	//
 	// ng-d555335ced5c****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The node ID.
+	// The ID of the node.
 	//
 	// example:
 	//

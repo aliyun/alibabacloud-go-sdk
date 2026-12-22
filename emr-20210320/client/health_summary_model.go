@@ -26,30 +26,44 @@ type iHealthSummary interface {
 }
 
 type HealthSummary struct {
+	// The bad count.
+	//
 	// example:
 	//
 	// 2
 	BadCount *int64 `json:"BadCount,omitempty" xml:"BadCount,omitempty"`
+	// The good count.
+	//
 	// example:
 	//
 	// 2
 	GoodCount *int64 `json:"GoodCount,omitempty" xml:"GoodCount,omitempty"`
+	// The none count.
+	//
 	// example:
 	//
 	// 0
 	NoneCount *int64 `json:"NoneCount,omitempty" xml:"NoneCount,omitempty"`
+	// The stopped count.
+	//
 	// example:
 	//
 	// 2
 	StoppedCount *int64 `json:"StoppedCount,omitempty" xml:"StoppedCount,omitempty"`
+	// The total count of component instances.
+	//
 	// example:
 	//
 	// 8
 	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The unknown count.
+	//
 	// example:
 	//
 	// 0
 	UnknownCount *int64 `json:"UnknownCount,omitempty" xml:"UnknownCount,omitempty"`
+	// The warning count.
+	//
 	// example:
 	//
 	// 2

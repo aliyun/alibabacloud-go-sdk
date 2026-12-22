@@ -26,7 +26,7 @@ type iListUsersResponseBody interface {
 type ListUsersResponseBody struct {
 	// Deprecated
 	//
-	// Indicates whether the user is an admin user. Valid values:
+	// Indicates whether the user is an administrator. Valid values:
 	//
 	// - true
 	//
@@ -36,13 +36,13 @@ type ListUsersResponseBody struct {
 	//
 	// False
 	IsAdmin *bool `json:"IsAdmin,omitempty" xml:"IsAdmin,omitempty"`
-	// The maximum number of entries returned.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token. It can be used in the next request to retrieve a new page of results.
+	// The token that indicates the position of the read data.
 	//
 	// example:
 	//
@@ -54,13 +54,13 @@ type ListUsersResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records that meet the request conditions.
 	//
 	// example:
 	//
 	// 200
 	TotalCount *int32 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	// The users.
+	// The list of users.
 	Users []*ListUsersResponseBodyUsers `json:"Users,omitempty" xml:"Users,omitempty" type:"Repeated"`
 }
 
@@ -140,25 +140,25 @@ func (s *ListUsersResponseBody) Validate() error {
 }
 
 type ListUsersResponseBodyUsers struct {
-	// The creation time.
+	// The creation time. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1509338726362
 	CreateTime *int64 `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The remarks.
+	// The description.
 	//
 	// example:
 	//
 	// Add test user
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The Base64-encoded content of the keytab file.
+	// The Base64-encoded keytab content.
 	//
 	// example:
 	//
 	// DBEDASDF==
 	KeytabHex *string `json:"KeytabHex,omitempty" xml:"KeytabHex,omitempty"`
-	// The Lightweight Directory Access Protocol (LDAP) link.
+	// The LDAP URL.
 	//
 	// example:
 	//

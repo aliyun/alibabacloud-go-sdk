@@ -20,10 +20,30 @@ type iToleration interface {
 }
 
 type Toleration struct {
-	Effect   *string `json:"Effect,omitempty" xml:"Effect,omitempty"`
-	Key      *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The node taint effect to tolerate. For example, NoSchedule indicates that new pods that do not tolerate this taint are not scheduled to the node.
+	//
+	// example:
+	//
+	// NoSchedule
+	Effect *string `json:"Effect,omitempty" xml:"Effect,omitempty"`
+	// The key that matches the node taint.
+	//
+	// example:
+	//
+	// dedicated
+	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
+	// The matching method for the key and value. For example, Equal indicates matching by key and value.
+	//
+	// example:
+	//
+	// Equal
 	Operator *string `json:"Operator,omitempty" xml:"Operator,omitempty"`
-	Value    *string `json:"Value,omitempty" xml:"Value,omitempty"`
+	// The value that matches the node taint.
+	//
+	// example:
+	//
+	// stateful
+	Value *string `json:"Value,omitempty" xml:"Value,omitempty"`
 }
 
 func (s Toleration) String() string {

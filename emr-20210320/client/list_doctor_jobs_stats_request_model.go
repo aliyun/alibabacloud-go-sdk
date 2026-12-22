@@ -38,43 +38,43 @@ type ListDoctorJobsStatsRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The range of end time. You can filter jobs whose end time falls within the specified time range.
+	// The end time range. This parameter is used to filter tasks whose end time falls within a specified time range.
 	EndRange *ListDoctorJobsStatsRequestEndRange `json:"EndRange,omitempty" xml:"EndRange,omitempty" type:"Struct"`
-	// The fields that are used for grouping data.
+	// The list of grouping fields.
 	//
-	// Currently, only the first value is used for grouping data. Combinations of multiple values will be supported in the future.
+	// Currently, only the first value is used. Multiple cross-grouping fields will be supported in the future.
 	//
 	// example:
 	//
-	// null
+	// ["type"]
 	GroupBy []*string `json:"GroupBy,omitempty" xml:"GroupBy,omitempty" type:"Repeated"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of records to return in a single request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the request to retrieve a new page of results.
+	// The pagination token that specifies the position from which to start reading.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The field that you use to sort the query results. Valid values:
+	// The sort field. Valid values:
 	//
-	// 	- vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running
+	// - vcoreSeconds: The CPU usage of the task.
 	//
-	// 	- memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running
+	// - memSeconds: The memory usage of the task.
 	//
 	// example:
 	//
 	// vcoreSeconds
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The order in which you want to sort the query results. Valid values:
+	// The sort order. Valid values:
 	//
-	// 	- ASC: in ascending order
+	// - ASC: Ascending order.
 	//
-	// 	- DESC: in descending order
+	// - DESC: Descending order.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type ListDoctorJobsStatsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The range of start time. You can filter jobs whose start time falls within the specified time range.
+	// The start time range. This parameter is used to filter tasks whose start time falls within a specified time range.
 	StartRange *ListDoctorJobsStatsRequestStartRange `json:"StartRange,omitempty" xml:"StartRange,omitempty" type:"Struct"`
 }
 
@@ -196,13 +196,13 @@ func (s *ListDoctorJobsStatsRequest) Validate() error {
 }
 
 type ListDoctorJobsStatsRequestEndRange struct {
-	// The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The end of the task end time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1680019200000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.
+	// The start of the task end time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -241,13 +241,13 @@ func (s *ListDoctorJobsStatsRequestEndRange) Validate() error {
 }
 
 type ListDoctorJobsStatsRequestStartRange struct {
-	// The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The end of the task submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1666406820000
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The start of the task submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

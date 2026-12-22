@@ -22,7 +22,7 @@ type GetAutoScalingPolicyResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The Auto Scaling policy.
+	// The elastic scaling policy.
 	ScalingPolicy *GetAutoScalingPolicyResponseBodyScalingPolicy `json:"ScalingPolicy,omitempty" xml:"ScalingPolicy,omitempty" type:"Struct"`
 }
 
@@ -68,7 +68,7 @@ type GetAutoScalingPolicyResponseBodyScalingPolicy struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The constraints on the minimum and maximum number of nodes in the node group.
+	// The maximum and minimum limits on the number of nodes in the node group.
 	Constraints *GetAutoScalingPolicyResponseBodyScalingPolicyConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty" type:"Struct"`
 	// The node group ID.
 	//
@@ -76,7 +76,7 @@ type GetAutoScalingPolicyResponseBodyScalingPolicy struct {
 	//
 	// ng-869471354ecd****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The scaling policy ID.
+	// The ID of the scaling policy.
 	//
 	// example:
 	//
@@ -158,17 +158,13 @@ func (s *GetAutoScalingPolicyResponseBodyScalingPolicy) Validate() error {
 }
 
 type GetAutoScalingPolicyResponseBodyScalingPolicyConstraints struct {
-	// The maximum number of nodes in the node group.
-	//
-	// Default value: 2000.
+	// The maximum number of nodes in the node group. Default value: 2000.
 	//
 	// example:
 	//
 	// 2000
 	MaxCapacity *int32 `json:"MaxCapacity,omitempty" xml:"MaxCapacity,omitempty"`
-	// The minimum number of nodes in the node group.
-	//
-	// Default value: 0.
+	// The minimum number of nodes in the node group. Default value: 0.
 	//
 	// example:
 	//
@@ -209,9 +205,9 @@ func (s *GetAutoScalingPolicyResponseBodyScalingPolicyConstraints) Validate() er
 type GetAutoScalingPolicyResponseBodyScalingPolicyScalingRules struct {
 	// The type of the scaling activity. Valid values:
 	//
-	// - SCALE_OUT: scale-out.
+	// - SCALE_OUT: scale-out
 	//
-	// - SCALE_IN: scale-in.
+	// - SCALE_IN: scale-in
 	//
 	// example:
 	//
@@ -223,28 +219,29 @@ type GetAutoScalingPolicyResponseBodyScalingPolicyScalingRules struct {
 	//
 	// CHANGE_IN_CAPACITY
 	AdjustmentType *string `json:"AdjustmentType,omitempty" xml:"AdjustmentType,omitempty"`
-	// The adjustment value. The value must be a positive integer. It specifies the number of instances to add or remove.
+	// The adjustment value. The value must be a positive number and represents the number of instances to be added or removed.
 	//
 	// example:
 	//
 	// 100
-	AdjustmentValue   *int32             `json:"AdjustmentValue,omitempty" xml:"AdjustmentValue,omitempty"`
+	AdjustmentValue *int32 `json:"AdjustmentValue,omitempty" xml:"AdjustmentValue,omitempty"`
+	// The time zone information.
 	CollationTimeZone *CollationTimeZone `json:"CollationTimeZone,omitempty" xml:"CollationTimeZone,omitempty"`
-	// The description of the metric-based scaling rule.
+	// The description of load-based scaling.
 	MetricsTrigger *MetricsTrigger `json:"MetricsTrigger,omitempty" xml:"MetricsTrigger,omitempty"`
-	// The name of the scaling rule.
+	// The name of the elastic scaling rule.
 	//
 	// example:
 	//
 	// scaling-out-memory
 	RuleName *string `json:"RuleName,omitempty" xml:"RuleName,omitempty"`
-	// The description of the time-based scaling rule.
+	// The description of time-based scaling.
 	TimeTrigger *TimeTrigger `json:"TimeTrigger,omitempty" xml:"TimeTrigger,omitempty"`
 	// The type of the scaling rule. Valid values:
 	//
-	// - TIME_TRIGGER: a time-based scaling rule.
+	// - TIME_TRIGGER: time-based scaling
 	//
-	// - METRICS_TRIGGER: a metric-based scaling rule.
+	// - METRICS_TRIGGER: load-based scaling
 	//
 	// example:
 	//

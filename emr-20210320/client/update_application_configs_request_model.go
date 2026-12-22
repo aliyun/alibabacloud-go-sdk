@@ -35,10 +35,6 @@ type UpdateApplicationConfigsRequest struct {
 	// The list of application configurations.
 	//
 	// This parameter is required.
-	//
-	// example:
-	//
-	// CLUSTER
 	ApplicationConfigs []*UpdateApplicationConfig `json:"ApplicationConfigs,omitempty" xml:"ApplicationConfigs,omitempty" type:"Repeated"`
 	// The application name.
 	//
@@ -56,23 +52,23 @@ type UpdateApplicationConfigsRequest struct {
 	//
 	// c-e6a9d46e9267****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The operation on the configuration items. Valid values:
+	// The configuration item action. Valid values:
 	//
-	// - ADD: Adds configuration items.
+	// - ADD: Add.
 	//
-	// - UPDATE: Updates configuration items.
+	// - UPDATE: Update.
 	//
-	// - DELETE: Deletes configuration items.
+	// - DELETE: Delete.
 	//
 	// example:
 	//
 	// ADD
 	ConfigAction *string `json:"ConfigAction,omitempty" xml:"ConfigAction,omitempty"`
-	// The scope of the configuration operation. Valid values:
+	// The configuration scope. Valid values:
 	//
-	// - CLUSTER: The cluster level.
+	// - CLUSTER: Cluster level.
 	//
-	// - NODE_GROUP: The node group level.
+	// - NODE_GROUP: Node group level.
 	//
 	// example:
 	//
@@ -96,9 +92,7 @@ type UpdateApplicationConfigsRequest struct {
 	//
 	// i-bp1cudc25w2bfwl5****
 	NodeId *string `json:"NodeId,omitempty" xml:"NodeId,omitempty"`
-	// Specifies whether to refresh the configurations.
-	//
-	// The default value is true.
+	// Specifies whether to refresh the configuration. Default value: true.
 	//
 	// example:
 	//

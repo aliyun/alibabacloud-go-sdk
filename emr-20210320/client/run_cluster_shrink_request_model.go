@@ -50,21 +50,21 @@ type iRunClusterShrinkRequest interface {
 }
 
 type RunClusterShrinkRequest struct {
-	// The application configurations. The number of array elements N can range from 1 to 1000.
+	// The application configurations. The array element count N ranges from 1 to 1000.
 	ApplicationConfigsShrink *string `json:"ApplicationConfigs,omitempty" xml:"ApplicationConfigs,omitempty"`
-	// The list of applications. The number of array elements N can range from 1 to 100.
+	// The list of applications. The array element count N ranges from 1 to 100.
 	//
 	// This parameter is required.
 	ApplicationsShrink *string `json:"Applications,omitempty" xml:"Applications,omitempty"`
-	// The array of bootstrap scripts. The number of array elements N can range from 1 to 10.
+	// The bootstrap script array. The array element count N ranges from 1 to 10.
 	BootstrapScriptsShrink *string `json:"BootstrapScripts,omitempty" xml:"BootstrapScripts,omitempty"`
-	// A client token to ensure the idempotence of the request. Multiple calls with the same client token return the same result and create only one cluster.
+	// The client token for idempotence. Calls with the same client token return the same result, and a maximum of one cluster is created for the same client token.
 	//
 	// example:
 	//
 	// A7D960FA-6DBA-5E07-8746-A63E3E4D****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character. It cannot start with http\\:// or https\\://. It can contain Chinese characters, letters, digits, colons (:), underscores (_), periods (.), or hyphens (-).
+	// The cluster name. The name must be 1 to 128 characters in length. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain Chinese characters, English letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).
 	//
 	// This parameter is required.
 	//
@@ -74,19 +74,19 @@ type RunClusterShrinkRequest struct {
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
 	// The cluster type. Valid values:
 	//
-	// - DATALAKE: new data lake.
+	// - DATALAKE: new data lake
 	//
-	// - OLAP: data analytics.
+	// - OLAP: data analytics
 	//
-	// - DATAFLOW: real-time data stream.
+	// - DATAFLOW: real-time data streaming
 	//
-	// - DATASERVING: DataService Studio.
+	// - DATASERVING: data serving
 	//
-	// - CUSTOM: custom cluster.
+	// - CUSTOM: custom colocation cluster
 	//
-	// - HADOOP: legacy data lake. This value is not recommended. Use the new data lake cluster type instead.
+	// - HADOOP: legacy data lake (deprecated, use the new data lake)
 	//
-	// If you create an EMR cluster for the first time after 17:00 (UTC+8) on December 19, 2022, you cannot select HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER as the cluster type.
+	// If you create an EMR cluster for the first time after 17:00 on December 19, 2022 (UTC+8), you cannot select the HADOOP, DATA_SCIENCE, PRESTO, or ZOOKEEPER cluster type.
 	//
 	// This parameter is required.
 	//
@@ -96,9 +96,9 @@ type RunClusterShrinkRequest struct {
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
 	// Specifies whether to enable deletion protection for the cluster. Valid values:
 	//
-	// - true: Enables deletion protection.
+	// - true: Enabled.
 	//
-	// - false: Disables deletion protection.
+	// - false: Disabled.
 	//
 	// Default value: false.
 	//
@@ -106,40 +106,41 @@ type RunClusterShrinkRequest struct {
 	//
 	// false
 	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	// The deployment mode of applications in the cluster. Valid values:
+	// The application deployment mode in the cluster. Valid values:
 	//
-	// - NORMAL (default): non-high availability deployment. The cluster has one master node.
+	// - NORMAL (default): Non-high-availability deployment. The cluster has one master node.
 	//
-	// - HA: high availability (HA) deployment. This deployment mode requires at least three master nodes.
+	// - HA: High-availability deployment. High-availability deployment requires at least three master nodes.
 	//
 	// example:
 	//
 	// HA
 	DeployMode *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
-	// The description of the cluster.
+	// The cluster description.
 	//
 	// example:
 	//
 	// Emr cluster for ETL
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The node attributes. These are the basic attributes of all ECS nodes in the cluster.
+	// The node attributes. This parameter specifies the basic attributes of all ECS nodes in the cluster.
 	NodeAttributesShrink *string `json:"NodeAttributes,omitempty" xml:"NodeAttributes,omitempty"`
-	// The array of node group configurations. The number of array elements N can range from 1 to 100.
+	// The node group configuration array. The array element count N ranges from 1 to 100.
 	//
 	// This parameter is required.
 	NodeGroupsShrink *string `json:"NodeGroups,omitempty" xml:"NodeGroups,omitempty"`
 	// The billing method. Valid values:
 	//
-	// - PayAsYouGo: pay-as-you-go.
+	// - PayAsYouGo: pay-as-you-go
 	//
-	// - Subscription: subscription.
+	// - Subscription: subscription
 	//
 	// Default value: PayAsYouGo.
 	//
 	// example:
 	//
 	// PayAsYouGo
-	PaymentType      *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
+	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
+	// The list of coupons. The array element count N ranges from 1 to 100.
 	PromotionsShrink *string `json:"Promotions,omitempty" xml:"Promotions,omitempty"`
 	// The region ID.
 	//
@@ -149,7 +150,7 @@ type RunClusterShrinkRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The EMR release version. You can find the EMR release version on the EMR cluster purchase page.
+	// The EMR release version. You can view the EMR release versions on the EMR cluster buy page.
 	//
 	// This parameter is required.
 	//
@@ -165,17 +166,17 @@ type RunClusterShrinkRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The Kerberos security mode of the cluster. Valid values:
 	//
-	// - NORMAL (default): normal mode. Kerberos is disabled.
+	// - NORMAL (default): Normal mode. Safe mode is not enabled.
 	//
-	// - KERBEROS: Kerberos mode. Kerberos is enabled.
+	// - KERBEROS: Safe mode. Safe mode is enabled.
 	//
 	// example:
 	//
 	// NORMAL
 	SecurityMode *string `json:"SecurityMode,omitempty" xml:"SecurityMode,omitempty"`
-	// The subscription configurations. This parameter is required if you set PaymentType to Subscription.
+	// The subscription configuration. This parameter is required when PaymentType is set to Subscription.
 	SubscriptionConfigShrink *string `json:"SubscriptionConfig,omitempty" xml:"SubscriptionConfig,omitempty"`
-	// The tags. The number of array elements N can range from 0 to 20.
+	// The tags. Valid values of N: 0 to 20.
 	TagsShrink *string `json:"Tags,omitempty" xml:"Tags,omitempty"`
 }
 

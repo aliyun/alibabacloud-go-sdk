@@ -20,10 +20,14 @@ type iResourceSummary interface {
 }
 
 type ResourceSummary struct {
-	InefficientTaskRate   *DoubleMetric  `json:"InefficientTaskRate,omitempty" xml:"InefficientTaskRate,omitempty"`
-	MemoryUtilizationRate *DoubleMetric  `json:"MemoryUtilizationRate,omitempty" xml:"MemoryUtilizationRate,omitempty"`
-	OriginalTotalVcore    *IntegerMetric `json:"OriginalTotalVcore,omitempty" xml:"OriginalTotalVcore,omitempty"`
-	VcoreUtilizationRate  *DoubleMetric  `json:"VcoreUtilizationRate,omitempty" xml:"VcoreUtilizationRate,omitempty"`
+	// The inefficient task proportion metric.
+	InefficientTaskRate *DoubleMetric `json:"InefficientTaskRate,omitempty" xml:"InefficientTaskRate,omitempty"`
+	// The memory utilization metric.
+	MemoryUtilizationRate *DoubleMetric `json:"MemoryUtilizationRate,omitempty" xml:"MemoryUtilizationRate,omitempty"`
+	// The original total vCore metric.
+	OriginalTotalVcore *IntegerMetric `json:"OriginalTotalVcore,omitempty" xml:"OriginalTotalVcore,omitempty"`
+	// The vCore utilization metric.
+	VcoreUtilizationRate *DoubleMetric `json:"VcoreUtilizationRate,omitempty" xml:"VcoreUtilizationRate,omitempty"`
 }
 
 func (s ResourceSummary) String() string {

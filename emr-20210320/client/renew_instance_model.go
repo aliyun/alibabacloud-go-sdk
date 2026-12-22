@@ -22,19 +22,19 @@ type iRenewInstance interface {
 }
 
 type RenewInstance struct {
-	// emr实例续费时长。
+	// The EMR instance renewal duration.
 	//
 	// example:
 	//
 	// 12
 	EmrRenewDuration *int32 `json:"EmrRenewDuration,omitempty" xml:"EmrRenewDuration,omitempty"`
-	// emr实例续费时长单位。
+	// The EMR instance renewal duration unit.
 	//
 	// example:
 	//
 	// Month
 	EmrRenewDurationUnit *string `json:"EmrRenewDurationUnit,omitempty" xml:"EmrRenewDurationUnit,omitempty"`
-	// 节点ID。
+	// The node ID.
 	//
 	// This parameter is required.
 	//
@@ -42,13 +42,13 @@ type RenewInstance struct {
 	//
 	// i-bp1cudc25w2bfwl5****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// 续费时长。
+	// The renewal duration.
 	//
 	// example:
 	//
 	// 12
 	RenewDuration *int32 `json:"RenewDuration,omitempty" xml:"RenewDuration,omitempty"`
-	// 付费时长单位。
+	// The billing duration unit.
 	//
 	// example:
 	//

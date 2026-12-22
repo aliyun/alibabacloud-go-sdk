@@ -60,37 +60,37 @@ type iNodeGroup interface {
 }
 
 type NodeGroup struct {
-	// The additional security group IDs.
+	// The security group IDs.
 	//
 	// example:
 	//
 	// ["sg-hp3abbae8lb6lmb1****"]
 	AdditionalSecurityGroupIds []*string `json:"AdditionalSecurityGroupIds,omitempty" xml:"AdditionalSecurityGroupIds,omitempty" type:"Repeated"`
-	// Applies only when `NodeResizeStrategy` is set to `COST_OPTIMIZED`. If set to `true`, the system creates Pay-As-You-Go instances to meet the target capacity if it fails to create enough spot instances due to price or inventory constraints.
+	// Specifies whether to automatically create pay-as-you-go instances to meet the required number of ECS instances when the nodeResizeStrategy parameter is set to COST_OPTIMIZED and sufficient spot instances cannot be created due to price or inventory constraints.
 	//
 	// example:
 	//
 	// true
 	CompensateWithOnDemand *bool `json:"CompensateWithOnDemand,omitempty" xml:"CompensateWithOnDemand,omitempty"`
-	// The configurations of the cost-optimized mode.
+	// The configuration of the cost optimization mode.
 	CostOptimizedConfig *CostOptimizedConfig `json:"CostOptimizedConfig,omitempty" xml:"CostOptimizedConfig,omitempty"`
-	// The data disks.
+	// The data cloud disks.
 	DataDisks []*DataDisk `json:"DataDisks,omitempty" xml:"DataDisks,omitempty" type:"Repeated"`
-	// The Deployment Set strategy. Valid values:
+	// The deployment set strategy. Valid values:
 	//
-	// - NONE: Does not use a Deployment Set.
+	// - NONE: Does not use a deployment set.
 	//
-	// - CLUSTER: Uses a cluster-level Deployment Set.
+	// - CLUSTER: Uses a cluster-level deployment set.
 	//
-	// - NODE_GROUP: Uses a node group-level Deployment Set.
+	// - NODE_GROUP: Uses a node group-level deployment set.
 	//
-	// Default: `NONE`.
+	// Default value: NONE.
 	//
 	// example:
 	//
 	// NONE
 	DeploymentSetStrategy *string `json:"DeploymentSetStrategy,omitempty" xml:"DeploymentSetStrategy,omitempty"`
-	// Specifies whether to enable graceful shutdown for components deployed in the node group. Valid values:
+	// Specifies whether to enable graceful shutdown for components deployed on the node group. Valid values:
 	//
 	// - true: Enables graceful shutdown.
 	//
@@ -100,19 +100,19 @@ type NodeGroup struct {
 	//
 	// false
 	GracefulShutdown *bool `json:"GracefulShutdown,omitempty" xml:"GracefulShutdown,omitempty"`
-	// The instance types.
+	// The collection of instance types.
 	//
 	// example:
 	//
 	// ["ecs.g6.4xlarge"]
 	InstanceTypes []*string `json:"InstanceTypes,omitempty" xml:"InstanceTypes,omitempty" type:"Repeated"`
-	// The node group ID.
+	// The ID of the node group.
 	//
 	// example:
 	//
 	// ng-869471354ecd****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// The node group name.
+	// The name of the node group.
 	//
 	// example:
 	//
@@ -126,33 +126,39 @@ type NodeGroup struct {
 	NodeGroupState *string `json:"NodeGroupState,omitempty" xml:"NodeGroupState,omitempty"`
 	// The type of the node group. Valid values:
 	//
-	// - MASTER: A master node.
+	// - MASTER: Master node.
 	//
-	// - CORE: A core node.
+	// - CORE: Core node.
 	//
-	// - TASK: A task node.
+	// - TASK: Task node.
 	//
-	// - GATEWAY: A gateway node. This value is not applicable to DATALAKE, OLAP, or DATASERVING clusters.
+	// - GATEWAY: Gateway node. This value is not supported for DATALAKE, OLAP, and DATASERVING.
 	//
 	// example:
 	//
 	// MASTER
 	NodeGroupType *string `json:"NodeGroupType,omitempty" xml:"NodeGroupType,omitempty"`
-	// - COST_OPTIMIZED: The cost-optimized strategy.
+	// The node scale-out strategy. Valid values:
 	//
-	// - PRIORITY: The priority-based strategy.
+	// - COST_OPTIMIZED: Cost optimization strategy.
+	//
+	// - PRIORITY: Priority strategy.
 	//
 	// example:
 	//
 	// PRIORITY
 	NodeResizeStrategy *string `json:"NodeResizeStrategy,omitempty" xml:"NodeResizeStrategy,omitempty"`
-	// The payment type. Valid values are `Subscription` for the subscription billing method and `PayAsYouGo` for the Pay-As-You-Go billing method.
+	// The billing method. Valid values:
+	//
+	// - Subscription: Subscription.
+	//
+	// - PayAsYouGo: Pay-as-you-go.
 	//
 	// example:
 	//
 	// Subscription
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	// The private pool options.
+	// The private pool settings for the node group.
 	PrivatePoolOptions *PrivatePoolOptions `json:"PrivatePoolOptions,omitempty" xml:"PrivatePoolOptions,omitempty"`
 	// The number of running nodes.
 	//
@@ -160,29 +166,29 @@ type NodeGroup struct {
 	//
 	// 3
 	RunningNodeCount *int32 `json:"RunningNodeCount,omitempty" xml:"RunningNodeCount,omitempty"`
-	// The bid prices for the spot instances. This parameter is effective only when `SpotStrategy` is set to `SpotWithPriceLimit`. The array can contain 0 to 100 elements.
+	// The bid prices for spot instances. This parameter takes effect only when the SpotStrategy parameter is set to SpotWithPriceLimit. The number of array elements N ranges from 0 to 100.
 	SpotBidPrices []*SpotBidPrice `json:"SpotBidPrices,omitempty" xml:"SpotBidPrices,omitempty" type:"Repeated"`
-	// Specifies whether to enable spot instance remedy. If enabled, the scaling group attempts to create a new instance to replace a spot instance that is about to be reclaimed. Valid values:
+	// Specifies whether to enable spot instance replenishment. If this feature is enabled, the scaling group attempts to create new instances to replace spot instances that are about to be reclaimed when a system message about the reclamation is received. Valid values:
 	//
-	// - true: Enables spot instance remedy.
+	// - true: Enables spot instance replenishment.
 	//
-	// - false: Disables spot instance remedy.
+	// - false: Disables spot instance replenishment.
 	//
-	// Default: `false`.
+	// Default value: false.
 	//
 	// example:
 	//
 	// false
 	SpotInstanceRemedy *bool `json:"SpotInstanceRemedy,omitempty" xml:"SpotInstanceRemedy,omitempty"`
-	// The policy for using spot instances. Valid values:
+	// The usage policy for spot instances. Valid values:
 	//
-	// - NoSpot: No spot instances are used.
+	// - NoSpot: Does not use spot instances.
 	//
-	// - SpotWithPriceLimit: Spot instances are created with a user-defined maximum bid price.
+	// - SpotWithPriceLimit: Uses spot instances with a custom maximum price.
 	//
-	// - SpotAsPriceGo: The system automatically bids for spot instances. The bid price does not exceed the price of a Pay-As-You-Go instance.
+	// - SpotAsPriceGo: Uses spot instances with an automatically adjusted maximum price that does not exceed the price of pay-as-you-go instances.
 	//
-	// Default: `NoSpot`.
+	// Default value: NoSpot.
 	//
 	// example:
 	//
@@ -192,17 +198,17 @@ type NodeGroup struct {
 	//
 	// example:
 	//
-	// 手动重启
+	// Manual restart
 	StateChangeReason *NodeGroupStateChangeReason `json:"StateChangeReason,omitempty" xml:"StateChangeReason,omitempty"`
-	// The node group state.
+	// The state of the node group.
 	//
 	// example:
 	//
 	// CREATED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The system disk.
+	// The system cloud disk.
 	SystemDisk *SystemDisk `json:"SystemDisk,omitempty" xml:"SystemDisk,omitempty"`
-	// The VSwitch IDs.
+	// The collection of vSwitch IDs.
 	//
 	// example:
 	//

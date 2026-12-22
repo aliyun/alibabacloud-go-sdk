@@ -22,11 +22,11 @@ type iListApplicationsRequest interface {
 }
 
 type ListApplicationsRequest struct {
-	// The application names.
+	// The list of application names.
 	//
 	// example:
 	//
-	// c-b933c5aac8fe****
+	// ["HDFS"]
 	ApplicationNames []*string `json:"ApplicationNames,omitempty" xml:"ApplicationNames,omitempty" type:"Repeated"`
 	// The cluster ID.
 	//
@@ -36,13 +36,13 @@ type ListApplicationsRequest struct {
 	//
 	// c-e6a9d46e92675****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The total number of pages.
+	// The maximum number of results to return.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The page number of the next page returned.
+	// The next token.
 	//
 	// example:
 	//

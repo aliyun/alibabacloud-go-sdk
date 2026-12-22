@@ -22,15 +22,15 @@ type iListDoctorComputeSummaryResponseBody interface {
 }
 
 type ListDoctorComputeSummaryResponseBody struct {
-	// The details of resource usage.
+	// The details of the resources.
 	Data []*ListDoctorComputeSummaryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The maximum number of entries that are returned.
+	// The maximum number of records returned in the current request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token.
+	// The token that indicates the position of the returned data.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListDoctorComputeSummaryResponseBody struct {
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C8944****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries returned.
+	// The total number of records that meet the conditions of the current request.
 	//
 	// example:
 	//
@@ -117,15 +117,15 @@ func (s *ListDoctorComputeSummaryResponseBody) Validate() error {
 }
 
 type ListDoctorComputeSummaryResponseBodyData struct {
-	// The resource analysis results.
+	// The resource analysis.
 	Analysis *ListDoctorComputeSummaryResponseBodyDataAnalysis `json:"Analysis,omitempty" xml:"Analysis,omitempty" type:"Struct"`
-	// The name of the resource whose details are obtained based on the value of ComponentTypes. For example, if the value of ComponentTypes is Queue, the value of this parameter is a queue, such as DW.
+	// The resource details obtained based on ComponentTypes. For example, if ComponentTypes is set to Queue, this parameter corresponds to the name of a specific queue, such as the DW queue.
 	//
 	// example:
 	//
 	// DW
 	ComponentName *string `json:"ComponentName,omitempty" xml:"ComponentName,omitempty"`
-	// The metric information.
+	// The metric data.
 	Metrics *ListDoctorComputeSummaryResponseBodyDataMetrics `json:"Metrics,omitempty" xml:"Metrics,omitempty" type:"Struct"`
 }
 
@@ -191,13 +191,13 @@ type ListDoctorComputeSummaryResponseBodyDataAnalysis struct {
 	//
 	// 23
 	NeedAttentionJobCount *int64 `json:"NeedAttentionJobCount,omitempty" xml:"NeedAttentionJobCount,omitempty"`
-	// The score for jobs.
+	// The resource job score.
 	//
 	// example:
 	//
 	// 56
 	Score *int32 `json:"Score,omitempty" xml:"Score,omitempty"`
-	// The day-to-day growth rate of the score for jobs.
+	// The day-over-day growth ratio of the resource job score.
 	//
 	// example:
 	//
@@ -284,21 +284,21 @@ func (s *ListDoctorComputeSummaryResponseBodyDataAnalysis) Validate() error {
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetrics struct {
-	// The total memory consumption over time in seconds.
+	// The total memory usage of the resource.
 	MemSeconds *ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds `json:"MemSeconds,omitempty" xml:"MemSeconds,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the total memory consumption over time in seconds.
+	// The day-over-day growth ratio of the total memory usage of the resource.
 	MemSecondsDayGrowthRatio *ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio `json:"MemSecondsDayGrowthRatio,omitempty" xml:"MemSecondsDayGrowthRatio,omitempty" type:"Struct"`
-	// The average memory usage.
+	// The average memory utilization of the resource.
 	MemUtilization *ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization `json:"MemUtilization,omitempty" xml:"MemUtilization,omitempty" type:"Struct"`
-	// The total amount of data read from the file system.
+	// The total amount of data read from the file system by the resource.
 	ReadSize *ListDoctorComputeSummaryResponseBodyDataMetricsReadSize `json:"ReadSize,omitempty" xml:"ReadSize,omitempty" type:"Struct"`
-	// The total CPU consumption over time in seconds.
+	// The total CPU usage of the resource.
 	VcoreSeconds *ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds `json:"VcoreSeconds,omitempty" xml:"VcoreSeconds,omitempty" type:"Struct"`
-	// The day-to-day growth rate of the total CPU consumption over time in seconds.
+	// The day-over-day growth ratio of the total CPU usage of the resource.
 	VcoreSecondsDayGrowthRatio *ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRatio `json:"VcoreSecondsDayGrowthRatio,omitempty" xml:"VcoreSecondsDayGrowthRatio,omitempty" type:"Struct"`
-	// The average CPU utilization. The meaning is the same as the %CPU parameter in the output of the top command in Linux.
+	// The average CPU utilization of the resource. This is equivalent to %CPU in Linux Top.
 	VcoreUtilization *ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization `json:"VcoreUtilization,omitempty" xml:"VcoreUtilization,omitempty" type:"Struct"`
-	// The total amount of data written to the file system.
+	// The total amount of data written to the file system by the resource.
 	WriteSize *ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize `json:"WriteSize,omitempty" xml:"WriteSize,omitempty" type:"Struct"`
 }
 
@@ -427,25 +427,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetrics) Validate() error {
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total memory usage over time in seconds
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// memSeconds
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB 	- Sec
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -502,25 +502,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetricsMemSeconds) Validate() e
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Growth ratio of memory usage in seconds per day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// memSecondsDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// “”
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -577,25 +577,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetricsMemSecondsDayGrowthRatio
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of used memory to total available memory
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// memUtilization
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// “”
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -652,25 +652,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetricsMemUtilization) Validate
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsReadSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total cumulative size of data read in megabytes (MB)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// readSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -727,25 +727,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetricsReadSize) Validate() err
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total vcore usage over time in seconds
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// vcoreSeconds
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// VCores 	- Sec
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -802,25 +802,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSeconds) Validate()
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRatio struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Growth ratio of virtual core usage in seconds per day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// vcoreSecondsDayGrowthRatio
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// “”
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -877,25 +877,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetricsVcoreSecondsDayGrowthRat
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Ratio of used vcore to total available cores
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// vcoreUtilization
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// “”
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//
@@ -952,25 +952,25 @@ func (s *ListDoctorComputeSummaryResponseBodyDataMetricsVcoreUtilization) Valida
 }
 
 type ListDoctorComputeSummaryResponseBodyDataMetricsWriteSize struct {
-	// The description of the metric.
+	// The metric description.
 	//
 	// example:
 	//
 	// Total cumulative size of data written in megabytes (MB)
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The name of the metric.
+	// The metric name.
 	//
 	// example:
 	//
 	// writeSize
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unit of the metric.
+	// The metric unit.
 	//
 	// example:
 	//
 	// MB
 	Unit *string `json:"Unit,omitempty" xml:"Unit,omitempty"`
-	// The value of the metric.
+	// The metric value.
 	//
 	// example:
 	//

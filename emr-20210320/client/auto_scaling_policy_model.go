@@ -16,8 +16,10 @@ type iAutoScalingPolicy interface {
 }
 
 type AutoScalingPolicy struct {
-	Constraints  *AutoScalingPolicyConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty" type:"Struct"`
-	ScalingRules []*ScalingRule                `json:"ScalingRules,omitempty" xml:"ScalingRules,omitempty" type:"Repeated"`
+	// The maximum and minimum value constraints.
+	Constraints *AutoScalingPolicyConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty" type:"Struct"`
+	// The list of elastic scaling rules.
+	ScalingRules []*ScalingRule `json:"ScalingRules,omitempty" xml:"ScalingRules,omitempty" type:"Repeated"`
 }
 
 func (s AutoScalingPolicy) String() string {
@@ -65,7 +67,17 @@ func (s *AutoScalingPolicy) Validate() error {
 }
 
 type AutoScalingPolicyConstraints struct {
+	// The maximum value.
+	//
+	// example:
+	//
+	// 2000
 	MaxCapacity *int32 `json:"MaxCapacity,omitempty" xml:"MaxCapacity,omitempty"`
+	// The minimum value.
+	//
+	// example:
+	//
+	// 0
 	MinCapacity *int32 `json:"MinCapacity,omitempty" xml:"MinCapacity,omitempty"`
 }
 

@@ -48,7 +48,7 @@ type ListInstanceTypesRequest struct {
 	//
 	// DATALAKE
 	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	// Specifies the deployment mode.
+	// The deployment mode.
 	//
 	// example:
 	//
@@ -60,7 +60,7 @@ type ListInstanceTypesRequest struct {
 	//
 	// ecs.g6.xlarge
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Specifies whether the instance type is for an instance type change. A value of true indicates an instance type change.
+	// Specifies whether to change the specifications.
 	//
 	// example:
 	//

@@ -16,8 +16,10 @@ type iAdviseSummary interface {
 }
 
 type AdviseSummary struct {
+	// The memory utilization metric.
 	MemoryUtilizationRate *DoubleMetric `json:"MemoryUtilizationRate,omitempty" xml:"MemoryUtilizationRate,omitempty"`
-	VcoreUtilizationRate  *DoubleMetric `json:"VcoreUtilizationRate,omitempty" xml:"VcoreUtilizationRate,omitempty"`
+	// The vCore utilization metric.
+	VcoreUtilizationRate *DoubleMetric `json:"VcoreUtilizationRate,omitempty" xml:"VcoreUtilizationRate,omitempty"`
 }
 
 func (s AdviseSummary) String() string {

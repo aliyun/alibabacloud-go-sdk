@@ -20,19 +20,21 @@ type iDeploymentSetConstraints interface {
 }
 
 type DeploymentSetConstraints struct {
-	// 默认值。
+	// The default value.
 	//
 	// example:
 	//
 	// CLUSTER
 	DefaultValue *string `json:"DefaultValue,omitempty" xml:"DefaultValue,omitempty"`
+	// Specifies whether the deployment set constraint policy is enabled. Valid values: ENABLED and DISABLED.
+	//
 	// example:
 	//
-	// 是否启用部署集限制策略
+	// ENABLED
 	EnableState *string `json:"EnableState,omitempty" xml:"EnableState,omitempty"`
-	// 替换策略。
+	// The replacement strategy.
 	ReplacementStrategy *ReplacementStrategy `json:"ReplacementStrategy,omitempty" xml:"ReplacementStrategy,omitempty"`
-	// 枚举值。
+	// The enumeration values.
 	//
 	// example:
 	//

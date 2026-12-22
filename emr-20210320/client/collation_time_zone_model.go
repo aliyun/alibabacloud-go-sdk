@@ -16,10 +16,14 @@ type iCollationTimeZone interface {
 }
 
 type CollationTimeZone struct {
+	// The current UTC offset.
+	//
 	// example:
 	//
 	// UTC+08:00
 	CurrentTimeOffset *string `json:"CurrentTimeOffset,omitempty" xml:"CurrentTimeOffset,omitempty"`
+	// The IANA time zone identifier.
+	//
 	// example:
 	//
 	// Asia/Shanghai

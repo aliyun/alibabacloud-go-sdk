@@ -36,11 +36,11 @@ type iListDoctorJobsRequest interface {
 }
 
 type ListDoctorJobsRequest struct {
-	// The IDs of the jobs that are submitted to YARN.
+	// The IDs of the tasks submitted to YARN. This parameter is used to filter the task list.
 	//
 	// example:
 	//
-	// null
+	// ["application_1643475036865_******"]
 	AppIds []*string `json:"AppIds,omitempty" xml:"AppIds,omitempty" type:"Repeated"`
 	// The cluster ID.
 	//
@@ -50,45 +50,45 @@ type ListDoctorJobsRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The range of end time. You can filter jobs whose end time falls within the specified time range.
+	// The end time range. This parameter is used to filter tasks whose end time falls within the specified range.
 	EndRange *ListDoctorJobsRequestEndRange `json:"EndRange,omitempty" xml:"EndRange,omitempty" type:"Struct"`
-	// The maximum number of entries to return on each page.
+	// The maximum number of entries to return per page.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the request to retrieve a new page of results.
+	// The pagination token that specifies the position to start the query.
 	//
 	// example:
 	//
 	// DD6B1B2A-5837-5237-ABE4-FF0C89568980
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The field that you use to sort the query results. Valid values:
+	// The field by which to sort the results. Valid values:
 	//
-	// 	- vcoreSeconds: the aggregated number of vCPUs that are allocated to the job multiplied by the number of seconds the job has been running
+	// - vcoreSeconds: the CPU usage of the task.
 	//
-	// 	- memSeconds: the aggregated amount of memory that is allocated to the job multiplied by the number of seconds the job has been running
+	// - memSeconds: the memory usage of the task.
 	//
 	// example:
 	//
 	// vcoreSeconds
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The order in which you want to sort the query results. Valid values:
+	// The sort order. Valid values:
 	//
-	// 	- ASC: the ascending order
+	// - ASC: ascending order.
 	//
-	// 	- DESC: the descending order
+	// - DESC: descending order.
 	//
 	// example:
 	//
 	// ASC
 	OrderType *string `json:"OrderType,omitempty" xml:"OrderType,omitempty"`
-	// The YARN queues to which the jobs are submitted.
+	// The list of YARN queues to which the tasks were submitted. This parameter is used to filter the task list.
 	//
 	// example:
 	//
-	// null
+	// ["DW"]
 	Queues []*string `json:"Queues,omitempty" xml:"Queues,omitempty" type:"Repeated"`
 	// The region ID.
 	//
@@ -98,19 +98,19 @@ type ListDoctorJobsRequest struct {
 	//
 	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
-	// The range of start time. You can filter jobs whose start time falls within the specified time range.
+	// The start time range. This parameter is used to filter tasks whose start time falls within the specified range.
 	StartRange *ListDoctorJobsRequestStartRange `json:"StartRange,omitempty" xml:"StartRange,omitempty" type:"Struct"`
-	// The YARN engines to which the jobs are submitted.
+	// The list of compute engines used for the tasks submitted to YARN. This parameter is used to filter the task list.
 	//
 	// example:
 	//
-	// null
+	// ["SPARK"]
 	Types []*string `json:"Types,omitempty" xml:"Types,omitempty" type:"Repeated"`
-	// The users who submit the jobs.
+	// The list of users who submitted the tasks. This parameter is used to filter the task list.
 	//
 	// example:
 	//
-	// null
+	// ["DW"]
 	Users []*string `json:"Users,omitempty" xml:"Users,omitempty" type:"Repeated"`
 }
 
@@ -245,13 +245,13 @@ func (s *ListDoctorJobsRequest) Validate() error {
 }
 
 type ListDoctorJobsRequestEndRange struct {
-	// The end of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The end of the task end time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1666865137099
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The beginning of the time range during which jobs ended. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The start of the task end time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
@@ -290,13 +290,13 @@ func (s *ListDoctorJobsRequestEndRange) Validate() error {
 }
 
 type ListDoctorJobsRequestStartRange struct {
-	// The end of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The end of the task submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//
 	// 1683340662020
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The beginning of the time range during which jobs were submitted. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC. Unit: milliseconds.
+	// The start of the task submission time range. The value is a UNIX timestamp in milliseconds.
 	//
 	// example:
 	//

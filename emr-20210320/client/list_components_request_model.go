@@ -26,11 +26,11 @@ type iListComponentsRequest interface {
 }
 
 type ListComponentsRequest struct {
-	// The application name.
+	// The list of application names.
 	//
 	// example:
 	//
-	// 20
+	// ["KNOX"]
 	ApplicationNames []*string `json:"ApplicationNames,omitempty" xml:"ApplicationNames,omitempty" type:"Repeated"`
 	// The cluster ID.
 	//
@@ -46,25 +46,25 @@ type ListComponentsRequest struct {
 	//
 	// ["HDFS"]
 	ComponentNames []*string `json:"ComponentNames,omitempty" xml:"ComponentNames,omitempty" type:"Repeated"`
-	// The list of component status.
+	// The list of component states.
 	//
 	// example:
 	//
-	// null
+	// ["INSTALLED"]
 	ComponentStates []*string `json:"ComponentStates,omitempty" xml:"ComponentStates,omitempty" type:"Repeated"`
-	// The number of entries to return on each page.
+	// The maximum number of data records to return.
 	//
 	// example:
 	//
 	// 10
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the next request to retrieve a new page of results. If you leave this parameter empty, the query starts from the beginning.
+	// The pagination token that specifies the starting position of the query. An empty value indicates that the query starts from the beginning.
 	//
 	// example:
 	//
 	// ""
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The region ID. You can call the [ListRegions](url) view.
+	// The region ID. You can call ListRegions to query available regions.
 	//
 	// This parameter is required.
 	//

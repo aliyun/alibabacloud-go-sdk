@@ -24,13 +24,13 @@ type iIncreaseNodeGroup interface {
 }
 
 type IncreaseNodeGroup struct {
-	// 描述。
+	// The description.
 	//
 	// example:
 	//
-	// 描述
+	// Description
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// 节点数量。
+	// The number of nodes.
 	//
 	// This parameter is required.
 	//
@@ -38,7 +38,7 @@ type IncreaseNodeGroup struct {
 	//
 	// 3
 	NodeCount *int32 `json:"NodeCount,omitempty" xml:"NodeCount,omitempty"`
-	// 节点组ID。
+	// The node group ID.
 	//
 	// This parameter is required.
 	//
@@ -46,19 +46,19 @@ type IncreaseNodeGroup struct {
 	//
 	// ng-869471354ecd****
 	NodeGroupId *string `json:"NodeGroupId,omitempty" xml:"NodeGroupId,omitempty"`
-	// 付费时长。
+	// The billing duration.
 	//
 	// example:
 	//
 	// 12
 	PaymentDuration *int32 `json:"PaymentDuration,omitempty" xml:"PaymentDuration,omitempty"`
-	// 付费时长单位。
+	// The billing duration unit.
 	//
 	// example:
 	//
 	// Month
 	PaymentDurationUnit *string `json:"PaymentDurationUnit,omitempty" xml:"PaymentDurationUnit,omitempty"`
-	// 虚拟机交换机ID。
+	// The vSwitch ID.
 	//
 	// example:
 	//

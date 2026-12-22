@@ -16,13 +16,13 @@ type iKeyValue interface {
 }
 
 type KeyValue struct {
-	// 键。
+	// The key.
 	//
 	// example:
 	//
 	// key
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// 值。
+	// The value.
 	//
 	// example:
 	//

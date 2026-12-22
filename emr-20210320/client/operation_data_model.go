@@ -18,11 +18,19 @@ type iOperationData interface {
 }
 
 type OperationData struct {
-	// The number of units actually delivered.
+	// actualDeliveredAmounts
+	//
+	// example:
+	//
+	// 10
 	ActualDeliveredAmounts *int32 `json:"actualDeliveredAmounts,omitempty" xml:"actualDeliveredAmounts,omitempty"`
-	// The IDs of instances that could not be refunded.
+	// The list of instance IDs for which refunds failed.
 	FailedRefundInstanceIds []*string `json:"failedRefundInstanceIds,omitempty" xml:"failedRefundInstanceIds,omitempty" type:"Repeated"`
-	// The number of units requested.
+	// toBeDeliveredAmounts
+	//
+	// example:
+	//
+	// 5
 	ToBeDeliveredAmounts *int32 `json:"toBeDeliveredAmounts,omitempty" xml:"toBeDeliveredAmounts,omitempty"`
 }
 

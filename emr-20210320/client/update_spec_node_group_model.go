@@ -18,8 +18,13 @@ type iUpdateSpecNodeGroup interface {
 }
 
 type UpdateSpecNodeGroup struct {
+	// The specification change type for node group instances. Valid values: UPGRADE (upgrade) and DOWNGRADE (downgrade).
+	//
+	// example:
+	//
+	// UPGRADE
 	ModifyType *string `json:"ModifyType,omitempty" xml:"ModifyType,omitempty"`
-	// 新实例类型。
+	// The new instance type.
 	//
 	// This parameter is required.
 	//
@@ -27,7 +32,7 @@ type UpdateSpecNodeGroup struct {
 	//
 	// ecs.g7.xlarge
 	NewInstanceType *string `json:"NewInstanceType,omitempty" xml:"NewInstanceType,omitempty"`
-	// 节点组ID。
+	// The node group ID.
 	//
 	// This parameter is required.
 	//

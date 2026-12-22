@@ -50,34 +50,102 @@ type iDRPlanConfiguration interface {
 }
 
 type DRPlanConfiguration struct {
+	// The application configuration items.
 	ApplicationConfigs []*ApplicationConfig `json:"ApplicationConfigs,omitempty" xml:"ApplicationConfigs,omitempty" type:"Repeated"`
+	// The list of cluster applications.
+	//
 	// This parameter is required.
-	Applications     []*Application `json:"Applications,omitempty" xml:"Applications,omitempty" type:"Repeated"`
-	BootstrapScripts []*Script      `json:"BootstrapScripts,omitempty" xml:"BootstrapScripts,omitempty" type:"Repeated"`
+	Applications []*Application `json:"Applications,omitempty" xml:"Applications,omitempty" type:"Repeated"`
+	// The list of bootstrap scripts.
+	BootstrapScripts []*Script `json:"BootstrapScripts,omitempty" xml:"BootstrapScripts,omitempty" type:"Repeated"`
+	// The name of the disaster recovery cluster.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// dr-cluster-1
 	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The cluster type.
+	//
 	// This parameter is required.
-	ClusterType          *string                                  `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
-	DeletionProtection   *bool                                    `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
-	DeployMode           *string                                  `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
-	Description          *string                                  `json:"Description,omitempty" xml:"Description,omitempty"`
-	LogCollectStrategy   *string                                  `json:"LogCollectStrategy,omitempty" xml:"LogCollectStrategy,omitempty"`
+	//
+	// example:
+	//
+	// DATALAKE
+	ClusterType *string `json:"ClusterType,omitempty" xml:"ClusterType,omitempty"`
+	// Specifies whether to enable deletion protection for the cluster.
+	DeletionProtection *bool `json:"DeletionProtection,omitempty" xml:"DeletionProtection,omitempty"`
+	// The deployment mode.
+	//
+	// example:
+	//
+	// NORMAL
+	DeployMode *string `json:"DeployMode,omitempty" xml:"DeployMode,omitempty"`
+	// The cluster description.
+	//
+	// example:
+	//
+	// Big data ETL cluster
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The log collection switch policy.
+	//
+	// example:
+	//
+	// {"open":["all"],"close":[]}
+	LogCollectStrategy *string `json:"LogCollectStrategy,omitempty" xml:"LogCollectStrategy,omitempty"`
+	// The managed elastic scaling policy configuration.
 	ManagedScalingPolicy *DRPlanConfigurationManagedScalingPolicy `json:"ManagedScalingPolicy,omitempty" xml:"ManagedScalingPolicy,omitempty" type:"Struct"`
+	// The node attributes.
+	//
 	// This parameter is required.
 	NodeAttributes *NodeAttributes `json:"NodeAttributes,omitempty" xml:"NodeAttributes,omitempty"`
+	// The node group configurations.
+	//
 	// This parameter is required.
 	NodeGroups []*NodeGroupConfig `json:"NodeGroups,omitempty" xml:"NodeGroups,omitempty" type:"Repeated"`
+	// The billing method.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// PayAsYouGo
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
+	// The region ID.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// cn-hangzhou
 	RegionId *string `json:"RegionId,omitempty" xml:"RegionId,omitempty"`
+	// The EMR release version.
+	//
 	// This parameter is required.
-	ReleaseVersion  *string `json:"ReleaseVersion,omitempty" xml:"ReleaseVersion,omitempty"`
+	//
+	// example:
+	//
+	// EMR-5.19.0
+	ReleaseVersion *string `json:"ReleaseVersion,omitempty" xml:"ReleaseVersion,omitempty"`
+	// The ID of the enterprise resource group to which the cluster belongs.
+	//
+	// example:
+	//
+	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
+	// The Kerberos security pattern.
+	//
 	// This parameter is required.
-	SecurityMode       *string                    `json:"SecurityMode,omitempty" xml:"SecurityMode,omitempty"`
-	SubscriptionConfig *SubscriptionConfig        `json:"SubscriptionConfig,omitempty" xml:"SubscriptionConfig,omitempty"`
-	Tags               []*DRPlanConfigurationTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
+	//
+	// example:
+	//
+	// NORMAL
+	SecurityMode *string `json:"SecurityMode,omitempty" xml:"SecurityMode,omitempty"`
+	// The subscription configuration, which takes effect when PaymentType is set to Subscription.
+	SubscriptionConfig *SubscriptionConfig `json:"SubscriptionConfig,omitempty" xml:"SubscriptionConfig,omitempty"`
+	// The list of tags.
+	Tags []*DRPlanConfigurationTags `json:"Tags,omitempty" xml:"Tags,omitempty" type:"Repeated"`
 }
 
 func (s DRPlanConfiguration) String() string {
@@ -324,6 +392,7 @@ func (s *DRPlanConfiguration) Validate() error {
 }
 
 type DRPlanConfigurationManagedScalingPolicy struct {
+	// The minimum and maximum node count constraints for the managed scaling policy.
 	Constraints *ManagedScalingConstraints `json:"Constraints,omitempty" xml:"Constraints,omitempty"`
 }
 
@@ -354,7 +423,7 @@ func (s *DRPlanConfigurationManagedScalingPolicy) Validate() error {
 }
 
 type DRPlanConfigurationTags struct {
-	// The tag key. This parameter is required. The key can be up to 128 characters in length and cannot be an empty string. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+	// The tag key. This parameter is required and cannot be an empty string. It can be up to 128 characters in length, and cannot start with aliyun or acs:, or contain http:// or https://.
 	//
 	// This parameter is required.
 	//
@@ -362,7 +431,7 @@ type DRPlanConfigurationTags struct {
 	//
 	// department
 	Key *string `json:"Key,omitempty" xml:"Key,omitempty"`
-	// The tag value. This parameter is optional. The value can be up to 128 characters in length and can be an empty string. It cannot start with `acs:` and cannot contain `http://` or `https://`.
+	// The tag value. This parameter is optional and can be an empty string. It can be up to 128 characters in length, and cannot start with acs: or contain http:// or https://.
 	//
 	// example:
 	//

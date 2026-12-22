@@ -16,9 +16,17 @@ type iMetricUnitValue interface {
 }
 
 type MetricUnitValue struct {
-	// 指标名称。
+	// The metric name.
+	//
+	// example:
+	//
+	// YarnRootAvailableMemoryUsage
 	MetricName *string `json:"MetricName,omitempty" xml:"MetricName,omitempty"`
-	// 指标单位。
+	// The metric unit.
+	//
+	// example:
+	//
+	// %
 	MetricUnit *string `json:"MetricUnit,omitempty" xml:"MetricUnit,omitempty"`
 }
 

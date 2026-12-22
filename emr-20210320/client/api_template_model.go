@@ -26,13 +26,13 @@ type iApiTemplate interface {
 }
 
 type ApiTemplate struct {
-	// The name of the API operation.
+	// The API operation name.
 	//
 	// example:
 	//
 	// CreateCluster
 	ApiName *string `json:"ApiName,omitempty" xml:"ApiName,omitempty"`
-	// The parameters in the API operation template.
+	// The template API operation parameters.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ApiTemplate struct {
 	//
 	// rg-acfmzabjyop****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The status of the template.
+	// The template status.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ApiTemplate struct {
 	//
 	// AT-Af***
 	TemplateId *string `json:"TemplateId,omitempty" xml:"TemplateId,omitempty"`
-	// The name of the template.
+	// The template name.
 	//
 	// example:
 	//

@@ -32,13 +32,13 @@ type ListUsersRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// The maximum number of entries to return.
+	// The maximum number of records to return per request.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token that is used in the request to retrieve a new page of results.
+	// The token that indicates the starting position for reading.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListUsersRequest struct {
 	//
 	// test
 	UserName *string `json:"UserName,omitempty" xml:"UserName,omitempty"`
-	// The usernames. Number of elements in the array: 0 to 20.
+	// The list of usernames. Valid values for N: 0 to 20.
 	UserNames []*string `json:"UserNames,omitempty" xml:"UserNames,omitempty" type:"Repeated"`
 }
 

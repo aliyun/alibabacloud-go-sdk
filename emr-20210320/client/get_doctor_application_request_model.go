@@ -20,7 +20,7 @@ type iGetDoctorApplicationRequest interface {
 }
 
 type GetDoctorApplicationRequest struct {
-	// The ID of the job that is submitted to YARN.
+	// The ID of the task submitted to YARN.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +36,7 @@ type GetDoctorApplicationRequest struct {
 	//
 	// c-b933c5aac8fe****
 	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	// Specify the date in the ISO 8601 standard. For example, 2023-01-01 represents January 1, 2023.
+	// The date and time in ISO 8601 format. Example: 2023-01-01 represents January 1, 2023.
 	//
 	// This parameter is required.
 	//
