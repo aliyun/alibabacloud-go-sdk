@@ -11,6 +11,8 @@ type iModifyCloudResourceShrinkRequest interface {
 	GoString() string
 	SetCloudResourceId(v string) *ModifyCloudResourceShrinkRequest
 	GetCloudResourceId() *string
+	SetDryRun(v bool) *ModifyCloudResourceShrinkRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *ModifyCloudResourceShrinkRequest
 	GetInstanceId() *string
 	SetListenShrink(v string) *ModifyCloudResourceShrinkRequest
@@ -32,6 +34,16 @@ type ModifyCloudResourceShrinkRequest struct {
 	//
 	// lb-***-80-clb7
 	CloudResourceId *string `json:"CloudResourceId,omitempty" xml:"CloudResourceId,omitempty"`
+	// Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+	//
+	// - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+	//
+	// - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -80,6 +92,10 @@ func (s *ModifyCloudResourceShrinkRequest) GetCloudResourceId() *string {
 	return s.CloudResourceId
 }
 
+func (s *ModifyCloudResourceShrinkRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *ModifyCloudResourceShrinkRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -102,6 +118,11 @@ func (s *ModifyCloudResourceShrinkRequest) GetResourceManagerResourceGroupId() *
 
 func (s *ModifyCloudResourceShrinkRequest) SetCloudResourceId(v string) *ModifyCloudResourceShrinkRequest {
 	s.CloudResourceId = &v
+	return s
+}
+
+func (s *ModifyCloudResourceShrinkRequest) SetDryRun(v bool) *ModifyCloudResourceShrinkRequest {
+	s.DryRun = &v
 	return s
 }
 

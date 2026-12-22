@@ -13,6 +13,8 @@ type iCreateDomainRequest interface {
 	GetAccessType() *string
 	SetDomain(v string) *CreateDomainRequest
 	GetDomain() *string
+	SetDryRun(v bool) *CreateDomainRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *CreateDomainRequest
 	GetInstanceId() *string
 	SetListen(v *CreateDomainRequestListen) *CreateDomainRequest
@@ -52,6 +54,16 @@ type CreateDomainRequest struct {
 	//
 	// www.aliyundoc.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
+	// Specifies whether to enable the dry run mode. If this parameter is not specified, a regular request is sent. Valid values:
+	//
+	// - **true**: Sends a dry run request to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+	//
+	// - **false**: Sends a regular request and performs the specified operation after the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
@@ -108,6 +120,10 @@ func (s *CreateDomainRequest) GetDomain() *string {
 	return s.Domain
 }
 
+func (s *CreateDomainRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *CreateDomainRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -139,6 +155,11 @@ func (s *CreateDomainRequest) SetAccessType(v string) *CreateDomainRequest {
 
 func (s *CreateDomainRequest) SetDomain(v string) *CreateDomainRequest {
 	s.Domain = &v
+	return s
+}
+
+func (s *CreateDomainRequest) SetDryRun(v bool) *CreateDomainRequest {
+	s.DryRun = &v
 	return s
 }
 

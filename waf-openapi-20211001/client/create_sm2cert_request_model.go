@@ -34,7 +34,7 @@ type CreateSM2CertRequest struct {
 	//
 	// test-sm2
 	CertName *string `json:"CertName,omitempty" xml:"CertName,omitempty"`
-	// The content of the SM encryption certificate.
+	// The content of the SM certificate. The content must be in PEM format.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type CreateSM2CertRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	EncryptCertificate *string `json:"EncryptCertificate,omitempty" xml:"EncryptCertificate,omitempty"`
-	// The private key content of the SM encryption certificate.
+	// The private key content of the SM certificate. The content must be in PEM format.
 	//
 	// example:
 	//
@@ -80,7 +80,7 @@ type CreateSM2CertRequest struct {
 	//
 	// rg-acfm***q
 	ResourceManagerResourceGroupId *string `json:"ResourceManagerResourceGroupId,omitempty" xml:"ResourceManagerResourceGroupId,omitempty"`
-	// The content of the SM signing certificate.
+	// The content of the signing certificate for the SM certificate. The content must be in PEM format.
 	//
 	// example:
 	//
@@ -90,7 +90,7 @@ type CreateSM2CertRequest struct {
 	//
 	// -----END CERTIFICATE-----
 	SignCertificate *string `json:"SignCertificate,omitempty" xml:"SignCertificate,omitempty"`
-	// The private key content of the SM signing certificate.
+	// The private key content of the signing certificate for the SM certificate. The content must be in PEM format.
 	//
 	// example:
 	//

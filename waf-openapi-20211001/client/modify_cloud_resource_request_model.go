@@ -11,6 +11,8 @@ type iModifyCloudResourceRequest interface {
 	GoString() string
 	SetCloudResourceId(v string) *ModifyCloudResourceRequest
 	GetCloudResourceId() *string
+	SetDryRun(v bool) *ModifyCloudResourceRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *ModifyCloudResourceRequest
 	GetInstanceId() *string
 	SetListen(v *ModifyCloudResourceRequestListen) *ModifyCloudResourceRequest
@@ -32,6 +34,16 @@ type ModifyCloudResourceRequest struct {
 	//
 	// lb-***-80-clb7
 	CloudResourceId *string `json:"CloudResourceId,omitempty" xml:"CloudResourceId,omitempty"`
+	// Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+	//
+	// - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+	//
+	// - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -80,6 +92,10 @@ func (s *ModifyCloudResourceRequest) GetCloudResourceId() *string {
 	return s.CloudResourceId
 }
 
+func (s *ModifyCloudResourceRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *ModifyCloudResourceRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -102,6 +118,11 @@ func (s *ModifyCloudResourceRequest) GetResourceManagerResourceGroupId() *string
 
 func (s *ModifyCloudResourceRequest) SetCloudResourceId(v string) *ModifyCloudResourceRequest {
 	s.CloudResourceId = &v
+	return s
+}
+
+func (s *ModifyCloudResourceRequest) SetDryRun(v bool) *ModifyCloudResourceRequest {
+	s.DryRun = &v
 	return s
 }
 
@@ -441,13 +462,15 @@ type ModifyCloudResourceRequestRedirect struct {
 	//
 	// 1
 	WriteTimeout *int32 `json:"WriteTimeout,omitempty" xml:"WriteTimeout,omitempty"`
-	// The method that WAF uses to obtain the actual IP address of the client. Valid values:
+	// Specifies how WAF obtains the real IP address of the client. Valid values:
 	//
-	// - **0**: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.
+	// - **0**: Client traffic is not forwarded by any other Layer 7 proxy before it reaches WAF.
 	//
-	// - **1**: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.
+	// - **1**: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.
 	//
-	// - **2**: WAF reads the value of a custom header field that you specify in the request as the client IP address.
+	// - **2**: WAF reads the value of a custom field that you configured in the request header as the client IP address.
+	//
+	// - **3**: WAF reads the client IP address from the Proxy Protocol header.
 	//
 	// example:
 	//

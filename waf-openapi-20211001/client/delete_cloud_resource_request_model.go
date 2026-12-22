@@ -11,6 +11,8 @@ type iDeleteCloudResourceRequest interface {
 	GoString() string
 	SetCloudResourceId(v string) *DeleteCloudResourceRequest
 	GetCloudResourceId() *string
+	SetDryRun(v bool) *DeleteCloudResourceRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *DeleteCloudResourceRequest
 	GetInstanceId() *string
 	SetPort(v int32) *DeleteCloudResourceRequest
@@ -34,6 +36,16 @@ type DeleteCloudResourceRequest struct {
 	//
 	// lb-****py9kcm2n6nuesiu2a-80-clb4
 	CloudResourceId *string `json:"CloudResourceId,omitempty" xml:"CloudResourceId,omitempty"`
+	// Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is sent. Valid values:
+	//
+	// - **true**: Initiates a dry run request to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+	//
+	// - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the WAF instance.
@@ -108,6 +120,10 @@ func (s *DeleteCloudResourceRequest) GetCloudResourceId() *string {
 	return s.CloudResourceId
 }
 
+func (s *DeleteCloudResourceRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *DeleteCloudResourceRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -134,6 +150,11 @@ func (s *DeleteCloudResourceRequest) GetResourceProduct() *string {
 
 func (s *DeleteCloudResourceRequest) SetCloudResourceId(v string) *DeleteCloudResourceRequest {
 	s.CloudResourceId = &v
+	return s
+}
+
+func (s *DeleteCloudResourceRequest) SetDryRun(v bool) *DeleteCloudResourceRequest {
+	s.DryRun = &v
 	return s
 }
 

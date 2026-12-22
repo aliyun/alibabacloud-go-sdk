@@ -32,13 +32,13 @@ type ModifyUserWafLogStatusRequest struct {
 	//
 	// waf-cn-mp9153****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The ID of the region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in the region where the WAF instance resides.
+	// The ID of storage region where logs are stored. If you do not specify this parameter, Simple Log Service for WAF is enabled in storage region where the WAF instance resides.
 	//
-	// - **cn-hangzhou**: the default log storage region for WAF instances in the Chinese mainland.
+	// - **cn-hangzhou**: log storage region where Simple Log Service for WAF is enabled for WAF instances in the Chinese mainland.
 	//
-	// - **ap-southeast-1**: the default log storage region for WAF instances outside the Chinese mainland.
+	// - **ap-southeast-1**: log storage region where Simple Log Service for WAF is enabled for WAF instances outside the Chinese mainland.
 	//
-	// > You can call the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query the regions available for log storage.
+	// > You can call the [DescribeUserSlsLogRegions](https://help.aliyun.com/document_detail/2712598.html) operation to query storage regions available for log storage.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type ModifyUserWafLogStatusRequest struct {
 	LogRegionId *string `json:"LogRegionId,omitempty" xml:"LogRegionId,omitempty"`
 	// The enabling status of Simple Log Service for WAF. Valid values:
 	//
-	// - **0**: shutdown.
+	// - **0**: Indicates the shutdown of Simple Log Service for WAF.
 	//
-	// - **1**: enabled.
+	// - **1**: Enables Simple Log Service for WAF.
 	//
 	// This parameter is required.
 	//

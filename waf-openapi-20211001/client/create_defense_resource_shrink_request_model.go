@@ -15,6 +15,8 @@ type iCreateDefenseResourceShrinkRequest interface {
 	GetDescription() *string
 	SetDetail(v string) *CreateDefenseResourceShrinkRequest
 	GetDetail() *string
+	SetDryRun(v bool) *CreateDefenseResourceShrinkRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *CreateDefenseResourceShrinkRequest
 	GetInstanceId() *string
 	SetOwnerUserId(v string) *CreateDefenseResourceShrinkRequest
@@ -44,7 +46,7 @@ type CreateDefenseResourceShrinkRequest struct {
 	//
 	// > When XffStatus is set to 1, the first IP address in the specified header field is used as the originating IP address of the client to prevent XFF spoofing. If multiple headers are specified, the system attempts to obtain the originating IP address from the headers in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used. When XffStatus is set to 1, the first IP address is obtained.
 	CustomHeadersShrink *string `json:"CustomHeaders,omitempty" xml:"CustomHeaders,omitempty"`
-	// The description of the protected object.
+	// The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).
 	//
 	// example:
 	//
@@ -62,6 +64,16 @@ type CreateDefenseResourceShrinkRequest struct {
 	//
 	// {\"domain\": \"zhhclb4test096-05111.test.com\"}
 	Detail *string `json:"Detail,omitempty" xml:"Detail,omitempty"`
+	// Specifies whether to enable dry run mode. If this parameter is not specified, a normal request is sent. Valid values:
+	//
+	// - **true**: Performs a dry run. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+	//
+	// - **false**: Sends a normal request. The specified operation is performed after the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -188,6 +200,10 @@ func (s *CreateDefenseResourceShrinkRequest) GetDetail() *string {
 	return s.Detail
 }
 
+func (s *CreateDefenseResourceShrinkRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *CreateDefenseResourceShrinkRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -244,6 +260,11 @@ func (s *CreateDefenseResourceShrinkRequest) SetDescription(v string) *CreateDef
 
 func (s *CreateDefenseResourceShrinkRequest) SetDetail(v string) *CreateDefenseResourceShrinkRequest {
 	s.Detail = &v
+	return s
+}
+
+func (s *CreateDefenseResourceShrinkRequest) SetDryRun(v bool) *CreateDefenseResourceShrinkRequest {
+	s.DryRun = &v
 	return s
 }
 

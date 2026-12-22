@@ -48,7 +48,29 @@ type CreateDefenseTemplateRequest struct {
 	//
 	// waf_group
 	DefenseScene *string `json:"DefenseScene,omitempty" xml:"DefenseScene,omitempty"`
-	// The sub-scenario of the protection template. This parameter is supported only for the advanced bot management scenario.
+	// The sub-scenario of security protection template. This parameter is required only when security protection scenario (**DefenseScene**) is set to **bot_manager*	- or **apisec_shield**. For other protection scenarios, you do not need to specify this parameter.
+	//
+	//
+	//
+	// Valid values when **DefenseScene*	- is set to **bot_manager*	- (Bot Management):
+	//
+	//
+	//
+	// - **web**: the Web scenario template
+	//
+	// - **app**: the App scenario template
+	//
+	// - **bot_custom_acl**: the advanced custom rule template
+	//
+	//
+	//
+	// Valid values when **DefenseScene*	- is set to **apisec_shield*	- (API Security):
+	//
+	//
+	//
+	// - **sensimask**: the sensitive data masking template
+	//
+	// - **swagger**: the API contract validation template
 	//
 	// example:
 	//

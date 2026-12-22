@@ -26,6 +26,8 @@ type ModifyUserWafLogStatusResponseBody struct {
 	//
 	// wafng-logstore
 	LogStoreName *string `json:"LogStoreName,omitempty" xml:"LogStoreName,omitempty"`
+	// The name of the Simple Log Service project.
+	//
 	// example:
 	//
 	// wafng-project-xxxxxxx-cn-hangzhou
@@ -38,7 +40,7 @@ type ModifyUserWafLogStatusResponseBody struct {
 	//
 	// false
 	ProjectName *bool `json:"ProjectName,omitempty" xml:"ProjectName,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

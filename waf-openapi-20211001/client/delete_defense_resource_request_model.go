@@ -9,6 +9,8 @@ type iDeleteDefenseResourceRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDryRun(v bool) *DeleteDefenseResourceRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *DeleteDefenseResourceRequest
 	GetInstanceId() *string
 	SetRegionId(v string) *DeleteDefenseResourceRequest
@@ -20,6 +22,16 @@ type iDeleteDefenseResourceRequest interface {
 }
 
 type DeleteDefenseResourceRequest struct {
+	// Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+	//
+	// - **true**: Initiates a dry run request to only check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.
+	//
+	// - **false**: Initiates a normal request. The specified operation is performed if the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the current WAF instance.
@@ -64,6 +76,10 @@ func (s DeleteDefenseResourceRequest) GoString() string {
 	return s.String()
 }
 
+func (s *DeleteDefenseResourceRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *DeleteDefenseResourceRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -78,6 +94,11 @@ func (s *DeleteDefenseResourceRequest) GetResource() *string {
 
 func (s *DeleteDefenseResourceRequest) GetResourceManagerResourceGroupId() *string {
 	return s.ResourceManagerResourceGroupId
+}
+
+func (s *DeleteDefenseResourceRequest) SetDryRun(v bool) *DeleteDefenseResourceRequest {
+	s.DryRun = &v
+	return s
 }
 
 func (s *DeleteDefenseResourceRequest) SetInstanceId(v string) *DeleteDefenseResourceRequest {

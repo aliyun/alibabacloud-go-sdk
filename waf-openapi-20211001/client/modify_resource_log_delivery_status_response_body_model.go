@@ -20,17 +20,17 @@ type iModifyResourceLogDeliveryStatusResponseBody interface {
 }
 
 type ModifyResourceLogDeliveryStatusResponseBody struct {
-	// The name of the log delivery configuration.
+	// The name of the external log delivery configuration.
 	//
 	// example:
 	//
 	// test1
 	DeliveryName *string `json:"DeliveryName,omitempty" xml:"DeliveryName,omitempty"`
-	// The type of log delivery destination for the protected object. Valid values:
+	// The external log delivery type for the protected object. Valid values:
 	//
-	// - **syslog**: logs are delivered to a syslog server.
+	// - **syslog**: delivers logs to a syslog service.
 	//
-	// - **kafka**: logs are delivered to a Kafka cluster.
+	// - **kafka**: delivers logs to a Kafka service.
 	//
 	// example:
 	//
@@ -42,11 +42,11 @@ type ModifyResourceLogDeliveryStatusResponseBody struct {
 	//
 	// D7861F61-5B61-46CE-A47C-6B19******
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether log delivery is enabled for the protected object. Valid values:
+	// The external log delivery status of the protected object. Valid values:
 	//
-	// - **true**: Log delivery is enabled.
+	// - **true**: enabled
 	//
-	// - **false**: Log delivery is disabled.
+	// - **false**: shutdown
 	//
 	// example:
 	//

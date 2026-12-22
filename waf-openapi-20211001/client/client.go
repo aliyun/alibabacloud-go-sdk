@@ -685,6 +685,10 @@ func (client *Client) CreateCloudResourceWithOptions(tmpReq *CreateCloudResource
 	}
 
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -875,6 +879,10 @@ func (client *Client) CreateDefenseResourceWithOptions(tmpReq *CreateDefenseReso
 
 	if !dara.IsNil(request.Detail) {
 		query["Detail"] = request.Detail
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -1299,6 +1307,10 @@ func (client *Client) CreateDomainWithOptions(tmpReq *CreateDomainRequest, runti
 
 	if !dara.IsNil(request.Domain) {
 		query["Domain"] = request.Domain
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -2481,6 +2493,10 @@ func (client *Client) DeleteCloudResourceWithOptions(request *DeleteCloudResourc
 		query["CloudResourceId"] = request.CloudResourceId
 	}
 
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -2641,6 +2657,10 @@ func (client *Client) DeleteDefenseResourceWithOptions(request *DeleteDefenseRes
 		}
 	}
 	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -3049,6 +3069,10 @@ func (client *Client) DeleteDomainWithOptions(request *DeleteDomainRequest, runt
 
 	if !dara.IsNil(request.DomainId) {
 		query["DomainId"] = request.DomainId
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -18453,6 +18477,10 @@ func (client *Client) ModifyCloudResourceWithOptions(tmpReq *ModifyCloudResource
 		query["CloudResourceId"] = request.CloudResourceId
 	}
 
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
 	if !dara.IsNil(request.InstanceId) {
 		query["InstanceId"] = request.InstanceId
 	}
@@ -18899,6 +18927,10 @@ func (client *Client) ModifyDefenseResourceXffWithOptions(tmpReq *ModifyDefenseR
 
 	if !dara.IsNil(request.CustomHeaders) {
 		query["CustomHeaders"] = request.CustomHeaders
+	}
+
+	if !dara.IsNil(request.Description) {
+		query["Description"] = request.Description
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -19545,6 +19577,10 @@ func (client *Client) ModifyDomainWithOptions(tmpReq *ModifyDomainRequest, runti
 
 	if !dara.IsNil(request.DomainId) {
 		query["DomainId"] = request.DomainId
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
 	}
 
 	if !dara.IsNil(request.InstanceId) {
@@ -20890,7 +20926,7 @@ func (client *Client) ModifyPauseProtectionStatus(request *ModifyPauseProtection
 
 // Summary:
 //
-// Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+// Modifies the external log delivery status of a protected object.
 //
 // @param request - ModifyResourceLogDeliveryStatusRequest
 //
@@ -20954,7 +20990,7 @@ func (client *Client) ModifyResourceLogDeliveryStatusWithOptions(request *Modify
 
 // Summary:
 //
-// Modifies the log delivery status of a protected object in Web Application Firewall (WAF).
+// Modifies the external log delivery status of a protected object.
 //
 // @param request - ModifyResourceLogDeliveryStatusRequest
 //

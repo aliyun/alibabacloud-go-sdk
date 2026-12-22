@@ -24,13 +24,13 @@ type iCreateCertsRequest interface {
 }
 
 type CreateCertsRequest struct {
-	// The content of the certificate file.
+	// The content of the certificate file. The content must be in PEM format.
 	//
 	// example:
 	//
 	// -----BEGIN CERTIFICATE----- 62EcYPWd2****s6MTXcJSfN9Z7rZ9fmxWr2BFN2XbahgnsSXM48ixZJ4krc+1M+j2kcubVpsE2cgHdj4v8H6jUz9Ji4mr7vMNS6dXv8PUkl/qoDeNGCNdyTS5NIL5ir+g92cL8IGOkjgvhlqt9vc65Cgb4mL+n5+DV9uOyTZTW/MojmlgfUekC2xiXa54nxJf17Y1TADGSbyJbsC0Q9nIrHsPl8YKkvRWvIAqYxXZ7wRwWWmv4TMxFhWRiNY7yZIo2ZUhl02S****gIEeg== -----END CERTIFICATE-----
 	CertContent *string `json:"CertContent,omitempty" xml:"CertContent,omitempty"`
-	// The content of the private key file for the certificate.
+	// The content of the private key file corresponding to the certificate. The content must be in PEM format.
 	//
 	// example:
 	//

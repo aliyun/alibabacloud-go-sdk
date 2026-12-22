@@ -15,6 +15,8 @@ type iDeleteDomainRequest interface {
 	GetDomain() *string
 	SetDomainId(v string) *DeleteDomainRequest
 	GetDomainId() *string
+	SetDryRun(v bool) *DeleteDomainRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *DeleteDomainRequest
 	GetInstanceId() *string
 	SetRegionId(v string) *DeleteDomainRequest
@@ -48,6 +50,16 @@ type DeleteDomainRequest struct {
 	//
 	// www.aliyundoc.com-waf
 	DomainId *string `json:"DomainId,omitempty" xml:"DomainId,omitempty"`
+	// Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+	//
+	// - **true**: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+	//
+	// - **false**: Initiates a normal request. The specified operation is performed after the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) to query the ID of the current WAF instance.
@@ -92,6 +104,10 @@ func (s *DeleteDomainRequest) GetDomainId() *string {
 	return s.DomainId
 }
 
+func (s *DeleteDomainRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *DeleteDomainRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -112,6 +128,11 @@ func (s *DeleteDomainRequest) SetDomain(v string) *DeleteDomainRequest {
 
 func (s *DeleteDomainRequest) SetDomainId(v string) *DeleteDomainRequest {
 	s.DomainId = &v
+	return s
+}
+
+func (s *DeleteDomainRequest) SetDryRun(v bool) *DeleteDomainRequest {
+	s.DryRun = &v
 	return s
 }
 

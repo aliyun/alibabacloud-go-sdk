@@ -9,6 +9,8 @@ type iCreateCloudResourceShrinkRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetDryRun(v bool) *CreateCloudResourceShrinkRequest
+	GetDryRun() *bool
 	SetInstanceId(v string) *CreateCloudResourceShrinkRequest
 	GetInstanceId() *string
 	SetListenShrink(v string) *CreateCloudResourceShrinkRequest
@@ -26,6 +28,16 @@ type iCreateCloudResourceShrinkRequest interface {
 }
 
 type CreateCloudResourceShrinkRequest struct {
+	// Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:
+	//
+	// - **true**: Initiates a dry run request to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.
+	//
+	// - **false**: Initiates a normal request. The specified operation is performed if the check succeeds.
+	//
+	// example:
+	//
+	// false
+	DryRun *bool `json:"DryRun,omitempty" xml:"DryRun,omitempty"`
 	// The ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -78,6 +90,10 @@ func (s CreateCloudResourceShrinkRequest) GoString() string {
 	return s.String()
 }
 
+func (s *CreateCloudResourceShrinkRequest) GetDryRun() *bool {
+	return s.DryRun
+}
+
 func (s *CreateCloudResourceShrinkRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -104,6 +120,11 @@ func (s *CreateCloudResourceShrinkRequest) GetResourceManagerResourceGroupId() *
 
 func (s *CreateCloudResourceShrinkRequest) GetTag() []*CreateCloudResourceShrinkRequestTag {
 	return s.Tag
+}
+
+func (s *CreateCloudResourceShrinkRequest) SetDryRun(v bool) *CreateCloudResourceShrinkRequest {
+	s.DryRun = &v
+	return s
 }
 
 func (s *CreateCloudResourceShrinkRequest) SetInstanceId(v string) *CreateCloudResourceShrinkRequest {

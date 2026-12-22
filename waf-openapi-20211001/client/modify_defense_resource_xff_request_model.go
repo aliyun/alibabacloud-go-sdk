@@ -19,6 +19,8 @@ type iModifyDefenseResourceXffRequest interface {
 	GetCookieConfig() *ModifyDefenseResourceXffRequestCookieConfig
 	SetCustomHeaders(v []*string) *ModifyDefenseResourceXffRequest
 	GetCustomHeaders() []*string
+	SetDescription(v string) *ModifyDefenseResourceXffRequest
+	GetDescription() *string
 	SetInstanceId(v string) *ModifyDefenseResourceXffRequest
 	GetInstanceId() *string
 	SetRegionId(v string) *ModifyDefenseResourceXffRequest
@@ -70,6 +72,12 @@ type ModifyDefenseResourceXffRequest struct {
 	//
 	// > The first IP address in the specified header field is used as the source IP address of the client to prevent X-Forwarded-For (XFF) spoofing. If multiple headers are specified, the system attempts to obtain the source IP address in sequence. If the first header does not contain an IP address, the system checks the second header, and so on. If no IP address is found in any of the specified headers, the first IP address in the X-Forwarded-For header is used.
 	CustomHeaders []*string `json:"CustomHeaders,omitempty" xml:"CustomHeaders,omitempty" type:"Repeated"`
+	// The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).
+	//
+	// example:
+	//
+	// test: Web_01.-
+	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// Instance ID of the WAF instance.
 	//
 	// > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query instance ID of the WAF instance.
@@ -150,6 +158,10 @@ func (s *ModifyDefenseResourceXffRequest) GetCustomHeaders() []*string {
 	return s.CustomHeaders
 }
 
+func (s *ModifyDefenseResourceXffRequest) GetDescription() *string {
+	return s.Description
+}
+
 func (s *ModifyDefenseResourceXffRequest) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -196,6 +208,11 @@ func (s *ModifyDefenseResourceXffRequest) SetCookieConfig(v *ModifyDefenseResour
 
 func (s *ModifyDefenseResourceXffRequest) SetCustomHeaders(v []*string) *ModifyDefenseResourceXffRequest {
 	s.CustomHeaders = v
+	return s
+}
+
+func (s *ModifyDefenseResourceXffRequest) SetDescription(v string) *ModifyDefenseResourceXffRequest {
+	s.Description = &v
 	return s
 }
 
