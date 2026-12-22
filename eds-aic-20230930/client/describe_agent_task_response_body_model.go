@@ -159,6 +159,14 @@ type DescribeAgentTaskResponseBodyTasks struct {
 	//
 	// PROMPT_AUTO
 	DigestSource *string `json:"DigestSource,omitempty" xml:"DigestSource,omitempty"`
+	// The reason for the task failure. This field is empty if the task succeeds. It exposes task_info.failed_reason to display failure details to users. Supported only in version 2612W1.
+	//
+	// example:
+	//
+	// Command execution failed
+	FailedReason *string `json:"FailedReason,omitempty" xml:"FailedReason,omitempty"`
+	// The list of task attachments. This list persists after a page refresh. The control plane stores stable references and returns freshly signed download URLs with the attachment role when this field is returned. This field is an empty array if no attachments exist. Supported only in version 2612W1.
+	InputFiles []*DescribeAgentTaskResponseBodyTasksInputFiles `json:"InputFiles,omitempty" xml:"InputFiles,omitempty" type:"Repeated"`
 	// The ID of the mobile node.
 	//
 	// example:
@@ -243,6 +251,14 @@ func (s *DescribeAgentTaskResponseBodyTasks) GetDigestSource() *string {
 	return s.DigestSource
 }
 
+func (s *DescribeAgentTaskResponseBodyTasks) GetFailedReason() *string {
+	return s.FailedReason
+}
+
+func (s *DescribeAgentTaskResponseBodyTasks) GetInputFiles() []*DescribeAgentTaskResponseBodyTasksInputFiles {
+	return s.InputFiles
+}
+
 func (s *DescribeAgentTaskResponseBodyTasks) GetInstanceId() *string {
 	return s.InstanceId
 }
@@ -304,6 +320,16 @@ func (s *DescribeAgentTaskResponseBodyTasks) SetDigestSource(v string) *Describe
 	return s
 }
 
+func (s *DescribeAgentTaskResponseBodyTasks) SetFailedReason(v string) *DescribeAgentTaskResponseBodyTasks {
+	s.FailedReason = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasks) SetInputFiles(v []*DescribeAgentTaskResponseBodyTasksInputFiles) *DescribeAgentTaskResponseBodyTasks {
+	s.InputFiles = v
+	return s
+}
+
 func (s *DescribeAgentTaskResponseBodyTasks) SetInstanceId(v string) *DescribeAgentTaskResponseBodyTasks {
 	s.InstanceId = &v
 	return s
@@ -359,6 +385,15 @@ func (s *DescribeAgentTaskResponseBodyTasks) Validate() error {
 			}
 		}
 	}
+	if s.InputFiles != nil {
+		for _, item := range s.InputFiles {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
 	return nil
 }
 
@@ -369,7 +404,7 @@ type DescribeAgentTaskResponseBodyTasksArtifacts struct {
 	//
 	// image/png
 	ContentType *string `json:"ContentType,omitempty" xml:"ContentType,omitempty"`
-	// The presigned OSS download URL.
+	// The OSS presigned download URL.
 	//
 	// example:
 	//
@@ -387,12 +422,24 @@ type DescribeAgentTaskResponseBodyTasksArtifacts struct {
 	//
 	// 1024
 	Size *int64 `json:"Size,omitempty" xml:"Size,omitempty"`
+	// The destination type of the artifact. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT. This field helps the frontend distinguish downloadable OSS artifacts from local or ossfs artifacts that only return device paths. Supported only in version 2612W1.
+	//
+	// example:
+	//
+	// CLOUD_PHONE_LOCAL
+	StorageType *string `json:"StorageType,omitempty" xml:"StorageType,omitempty"`
 	// The time when the artifact was uploaded, in ISO 8601 format.
 	//
 	// example:
 	//
 	// 2026-08-05T10:00:00+08:00
 	UpdatedTime *string `json:"UpdatedTime,omitempty" xml:"UpdatedTime,omitempty"`
+	// The actual address of the artifact. For OSS destinations, it returns the full OSS URI (oss://bucket/key). For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute file path on the device and does not return DownloadUrl. Supported only in version 2612W1.
+	//
+	// example:
+	//
+	// oss://demo-bucket/tasks/task-1/output.pptx
+	Uri *string `json:"Uri,omitempty" xml:"Uri,omitempty"`
 }
 
 func (s DescribeAgentTaskResponseBodyTasksArtifacts) String() string {
@@ -419,8 +466,16 @@ func (s *DescribeAgentTaskResponseBodyTasksArtifacts) GetSize() *int64 {
 	return s.Size
 }
 
+func (s *DescribeAgentTaskResponseBodyTasksArtifacts) GetStorageType() *string {
+	return s.StorageType
+}
+
 func (s *DescribeAgentTaskResponseBodyTasksArtifacts) GetUpdatedTime() *string {
 	return s.UpdatedTime
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksArtifacts) GetUri() *string {
+	return s.Uri
 }
 
 func (s *DescribeAgentTaskResponseBodyTasksArtifacts) SetContentType(v string) *DescribeAgentTaskResponseBodyTasksArtifacts {
@@ -443,11 +498,141 @@ func (s *DescribeAgentTaskResponseBodyTasksArtifacts) SetSize(v int64) *Describe
 	return s
 }
 
+func (s *DescribeAgentTaskResponseBodyTasksArtifacts) SetStorageType(v string) *DescribeAgentTaskResponseBodyTasksArtifacts {
+	s.StorageType = &v
+	return s
+}
+
 func (s *DescribeAgentTaskResponseBodyTasksArtifacts) SetUpdatedTime(v string) *DescribeAgentTaskResponseBodyTasksArtifacts {
 	s.UpdatedTime = &v
 	return s
 }
 
+func (s *DescribeAgentTaskResponseBodyTasksArtifacts) SetUri(v string) *DescribeAgentTaskResponseBodyTasksArtifacts {
+	s.Uri = &v
+	return s
+}
+
 func (s *DescribeAgentTaskResponseBodyTasksArtifacts) Validate() error {
+	return dara.Validate(s)
+}
+
+type DescribeAgentTaskResponseBodyTasksInputFiles struct {
+	// The name of the OSS bucket. This field is not returned for device attachments.
+	//
+	// example:
+	//
+	// aic-task-input-hangzhou
+	Bucket *string `json:"Bucket,omitempty" xml:"Bucket,omitempty"`
+	// The freshly signed OSS GET download URL with an expiration time, issued by the control plane. This field is not returned for device attachments or when the signing process fails.
+	//
+	// example:
+	//
+	// https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=...
+	DownloadUrl *string `json:"DownloadUrl,omitempty" xml:"DownloadUrl,omitempty"`
+	// The display name of the attachment. It is provided by the frontend or derived by the control plane from the last segment of the address.
+	//
+	// example:
+	//
+	// test-photo.png
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The key of the OSS object (the pure key after URL decoding). This field is not returned for device attachments.
+	//
+	// example:
+	//
+	// 1234567890123456/task-input/req-abc/photo.png
+	ObjectKey *string `json:"ObjectKey,omitempty" xml:"ObjectKey,omitempty"`
+	// The source type of the attachment. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT.
+	//
+	// example:
+	//
+	// OSS
+	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
+	// The ownership type of the attachment. Valid values: platform (attachments uploaded and managed by the platform, where DownloadUrl is issued by the system) and user (attachments provided by the caller, echoed as-is without DownloadUrl).
+	//
+	// example:
+	//
+	// platform
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The address of the attachment. For OSS destinations, it returns oss://bucket/objectKey. For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute path on the device.
+	//
+	// example:
+	//
+	// oss://aic-task-input-hangzhou/1234567890123456/task-input/req-abc/photo.png
+	Uri *string `json:"Uri,omitempty" xml:"Uri,omitempty"`
+}
+
+func (s DescribeAgentTaskResponseBodyTasksInputFiles) String() string {
+	return dara.Prettify(s)
+}
+
+func (s DescribeAgentTaskResponseBodyTasksInputFiles) GoString() string {
+	return s.String()
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) GetBucket() *string {
+	return s.Bucket
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) GetDownloadUrl() *string {
+	return s.DownloadUrl
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) GetName() *string {
+	return s.Name
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) GetObjectKey() *string {
+	return s.ObjectKey
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) GetSourceType() *string {
+	return s.SourceType
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) GetType() *string {
+	return s.Type
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) GetUri() *string {
+	return s.Uri
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) SetBucket(v string) *DescribeAgentTaskResponseBodyTasksInputFiles {
+	s.Bucket = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) SetDownloadUrl(v string) *DescribeAgentTaskResponseBodyTasksInputFiles {
+	s.DownloadUrl = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) SetName(v string) *DescribeAgentTaskResponseBodyTasksInputFiles {
+	s.Name = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) SetObjectKey(v string) *DescribeAgentTaskResponseBodyTasksInputFiles {
+	s.ObjectKey = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) SetSourceType(v string) *DescribeAgentTaskResponseBodyTasksInputFiles {
+	s.SourceType = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) SetType(v string) *DescribeAgentTaskResponseBodyTasksInputFiles {
+	s.Type = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) SetUri(v string) *DescribeAgentTaskResponseBodyTasksInputFiles {
+	s.Uri = &v
+	return s
+}
+
+func (s *DescribeAgentTaskResponseBodyTasksInputFiles) Validate() error {
 	return dara.Validate(s)
 }

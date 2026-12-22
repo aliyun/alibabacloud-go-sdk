@@ -110,13 +110,13 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	//
 	// cn-hangzhou
 	BizRegionId *string `json:"BizRegionId,omitempty" xml:"BizRegionId,omitempty"`
-	// The channel cookie that is passed through to the sales system when an order is placed.
+	// The channel cookie, which is passed through to the sales system when an order is placed.
 	//
 	// example:
 	//
 	// channel-cookie-node
 	ChannelCookie *string `json:"ChannelCookie,omitempty" xml:"ChannelCookie,omitempty"`
-	// The billing method. Only the subscription billing method is supported.
+	// The billing method. Only subscription is supported.
 	//
 	// example:
 	//
@@ -144,21 +144,21 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	ImageId *string `json:"ImageId,omitempty" xml:"ImageId,omitempty"`
 	// The instance type.
 	//
-	// > To purchase additional specifications, [contact pre-sales support](https://smartservice.console.aliyun.com/service/pre-sales-chat?spm=5176.6d6ecb63.0.0.729adda2VqVQx7).
+	// > To purchase more instance types, you can [contact pre-sales support](https://smartservice.console.aliyun.com/service/pre-sales-chat?spm=5176.6d6ecb63.0.0.729adda2VqVQx7).
 	//
 	// example:
 	//
 	// ac.max
 	InstanceType *string `json:"InstanceType,omitempty" xml:"InstanceType,omitempty"`
-	// Specifies whether to use a single image disk. Default value: false. A value of false indicates that the system disk and the shared internal storage image disk are used.
+	// Specifies whether to use a single image disk. Default value: false. If set to false, the system disk and the shared device storage image disk are used.
 	IsSingleImgDisk *bool `json:"IsSingleImgDisk,omitempty" xml:"IsSingleImgDisk,omitempty"`
-	// The ID of the office network.
+	// The office network ID.
 	//
 	// example:
 	//
 	// cn-hangzhou+dir-5mwr9azebliva****
 	NetworkId *string `json:"NetworkId,omitempty" xml:"NetworkId,omitempty"`
-	// The network mapping information for the instance.
+	// The network mapping information of the instance.
 	NetworkInfoShrink *string `json:"NetworkInfo,omitempty" xml:"NetworkInfo,omitempty"`
 	// The network type of the instance.
 	//
@@ -172,17 +172,17 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	//
 	// node_name
 	NodeName *string `json:"NodeName,omitempty" xml:"NodeName,omitempty"`
-	// The redirect URL of the payment success page.
+	// The redirect URL for the payment success page.
 	//
 	// example:
 	//
 	// wya.wuying.aliyun.com/instanceGroup
 	PaidCallBackUrl *string `json:"PaidCallBackUrl,omitempty" xml:"PaidCallBackUrl,omitempty"`
-	// The subscription period. The unit is specified by PeriodUnit.
+	// The subscription period. The unit is specified by `PeriodUnit`.
 	//
-	// - If PeriodUnit is set to **year**, the only valid value is 1.
+	// - If `PeriodUnit` is set to **year**, the only valid value is 1.
 	//
-	// - If PeriodUnit is set to **month**, valid values are 1, 2, 3, and 6.
+	// - If `PeriodUnit` is set to **month**, valid values are 1, 2, 3, and 6.
 	//
 	// example:
 	//
@@ -200,7 +200,7 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	//
 	// 25
 	PhoneCount *int32 `json:"PhoneCount,omitempty" xml:"PhoneCount,omitempty"`
-	// The size of the independent internal storage. Unit: GiB.
+	// The size of the independent device storage. Unit: GiB.
 	//
 	// example:
 	//
@@ -212,27 +212,27 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	//
 	// 50003308011****
 	PromotionId *string `json:"PromotionId,omitempty" xml:"PromotionId,omitempty"`
-	// The resolution height. Unit: pixels.
+	// The height of the resolution. Unit: pixels.
 	//
 	// example:
 	//
 	// 1280
 	ResolutionHeight *int32 `json:"ResolutionHeight,omitempty" xml:"ResolutionHeight,omitempty"`
-	// The resolution width. Unit: pixels.
+	// The width of the resolution. Unit: pixels.
 	//
 	// example:
 	//
 	// 720
 	ResolutionWidth *int32 `json:"ResolutionWidth,omitempty" xml:"ResolutionWidth,omitempty"`
-	// The size of the shared internal storage. Unit: GiB.
+	// The size of the shared device storage. Unit: GiB.
 	//
-	// > The minimum size of the shared internal storage must be greater than the number of instances in the matrix multiplied by 10 GiB.
+	// > The minimum size of the shared device storage must be greater than the number of instances in the matrix multiplied by 10 GiB.
 	//
 	// example:
 	//
 	// 200
 	ServerShareDataVolume *int32 `json:"ServerShareDataVolume,omitempty" xml:"ServerShareDataVolume,omitempty"`
-	// The specification of the cloud phone matrix.
+	// The specifications of the cloud phone matrix.
 	//
 	// This parameter is required.
 	//
@@ -240,7 +240,7 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	//
 	// cpm.gx7.10xlarge
 	ServerType *string `json:"ServerType,omitempty" xml:"ServerType,omitempty"`
-	// The streaming mode for instances in the cloud phone matrix. If this parameter is not specified, the preemptive mode is used by default.
+	// The streaming mode of the instances under the cloud phone matrix. If this parameter is not specified, the default value is preemptive mode.
 	//
 	// example:
 	//
@@ -252,7 +252,7 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	//
 	// 0
 	SwapSize *int32 `json:"SwapSize,omitempty" xml:"SwapSize,omitempty"`
-	// The resource tags.
+	// The tags of the resource.
 	Tag []*CreateCloudPhoneNodeShrinkRequestTag `json:"Tag,omitempty" xml:"Tag,omitempty" type:"Repeated"`
 	// The upstream bandwidth throttling. Unit: Mbit/s.
 	//
@@ -260,13 +260,13 @@ type CreateCloudPhoneNodeShrinkRequest struct {
 	//
 	// 50
 	UpBandwidthLimit *int32 `json:"UpBandwidthLimit,omitempty" xml:"UpBandwidthLimit,omitempty"`
-	// Specifies whether to use a template during creation. To use a random template from the template list, set the value to Random. To use a specific template, specify the template ID.
+	// Specifies whether to use a template during creation. Set the value to `Random` to use a random template from the template list, or specify a template ID to use that specific template.
 	//
 	// example:
 	//
 	// Random
 	UseTemplate *string `json:"UseTemplate,omitempty" xml:"UseTemplate,omitempty"`
-	// The ID of the vSwitch.
+	// The vSwitch ID.
 	//
 	// example:
 	//
