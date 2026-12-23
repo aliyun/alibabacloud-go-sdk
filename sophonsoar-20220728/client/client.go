@@ -611,6 +611,84 @@ func (client *Client) DeletePlaybook(request *DeletePlaybookRequest) (_result *D
 
 // Summary:
 //
+// Queries the API operations of the cloud service.
+//
+// Description:
+//
+// 请确保在使用该接口前，已充分了解响应编排产品（即威胁分析与响应日志接入流量）的收费方式和[价格](https://www.aliyun.com/price/product#/sas/detail/sas)。
+//
+// @param request - DescribeApiListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return DescribeApiListResponse
+func (client *Client) DescribeApiListWithOptions(request *DescribeApiListRequest, runtime *dara.RuntimeOptions) (_result *DescribeApiListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.Lang) {
+		query["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.RoleFor) {
+		query["RoleFor"] = request.RoleFor
+	}
+
+	if !dara.IsNil(request.RoleType) {
+		query["RoleType"] = request.RoleType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("DescribeApiList"),
+		Version:     dara.String("2022-07-28"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &DescribeApiListResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the API operations of the cloud service.
+//
+// Description:
+//
+// 请确保在使用该接口前，已充分了解响应编排产品（即威胁分析与响应日志接入流量）的收费方式和[价格](https://www.aliyun.com/price/product#/sas/detail/sas)。
+//
+// @param request - DescribeApiListRequest
+//
+// @return DescribeApiListResponse
+func (client *Client) DescribeApiList(request *DescribeApiListRequest) (_result *DescribeApiListResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &DescribeApiListResponse{}
+	_body, _err := client.DescribeApiListWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.
 //
 // Description:
@@ -1893,11 +1971,11 @@ func (client *Client) DescribePlaybookReleases(request *DescribePlaybookReleases
 
 // Summary:
 //
-// Retrieves a list of playbooks.
+// Queries a list of playbooks.
 //
 // Description:
 //
-// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
+// Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response (CTDR))<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
 //
 // @param request - DescribePlaybooksRequest
 //
@@ -1937,11 +2015,11 @@ func (client *Client) DescribePlaybooksWithOptions(request *DescribePlaybooksReq
 
 // Summary:
 //
-// Retrieves a list of playbooks.
+// Queries a list of playbooks.
 //
 // Description:
 //
-// Before using this operation, make sure that you fully understand the billing method <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the response orchestration product (threat analysis and response log ingestion traffic).
+// Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response (CTDR))<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
 //
 // @param request - DescribePlaybooksRequest
 //
@@ -2157,7 +2235,9 @@ func (client *Client) DescribeProcessTaskCount(request *DescribeProcessTaskCount
 //
 // Description:
 //
-// Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+// Queries the list of response tasks in Security Orchestration, Automation, and Response (SOAR). You can filter the results by entity, task status, response source, cloud service, and response scenario. The results are paginated.
+//
+// Before calling this operation, make sure that you fully understand the billing methods <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the SOAR feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response).
 //
 // @param request - DescribeProcessTasksRequest
 //
@@ -2301,7 +2381,9 @@ func (client *Client) DescribeProcessTasksWithOptions(request *DescribeProcessTa
 //
 // Description:
 //
-// Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)<props="china"> and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas).
+// Queries the list of response tasks in Security Orchestration, Automation, and Response (SOAR). You can filter the results by entity, task status, response source, cloud service, and response scenario. The results are paginated.
+//
+// Before calling this operation, make sure that you fully understand the billing methods <props="china">and [pricing](https://www.aliyun.com/price/product#/sas/detail/sas) of the SOAR feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response).
 //
 // @param request - DescribeProcessTasksRequest
 //

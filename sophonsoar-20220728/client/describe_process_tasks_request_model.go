@@ -70,9 +70,9 @@ type DescribeProcessTasksRequest struct {
 	AlertId *string `json:"AlertId,omitempty" xml:"AlertId,omitempty"`
 	// The sort order. Valid values:
 	//
-	// - **desc**: Descending (default).
+	// - **desc**: Descending order. This is the default value.
 	//
-	// - **asc**: Ascending.
+	// - **asc**: Ascending order.
 	//
 	// example:
 	//
@@ -86,11 +86,11 @@ type DescribeProcessTasksRequest struct {
 	EntityName *string `json:"EntityName,omitempty" xml:"EntityName,omitempty"`
 	// The type of the entity. Valid values:
 	//
-	// - **ip**: IP address.
+	// - **ip**: IP address entity.
 	//
-	// - **file**: File.
+	// - **file**: File entity.
 	//
-	// - **process**: Process.
+	// - **process**: Process entity.
 	//
 	// example:
 	//
@@ -108,7 +108,7 @@ type DescribeProcessTasksRequest struct {
 	//
 	// c1020ce1-d6a5-11e8-8298-00163e10****
 	EventUuid *string `json:"EventUuid,omitempty" xml:"EventUuid,omitempty"`
-	// The UUID of the workflow task execution record.
+	// The UUID of the flow task execution record.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type DescribeProcessTasksRequest struct {
 	ExecuteUuid *string `json:"ExecuteUuid,omitempty" xml:"ExecuteUuid,omitempty"`
 	// The field by which to sort the results.
 	//
-	// > You can obtain the field name from the response of the relevant operation.
+	// > You can obtain the value of this parameter from the response of the operation.
 	//
 	// example:
 	//
@@ -128,7 +128,7 @@ type DescribeProcessTasksRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.
+	// Specifies the maximum number of entries to return per page in a paged query. The default number of entries for paging is 20. If the PageSize parameter is left empty, 10 entries are returned by default.
 	//
 	// > Do not leave this parameter empty.
 	//
@@ -136,7 +136,7 @@ type DescribeProcessTasksRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.
+	// The keyword for fuzzy match. The system queries entities, response scenarios, and response parameter fields based on the keyword.
 	//
 	// example:
 	//
@@ -168,7 +168,7 @@ type DescribeProcessTasksRequest struct {
 	ProcessRemoveStart *int64 `json:"ProcessRemoveStart,omitempty" xml:"ProcessRemoveStart,omitempty"`
 	// The UUID of the response strategy.
 	//
-	// > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to query this parameter.
+	// > You can call the [ListDisposeStrategy](https://help.aliyun.com/document_detail/2584440.html) operation to obtain this parameter.
 	//
 	// example:
 	//
@@ -180,7 +180,7 @@ type DescribeProcessTasksRequest struct {
 	//
 	// b73d0b08-f1bd-4e8f-967a-8e2982c9****
 	ReqUuid *string `json:"ReqUuid,omitempty" xml:"ReqUuid,omitempty"`
-	// The ID of the response rule.
+	// The response rule ID.
 	//
 	// example:
 	//
@@ -188,21 +188,21 @@ type DescribeProcessTasksRequest struct {
 	ResponseRuleId *string `json:"ResponseRuleId,omitempty" xml:"ResponseRuleId,omitempty"`
 	// The scenario code of the response task.
 	//
-	// > You can call the [DescribeEnumItems](~~DescribeEnumItems~~) operation to query this parameter.
+	// > You can call the [DescribeEnumItems](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sophonsoar-2022-07-28-describeenumitems) operation to obtain this parameter.
 	//
 	// example:
 	//
 	// event_xxx_whole_process
 	SceneCode *string `json:"SceneCode,omitempty" xml:"SceneCode,omitempty"`
-	// The ID of the Alibaba Cloud account for the response task.
+	// The ID of the Alibaba Cloud account.
 	//
 	// example:
 	//
 	// 125xxxxx9870
 	Scope *string `json:"Scope,omitempty" xml:"Scope,omitempty"`
-	// The trigger sources of the response tasks. The value is a string array. Valid values:
+	// The trigger source of the response task. The value is a string array. Valid values:
 	//
-	// - **system**: Triggered by manual event response.
+	// - **system**: Triggered by manual response to an event.
 	//
 	// - **custom**: Triggered by an event based on an automatic response rule.
 	//
@@ -218,13 +218,13 @@ type DescribeProcessTasksRequest struct {
 	Source *string `json:"Source,omitempty" xml:"Source,omitempty"`
 	// The unique identifier of the response task.
 	//
-	// > This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.
+	// > You can use this parameter to query a specific task. You can obtain the value of this parameter from the response of the operation.
 	//
 	// example:
 	//
 	// 150xxxxxxxxx95066
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	// The statuses of the response tasks. The value is a string. Valid values:
+	// The list of task statuses. The value is a string array. Valid values:
 	//
 	// - **11**: Processing.
 	//
@@ -242,7 +242,7 @@ type DescribeProcessTasksRequest struct {
 	//
 	// - **91**: Unblocking failed.
 	//
-	// - **92**: De-isolation failed.
+	// - **92**: Isolation removal failed.
 	//
 	// example:
 	//
@@ -250,7 +250,7 @@ type DescribeProcessTasksRequest struct {
 	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
 	// The trigger source of the response task. Valid values:
 	//
-	// - **system**: Triggered by manual event response.
+	// - **system**: Triggered by manual response to an event.
 	//
 	// - **custom**: Triggered by an event based on an automatic response rule.
 	//
@@ -264,7 +264,7 @@ type DescribeProcessTasksRequest struct {
 	//
 	// system
 	TriggerSource *string `json:"TriggerSource,omitempty" xml:"TriggerSource,omitempty"`
-	// The cloud service associated with the response tasks. The value is a string. Valid values:
+	// The cloud services associated with the response task. The value is a string array. Valid values:
 	//
 	// - **WAF**: Web Application Firewall (WAF).
 	//
