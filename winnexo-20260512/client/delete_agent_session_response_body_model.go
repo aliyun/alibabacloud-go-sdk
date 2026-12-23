@@ -26,43 +26,43 @@ type iDeleteAgentSessionResponseBody interface {
 }
 
 type DeleteAgentSessionResponseBody struct {
-	// 业务状态码；成功为 200，失败时为对应错误码
+	// The POP response code. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// 是否删除成功
+	// Indicates whether the CodeAgent sandbox session was successfully deleted.
 	//
 	// example:
 	//
 	// true
 	Deleted *bool `json:"deleted,omitempty" xml:"deleted,omitempty"`
-	// CodeAgent 返回的删除结果详情；无详情时为空
+	// The details of the deletion result returned by CodeAgent.
 	//
 	// example:
 	//
 	// {"success":true,"message":"Session exampleSessionId was deleted (state=Conv Idle, sandbox=sandbox-example)"}
 	Detail map[string]interface{} `json:"detail,omitempty" xml:"detail,omitempty"`
-	// 实际执行删除的 CodeAgent 环境标识
+	// The identifier of the CodeAgent environment where the delete operation was actually performed.
 	//
 	// example:
 	//
 	// prod
 	Env *string `json:"env,omitempty" xml:"env,omitempty"`
-	// 错误描述；成功时为空字符串
+	// The response message. The value is success if the request is successful, or an error description if the request fails.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// 请求追踪 ID，用于定位本次调用
+	// The request ID, used for Tracing Analysis and troubleshooting.
 	//
 	// example:
 	//
 	// 019FF406-1B10-0065-A97D-2D1920C2A03D
 	RequestId *string `json:"requestId,omitempty" xml:"requestId,omitempty"`
-	// 已执行删除的 CodeAgent Session ID
+	// The ID of the session for which the delete operation was performed.
 	//
 	// example:
 	//

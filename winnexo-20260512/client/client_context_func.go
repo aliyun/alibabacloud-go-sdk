@@ -5317,6 +5317,260 @@ func (client *Client) CreateScheduledTaskWithContext(ctx context.Context, tmpReq
 
 // Summary:
 //
+// Submits a follow-up question for session scan results. Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+//
+// Description:
+//
+// Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.
+//
+// @param tmpReq - CreateSessionScanMessageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSessionScanMessageResponse
+func (client *Client) CreateSessionScanMessageWithContext(ctx context.Context, tmpReq *CreateSessionScanMessageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSessionScanMessageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateSessionScanMessageShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.ReferenceFileIds) {
+		request.ReferenceFileIdsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.ReferenceFileIds, dara.String("referenceFileIds"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Segments) {
+		request.SegmentsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Segments, dara.String("segments"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.SkillCodes) {
+		request.SkillCodesShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.SkillCodes, dara.String("skillCodes"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConfirmationTurnId) {
+		body["confirmationTurnId"] = request.ConfirmationTurnId
+	}
+
+	if !dara.IsNil(request.Content) {
+		body["content"] = request.Content
+	}
+
+	if !dara.IsNil(request.ReferenceFileIdsShrink) {
+		body["referenceFileIds"] = request.ReferenceFileIdsShrink
+	}
+
+	if !dara.IsNil(request.RequestKey) {
+		body["requestKey"] = request.RequestKey
+	}
+
+	if !dara.IsNil(request.SegmentsShrink) {
+		body["segments"] = request.SegmentsShrink
+	}
+
+	if !dara.IsNil(request.SkillCodesShrink) {
+		body["skillCodes"] = request.SkillCodesShrink
+	}
+
+	if !dara.IsNil(request.TargetSkillCode) {
+		body["targetSkillCode"] = request.TargetSkillCode
+	}
+
+	if !dara.IsNil(request.TaskKey) {
+		body["taskKey"] = request.TaskKey
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSessionScanMessage"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/createSessionScanMessage"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSessionScanMessageResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+//
+// Description:
+//
+// Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.
+//
+// @param tmpReq - CreateSessionScanTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return CreateSessionScanTaskResponse
+func (client *Client) CreateSessionScanTaskWithContext(ctx context.Context, tmpReq *CreateSessionScanTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *CreateSessionScanTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &CreateSessionScanTaskShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Agents) {
+		request.AgentsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Agents, dara.String("agents"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Analysis) {
+		request.AnalysisShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Analysis, dara.String("analysis"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.FixedWindow) {
+		request.FixedWindowShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.FixedWindow, dara.String("fixedWindow"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Schedule) {
+		request.ScheduleShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Schedule, dara.String("schedule"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Scope) {
+		request.ScopeShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Scope, dara.String("scope"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentsShrink) {
+		body["agents"] = request.AgentsShrink
+	}
+
+	if !dara.IsNil(request.AllPositions) {
+		body["allPositions"] = request.AllPositions
+	}
+
+	if !dara.IsNil(request.AnalysisShrink) {
+		body["analysis"] = request.AnalysisShrink
+	}
+
+	if !dara.IsNil(request.AnalysisType) {
+		body["analysisType"] = request.AnalysisType
+	}
+
+	if !dara.IsNil(request.ExecutionMode) {
+		body["executionMode"] = request.ExecutionMode
+	}
+
+	if !dara.IsNil(request.FixedWindowShrink) {
+		body["fixedWindow"] = request.FixedWindowShrink
+	}
+
+	if !dara.IsNil(request.GraphName) {
+		body["graphName"] = request.GraphName
+	}
+
+	if !dara.IsNil(request.IncludeCollaboration) {
+		body["includeCollaboration"] = request.IncludeCollaboration
+	}
+
+	if !dara.IsNil(request.MaxRetryCount) {
+		body["maxRetryCount"] = request.MaxRetryCount
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.RequestKey) {
+		body["requestKey"] = request.RequestKey
+	}
+
+	if !dara.IsNil(request.ScheduleShrink) {
+		body["schedule"] = request.ScheduleShrink
+	}
+
+	if !dara.IsNil(request.ScopeShrink) {
+		body["scope"] = request.ScopeShrink
+	}
+
+	if !dara.IsNil(request.StartImmediately) {
+		body["startImmediately"] = request.StartImmediately
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("CreateSessionScanTask"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/createSessionScanTask"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &CreateSessionScanTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Creates an enterprise knowledge base root directory or subdirectory in the current tenant, and configures digital employee associations and AI version summaries for standard enterprise root directories.
 //
 // Description:
@@ -6283,11 +6537,11 @@ func (client *Client) DeleteAgentWithContext(ctx context.Context, request *Delet
 
 // Summary:
 //
-// 删除 CodeAgent Session
+// Deletes the CodeAgent sandbox resources associated with the specified session. If the env parameter is not provided, the default CodeAgent environment is used. This operation does not delete session records or chat messages on the WINNEXO platform.
 //
 // Description:
 //
-// 删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。
+// Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.
 //
 // @param request - DeleteAgentSessionRequest
 //
@@ -9423,6 +9677,219 @@ func (client *Client) GetScheduledTaskUnderstandDetailWithContext(ctx context.Co
 
 // Summary:
 //
+// Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+//
+// Description:
+//
+// Queries the status, progress, and whether follow-up questions are allowed for a specified execution.
+//
+// @param request - GetSessionScanExecutionRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSessionScanExecutionResponse
+func (client *Client) GetSessionScanExecutionWithContext(ctx context.Context, request *GetSessionScanExecutionRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSessionScanExecutionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TaskKey) {
+		query["taskKey"] = request.TaskKey
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSessionScanExecution"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/getSessionScanExecution"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSessionScanExecutionResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+//
+// Description:
+//
+// Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.
+//
+// @param request - GetSessionScanResultRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSessionScanResultResponse
+func (client *Client) GetSessionScanResultWithContext(ctx context.Context, request *GetSessionScanResultRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSessionScanResultResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.GenerationId) {
+		query["generationId"] = request.GenerationId
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.TaskKey) {
+		query["taskKey"] = request.TaskKey
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSessionScanResult"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/getSessionScanResult"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSessionScanResultResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+//
+// Description:
+//
+// Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.
+//
+// @param request - GetSessionScanTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetSessionScanTaskResponse
+func (client *Client) GetSessionScanTaskWithContext(ctx context.Context, request *GetSessionScanTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetSessionScanTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.DefinitionId) {
+		query["definitionId"] = request.DefinitionId
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetSessionScanTask"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/getSessionScanTask"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetSessionScanTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details of a skill.
 //
 // Description:
@@ -11341,6 +11808,91 @@ func (client *Client) ListAdminKnowledgeBasesWithContext(ctx context.Context, tm
 
 // Summary:
 //
+// Queries the list of application connections for a digital worker.
+//
+// Description:
+//
+// Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.
+//
+// @param request - ListAgentConnectionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAgentConnectionsResponse
+func (client *Client) ListAgentConnectionsWithContext(ctx context.Context, request *ListAgentConnectionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAgentConnectionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.Keyword) {
+		body["keyword"] = request.Keyword
+	}
+
+	if !dara.IsNil(request.OperatingObjectName) {
+		body["operatingObjectName"] = request.OperatingObjectName
+	}
+
+	if !dara.IsNil(request.Page) {
+		body["page"] = request.Page
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Status) {
+		body["status"] = request.Status
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAgentConnections"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/listAgentConnections"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAgentConnectionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries all digital employees of a tenant.
 //
 // Description:
@@ -11968,6 +12520,93 @@ func (client *Client) ListAuthorizedUsersWithContext(ctx context.Context, reques
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListAuthorizedUsersResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries available business actions.
+//
+// Description:
+//
+// Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.
+//
+// @param tmpReq - ListAvailableBusinessActionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListAvailableBusinessActionsResponse
+func (client *Client) ListAvailableBusinessActionsWithContext(ctx context.Context, tmpReq *ListAvailableBusinessActionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListAvailableBusinessActionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &ListAvailableBusinessActionsShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.EmployeeRefs) {
+		request.EmployeeRefsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.EmployeeRefs, dara.String("employeeRefs"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.EmployeeRefsShrink) {
+		body["employeeRefs"] = request.EmployeeRefsShrink
+	}
+
+	if !dara.IsNil(request.Page) {
+		body["page"] = request.Page
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.Search) {
+		body["search"] = request.Search
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListAvailableBusinessActions"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/listAvailableBusinessActions"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListAvailableBusinessActionsResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -13237,11 +13876,11 @@ func (client *Client) ListKnowledgeBaseSourcesByObjectWithContext(ctx context.Co
 
 // Summary:
 //
-// 分页查询可管理的数字员工
+// Performs a paging query of the digital employees that the current caller is authorized to manage. The caller must have view permissions. This operation supports filtering by keyword, activation status, and graph, and calculates the total count based on the authorization scope and filter conditions.
 //
 // Description:
 //
-// 查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。
+// Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.
 //
 // @param request - ListManagedAgentsRequest
 //
@@ -13912,6 +14551,235 @@ func (client *Client) ListScheduledTasksWithContext(ctx context.Context, tmpReq 
 		BodyType:    dara.String("json"),
 	}
 	_result = &ListScheduledTasksResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+//
+// Description:
+//
+// Lists execution records in descending order of creation time with pagination. You can filter records by task definition.
+//
+// @param request - ListSessionScanExecutionsRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSessionScanExecutionsResponse
+func (client *Client) ListSessionScanExecutionsWithContext(ctx context.Context, request *ListSessionScanExecutionsRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSessionScanExecutionsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.DefinitionId) {
+		query["definitionId"] = request.DefinitionId
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSessionScanExecutions"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/listSessionScanExecutions"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSessionScanExecutionsResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+//
+// Description:
+//
+// Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.
+//
+// @param request - ListSessionScanMessagesRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSessionScanMessagesResponse
+func (client *Client) ListSessionScanMessagesWithContext(ctx context.Context, request *ListSessionScanMessagesRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSessionScanMessagesResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.BeforeFailedGenerationId) {
+		query["beforeFailedGenerationId"] = request.BeforeFailedGenerationId
+	}
+
+	if !dara.IsNil(request.BeforeMessageId) {
+		query["beforeMessageId"] = request.BeforeMessageId
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.TaskKey) {
+		query["taskKey"] = request.TaskKey
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSessionScanMessages"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/listSessionScanMessages"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSessionScanMessagesResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+//
+// Description:
+//
+// Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.
+//
+// @param request - ListSessionScanTasksRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListSessionScanTasksResponse
+func (client *Client) ListSessionScanTasksWithContext(ctx context.Context, request *ListSessionScanTasksRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *ListSessionScanTasksResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.ExecutionMode) {
+		query["executionMode"] = request.ExecutionMode
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		query["pageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		query["pageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListSessionScanTasks"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/listSessionScanTasks"),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListSessionScanTasksResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err
@@ -19305,6 +20173,83 @@ func (client *Client) RevokeAgentUsersWithContext(ctx context.Context, tmpReq *R
 
 // Summary:
 //
+// Performs an asynchronous commit for a scan with the current configuration and returns an execute ID to query the progress.
+//
+// Description:
+//
+// Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.
+//
+// @param request - RunSessionScanTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RunSessionScanTaskResponse
+func (client *Client) RunSessionScanTaskWithContext(ctx context.Context, request *RunSessionScanTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *RunSessionScanTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ConfirmScopeChange) {
+		body["confirmScopeChange"] = request.ConfirmScopeChange
+	}
+
+	if !dara.IsNil(request.DefinitionId) {
+		body["definitionId"] = request.DefinitionId
+	}
+
+	if !dara.IsNil(request.RequestKey) {
+		body["requestKey"] = request.RequestKey
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RunSessionScanTask"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/runSessionScanTask"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RunSessionScanTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Triggers the asynchronous execution of a skill and immediately returns the run ID.
 //
 // Description:
@@ -23126,6 +24071,145 @@ func (client *Client) UpdateScheduledTaskWithContext(ctx context.Context, tmpReq
 		BodyType:    dara.String("json"),
 	}
 	_result = &UpdateScheduledTaskResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+//
+// Description:
+//
+// Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.
+//
+// @param tmpReq - UpdateSessionScanTaskRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return UpdateSessionScanTaskResponse
+func (client *Client) UpdateSessionScanTaskWithContext(ctx context.Context, tmpReq *UpdateSessionScanTaskRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *UpdateSessionScanTaskResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &UpdateSessionScanTaskShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	if !dara.IsNil(tmpReq.Agents) {
+		request.AgentsShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Agents, dara.String("agents"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Analysis) {
+		request.AnalysisShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Analysis, dara.String("analysis"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.FixedWindow) {
+		request.FixedWindowShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.FixedWindow, dara.String("fixedWindow"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.Scope) {
+		request.ScopeShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.Scope, dara.String("scope"), dara.String("json"))
+	}
+
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.AppToken) {
+		query["appToken"] = request.AppToken
+	}
+
+	if !dara.IsNil(request.OpsUserCode) {
+		query["opsUserCode"] = request.OpsUserCode
+	}
+
+	if !dara.IsNil(request.OpsUserId) {
+		query["opsUserId"] = request.OpsUserId
+	}
+
+	if !dara.IsNil(request.TenantId) {
+		query["tenantId"] = request.TenantId
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.AgentsShrink) {
+		body["agents"] = request.AgentsShrink
+	}
+
+	if !dara.IsNil(request.AllPositions) {
+		body["allPositions"] = request.AllPositions
+	}
+
+	if !dara.IsNil(request.AnalysisShrink) {
+		body["analysis"] = request.AnalysisShrink
+	}
+
+	if !dara.IsNil(request.AnalysisType) {
+		body["analysisType"] = request.AnalysisType
+	}
+
+	if !dara.IsNil(request.ConfirmScopeChange) {
+		body["confirmScopeChange"] = request.ConfirmScopeChange
+	}
+
+	if !dara.IsNil(request.DefinitionId) {
+		body["definitionId"] = request.DefinitionId
+	}
+
+	if !dara.IsNil(request.ExecutionMode) {
+		body["executionMode"] = request.ExecutionMode
+	}
+
+	if !dara.IsNil(request.FixedWindowShrink) {
+		body["fixedWindow"] = request.FixedWindowShrink
+	}
+
+	if !dara.IsNil(request.GraphName) {
+		body["graphName"] = request.GraphName
+	}
+
+	if !dara.IsNil(request.IncludeCollaboration) {
+		body["includeCollaboration"] = request.IncludeCollaboration
+	}
+
+	if !dara.IsNil(request.MaxRetryCount) {
+		body["maxRetryCount"] = request.MaxRetryCount
+	}
+
+	if !dara.IsNil(request.Name) {
+		body["name"] = request.Name
+	}
+
+	if !dara.IsNil(request.ScopeShrink) {
+		body["scope"] = request.ScopeShrink
+	}
+
+	if !dara.IsNil(request.Version) {
+		body["version"] = request.Version
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Query:   openapiutil.Query(query),
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("UpdateSessionScanTask"),
+		Version:     dara.String("2026-05-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/openapi/updateSessionScanTask"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &UpdateSessionScanTaskResponse{}
 	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
 	if _err != nil {
 		return _result, _err

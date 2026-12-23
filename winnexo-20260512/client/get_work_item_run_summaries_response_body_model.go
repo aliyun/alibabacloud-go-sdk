@@ -182,6 +182,12 @@ type GetWorkItemRunSummariesResponseBodyItems struct {
 	//
 	// Model invocation timed out
 	RunSummaryError *string `json:"runSummaryError,omitempty" xml:"runSummaryError,omitempty"`
+	// 运行总结报告文件；历史文本总结或文件尚未生成时为空
+	//
+	// example:
+	//
+	// {"artifactId":"art_1","fileName":"运行总结.md","contentType":"text/markdown","refUrl":"/api/v1/collaboration-groups/work-items/artifacts/access?...","previewable":true,"downloadable":true}
+	RunSummaryFile *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile `json:"runSummaryFile,omitempty" xml:"runSummaryFile,omitempty" type:"Struct"`
 	// The generation time of the run summary, in ISO8601 format.
 	//
 	// example:
@@ -280,6 +286,10 @@ func (s *GetWorkItemRunSummariesResponseBodyItems) GetRunSummaryError() *string 
 	return s.RunSummaryError
 }
 
+func (s *GetWorkItemRunSummariesResponseBodyItems) GetRunSummaryFile() *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile {
+	return s.RunSummaryFile
+}
+
 func (s *GetWorkItemRunSummariesResponseBodyItems) GetRunSummaryGeneratedAt() *string {
 	return s.RunSummaryGeneratedAt
 }
@@ -369,6 +379,11 @@ func (s *GetWorkItemRunSummariesResponseBodyItems) SetRunSummaryError(v string) 
 	return s
 }
 
+func (s *GetWorkItemRunSummariesResponseBodyItems) SetRunSummaryFile(v *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) *GetWorkItemRunSummariesResponseBodyItems {
+	s.RunSummaryFile = v
+	return s
+}
+
 func (s *GetWorkItemRunSummariesResponseBodyItems) SetRunSummaryGeneratedAt(v string) *GetWorkItemRunSummariesResponseBodyItems {
 	s.RunSummaryGeneratedAt = &v
 	return s
@@ -400,6 +415,11 @@ func (s *GetWorkItemRunSummariesResponseBodyItems) SetTurnSeq(v int64) *GetWorkI
 }
 
 func (s *GetWorkItemRunSummariesResponseBodyItems) Validate() error {
+	if s.RunSummaryFile != nil {
+		if err := s.RunSummaryFile.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.RunSummaryTools != nil {
 		for _, item := range s.RunSummaryTools {
 			if item != nil {
@@ -410,6 +430,111 @@ func (s *GetWorkItemRunSummariesResponseBodyItems) Validate() error {
 		}
 	}
 	return nil
+}
+
+type GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile struct {
+	// 工作项文件 ID
+	//
+	// example:
+	//
+	// art_1
+	ArtifactId *string `json:"artifactId,omitempty" xml:"artifactId,omitempty"`
+	// 文件内容类型
+	//
+	// example:
+	//
+	// text/markdown
+	ContentType *string `json:"contentType,omitempty" xml:"contentType,omitempty"`
+	// 是否支持下载
+	//
+	// example:
+	//
+	// true
+	Downloadable *bool `json:"downloadable,omitempty" xml:"downloadable,omitempty"`
+	// 报告文件名
+	//
+	// example:
+	//
+	// 运行总结.md
+	FileName *string `json:"fileName,omitempty" xml:"fileName,omitempty"`
+	// 是否支持在线预览
+	//
+	// example:
+	//
+	// true
+	Previewable *bool `json:"previewable,omitempty" xml:"previewable,omitempty"`
+	// 需重新鉴权的文件访问入口
+	//
+	// example:
+	//
+	// /api/v1/collaboration-groups/work-items/artifacts/access
+	RefUrl *string `json:"refUrl,omitempty" xml:"refUrl,omitempty"`
+}
+
+func (s GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) GoString() string {
+	return s.String()
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) GetArtifactId() *string {
+	return s.ArtifactId
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) GetContentType() *string {
+	return s.ContentType
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) GetDownloadable() *bool {
+	return s.Downloadable
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) GetFileName() *string {
+	return s.FileName
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) GetPreviewable() *bool {
+	return s.Previewable
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) GetRefUrl() *string {
+	return s.RefUrl
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) SetArtifactId(v string) *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile {
+	s.ArtifactId = &v
+	return s
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) SetContentType(v string) *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile {
+	s.ContentType = &v
+	return s
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) SetDownloadable(v bool) *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile {
+	s.Downloadable = &v
+	return s
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) SetFileName(v string) *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile {
+	s.FileName = &v
+	return s
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) SetPreviewable(v bool) *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile {
+	s.Previewable = &v
+	return s
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) SetRefUrl(v string) *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile {
+	s.RefUrl = &v
+	return s
+}
+
+func (s *GetWorkItemRunSummariesResponseBodyItemsRunSummaryFile) Validate() error {
+	return dara.Validate(s)
 }
 
 type GetWorkItemRunSummariesResponseBodyItemsRunSummaryTools struct {

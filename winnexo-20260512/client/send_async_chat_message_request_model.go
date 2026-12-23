@@ -742,12 +742,42 @@ func (s *SendAsyncChatMessageRequestFiles) Validate() error {
 }
 
 type SendAsyncChatMessageRequestSegments struct {
+	// 业务动作 ID
+	//
+	// example:
+	//
+	// 208
+	ActionId *string `json:"actionId,omitempty" xml:"actionId,omitempty"`
+	// 技能或连接编码
+	//
+	// example:
+	//
+	// quickbi
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// 多环境连接标识
+	//
+	// example:
+	//
+	// prod
+	ConnectionId *string `json:"connectionId,omitempty" xml:"connectionId,omitempty"`
 	// The display content of the segment.
 	//
 	// example:
 	//
 	// Previous session
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
+	// 主对象所属图谱
+	//
+	// example:
+	//
+	// crm
+	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
+	// 是否为目录
+	//
+	// example:
+	//
+	// false
+	IsDir *bool `json:"isDir,omitempty" xml:"isDir,omitempty"`
 	// The category of the mentioned object.
 	//
 	// example:
@@ -772,6 +802,12 @@ type SendAsyncChatMessageRequestSegments struct {
 	//
 	// conversation
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
+	// 动作发布版本
+	//
+	// example:
+	//
+	// 3
+	PublishedVersion *int64 `json:"publishedVersion,omitempty" xml:"publishedVersion,omitempty"`
 	// The session type.
 	//
 	// example:
@@ -784,6 +820,12 @@ type SendAsyncChatMessageRequestSegments struct {
 	//
 	// mention
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// 指定产出版本
+	//
+	// example:
+	//
+	// v1
+	VersionId *string `json:"versionId,omitempty" xml:"versionId,omitempty"`
 }
 
 func (s SendAsyncChatMessageRequestSegments) String() string {
@@ -794,8 +836,28 @@ func (s SendAsyncChatMessageRequestSegments) GoString() string {
 	return s.String()
 }
 
+func (s *SendAsyncChatMessageRequestSegments) GetActionId() *string {
+	return s.ActionId
+}
+
+func (s *SendAsyncChatMessageRequestSegments) GetCode() *string {
+	return s.Code
+}
+
+func (s *SendAsyncChatMessageRequestSegments) GetConnectionId() *string {
+	return s.ConnectionId
+}
+
 func (s *SendAsyncChatMessageRequestSegments) GetContent() *string {
 	return s.Content
+}
+
+func (s *SendAsyncChatMessageRequestSegments) GetGraphName() *string {
+	return s.GraphName
+}
+
+func (s *SendAsyncChatMessageRequestSegments) GetIsDir() *bool {
+	return s.IsDir
 }
 
 func (s *SendAsyncChatMessageRequestSegments) GetMentionType() *string {
@@ -814,6 +876,10 @@ func (s *SendAsyncChatMessageRequestSegments) GetObjectType() *string {
 	return s.ObjectType
 }
 
+func (s *SendAsyncChatMessageRequestSegments) GetPublishedVersion() *int64 {
+	return s.PublishedVersion
+}
+
 func (s *SendAsyncChatMessageRequestSegments) GetSessionType() *string {
 	return s.SessionType
 }
@@ -822,8 +888,37 @@ func (s *SendAsyncChatMessageRequestSegments) GetType() *string {
 	return s.Type
 }
 
+func (s *SendAsyncChatMessageRequestSegments) GetVersionId() *string {
+	return s.VersionId
+}
+
+func (s *SendAsyncChatMessageRequestSegments) SetActionId(v string) *SendAsyncChatMessageRequestSegments {
+	s.ActionId = &v
+	return s
+}
+
+func (s *SendAsyncChatMessageRequestSegments) SetCode(v string) *SendAsyncChatMessageRequestSegments {
+	s.Code = &v
+	return s
+}
+
+func (s *SendAsyncChatMessageRequestSegments) SetConnectionId(v string) *SendAsyncChatMessageRequestSegments {
+	s.ConnectionId = &v
+	return s
+}
+
 func (s *SendAsyncChatMessageRequestSegments) SetContent(v string) *SendAsyncChatMessageRequestSegments {
 	s.Content = &v
+	return s
+}
+
+func (s *SendAsyncChatMessageRequestSegments) SetGraphName(v string) *SendAsyncChatMessageRequestSegments {
+	s.GraphName = &v
+	return s
+}
+
+func (s *SendAsyncChatMessageRequestSegments) SetIsDir(v bool) *SendAsyncChatMessageRequestSegments {
+	s.IsDir = &v
 	return s
 }
 
@@ -847,6 +942,11 @@ func (s *SendAsyncChatMessageRequestSegments) SetObjectType(v string) *SendAsync
 	return s
 }
 
+func (s *SendAsyncChatMessageRequestSegments) SetPublishedVersion(v int64) *SendAsyncChatMessageRequestSegments {
+	s.PublishedVersion = &v
+	return s
+}
+
 func (s *SendAsyncChatMessageRequestSegments) SetSessionType(v string) *SendAsyncChatMessageRequestSegments {
 	s.SessionType = &v
 	return s
@@ -854,6 +954,11 @@ func (s *SendAsyncChatMessageRequestSegments) SetSessionType(v string) *SendAsyn
 
 func (s *SendAsyncChatMessageRequestSegments) SetType(v string) *SendAsyncChatMessageRequestSegments {
 	s.Type = &v
+	return s
+}
+
+func (s *SendAsyncChatMessageRequestSegments) SetVersionId(v string) *SendAsyncChatMessageRequestSegments {
+	s.VersionId = &v
 	return s
 }
 

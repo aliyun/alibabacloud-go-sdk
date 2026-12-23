@@ -742,12 +742,42 @@ func (s *SendChatMessageRequestFiles) Validate() error {
 }
 
 type SendChatMessageRequestSegments struct {
+	// 业务动作 ID
+	//
+	// example:
+	//
+	// 208
+	ActionId *string `json:"actionId,omitempty" xml:"actionId,omitempty"`
+	// 技能或连接编码
+	//
+	// example:
+	//
+	// quickbi
+	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// 多环境连接标识
+	//
+	// example:
+	//
+	// prod
+	ConnectionId *string `json:"connectionId,omitempty" xml:"connectionId,omitempty"`
 	// The display content of the segment.
 	//
 	// example:
 	//
 	// Previous session
 	Content *string `json:"content,omitempty" xml:"content,omitempty"`
+	// 主对象所属图谱
+	//
+	// example:
+	//
+	// crm
+	GraphName *string `json:"graphName,omitempty" xml:"graphName,omitempty"`
+	// 是否为目录
+	//
+	// example:
+	//
+	// false
+	IsDir *bool `json:"isDir,omitempty" xml:"isDir,omitempty"`
 	// The category of the mentioned object.
 	//
 	// example:
@@ -772,6 +802,12 @@ type SendChatMessageRequestSegments struct {
 	//
 	// conversation
 	ObjectType *string `json:"objectType,omitempty" xml:"objectType,omitempty"`
+	// 动作发布版本
+	//
+	// example:
+	//
+	// 3
+	PublishedVersion *int64 `json:"publishedVersion,omitempty" xml:"publishedVersion,omitempty"`
 	// The session type.
 	//
 	// example:
@@ -784,6 +820,12 @@ type SendChatMessageRequestSegments struct {
 	//
 	// mention
 	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	// 指定产出版本
+	//
+	// example:
+	//
+	// v1
+	VersionId *string `json:"versionId,omitempty" xml:"versionId,omitempty"`
 }
 
 func (s SendChatMessageRequestSegments) String() string {
@@ -794,8 +836,28 @@ func (s SendChatMessageRequestSegments) GoString() string {
 	return s.String()
 }
 
+func (s *SendChatMessageRequestSegments) GetActionId() *string {
+	return s.ActionId
+}
+
+func (s *SendChatMessageRequestSegments) GetCode() *string {
+	return s.Code
+}
+
+func (s *SendChatMessageRequestSegments) GetConnectionId() *string {
+	return s.ConnectionId
+}
+
 func (s *SendChatMessageRequestSegments) GetContent() *string {
 	return s.Content
+}
+
+func (s *SendChatMessageRequestSegments) GetGraphName() *string {
+	return s.GraphName
+}
+
+func (s *SendChatMessageRequestSegments) GetIsDir() *bool {
+	return s.IsDir
 }
 
 func (s *SendChatMessageRequestSegments) GetMentionType() *string {
@@ -814,6 +876,10 @@ func (s *SendChatMessageRequestSegments) GetObjectType() *string {
 	return s.ObjectType
 }
 
+func (s *SendChatMessageRequestSegments) GetPublishedVersion() *int64 {
+	return s.PublishedVersion
+}
+
 func (s *SendChatMessageRequestSegments) GetSessionType() *string {
 	return s.SessionType
 }
@@ -822,8 +888,37 @@ func (s *SendChatMessageRequestSegments) GetType() *string {
 	return s.Type
 }
 
+func (s *SendChatMessageRequestSegments) GetVersionId() *string {
+	return s.VersionId
+}
+
+func (s *SendChatMessageRequestSegments) SetActionId(v string) *SendChatMessageRequestSegments {
+	s.ActionId = &v
+	return s
+}
+
+func (s *SendChatMessageRequestSegments) SetCode(v string) *SendChatMessageRequestSegments {
+	s.Code = &v
+	return s
+}
+
+func (s *SendChatMessageRequestSegments) SetConnectionId(v string) *SendChatMessageRequestSegments {
+	s.ConnectionId = &v
+	return s
+}
+
 func (s *SendChatMessageRequestSegments) SetContent(v string) *SendChatMessageRequestSegments {
 	s.Content = &v
+	return s
+}
+
+func (s *SendChatMessageRequestSegments) SetGraphName(v string) *SendChatMessageRequestSegments {
+	s.GraphName = &v
+	return s
+}
+
+func (s *SendChatMessageRequestSegments) SetIsDir(v bool) *SendChatMessageRequestSegments {
+	s.IsDir = &v
 	return s
 }
 
@@ -847,6 +942,11 @@ func (s *SendChatMessageRequestSegments) SetObjectType(v string) *SendChatMessag
 	return s
 }
 
+func (s *SendChatMessageRequestSegments) SetPublishedVersion(v int64) *SendChatMessageRequestSegments {
+	s.PublishedVersion = &v
+	return s
+}
+
 func (s *SendChatMessageRequestSegments) SetSessionType(v string) *SendChatMessageRequestSegments {
 	s.SessionType = &v
 	return s
@@ -854,6 +954,11 @@ func (s *SendChatMessageRequestSegments) SetSessionType(v string) *SendChatMessa
 
 func (s *SendChatMessageRequestSegments) SetType(v string) *SendChatMessageRequestSegments {
 	s.Type = &v
+	return s
+}
+
+func (s *SendChatMessageRequestSegments) SetVersionId(v string) *SendChatMessageRequestSegments {
+	s.VersionId = &v
 	return s
 }
 

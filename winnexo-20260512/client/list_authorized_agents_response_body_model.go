@@ -13,6 +13,8 @@ type iListAuthorizedAgentsResponseBody interface {
 	GetAgentNames() []*string
 	SetCode(v string) *ListAuthorizedAgentsResponseBody
 	GetCode() *string
+	SetItems(v []*ListAuthorizedAgentsResponseBodyItems) *ListAuthorizedAgentsResponseBody
+	GetItems() []*ListAuthorizedAgentsResponseBodyItems
 	SetMessage(v string) *ListAuthorizedAgentsResponseBody
 	GetMessage() *string
 	SetRequestId(v string) *ListAuthorizedAgentsResponseBody
@@ -32,6 +34,8 @@ type ListAuthorizedAgentsResponseBody struct {
 	//
 	// 200
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
+	// 与 agentNames 同序的授权数字员工展示信息
+	Items []*ListAuthorizedAgentsResponseBodyItems `json:"items,omitempty" xml:"items,omitempty" type:"Repeated"`
 	// The status code description.
 	//
 	// example:
@@ -62,6 +66,10 @@ func (s *ListAuthorizedAgentsResponseBody) GetCode() *string {
 	return s.Code
 }
 
+func (s *ListAuthorizedAgentsResponseBody) GetItems() []*ListAuthorizedAgentsResponseBodyItems {
+	return s.Items
+}
+
 func (s *ListAuthorizedAgentsResponseBody) GetMessage() *string {
 	return s.Message
 }
@@ -80,6 +88,11 @@ func (s *ListAuthorizedAgentsResponseBody) SetCode(v string) *ListAuthorizedAgen
 	return s
 }
 
+func (s *ListAuthorizedAgentsResponseBody) SetItems(v []*ListAuthorizedAgentsResponseBodyItems) *ListAuthorizedAgentsResponseBody {
+	s.Items = v
+	return s
+}
+
 func (s *ListAuthorizedAgentsResponseBody) SetMessage(v string) *ListAuthorizedAgentsResponseBody {
 	s.Message = &v
 	return s
@@ -91,5 +104,74 @@ func (s *ListAuthorizedAgentsResponseBody) SetRequestId(v string) *ListAuthorize
 }
 
 func (s *ListAuthorizedAgentsResponseBody) Validate() error {
+	if s.Items != nil {
+		for _, item := range s.Items {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
+}
+
+type ListAuthorizedAgentsResponseBodyItems struct {
+	// 头像地址，未配置或有歧义时返回空字符串
+	//
+	// example:
+	//
+	// https://example.com/avatar.png
+	AvatarUrl *string `json:"avatarUrl,omitempty" xml:"avatarUrl,omitempty"`
+	// 展示名，缺失或有歧义时返回技术名
+	//
+	// example:
+	//
+	// 销售助手
+	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
+	// 数字员工技术名
+	//
+	// example:
+	//
+	// sales
+	OperatingObjectName *string `json:"operatingObjectName,omitempty" xml:"operatingObjectName,omitempty"`
+}
+
+func (s ListAuthorizedAgentsResponseBodyItems) String() string {
+	return dara.Prettify(s)
+}
+
+func (s ListAuthorizedAgentsResponseBodyItems) GoString() string {
+	return s.String()
+}
+
+func (s *ListAuthorizedAgentsResponseBodyItems) GetAvatarUrl() *string {
+	return s.AvatarUrl
+}
+
+func (s *ListAuthorizedAgentsResponseBodyItems) GetDisplayName() *string {
+	return s.DisplayName
+}
+
+func (s *ListAuthorizedAgentsResponseBodyItems) GetOperatingObjectName() *string {
+	return s.OperatingObjectName
+}
+
+func (s *ListAuthorizedAgentsResponseBodyItems) SetAvatarUrl(v string) *ListAuthorizedAgentsResponseBodyItems {
+	s.AvatarUrl = &v
+	return s
+}
+
+func (s *ListAuthorizedAgentsResponseBodyItems) SetDisplayName(v string) *ListAuthorizedAgentsResponseBodyItems {
+	s.DisplayName = &v
+	return s
+}
+
+func (s *ListAuthorizedAgentsResponseBodyItems) SetOperatingObjectName(v string) *ListAuthorizedAgentsResponseBodyItems {
+	s.OperatingObjectName = &v
+	return s
+}
+
+func (s *ListAuthorizedAgentsResponseBodyItems) Validate() error {
 	return dara.Validate(s)
 }
