@@ -4716,6 +4716,78 @@ func (client *Client) GetStackExecutionResult(triggerId *string, request *GetSta
 
 // Summary:
 //
+// Queries the status and deployment details of a trigger operation for a specified stack.
+//
+// Description:
+//
+// Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+//
+// When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+//
+// @param request - GetStackTriggerResultRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetStackTriggerResultResponse
+func (client *Client) GetStackTriggerResultWithOptions(stackId *string, triggerId *string, request *GetStackTriggerResultRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *GetStackTriggerResultResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetStackTriggerResult"),
+		Version:     dara.String("2021-08-06"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/stacks/" + dara.PercentEncode(dara.StringValue(stackId)) + "/trigger/" + dara.PercentEncode(dara.StringValue(triggerId))),
+		Method:      dara.String("GET"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetStackTriggerResultResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the status and deployment details of a trigger operation for a specified stack.
+//
+// Description:
+//
+// Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
+//
+// When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.
+//
+// @param request - GetStackTriggerResultRequest
+//
+// @return GetStackTriggerResultResponse
+func (client *Client) GetStackTriggerResult(stackId *string, triggerId *string, request *GetStackTriggerResultRequest) (_result *GetStackTriggerResultResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &GetStackTriggerResultResponse{}
+	_body, _err := client.GetStackTriggerResultWithOptions(stackId, triggerId, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the details of a task.
 //
 // Description:
@@ -7561,6 +7633,96 @@ func (client *Client) SetEncryptionConfig(request *SetEncryptionConfigRequest) (
 	headers := make(map[string]*string)
 	_result = &SetEncryptionConfigResponse{}
 	_body, _err := client.SetEncryptionConfigWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates a plan, confirms changes, or detects resource status for a specified stack.
+//
+// Description:
+//
+// Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+//
+// OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+//
+// @param request - TriggerStackRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return TriggerStackResponse
+func (client *Client) TriggerStackWithOptions(stackId *string, request *TriggerStackRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *TriggerStackResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.ClientToken) {
+		body["clientToken"] = request.ClientToken
+	}
+
+	if !dara.IsNil(request.CodeVersionId) {
+		body["codeVersionId"] = request.CodeVersionId
+	}
+
+	if !dara.IsNil(request.Command) {
+		body["command"] = request.Command
+	}
+
+	if !dara.IsNil(request.SourceTriggerId) {
+		body["sourceTriggerId"] = request.SourceTriggerId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("TriggerStack"),
+		Version:     dara.String("2021-08-06"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/stacks/" + dara.PercentEncode(dara.StringValue(stackId)) + "/trigger"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &TriggerStackResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Generates a plan, confirms changes, or detects resource status for a specified stack.
+//
+// Description:
+//
+// Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+//
+// OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.
+//
+// @param request - TriggerStackRequest
+//
+// @return TriggerStackResponse
+func (client *Client) TriggerStack(stackId *string, request *TriggerStackRequest) (_result *TriggerStackResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &TriggerStackResponse{}
+	_body, _err := client.TriggerStackWithOptions(stackId, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

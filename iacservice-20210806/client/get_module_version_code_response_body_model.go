@@ -16,7 +16,7 @@ type iGetModuleVersionCodeResponseBody interface {
 }
 
 type GetModuleVersionCodeResponseBody struct {
-	// The temporary download URL for the specified template version archive.
+	// The temporary download URL for the archive of the specified template version.
 	//
 	// example:
 	//
