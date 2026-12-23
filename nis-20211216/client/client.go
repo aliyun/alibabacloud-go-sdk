@@ -70,6 +70,140 @@ func (client *Client) GetEndpoint(productId *string, regionId *string, endpointR
 
 // Summary:
 //
+// 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+//
+// Description:
+//
+// 调用本接口，将已有数据源关联到指定流量分析器。
+//
+// 调用前请确保：
+//
+// - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+//
+// - 数据源存在，类型、地域、版本和状态满足接入要求。
+//
+// - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+//
+// - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+//
+// 类型相关限制：
+//
+// - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+//
+// - `CbwpMetric`：分析器需要包含一元组分析配置。
+//
+// 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+//
+// 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+//
+// @param request - AddNisTrafficAnalyzerDataMappingRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AddNisTrafficAnalyzerDataMappingResponse
+func (client *Client) AddNisTrafficAnalyzerDataMappingWithOptions(request *AddNisTrafficAnalyzerDataMappingRequest, runtime *dara.RuntimeOptions) (_result *AddNisTrafficAnalyzerDataMappingResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DataSourceId) {
+		query["DataSourceId"] = request.DataSourceId
+	}
+
+	if !dara.IsNil(request.DataSourceOwnerId) {
+		query["DataSourceOwnerId"] = request.DataSourceOwnerId
+	}
+
+	if !dara.IsNil(request.DataSourceRegionId) {
+		query["DataSourceRegionId"] = request.DataSourceRegionId
+	}
+
+	if !dara.IsNil(request.DataSourceType) {
+		query["DataSourceType"] = request.DataSourceType
+	}
+
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.MappingName) {
+		query["MappingName"] = request.MappingName
+	}
+
+	if !dara.IsNil(request.TrafficAnalyzerId) {
+		query["TrafficAnalyzerId"] = request.TrafficAnalyzerId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AddNisTrafficAnalyzerDataMapping"),
+		Version:     dara.String("2021-12-16"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &AddNisTrafficAnalyzerDataMappingResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 将已有数据源关联到指定流量分析器，返回新建映射的 ID、名称和分析器 ID。
+//
+// Description:
+//
+// 调用本接口，将已有数据源关联到指定流量分析器。
+//
+// 调用前请确保：
+//
+// - 流量分析器存在、属于当前调用账号，且处于允许添加数据源的状态。
+//
+// - 数据源存在，类型、地域、版本和状态满足接入要求。
+//
+// - 数据源的聚合间隔不大于流量分析器配置中的最小统计间隔。
+//
+// - 数据源尚未建立映射。同一数据源不能重复关联，也不能同时关联到多个流量分析器。
+//
+// 类型相关限制：
+//
+// - `TrFlowlog`：流日志版本需要不低于 3，分析器不能仅配置一元组分析。
+//
+// - `CbwpMetric`：分析器需要包含一元组分析配置。
+//
+// 接口返回成功表示映射已创建，不能据此判断分析结果已产生。请调用 `ListNisTrafficAnalyzerDataMappings` 核对映射。
+//
+// 如需预检查，将 `DryRun` 设置为 `true`。收到 `DryRunOperation` 表示预检查通过，本次未创建映射；实际创建时再提交 `DryRun=false` 的请求。若返回 `DuplicatedParam.DataSourceId`，请先查询已有映射，避免重复添加。
+//
+// @param request - AddNisTrafficAnalyzerDataMappingRequest
+//
+// @return AddNisTrafficAnalyzerDataMappingResponse
+func (client *Client) AddNisTrafficAnalyzerDataMapping(request *AddNisTrafficAnalyzerDataMappingRequest) (_result *AddNisTrafficAnalyzerDataMappingResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &AddNisTrafficAnalyzerDataMappingResponse{}
+	_body, _err := client.AddNisTrafficAnalyzerDataMappingWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Initiates a network reachability analysis task.
 //
 // Description:
@@ -4330,6 +4464,292 @@ func (client *Client) ListNisInspectionTasks(request *ListNisInspectionTasksRequ
 	runtime := &dara.RuntimeOptions{}
 	_result = &ListNisInspectionTasksResponse{}
 	_body, _err := client.ListNisInspectionTasksWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询数据源信息
+//
+// Description:
+//
+// 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+//
+// `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+//
+// 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+//
+// 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+//
+// 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+//
+// @param request - ListNisTrafficAnalyzerDataMappingsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListNisTrafficAnalyzerDataMappingsResponse
+func (client *Client) ListNisTrafficAnalyzerDataMappingsWithOptions(request *ListNisTrafficAnalyzerDataMappingsRequest, runtime *dara.RuntimeOptions) (_result *ListNisTrafficAnalyzerDataMappingsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DataSourceId) {
+		query["DataSourceId"] = request.DataSourceId
+	}
+
+	if !dara.IsNil(request.DataSourceRegionId) {
+		query["DataSourceRegionId"] = request.DataSourceRegionId
+	}
+
+	if !dara.IsNil(request.DataSourceType) {
+		query["DataSourceType"] = request.DataSourceType
+	}
+
+	if !dara.IsNil(request.MappingId) {
+		query["MappingId"] = request.MappingId
+	}
+
+	if !dara.IsNil(request.MappingName) {
+		query["MappingName"] = request.MappingName
+	}
+
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	if !dara.IsNil(request.Status) {
+		query["Status"] = request.Status
+	}
+
+	if !dara.IsNil(request.TrafficAnalyzerId) {
+		query["TrafficAnalyzerId"] = request.TrafficAnalyzerId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListNisTrafficAnalyzerDataMappings"),
+		Version:     dara.String("2021-12-16"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListNisTrafficAnalyzerDataMappingsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询数据源信息
+//
+// Description:
+//
+// 调用本接口，查询当前账号下指定分析器或数据源的映射信息。
+//
+// `TrafficAnalyzerId` 和 `DataSourceId` 至少填写一个。即使指定了 `MappingId` 或 `MappingName`，也需要满足这一条件。
+//
+// 多个有效筛选条件按“且”的关系组合，ID、地域、类型及映射名称使用完整值匹配。可选筛选条件不使用时请省略，不要传入空字符串。
+//
+// 按数据源 ID 查询时，如果该数据源没有映射，可能返回 `ResourceNotFound.DataSourceId`。查询某个分析器下是否存在映射，建议传入分析器 ID，并使用 `MappingId` 进一步筛选。
+//
+// 首次查询不传 `NextToken`。如响应包含非空令牌，将其原样传入下一次请求并保持查询条件一致，一直查询到不再返回有效令牌。不要仅根据本页记录数量判断是否还有下一页。
+//
+// @param request - ListNisTrafficAnalyzerDataMappingsRequest
+//
+// @return ListNisTrafficAnalyzerDataMappingsResponse
+func (client *Client) ListNisTrafficAnalyzerDataMappings(request *ListNisTrafficAnalyzerDataMappingsRequest) (_result *ListNisTrafficAnalyzerDataMappingsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListNisTrafficAnalyzerDataMappingsResponse{}
+	_body, _err := client.ListNisTrafficAnalyzerDataMappingsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the name of an existing data source mapping.
+//
+// Description:
+//
+// Modifies the name of an existing data source mapping.
+//
+// This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+//
+// After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+//
+// @param request - ModifyNisTrafficAnalyzerDataMappingRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ModifyNisTrafficAnalyzerDataMappingResponse
+func (client *Client) ModifyNisTrafficAnalyzerDataMappingWithOptions(request *ModifyNisTrafficAnalyzerDataMappingRequest, runtime *dara.RuntimeOptions) (_result *ModifyNisTrafficAnalyzerDataMappingResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MappingId) {
+		query["MappingId"] = request.MappingId
+	}
+
+	if !dara.IsNil(request.MappingName) {
+		query["MappingName"] = request.MappingName
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ModifyNisTrafficAnalyzerDataMapping"),
+		Version:     dara.String("2021-12-16"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ModifyNisTrafficAnalyzerDataMappingResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Modifies the name of an existing data source mapping.
+//
+// Description:
+//
+// Modifies the name of an existing data source mapping.
+//
+// This operation does not change the analyzer, data source, or region associated with the mapping. If `MappingName` is omitted, is an empty string, or contains only whitespace characters, the original name remains unchanged. You cannot use these values to clear the name.
+//
+// After the modification, you can call `ListNisTrafficAnalyzerDataMappings` and specify the analyzer ID and mapping ID to verify the new name.
+//
+// @param request - ModifyNisTrafficAnalyzerDataMappingRequest
+//
+// @return ModifyNisTrafficAnalyzerDataMappingResponse
+func (client *Client) ModifyNisTrafficAnalyzerDataMapping(request *ModifyNisTrafficAnalyzerDataMappingRequest) (_result *ModifyNisTrafficAnalyzerDataMappingResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ModifyNisTrafficAnalyzerDataMappingResponse{}
+	_body, _err := client.ModifyNisTrafficAnalyzerDataMappingWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// 解绑数据源信息
+//
+// Description:
+//
+// 调用本接口，移除数据源与流量分析器之间的映射。
+//
+// 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+//
+// 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+//
+// 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+//
+// @param request - RemoveNisTrafficAnalyzerDataMappingRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return RemoveNisTrafficAnalyzerDataMappingResponse
+func (client *Client) RemoveNisTrafficAnalyzerDataMappingWithOptions(request *RemoveNisTrafficAnalyzerDataMappingRequest, runtime *dara.RuntimeOptions) (_result *RemoveNisTrafficAnalyzerDataMappingResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.DryRun) {
+		query["DryRun"] = request.DryRun
+	}
+
+	if !dara.IsNil(request.MappingId) {
+		query["MappingId"] = request.MappingId
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("RemoveNisTrafficAnalyzerDataMapping"),
+		Version:     dara.String("2021-12-16"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &RemoveNisTrafficAnalyzerDataMappingResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 解绑数据源信息
+//
+// Description:
+//
+// 调用本接口，移除数据源与流量分析器之间的映射。
+//
+// 本接口操作对象为映射关系，不用于删除流量分析器或原始流日志资源。对于转发路由器流日志，解除关联还涉及数据源侧状态同步，接口成功不代表所有下游同步已即时完成。
+//
+// 映射不存在或已被移除时，再次调用可能返回 `ResourceNotFound.MappingId`。如需确认映射是否已移除，可调用 `ListNisTrafficAnalyzerDataMappings`，传入原分析器 ID 和映射 ID，检查返回列表。
+//
+// 执行前可设置 `DryRun=true` 预检查。收到 `DryRunOperation` 表示预检查通过，本次未移除映射；实际移除时设置 `DryRun=false`。
+//
+// @param request - RemoveNisTrafficAnalyzerDataMappingRequest
+//
+// @return RemoveNisTrafficAnalyzerDataMappingResponse
+func (client *Client) RemoveNisTrafficAnalyzerDataMapping(request *RemoveNisTrafficAnalyzerDataMappingRequest) (_result *RemoveNisTrafficAnalyzerDataMappingResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &RemoveNisTrafficAnalyzerDataMappingResponse{}
+	_body, _err := client.RemoveNisTrafficAnalyzerDataMappingWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
