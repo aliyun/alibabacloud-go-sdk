@@ -16,39 +16,19 @@ type iImageModerationRequest interface {
 }
 
 type ImageModerationRequest struct {
-	// The detection types supported by Image Moderation Enhanced Edition. Valid values:
+	// The detection types supported by Enhanced Image Moderation. Valid values:
 	//
-	// - baselineCheck: general baseline check
+	// - postImageCheckByVL: image moderation service integrating large and small models
 	//
-	// - baselineCheck_pro: general baseline check (Professional Edition)
+	// - postImageCheckByVL_cb: image moderation service integrating large and small models (Global Edition)
 	//
-	// - baselineCheck_cb: general baseline check (Overseas Edition)
+	// - adCheckByVL: ad traffic diversion detection service based on large models
 	//
-	// - tonalityImprove: content governance detection
+	// - baselineCheckByVL: general-purpose image moderation large model service
 	//
-	// - aigcCheck: AIGC image detection
+	// - aigcDetectorFull: AI-generated image detection with implicit identifiers
 	//
-	// - aigcViolationDetection: AIGC image infringement detection
-	//
-	// - aigcDetector: AIGC image generation determination
-	//
-	// - profilePhotoCheck: profile picture detection
-	//
-	// - postImageCheck: post and comment image detection
-	//
-	// - advertisingCheck: marketing material detection
-	//
-	// - liveStreamCheck: video or live stream screenshot detection
-	//
-	// - generalOcr: general image and text OCR
-	//
-	// - generalRecognition: universal image recognition
-	//
-	// - postImageCheckByVL: image moderation service with large and small model fusion
-	//
-	// - postImageCheckByVL_cb: image moderation service with large and small model fusion (Overseas Edition)
-	//
-	// - baselineCheckByVL: general image moderation large model service
+	// - aigcDetector_ultra: AI-generated image detection (Ultimate Edition)
 	//
 	// example:
 	//
@@ -56,11 +36,11 @@ type ImageModerationRequest struct {
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
 	// The parameter set for the content moderation object. The value is a JSON string.
 	//
-	// - imageUrl: the URL of the object to be moderated. Required.
+	// - imageUrl: the URL of the object to be moderated. This parameter is required.
 	//
-	// - dataId: the data ID corresponding to the moderation object. Optional.
+	// - dataId: the data ID of the object to be moderated. This parameter is optional.
 	//
-	// - referer: the Referer request header, used for scenarios such as hotlink protection. Optional.
+	// - referer: the Referer request header, which is used in scenarios such as hotlink protection. This parameter is optional.
 	//
 	// example:
 	//

@@ -28,7 +28,7 @@ type TextModerationResponseBody struct {
 	Code *int32 `json:"Code,omitempty" xml:"Code,omitempty"`
 	// The moderation result data.
 	Data *TextModerationResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The response message returned for the request.
+	// The response message of the request.
 	//
 	// example:
 	//
@@ -96,7 +96,7 @@ func (s *TextModerationResponseBody) Validate() error {
 }
 
 type TextModerationResponseBodyData struct {
-	// The account ID passed in the request parameters.
+	// The account ID passed in the request parameters by the customer.
 	//
 	// example:
 	//
@@ -104,7 +104,7 @@ type TextModerationResponseBodyData struct {
 	AccountId *string `json:"accountId,omitempty" xml:"accountId,omitempty"`
 	// The data ID of the moderated object.
 	//
-	// > If dataId is specified in the moderation request parameters, the corresponding dataId is returned.
+	// > If the dataId parameter is passed in the request parameters, the corresponding data ID is returned here.
 	//
 	// example:
 	//
@@ -116,7 +116,7 @@ type TextModerationResponseBodyData struct {
 	//
 	// Suspected advertising content
 	Descriptions *string `json:"descriptions,omitempty" xml:"descriptions,omitempty"`
-	// The device ID passed in the request parameters.
+	// The device ID passed in the request parameters by the customer.
 	//
 	// example:
 	//
@@ -126,9 +126,9 @@ type TextModerationResponseBodyData struct {
 	Ext *TextModerationResponseBodyDataExt `json:"ext,omitempty" xml:"ext,omitempty" type:"Struct"`
 	// The labels. Multiple labels are separated by commas (,). Valid values:
 	//
-	// - ad: advertisement
+	// - ad: advertising
 	//
-	// - profanity: profanity
+	// - profanity: abuse
 	//
 	// - contraband: contraband
 	//
@@ -150,23 +150,23 @@ type TextModerationResponseBodyData struct {
 	//
 	// porn
 	Labels *string `json:"labels,omitempty" xml:"labels,omitempty"`
-	// The manual moderation task ID.
+	// The ID of the manual moderation task.
 	//
 	// example:
 	//
 	// xxxxx-xxxxx
 	ManualTaskId *string `json:"manualTaskId,omitempty" xml:"manualTaskId,omitempty"`
-	// The JSON string for cause identification, which contains the following fields:
+	// The JSON string for cause location. The string contains the following fields:
 	//
-	// 1. riskTips: the fine-grained labels.
+	// 1. riskTips: the fine-grained labels
 	//
-	// 2. riskWords: the hit risk words.
+	// 2. riskWords: the hit risk words
 	//
-	// 3. adNums: the hit advertisement accounts.
+	// 3. adNums: the hit advertising accounts
 	//
-	// 4. customizedWords: the hit custom words.
+	// 4. customizedWords: the hit custom words
 	//
-	// 5. customizedLibs: the names of the hit custom word libraries.
+	// 5. customizedLibs: the names of the hit custom word libraries
 	//
 	// 6. riskLevel: the risk level, which is returned based on the risk level recommended by the system. Valid values:
 	//
@@ -178,7 +178,7 @@ type TextModerationResponseBodyData struct {
 	//
 	// example:
 	//
-	// {\"riskLevel\":\"high\",\"riskTips\":\"Pornography_Vulgar words\",\"riskWords\":\"Pornographic services\"}
+	// {"riskLevel":"high","riskTips":"Pornography_Vulgar words","riskWords":"Pornographic services"}
 	Reason *string `json:"reason,omitempty" xml:"reason,omitempty"`
 }
 
@@ -307,7 +307,7 @@ type TextModerationResponseBodyDataExtLlmContent struct {
 	//
 	// example:
 	//
-	// Normal. The text contains no risky content
+	// Normal. No risky content in the text
 	OutputText *string `json:"outputText,omitempty" xml:"outputText,omitempty"`
 }
 

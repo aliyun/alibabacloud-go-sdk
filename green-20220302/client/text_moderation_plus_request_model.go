@@ -20,9 +20,9 @@ type TextModerationPlusRequest struct {
 	//
 	// example:
 	//
-	// ugc_moderation_byllm
+	// ugc_moderation_byllm_pro
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
-	// The parameter set required for the moderation service. The value is a JSON string.
+	// The parameter set required by the moderation service. The value is a JSON string.
 	//
 	// example:
 	//

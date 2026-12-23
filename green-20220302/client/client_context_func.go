@@ -417,17 +417,17 @@ func (client *Client) ImageBatchModerationWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// Moderates images.
+// Identifies content or elements in images that violate online content distribution regulations, disrupt platform content order, or degrade user experience. The API supports more than 90 content risk labels and over 100 risk control items. It enables you to implement further moderation or governance measures for specific images based on the comprehensive risk labels and confidence scores returned by the API, in accordance with industry-specific regulations or platform content governance rules.
 //
 // Description:
 //
-// Before calling this API operation, complete the following tasks:
+// Before calling this API operation, make sure that the following requirements are met:
 //
-// 1. [Activate Content Moderation Enhanced Edition](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn).
+// 1. You have activated [Content Moderation Enhanced Edition](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn).
 //
-// 2. Fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/467826.html?#section-h06-qz6-1pt) of Image Moderation Enhanced Edition.
+// 2. You fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/467826.html?#section-h06-qz6-1pt) of Image Moderation Enhanced Edition.
 //
-// 3. For more information about how to use the API operation and its parameters, refer to the [API operation documentation](https://help.aliyun.com/document_detail/467829.html).
+// 3. For more information about how to use the API operation and its parameters, refer to the [API operation reference](https://help.aliyun.com/document_detail/467829.html).
 //
 // @param request - ImageModerationRequest
 //
@@ -1167,11 +1167,11 @@ func (client *Client) MultimodalAsyncModerationWithContext(ctx context.Context, 
 
 // Summary:
 //
-// Provides content moderation services for various business scenarios by using dynamic policies and model-enhanced adversarial mutation to identify various violation risks.
+// *[Important]*	- This API operation has been retired and is no longer available. Do not use it. For text moderation, use the TextModerationPlus API operation.
 //
 // Description:
 //
-// Before calling this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq) of Text Moderation Enhanced Edition.
+// This API operation is offline. Do not use it. For text moderation, use the TextModerationPlus API operation. Before using this API operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/464388.html?#section-itm-m2s-ugq) of the enhanced text moderation service.
 //
 // @param request - TextModerationRequest
 //
@@ -1219,11 +1219,11 @@ func (client *Client) TextModerationWithContext(ctx context.Context, request *Te
 
 // Summary:
 //
-// Provides the PLUS edition of the enhanced text moderation service, which moderates input prompts and generated text for large language models (LLMs). It supports retrieving standard answers for specific model input prompts and allows you to enable or disable moderation labels.
+// Provides the Text Moderation Plus service, which supports a wide range of risk labels and fine-grained detection switches.
 //
 // Description:
 //
-// Before you call this operation, make sure that you have [activated the enhanced Content Moderation service](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn) and fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n) of the PLUS edition of the enhanced text moderation service.
+// Before you call this operation, make sure that you have [activated Content Moderation Enhanced](https://common-buy.aliyun.com/?commodityCode=lvwang_cip_public_cn) and fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/2671445.html?#section-6od-32j-99n) of Text Moderation Plus.
 //
 // @param request - TextModerationPlusRequest
 //
@@ -1431,11 +1431,11 @@ func (client *Client) VideoModerationCancelWithContext(ctx context.Context, requ
 
 // Summary:
 //
-// Queries the task result of the video moderation node in Video Moderation Enhanced Edition.
+// Retrieves the task result of the moderation node for Video Moderation Enhanced Edition.
 //
 // Description:
 //
-// This API operation is free of charge. Set the query interval to 30 seconds (that is, query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.
+// This operation is free of charge. Set the query interval to 30 seconds (query the results 30 seconds after submitting the asynchronous moderation task). The maximum interval must not exceed 24 hours. Otherwise, the results are automatically deleted.
 //
 // @param request - VideoModerationResultRequest
 //

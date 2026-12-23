@@ -16,27 +16,21 @@ type iImageAsyncModerationRequest interface {
 }
 
 type ImageAsyncModerationRequest struct {
-	// The moderation services supported by Image Moderation Enhancement Edition. Valid values:
+	// The detection services supported by enhanced image detection. Valid values:
 	//
-	// - baselineCheck: General baseline check.
+	// - postImageCheckByVL: image moderation service that integrates large and small models
 	//
-	// - baselineCheck_pro: General baseline check - Professional Edition.
+	// - postImageCheckByVL_cb: image moderation service that integrates large and small models (international edition)
 	//
-	// - baselineCheck_cb: General baseline check - Overseas Edition.
+	// - adCheckByVL: ad traffic diversion detection service based on large models
 	//
-	// - tonalityImprove: Content governance moderation.
+	// - baselineCheckByVL: general-purpose image moderation service based on large models
 	//
-	// - aigcCheck: AIGC image moderation.
-	//
-	// - profilePhotoCheck: Profile photo moderation.
-	//
-	// - advertisingCheck: Marketing material moderation.
-	//
-	// - liveStreamCheck: Video or live stream snapshot moderation.
+	// - aigcDetector_explain: AI-generated image detection service (explainable edition)
 	//
 	// example:
 	//
-	// baselineCheck
+	// postImageCheckByVL
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
 	// The parameter set for the content moderation object in JSON character string format. When you specify imageUrl, the URL must be accessible from the Content Moderation backend via Direct Internet Access. Internal network URLs that require authentication, private links with access restrictions, or temporarily invalid URLs are not supported. Otherwise, a download error(imageUrl) fault is returned.
 	//

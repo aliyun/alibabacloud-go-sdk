@@ -16,21 +16,21 @@ type iTextModerationRequest interface {
 }
 
 type TextModerationRequest struct {
-	// The type of the moderation service. Valid values:
+	// The service is offline and unavailable. The type of the moderation service. Valid values:
 	//
-	// - nickname_detection: user nickname
+	// - nickname_detection: user nicknames
 	//
-	// - chat_detection: chat interaction
+	// - chat_detection: chat interactions
 	//
-	// - comment_detection: feed comment
+	// - comment_detection: feed comments
 	//
-	// - pgc_detection: PGC educational material
+	// - pgc_detection: professionally generated content (PGC) for teaching materials
 	//
 	// example:
 	//
 	// nickname_detection
 	Service *string `json:"Service,omitempty" xml:"Service,omitempty"`
-	// The parameter set required for the moderation service. The value is a JSON string.
+	// The set of parameters required by the moderation service. The value is a JSON string.
 	//
 	// example:
 	//
