@@ -447,6 +447,12 @@ type DescribeSlowLogStatisticResponseBodyDataDataLogs struct {
 	//
 	// edu_admin
 	AccountName *string `json:"AccountName,omitempty" xml:"AccountName,omitempty"`
+	// The application identifier. It is derived from the ali-das comment at the end of the SQL statement in the slow query log and is supported only by MySQL and PolarDB for MySQL engines.
+	//
+	// example:
+	//
+	// hdm-app
+	App *string `json:"App,omitempty" xml:"App,omitempty"`
 	// The average CPU time, in milliseconds.
 	//
 	// > Supported only by ApsaraDB RDS for SQL Server instances.
@@ -1129,6 +1135,10 @@ func (s *DescribeSlowLogStatisticResponseBodyDataDataLogs) GetAccountName() *str
 	return s.AccountName
 }
 
+func (s *DescribeSlowLogStatisticResponseBodyDataDataLogs) GetApp() *string {
+	return s.App
+}
+
 func (s *DescribeSlowLogStatisticResponseBodyDataDataLogs) GetAvgCPUTime() *float64 {
 	return s.AvgCPUTime
 }
@@ -1531,6 +1541,11 @@ func (s *DescribeSlowLogStatisticResponseBodyDataDataLogs) GetUser() *string {
 
 func (s *DescribeSlowLogStatisticResponseBodyDataDataLogs) SetAccountName(v string) *DescribeSlowLogStatisticResponseBodyDataDataLogs {
 	s.AccountName = &v
+	return s
+}
+
+func (s *DescribeSlowLogStatisticResponseBodyDataDataLogs) SetApp(v string) *DescribeSlowLogStatisticResponseBodyDataDataLogs {
+	s.App = &v
 	return s
 }
 
