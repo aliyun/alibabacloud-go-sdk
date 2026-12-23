@@ -391,7 +391,7 @@ func (client *Client) CreateCustomerWithContext(ctx context.Context, request *Cr
 
 // Summary:
 //
-// Queries the quota adjustment records for distribution customers on the Alibaba Cloud International Website. This operation applies only to international users and cannot be called on the Alibaba Cloud China Website.
+// Queries the quota adjustment records for distribution customers on the Alibaba Cloud International Website. This operation applies only to international users and is not available on the China site.
 //
 // Description:
 //
@@ -851,7 +851,7 @@ func (client *Client) GetAccountInfoWithContext(ctx context.Context, request *Ge
 
 // Summary:
 //
-// Queries a list of all active and delisted commission-eligible commodities for T1-level international distribution partners. This operation is available only for international users and cannot be called on the China site.
+// Retrieves a list of all active and delisted commission-eligible commodities for Tier 1 international distribution partners. This operation is available only for international users and cannot be called on the China site.
 //
 // Description:
 //
@@ -1161,6 +1161,74 @@ func (client *Client) GetDailyBillWithContext(ctx context.Context, request *GetD
 
 // Summary:
 //
+// 查询国际伙伴佣金明细
+//
+// @param request - GetIntlCommissionDetailFileListRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return GetIntlCommissionDetailFileListResponse
+func (client *Client) GetIntlCommissionDetailFileListWithContext(ctx context.Context, request *GetIntlCommissionDetailFileListRequest, runtime *dara.RuntimeOptions) (_result *GetIntlCommissionDetailFileListResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.BillMonth) {
+		query["BillMonth"] = request.BillMonth
+	}
+
+	if !dara.IsNil(request.OssAccessKeyId) {
+		query["OssAccessKeyId"] = request.OssAccessKeyId
+	}
+
+	if !dara.IsNil(request.OssAccessKeySecret) {
+		query["OssAccessKeySecret"] = request.OssAccessKeySecret
+	}
+
+	if !dara.IsNil(request.OssBucketName) {
+		query["OssBucketName"] = request.OssBucketName
+	}
+
+	if !dara.IsNil(request.OssEndpoint) {
+		query["OssEndpoint"] = request.OssEndpoint
+	}
+
+	if !dara.IsNil(request.OssRegion) {
+		query["OssRegion"] = request.OssRegion
+	}
+
+	if !dara.IsNil(request.OssSecurityToken) {
+		query["OssSecurityToken"] = request.OssSecurityToken
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("GetIntlCommissionDetailFileList"),
+		Version:     dara.String("2022-12-16"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &GetIntlCommissionDetailFileListResponse{}
+	_body, _err := client.CallApiWithCtx(ctx, params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
 // Queries the invitation status of registered customers who have been sent invitations.
 //
 // @param request - GetInviteStatusRequest
@@ -1379,7 +1447,7 @@ func (client *Client) GetShutdownPolicyRecordWithContext(ctx context.Context, re
 
 // Summary:
 //
-// Queries the details of a coupon application initiated by a tier-2 distributor. This operation applies only to distributors.
+// Queries the details of a coupon application initiated by a tier-2 distributor. This operation is applicable only to distributors.
 //
 // @param request - GetTier2CouponApprovalDetailRequest
 //
@@ -2239,49 +2307,49 @@ func (client *Client) SetWarningThresholdWithContext(ctx context.Context, reques
 
 // Summary:
 //
-// Subscribes to multi-level ecosystem partner bills on Alibaba Cloud International and generates bill files to OSS.
+// Subscribes to multi-level bills for Alibaba Cloud ecosystem partners and generates the bills in OSS.
 //
 // Description:
 //
-// - Ensure that the caller is an Alibaba Cloud international master reseller partner.
+// - Ensure that the caller is an international Alibaba Cloud master distributor partner.
 //
-// - A user can subscribe to one type of bill file at a time.
+// - A user can subscribe to only one type of bill file at a time.
 //
-// - After subscription, bill files generated on the previous day are pushed daily starting from the next day. On the 5th of each month, full bill files for the previous billing cycle are pushed.
+// - After the subscription, the bill files generated on the previous day are pushed daily starting from the next day. The full bill files for the entire billing cycle of the previous month are pushed on the 5th day of each month.
 //
-// - Bill files generated on a daily basis may be delayed. Delayed bill files are pushed the day after they are generated and may include bills that were delayed from earlier days. Pull the full files for the previous month at the beginning of each month.
+// - Bill files generated on a daily basis may be delayed. Delayed bills are pushed on the day after they are generated, and may also include bills that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.
 //
-// - Grant the [AliyunConsumeDump2OSSRole](https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D) permission to the subscribing user.
+// - Grant the [AliyunConsumeDump2OSSRole](https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D) permission to the user.
 //
-// - File names.
-//
-// ```.
-//
-// BillingItemDetailForBillingPeriod   (Billing item detail)
-//
-// Daily push file name format: UID_PartnerBillingItemDetail_YYYYMMDD_SquenceNo_fileNo. Example: 169**_BillingItemDetail_20190310_0001_01.
-//
-// Full file name format at the beginning of the next month: UID_PartnerBillingItemDetail_YYYYMM_SquenceNo_fileNo. Example: 169**_BillingItemDetail_201903_0001_01.
-//
-// InstanceDetailForBillingPeriod  (Instance bill detail)
-//
-//	Daily push file name format: UID_PartnerInstanceDetail_YYYYMMDD_SquenceNo_fileNo. Example: 169**_InstanceDetail_20190310_0001_01.
-//
-// Full file name format at the beginning of the next month: UID_PartnerInstanceDetail_YYYYMM_SquenceNo_fileNo. Example: 169**_InstanceDetail_201903_1999-0001_01.
-//
-// BillingItemDetailMonthly   (Billing item monthly bill)
-//
-// Daily push file name format: UID_PartnerBillingItemDetailMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_BillingItemDetailMonthly_201903_0001_01. This file is updated daily with full data from the beginning of the month to the current day, until the 5th of the next month.
-//
-// InstanceDetailMonthly  (Instance monthly bill)
-//
-// Daily push file name format: UID_PartnerInstanceDetailMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_InstanceDetailMonthly_201903_0001_01. This file is updated daily with full data from the beginning of the month to the current day, until the 5th of the next month.
-//
-// fileNo exists only when the number of bill rows reaches the split threshold and the file is split.
+// - File names
 //
 // ```
 //
-// **This content is published only on the Chinese site.**.
+// EndUserInstanceMonthly (Customer instance monthly bill)
+//
+// Format of the daily pushed file name: UID_EndUserInstanceMonthly_YYYYMMDD_SquenceNo_fileNo. Example: 169**_EndUserInstanceMonthly_20190310_0001_01.
+//
+// Format of the complete file name at the beginning of the next month: UID_EndUserInstanceMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_EndUserInstanceMonthly_201903_0001_01.
+//
+// PartnerInstanceMonthly (Partner instance monthly bill)
+//
+// Format of the daily pushed file name: UID_PartnerInstanceMonthly_YYYYMMDD_SquenceNo_fileNo. Example: 169**_PartnerInstanceMonthly_20190310_0001_01.
+//
+// Format of the complete file name at the beginning of the next month: UID_PartnerInstanceMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_PartnerInstanceMonthly_201903_1999-0001_01.
+//
+// EndUserInstanceDaily (Customer instance daily bill)
+//
+// Format of the daily pushed file name: UID_EndUserInstanceDaily_YYYYMM_SquenceNo_fileNo. Example: 169**_EndUserInstanceDaily_201903_0001_01. This file is updated daily with the full data from the beginning of the month to the current day until the 5th day of the next month.
+//
+// PartnerInstanceDaily (Partner instance daily bill)
+//
+// Format of the daily pushed file name: UID_PartnerInstanceDaily_YYYYMM_SquenceNo_fileNo. Example: 169**_PartnerInstanceDaily_201903_0001_01. This file is updated daily with the full data from the beginning of the month to the current day until the 5th day of the next month.
+//
+// The fileNo parameter exists only when the number of bill rows reaches the splitting threshold and the file is split.
+//
+// ```
+//
+// **This content is published only on the international site.**
 //
 // @param request - SubscriptionBillRequest
 //

@@ -14,7 +14,7 @@ type iGetTier2CouponApprovalDetailRequest interface {
 }
 
 type GetTier2CouponApprovalDetailRequest struct {
-	// The ID of the application form.
+	// The ID of the application sheet.
 	//
 	// example:
 	//

@@ -20,21 +20,21 @@ type iGetTier2CouponApprovalDetailResponseBody interface {
 }
 
 type GetTier2CouponApprovalDetailResponseBody struct {
-	// The return code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.
+	// The response code. A value of 200 indicates success. Other values indicate error codes. For more information, see Error codes.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The response data.
+	// The returned data object.
 	Data *GetTier2CouponApprovalDetailResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The message.
+	// The response message.
 	//
 	// example:
 	//
 	// success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -96,15 +96,15 @@ func (s *GetTier2CouponApprovalDetailResponseBody) Validate() error {
 }
 
 type GetTier2CouponApprovalDetailResponseBodyData struct {
-	// The basic information of the application.
+	// The basic application information.
 	ApplicantInfo *GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo `json:"ApplicantInfo,omitempty" xml:"ApplicantInfo,omitempty" type:"Struct"`
 	// The reason for the application.
 	//
 	// example:
 	//
-	// Reason for application
+	// Application reason
 	ApplicationReason *string `json:"ApplicationReason,omitempty" xml:"ApplicationReason,omitempty"`
-	// The ID of the application form.
+	// The ID of the application sheet.
 	//
 	// example:
 	//
@@ -114,7 +114,7 @@ type GetTier2CouponApprovalDetailResponseBodyData struct {
 	//
 	// - 1: Revoked.
 	//
-	// - 2: Under review.
+	// - 2: Pending approval.
 	//
 	// - 3: Rejected.
 	//
@@ -130,7 +130,7 @@ type GetTier2CouponApprovalDetailResponseBodyData struct {
 	ApprovalStatus *string `json:"ApprovalStatus,omitempty" xml:"ApprovalStatus,omitempty"`
 	// The list of customer UIDs that receive the coupons.
 	CouponReceiptUidList []*GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList `json:"CouponReceiptUidList,omitempty" xml:"CouponReceiptUidList,omitempty" type:"Repeated"`
-	// The estimated remaining quota of PoC coupon benefits for new partner customers after the coupons are issued.
+	// The estimated remaining quota of partner new customer PoC coupon benefits after the coupons are issued.
 	//
 	// example:
 	//
@@ -244,7 +244,7 @@ type GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo struct {
 	//
 	// UNIVERSAL
 	ApplicableProducts *string `json:"ApplicableProducts,omitempty" xml:"ApplicableProducts,omitempty"`
-	// The timestamp when the application was submitted.
+	// The application time, represented as a timestamp.
 	//
 	// example:
 	//
@@ -274,7 +274,7 @@ type GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo struct {
 	//
 	// 5248516846402795
 	T2PartnerUid *int64 `json:"T2PartnerUid,omitempty" xml:"T2PartnerUid,omitempty"`
-	// The validity period, which can be a number of valid days or a valid time range.
+	// The validity period, specified as a number of days or a time range.
 	//
 	// example:
 	//
@@ -349,7 +349,7 @@ func (s *GetTier2CouponApprovalDetailResponseBodyDataApplicantInfo) Validate() e
 }
 
 type GetTier2CouponApprovalDetailResponseBodyDataCouponReceiptUidList struct {
-	// The denomination.
+	// The face value.
 	//
 	// example:
 	//

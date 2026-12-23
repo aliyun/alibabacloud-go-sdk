@@ -28,7 +28,7 @@ type IssueCouponForCustomerResponseBody struct {
 	//
 	// code
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The error message.
+	// The message.
 	//
 	// example:
 	//
@@ -46,7 +46,7 @@ type IssueCouponForCustomerResponseBody struct {
 	//
 	// true
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The returned data.
+	// The returned result.
 	Data *IssueCouponForCustomerResponseBodyData `json:"data,omitempty" xml:"data,omitempty" type:"Struct"`
 }
 
@@ -113,13 +113,13 @@ func (s *IssueCouponForCustomerResponseBody) Validate() error {
 }
 
 type IssueCouponForCustomerResponseBodyData struct {
-	// The ID of the coupon template.
+	// The coupon template ID.
 	//
 	// example:
 	//
 	// 5075915
 	CouponTemplateId *int64 `json:"CouponTemplateId,omitempty" xml:"CouponTemplateId,omitempty"`
-	// The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+	// The creation time. Format: YYYY-MM-DD HH:mm:ss.
 	//
 	// example:
 	//

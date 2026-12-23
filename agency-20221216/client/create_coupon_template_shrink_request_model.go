@@ -40,17 +40,13 @@ type iCreateCouponTemplateShrinkRequest interface {
 }
 
 type CreateCouponTemplateShrinkRequest struct {
-	// The accepted language.
+	// The default value is None.
 	//
-	// Default value: None.
+	//     Chinese: zh-CN.
 	//
-	// Valid values:
+	//     English: en-US.
 	//
-	// - zh-CN: Chinese.
-	//
-	// - en-US: English.
-	//
-	// - ja: Japanese.
+	//     Japanese: ja.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +66,7 @@ type CreateCouponTemplateShrinkRequest struct {
 	//
 	// All Products
 	ApplicableProducts *string `json:"ApplicableProducts,omitempty" xml:"ApplicableProducts,omitempty"`
-	// The party that bears the coupon cost.
+	// The cost bearer of the coupon.
 	//
 	// - Partner: Borne by the partner.
 	//
@@ -82,7 +78,7 @@ type CreateCouponTemplateShrinkRequest struct {
 	//
 	// Partner
 	CostBearer *string `json:"CostBearer,omitempty" xml:"CostBearer,omitempty"`
-	// The remark for the coupon.
+	// The remark of the coupon.
 	//
 	// The field length is limited to 100 characters.
 	//
@@ -96,7 +92,7 @@ type CreateCouponTemplateShrinkRequest struct {
 	//
 	// Example: 2024-08-26.
 	//
-	// This parameter is required when the validity period is set to Custom Timeframe.
+	// Required when the validity period is set to Custom Timeframe.
 	//
 	// example:
 	//
@@ -104,9 +100,9 @@ type CreateCouponTemplateShrinkRequest struct {
 	Expireddate *string `json:"Expireddate,omitempty" xml:"Expireddate,omitempty"`
 	// The maximum number of coupons that each person can claim.
 	//
-	// - Limited to 1: Limited to one coupon.
+	// - Limited to 1: Limited to one coupon per person.
 	//
-	// - Unlimited: Unlimited.
+	// - Unlimited: No limit.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +118,7 @@ type CreateCouponTemplateShrinkRequest struct {
 	//
 	// ALL
 	PurchaseType *string `json:"PurchaseType,omitempty" xml:"PurchaseType,omitempty"`
-	// The reason for the template application.
+	// The reason for application.
 	//
 	// The field length is limited to 100 characters.
 	//
@@ -130,7 +126,7 @@ type CreateCouponTemplateShrinkRequest struct {
 	//
 	// example:
 	//
-	// Reason for template application
+	// Reason for application
 	ReasonForApplication *string `json:"ReasonForApplication,omitempty" xml:"ReasonForApplication,omitempty"`
 	// The template name.
 	//
@@ -148,7 +144,7 @@ type CreateCouponTemplateShrinkRequest struct {
 	//
 	// Example: 2024-08-26.
 	//
-	// This parameter is required when the validity period is set to Custom Timeframe.
+	// Required when the validity period is set to Custom Timeframe.
 	//
 	// example:
 	//
@@ -156,9 +152,9 @@ type CreateCouponTemplateShrinkRequest struct {
 	Vailddate *string `json:"Vailddate,omitempty" xml:"Vailddate,omitempty"`
 	// The duration of the relative time in days.
 	//
-	// The value must be a positive integer.
+	// Must be a positive integer.
 	//
-	// This parameter is required when the validity period is set to Validity Duration.
+	// Required when the validity period is set to Validity Duration.
 	//
 	// example:
 	//
@@ -178,7 +174,7 @@ type CreateCouponTemplateShrinkRequest struct {
 	ValidUntil *string `json:"ValidUntil,omitempty" xml:"ValidUntil,omitempty"`
 	// The denomination of the coupon.
 	//
-	// The value must be an integer.
+	// Must be an integer.
 	//
 	// This parameter is required.
 	//

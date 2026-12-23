@@ -26,9 +26,7 @@ type iCustomerQuotaRecordListRequest interface {
 }
 
 type CustomerQuotaRecordListRequest struct {
-	// The end date.
-	//
-	// Format: yyyy-MM-dd.
+	// The end date. Format: yyyy-MM-dd.
 	//
 	// This parameter is required.
 	//
@@ -36,7 +34,7 @@ type CustomerQuotaRecordListRequest struct {
 	//
 	// 2023-09-24
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The UID of the customer.
+	// The ID of the end user.
 	//
 	// This parameter is required.
 	//
@@ -60,9 +58,9 @@ type CustomerQuotaRecordListRequest struct {
 	//
 	// - all: All.
 	//
-	// - quota_create: Create.
+	// - quota_create: Quota creation.
 	//
-	// - quota_amount_adjust: Quota adjustment.
+	// - quota_amount_adjust: Quota amount adjustment.
 	//
 	// This parameter is required.
 	//
@@ -86,9 +84,7 @@ type CustomerQuotaRecordListRequest struct {
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start date.
-	//
-	// Format: yyyy-MM-dd.
+	// The start date. Format: yyyy-MM-dd.
 	//
 	// This parameter is required.
 	//

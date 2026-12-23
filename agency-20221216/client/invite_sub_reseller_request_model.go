@@ -57,7 +57,7 @@ type InviteSubResellerRequestAccountInfoList struct {
 	//
 	// example:
 	//
-	// XXX技术有限公司
+	// XXX Technology Co., Ltd.
 	AccountNickname *string `json:"AccountNickname,omitempty" xml:"AccountNickname,omitempty"`
 	// The total budget quota that the partner allocates to the distribution customer.
 	//
@@ -75,7 +75,7 @@ type InviteSubResellerRequestAccountInfoList struct {
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	CustomerBd *string `json:"CustomerBd,omitempty" xml:"CustomerBd,omitempty"`
 	// The email address to which the invitation email is sent.
 	//
@@ -109,7 +109,7 @@ type InviteSubResellerRequestAccountInfoList struct {
 	//
 	// example:
 	//
-	// 发展xx为客户的邀请
+	// Invitation to develop xx as a customer
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	// This parameter is deprecated. You do not need to specify this parameter.
 	//

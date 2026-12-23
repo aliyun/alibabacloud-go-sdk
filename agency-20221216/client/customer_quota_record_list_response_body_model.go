@@ -151,7 +151,7 @@ func (s *CustomerQuotaRecordListResponseBody) Validate() error {
 }
 
 type CustomerQuotaRecordListResponseBodyData struct {
-	// The method used to submit the operation, such as API or ACPN.
+	// The method used to initiate the operation, such as API or ACPN.
 	//
 	// example:
 	//
@@ -163,7 +163,13 @@ type CustomerQuotaRecordListResponseBodyData struct {
 	//
 	// 2023-12-15 10:34:36 UTC+8
 	OperationTime *string `json:"OperationTime,omitempty" xml:"OperationTime,omitempty"`
-	// The code of the change type. Valid values: all: All, quota_create: Create, quota_amount_adjust: Quota adjustment.
+	// The code of the change type. Valid values:
+	//
+	// - all: All.
+	//
+	// - quota_create: Quota creation.
+	//
+	// - quota_amount_adjust: Quota amount adjustment.
 	//
 	// example:
 	//
@@ -175,7 +181,7 @@ type CustomerQuotaRecordListResponseBodyData struct {
 	//
 	// Quota Adjustment
 	OperationTypeDesc *string `json:"OperationTypeDesc,omitempty" xml:"OperationTypeDesc,omitempty"`
-	// The UID of the operator.
+	// The ID of the operator.
 	//
 	// example:
 	//
@@ -187,7 +193,7 @@ type CustomerQuotaRecordListResponseBodyData struct {
 	//
 	// 121.00
 	UpdateAfterAmount *string `json:"UpdateAfterAmount,omitempty" xml:"UpdateAfterAmount,omitempty"`
-	// The changed amount.
+	// The adjusted amount.
 	//
 	// example:
 	//

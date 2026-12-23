@@ -36,7 +36,7 @@ type InviteSubAccountResponseBody struct {
 	//
 	// example:
 	//
-	// 成功
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID. Alibaba Cloud uses this ID for fault tracking.
 	//

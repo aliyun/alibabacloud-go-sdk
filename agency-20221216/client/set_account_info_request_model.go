@@ -24,19 +24,19 @@ type SetAccountInfoRequest struct {
 	//
 	// example:
 	//
-	// 我的账号
+	// My account
 	AccountNickname *string `json:"AccountNickname,omitempty" xml:"AccountNickname,omitempty"`
 	// The customer business manager. Maximum length: 50 characters.
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	CustomerBd *string `json:"CustomerBd,omitempty" xml:"CustomerBd,omitempty"`
 	// The description of the sub-account.
 	//
 	// example:
 	//
-	// 测试的账号
+	// Test account
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	// The UID of the sub-account.
 	//

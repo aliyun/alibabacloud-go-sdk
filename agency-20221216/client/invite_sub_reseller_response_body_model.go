@@ -127,7 +127,7 @@ type InviteSubResellerResponseBodyResults struct {
 	//
 	// example:
 	//
-	// 成功
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The invitation result details.
 	Result *InviteSubResellerResponseBodyResultsResult `json:"Result,omitempty" xml:"Result,omitempty" type:"Struct"`

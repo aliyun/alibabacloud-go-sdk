@@ -44,7 +44,7 @@ type ProcessApprovalRequest struct {
 	//
 	// example:
 	//
-	// 同意
+	// Approved
 	ApprovalComments *string `json:"ApprovalComments,omitempty" xml:"ApprovalComments,omitempty"`
 }
 

@@ -28,21 +28,21 @@ type iGetCommissionableProductsShrinkRequest interface {
 }
 
 type GetCommissionableProductsShrinkRequest struct {
-	// The commodity codes. Separate multiple codes with commas.
+	// The commodity codes. Separate multiple codes with commas (,).
 	//
 	// example:
 	//
 	// "oceanbase_obpre_public_intl,savingplan_common_public_intl"
 	CommodityCodeList *string `json:"CommodityCodeList,omitempty" xml:"CommodityCodeList,omitempty"`
-	// The fiscal year. If this parameter is left empty, the current fiscal year is used by default.
+	// The fiscal year. If you do not specify this parameter, the current fiscal year is used.
 	//
 	// example:
 	//
 	// “FY26”
 	FiscalYear *string `json:"FiscalYear,omitempty" xml:"FiscalYear,omitempty"`
-	// The list of display statuses for commission-eligible commodities.
+	// The display statuses of commission-eligible commodities.
 	ListShowStatusListShrink *string `json:"ListShowStatusList,omitempty" xml:"ListShowStatusList,omitempty"`
-	// The current page number. Pages start from 1.
+	// The page number. Pages start from 1.
 	//
 	// example:
 	//
@@ -54,7 +54,7 @@ type GetCommissionableProductsShrinkRequest struct {
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The product codes. Separate multiple codes with commas.
+	// The product codes. Separate multiple codes with commas (,).
 	//
 	// example:
 	//

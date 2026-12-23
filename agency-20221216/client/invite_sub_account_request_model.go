@@ -61,7 +61,7 @@ type InviteSubAccountRequestAccountInfoList struct {
 	//
 	// example:
 	//
-	// XXX技术有限公司
+	// XXX Technology Co., Ltd.
 	AccountNickname *string `json:"AccountNickname,omitempty" xml:"AccountNickname,omitempty"`
 	// The total budget quota that the partner allocates to the distribution customer.
 	//
@@ -75,7 +75,7 @@ type InviteSubAccountRequestAccountInfoList struct {
 	//
 	// example:
 	//
-	// 张三
+	// Zhang San
 	CustomerBd *string `json:"CustomerBd,omitempty" xml:"CustomerBd,omitempty"`
 	// The customer ID returned by the CreateCustomer API.
 	//
@@ -109,7 +109,7 @@ type InviteSubAccountRequestAccountInfoList struct {
 	//
 	// example:
 	//
-	// 发展xx为客户的邀请
+	// Invitation to develop xx as a customer
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 	// The type of the sub-account. Valid values:
 	//

@@ -44,7 +44,7 @@ type ResendEmailResponseBody struct {
 	//
 	// example:
 	//
-	// 成功
+	// Success
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
 	// The request ID. A unique identifier that Alibaba Cloud generates for the request.
 	//

@@ -123,7 +123,7 @@ type CreateCouponTemplateResponseBodyData struct {
 	//
 	// Custom
 	ApplicableProducts *string `json:"ApplicableProducts,omitempty" xml:"ApplicableProducts,omitempty"`
-	// The party that bears the coupon cost.
+	// The cost bearer of the coupon.
 	//
 	// - Partner: Borne by the partner.
 	//
@@ -155,21 +155,21 @@ type CreateCouponTemplateResponseBodyData struct {
 	Expireddate *string `json:"Expireddate,omitempty" xml:"Expireddate,omitempty"`
 	// The list of product codes.
 	ProductType []*string `json:"ProductType,omitempty" xml:"ProductType,omitempty" type:"Repeated"`
-	// The status of the coupon template. Valid values:
+	// The status.
 	//
-	// - CREATED: Created.
+	// CREATED: Created.
 	//
-	// - APPROVING: Under review.
+	// APPROVING: Under review.
 	//
-	// - APPROVED: Approved.
+	// APPROVED: Approved.
 	//
-	// - UNAPPROVED: Unapproved.
+	// UNAPPROVED: Unapproved.
 	//
-	// - ABANDONED: Abandoned.
+	// ABANDONED: Abandoned.
 	//
-	// - EXPIRED: Expired.
+	// EXPIRED: Expired.
 	//
-	// - EXHAUSTED: Exhausted.
+	// EXHAUSTED: Exhausted.
 	//
 	// example:
 	//

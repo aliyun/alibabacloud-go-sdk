@@ -24,7 +24,7 @@ type DeductOutstandingBalanceRequest struct {
 	//
 	// 300
 	DeductAmount *string `json:"DeductAmount,omitempty" xml:"DeductAmount,omitempty"`
-	// The UID of the reseller\\"s customer account.
+	// The UID of the reseller\"s customer account.
 	//
 	// This parameter is required.
 	//

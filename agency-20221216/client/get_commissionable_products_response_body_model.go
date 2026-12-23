@@ -26,13 +26,13 @@ type iGetCommissionableProductsResponseBody interface {
 }
 
 type GetCommissionableProductsResponseBody struct {
-	// The status code of the response. A value of 200 indicates success.
+	// The status code of the returned result. A value of 200 indicates success.
 	//
 	// example:
 	//
 	// 200
 	Code *string `json:"Code,omitempty" xml:"Code,omitempty"`
-	// The list of returned data.
+	// The returned data list.
 	Data []*GetCommissionableProductsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
 	// The current page number.
 	//
@@ -52,7 +52,7 @@ type GetCommissionableProductsResponseBody struct {
 	//
 	// 2103a30617045934095083027d88c5
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the API call is successful. Valid values: True and False. This parameter indicates only the success of the API call and does not indicate the success of subsequent business operations.
+	// Indicates whether the API call is successful. This does not indicate whether subsequent business operations are successful. Valid values: true and false.
 	//
 	// example:
 	//
@@ -169,19 +169,19 @@ type GetCommissionableProductsResponseBodyData struct {
 	//
 	// “ApsaraDB for OceanBase Pre”
 	CommodityName *string `json:"CommodityName,omitempty" xml:"CommodityName,omitempty"`
-	// Specifies whether the commodity is eligible for commission.
+	// Indicates whether the product is eligible for commission.
 	//
 	// example:
 	//
 	// Yes
 	EligibleForCommission *string `json:"EligibleForCommission,omitempty" xml:"EligibleForCommission,omitempty"`
-	// Specifies whether the commodity is eligible for discounts.
+	// Indicates whether the product is eligible for a discount.
 	//
 	// example:
 	//
 	// Yes
 	EligibleForDiscount *string `json:"EligibleForDiscount,omitempty" xml:"EligibleForDiscount,omitempty"`
-	// Specifies whether the commodity is counted towards performance.
+	// Indicates whether the product counts towards performance.
 	//
 	// example:
 	//
@@ -193,7 +193,7 @@ type GetCommissionableProductsResponseBodyData struct {
 	//
 	// “202509”
 	EndMonth *string `json:"EndMonth,omitempty" xml:"EndMonth,omitempty"`
-	// Specifies whether the commodity is a product line incentive commodity.
+	// Indicates whether the product is a product line incentive commodity.
 	//
 	// example:
 	//
@@ -211,13 +211,13 @@ type GetCommissionableProductsResponseBodyData struct {
 	//
 	// “ApsaraDB for OceanBase”
 	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
-	// Specifies whether the product is a core product.
+	// Indicates whether the product is a core product.
 	//
 	// example:
 	//
 	// Yes
 	SevenCoreProducts *string `json:"SevenCoreProducts,omitempty" xml:"SevenCoreProducts,omitempty"`
-	// The display status of the product.
+	// The product display status.
 	//
 	// example:
 	//
