@@ -16,7 +16,7 @@ type iDeleteOptimizationProjectResponseBody interface {
 }
 
 type DeleteOptimizationProjectResponseBody struct {
-	// Indicates whether the deletion operation is completed.
+	// Indicates whether the deletion operation is complete.
 	//
 	// example:
 	//

@@ -26,7 +26,7 @@ type iAuditRuleConfig interface {
 }
 
 type AuditRuleConfig struct {
-	// Specifies whether the entire policy is enabled. When disabled, the specific configuration is retained.
+	// 整条规则的总开关。关闭时保留专属配置。
 	//
 	// This parameter is required.
 	//
@@ -34,7 +34,7 @@ type AuditRuleConfig struct {
 	//
 	// false
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The unique and stable business identifier within the workspace.
+	// 空间内唯一且稳定的业务标识。
 	//
 	// This parameter is required.
 	//
@@ -42,15 +42,15 @@ type AuditRuleConfig struct {
 	//
 	// instruction_risk_detection
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The display name, which must be 1 to 80 characters in length. The names of built-in policies are provided by the folder.
+	// 展示名称，长度为 1～80 个字符。内置规则名称由目录提供。
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Command risk detection
+	// 指令风险检测
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The version number maintained by the server. The value is 0 for unsaved built-in policies.
+	// 服务端维护的版本号，尚未保存的内置规则为 0。
 	//
 	// This parameter is required.
 	//
@@ -58,7 +58,7 @@ type AuditRuleConfig struct {
 	//
 	// 1
 	Revision *int64 `json:"revision,omitempty" xml:"revision,omitempty"`
-	// The display group of the policy.
+	// 规则的展示分组。
 	//
 	// This parameter is required.
 	//
@@ -66,7 +66,7 @@ type AuditRuleConfig struct {
 	//
 	// InstructionSecurity
 	RuleGroup *string `json:"ruleGroup,omitempty" xml:"ruleGroup,omitempty"`
-	// The open JSON object. Member names, nested structures, and business validations are defined by the corresponding policy module, and the API transmits them based on the original hierarchy.
+	// 开放的 JSON 对象。成员名、嵌套结构和业务校验由对应规则模块定义，接口按原有层级传递。
 	//
 	// This parameter is required.
 	//
@@ -74,7 +74,7 @@ type AuditRuleConfig struct {
 	//
 	// {"sources":["user_input","tool_result"]}
 	RuleJson map[string]interface{} `json:"ruleJson,omitempty" xml:"ruleJson,omitempty"`
-	// The policy type returned by the server. Valid values: builtIn: built-in policy, custom: custom policy.
+	// 由服务端返回。builtIn 为内置规则，custom 为自定义规则。
 	//
 	// This parameter is required.
 	//

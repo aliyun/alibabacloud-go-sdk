@@ -9,6 +9,8 @@ type iRunPipelineRequest interface {
 	dara.Model
 	String() string
 	GoString() string
+	SetBackfill(v *RunPipelineRequestBackfill) *RunPipelineRequest
+	GetBackfill() *RunPipelineRequestBackfill
 	SetFromTime(v int64) *RunPipelineRequest
 	GetFromTime() *int64
 	SetOutput(v *RunPipelineRequestOutput) *RunPipelineRequest
@@ -18,6 +20,8 @@ type iRunPipelineRequest interface {
 }
 
 type RunPipelineRequest struct {
+	// The backfill configuration. If provided, you must specify a start time and an end time, with a maximum span of 30 days. If omitted, the standard run semantics apply.
+	Backfill *RunPipelineRequestBackfill `json:"backfill,omitempty" xml:"backfill,omitempty" type:"Struct"`
 	// The start time of the data processing window in UNIX seconds. This parameter is required for SQL pipelines and time window-based WorkItem sources. It can be omitted for checkpoint-based WorkItem sources such as Dataset and Logstore Pull.
 	//
 	// example:
@@ -42,6 +46,10 @@ func (s RunPipelineRequest) GoString() string {
 	return s.String()
 }
 
+func (s *RunPipelineRequest) GetBackfill() *RunPipelineRequestBackfill {
+	return s.Backfill
+}
+
 func (s *RunPipelineRequest) GetFromTime() *int64 {
 	return s.FromTime
 }
@@ -52,6 +60,11 @@ func (s *RunPipelineRequest) GetOutput() *RunPipelineRequestOutput {
 
 func (s *RunPipelineRequest) GetToTime() *int64 {
 	return s.ToTime
+}
+
+func (s *RunPipelineRequest) SetBackfill(v *RunPipelineRequestBackfill) *RunPipelineRequest {
+	s.Backfill = v
+	return s
 }
 
 func (s *RunPipelineRequest) SetFromTime(v int64) *RunPipelineRequest {
@@ -70,12 +83,109 @@ func (s *RunPipelineRequest) SetToTime(v int64) *RunPipelineRequest {
 }
 
 func (s *RunPipelineRequest) Validate() error {
+	if s.Backfill != nil {
+		if err := s.Backfill.Validate(); err != nil {
+			return err
+		}
+	}
 	if s.Output != nil {
 		if err := s.Output.Validate(); err != nil {
 			return err
 		}
 	}
 	return nil
+}
+
+type RunPipelineRequestBackfill struct {
+	// The UUID v4 for this confirmation, shared across all windows.
+	//
+	// example:
+	//
+	// e806cf4b-3548-45cc-9404-0f1567aa2147
+	BackfillId *string `json:"backfillId,omitempty" xml:"backfillId,omitempty"`
+	// The UUID v4 for single-window submission, which remains unchanged during network retries.
+	//
+	// example:
+	//
+	// 239ec39b-ed3a-42ba-b41a-56034edc82d6
+	ClientToken *string `json:"clientToken,omitempty" xml:"clientToken,omitempty"`
+	// The saved pipeline version confirmed by the user.
+	//
+	// example:
+	//
+	// 2
+	ExpectedVersion *int32 `json:"expectedVersion,omitempty" xml:"expectedVersion,omitempty"`
+	// The business key columns used to match the original table. You must select at least one column. Records are considered identical only if the values of all selected columns are the same.
+	KeyColumns []*string `json:"keyColumns,omitempty" xml:"keyColumns,omitempty" type:"Repeated"`
+	// The conflict resolution policy for business keys. Valid values:
+	//
+	// - SkipExisting: Skips existing records.
+	//
+	// - UpdateExisting: Updates only the changed writable columns when the business key uniquely matches.
+	//
+	// Both policies insert missing records. Default value: SkipExisting. When overwriting, you must retain at least one updatable non-business key field.
+	//
+	// example:
+	//
+	// SkipExisting
+	OnConflict *string `json:"onConflict,omitempty" xml:"onConflict,omitempty"`
+}
+
+func (s RunPipelineRequestBackfill) String() string {
+	return dara.Prettify(s)
+}
+
+func (s RunPipelineRequestBackfill) GoString() string {
+	return s.String()
+}
+
+func (s *RunPipelineRequestBackfill) GetBackfillId() *string {
+	return s.BackfillId
+}
+
+func (s *RunPipelineRequestBackfill) GetClientToken() *string {
+	return s.ClientToken
+}
+
+func (s *RunPipelineRequestBackfill) GetExpectedVersion() *int32 {
+	return s.ExpectedVersion
+}
+
+func (s *RunPipelineRequestBackfill) GetKeyColumns() []*string {
+	return s.KeyColumns
+}
+
+func (s *RunPipelineRequestBackfill) GetOnConflict() *string {
+	return s.OnConflict
+}
+
+func (s *RunPipelineRequestBackfill) SetBackfillId(v string) *RunPipelineRequestBackfill {
+	s.BackfillId = &v
+	return s
+}
+
+func (s *RunPipelineRequestBackfill) SetClientToken(v string) *RunPipelineRequestBackfill {
+	s.ClientToken = &v
+	return s
+}
+
+func (s *RunPipelineRequestBackfill) SetExpectedVersion(v int32) *RunPipelineRequestBackfill {
+	s.ExpectedVersion = &v
+	return s
+}
+
+func (s *RunPipelineRequestBackfill) SetKeyColumns(v []*string) *RunPipelineRequestBackfill {
+	s.KeyColumns = v
+	return s
+}
+
+func (s *RunPipelineRequestBackfill) SetOnConflict(v string) *RunPipelineRequestBackfill {
+	s.OnConflict = &v
+	return s
+}
+
+func (s *RunPipelineRequestBackfill) Validate() error {
+	return dara.Validate(s)
 }
 
 type RunPipelineRequestOutput struct {

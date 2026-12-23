@@ -16,7 +16,7 @@ type iUpdateOptimizationProjectResponseBody interface {
 }
 
 type UpdateOptimizationProjectResponseBody struct {
-	// The optimization project details.
+	// The details of the optimization project.
 	//
 	// example:
 	//

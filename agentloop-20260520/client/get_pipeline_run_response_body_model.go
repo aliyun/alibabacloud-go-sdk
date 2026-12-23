@@ -15,6 +15,10 @@ type iGetPipelineRunResponseBody interface {
 	GetAsyncNodes() []*GetPipelineRunResponseBodyAsyncNodes
 	SetAttempt(v int32) *GetPipelineRunResponseBody
 	GetAttempt() *int32
+	SetBackfill(v *GetPipelineRunResponseBodyBackfill) *GetPipelineRunResponseBody
+	GetBackfill() *GetPipelineRunResponseBodyBackfill
+	SetBackfillStats(v *GetPipelineRunResponseBodyBackfillStats) *GetPipelineRunResponseBody
+	GetBackfillStats() *GetPipelineRunResponseBodyBackfillStats
 	SetErrorCode(v string) *GetPipelineRunResponseBody
 	GetErrorCode() *string
 	SetErrorMessage(v string) *GetPipelineRunResponseBody
@@ -72,6 +76,10 @@ type GetPipelineRunResponseBody struct {
 	//
 	// 0
 	Attempt *int32 `json:"attempt,omitempty" xml:"attempt,omitempty"`
+	// The frozen configuration for the current backfill.
+	Backfill *GetPipelineRunResponseBodyBackfill `json:"backfill,omitempty" xml:"backfill,omitempty" type:"Struct"`
+	// The write statistics for the backfill. This applies only to backfills. It indicates the current progress during execution and may be omitted if statistics are not yet available.
+	BackfillStats *GetPipelineRunResponseBodyBackfillStats `json:"backfillStats,omitempty" xml:"backfillStats,omitempty" type:"Struct"`
 	// The semantic error code.
 	//
 	// example:
@@ -186,7 +194,7 @@ type GetPipelineRunResponseBody struct {
 	//
 	// 2026-01-01T00:00:00.000Z
 	TriggerTime *string `json:"triggerTime,omitempty" xml:"triggerTime,omitempty"`
-	// The trigger type. Valid values: Scheduled, Manual, and RunOnce.
+	// The trigger type: Scheduled, Manual, or RunOnce.
 	//
 	// example:
 	//
@@ -212,6 +220,14 @@ func (s *GetPipelineRunResponseBody) GetAsyncNodes() []*GetPipelineRunResponseBo
 
 func (s *GetPipelineRunResponseBody) GetAttempt() *int32 {
 	return s.Attempt
+}
+
+func (s *GetPipelineRunResponseBody) GetBackfill() *GetPipelineRunResponseBodyBackfill {
+	return s.Backfill
+}
+
+func (s *GetPipelineRunResponseBody) GetBackfillStats() *GetPipelineRunResponseBodyBackfillStats {
+	return s.BackfillStats
 }
 
 func (s *GetPipelineRunResponseBody) GetErrorCode() *string {
@@ -306,6 +322,16 @@ func (s *GetPipelineRunResponseBody) SetAsyncNodes(v []*GetPipelineRunResponseBo
 
 func (s *GetPipelineRunResponseBody) SetAttempt(v int32) *GetPipelineRunResponseBody {
 	s.Attempt = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBody) SetBackfill(v *GetPipelineRunResponseBodyBackfill) *GetPipelineRunResponseBody {
+	s.Backfill = v
+	return s
+}
+
+func (s *GetPipelineRunResponseBody) SetBackfillStats(v *GetPipelineRunResponseBodyBackfillStats) *GetPipelineRunResponseBody {
+	s.BackfillStats = v
 	return s
 }
 
@@ -417,6 +443,16 @@ func (s *GetPipelineRunResponseBody) Validate() error {
 					return err
 				}
 			}
+		}
+	}
+	if s.Backfill != nil {
+		if err := s.Backfill.Validate(); err != nil {
+			return err
+		}
+	}
+	if s.BackfillStats != nil {
+		if err := s.BackfillStats.Validate(); err != nil {
+			return err
 		}
 	}
 	if s.NodeExecutions != nil {
@@ -703,6 +739,152 @@ func (s *GetPipelineRunResponseBodyAsyncNodes) SetTotalTokens(v int64) *GetPipel
 }
 
 func (s *GetPipelineRunResponseBodyAsyncNodes) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetPipelineRunResponseBodyBackfill struct {
+	// The UUID v4 confirmed for the current run, which is shared across all windows.
+	//
+	// example:
+	//
+	// e806cf4b-3548-45cc-9404-0f1567aa2147
+	BackfillId *string `json:"backfillId,omitempty" xml:"backfillId,omitempty"`
+	// The business key columns used to match the source table. At least one column must be selected. Records are considered identical only if the values in all selected columns are exactly the same.
+	KeyColumns []*string `json:"keyColumns,omitempty" xml:"keyColumns,omitempty" type:"Repeated"`
+	// The policy for handling business key conflicts. Valid values: SkipExisting (skips existing records) and UpdateExisting (updates changed writable columns only when the business key uniquely matches). Both policies insert missing records.
+	//
+	// example:
+	//
+	// SkipExisting
+	OnConflict *string `json:"onConflict,omitempty" xml:"onConflict,omitempty"`
+}
+
+func (s GetPipelineRunResponseBodyBackfill) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyBackfill) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyBackfill) GetBackfillId() *string {
+	return s.BackfillId
+}
+
+func (s *GetPipelineRunResponseBodyBackfill) GetKeyColumns() []*string {
+	return s.KeyColumns
+}
+
+func (s *GetPipelineRunResponseBodyBackfill) GetOnConflict() *string {
+	return s.OnConflict
+}
+
+func (s *GetPipelineRunResponseBodyBackfill) SetBackfillId(v string) *GetPipelineRunResponseBodyBackfill {
+	s.BackfillId = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfill) SetKeyColumns(v []*string) *GetPipelineRunResponseBodyBackfill {
+	s.KeyColumns = v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfill) SetOnConflict(v string) *GetPipelineRunResponseBodyBackfill {
+	s.OnConflict = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfill) Validate() error {
+	return dara.Validate(s)
+}
+
+type GetPipelineRunResponseBodyBackfillStats struct {
+	// The number of records that cannot be written due to invalid business keys, multiple row matches during overwrites, or different values for the same key on the same page.
+	//
+	// example:
+	//
+	// 0
+	Conflicts *int64 `json:"conflicts,omitempty" xml:"conflicts,omitempty"`
+	// The number of records that are confirmed to be inserted.
+	//
+	// example:
+	//
+	// 9
+	Inserted *int64 `json:"inserted,omitempty" xml:"inserted,omitempty"`
+	// The number of records skipped based on the policy after an existing business key is matched. This includes duplicate inputs with identical content within the same batch.
+	//
+	// example:
+	//
+	// 15
+	Skipped *int64 `json:"skipped,omitempty" xml:"skipped,omitempty"`
+	// The number of records whose write results cannot be confirmed. Verify the destination data first to prevent duplicate writes.
+	//
+	// example:
+	//
+	// 0
+	Unconfirmed *int64 `json:"unconfirmed,omitempty" xml:"unconfirmed,omitempty"`
+	// The number of records that are confirmed to be updated. This value is 0 when the SkipExisting policy is used.
+	//
+	// example:
+	//
+	// 0
+	Updated *int64 `json:"updated,omitempty" xml:"updated,omitempty"`
+}
+
+func (s GetPipelineRunResponseBodyBackfillStats) String() string {
+	return dara.Prettify(s)
+}
+
+func (s GetPipelineRunResponseBodyBackfillStats) GoString() string {
+	return s.String()
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) GetConflicts() *int64 {
+	return s.Conflicts
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) GetInserted() *int64 {
+	return s.Inserted
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) GetSkipped() *int64 {
+	return s.Skipped
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) GetUnconfirmed() *int64 {
+	return s.Unconfirmed
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) GetUpdated() *int64 {
+	return s.Updated
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) SetConflicts(v int64) *GetPipelineRunResponseBodyBackfillStats {
+	s.Conflicts = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) SetInserted(v int64) *GetPipelineRunResponseBodyBackfillStats {
+	s.Inserted = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) SetSkipped(v int64) *GetPipelineRunResponseBodyBackfillStats {
+	s.Skipped = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) SetUnconfirmed(v int64) *GetPipelineRunResponseBodyBackfillStats {
+	s.Unconfirmed = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) SetUpdated(v int64) *GetPipelineRunResponseBodyBackfillStats {
+	s.Updated = &v
+	return s
+}
+
+func (s *GetPipelineRunResponseBodyBackfillStats) Validate() error {
 	return dara.Validate(s)
 }
 

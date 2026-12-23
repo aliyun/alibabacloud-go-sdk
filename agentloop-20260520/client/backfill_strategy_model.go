@@ -19,22 +19,10 @@ type iBackfillStrategy interface {
 
 type BackfillStrategy struct {
 	// Specifies whether the backfill policy is enabled. If this parameter is not specified or is set to true, the policy is enabled. If this parameter is set to false, the policy is disabled but the configuration is retained.
-	//
-	// example:
-	//
-	// true
 	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	// The end of the backfill time range, in UNIX millisecond timestamp. Provide a complete time range when you need to manually start a backfill.
-	//
-	// example:
-	//
-	// 1782902400000
 	EndTime *int64 `json:"endTime,omitempty" xml:"endTime,omitempty"`
 	// The start of the backfill time range, in UNIX millisecond timestamp. Provide a complete time range when you need to manually start a backfill.
-	//
-	// example:
-	//
-	// 1782816000000
 	StartTime *int64 `json:"startTime,omitempty" xml:"startTime,omitempty"`
 }
 

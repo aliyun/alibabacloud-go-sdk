@@ -22,13 +22,13 @@ type iListOptimizationProjectsResponseBody interface {
 }
 
 type ListOptimizationProjectsResponseBody struct {
-	// The maximum number of items per page for the current query.
+	// The maximum number of results per page for this query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"maxResults,omitempty" xml:"maxResults,omitempty"`
-	// An empty string indicates that the last page has been reached.
+	// An empty string indicates that the last page is reached.
 	//
 	// example:
 	//

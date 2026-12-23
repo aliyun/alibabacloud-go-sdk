@@ -16,7 +16,7 @@ type iGetOptimizationProjectResponseBody interface {
 }
 
 type GetOptimizationProjectResponseBody struct {
-	// The details of the optimization project.
+	// The optimization project details.
 	//
 	// example:
 	//

@@ -26,50 +26,21 @@ type iAuditTaskState interface {
 }
 
 type AuditTaskState struct {
-	// The expected sharing toggle of the task.
-	Enabled *bool `json:"enabled,omitempty" xml:"enabled,omitempty"`
-	// The runtime error, which is returned only when runtimeStatus is set to error.
+	Enabled      *bool                       `json:"enabled,omitempty" xml:"enabled,omitempty"`
 	RuntimeError *AuditTaskStateRuntimeError `json:"runtimeError,omitempty" xml:"runtimeError,omitempty" type:"Struct"`
-	// The runtime status, which is returned only when includeRuntimeStatus=true is specified in the request. Valid values: pending, starting, stopping, running, stopped, missing, drifted, and error. The deleting value is not returned in list or get operations.
-	//
 	// example:
 	//
 	// running
 	RuntimeStatus *string `json:"runtimeStatus,omitempty" xml:"runtimeStatus,omitempty"`
-	// The time when the remote status was checked. This field is returned together with runtimeStatus.
-	//
 	// example:
 	//
 	// 1
-	RuntimeStatusCheckedAt *string `json:"runtimeStatusCheckedAt,omitempty" xml:"runtimeStatusCheckedAt,omitempty"`
-	// The specific JSON details of the task.
-	//
-	// example:
-	//
-	// {
-	//
-	// 	"ruleIds": ["custom_r1_reverse_shell"],
-	//
-	// 	"customFieldIds": [],
-	//
-	// 	"sources": [{
-	//
-	// 		"project": "agentloop-audit-example",
-	//
-	// 		"logstore": "agent-event"
-	//
-	// 	}]
-	//
-	// }
-	Task map[string]interface{} `json:"task,omitempty" xml:"task,omitempty"`
-	// The stable ID of the task, which must be equal to task.taskId.
-	//
+	RuntimeStatusCheckedAt *string                `json:"runtimeStatusCheckedAt,omitempty" xml:"runtimeStatusCheckedAt,omitempty"`
+	Task                   map[string]interface{} `json:"task,omitempty" xml:"task,omitempty"`
 	// example:
 	//
 	// custom_host_intrusion_audit
 	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The current execution configuration version of the task. The minimum value is 1. Starting or stopping the task does not increase this version.
-	//
 	// example:
 	//
 	// 7
@@ -157,20 +128,14 @@ func (s *AuditTaskState) Validate() error {
 }
 
 type AuditTaskStateRuntimeError struct {
-	// The error code, such as task_status_query_failed.
-	//
 	// example:
 	//
 	// task_status_query_failed
 	Code *string `json:"code,omitempty" xml:"code,omitempty"`
-	// The error message.
-	//
 	// example:
 	//
 	// error
 	Message *string `json:"message,omitempty" xml:"message,omitempty"`
-	// The ID of the status query request.
-	//
 	// example:
 	//
 	// GUID

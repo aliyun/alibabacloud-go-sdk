@@ -19,6 +19,8 @@ type iRunPipelineResponseBody interface {
 	GetRunId() *string
 	SetStatus(v string) *RunPipelineResponseBody
 	GetStatus() *string
+	SetTriggerType(v string) *RunPipelineResponseBody
+	GetTriggerType() *string
 }
 
 type RunPipelineResponseBody struct {
@@ -52,6 +54,12 @@ type RunPipelineResponseBody struct {
 	//
 	// Pending
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
+	// The trigger type. A standard run returns RunOnce, and a historical backfill returns Backfill. If a retry uses the same client token, the trigger type of the original run is returned.
+	//
+	// example:
+	//
+	// Backfill
+	TriggerType *string `json:"triggerType,omitempty" xml:"triggerType,omitempty"`
 }
 
 func (s RunPipelineResponseBody) String() string {
@@ -82,6 +90,10 @@ func (s *RunPipelineResponseBody) GetStatus() *string {
 	return s.Status
 }
 
+func (s *RunPipelineResponseBody) GetTriggerType() *string {
+	return s.TriggerType
+}
+
 func (s *RunPipelineResponseBody) SetAgentSpaceName(v string) *RunPipelineResponseBody {
 	s.AgentSpaceName = &v
 	return s
@@ -104,6 +116,11 @@ func (s *RunPipelineResponseBody) SetRunId(v string) *RunPipelineResponseBody {
 
 func (s *RunPipelineResponseBody) SetStatus(v string) *RunPipelineResponseBody {
 	s.Status = &v
+	return s
+}
+
+func (s *RunPipelineResponseBody) SetTriggerType(v string) *RunPipelineResponseBody {
+	s.TriggerType = &v
 	return s
 }
 
