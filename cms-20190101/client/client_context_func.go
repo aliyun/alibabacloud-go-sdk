@@ -1911,7 +1911,7 @@ func (client *Client) DeleteExporterOutputWithContext(ctx context.Context, reque
 //
 // Summary:
 //
-// exporterrule
+// Invokes the DeleteExporterRule API operation to delete export rules.
 //
 // @param request - DeleteExporterRuleRequest
 //
@@ -9124,7 +9124,11 @@ func (client *Client) PutEventRuleTargetsWithContext(ctx context.Context, reques
 //
 // Summary:
 //
-// exporter
+// Creates or modifies a monitoring data export configuration.
+//
+// Description:
+//
+// > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
 //
 // @param request - PutExporterOutputRequest
 //

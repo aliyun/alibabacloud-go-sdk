@@ -2676,7 +2676,7 @@ func (client *Client) DeleteExporterOutput(request *DeleteExporterOutputRequest)
 //
 // Summary:
 //
-// exporterrule
+// Invokes the DeleteExporterRule API operation to delete export rules.
 //
 // @param request - DeleteExporterRuleRequest
 //
@@ -2722,7 +2722,7 @@ func (client *Client) DeleteExporterRuleWithOptions(request *DeleteExporterRuleR
 //
 // Summary:
 //
-// exporterrule
+// Invokes the DeleteExporterRule API operation to delete export rules.
 //
 // @param request - DeleteExporterRuleRequest
 //
@@ -12381,7 +12381,11 @@ func (client *Client) PutEventRuleTargets(request *PutEventRuleTargetsRequest) (
 //
 // Summary:
 //
-// exporter
+// Creates or modifies a monitoring data export configuration.
+//
+// Description:
+//
+// > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
 //
 // @param request - PutExporterOutputRequest
 //
@@ -12439,7 +12443,11 @@ func (client *Client) PutExporterOutputWithOptions(request *PutExporterOutputReq
 //
 // Summary:
 //
-// exporter
+// Creates or modifies a monitoring data export configuration.
+//
+// Description:
+//
+// > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
 //
 // @param request - PutExporterOutputRequest
 //

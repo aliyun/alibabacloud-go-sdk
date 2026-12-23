@@ -16,7 +16,7 @@ type iDeleteExporterOutputRequest interface {
 }
 
 type DeleteExporterOutputRequest struct {
-	// The destination name of the configuration.
+	// The name of the monitoring data export destination to delete.
 	//
 	// This parameter is required.
 	//

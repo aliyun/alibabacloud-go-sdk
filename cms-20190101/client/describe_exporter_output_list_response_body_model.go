@@ -26,22 +26,20 @@ type iDescribeExporterOutputListResponseBody interface {
 }
 
 type DescribeExporterOutputListResponseBody struct {
-	// The status code.
-	//
-	// > A status code of 200 indicates success. Other values indicate failure.
+	// The status code returned by the operation. `200` indicates that the request is successful.
 	//
 	// example:
 	//
 	// 200
 	Code       *string                                           `json:"Code,omitempty" xml:"Code,omitempty"`
 	Datapoints *DescribeExporterOutputListResponseBodyDatapoints `json:"Datapoints,omitempty" xml:"Datapoints,omitempty" type:"Struct"`
-	// The error message.
+	// The message returned by the operation. If the request fails, this field indicates the cause of the error.
 	//
 	// example:
 	//
 	// sucess
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
-	// The current page number.
+	// The page number of the returned result.
 	//
 	// example:
 	//
@@ -53,17 +51,9 @@ type DescribeExporterOutputListResponseBody struct {
 	//
 	// 0E657631-CD6C-4C24-9637-98D000B9272C
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the call was successful. Valid values:
-	//
-	// - `true`: The call was successful.
-	//
-	// - `false`: The call failed.
-	//
-	// example:
-	//
-	// true
+	// Indicates whether the request is successful. `true` indicates success, and `false` indicates failure.
 	Success *bool `json:"Success,omitempty" xml:"Success,omitempty"`
-	// The total number of entries.
+	// The total number of export configurations that meet the query conditions.
 	//
 	// example:
 	//
