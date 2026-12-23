@@ -8050,6 +8050,134 @@ func (client *Client) ListQueryViews(request *ListQueryViewsRequest) (_result *L
 
 // Summary:
 //
+// Queries the match status and condition details of automatic response rules within a specified time range.
+//
+// Description:
+//
+// You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+//
+// A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+//
+// @param request - ListResponseRuleExecutionLogsRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ListResponseRuleExecutionLogsResponse
+func (client *Client) ListResponseRuleExecutionLogsWithOptions(request *ListResponseRuleExecutionLogsRequest, runtime *dara.RuntimeOptions) (_result *ListResponseRuleExecutionLogsResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	query := map[string]interface{}{}
+	if !dara.IsNil(request.MaxResults) {
+		query["MaxResults"] = request.MaxResults
+	}
+
+	if !dara.IsNil(request.NextToken) {
+		query["NextToken"] = request.NextToken
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.EndTime) {
+		body["EndTime"] = request.EndTime
+	}
+
+	if !dara.IsNil(request.ExecutionMode) {
+		body["ExecutionMode"] = request.ExecutionMode
+	}
+
+	if !dara.IsNil(request.Lang) {
+		body["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.MatchResult) {
+		body["MatchResult"] = request.MatchResult
+	}
+
+	if !dara.IsNil(request.PageNumber) {
+		body["PageNumber"] = request.PageNumber
+	}
+
+	if !dara.IsNil(request.PageSize) {
+		body["PageSize"] = request.PageSize
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResponseRuleId) {
+		body["ResponseRuleId"] = request.ResponseRuleId
+	}
+
+	if !dara.IsNil(request.RoleFor) {
+		body["RoleFor"] = request.RoleFor
+	}
+
+	if !dara.IsNil(request.RoleType) {
+		body["RoleType"] = request.RoleType
+	}
+
+	if !dara.IsNil(request.SourceId) {
+		body["SourceId"] = request.SourceId
+	}
+
+	if !dara.IsNil(request.StartTime) {
+		body["StartTime"] = request.StartTime
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Query: openapiutil.Query(query),
+		Body:  openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ListResponseRuleExecutionLogs"),
+		Version:     dara.String("2024-12-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ListResponseRuleExecutionLogsResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Queries the match status and condition details of automatic response rules within a specified time range.
+//
+// Description:
+//
+// You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
+//
+// A match only indicates that the rule conditions were met. Check the handling records or playbook execution records to confirm whether the action was successful.
+//
+// @param request - ListResponseRuleExecutionLogsRequest
+//
+// @return ListResponseRuleExecutionLogsResponse
+func (client *Client) ListResponseRuleExecutionLogs(request *ListResponseRuleExecutionLogsRequest) (_result *ListResponseRuleExecutionLogsResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ListResponseRuleExecutionLogsResponse{}
+	_body, _err := client.ListResponseRuleExecutionLogsWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Retrieves the field list of automated response rules.
 //
 // Description:
@@ -11382,6 +11510,136 @@ func (client *Client) ValidateNormalizationRule(request *ValidateNormalizationRu
 	runtime := &dara.RuntimeOptions{}
 	_result = &ValidateNormalizationRuleResponse{}
 	_body, _err := client.ValidateNormalizationRuleWithOptions(request, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Simulates an automatic response rule using samples to check whether each sample matches.
+//
+// Description:
+//
+// You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+//
+// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+//
+// @param request - ValidateResponseRuleRequest
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return ValidateResponseRuleResponse
+func (client *Client) ValidateResponseRuleWithOptions(request *ValidateResponseRuleRequest, runtime *dara.RuntimeOptions) (_result *ValidateResponseRuleResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.InputMode) {
+		body["InputMode"] = request.InputMode
+	}
+
+	if !dara.IsNil(request.Lang) {
+		body["Lang"] = request.Lang
+	}
+
+	if !dara.IsNil(request.RegionId) {
+		body["RegionId"] = request.RegionId
+	}
+
+	if !dara.IsNil(request.ResponseActionConfig) {
+		body["ResponseActionConfig"] = request.ResponseActionConfig
+	}
+
+	if !dara.IsNil(request.ResponseActionType) {
+		body["ResponseActionType"] = request.ResponseActionType
+	}
+
+	if !dara.IsNil(request.ResponseExecutionCondition) {
+		body["ResponseExecutionCondition"] = request.ResponseExecutionCondition
+	}
+
+	if !dara.IsNil(request.ResponseExecutionMode) {
+		body["ResponseExecutionMode"] = request.ResponseExecutionMode
+	}
+
+	if !dara.IsNil(request.ResponseRuleId) {
+		body["ResponseRuleId"] = request.ResponseRuleId
+	}
+
+	if !dara.IsNil(request.ResponseTriggerType) {
+		body["ResponseTriggerType"] = request.ResponseTriggerType
+	}
+
+	if !dara.IsNil(request.ReturnSamples) {
+		body["ReturnSamples"] = request.ReturnSamples
+	}
+
+	if !dara.IsNil(request.RoleFor) {
+		body["RoleFor"] = request.RoleFor
+	}
+
+	if !dara.IsNil(request.RoleType) {
+		body["RoleType"] = request.RoleType
+	}
+
+	if !dara.IsNil(request.SamplesJson) {
+		body["SamplesJson"] = request.SamplesJson
+	}
+
+	if !dara.IsNil(request.SourceIdsJson) {
+		body["SourceIdsJson"] = request.SourceIdsJson
+	}
+
+	if !dara.IsNil(request.SourceType) {
+		body["SourceType"] = request.SourceType
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Body: openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("ValidateResponseRule"),
+		Version:     dara.String("2024-12-12"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("RPC"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &ValidateResponseRuleResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Simulates an automatic response rule using samples to check whether each sample matches.
+//
+// Description:
+//
+// You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
+//
+// When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+//
+// @param request - ValidateResponseRuleRequest
+//
+// @return ValidateResponseRuleResponse
+func (client *Client) ValidateResponseRule(request *ValidateResponseRuleRequest) (_result *ValidateResponseRuleResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	_result = &ValidateResponseRuleResponse{}
+	_body, _err := client.ValidateResponseRuleWithOptions(request, runtime)
 	if _err != nil {
 		return _result, _err
 	}
