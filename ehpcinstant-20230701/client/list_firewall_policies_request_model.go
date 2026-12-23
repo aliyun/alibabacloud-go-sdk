@@ -26,7 +26,7 @@ type ListFirewallPoliciesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.
+	// The number of entries to return on each page for a paging query. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//

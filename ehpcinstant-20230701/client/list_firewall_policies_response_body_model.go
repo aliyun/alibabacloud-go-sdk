@@ -30,7 +30,7 @@ type ListFirewallPoliciesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type ListFirewallPoliciesResponseBody struct {
 	//
 	// 896D338C-E4F4-41EC-A154-D605E5DE****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that meet the current request conditions. This parameter is optional and is not returned by default.
+	// The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//

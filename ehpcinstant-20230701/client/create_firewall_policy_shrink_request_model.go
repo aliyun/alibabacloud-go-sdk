@@ -24,9 +24,9 @@ type CreateFirewallPolicyShrinkRequest struct {
 	//
 	// firewall1
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The array of firewall rules.
+	// The firewall rules.
 	FirewallRulesShrink *string `json:"FirewallRules,omitempty" xml:"FirewallRules,omitempty"`
-	// The firewall Policy Name.
+	// The firewall policy name.
 	//
 	// example:
 	//

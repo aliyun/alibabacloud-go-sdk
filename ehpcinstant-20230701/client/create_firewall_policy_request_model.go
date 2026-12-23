@@ -24,9 +24,9 @@ type CreateFirewallPolicyRequest struct {
 	//
 	// firewall1
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The array of firewall rules.
+	// The firewall rules.
 	FirewallRules []*CreateFirewallPolicyRequestFirewallRules `json:"FirewallRules,omitempty" xml:"FirewallRules,omitempty" type:"Repeated"`
-	// The firewall Policy Name.
+	// The firewall policy name.
 	//
 	// example:
 	//
@@ -89,7 +89,7 @@ type CreateFirewallPolicyRequestFirewallRules struct {
 	//
 	// Rule1
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
-	// The network layer or transport layer protocol.
+	// The network or transport layer protocol.
 	//
 	// example:
 	//

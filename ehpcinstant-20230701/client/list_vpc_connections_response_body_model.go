@@ -28,7 +28,7 @@ type ListVpcConnectionsResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page.
+	// The page size.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type ListVpcConnectionsResponseBody struct {
 	//
 	// 896D338C-E4F4-41EC-A154-D605E5DE****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
+	// The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//
@@ -117,13 +117,13 @@ func (s *ListVpcConnectionsResponseBody) Validate() error {
 }
 
 type ListVpcConnectionsResponseBodyVpcConnections struct {
-	// The time when the network connection was created.
+	// The creation time of the network connection.
 	//
 	// example:
 	//
 	// 2026-11-25 16:25:31
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The network connection description.
+	// The description of the network connection.
 	//
 	// example:
 	//
@@ -131,19 +131,19 @@ type ListVpcConnectionsResponseBodyVpcConnections struct {
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The VPC information on the managed side.
 	ManagedVpc *ListVpcConnectionsResponseBodyVpcConnectionsManagedVpc `json:"ManagedVpc,omitempty" xml:"ManagedVpc,omitempty" type:"Struct"`
-	// The network connection name.
+	// The name of the network connection.
 	//
 	// example:
 	//
 	// vpcconnection
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The network connection status.
+	// The status of the network connection.
 	//
 	// example:
 	//
 	// Available
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the network connection was updated.
+	// The update time of the network connection.
 	//
 	// example:
 	//
@@ -151,7 +151,7 @@ type ListVpcConnectionsResponseBodyVpcConnections struct {
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
 	// The VPC information on the user side.
 	UserVpc *ListVpcConnectionsResponseBodyVpcConnectionsUserVpc `json:"UserVpc,omitempty" xml:"UserVpc,omitempty" type:"Struct"`
-	// The network connection ID.
+	// The ID of the network connection.
 	//
 	// example:
 	//

@@ -36,7 +36,7 @@ type DescribeSchedulingPolicyResponseBody struct {
 	//
 	// 2026-04-17 13:38:37
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The scheduling policy name.
+	// The name of the scheduling policy.
 	//
 	// example:
 	//

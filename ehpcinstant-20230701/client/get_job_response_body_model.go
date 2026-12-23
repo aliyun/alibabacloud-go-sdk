@@ -1033,6 +1033,8 @@ func (s *GetJobResponseBodyJobInfoTasksExecutorStatus) Validate() error {
 }
 
 type GetJobResponseBodyJobInfoTasksTaskSpec struct {
+	// The list of dataset IDs.
+	DatasetIds []*string `json:"DatasetIds,omitempty" xml:"DatasetIds,omitempty" type:"Repeated"`
 	// The resource information.
 	Resource *GetJobResponseBodyJobInfoTasksTaskSpecResource `json:"Resource,omitempty" xml:"Resource,omitempty" type:"Struct"`
 	// The task retry policy.
@@ -1051,6 +1053,10 @@ func (s GetJobResponseBodyJobInfoTasksTaskSpec) GoString() string {
 	return s.String()
 }
 
+func (s *GetJobResponseBodyJobInfoTasksTaskSpec) GetDatasetIds() []*string {
+	return s.DatasetIds
+}
+
 func (s *GetJobResponseBodyJobInfoTasksTaskSpec) GetResource() *GetJobResponseBodyJobInfoTasksTaskSpecResource {
 	return s.Resource
 }
@@ -1065,6 +1071,11 @@ func (s *GetJobResponseBodyJobInfoTasksTaskSpec) GetTaskExecutor() []*GetJobResp
 
 func (s *GetJobResponseBodyJobInfoTasksTaskSpec) GetVolumeMount() []*GetJobResponseBodyJobInfoTasksTaskSpecVolumeMount {
 	return s.VolumeMount
+}
+
+func (s *GetJobResponseBodyJobInfoTasksTaskSpec) SetDatasetIds(v []*string) *GetJobResponseBodyJobInfoTasksTaskSpec {
+	s.DatasetIds = v
+	return s
 }
 
 func (s *GetJobResponseBodyJobInfoTasksTaskSpec) SetResource(v *GetJobResponseBodyJobInfoTasksTaskSpecResource) *GetJobResponseBodyJobInfoTasksTaskSpec {

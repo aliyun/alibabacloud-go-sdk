@@ -16,13 +16,13 @@ type iListSchedulingPoliciesRequest interface {
 }
 
 type ListSchedulingPoliciesRequest struct {
-	// The page number.
+	// The page number for a paging query.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: 100. Default value: 10.
+	// The number of entries to return on each page in a paging query. Maximum value: 100. Default value: 10.
 	//
 	// example:
 	//

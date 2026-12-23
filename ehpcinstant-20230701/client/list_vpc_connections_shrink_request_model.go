@@ -20,13 +20,13 @@ type iListVpcConnectionsShrinkRequest interface {
 type ListVpcConnectionsShrinkRequest struct {
 	// The filter conditions for the query.
 	FilterShrink *string `json:"Filter,omitempty" xml:"Filter,omitempty"`
-	// The page number. Default value: 1.
+	// The current page number. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
+	// The number of entries per page for a paging query. Valid values: 1 to 100. Default value: 20.
 	//
 	// example:
 	//

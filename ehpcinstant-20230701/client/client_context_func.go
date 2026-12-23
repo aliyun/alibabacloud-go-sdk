@@ -2148,7 +2148,7 @@ func (client *Client) ListPoolsWithContext(ctx context.Context, tmpReq *ListPool
 
 // Summary:
 //
-// Queries scheduling policies.
+// Queries a list of scheduling policies.
 //
 // @param request - ListSchedulingPoliciesRequest
 //
@@ -2256,7 +2256,7 @@ func (client *Client) ListTagResourcesWithContext(ctx context.Context, request *
 
 // Summary:
 //
-// Queries the list of network connections.
+// Queries a list of network connections.
 //
 // @param tmpReq - ListVpcConnectionsRequest
 //

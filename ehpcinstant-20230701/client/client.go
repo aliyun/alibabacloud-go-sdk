@@ -2907,7 +2907,7 @@ func (client *Client) ListPools(request *ListPoolsRequest) (_result *ListPoolsRe
 
 // Summary:
 //
-// Queries scheduling policies.
+// Queries a list of scheduling policies.
 //
 // @param request - ListSchedulingPoliciesRequest
 //
@@ -2955,7 +2955,7 @@ func (client *Client) ListSchedulingPoliciesWithOptions(request *ListSchedulingP
 
 // Summary:
 //
-// Queries scheduling policies.
+// Queries a list of scheduling policies.
 //
 // @param request - ListSchedulingPoliciesRequest
 //
@@ -3051,7 +3051,7 @@ func (client *Client) ListTagResources(request *ListTagResourcesRequest) (_resul
 
 // Summary:
 //
-// Queries the list of network connections.
+// Queries a list of network connections.
 //
 // @param tmpReq - ListVpcConnectionsRequest
 //
@@ -3109,7 +3109,7 @@ func (client *Client) ListVpcConnectionsWithOptions(tmpReq *ListVpcConnectionsRe
 
 // Summary:
 //
-// Queries the list of network connections.
+// Queries a list of network connections.
 //
 // @param request - ListVpcConnectionsRequest
 //

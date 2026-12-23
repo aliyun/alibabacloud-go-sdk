@@ -28,7 +28,7 @@ type ListSchedulingPoliciesResponseBody struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size.
+	// The number of entries per page.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type ListSchedulingPoliciesResponseBody struct {
 	//
 	// 04F0F334-1335-436C-A1D7-6C044FE7****
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The list of scheduling policies.
+	// The scheduling policies.
 	SchedulingPolicies []*ListSchedulingPoliciesResponseBodySchedulingPolicies `json:"SchedulingPolicies,omitempty" xml:"SchedulingPolicies,omitempty" type:"Repeated"`
-	// The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.
+	// The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.
 	//
 	// example:
 	//
@@ -123,7 +123,7 @@ type ListSchedulingPoliciesResponseBodySchedulingPolicies struct {
 	//
 	// 2026-06-03 18:27:16
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The name of the scheduling policy.
+	// The scheduling policy name.
 	//
 	// example:
 	//

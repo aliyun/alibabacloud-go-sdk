@@ -30,7 +30,7 @@ type CreateSchedulingPolicyRequest struct {
 	//
 	// policy1
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The timeout period for job queuing, in minutes.
+	// The job queue timeout period, in minutes.
 	//
 	// example:
 	//
