@@ -44,101 +44,29 @@ type iPartitionSummary interface {
 }
 
 type PartitionSummary struct {
-	// The creation time of the partition.
-	//
-	// example:
-	//
-	// 1744970111419
+	// The time when the partition was created.
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	// The name of the database.
-	//
-	// example:
-	//
-	// default
 	DatabaseName *string `json:"databaseName,omitempty" xml:"databaseName,omitempty"`
 	// The time when the data was last accessed.
-	//
-	// example:
-	//
-	// 1744970111419
-	LastAccessTime *int64 `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
-	// The last requester.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
-	LastRequester *string `json:"lastRequester,omitempty" xml:"lastRequester,omitempty"`
+	LastAccessTime *int64  `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
+	LastRequester  *string `json:"lastRequester,omitempty" xml:"lastRequester,omitempty"`
 	// The name of the partition.
-	//
-	// example:
-	//
-	// hh=18
-	PartitionName *string `json:"partitionName,omitempty" xml:"partitionName,omitempty"`
-	// The storage action parameters.
-	//
-	// example:
-	//
-	// {"storage-lifecycle.restore-state.duration-day":"1"}
-	StorageActionParams map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
-	// The time when the storage class was changed.
-	//
-	// example:
-	//
-	// 1764556155852
-	StorageActionTimestamp *int64 `json:"storageActionTimestamp,omitempty" xml:"storageActionTimestamp,omitempty"`
-	// The storage class.
-	//
-	// example:
-	//
-	// STANDARD
-	StorageClass *string `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
+	PartitionName          *string            `json:"partitionName,omitempty" xml:"partitionName,omitempty"`
+	StorageActionParams    map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
+	StorageActionTimestamp *int64             `json:"storageActionTimestamp,omitempty" xml:"storageActionTimestamp,omitempty"`
+	StorageClass           *string            `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
 	// The name of the table.
-	//
-	// example:
-	//
-	// table_name
-	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
-	// The top requester of the day.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
-	TopRequester *string `json:"topRequester,omitempty" xml:"topRequester,omitempty"`
-	// The total number of file accesses.
-	//
-	// example:
-	//
-	// 10
-	TotalFileAccessNum *int64 `json:"totalFileAccessNum,omitempty" xml:"totalFileAccessNum,omitempty"`
-	// The total number of file accesses in the last 30 days.
-	//
-	// example:
-	//
-	// 100
-	TotalFileAccessNum30d *int64 `json:"totalFileAccessNum30d,omitempty" xml:"totalFileAccessNum30d,omitempty"`
-	// The total number of file accesses in the last 7 days.
-	//
-	// example:
-	//
-	// 70
-	TotalFileAccessNum7d *int64 `json:"totalFileAccessNum7d,omitempty" xml:"totalFileAccessNum7d,omitempty"`
+	TableName             *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
+	TopRequester          *string `json:"topRequester,omitempty" xml:"topRequester,omitempty"`
+	TotalFileAccessNum    *int64  `json:"totalFileAccessNum,omitempty" xml:"totalFileAccessNum,omitempty"`
+	TotalFileAccessNum30d *int64  `json:"totalFileAccessNum30d,omitempty" xml:"totalFileAccessNum30d,omitempty"`
+	TotalFileAccessNum7d  *int64  `json:"totalFileAccessNum7d,omitempty" xml:"totalFileAccessNum7d,omitempty"`
 	// The total number of files.
-	//
-	// example:
-	//
-	// 2
 	TotalFileCount *int64 `json:"totalFileCount,omitempty" xml:"totalFileCount,omitempty"`
 	// The storage capacity in bytes.
-	//
-	// example:
-	//
-	// 2048
 	TotalFileSizeInBytes *int64 `json:"totalFileSizeInBytes,omitempty" xml:"totalFileSizeInBytes,omitempty"`
-	// The last update time.
-	//
-	// example:
-	//
-	// 1744970111419
+	// The time of the last update.
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
 }
 

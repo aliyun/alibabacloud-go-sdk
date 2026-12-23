@@ -16,18 +16,8 @@ type iFunctionFileResource interface {
 }
 
 type FunctionFileResource struct {
-	// The resource type.
-	//
-	// example:
-	//
-	// JAR
 	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The resource path.
-	//
-	// example:
-	//
-	// oss://tmp/SimpleUdf.jar
-	Uri *string `json:"uri,omitempty" xml:"uri,omitempty"`
+	Uri          *string `json:"uri,omitempty" xml:"uri,omitempty"`
 }
 
 func (s FunctionFileResource) String() string {

@@ -16,13 +16,13 @@ type iIdentifier interface {
 }
 
 type Identifier struct {
-	// The database name.
+	// Database name.
 	//
 	// example:
 	//
 	// database_name
 	Database *string `json:"database,omitempty" xml:"database,omitempty"`
-	// The table name.
+	// Table name.
 	//
 	// example:
 	//

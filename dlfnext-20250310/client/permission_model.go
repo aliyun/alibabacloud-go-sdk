@@ -35,71 +35,21 @@ type iPermission interface {
 
 type Permission struct {
 	// The access type.
-	//
-	// example:
-	//
-	// DROP
-	Access *string `json:"access,omitempty" xml:"access,omitempty"`
-	// The column masking transformation rules mapped by column name. The key is the column name, and the value is the corresponding masking transformation configuration.
-	//
-	// example:
-	//
-	// {
-	//
-	//   "phone": {
-	//
-	//     "expression": "CONCAT(\"***-**-****\")"
-	//
-	//   }
-	//
-	// }
+	Access        *string                `json:"access,omitempty" xml:"access,omitempty"`
 	ColumnMasking map[string]*ColumnMask `json:"columnMasking,omitempty" xml:"columnMasking,omitempty"`
-	// The custom columns.
-	Columns *PermissionColumns `json:"columns,omitempty" xml:"columns,omitempty" type:"Struct"`
+	Columns       *PermissionColumns     `json:"columns,omitempty" xml:"columns,omitempty" type:"Struct"`
 	// The database name.
-	//
-	// example:
-	//
-	// database_name
-	Database *string `json:"database,omitempty" xml:"database,omitempty"`
-	// The expiration time.
-	//
-	// example:
-	//
-	// 1762398431157
+	Database   *string `json:"database,omitempty" xml:"database,omitempty"`
 	ExpireTime *string `json:"expireTime,omitempty" xml:"expireTime,omitempty"`
-	// The function name.
-	//
-	// example:
-	//
-	// function_name
-	Function *string `json:"function,omitempty" xml:"function,omitempty"`
-	// The user resource descriptor.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:user/user_name
+	Function   *string `json:"function,omitempty" xml:"function,omitempty"`
+	// The resource descriptor for the user.
 	Principal *string `json:"principal,omitempty" xml:"principal,omitempty"`
-	// The permission resource type.
-	//
-	// example:
-	//
-	// CATALOG
-	ResourceType *string `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
-	// The row filter.
-	RowFilter *RowFilter `json:"rowFilter,omitempty" xml:"rowFilter,omitempty"`
-	// The table name.
-	//
-	// example:
-	//
-	// table_name
+	// The resource type.
+	ResourceType *string    `json:"resourceType,omitempty" xml:"resourceType,omitempty"`
+	RowFilter    *RowFilter `json:"rowFilter,omitempty" xml:"rowFilter,omitempty"`
+	// The data table name.
 	Table *string `json:"table,omitempty" xml:"table,omitempty"`
-	// The view name.
-	//
-	// example:
-	//
-	// view_name
-	View *string `json:"view,omitempty" xml:"view,omitempty"`
+	View  *string `json:"view,omitempty" xml:"view,omitempty"`
 }
 
 func (s Permission) String() string {
@@ -224,9 +174,7 @@ func (s *Permission) Validate() error {
 }
 
 type PermissionColumns struct {
-	// The list of included column names.
-	ColumnNames []*string `json:"columnNames,omitempty" xml:"columnNames,omitempty" type:"Repeated"`
-	// The list of excluded column names.
+	ColumnNames         []*string `json:"columnNames,omitempty" xml:"columnNames,omitempty" type:"Repeated"`
 	ExcludedColumnNames []*string `json:"excludedColumnNames,omitempty" xml:"excludedColumnNames,omitempty" type:"Repeated"`
 }
 

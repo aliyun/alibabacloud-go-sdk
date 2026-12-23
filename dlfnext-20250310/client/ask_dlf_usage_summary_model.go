@@ -16,7 +16,7 @@ type iAskDlfUsageSummary interface {
 }
 
 type AskDlfUsageSummary struct {
-	// The time of this query, in UNIX milliseconds.
+	// 本次查询时间，Unix 毫秒。
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type AskDlfUsageSummary struct {
 	//
 	// 1796227200000
 	DataAsOf *int64 `json:"dataAsOf,omitempty" xml:"dataAsOf,omitempty"`
-	// The grouping details of the confirmed usage.
+	// 已确认用量的分组明细。
 	//
 	// This parameter is required.
 	Groups []*AskDlfUsageSummaryGroups `json:"groups,omitempty" xml:"groups,omitempty" type:"Repeated"`
@@ -70,7 +70,7 @@ func (s *AskDlfUsageSummary) Validate() error {
 }
 
 type AskDlfUsageSummaryGroups struct {
-	// The number of cache creation input tokens, as a decimal integer string. This field can be empty if unknown.
+	// 缓存写入输入 Token，十进制整数字符串。未知时可为空。
 	//
 	// if can be null:
 	// true
@@ -79,13 +79,13 @@ type AskDlfUsageSummaryGroups struct {
 	//
 	// 0
 	CacheCreationTokens *string `json:"cacheCreationTokens,omitempty" xml:"cacheCreationTokens,omitempty"`
-	// The cache mode.
+	// 缓存模式。
 	//
 	// example:
 	//
 	// IMPLICIT
 	CacheMode *string `json:"cacheMode,omitempty" xml:"cacheMode,omitempty"`
-	// The number of cache hit input tokens, as a decimal integer string. This field can be empty if unknown.
+	// 缓存命中输入 Token，十进制整数字符串。未知时可为空。
 	//
 	// if can be null:
 	// true
@@ -94,19 +94,19 @@ type AskDlfUsageSummaryGroups struct {
 	//
 	// 256
 	CachedTokens *string `json:"cachedTokens,omitempty" xml:"cachedTokens,omitempty"`
-	// The calendar day in UTC+8 when grouped by day, in the YYYY-MM-DD format.
+	// 按日分组时返回 UTC+8 的自然日，格式为 YYYY-MM-DD。
 	//
 	// example:
 	//
 	// 2026-12-02
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The deployment scope of Model Studio.
+	// 百炼部署范围。
 	//
 	// example:
 	//
 	// MAINLAND_CHINA
 	DeploymentScope *string `json:"deploymentScope,omitempty" xml:"deploymentScope,omitempty"`
-	// The number of image input tokens, as a decimal integer string. This field can be empty if unknown.
+	// 图像输入 Token，十进制整数字符串。未知时可为空。
 	//
 	// if can be null:
 	// true
@@ -115,13 +115,13 @@ type AskDlfUsageSummaryGroups struct {
 	//
 	// 0
 	ImageTokens *string `json:"imageTokens,omitempty" xml:"imageTokens,omitempty"`
-	// The input volume range for a single call.
+	// 单次调用的输入量区间。
 	//
 	// example:
 	//
 	// 0_TO_1M
 	InputTier *string `json:"inputTier,omitempty" xml:"inputTier,omitempty"`
-	// The total number of input tokens, as a decimal integer string. This field can be empty if unknown.
+	// 总输入 Token，十进制整数字符串。未知时可为空。
 	//
 	// if can be null:
 	// true
@@ -130,13 +130,13 @@ type AskDlfUsageSummaryGroups struct {
 	//
 	// 1024
 	InputTokens *string `json:"inputTokens,omitempty" xml:"inputTokens,omitempty"`
-	// The model name in the response. If omitted, the requested model name is used.
+	// 回包模型名，缺省时使用请求模型名。
 	//
 	// example:
 	//
 	// qwen3.8-max
 	Model *string `json:"model,omitempty" xml:"model,omitempty"`
-	// The number of output tokens, as a decimal integer string. This field can be empty if unknown.
+	// 输出 Token，十进制整数字符串。未知时可为空。
 	//
 	// if can be null:
 	// true
@@ -145,37 +145,37 @@ type AskDlfUsageSummaryGroups struct {
 	//
 	// 128
 	OutputTokens *string `json:"outputTokens,omitempty" xml:"outputTokens,omitempty"`
-	// The protocol used for the call.
+	// 调用协议。
 	//
 	// example:
 	//
 	// CHAT
 	Protocol *string `json:"protocol,omitempty" xml:"protocol,omitempty"`
-	// The region of the Model Studio service.
+	// 百炼服务地域。
 	//
 	// example:
 	//
 	// cn-beijing
 	ProviderRegion *string `json:"providerRegion,omitempty" xml:"providerRegion,omitempty"`
-	// The number of regular input tokens, as a decimal integer string. This field can be empty if unknown.
+	// 普通输入 Token，十进制整数字符串，未知时可为空。
 	//
 	// example:
 	//
 	// 768
 	RegularInputTokens *string `json:"regularInputTokens,omitempty" xml:"regularInputTokens,omitempty"`
-	// The number of confirmed calls for this group, as a decimal integer string.
+	// 此分组的确认调用次数，十进制整数字符串。
 	//
 	// example:
 	//
 	// 1
 	RequestCount *string `json:"requestCount,omitempty" xml:"requestCount,omitempty"`
-	// The service source that uses Model Studio.
+	// 使用百炼的服务来源。
 	//
 	// example:
 	//
 	// MORAX
 	SourceSystem *string `json:"sourceSystem,omitempty" xml:"sourceSystem,omitempty"`
-	// The number of text input tokens, as a decimal integer string. This field can be empty if unknown.
+	// 文本输入 Token，十进制整数字符串。未知时可为空。
 	//
 	// if can be null:
 	// true
@@ -184,7 +184,7 @@ type AskDlfUsageSummaryGroups struct {
 	//
 	// 1024
 	TextTokens *string `json:"textTokens,omitempty" xml:"textTokens,omitempty"`
-	// The usage scenario returned when grouped by scenario, or UNCLASSIFIED if unclassified.
+	// 按场景分组时返回业务场景，未分类返回 UNCLASSIFIED。
 	//
 	// if can be null:
 	// true

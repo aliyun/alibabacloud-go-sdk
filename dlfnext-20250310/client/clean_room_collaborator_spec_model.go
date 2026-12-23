@@ -16,7 +16,7 @@ type iCleanRoomCollaboratorSpec interface {
 }
 
 type CleanRoomCollaboratorSpec struct {
-	// The unique alias of the invited participant in the Clean Room. The alias must match the regular expression [a-z][a-z0-9_]{0,63}, cannot be the same as the alias of the creator or other participants, and cannot be modified after creation.
+	// 被邀请方在 Clean Room 中的唯一别名，匹配 [a-z][a-z0-9_]{0,63}，不能与创建者或其他参与方重复，创建后不可修改。
 	//
 	// This parameter is required.
 	//
@@ -24,7 +24,7 @@ type CleanRoomCollaboratorSpec struct {
 	//
 	// partner_b
 	Alias *string `json:"alias,omitempty" xml:"alias,omitempty"`
-	// The ID of the Alibaba Cloud account of the invited collaborator. The value must be a positive integer and cannot be the same as the ID of the creator or other invited participants.
+	// 被邀请协作方的阿里云主账号 ID，须为正整数，不能与创建者或其他被邀请方重复。
 	//
 	// This parameter is required.
 	//

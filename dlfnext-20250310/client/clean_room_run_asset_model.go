@@ -18,23 +18,23 @@ type iCleanRoomRunAsset interface {
 }
 
 type CleanRoomRunAsset struct {
-	// The asset version frozen at runtime.
-	//
-	// example:
-	//
-	// 2
-	AssetVersion *int32 `json:"assetVersion,omitempty" xml:"assetVersion,omitempty"`
-	// The asset referenced at runtime, in the format of <participant alias>.<asset alias>.
-	//
-	// example:
-	//
-	// owner.trips
-	Ref *string `json:"ref,omitempty" xml:"ref,omitempty"`
-	// The Paimon snapshot ID frozen at runtime.
+	// 运行启动时冻结的资产可见范围版本号。
 	//
 	// example:
 	//
 	// 1
+	AssetVersion *int32 `json:"assetVersion,omitempty" xml:"assetVersion,omitempty"`
+	// 资产引用名称，格式为 <参与方别名>.<资产别名>。
+	//
+	// example:
+	//
+	// partner_a.users
+	Ref *string `json:"ref,omitempty" xml:"ref,omitempty"`
+	// 运行启动时冻结的源托管 Paimon 表快照 ID，确保整次运行读取一致的数据视图。
+	//
+	// example:
+	//
+	// 42
 	SnapshotId *int64 `json:"snapshotId,omitempty" xml:"snapshotId,omitempty"`
 }
 

@@ -32,61 +32,47 @@ type iIcebergSnapshot interface {
 }
 
 type IcebergSnapshot struct {
-	// The number of added rows.
+	// Number of added rows
 	//
 	// example:
 	//
 	// 20
 	AddedRows *int64 `json:"addedRows,omitempty" xml:"addedRows,omitempty"`
-	// id
+	// ID
 	//
 	// example:
 	//
 	// 2443368274334000657
-	Id *int64 `json:"id,omitempty" xml:"id,omitempty"`
-	// The string representation of the snapshot ID.
-	//
-	// example:
-	//
-	// 2443368274334000657
+	Id       *int64  `json:"id,omitempty" xml:"id,omitempty"`
 	IdString *string `json:"idString,omitempty" xml:"idString,omitempty"`
-	// The operation.
+	// Operation
 	//
 	// example:
 	//
 	// append
 	Operation *string `json:"operation,omitempty" xml:"operation,omitempty"`
-	// The parent ID.
+	// Parent ID
 	//
 	// example:
 	//
 	// 0
-	ParentId *int64 `json:"parentId,omitempty" xml:"parentId,omitempty"`
-	// The string representation of the parent snapshot ID.
-	//
-	// example:
-	//
-	// 0
+	ParentId       *int64  `json:"parentId,omitempty" xml:"parentId,omitempty"`
 	ParentIdString *string `json:"parentIdString,omitempty" xml:"parentIdString,omitempty"`
-	// The schema ID.
+	// Schema ordinal number
 	//
 	// example:
 	//
 	// 0
 	SchemaId *int64 `json:"schemaId,omitempty" xml:"schemaId,omitempty"`
-	// The sequence number.
+	// Sequence number
 	//
 	// example:
 	//
 	// 1
 	SequenceNumber *int64 `json:"sequenceNumber,omitempty" xml:"sequenceNumber,omitempty"`
-	// The summary.
-	//
-	// example:
-	//
-	// {"operation":"append","total-records":"3"}
+	// Summary
 	Summary map[string]*string `json:"summary,omitempty" xml:"summary,omitempty"`
-	// The timestamp.
+	// Timestamp
 	//
 	// example:
 	//

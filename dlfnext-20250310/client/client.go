@@ -206,6 +206,100 @@ func (client *Client) AlterDatabase(catalogId *string, database *string, request
 
 // Summary:
 //
+// Transitions the storage class of a specified partition or restores the partition.
+//
+// Description:
+//
+// Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+//
+// For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+//
+// If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+//
+// @param request - AlterPartitionStorageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AlterPartitionStorageResponse
+func (client *Client) AlterPartitionStorageWithOptions(catalogId *string, database *string, table *string, request *AlterPartitionStorageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AlterPartitionStorageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.PartitionName) {
+		body["partitionName"] = request.PartitionName
+	}
+
+	if !dara.IsNil(request.StorageAction) {
+		body["storageAction"] = request.StorageAction
+	}
+
+	if !dara.IsNil(request.StorageActionParams) {
+		body["storageActionParams"] = request.StorageActionParams
+	}
+
+	if !dara.IsNil(request.StorageClass) {
+		body["storageClass"] = request.StorageClass
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AlterPartitionStorage"),
+		Version:     dara.String("2025-03-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/dlf/v1/" + dara.PercentEncode(dara.StringValue(catalogId)) + "/databases/" + dara.PercentEncode(dara.StringValue(database)) + "/tables/" + dara.PercentEncode(dara.StringValue(table)) + "/partitions/storage"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("none"),
+	}
+	_result = &AlterPartitionStorageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Transitions the storage class of a specified partition or restores the partition.
+//
+// Description:
+//
+// Performs an asynchronous commit for a restore (TO_RESTORE) or storage class transform (TO_STANDARD, TO_IA, TO_ARCHIVE, or TO_COLD_ARCHIVE) action for a specified registered partition.
+//
+// For automatic transitions between hot and cold partitions, configure lifecycle rules in the console to automatically execute them. This operation is primarily used to manually restore cold archive or archive partitions on demand before reading, or to occasionally adjust the storage class of a single partition.
+//
+// If a partition was transitioned to archive or cold archive less than 2 days ago and requires early restoration, invoke RefreshPartitionStorage to confirm that archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+//
+// @param request - AlterPartitionStorageRequest
+//
+// @return AlterPartitionStorageResponse
+func (client *Client) AlterPartitionStorage(catalogId *string, database *string, table *string, request *AlterPartitionStorageRequest) (_result *AlterPartitionStorageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AlterPartitionStorageResponse{}
+	_body, _err := client.AlterPartitionStorageWithOptions(catalogId, database, table, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // Updates a receiver.
 //
 // @param request - AlterReceiverRequest
@@ -613,6 +707,88 @@ func (client *Client) AlterTableSchema(catalogId *string, database *string, tabl
 	headers := make(map[string]*string)
 	_result = &AlterTableSchemaResponse{}
 	_body, _err := client.AlterTableSchemaWithOptions(catalogId, database, table, request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
+// Converts the storage class of a specified non-partitioned table or restores the table.
+//
+// Description:
+//
+// Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+//
+// @param request - AlterTableStorageRequest
+//
+// @param headers - map
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return AlterTableStorageResponse
+func (client *Client) AlterTableStorageWithOptions(catalogId *string, database *string, table *string, request *AlterTableStorageRequest, headers map[string]*string, runtime *dara.RuntimeOptions) (_result *AlterTableStorageResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.StorageAction) {
+		body["storageAction"] = request.StorageAction
+	}
+
+	if !dara.IsNil(request.StorageActionParams) {
+		body["storageActionParams"] = request.StorageActionParams
+	}
+
+	if !dara.IsNil(request.StorageClass) {
+		body["storageClass"] = request.StorageClass
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: headers,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("AlterTableStorage"),
+		Version:     dara.String("2025-03-10"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/dlf/v1/" + dara.PercentEncode(dara.StringValue(catalogId)) + "/databases/" + dara.PercentEncode(dara.StringValue(database)) + "/tables/" + dara.PercentEncode(dara.StringValue(table)) + "/storage"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("json"),
+		BodyType:    dara.String("none"),
+	}
+	_result = &AlterTableStorageResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// Converts the storage class of a specified non-partitioned table or restores the table.
+//
+// Description:
+//
+// Submits a restore or storage class conversion action for a non-partitioned table. Valid actions include TO_RESTORE, TO_STANDARD, TO_IA, TO_ARCHIVE, and TO_COLD_ARCHIVE. If the table was converted to Archive or Cold Archive less than 2 days ago and needs to be restored in advance, call RefreshTableStorage to confirm that the archiving is complete (storageRefreshStatus is CONFIRMED) before initiating the restore.
+//
+// @param request - AlterTableStorageRequest
+//
+// @return AlterTableStorageResponse
+func (client *Client) AlterTableStorage(catalogId *string, database *string, table *string, request *AlterTableStorageRequest) (_result *AlterTableStorageResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := make(map[string]*string)
+	_result = &AlterTableStorageResponse{}
+	_body, _err := client.AlterTableStorageWithOptions(catalogId, database, table, request, headers, runtime)
 	if _err != nil {
 		return _result, _err
 	}

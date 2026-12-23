@@ -32,13 +32,13 @@ type iIcebergTable interface {
 }
 
 type IcebergTable struct {
-	// The table creation time.
+	// The time when the table was created.
 	//
 	// example:
 	//
 	// 1747120676378
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The table creator.
+	// The user who created the table.
 	//
 	// example:
 	//
@@ -46,13 +46,13 @@ type IcebergTable struct {
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
 	// The metadata of the table.
 	IcebergTableMetadata *IcebergTableMetadata `json:"icebergTableMetadata,omitempty" xml:"icebergTableMetadata,omitempty"`
-	// The table UUID.
+	// The universally unique identifier (UUID) of the table.
 	//
 	// example:
 	//
 	// tbl-424fc31c-4876-4df5-97a5-c78f3046e739
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The table name.
+	// The name of the table.
 	//
 	// example:
 	//
@@ -64,7 +64,7 @@ type IcebergTable struct {
 	//
 	// acs:ram::1045689747920334:root
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The table URI.
+	// The path of the table.
 	//
 	// example:
 	//

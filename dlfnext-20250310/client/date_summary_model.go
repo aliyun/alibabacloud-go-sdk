@@ -16,13 +16,13 @@ type iDateSummary interface {
 }
 
 type DateSummary struct {
-	// The date.
+	// The date of the storage overview.
 	//
 	// example:
 	//
 	// 2025-06-01
 	Date *string `json:"date,omitempty" xml:"date,omitempty"`
-	// The value.
+	// The value of the storage overview.
 	//
 	// example:
 	//

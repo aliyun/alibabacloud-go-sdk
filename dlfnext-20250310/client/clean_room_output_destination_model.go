@@ -24,37 +24,37 @@ type iCleanRoomOutputDestination interface {
 }
 
 type CleanRoomOutputDestination struct {
-	// The ID of the managed Paimon catalog under the creator\"s account.
+	// 创建者账号下托管 Paimon catalog 的 ID。
 	//
 	// example:
 	//
 	// clg-paimon-0123456789abcdef0123456789abcdef
 	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
-	// The name of the destination Paimon catalog under the creator\"s account.
+	// 创建者账号下目标 Paimon catalog 的名称。
 	//
 	// example:
 	//
 	// prod_paimon_catalog
 	CatalogName *string `json:"catalogName,omitempty" xml:"catalogName,omitempty"`
-	// The ID of the destination Paimon database.
+	// 目标 Paimon 数据库的 databaseId。
 	//
 	// example:
 	//
 	// db-0123456789abcdef0123456789abcdef
 	DatabaseId *string `json:"databaseId,omitempty" xml:"databaseId,omitempty"`
-	// The name of the destination Paimon database, which is located in the creator\"s account and is not the system database.
+	// 目标 Paimon 数据库名称（位于创建者账号内且非 system 库）。
 	//
 	// example:
 	//
 	// cleanroom_outputs
 	DatabaseName *string `json:"databaseName,omitempty" xml:"databaseName,omitempty"`
-	// The output destination type. Valid values: TABLE.
+	// 输出目标类型，当前取值：TABLE。
 	//
 	// example:
 	//
 	// TABLE
 	DestinationType *string `json:"destinationType,omitempty" xml:"destinationType,omitempty"`
-	// The result table format. The value is fixed to PAIMON.
+	// 结果表格式，当前固定为 PAIMON。
 	//
 	// example:
 	//

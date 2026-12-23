@@ -40,7 +40,7 @@ type ReceivedShare struct {
 	//
 	// catalog_name
 	CatalogName *string `json:"catalogName,omitempty" xml:"catalogName,omitempty"`
-	// The comment on the share.
+	// The comment of the share.
 	//
 	// example:
 	//
@@ -52,19 +52,14 @@ type ReceivedShare struct {
 	//
 	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The creator.
+	// The creator of the share.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
-	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// Specifies whether write operations are allowed on the shared resources.
-	//
-	// example:
-	//
-	// false
-	EnableWrite *bool `json:"enableWrite,omitempty" xml:"enableWrite,omitempty"`
-	// The share owner.
+	CreatedBy   *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
+	EnableWrite *bool   `json:"enableWrite,omitempty" xml:"enableWrite,omitempty"`
+	// The owner of the share.
 	//
 	// example:
 	//
@@ -94,7 +89,7 @@ type ReceivedShare struct {
 	//
 	// 1744970111419
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The updater.
+	// The user who last updated the share.
 	//
 	// example:
 	//

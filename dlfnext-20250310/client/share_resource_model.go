@@ -44,7 +44,7 @@ type ShareResource struct {
 	//
 	// database_name
 	DatabaseName *string `json:"databaseName,omitempty" xml:"databaseName,omitempty"`
-	// The shared resource type.
+	// The share type.
 	//
 	// example:
 	//

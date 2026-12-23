@@ -30,7 +30,7 @@ type DataField struct {
 	//
 	// example:
 	//
-	// 1
+	// 0
 	Id *int32 `json:"id,omitempty" xml:"id,omitempty"`
 	// The name of the table field.
 	//
@@ -38,7 +38,7 @@ type DataField struct {
 	//
 	// order_id
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The type of the table field.
+	// The data type of the table field.
 	Type *FullDataType `json:"type,omitempty" xml:"type,omitempty"`
 }
 

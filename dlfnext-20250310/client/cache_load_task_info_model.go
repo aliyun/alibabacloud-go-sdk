@@ -46,108 +46,23 @@ type iCacheLoadTaskInfo interface {
 }
 
 type CacheLoadTaskInfo struct {
-	// The data catalog ID.
-	//
-	// example:
-	//
-	// clg-paimon-xxxx
-	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
-	// The number of files for which cache loading is completed.
-	//
-	// example:
-	//
-	// 100
-	CompletedFiles *int64 `json:"completedFiles,omitempty" xml:"completedFiles,omitempty"`
-	// The database name.
-	//
-	// example:
-	//
-	// database_name
-	Database *string `json:"database,omitempty" xml:"database,omitempty"`
-	// The number of enumerated files.
-	//
-	// example:
-	//
-	// 100
-	EnumeratedFiles *int64 `json:"enumeratedFiles,omitempty" xml:"enumeratedFiles,omitempty"`
-	// The file enumeration completion status.
-	//
-	// example:
-	//
-	// true
-	EnumerationDone *bool `json:"enumerationDone,omitempty" xml:"enumerationDone,omitempty"`
-	// The additional parameters.
-	//
-	// example:
-	//
-	// {"key1":"value1","key2":"value2"}
-	ExtraOptions map[string]*string `json:"extraOptions,omitempty" xml:"extraOptions,omitempty"`
-	// The number of files for which cache loading failed.
-	//
-	// example:
-	//
-	// 0
-	FailedFiles *int64 `json:"failedFiles,omitempty" xml:"failedFiles,omitempty"`
-	// The most recent error message, which is empty when the task runs normally.
-	//
-	// example:
-	//
-	// null
-	LastError *string `json:"lastError,omitempty" xml:"lastError,omitempty"`
-	// The number of bytes loaded into the cache.
-	//
-	// example:
-	//
-	// 1024
-	LoadedBytes *int64 `json:"loadedBytes,omitempty" xml:"loadedBytes,omitempty"`
-	// The storage location.
-	//
-	// example:
-	//
-	// oss://clg-xxxx/db-xxxx/tbl-xxxx
-	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The start time of the task execution, in milliseconds.
-	//
-	// example:
-	//
-	// 1790576716926
-	StartedAt *int64 `json:"startedAt,omitempty" xml:"startedAt,omitempty"`
-	// The task execution status.
-	//
-	// example:
-	//
-	// SUCCEEDED
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The table name.
-	//
-	// example:
-	//
-	// table_name
-	Table *string `json:"table,omitempty" xml:"table,omitempty"`
-	// The task ID.
-	//
-	// example:
-	//
-	// lc-81afc0f7812ec737-1790576716926
-	TaskId *string `json:"taskId,omitempty" xml:"taskId,omitempty"`
-	// The time when the task was updated, in milliseconds.
-	//
-	// example:
-	//
-	// 1790576746926
-	TaskUpdatedAt *int64 `json:"taskUpdatedAt,omitempty" xml:"taskUpdatedAt,omitempty"`
-	// The total number of bytes.
-	//
-	// example:
-	//
-	// 1024
-	TotalBytes *int64 `json:"totalBytes,omitempty" xml:"totalBytes,omitempty"`
-	// The total number of files.
-	//
-	// example:
-	//
-	// 100
-	TotalFiles *int64 `json:"totalFiles,omitempty" xml:"totalFiles,omitempty"`
+	CatalogId       *string            `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
+	CompletedFiles  *int64             `json:"completedFiles,omitempty" xml:"completedFiles,omitempty"`
+	Database        *string            `json:"database,omitempty" xml:"database,omitempty"`
+	EnumeratedFiles *int64             `json:"enumeratedFiles,omitempty" xml:"enumeratedFiles,omitempty"`
+	EnumerationDone *bool              `json:"enumerationDone,omitempty" xml:"enumerationDone,omitempty"`
+	ExtraOptions    map[string]*string `json:"extraOptions,omitempty" xml:"extraOptions,omitempty"`
+	FailedFiles     *int64             `json:"failedFiles,omitempty" xml:"failedFiles,omitempty"`
+	LastError       *string            `json:"lastError,omitempty" xml:"lastError,omitempty"`
+	LoadedBytes     *int64             `json:"loadedBytes,omitempty" xml:"loadedBytes,omitempty"`
+	Path            *string            `json:"path,omitempty" xml:"path,omitempty"`
+	StartedAt       *int64             `json:"startedAt,omitempty" xml:"startedAt,omitempty"`
+	Status          *string            `json:"status,omitempty" xml:"status,omitempty"`
+	Table           *string            `json:"table,omitempty" xml:"table,omitempty"`
+	TaskId          *string            `json:"taskId,omitempty" xml:"taskId,omitempty"`
+	TaskUpdatedAt   *int64             `json:"taskUpdatedAt,omitempty" xml:"taskUpdatedAt,omitempty"`
+	TotalBytes      *int64             `json:"totalBytes,omitempty" xml:"totalBytes,omitempty"`
+	TotalFiles      *int64             `json:"totalFiles,omitempty" xml:"totalFiles,omitempty"`
 }
 
 func (s CacheLoadTaskInfo) String() string {

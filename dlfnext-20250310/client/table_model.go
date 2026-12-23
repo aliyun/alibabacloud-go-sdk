@@ -50,111 +50,35 @@ type iTable interface {
 }
 
 type Table struct {
-	// The creation time.
-	//
-	// example:
-	//
-	// 1741266704867
+	// The time when the table was created.
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The creator.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
-	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The Iceberg table metadata.
+	// The user who created the table.
+	CreatedBy            *string               `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
 	IcebergTableMetadata *IcebergTableMetadata `json:"icebergTableMetadata,omitempty" xml:"icebergTableMetadata,omitempty"`
 	// The UUID of the table.
-	//
-	// example:
-	//
-	// 1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Specifies whether the table is an external table.
-	//
-	// example:
-	//
-	// true
+	// Indicates whether the table is an external table.
 	IsExternal *bool `json:"isExternal,omitempty" xml:"isExternal,omitempty"`
 	// The name of the table.
-	//
-	// example:
-	//
-	// table_test
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
 	// The owner of the table.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
 	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
 	// The path of the table.
-	//
-	// example:
-	//
-	// oss://clg-paimon-xxx/db-xxx/tbl-xxxx
 	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The table schema information.
+	// The table schema.
 	Schema *Schema `json:"schema,omitempty" xml:"schema,omitempty"`
-	// The ID of the table schema information.
-	//
-	// example:
-	//
-	// 1
-	SchemaId *int64 `json:"schemaId,omitempty" xml:"schemaId,omitempty"`
-	// The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.
-	//
-	// example:
-	//
-	// active
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The storage class transition status.
-	//
-	// example:
-	//
-	// None
-	StorageAction *string `json:"storageAction,omitempty" xml:"storageAction,omitempty"`
-	// The parameters for the storage action.
-	//
-	// example:
-	//
-	// {"storage-lifecycle.restore-state.duration-day":"1"}
-	StorageActionParams map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
-	// The time of the storage class transition.
-	//
-	// example:
-	//
-	// 1764556155852
-	StorageActionTimestamp *int64 `json:"storageActionTimestamp,omitempty" xml:"storageActionTimestamp,omitempty"`
-	// The storage class.
-	//
-	// example:
-	//
-	// STANDARD
-	StorageClass *string `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
-	// The refresh status of the storage class.
-	//
-	// example:
-	//
-	// CONFIRMED
-	StorageRefreshStatus *string `json:"storageRefreshStatus,omitempty" xml:"storageRefreshStatus,omitempty"`
-	// The type.
-	//
-	// example:
-	//
-	// PAIMON
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The update time.
-	//
-	// example:
-	//
-	// 1741266704867
+	// The ID of the table schema.
+	SchemaId               *int64             `json:"schemaId,omitempty" xml:"schemaId,omitempty"`
+	Status                 *string            `json:"status,omitempty" xml:"status,omitempty"`
+	StorageAction          *string            `json:"storageAction,omitempty" xml:"storageAction,omitempty"`
+	StorageActionParams    map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
+	StorageActionTimestamp *int64             `json:"storageActionTimestamp,omitempty" xml:"storageActionTimestamp,omitempty"`
+	StorageClass           *string            `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
+	StorageRefreshStatus   *string            `json:"storageRefreshStatus,omitempty" xml:"storageRefreshStatus,omitempty"`
+	Type                   *string            `json:"type,omitempty" xml:"type,omitempty"`
+	// The time when the table was last updated.
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The updater.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
+	// The user who last updated the table.
 	UpdatedBy *string `json:"updatedBy,omitempty" xml:"updatedBy,omitempty"`
 }
 

@@ -32,62 +32,42 @@ type iJuiceMeta interface {
 }
 
 type JuiceMeta struct {
-	// The catalog ID.
-	//
 	// example:
 	//
 	// clg-paimon-0123456789abcdef0123456789abcdef
 	CatalogId *string `json:"catalogId,omitempty" xml:"catalogId,omitempty"`
-	// The comment.
-	//
 	// example:
 	//
 	// shared training data
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The creation time. UNIX timestamp in milliseconds.
-	//
 	// example:
 	//
 	// 1704067200000
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The data storage directory.
-	//
 	// example:
 	//
 	// oss://example-bucket/db-0123.db/obj_tbl-0123
 	Location *string `json:"location,omitempty" xml:"location,omitempty"`
-	// The file system mount address.
-	//
 	// example:
 	//
 	// dlf://example.com:12345/example-volume
 	MetaAddress *string `json:"metaAddress,omitempty" xml:"metaAddress,omitempty"`
-	// The JuiceMeta instance name.
-	//
 	// example:
 	//
 	// fs1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The instance status. Valid values: CREATING, RUNNING, CREATE_FAILED, DELETING, and DELETE_FAILED.
-	//
 	// example:
 	//
 	// RUNNING
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The VPC ID.
-	//
 	// example:
 	//
 	// vpc-bp1example
 	VpcId *string `json:"vpcId,omitempty" xml:"vpcId,omitempty"`
-	// The vSwitch ID.
-	//
 	// example:
 	//
 	// vsw-bp1example
 	VswitchId *string `json:"vswitchId,omitempty" xml:"vswitchId,omitempty"`
-	// The zone ID.
-	//
 	// example:
 	//
 	// cn-hangzhou-j

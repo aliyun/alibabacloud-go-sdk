@@ -38,7 +38,7 @@ type IcebergPartitionField struct {
 	//
 	// 0
 	SourceId *int64 `json:"sourceId,omitempty" xml:"sourceId,omitempty"`
-	// The transform rule.
+	// The transformation rule.
 	//
 	// example:
 	//

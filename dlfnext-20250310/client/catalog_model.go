@@ -36,93 +36,26 @@ type iCatalog interface {
 }
 
 type Catalog struct {
-	// The creation time.
-	//
-	// example:
-	//
-	// 1744970111419
+	// The time when the catalog was created.
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The creator.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
+	// The user who created the catalog.
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
 	// The ID of the data catalog.
-	//
-	// example:
-	//
-	// clg-paimon-xxxx
-	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// Indicates whether the data catalog is shared.
-	//
-	// example:
-	//
-	// false
-	IsShared *bool `json:"isShared,omitempty" xml:"isShared,omitempty"`
+	Id       *string `json:"id,omitempty" xml:"id,omitempty"`
+	IsShared *bool   `json:"isShared,omitempty" xml:"isShared,omitempty"`
 	// The name of the data catalog.
-	//
-	// example:
-	//
-	// test_catalog
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The extended options.
-	//
-	// example:
-	//
-	// {"comment":"Example catalog"}
+	// The extension options.
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
 	// The owner.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
-	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The share ID.
-	//
-	// example:
-	//
-	// share-xxxx
+	Owner   *string `json:"owner,omitempty" xml:"owner,omitempty"`
 	ShareId *string `json:"shareId,omitempty" xml:"shareId,omitempty"`
-	// The status.
-	//
-	// example:
-	//
-	// NEW
-	//
-	// INITIALIZING
-	//
-	// INITIALIZE_FAILED
-	//
-	// RUNNING
-	//
-	// TERMINATED
-	//
-	// DELETING
-	//
-	// DELETE_FAILED
-	//
-	// DELETED
-	//
-	// STORAGE_RESTRICTED
+	// The status of the catalog.
 	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The type.
-	//
-	// example:
-	//
-	// PAIMON
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
-	// The last update time.
-	//
-	// example:
-	//
-	// 1744970111419
+	Type   *string `json:"type,omitempty" xml:"type,omitempty"`
+	// The time when the catalog was last modified.
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The last updater.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
+	// The user who last modified the catalog.
 	UpdatedBy *string `json:"updatedBy,omitempty" xml:"updatedBy,omitempty"`
 }
 

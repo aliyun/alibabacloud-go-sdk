@@ -22,7 +22,7 @@ type PartitionSummaries struct {
 	//
 	// hh=10
 	NextPageToken *string `json:"nextPageToken,omitempty" xml:"nextPageToken,omitempty"`
-	// The partitions.
+	// A list of partition storage overviews.
 	Partitions []*PartitionSummary `json:"partitions,omitempty" xml:"partitions,omitempty" type:"Repeated"`
 }
 

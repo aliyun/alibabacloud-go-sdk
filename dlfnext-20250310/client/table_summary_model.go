@@ -66,168 +66,44 @@ type iTableSummary interface {
 }
 
 type TableSummary struct {
-	// The table creation time.
-	//
-	// example:
-	//
-	// 1744970111419
+	// The time when the table was created.
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
 	// The database name.
-	//
-	// example:
-	//
-	// default
 	DatabaseName *string `json:"databaseName,omitempty" xml:"databaseName,omitempty"`
-	// The update date of the storage overview data.
-	//
-	// example:
-	//
-	// 2025-06-01
+	// The date when the storage overview data was updated.
 	GeneratedDate *string `json:"generatedDate,omitempty" xml:"generatedDate,omitempty"`
-	// The last data access time of the table.
-	//
-	// example:
-	//
-	// 1744970111419
-	LastAccessTime *int64 `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
-	// The last requester.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
-	LastRequester *string `json:"lastRequester,omitempty" xml:"lastRequester,omitempty"`
-	// The storage size of the latest snapshot, in bytes.
-	//
-	// example:
-	//
-	// 1024
-	LatestSnapshotDataSizeInBytes *int64 `json:"latestSnapshotDataSizeInBytes,omitempty" xml:"latestSnapshotDataSizeInBytes,omitempty"`
-	// The storage size of archived data files.
-	//
-	// example:
-	//
-	// 10240
-	ObjTypeArchiveSize *int64 `json:"objTypeArchiveSize,omitempty" xml:"objTypeArchiveSize,omitempty"`
-	// The storage size of cold archive data files.
-	//
-	// example:
-	//
-	// 10240
-	ObjTypeColdArchiveSize *int64 `json:"objTypeColdArchiveSize,omitempty" xml:"objTypeColdArchiveSize,omitempty"`
-	// The storage size of infrequently accessed data files.
-	//
-	// example:
-	//
-	// 10240
-	ObjTypeIaSize *int64 `json:"objTypeIaSize,omitempty" xml:"objTypeIaSize,omitempty"`
-	// The storage size of standard data files.
-	//
-	// example:
-	//
-	// 10240
-	ObjTypeStandardSize *int64 `json:"objTypeStandardSize,omitempty" xml:"objTypeStandardSize,omitempty"`
+	// The time when the table data was last accessed.
+	LastAccessTime                *int64  `json:"lastAccessTime,omitempty" xml:"lastAccessTime,omitempty"`
+	LastRequester                 *string `json:"lastRequester,omitempty" xml:"lastRequester,omitempty"`
+	LatestSnapshotDataSizeInBytes *int64  `json:"latestSnapshotDataSizeInBytes,omitempty" xml:"latestSnapshotDataSizeInBytes,omitempty"`
+	ObjTypeArchiveSize            *int64  `json:"objTypeArchiveSize,omitempty" xml:"objTypeArchiveSize,omitempty"`
+	ObjTypeColdArchiveSize        *int64  `json:"objTypeColdArchiveSize,omitempty" xml:"objTypeColdArchiveSize,omitempty"`
+	ObjTypeIaSize                 *int64  `json:"objTypeIaSize,omitempty" xml:"objTypeIaSize,omitempty"`
+	ObjTypeStandardSize           *int64  `json:"objTypeStandardSize,omitempty" xml:"objTypeStandardSize,omitempty"`
 	// The total number of partitions.
-	//
-	// example:
-	//
-	// 10
 	PartitionCount *int64 `json:"partitionCount,omitempty" xml:"partitionCount,omitempty"`
 	// The storage location.
-	//
-	// example:
-	//
-	// oss://clg-xxxx/db-xxxx/tbl-xxxx
-	Path *string `json:"path,omitempty" xml:"path,omitempty"`
-	// The storage action parameters.
-	//
-	// example:
-	//
-	// {"storage-lifecycle.restore-state.duration-day":"1"}
-	StorageActionParams map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
-	// The storage class conversion time.
-	//
-	// example:
-	//
-	// 1767491579459
-	StorageActionTimestamp *int64 `json:"storageActionTimestamp,omitempty" xml:"storageActionTimestamp,omitempty"`
-	// The storage class.
-	//
-	// example:
-	//
-	// STANDARD
-	StorageClass *string `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
+	Path                   *string            `json:"path,omitempty" xml:"path,omitempty"`
+	StorageActionParams    map[string]*string `json:"storageActionParams,omitempty" xml:"storageActionParams,omitempty"`
+	StorageActionTimestamp *int64             `json:"storageActionTimestamp,omitempty" xml:"storageActionTimestamp,omitempty"`
+	StorageClass           *string            `json:"storageClass,omitempty" xml:"storageClass,omitempty"`
 	// The table name.
-	//
-	// example:
-	//
-	// table1
-	TableName *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
-	// The top requester of the day.
-	//
-	// example:
-	//
-	// acs:ram::[accountId]:root
-	TopRequester *string `json:"topRequester,omitempty" xml:"topRequester,omitempty"`
-	// The total number of file accesses.
-	//
-	// example:
-	//
-	// 10
-	TotalFileAccessNum *int64 `json:"totalFileAccessNum,omitempty" xml:"totalFileAccessNum,omitempty"`
-	// The total number of file accesses in the last 7 days.
-	//
-	// example:
-	//
-	// 100
-	TotalFileAccessNum30d *int64 `json:"totalFileAccessNum30d,omitempty" xml:"totalFileAccessNum30d,omitempty"`
-	// The total number of file accesses in the last 30 days.
-	//
-	// example:
-	//
-	// 30
-	TotalFileAccessNum7d *int64 `json:"totalFileAccessNum7d,omitempty" xml:"totalFileAccessNum7d,omitempty"`
-	// The total number of table files.
-	//
-	// example:
-	//
-	// 100
+	TableName             *string `json:"tableName,omitempty" xml:"tableName,omitempty"`
+	TopRequester          *string `json:"topRequester,omitempty" xml:"topRequester,omitempty"`
+	TotalFileAccessNum    *int64  `json:"totalFileAccessNum,omitempty" xml:"totalFileAccessNum,omitempty"`
+	TotalFileAccessNum30d *int64  `json:"totalFileAccessNum30d,omitempty" xml:"totalFileAccessNum30d,omitempty"`
+	TotalFileAccessNum7d  *int64  `json:"totalFileAccessNum7d,omitempty" xml:"totalFileAccessNum7d,omitempty"`
+	// The total number of files in the table.
 	TotalFileCount *int64 `json:"totalFileCount,omitempty" xml:"totalFileCount,omitempty"`
 	// The storage capacity of the table, in bytes.
-	//
-	// example:
-	//
-	// 1024
 	TotalFileSizeInBytes *int64 `json:"totalFileSizeInBytes,omitempty" xml:"totalFileSizeInBytes,omitempty"`
-	// The number of metadata files.
-	//
-	// example:
-	//
-	// 10
-	TotalMetaFileCount *int64 `json:"totalMetaFileCount,omitempty" xml:"totalMetaFileCount,omitempty"`
-	// The storage size of metadata files.
-	//
-	// example:
-	//
-	// 10240
+	TotalMetaFileCount   *int64 `json:"totalMetaFileCount,omitempty" xml:"totalMetaFileCount,omitempty"`
 	TotalMetaSizeInBytes *int64 `json:"totalMetaSizeInBytes,omitempty" xml:"totalMetaSizeInBytes,omitempty"`
-	// The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.
-	//
-	// example:
-	//
-	// 0
+	// Creation timestamp in milliseconds
 	UnaccessedStdIaPartitionCount180d *int64 `json:"unaccessedStdIaPartitionCount180d,omitempty" xml:"unaccessedStdIaPartitionCount180d,omitempty"`
-	// The number of standard storage partitions that have not been accessed in the last 30 days.
-	//
-	// example:
-	//
-	// 1
+	// Creation timestamp in milliseconds
 	UnaccessedStdPartitionCount30d *int64 `json:"unaccessedStdPartitionCount30d,omitempty" xml:"unaccessedStdPartitionCount30d,omitempty"`
-	// The update time.
-	//
-	// example:
-	//
-	// 1764555981383
-	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
+	UpdatedAt                      *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
 }
 
 func (s TableSummary) String() string {

@@ -16,17 +16,9 @@ type iGetAccessControlSettingsResponseBody interface {
 }
 
 type GetAccessControlSettingsResponseBody struct {
-	// Indicates whether the current caller has permissions to update the tenant access control settings. Valid values:
-	//
-	// - true: The caller has permissions to update the settings.
-	//
-	// - false: The caller does not have permissions to update the settings.
+	// Indicates whether the current caller has permissions to update the tenant access control settings. A value of true indicates that the caller has the permissions, and a value of false indicates that the caller does not.
 	CanManage *bool `json:"canManage,omitempty" xml:"canManage,omitempty"`
-	// Indicates whether catalog visibility control is enabled. Valid values:
-	//
-	// - true: Enabled.
-	//
-	// - false: Disabled.
+	// Indicates whether catalog visibility control is enabled. A value of true indicates that it is enabled, and a value of false indicates that it is disabled.
 	CatalogVisibilityEnabled *bool `json:"catalogVisibilityEnabled,omitempty" xml:"catalogVisibilityEnabled,omitempty"`
 }
 

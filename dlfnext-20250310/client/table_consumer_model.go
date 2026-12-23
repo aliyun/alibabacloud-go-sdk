@@ -18,24 +18,9 @@ type iTableConsumer interface {
 }
 
 type TableConsumer struct {
-	// Consumer ID
-	//
-	// example:
-	//
-	// paimon-table1-id
-	ConsumerId *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
-	// The last modified time of the consumer file in Unix milliseconds.
-	//
-	// example:
-	//
-	// 1791792221185
-	LastModifiedTime *int64 `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
-	// The ID of the next snapshot to be consumed.
-	//
-	// example:
-	//
-	// 123
-	NextSnapshot *int64 `json:"nextSnapshot,omitempty" xml:"nextSnapshot,omitempty"`
+	ConsumerId       *string `json:"consumerId,omitempty" xml:"consumerId,omitempty"`
+	LastModifiedTime *int64  `json:"lastModifiedTime,omitempty" xml:"lastModifiedTime,omitempty"`
+	NextSnapshot     *int64  `json:"nextSnapshot,omitempty" xml:"nextSnapshot,omitempty"`
 }
 
 func (s TableConsumer) String() string {

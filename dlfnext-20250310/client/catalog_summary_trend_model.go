@@ -24,17 +24,17 @@ type iCatalogSummaryTrend interface {
 }
 
 type CatalogSummaryTrend struct {
-	// The trend of total metadata requests.
+	// The trend of the total number of metadata requests.
 	ApiVisitCount []*DateSummary `json:"apiVisitCount,omitempty" xml:"apiVisitCount,omitempty" type:"Repeated"`
-	// The trend of file access count.
+	// The trend of the file access count.
 	FileAccessCount []*DateSummary `json:"fileAccessCount,omitempty" xml:"fileAccessCount,omitempty" type:"Repeated"`
 	// The data access traffic trend.
 	Throughput []*DateSummary `json:"throughput,omitempty" xml:"throughput,omitempty" type:"Repeated"`
-	// The trend of total file count.
+	// The trend of the total number of files.
 	TotalFileCount []*DateSummary `json:"totalFileCount,omitempty" xml:"totalFileCount,omitempty" type:"Repeated"`
-	// The trend of total storage capacity.
+	// The trend of the total storage capacity.
 	TotalFileSizeInBytes []*DateSummary `json:"totalFileSizeInBytes,omitempty" xml:"totalFileSizeInBytes,omitempty" type:"Repeated"`
-	// The trend of total metadata object count.
+	// The trend of the total number of metadata objects.
 	TotalMetaCount []*DateSummary `json:"totalMetaCount,omitempty" xml:"totalMetaCount,omitempty" type:"Repeated"`
 }
 

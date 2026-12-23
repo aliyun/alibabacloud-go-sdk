@@ -16,13 +16,13 @@ type iResourceTag interface {
 }
 
 type ResourceTag struct {
-	// The tag key, up to 128 characters in length.
+	// 标签键,最长 128 个字符
 	//
 	// example:
 	//
 	// team
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The tag value, up to 256 characters in length.
+	// 标签值,最长 256 个字符
 	//
 	// example:
 	//

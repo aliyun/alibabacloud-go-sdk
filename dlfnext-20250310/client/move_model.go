@@ -18,19 +18,19 @@ type iMove interface {
 }
 
 type Move struct {
-	// The name of the column.
+	// The name of the field.
 	//
 	// example:
 	//
 	// other_col_test
 	FieldName *string `json:"fieldName,omitempty" xml:"fieldName,omitempty"`
-	// The name of the reference column.
+	// The name of the reference field.
 	//
 	// example:
 	//
 	// col_test
 	ReferenceFieldName *string `json:"referenceFieldName,omitempty" xml:"referenceFieldName,omitempty"`
-	// The move type.
+	// The type of shift.
 	//
 	// example:
 	//

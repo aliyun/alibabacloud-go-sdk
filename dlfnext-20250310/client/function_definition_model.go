@@ -25,37 +25,16 @@ type iFunctionDefinition interface {
 
 type FunctionDefinition struct {
 	// required in FileFunctionDefinition
-	//
-	// example:
-	//
-	// com.aliyun.pai.flinkjob.udf.CtrKV
 	ClassName *string `json:"className,omitempty" xml:"className,omitempty"`
 	// required in SQLFunctionDefinition/LambdaFunctionDefinition
-	//
-	// example:
-	//
-	// {}
 	Definition *string `json:"definition,omitempty" xml:"definition,omitempty"`
 	// required in FileFunctionDefinition
 	FileResources []*FunctionFileResource `json:"fileResources,omitempty" xml:"fileResources,omitempty" type:"Repeated"`
 	// required in FileFunctionDefinition
-	//
-	// example:
-	//
-	// function_name
 	FunctionName *string `json:"functionName,omitempty" xml:"functionName,omitempty"`
 	// required in LambdaFunctionDefinition/FileFunctionDefinition
-	//
-	// example:
-	//
-	// zh-CN
 	Language *string `json:"language,omitempty" xml:"language,omitempty"`
-	// The type.
-	//
-	// example:
-	//
-	// PAIMON
-	Type *string `json:"type,omitempty" xml:"type,omitempty"`
+	Type     *string `json:"type,omitempty" xml:"type,omitempty"`
 }
 
 func (s FunctionDefinition) String() string {

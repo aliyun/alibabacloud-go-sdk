@@ -42,51 +42,51 @@ type FullSchemaChange struct {
 	//
 	// setOption
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The description. This parameter is required when `action` is `UpdateComment` or `AddColumn`.
+	// The description. This parameter is required when action is UpdateComment or AddColumn.
 	//
 	// example:
 	//
 	// col_comment
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The column type. This parameter is required when `action` is `AddColumn`.
+	// The data type of the field. This parameter is required when action is AddColumn.
 	DataType *FullDataType `json:"dataType,omitempty" xml:"dataType,omitempty"`
-	// The table column names. This parameter is required when `action` is `AddColumn`, `RenameColumn`, `DropColumn`, `UpdateColumnComment`, `UpdateColumnType`, or `UpdateColumnNullability`.
+	// A list of table field names. This parameter is required when action is AddColumn, RenameColumn, DropColumn, UpdateColumnComment, UpdateColumnType, or UpdateColumnNullability.
 	FieldNames []*string `json:"fieldNames,omitempty" xml:"fieldNames,omitempty" type:"Repeated"`
-	// Specifies whether the column is nullable. This parameter is required when the `action` is `UpdateColumnType`.
+	// Specifies whether the field can be null. This parameter is required when action is UpdateColumnType.
 	//
 	// example:
 	//
 	// true
 	KeepNullability *bool `json:"keepNullability,omitempty" xml:"keepNullability,omitempty"`
-	// The key for the configuration. This parameter is required when `action` is `SetOption` or `RemoveOption`.
+	// The key for the configuration. This parameter is required when action is SetOption or RemoveOption.
 	//
 	// example:
 	//
 	// \"true\"
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The column to move. This parameter is required when `action` is `AddColumn` or `UpdateColumnPosition`.
+	// The column to shift. This parameter is required when action is AddColumn or UpdateColumnPosition.
 	Move *Move `json:"move,omitempty" xml:"move,omitempty"`
-	// The new description for the column. This parameter is required when `action` is `UpdateColumnComment`.
+	// The new description of the field. This parameter is required when action is UpdateColumnComment.
 	//
 	// example:
 	//
 	// col_comment_test
 	NewComment *string `json:"newComment,omitempty" xml:"newComment,omitempty"`
-	// The new column type. This parameter is required when `action` is `UpdateColumnType`.
+	// The new data type of the field. This parameter is required when action is UpdateColumnType.
 	NewDataType *FullDataType `json:"newDataType,omitempty" xml:"newDataType,omitempty"`
-	// The new name of the column. This parameter is required when `action` is `RenameColumn`.
+	// The new name of the field. This parameter is required when action is RenameColumn.
 	//
 	// example:
 	//
 	// new_col_test
 	NewName *string `json:"newName,omitempty" xml:"newName,omitempty"`
-	// Specifies whether the new column is nullable. This parameter is required when `action` is `UpdateColumnType`.
+	// Specifies whether the new field can be null. This parameter is required when action is UpdateColumnType.
 	//
 	// example:
 	//
 	// true
 	NewNullability *bool `json:"newNullability,omitempty" xml:"newNullability,omitempty"`
-	// The value of the configuration. This parameter is required when `action` is `SetOption`.
+	// The value of the configuration. This parameter is required when action is SetOption.
 	//
 	// example:
 	//

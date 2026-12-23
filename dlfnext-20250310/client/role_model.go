@@ -44,7 +44,7 @@ type Role struct {
 	//
 	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The role description.
+	// The description of the role.
 	//
 	// example:
 	//
@@ -56,7 +56,7 @@ type Role struct {
 	//
 	// role_display_name
 	DisplayName *string `json:"displayName,omitempty" xml:"displayName,omitempty"`
-	// Indicates whether the role is a system role.
+	// Indicates whether the role is a predefined role.
 	//
 	// example:
 	//
@@ -86,7 +86,7 @@ type Role struct {
 	//
 	// acs:ram::[accountId]:root
 	UpdatedBy *string `json:"updatedBy,omitempty" xml:"updatedBy,omitempty"`
-	// The users for the role.
+	// A list of user information.
 	Users []*User `json:"users,omitempty" xml:"users,omitempty" type:"Repeated"`
 }
 

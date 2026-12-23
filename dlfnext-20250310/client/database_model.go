@@ -34,67 +34,53 @@ type iDatabase interface {
 }
 
 type Database struct {
-	// The creation time.
+	// The time when the database was created.
 	//
 	// example:
 	//
 	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The creator.
+	// The user who created the database.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
 	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// The database UUID.
+	// The UUID of the database.
 	//
 	// example:
 	//
 	// 1
 	Id *string `json:"id,omitempty" xml:"id,omitempty"`
-	// The database storage path.
+	// The storage path of the database.
 	//
 	// example:
 	//
 	// oss://clg-paimon-xxx/db-xxx
 	Location *string `json:"location,omitempty" xml:"location,omitempty"`
-	// The database name.
+	// The name of the database.
 	//
 	// example:
 	//
 	// test_database
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// The extended options.
-	//
-	// example:
-	//
-	// {"comment":"Created by test"}
+	// The extension options.
 	Options map[string]*string `json:"options,omitempty" xml:"options,omitempty"`
-	// The database owner.
+	// The owner of the database.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
-	Owner *string `json:"owner,omitempty" xml:"owner,omitempty"`
-	// The database status.
-	//
-	// example:
-	//
-	// active
-	Status *string `json:"status,omitempty" xml:"status,omitempty"`
-	// The number of tables in the database.
-	//
-	// example:
-	//
-	// 0
-	TableCount *int64 `json:"tableCount,omitempty" xml:"tableCount,omitempty"`
-	// The update time.
+	Owner      *string `json:"owner,omitempty" xml:"owner,omitempty"`
+	Status     *string `json:"status,omitempty" xml:"status,omitempty"`
+	TableCount *int64  `json:"tableCount,omitempty" xml:"tableCount,omitempty"`
+	// The time when the database was last updated.
 	//
 	// example:
 	//
 	// 1744970111419
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The updater.
+	// The user who last updated the database.
 	//
 	// example:
 	//

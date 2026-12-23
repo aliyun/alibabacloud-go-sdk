@@ -24,41 +24,16 @@ type iViewChange interface {
 }
 
 type ViewChange struct {
-	// The type of the view change operation.
-	//
-	// example:
-	//
-	// updateComment
 	Action *string `json:"action,omitempty" xml:"action,omitempty"`
-	// The view comment. Required when you perform the updateComment operation.
-	//
-	// example:
-	//
-	// View update description
+	// required in UpdateComment
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The dialect used in the view query statement. Required when you perform the addDialect, updateDialect, or dropDialect operation.
-	//
-	// example:
-	//
-	// flink
+	// required in AddDialect/UpdateDialect/DropDialect
 	Dialect *string `json:"dialect,omitempty" xml:"dialect,omitempty"`
-	// The key of the view property. Required when you perform the setOption or removeOption operation.
-	//
-	// example:
-	//
-	// view_option
+	// required in SetOption/RemoveOption
 	Key *string `json:"key,omitempty" xml:"key,omitempty"`
-	// The view query statement. Required when you perform the addDialect or updateDialect operation.
-	//
-	// example:
-	//
-	// SELECT region, SUM(amount) AS total_amount FROM sales GROUP BY region
+	// required in AddDialect/UpdateDialect
 	Query *string `json:"query,omitempty" xml:"query,omitempty"`
-	// The value of the view property. Required when you perform the setOption operation.
-	//
-	// example:
-	//
-	// enabled
+	// required in SetOption
 	Value *string `json:"value,omitempty" xml:"value,omitempty"`
 }
 

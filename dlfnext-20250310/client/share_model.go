@@ -32,30 +32,25 @@ type iShare interface {
 }
 
 type Share struct {
-	// The comment information of the share.
+	// The comment on the share.
 	//
 	// example:
 	//
 	// demo
 	Comment *string `json:"comment,omitempty" xml:"comment,omitempty"`
-	// The creation time of the share.
+	// The time when the share was created.
 	//
 	// example:
 	//
 	// 1744970111419
 	CreatedAt *int64 `json:"createdAt,omitempty" xml:"createdAt,omitempty"`
-	// The creator.
+	// The user who created the share.
 	//
 	// example:
 	//
 	// acs:ram::[accountId]:root
-	CreatedBy *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
-	// Specifies whether write operations are allowed on shared resources.
-	//
-	// example:
-	//
-	// false
-	EnableWrite *bool `json:"enableWrite,omitempty" xml:"enableWrite,omitempty"`
+	CreatedBy   *string `json:"createdBy,omitempty" xml:"createdBy,omitempty"`
+	EnableWrite *bool   `json:"enableWrite,omitempty" xml:"enableWrite,omitempty"`
 	// The owner of the share.
 	//
 	// example:
@@ -80,13 +75,13 @@ type Share struct {
 	//
 	// share_name
 	ShareName *string `json:"shareName,omitempty" xml:"shareName,omitempty"`
-	// The update time.
+	// The time when the share was last updated.
 	//
 	// example:
 	//
 	// 1744970111419
 	UpdatedAt *int64 `json:"updatedAt,omitempty" xml:"updatedAt,omitempty"`
-	// The updater.
+	// The user who last updated the share.
 	//
 	// example:
 	//

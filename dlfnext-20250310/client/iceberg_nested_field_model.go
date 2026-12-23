@@ -28,7 +28,7 @@ type IcebergNestedField struct {
 	//
 	// desc1
 	Doc *string `json:"doc,omitempty" xml:"doc,omitempty"`
-	// id
+	// The ID.
 	//
 	// example:
 	//
@@ -40,7 +40,7 @@ type IcebergNestedField struct {
 	//
 	// col1
 	Name *string `json:"name,omitempty" xml:"name,omitempty"`
-	// Specifies whether the column is optional.
+	// Indicates whether the field is optional.
 	//
 	// example:
 	//
