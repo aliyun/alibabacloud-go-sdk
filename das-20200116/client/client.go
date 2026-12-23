@@ -3755,15 +3755,15 @@ func (client *Client) DescribeSlowLogRecords(request *DescribeSlowLogRecordsRequ
 //
 // *Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
 //
-// Before you invoke this operation, ensure that the following prerequisites are met:
+// This operation has the following prerequisites:
 //
-// - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
+// - The intelligent Alibaba Cloud Managed Services is enabled for the instance.
 //
-// - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+// - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
 //
 // - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
 //
-// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
+// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
 //
 // @param request - DescribeSlowLogStatisticRequest
 //
@@ -3853,15 +3853,15 @@ func (client *Client) DescribeSlowLogStatisticWithOptions(request *DescribeSlowL
 //
 // *Before you invoke this operation, make sure that you fully understand the [billing methods and pricing](https://help.aliyun.com/document_detail/156195.html) of Database Autonomy Service (DAS).**
 //
-// Before you invoke this operation, ensure that the following prerequisites are met:
+// This operation has the following prerequisites:
 //
-// - Intelligent Alibaba Cloud Managed Services are enabled for the instance.
+// - The intelligent Alibaba Cloud Managed Services is enabled for the instance.
 //
-// - If you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.
+// - Use the latest version of the Alibaba Cloud SDK or DAS SDK.
 //
 // - When you use an SDK to invoke DAS, you must set the region to cn-shanghai.
 //
-// This operation is asynchronously invoked and does not immediately return complete results. If the isFinish field in the response is false, wait 1 second and invoke the operation again until isFinish is true, which indicates that the complete results are returned.
+// This operation is invoked asynchronously and does not immediately return complete results. If the isFinish parameter in the response is false, wait 1 second and invoke the operation again until isFinish is true and the complete results are returned.
 //
 // @param request - DescribeSlowLogStatisticRequest
 //
@@ -10786,7 +10786,7 @@ func (client *Client) GetStorageAnalysisResult(request *GetStorageAnalysisResult
 
 // Summary:
 //
-// Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+// Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
 //
 // @param request - GetYaoChiAgentRequest
 //
@@ -10801,7 +10801,7 @@ func (client *Client) GetYaoChiAgentWithSSE(request *GetYaoChiAgentRequest, runt
 
 // Summary:
 //
-// Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+// Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
 //
 // @param request - GetYaoChiAgentRequest
 //
@@ -10824,8 +10824,24 @@ func (client *Client) GetYaoChiAgentWithOptions(request *GetYaoChiAgentRequest, 
 		query["ImageKeys"] = request.ImageKeys
 	}
 
+	if !dara.IsNil(request.LastEventId) {
+		query["LastEventId"] = request.LastEventId
+	}
+
+	if !dara.IsNil(request.Messages) {
+		query["Messages"] = request.Messages
+	}
+
+	if !dara.IsNil(request.Protocol) {
+		query["Protocol"] = request.Protocol
+	}
+
 	if !dara.IsNil(request.Query) {
 		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.Resume) {
+		query["Resume"] = request.Resume
 	}
 
 	if !dara.IsNil(request.SessionId) {
@@ -10861,7 +10877,7 @@ func (client *Client) GetYaoChiAgentWithOptions(request *GetYaoChiAgentRequest, 
 
 // Summary:
 //
-// Invokes the ApsaraDB Agent large language model API to perform knowledge Q&A and performance diagnostics.
+// Invokes the large language model capabilities of the ApsaraDB agent to perform tasks such as knowledge Q&A and performance diagnostics.
 //
 // @param request - GetYaoChiAgentRequest
 //
@@ -12318,8 +12334,24 @@ func (client *Client) getYaoChiAgentWithSSE_opYieldFunc(_yield chan *GetYaoChiAg
 		query["ImageKeys"] = request.ImageKeys
 	}
 
+	if !dara.IsNil(request.LastEventId) {
+		query["LastEventId"] = request.LastEventId
+	}
+
+	if !dara.IsNil(request.Messages) {
+		query["Messages"] = request.Messages
+	}
+
+	if !dara.IsNil(request.Protocol) {
+		query["Protocol"] = request.Protocol
+	}
+
 	if !dara.IsNil(request.Query) {
 		query["Query"] = request.Query
+	}
+
+	if !dara.IsNil(request.Resume) {
+		query["Resume"] = request.Resume
 	}
 
 	if !dara.IsNil(request.SessionId) {

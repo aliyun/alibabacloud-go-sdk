@@ -19,6 +19,8 @@ type iChatResponseBody interface {
 	GetContent() *string
 	SetDelta(v string) *ChatResponseBody
 	GetDelta() *string
+	SetId(v int64) *ChatResponseBody
+	GetId() *int64
 	SetKind(v string) *ChatResponseBody
 	GetKind() *string
 	SetLabel(v string) *ChatResponseBody
@@ -92,6 +94,12 @@ type ChatResponseBody struct {
 	//
 	// hello
 	Delta *string `json:"Delta,omitempty" xml:"Delta,omitempty"`
+	// The SSE sequence.
+	//
+	// example:
+	//
+	// 100
+	Id *int64 `json:"Id,omitempty" xml:"Id,omitempty"`
 	// The step type for STEP_STARTED, such as task.
 	//
 	// example:
@@ -242,6 +250,10 @@ func (s *ChatResponseBody) GetDelta() *string {
 	return s.Delta
 }
 
+func (s *ChatResponseBody) GetId() *int64 {
+	return s.Id
+}
+
 func (s *ChatResponseBody) GetKind() *string {
 	return s.Kind
 }
@@ -344,6 +356,11 @@ func (s *ChatResponseBody) SetContent(v string) *ChatResponseBody {
 
 func (s *ChatResponseBody) SetDelta(v string) *ChatResponseBody {
 	s.Delta = &v
+	return s
+}
+
+func (s *ChatResponseBody) SetId(v int64) *ChatResponseBody {
+	s.Id = &v
 	return s
 }
 
