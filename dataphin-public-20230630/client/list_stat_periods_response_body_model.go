@@ -186,13 +186,13 @@ type ListStatPeriodsResponseBodyDataItems struct {
 	//
 	// example:
 	//
-	// 交易日历
+	// Trading calendar
 	CalendarName *string `json:"CalendarName,omitempty" xml:"CalendarName,omitempty"`
 	// The business description of the statistical period.
 	//
 	// example:
 	//
-	// 最近1天
+	// Last 1 day
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
 	// The Chinese name of the statistical period.
 	//

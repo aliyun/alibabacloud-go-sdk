@@ -20,7 +20,7 @@ type iCreateCompositeBizConditionRequest interface {
 }
 
 type CreateCompositeBizConditionRequest struct {
-	// Required. Pass this parameter as a JSON object. Example: {"Name":"paid_online","DisplayName":"线上已支付","BizEntityId":202,"Expression":"is_paid AND is_online"}. Replace the IDs, names, and expressions in the example with actual values.
+	// Required. Pass this parameter as a JSON object. Example: {"Name":"paid_online","DisplayName":"Paid online","BizEntityId":202,"Expression":"is_paid AND is_online"}. Replace the IDs, names, and expressions in the example with actual values.
 	//
 	// This parameter is required.
 	Command *CreateCompositeBizConditionRequestCommand `json:"Command,omitempty" xml:"Command,omitempty" type:"Struct"`
