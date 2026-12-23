@@ -16,10 +16,14 @@ type iDeleteProductResponseBody interface {
 }
 
 type DeleteProductResponseBody struct {
+	// The error code returned when the deletion fails.
+	//
 	// example:
 	//
 	// PRODUCT_NOT_ALONE
 	Message *string `json:"Message,omitempty" xml:"Message,omitempty"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 126D4DDD-05A5-49B1-B18C-39C4A929BFB2

@@ -21,14 +21,30 @@ type iListProductsResponseBody interface {
 
 type ListProductsResponseBody struct {
 	ProductInfos *ListProductsResponseBodyProductInfos `json:"ProductInfos,omitempty" xml:"ProductInfos,omitempty" type:"Struct"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of query results.
+	//
 	// example:
 	//
 	// 10
 	Total *int32 `json:"Total,omitempty" xml:"Total,omitempty"`
+	// The current account status. Valid values:
+	//
+	//
+	//
+	// - enabled: The account is activated.
+	//
+	// - disabled: The account is disabled.
+	//
+	// - inDebt: The account is suspended due to overdue payments for 24 hours or less.
+	//
+	// - inDebt24h: The account is suspended due to overdue payments for more than 24 hours.
+	//
 	// example:
 	//
 	// enabled
@@ -80,7 +96,12 @@ func (s *ListProductsResponseBody) SetUbsmsStatus(v string) *ListProductsRespons
 }
 
 func (s *ListProductsResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.ProductInfos != nil {
+		if err := s.ProductInfos.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type ListProductsResponseBodyProductInfos struct {
@@ -105,7 +126,16 @@ func (s *ListProductsResponseBodyProductInfos) SetProductInfo(v []*ListProductsR
 }
 
 func (s *ListProductsResponseBodyProductInfos) Validate() error {
-	return dara.Validate(s)
+	if s.ProductInfo != nil {
+		for _, item := range s.ProductInfo {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type ListProductsResponseBodyProductInfosProductInfo struct {

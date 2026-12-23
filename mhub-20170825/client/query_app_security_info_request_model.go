@@ -14,6 +14,8 @@ type iQueryAppSecurityInfoRequest interface {
 }
 
 type QueryAppSecurityInfoRequest struct {
+	// The AppKey of the specified application, which uniquely identifies the application.
+	//
 	// This parameter is required.
 	//
 	// example:

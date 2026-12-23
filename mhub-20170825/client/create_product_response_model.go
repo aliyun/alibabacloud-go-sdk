@@ -59,5 +59,10 @@ func (s *CreateProductResponse) SetBody(v *CreateProductResponseBody) *CreatePro
 }
 
 func (s *CreateProductResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

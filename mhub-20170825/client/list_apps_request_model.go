@@ -20,18 +20,38 @@ type iListAppsRequest interface {
 }
 
 type ListAppsRequest struct {
+	// The application type. Valid values:
+	//
+	//
+	//
+	//     1: iOS.
+	//
+	//     2: Android.
+	//
+	//     8: Mobi web.
+	//
+	//     9: Mobi mobile.
+	//
 	// example:
 	//
 	// 1
 	OsType *int32 `json:"OsType,omitempty" xml:"OsType,omitempty"`
+	// The page number. Default value: 1.
+	//
 	// example:
 	//
 	// 1
 	Page *string `json:"Page,omitempty" xml:"Page,omitempty"`
+	// - The number of applications per page. Default value: 20.
+	//
+	// - Valid values: 1 to 100.
+	//
 	// example:
 	//
 	// 20
 	PageSize *string `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The workspace ID.
+	//
 	// This parameter is required.
 	//
 	// example:

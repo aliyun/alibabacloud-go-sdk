@@ -16,10 +16,14 @@ type iOpenEmasServiceResponseBody interface {
 }
 
 type OpenEmasServiceResponseBody struct {
+	// The order ID for the service activation.
+	//
 	// example:
 	//
 	// 20671870151****
 	OrderId *string `json:"OrderId,omitempty" xml:"OrderId,omitempty"`
+	// The ID of the activation request.
+	//
 	// example:
 	//
 	// 126D4DDD-05A5-49B1-B18C-39C4A929BFB2

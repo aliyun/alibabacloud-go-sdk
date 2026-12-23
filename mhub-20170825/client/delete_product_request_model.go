@@ -14,6 +14,8 @@ type iDeleteProductRequest interface {
 }
 
 type DeleteProductRequest struct {
+	// The ID of the project to delete.
+	//
 	// This parameter is required.
 	//
 	// example:

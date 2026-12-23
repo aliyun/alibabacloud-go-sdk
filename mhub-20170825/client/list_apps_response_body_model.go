@@ -21,14 +21,28 @@ type iListAppsResponseBody interface {
 
 type ListAppsResponseBody struct {
 	AppInfos *ListAppsResponseBodyAppInfos `json:"AppInfos,omitempty" xml:"AppInfos,omitempty" type:"Struct"`
+	// The unique identifier of the request.
+	//
 	// example:
 	//
 	// 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of applications.
+	//
 	// example:
 	//
 	// 10
 	Total *int32 `json:"Total,omitempty" xml:"Total,omitempty"`
+	// The current account status. Valid values:
+	//
+	// - enabled: Activated.
+	//
+	// - disabled: Disabled.
+	//
+	// - inDebt: Suspended for 24 hours or less.
+	//
+	// - inDebt24h: Suspended for more than 24 hours.
+	//
 	// example:
 	//
 	// enabled
@@ -80,7 +94,12 @@ func (s *ListAppsResponseBody) SetUbsmsStatus(v string) *ListAppsResponseBody {
 }
 
 func (s *ListAppsResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.AppInfos != nil {
+		if err := s.AppInfos.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type ListAppsResponseBodyAppInfos struct {
@@ -105,7 +124,16 @@ func (s *ListAppsResponseBodyAppInfos) SetAppInfo(v []*ListAppsResponseBodyAppIn
 }
 
 func (s *ListAppsResponseBodyAppInfos) Validate() error {
-	return dara.Validate(s)
+	if s.AppInfo != nil {
+		for _, item := range s.AppInfo {
+			if item != nil {
+				if err := item.Validate(); err != nil {
+					return err
+				}
+			}
+		}
+	}
+	return nil
 }
 
 type ListAppsResponseBodyAppInfosAppInfo struct {
@@ -121,6 +149,10 @@ type ListAppsResponseBodyAppInfosAppInfo struct {
 	//
 	// com.test.ios
 	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
+	// example:
+	//
+	// cn
+	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
 	// example:
 	//
 	// 图片 base64 字符串
@@ -167,6 +199,10 @@ func (s *ListAppsResponseBodyAppInfosAppInfo) GetBundleId() *string {
 	return s.BundleId
 }
 
+func (s *ListAppsResponseBodyAppInfosAppInfo) GetDataRegion() *string {
+	return s.DataRegion
+}
+
 func (s *ListAppsResponseBodyAppInfosAppInfo) GetEncodedIcon() *string {
 	return s.EncodedIcon
 }
@@ -203,6 +239,11 @@ func (s *ListAppsResponseBodyAppInfosAppInfo) SetAppName(v string) *ListAppsResp
 
 func (s *ListAppsResponseBodyAppInfosAppInfo) SetBundleId(v string) *ListAppsResponseBodyAppInfosAppInfo {
 	s.BundleId = &v
+	return s
+}
+
+func (s *ListAppsResponseBodyAppInfosAppInfo) SetDataRegion(v string) *ListAppsResponseBodyAppInfosAppInfo {
+	s.DataRegion = &v
 	return s
 }
 

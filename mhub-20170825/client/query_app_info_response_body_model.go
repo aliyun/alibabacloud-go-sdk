@@ -16,7 +16,10 @@ type iQueryAppInfoResponseBody interface {
 }
 
 type QueryAppInfoResponseBody struct {
+	// The basic information about the application.
 	AppInfo *QueryAppInfoResponseBodyAppInfo `json:"AppInfo,omitempty" xml:"AppInfo,omitempty" type:"Struct"`
+	// The ID of the request.
+	//
 	// example:
 	//
 	// 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
@@ -50,60 +53,169 @@ func (s *QueryAppInfoResponseBody) SetRequestId(v string) *QueryAppInfoResponseB
 }
 
 func (s *QueryAppInfoResponseBody) Validate() error {
-	return dara.Validate(s)
+	if s.AppInfo != nil {
+		if err := s.AppInfo.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 type QueryAppInfoResponseBodyAppInfo struct {
+	// The AppKey that uniquely identifies the application.
+	//
 	// example:
 	//
 	// 123456
-	AppKey  *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
+	AppKey *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
+	// The name of the application.
+	//
+	// example:
+	//
+	// My application
 	AppName *string `json:"AppName,omitempty" xml:"AppName,omitempty"`
+	// The bundle ID of the iOS application.
+	//
 	// example:
 	//
 	// com.test.ios
 	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
+	// Indicates whether the developer push certificate in the push configuration is available.
+	//
 	// example:
 	//
 	// false
 	CertDevelopAvail *bool `json:"CertDevelopAvail,omitempty" xml:"CertDevelopAvail,omitempty"`
+	// The expiration time of the push developer certificate, in UTC format.
+	//
 	// example:
 	//
 	// 2020-12-16T06:25:52Z
 	CertDevelopExpiration *string `json:"CertDevelopExpiration,omitempty" xml:"CertDevelopExpiration,omitempty"`
+	// Indicates whether the production push certificate in the push configuration is available.
+	//
 	// example:
 	//
 	// false
 	CertProductAvail *bool `json:"CertProductAvail,omitempty" xml:"CertProductAvail,omitempty"`
+	// The expiration time of the push production certificate, in UTC format.
+	//
 	// example:
 	//
 	// 2020-12-16T06:25:52Z
 	CertProductExpiration *string `json:"CertProductExpiration,omitempty" xml:"CertProductExpiration,omitempty"`
+	// The time when the application was created, in UTC format.
+	//
 	// example:
 	//
 	// 2020-12-16T06:25:52Z
-	CreateTime  *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// example:
+	//
+	// cn
+	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
+	// The Base64-encoded string of the icon image.
+	//
+	// example:
+	//
+	// Base64-encoded string of the icon image
 	EncodedIcon *string `json:"EncodedIcon,omitempty" xml:"EncodedIcon,omitempty"`
+	// The industry ID. Valid values:
+	//
+	// - 0: Social.
+	//
+	// - 1: Photo and Video.
+	//
+	// - 2: Productivity.
+	//
+	// - 3: Lifestyle.
+	//
+	// - 4: Food and Drink.
+	//
+	// - 5: Utilities.
+	//
+	// - 6: Entertainment.
+	//
+	// - 7: Games.
+	//
+	// - 8: Kids.
+	//
+	// - 9: Education.
+	//
+	// - 10: Newspapers and Magazines.
+	//
+	// - 11: Health and Fitness.
+	//
+	// - 12: Travel.
+	//
+	// - 13: Music.
+	//
+	// - 14: Sports.
+	//
+	// - 15: Business.
+	//
+	// - 16: News.
+	//
+	// - 17: Finance.
+	//
+	// - 18: Reference.
+	//
+	// - 19: Navigation.
+	//
+	// - 20: Medical.
+	//
+	// - 21: Books.
+	//
+	// - 22: Weather.
+	//
+	// - 23: Smart IoT.
+	//
 	// example:
 	//
 	// 1
 	IndustryId *int32 `json:"IndustryId,omitempty" xml:"IndustryId,omitempty"`
+	// The package name of the Android application.
+	//
 	// example:
 	//
 	// com.test.android
 	PackageName *string `json:"PackageName,omitempty" xml:"PackageName,omitempty"`
+	// The ID of the workspace to which the application belongs.
+	//
 	// example:
 	//
 	// 1234
 	ProductId *int64 `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// Indicates whether the application is in a read-only state.
+	//
+	// > This field is used in specific scenarios and can be ignored if not needed.
+	//
 	// example:
 	//
 	// false
 	Readonly *bool `json:"Readonly,omitempty" xml:"Readonly,omitempty"`
+	// The status of the application. Valid values:
+	//
+	// - 0: Normal.
+	//
+	// - -1: Soft deleted.
+	//
+	// - -2: Permanently deleted.
+	//
 	// example:
 	//
 	// 0
 	Status *int32 `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The type of the application. Valid values:
+	//
+	// - 1: iOS.
+	//
+	// - 2: Android.
+	//
+	// - 8: Mobi web.
+	//
+	// - 9: Mobi mobile.
+	//
 	// example:
 	//
 	// 1
@@ -148,6 +260,10 @@ func (s *QueryAppInfoResponseBodyAppInfo) GetCertProductExpiration() *string {
 
 func (s *QueryAppInfoResponseBodyAppInfo) GetCreateTime() *string {
 	return s.CreateTime
+}
+
+func (s *QueryAppInfoResponseBodyAppInfo) GetDataRegion() *string {
+	return s.DataRegion
 }
 
 func (s *QueryAppInfoResponseBodyAppInfo) GetEncodedIcon() *string {
@@ -215,6 +331,11 @@ func (s *QueryAppInfoResponseBodyAppInfo) SetCertProductExpiration(v string) *Qu
 
 func (s *QueryAppInfoResponseBodyAppInfo) SetCreateTime(v string) *QueryAppInfoResponseBodyAppInfo {
 	s.CreateTime = &v
+	return s
+}
+
+func (s *QueryAppInfoResponseBodyAppInfo) SetDataRegion(v string) *QueryAppInfoResponseBodyAppInfo {
+	s.DataRegion = &v
 	return s
 }
 

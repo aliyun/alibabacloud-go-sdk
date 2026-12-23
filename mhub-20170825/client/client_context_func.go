@@ -7,19 +7,33 @@ import (
 	"github.com/alibabacloud-go/tea/dara"
 )
 
+// Summary:
+//
+// Creates a new application in a specified workspace.
+//
 // @param request - CreateAppRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateAppResponse
 func (client *Client) CreateAppWithContext(ctx context.Context, request *CreateAppRequest, runtime *dara.RuntimeOptions) (_result *CreateAppResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.BundleId) {
 		query["BundleId"] = request.BundleId
+	}
+
+	if !dara.IsNil(request.ComplianceConfirmed) {
+		query["ComplianceConfirmed"] = request.ComplianceConfirmed
+	}
+
+	if !dara.IsNil(request.DataRegion) {
+		query["DataRegion"] = request.DataRegion
 	}
 
 	if !dara.IsNil(request.EncodedIcon) {
@@ -69,15 +83,21 @@ func (client *Client) CreateAppWithContext(ctx context.Context, request *CreateA
 	return _result, _err
 }
 
+// Summary:
+//
+// Creates a workspace. A workspace is a group of applications used to manage a set of related applications.
+//
 // @param request - CreateProductRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return CreateProductResponse
 func (client *Client) CreateProductWithContext(ctx context.Context, request *CreateProductRequest, runtime *dara.RuntimeOptions) (_result *CreateProductResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
@@ -111,15 +131,21 @@ func (client *Client) CreateProductWithContext(ctx context.Context, request *Cre
 	return _result, _err
 }
 
+// Summary:
+//
+// Deletes an application. Deleted applications cannot be recovered. If you delete an application that has been published, normal business operations may be affected. Before deleting, make sure you are aware of this risk.
+//
 // @param request - DeleteAppRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteAppResponse
 func (client *Client) DeleteAppWithContext(ctx context.Context, request *DeleteAppRequest, runtime *dara.RuntimeOptions) (_result *DeleteAppResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AppKey) {
@@ -149,15 +175,27 @@ func (client *Client) DeleteAppWithContext(ctx context.Context, request *DeleteA
 	return _result, _err
 }
 
+// Summary:
+//
+// Deletes a workspace.
+//
+// Description:
+//
+// # Before you begin
+//
+// Delete all applications in the workspace to ensure that the workspace is empty.
+//
 // @param request - DeleteProductRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return DeleteProductResponse
 func (client *Client) DeleteProductWithContext(ctx context.Context, request *DeleteProductRequest, runtime *dara.RuntimeOptions) (_result *DeleteProductResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ProductId) {
@@ -189,7 +227,7 @@ func (client *Client) DeleteProductWithContext(ctx context.Context, request *Del
 
 // Summary:
 //
-// 获取emas dashboard
+// Retrieves the dashboard information of an application across various services.
 //
 // @param request - DescribeDashboardRequest
 //
@@ -197,9 +235,11 @@ func (client *Client) DeleteProductWithContext(ctx context.Context, request *Del
 //
 // @return DescribeDashboardResponse
 func (client *Client) DescribeDashboardWithContext(ctx context.Context, request *DescribeDashboardRequest, runtime *dara.RuntimeOptions) (_result *DescribeDashboardResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AppKey) {
@@ -259,7 +299,7 @@ func (client *Client) DescribeDashboardWithContext(ctx context.Context, request 
 
 // Summary:
 //
-// 展示用户应用列表
+// Queries the applications in a specified workspace.
 //
 // @param request - ListAppsRequest
 //
@@ -267,9 +307,11 @@ func (client *Client) DescribeDashboardWithContext(ctx context.Context, request 
 //
 // @return ListAppsResponse
 func (client *Client) ListAppsWithContext(ctx context.Context, request *ListAppsRequest, runtime *dara.RuntimeOptions) (_result *ListAppsResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OsType) {
@@ -313,7 +355,7 @@ func (client *Client) ListAppsWithContext(ctx context.Context, request *ListApps
 
 // Summary:
 //
-// 分页获取产品(在基座中表达为项目)列表
+// Queries a list of workspaces.
 //
 // @param request - ListProductsRequest
 //
@@ -321,9 +363,11 @@ func (client *Client) ListAppsWithContext(ctx context.Context, request *ListApps
 //
 // @return ListProductsResponse
 func (client *Client) ListProductsWithContext(ctx context.Context, request *ListProductsRequest, runtime *dara.RuntimeOptions) (_result *ListProductsResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Offset) {
@@ -377,15 +421,21 @@ func (client *Client) ListProductsWithContext(ctx context.Context, request *List
 	return _result, _err
 }
 
+// Summary:
+//
+// Modifies the application information.
+//
 // @param request - ModifyAppRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ModifyAppResponse
 func (client *Client) ModifyAppWithContext(ctx context.Context, request *ModifyAppRequest, runtime *dara.RuntimeOptions) (_result *ModifyAppResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AppKey) {
@@ -435,15 +485,21 @@ func (client *Client) ModifyAppWithContext(ctx context.Context, request *ModifyA
 	return _result, _err
 }
 
+// Summary:
+//
+// Modifies the basic information of a workspace.
+//
 // @param request - ModifyProductRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return ModifyProductResponse
 func (client *Client) ModifyProductWithContext(ctx context.Context, request *ModifyProductRequest, runtime *dara.RuntimeOptions) (_result *ModifyProductResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.Description) {
@@ -481,15 +537,25 @@ func (client *Client) ModifyProductWithContext(ctx context.Context, request *Mod
 	return _result, _err
 }
 
+// Summary:
+//
+// Activates EMAS. You can use the product only after the service is activated.
+//
+// Description:
+//
+// Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.
+//
 // @param request - OpenEmasServiceRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return OpenEmasServiceResponse
 func (client *Client) OpenEmasServiceWithContext(ctx context.Context, request *OpenEmasServiceRequest, runtime *dara.RuntimeOptions) (_result *OpenEmasServiceResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.OwnerId) {
@@ -519,15 +585,21 @@ func (client *Client) OpenEmasServiceWithContext(ctx context.Context, request *O
 	return _result, _err
 }
 
+// Summary:
+//
+// Queries the details of an application.
+//
 // @param request - QueryAppInfoRequest
 //
 // @param runtime - runtime options for this request RuntimeOptions
 //
 // @return QueryAppInfoResponse
 func (client *Client) QueryAppInfoWithContext(ctx context.Context, request *QueryAppInfoRequest, runtime *dara.RuntimeOptions) (_result *QueryAppInfoResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AppKey) {
@@ -559,7 +631,7 @@ func (client *Client) QueryAppInfoWithContext(ctx context.Context, request *Quer
 
 // Summary:
 //
-// 查询应用对应的安全字段
+// Queries the AppSecret of a specified application. The AppSecret is a secret key used to verify permissions for API requests.
 //
 // @param request - QueryAppSecurityInfoRequest
 //
@@ -567,9 +639,11 @@ func (client *Client) QueryAppInfoWithContext(ctx context.Context, request *Quer
 //
 // @return QueryAppSecurityInfoResponse
 func (client *Client) QueryAppSecurityInfoWithContext(ctx context.Context, request *QueryAppSecurityInfoRequest, runtime *dara.RuntimeOptions) (_result *QueryAppSecurityInfoResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.AppKey) {
@@ -601,7 +675,7 @@ func (client *Client) QueryAppSecurityInfoWithContext(ctx context.Context, reque
 
 // Summary:
 //
-// 查询基座的Product信息
+// Queries the details of a workspace.
 //
 // @param request - QueryProductInfoRequest
 //
@@ -609,9 +683,11 @@ func (client *Client) QueryAppSecurityInfoWithContext(ctx context.Context, reque
 //
 // @return QueryProductInfoResponse
 func (client *Client) QueryProductInfoWithContext(ctx context.Context, request *QueryProductInfoRequest, runtime *dara.RuntimeOptions) (_result *QueryProductInfoResponse, _err error) {
-	_err = request.Validate()
-	if _err != nil {
-		return _result, _err
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = request.Validate()
+		if _err != nil {
+			return _result, _err
+		}
 	}
 	query := map[string]interface{}{}
 	if !dara.IsNil(request.ProductId) {

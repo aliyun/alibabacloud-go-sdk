@@ -28,34 +28,58 @@ type iDescribeDashboardRequest interface {
 }
 
 type DescribeDashboardRequest struct {
+	// The AppKey of the application, which uniquely identifies the application.
+	//
 	// example:
 	//
 	// 29201799
 	AppKey *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
+	// The application type. Valid values:
+	//
+	// - 1: iOS.
+	//
+	// - 2: Android.
+	//
+	// - 8: Mobi web client.
+	//
+	// - 9: Mobi mobile client.
+	//
 	// example:
 	//
 	// 1
 	AppType *int32 `json:"AppType,omitempty" xml:"AppType,omitempty"`
+	// The application version. Default value: the latest version.
+	//
 	// example:
 	//
 	// 4.8
 	AppVersion *string `json:"AppVersion,omitempty" xml:"AppVersion,omitempty"`
+	// The end time of the query. The value is a UNIX timestamp accurate to milliseconds.
+	//
 	// example:
 	//
 	// 1681985390256
 	EndTime *int64 `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
+	// An unused field.
+	//
 	// example:
 	//
-	// 4.8
+	// deprecated
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
+	// The sub-query action. This parameter takes effect only when ServiceName is set to apm. Valid sub-queries: query application versions, query performance monitoring overview, and query crash overview.
+	//
 	// example:
 	//
 	// queryAppVersions
 	ProxyAction *string `json:"ProxyAction,omitempty" xml:"ProxyAction,omitempty"`
+	// The product name.
+	//
 	// example:
 	//
 	// mqc
 	ServiceName *string `json:"ServiceName,omitempty" xml:"ServiceName,omitempty"`
+	// The start time of the query. The value is a UNIX timestamp accurate to milliseconds.
+	//
 	// example:
 	//
 	// 1681369984564

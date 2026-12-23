@@ -14,6 +14,8 @@ type iQueryAppInfoRequest interface {
 }
 
 type QueryAppInfoRequest struct {
+	// The AppKey that uniquely identifies the application.
+	//
 	// This parameter is required.
 	//
 	// example:

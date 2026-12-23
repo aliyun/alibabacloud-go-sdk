@@ -11,6 +11,10 @@ type iCreateAppRequest interface {
 	GoString() string
 	SetBundleId(v string) *CreateAppRequest
 	GetBundleId() *string
+	SetComplianceConfirmed(v bool) *CreateAppRequest
+	GetComplianceConfirmed() *bool
+	SetDataRegion(v string) *CreateAppRequest
+	GetDataRegion() *string
 	SetEncodedIcon(v string) *CreateAppRequest
 	GetEncodedIcon() *string
 	SetIndustryId(v string) *CreateAppRequest
@@ -26,27 +30,109 @@ type iCreateAppRequest interface {
 }
 
 type CreateAppRequest struct {
+	// The bundle ID of the iOS application. This parameter is required when you create an iOS application.
+	//
 	// example:
 	//
 	// com.test.ios
-	BundleId    *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
+	BundleId            *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
+	ComplianceConfirmed *bool   `json:"ComplianceConfirmed,omitempty" xml:"ComplianceConfirmed,omitempty"`
+	// example:
+	//
+	// cn
+	DataRegion *string `json:"DataRegion,omitempty" xml:"DataRegion,omitempty"`
+	// The Base64-encoded string of the image.
+	//
+	// example:
+	//
+	// Base64-encoded image string
 	EncodedIcon *string `json:"EncodedIcon,omitempty" xml:"EncodedIcon,omitempty"`
+	// The ID of the industry to which the application belongs. Valid values:
+	//
+	// - 0: Social
+	//
+	// - 1: Photo and video
+	//
+	// - 2: Productivity
+	//
+	// - 3: Lifestyle
+	//
+	// - 4: Food and drink
+	//
+	// - 5: Utilities
+	//
+	// - 6: Entertainment
+	//
+	// - 7: Games
+	//
+	// - 8: Kids
+	//
+	// - 9: Education
+	//
+	// - 10: Newspapers and magazines
+	//
+	// - 11: Health and fitness
+	//
+	// - 12: Travel
+	//
+	// - 13: Music
+	//
+	// - 14: Sports
+	//
+	// - 15: Business
+	//
+	// - 16: News
+	//
+	// - 17: Finance
+	//
+	// - 18: Reference
+	//
+	// - 19: Navigation
+	//
+	// - 20: Medical
+	//
+	// - 21: Books
+	//
+	// - 22: Weather
+	//
+	// - 23: Smart IoT
+	//
 	// example:
 	//
 	// 1
 	IndustryId *string `json:"IndustryId,omitempty" xml:"IndustryId,omitempty"`
+	// The name of the application. The name can be up to 26 characters in length and cannot contain special characters other than underscores.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// My application
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The package name of the Android application. This parameter is required when you create an Android application.
+	//
 	// example:
 	//
 	// com.test.android
 	PackageName *string `json:"PackageName,omitempty" xml:"PackageName,omitempty"`
+	// The ID of the workspace where the application is created.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	ProductId *string `json:"ProductId,omitempty" xml:"ProductId,omitempty"`
+	// The type of the application. Valid values:
+	//
+	// - 1: iOS
+	//
+	// - 2: Android
+	//
+	// - 8: Mobi web
+	//
+	// - 9: Mobi mobile
+	//
 	// example:
 	//
 	// 1
@@ -63,6 +149,14 @@ func (s CreateAppRequest) GoString() string {
 
 func (s *CreateAppRequest) GetBundleId() *string {
 	return s.BundleId
+}
+
+func (s *CreateAppRequest) GetComplianceConfirmed() *bool {
+	return s.ComplianceConfirmed
+}
+
+func (s *CreateAppRequest) GetDataRegion() *string {
+	return s.DataRegion
 }
 
 func (s *CreateAppRequest) GetEncodedIcon() *string {
@@ -91,6 +185,16 @@ func (s *CreateAppRequest) GetType() *int32 {
 
 func (s *CreateAppRequest) SetBundleId(v string) *CreateAppRequest {
 	s.BundleId = &v
+	return s
+}
+
+func (s *CreateAppRequest) SetComplianceConfirmed(v bool) *CreateAppRequest {
+	s.ComplianceConfirmed = &v
+	return s
+}
+
+func (s *CreateAppRequest) SetDataRegion(v string) *CreateAppRequest {
+	s.DataRegion = &v
 	return s
 }
 

@@ -14,6 +14,8 @@ type iQueryProductInfoRequest interface {
 }
 
 type QueryProductInfoRequest struct {
+	// The ID of the project.
+	//
 	// This parameter is required.
 	//
 	// example:

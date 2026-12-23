@@ -18,9 +18,22 @@ type iModifyProductRequest interface {
 }
 
 type ModifyProductRequest struct {
+	// The brief description of the project.
+	//
+	// example:
+	//
+	// test
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// The project name. The name must be 1 to 30 characters in length and can contain Chinese characters, uppercase and lowercase letters, digits, and underscores (_).
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// My Workspace
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The project ID.
+	//
 	// This parameter is required.
 	//
 	// example:

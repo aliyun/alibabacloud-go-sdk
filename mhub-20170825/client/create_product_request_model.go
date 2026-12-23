@@ -16,11 +16,19 @@ type iCreateProductRequest interface {
 }
 
 type CreateProductRequest struct {
+	// Briefly describes the purpose of the project.
+	//
 	// example:
 	//
 	// AAA
 	Description *string `json:"Description,omitempty" xml:"Description,omitempty"`
+	// Sets the name of the project. The name must be 1 to 30 characters in length and can contain Chinese characters, uppercase and lowercase English letters, digits, and underscores (_).
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// My project name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 

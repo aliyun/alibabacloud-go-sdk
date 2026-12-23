@@ -16,6 +16,8 @@ type iDescribeDashboardResponseBody interface {
 }
 
 type DescribeDashboardResponseBody struct {
+	// The returned results.
+	//
 	// example:
 	//
 	// {
@@ -40,6 +42,8 @@ type DescribeDashboardResponseBody struct {
 	//
 	// }
 	Model *string `json:"Model,omitempty" xml:"Model,omitempty"`
+	// The unique identifier of the request.
+	//
 	// example:
 	//
 	// 4CC30A8F-787C-55CA-87A6-7D1BED56067E

@@ -59,5 +59,10 @@ func (s *OpenEmasServiceResponse) SetBody(v *OpenEmasServiceResponseBody) *OpenE
 }
 
 func (s *OpenEmasServiceResponse) Validate() error {
-	return dara.Validate(s)
+	if s.Body != nil {
+		if err := s.Body.Validate(); err != nil {
+			return err
+		}
+	}
+	return nil
 }

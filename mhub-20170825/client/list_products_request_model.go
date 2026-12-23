@@ -26,18 +26,50 @@ type iListProductsRequest interface {
 }
 
 type ListProductsRequest struct {
+	// The current page number.
+	//
 	// example:
 	//
 	// 1
-	Offset        *int32  `json:"Offset,omitempty" xml:"Offset,omitempty"`
-	PageNum       *int32  `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
-	PageSize      *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	ProductName   *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
+	Offset *int32 `json:"Offset,omitempty" xml:"Offset,omitempty"`
+	// The page number to query.
+	//
+	// example:
+	//
+	// 1
+	PageNum *int32 `json:"PageNum,omitempty" xml:"PageNum,omitempty"`
+	// The number of items to return on each page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The keyword used to perform a fuzzy search by project name.
+	//
+	// example:
+	//
+	// My Project
+	ProductName *string `json:"ProductName,omitempty" xml:"ProductName,omitempty"`
+	// The search keyword for project names, used to perform a fuzzy search on the project list.
+	//
+	// example:
+	//
+	// demo_project
 	SearchKeyWord *string `json:"SearchKeyWord,omitempty" xml:"SearchKeyWord,omitempty"`
+	// Specifies whether to enable simplified query.
+	//
+	// - true: Simplified query is enabled. The encodedIcon and Platforms fields are not returned.
+	//
+	// - false: Simplified query is disabled. All fields are returned.
+	//
 	// example:
 	//
 	// false
 	Simple *bool `json:"Simple,omitempty" xml:"Simple,omitempty"`
+	// - The number of items to display on each page.
+	//
+	// - Valid values: 1 to 100.
+	//
 	// example:
 	//
 	// 20

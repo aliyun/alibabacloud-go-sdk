@@ -14,6 +14,8 @@ type iDeleteAppRequest interface {
 }
 
 type DeleteAppRequest struct {
+	// The AppKey of the application. This parameter uniquely identifies an application in API requests.
+	//
 	// This parameter is required.
 	//
 	// example:

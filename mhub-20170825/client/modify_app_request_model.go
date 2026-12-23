@@ -24,22 +24,90 @@ type iModifyAppRequest interface {
 }
 
 type ModifyAppRequest struct {
+	// The AppKey of the application, which uniquely identifies the application in API requests.
+	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// 123456
 	AppKey *string `json:"AppKey,omitempty" xml:"AppKey,omitempty"`
+	// The bundle ID of the iOS application.
+	//
 	// example:
 	//
 	// com.test.ios
-	BundleId    *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
+	BundleId *string `json:"BundleId,omitempty" xml:"BundleId,omitempty"`
+	// The Base64-encoded string of the image.
+	//
+	// example:
+	//
+	// Base64-encoded string of the image
 	EncodedIcon *string `json:"EncodedIcon,omitempty" xml:"EncodedIcon,omitempty"`
+	// The ID of the industry. Valid values:
+	//
+	//
+	//
+	//      	- 0: social
+	//
+	//      	- 1: photography and videography
+	//
+	//      	- 2: productivity
+	//
+	//      	- 3: lifestyle
+	//
+	//      	- 4: food and drink
+	//
+	//      	- 5: utilities
+	//
+	//      	- 6: entertainment
+	//
+	//      	- 7: games
+	//
+	//      	- 8: kids
+	//
+	//      	- 9: education
+	//
+	//      	- 10: newspapers and magazines
+	//
+	//      	- 11: health and fitness
+	//
+	//      	- 12: travel
+	//
+	//      	- 13: music
+	//
+	//      	- 14: sports
+	//
+	//      	- 15: business
+	//
+	//      	- 16: news
+	//
+	//      	- 17: finance
+	//
+	//      	- 18: reference
+	//
+	//      	- 19: navigation
+	//
+	//      	- 20: medical
+	//
+	//      	- 21: books
+	//
+	//      	- 22: weather
+	//
+	//      	- 23: smart IoT
+	//
 	// example:
 	//
 	// 1
-	IndustryId *int32  `json:"IndustryId,omitempty" xml:"IndustryId,omitempty"`
-	Name       *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	IndustryId *int32 `json:"IndustryId,omitempty" xml:"IndustryId,omitempty"`
+	// The name of the application.
+	//
+	// example:
+	//
+	// My application
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The package name of the Android application.
+	//
 	// example:
 	//
 	// com.test.android

@@ -14,6 +14,8 @@ type iModifyProductResponseBody interface {
 }
 
 type ModifyProductResponseBody struct {
+	// The unique identifier of the request.
+	//
 	// example:
 	//
 	// 126D4DDD-05A5-49B1-B18C-39C4A929BFB2
