@@ -25,25 +25,25 @@ type iDescribeGtmInstancesResponseBody interface {
 
 type DescribeGtmInstancesResponseBody struct {
 	GtmInstances *DescribeGtmInstancesResponseBodyGtmInstances `json:"GtmInstances,omitempty" xml:"GtmInstances,omitempty" type:"Struct"`
-	// The page number of the returned page.
+	// The current page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The paging settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 193B0163-7F93-42DF-AB05-ACEEB7D22707
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of items.
+	// The total number of entries.
 	//
 	// example:
 	//

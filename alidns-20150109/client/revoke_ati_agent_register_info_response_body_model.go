@@ -18,7 +18,7 @@ type iRevokeAtiAgentRegisterInfoResponseBody interface {
 }
 
 type RevokeAtiAgentRegisterInfoResponseBody struct {
-	// The details about the access denial. This field is returned only when RAM authentication fails.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	// The unique request ID.
 	//
@@ -26,7 +26,11 @@ type RevokeAtiAgentRegisterInfoResponseBody struct {
 	//
 	// 6856BCF6-11D6-4D7E-AC53-FD579933522B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values: `true`: The request was successful. `false`: The request failed.
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: The request is successful.
+	//
+	// - false: The request fails.
 	//
 	// example:
 	//
@@ -79,19 +83,19 @@ func (s *RevokeAtiAgentRegisterInfoResponseBody) Validate() error {
 }
 
 type RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// RemoveRspDomainServerHoldStatusForGatewayOte
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the principal owner.
 	//
 	// example:
 	//
@@ -103,13 +107,13 @@ type RevokeAtiAgentRegisterInfoResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted complete diagnostic message.
+	// The encoded full diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
 	// - ExplicitDeny: Explicit deny.
 	//

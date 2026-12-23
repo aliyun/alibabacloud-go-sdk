@@ -32,49 +32,49 @@ type iListAtiAgentRegisterInfosRequest interface {
 }
 
 type ListAtiAgentRegisterInfosRequest struct {
-	// The display name of the Agent.
+	// The display name of the agent.
 	//
 	// example:
 	//
 	// TestAgent
 	AgentDisplayName *string `json:"AgentDisplayName,omitempty" xml:"AgentDisplayName,omitempty"`
-	// The host address of the Agent.
+	// The host address of the agent.
 	//
 	// example:
 	//
 	// www.example.com
 	AgentHost *string `json:"AgentHost,omitempty" xml:"AgentHost,omitempty"`
-	// The Agent ID, which is uniformly assigned by CNNIC after real-name verification. The AgentID serves as the unique identifier that binds the Agent to the verified registrant.
+	// The agent ID. The ID is assigned by China Internet Network Information Center (CNNIC) after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.
 	//
 	// example:
 	//
 	// liuq@azt400
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// The version of the Agent.
+	// The version of the agent.
 	//
 	// example:
 	//
 	// 1.0.0
 	AgentVersion *string `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
-	// Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// eyJhbGciOiJIUzI1NiIsInR5cC.....
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The maximum number of records to return in this request.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token for the next query.
+	// The token that is used to start the next query.
 	//
 	// example:
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number. The start value is 1. Default value: 1.
+	// The number of the page to return. Pages start from page 1. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -82,7 +82,7 @@ type ListAtiAgentRegisterInfosRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The page size for the paging query.
+	// The paging size of the paged query.
 	//
 	// This parameter is required.
 	//
@@ -90,7 +90,7 @@ type ListAtiAgentRegisterInfosRequest struct {
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The status of the Agent.
+	// The status of the agent.
 	//
 	// example:
 	//

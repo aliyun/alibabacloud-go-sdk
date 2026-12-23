@@ -68,7 +68,7 @@ type UpdateCloudGtmInstanceConfigBasicRequest struct {
 	//
 	// example.com
 	ScheduleZoneName *string `json:"ScheduleZoneName,omitempty" xml:"ScheduleZoneName,omitempty"`
-	// The global Time to Live (TTL) in seconds. This is the TTL for the DNS record that resolves the access domain name to an address in an address pool. The TTL affects how long the DNS record is cached on a carrier\\"s Local DNS server.
+	// The global Time to Live (TTL) in seconds. This is the TTL for the DNS record that resolves the access domain name to an address in an address pool. The TTL affects how long the DNS record is cached on a carrier\"s Local DNS server.
 	//
 	// example:
 	//

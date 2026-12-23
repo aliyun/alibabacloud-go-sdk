@@ -20,9 +20,29 @@ type iDescribePdnsThreatStatisticRequest interface {
 }
 
 type DescribePdnsThreatStatisticRequest struct {
-	EndDate        *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	Lang           *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	StartDate      *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	// The end date of the query. Format: YYYY-MM-DD.
+	//
+	// example:
+	//
+	// 2024-07-01
+	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// Specifies the language of the request and response messages. Valid values: zh for Chinese and en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The start date of the query. Format: YYYY-MM-DD.
+	//
+	// example:
+	//
+	// 2024-06-14
+	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	// Filters threat requests by source IP address.
+	//
+	// example:
+	//
+	// 192.168.1.1
 	ThreatSourceIp *string `json:"ThreatSourceIp,omitempty" xml:"ThreatSourceIp,omitempty"`
 }
 

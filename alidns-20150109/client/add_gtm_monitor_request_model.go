@@ -34,9 +34,9 @@ type AddGtmMonitorRequest struct {
 	//
 	// example:
 	//
-	// xxxx
+	// hr****
 	AddrPoolId *string `json:"AddrPoolId,omitempty" xml:"AddrPoolId,omitempty"`
-	// The number of consecutive failed health checks.
+	// The number of consecutive failures.
 	//
 	// This parameter is required.
 	//
@@ -44,7 +44,7 @@ type AddGtmMonitorRequest struct {
 	//
 	// 3
 	EvaluationCount *int32 `json:"EvaluationCount,omitempty" xml:"EvaluationCount,omitempty"`
-	// The health check interval. Unit: seconds. The value must be 60.
+	// The health check interval. Unit: seconds. Valid value: 60.
 	//
 	// This parameter is required.
 	//
@@ -52,7 +52,7 @@ type AddGtmMonitorRequest struct {
 	//
 	// 60
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The list of monitoring nodes.
+	// The list of monitoring city nodes.
 	//
 	// This parameter is required.
 	IspCityNode []*AddGtmMonitorRequestIspCityNode `json:"IspCityNode,omitempty" xml:"IspCityNode,omitempty" type:"Repeated"`
@@ -62,41 +62,41 @@ type AddGtmMonitorRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The extended information. You must pass parameters based on the value of ProtocolType:
+	// The extension information. Pass parameters based on the protocol:
 	//
-	// For HTTP and HTTPS:
+	// HTTP and HTTPS:
 	//
-	// - port: The health check port.
+	// - port: the Health Check Port.
 	//
-	// - failureRate: The failure rate.
+	// - failureRate: the failed rate.
 	//
-	// - code: The return code. A response with a status code greater than this value is considered abnormal. Valid values: 400 and 500.
+	// - code: the return code. A value greater than this is considered abnormal. Valid values: 400 and 500.
 	//
-	// - host: The host settings.
+	// - host: the host Settings.
 	//
-	// - path: The URL path.
+	// - path: the URL path.
 	//
-	// For PING:
+	// PING:
 	//
-	// - packetNum: The number of ping packets.
+	// - packetNum: the number of ping packets.
 	//
-	// - packetLossRate: The packet loss rate.
+	// - packetLossRate: the packet loss rate.
 	//
-	// - failureRate: The failure rate.
+	// - failureRate: the failed rate.
 	//
-	// For TCP:
+	// TCP:
 	//
-	// - port: The health check port.
+	// - port: the Health Check Port.
 	//
-	// - failureRate: The failure rate.
+	// - failureRate: the failed rate.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// {\\"code\\":200,\\"path\\":\\"/index.htm\\",\\"host\\":\\"aliyun.com\\"}
+	// {\"code\":200,\"path\":\"/index.htm\",\"host\":\"aliyun.com\"}
 	MonitorExtendInfo *string `json:"MonitorExtendInfo,omitempty" xml:"MonitorExtendInfo,omitempty"`
-	// The health check protocol. Valid values:
+	// The protocol used for the health check. Valid values:
 	//
 	// - HTTP
 	//
@@ -218,17 +218,17 @@ func (s *AddGtmMonitorRequest) Validate() error {
 type AddGtmMonitorRequestIspCityNode struct {
 	// The city code.
 	//
-	// For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.
+	// For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.
 	//
 	// example:
 	//
 	// 503
 	CityCode *string `json:"CityCode,omitempty" xml:"CityCode,omitempty"`
-	// For more information about the valid values, see the response of the DescribeGtmMonitorAvailableConfig operation.
+	// For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.
 	//
-	// - If GroupType is set to Border Gateway Protocol (BGP) or Overseas, you do not need to specify IspCityNode.N.IspCode. The default value is 465.
+	// - If GroupType is set to BGP or Overseas, IspCityNode.N.IspCode is optional and defaults to 465.
 	//
-	// - If GroupType is not set to BGP or Overseas, you must specify IspCityNode.N.IspCode. The value of IspCityNode.N.IspCode must be consistent with the value of IspCityNode.N.CityCode.
+	// - If GroupType is not set to BGP or Overseas, IspCityNode.N.IspCode is required and must be used in combination with IspCityNode.N.CityCode.
 	//
 	// example:
 	//

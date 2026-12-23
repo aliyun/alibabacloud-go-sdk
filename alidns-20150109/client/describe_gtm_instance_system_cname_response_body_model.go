@@ -16,7 +16,7 @@ type iDescribeGtmInstanceSystemCnameResponseBody interface {
 }
 
 type DescribeGtmInstanceSystemCnameResponseBody struct {
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

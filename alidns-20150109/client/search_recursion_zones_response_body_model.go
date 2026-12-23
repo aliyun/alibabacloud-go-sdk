@@ -28,37 +28,37 @@ type iSearchRecursionZonesResponseBody interface {
 }
 
 type SearchRecursionZonesResponseBody struct {
-	// The maximum number of items to return for this request.
+	// The number of entries to return per query.
 	//
 	// example:
 	//
 	// 20
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// A pagination token used to retrieve the next page of results.
+	// The token for the next query.
 	//
 	// example:
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The page number. Pages start from **1**. The default is **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of items returned on each page.
+	// The size of each page in the paging Settings for a paged query.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of items.
+	// The total number of entries.
 	//
 	// example:
 	//

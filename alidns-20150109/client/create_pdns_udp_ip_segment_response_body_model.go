@@ -16,7 +16,17 @@ type iCreatePdnsUdpIpSegmentResponseBody interface {
 }
 
 type CreatePdnsUdpIpSegmentResponseBody struct {
-	RequestId    *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The validation result code returned when the IP address range is created. This parameter is empty if the validation succeeds.
+	//
+	// example:
+	//
+	// PdnsUdpIpSegment.Ip.Overlapped
 	ValidMessage *string `json:"ValidMessage,omitempty" xml:"ValidMessage,omitempty"`
 }
 

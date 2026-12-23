@@ -22,13 +22,15 @@ type DescribeGtmRecoveryPlanRequest struct {
 	//
 	// - en: English
 	//
-	// Default: en
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the disaster recovery plan. You can call [DescribeGtmRecoveryPlans](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describegtmrecoveryplans?spm=a2c63.p38356.help-menu-search-29697.d_0) to obtain the ID.
+	// The ID of the disaster recovery plan. <props="china">You can obtain the ID by calling the [DescribeGtmRecoveryPlans](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describegtmrecoveryplans) operation.
+	//
+	// <props="intl">You can obtain the ID by calling the [DescribeGtmRecoveryPlans](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describegtmrecoveryplans?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
 	//
 	// This parameter is required.
 	//

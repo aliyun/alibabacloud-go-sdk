@@ -66,7 +66,7 @@ type UpdateRecursionRecordRequest struct {
 	//
 	// WebSDK
 	RequestSource *string `json:"RequestSource,omitempty" xml:"RequestSource,omitempty"`
-	// The host record. This is the prefix of a domain name. Common prefixes are www, @, \\	- for wildcard DNS, and mail for mailboxes.
+	// The host record. This is the prefix of a domain name. Common prefixes are www, @, \	- for wildcard DNS, and mail for mailboxes.
 	//
 	// For example, to resolve @.example.com, set the host record to "@". Do not leave it empty.
 	//

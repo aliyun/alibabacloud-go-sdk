@@ -30,7 +30,11 @@ type iSearchRecursionZonesShrinkRequest interface {
 }
 
 type SearchRecursionZonesShrinkRequest struct {
-	// The sort order. Valid values: `asc`: ascending. `desc`: descending.
+	// The sort order. Valid values:
+	//
+	// - asc: ascending order.
+	//
+	// - desc: descending order.
 	//
 	// example:
 	//
@@ -38,25 +42,29 @@ type SearchRecursionZonesShrinkRequest struct {
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
 	// The list of effective scopes.
 	EffectiveScopesShrink *string `json:"EffectiveScopes,omitempty" xml:"EffectiveScopes,omitempty"`
-	// The maximum number of entries to return. Valid values: **1*	- to **100**. Default value: **20**.
+	// The number of entries to return per query. Valid values: **1*	- to **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 50
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token to retrieve the next page of results.
+	// The token for the next query.
 	//
 	// example:
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The sort field. Valid values: `UpdateTime`: the update time of the zone. `RecordCount`: the number of DNS records.
+	// The field by which to sort the results. Valid values:
+	//
+	// - UpdateTime: update time.
+	//
+	// - RecordCount: number of DNS records.
 	//
 	// example:
 	//
 	// default
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The page number. Pages start at **1**. Default value: **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -64,7 +72,7 @@ type SearchRecursionZonesShrinkRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return per page. Valid values: 1 to 100. Default value: 20.
+	// The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
 	//
 	// This parameter is required.
 	//
@@ -72,13 +80,13 @@ type SearchRecursionZonesShrinkRequest struct {
 	//
 	// 5
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The remark for the zone. Fuzzy search is supported.
+	// The description of the address pool. Fuzzy search is supported for the description.
 	//
 	// example:
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The name of the zone.
+	// The domain name (zone name).
 	//
 	// example:
 	//

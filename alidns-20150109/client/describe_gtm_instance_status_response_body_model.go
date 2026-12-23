@@ -26,7 +26,7 @@ type iDescribeGtmInstanceStatusResponseBody interface {
 }
 
 type DescribeGtmInstanceStatusResponseBody struct {
-	// The number of unavailable addresses.
+	// The number of faulty addresses.
 	//
 	// example:
 	//
@@ -38,13 +38,13 @@ type DescribeGtmInstanceStatusResponseBody struct {
 	//
 	// 10
 	AddrPoolNotAvailableNum *int32 `json:"AddrPoolNotAvailableNum,omitempty" xml:"AddrPoolNotAvailableNum,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 389DFFA3-77A5-4A9E-BF3D-147C6F98A5BA
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the instance. Valid values:
+	// The instance status. Valid values:
 	//
 	// - ALLOW: Operations are allowed.
 	//
@@ -54,9 +54,9 @@ type DescribeGtmInstanceStatusResponseBody struct {
 	//
 	// ALLOW
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// A list of reasons for the instance status. Valid values:
+	// The list of reasons for the instance status. Valid values:
 	//
-	// - INSTANCE_OPERATE_BLACK_LIST: The instance is in a blacklist.
+	// - INSTANCE_OPERATE_BLACK_LIST: The instance is blacklisted.
 	//
 	// - BETA_INSTANCE: The instance is in public preview.
 	//
@@ -64,13 +64,13 @@ type DescribeGtmInstanceStatusResponseBody struct {
 	//
 	// ["BETA_INSTANCE"]
 	StatusReason *string `json:"StatusReason,omitempty" xml:"StatusReason,omitempty"`
-	// The number of access policies for which the active address pool is unavailable.
+	// The number of access policies whose currently effective address pools are unavailable.
 	//
 	// example:
 	//
 	// 10
 	StrategyNotAvailableNum *int32 `json:"StrategyNotAvailableNum,omitempty" xml:"StrategyNotAvailableNum,omitempty"`
-	// The number of access policies that are switched to the failover address pool.
+	// The number of access policies that are switched to the secondary address pool.
 	//
 	// example:
 	//

@@ -48,7 +48,7 @@ type DescribeCloudGtmAddressPoolResponseBody struct {
 	//
 	// - round_robin: For a DNS request from any source, all addresses are returned. The addresses are rotated in each response.
 	//
-	// - sequence: For a DNS request from any source, the address with the highest priority is returned. Priority is determined by the \\`SerialNumber\\`, where a smaller value indicates a higher priority. If the highest-priority address is unavailable, the address with the next highest priority is returned.
+	// - sequence: For a DNS request from any source, the address with the highest priority is returned. Priority is determined by the \`SerialNumber\`, where a smaller value indicates a higher priority. If the highest-priority address is unavailable, the address with the next highest priority is returned.
 	//
 	// - weight: A weight can be set for each address. DNS requests are resolved based on the specified weight ratio.
 	//
@@ -155,9 +155,9 @@ type DescribeCloudGtmAddressPoolResponseBody struct {
 	//
 	// 6856BCF6-11D6-4D7E-AC53-FD579933522B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The service recovery mode for a primary address that becomes available again when the load balancing policy is set to \\`sequence\\`. Valid values:
+	// The service recovery mode for a primary address that becomes available again when the load balancing policy is set to \`sequence\`. Valid values:
 	//
-	// - preemptive: The system preferentially uses the address with a smaller \\`SerialNumber\\`.
+	// - preemptive: The system preferentially uses the address with a smaller \`SerialNumber\`.
 	//
 	// - non_preemptive: The system continues to use the current address.
 	//

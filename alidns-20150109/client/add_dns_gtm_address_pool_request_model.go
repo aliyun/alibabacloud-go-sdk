@@ -42,15 +42,15 @@ type AddDnsGtmAddressPoolRequest struct {
 	//
 	// This parameter is required.
 	Addr []*AddDnsGtmAddressPoolRequestAddr `json:"Addr,omitempty" xml:"Addr,omitempty" type:"Repeated"`
-	// The number of consecutive failed health checks.
+	// The number of consecutive health check failures.
 	//
 	// example:
 	//
 	// 2
 	EvaluationCount *int32 `json:"EvaluationCount,omitempty" xml:"EvaluationCount,omitempty"`
-	// The instance ID.
+	// The instance ID. <props="china">You can obtain the instance ID by calling the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances) operation.
 	//
-	// <props="intl">Call [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances) to obtain the instance ID.
+	// <props="intl">You can obtain the instance ID by calling the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
 	//
 	// This parameter is required.
 	//
@@ -64,9 +64,9 @@ type AddDnsGtmAddressPoolRequest struct {
 	//
 	// 60
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The list of health check nodes. If MonitorStatus is set to OPEN, you must specify at least one valid health check node.
+	// The list of monitoring nodes in cities. When MonitorStatus is set to OPEN, at least one valid node must be configured in the node list.
 	IspCityNode []*AddDnsGtmAddressPoolRequestIspCityNode `json:"IspCityNode,omitempty" xml:"IspCityNode,omitempty" type:"Repeated"`
-	// The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.
+	// The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type AddDnsGtmAddressPoolRequest struct {
 	//
 	// - ALL_RR: returns all addresses.
 	//
-	// - RATIO: returns addresses by weight.
+	// - RATIO: returns addresses based on weights.
 	//
 	// This parameter is required.
 	//
@@ -84,67 +84,67 @@ type AddDnsGtmAddressPoolRequest struct {
 	//
 	// ALL_RR
 	LbaStrategy *string `json:"LbaStrategy,omitempty" xml:"LbaStrategy,omitempty"`
-	// The extended information. This parameter is a JSON string. The required parameters vary based on the health check protocol:
+	// The extension information, which includes the parameters required for health checks of different protocols:
 	//
-	// - HTTP and HTTPS:
+	// - HTTP or HTTPS:
 	//
-	//   - port: The health check port.
+	// 	- port: Health Check Port.
 	//
-	//   - host: The host settings.
+	// 	- host: Host Settings.
 	//
-	//   - path: The URL path.
+	// 	- path: the URL path.
 	//
-	//   - code: The return code. A response with a status code greater than this value is considered abnormal. Valid values: 400 and 500.
+	// 	- code: the return code. A value greater than this return code is considered abnormal. Valid values: 400 and 500.
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failed rate.
 	//
-	//   - sni: Specifies whether to enable Server Name Indication (SNI). This parameter is available only for the HTTPS protocol.
+	// 	- sni: specifies whether to enable Server Name Indication (SNI). This parameter is only used for the HTTPS protocol. Valid values:
 	//
-	//     - true: Enable SNI.
+	// 	    - true: enables SNI.
 	//
-	//     - Other values: Disable SNI.
+	// 	    - Other values: disables SNI.
 	//
-	//   - nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:
+	// 	- nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
 	// - PING:
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failed rate.
 	//
-	//   - packetNum: The number of ping packets.
+	// 	- packetNum: the number of ping packets.
 	//
-	//   - packetLossRate: The packet loss rate.
+	// 	- packetLossRate: the packet loss rate threshold.
 	//
-	//   - nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:
+	// 	- nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
 	// - TCP:
 	//
-	//   - port: The health check port.
+	// 	- port: Health Check Port.
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failed rate.
 	//
-	//   - nodeType: The type of the health check node when the address pool type is DOMAIN. Valid values:
+	// 	- nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
 	// example:
 	//
 	// {"failureRate":50,"port":80}
 	MonitorExtendInfo *string `json:"MonitorExtendInfo,omitempty" xml:"MonitorExtendInfo,omitempty"`
-	// The status of the health check feature. Default value: CLOSE. If you set this parameter to OPEN, the health check configuration is verified. Otherwise, the configuration is ignored.
+	// The enabling status of health checks. Default value: CLOSE. If this parameter is set to OPEN, the health check configuration is verified. Otherwise, the configuration is discarded. Valid values:
 	//
-	// - OPEN: enabled
+	// - OPEN: enabled.
 	//
-	// - CLOSE: disabled
+	// - CLOSE: shutdown.
 	//
 	// example:
 	//
@@ -158,7 +158,7 @@ type AddDnsGtmAddressPoolRequest struct {
 	//
 	// test
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The health check protocol. Valid values:
+	// The protocol used for health checks. Valid values:
 	//
 	// - HTTP
 	//
@@ -350,17 +350,17 @@ type AddDnsGtmAddressPoolRequestAddr struct {
 	//
 	// 223.5.XX.XX
 	Addr *string `json:"Addr,omitempty" xml:"Addr,omitempty"`
-	// The source region of the address. This parameter is a JSON string.
+	// The attribution information of the address, in JSON string format.
 	//
-	// - lineCode: The line code of the source region.
+	// - lineCode: the code of the line to which the address belongs.
 	//
-	// - lineCodeRectifyType: The rectification type for the line code. Default value: AUTO.
+	// - lineCodeRectifyType: the rectification type of the line to which the address belongs. Default value: AUTO. Valid values:
 	//
-	//   - NO_NEED: No rectification is performed.
+	//     - NO_NEED: no rectification.
 	//
-	//   - RECTIFIED: The line code is rectified.
+	//     - RECTIFIED: rectified.
 	//
-	//   - AUTO: The line code is automatically rectified.
+	//     - AUTO: automatic rectification.
 	//
 	// This parameter is required.
 	//
@@ -368,19 +368,19 @@ type AddDnsGtmAddressPoolRequestAddr struct {
 	//
 	// {"lineCodeRectifyType":"AUTO", "lineCode":[]}
 	AttributeInfo *string `json:"AttributeInfo,omitempty" xml:"AttributeInfo,omitempty"`
-	// The weight.
+	// The weight of the address.
 	//
 	// example:
 	//
 	// 1
 	LbaWeight *int32 `json:"LbaWeight,omitempty" xml:"LbaWeight,omitempty"`
-	// The mode. Valid values:
+	// The mode of the address. Valid values:
 	//
-	// - SMART: smart return
+	// - SMART: intelligent return.
 	//
-	// - ONLINE: always online
+	// - ONLINE: always online.
 	//
-	// - OFFLINE: always offline
+	// - OFFLINE: always offline.
 	//
 	// This parameter is required.
 	//
@@ -388,7 +388,7 @@ type AddDnsGtmAddressPoolRequestAddr struct {
 	//
 	// SMART
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The remarks.
+	// The description of the address.
 	//
 	// example:
 	//
@@ -454,17 +454,17 @@ func (s *AddDnsGtmAddressPoolRequestAddr) Validate() error {
 }
 
 type AddDnsGtmAddressPoolRequestIspCityNode struct {
-	// The city code. If MonitorStatus is set to OPEN, CityCode is required.
+	// The code of the city. When MonitorStatus is set to OPEN, CityCode cannot be empty.
 	//
-	// For information about the valid values, see the response of the DescribeDnsGtmMonitorAvailableConfig operation.
+	// For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.
 	//
 	// example:
 	//
 	// 503
 	CityCode *string `json:"CityCode,omitempty" xml:"CityCode,omitempty"`
-	// If MonitorStatus is set to OPEN, IspCode is required.
+	// The code of the ISP. When MonitorStatus is set to OPEN, IspCode cannot be empty.
 	//
-	// For information about the valid values, see the response of the DescribeDnsGtmMonitorAvailableConfig operation.
+	// For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.
 	//
 	// example:
 	//

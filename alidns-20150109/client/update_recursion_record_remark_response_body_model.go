@@ -14,7 +14,7 @@ type iUpdateRecursionRecordRemarkResponseBody interface {
 }
 
 type UpdateRecursionRecordRemarkResponseBody struct {
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

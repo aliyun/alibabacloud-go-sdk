@@ -48,15 +48,15 @@ type iDescribeAtiCertificateResponseBody interface {
 }
 
 type DescribeAtiCertificateResponseBody struct {
-	// The access denied details. This field is returned only when RAM authentication fails.
+	// The details of the access denied error. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *DescribeAtiCertificateResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The agent host address.
+	// The host address of the agent.
 	//
 	// example:
 	//
 	// www.example.com
 	AgentHost *string `json:"AgentHost,omitempty" xml:"AgentHost,omitempty"`
-	// The agent ID. After CNNIC real-name authentication, CNNIC assigns a unified agent ID. The agent ID serves as the unique identifier that binds the agent to the real-name authenticated registrant.
+	// The agent ID. After real-name verification by CNNIC, the agent ID is uniformly allocated by CNNIC. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.
 	//
 	// example:
 	//
@@ -76,7 +76,7 @@ type DescribeAtiCertificateResponseBody struct {
 	//
 	// MIIDrzCCApegAwIBAgIQCDvgVpBCRrGhdWrJWZHHSjANBgkqhkiG9w0BAQUFAD...
 	//
-	// （中间是一长串经过 Base64 编码的数据）
+	// (A long string of Base64-encoded data in the middle)
 	//
 	// ...
 	//
@@ -84,9 +84,9 @@ type DescribeAtiCertificateResponseBody struct {
 	CertPem *string `json:"CertPem,omitempty" xml:"CertPem,omitempty"`
 	// The certificate type. Valid values:
 	//
-	// - Server: server certificate.
+	// - Server: server certificate
 	//
-	// - Identity: identity certificate.
+	// - Identity: identity certificate
 	//
 	// example:
 	//
@@ -98,7 +98,7 @@ type DescribeAtiCertificateResponseBody struct {
 	//
 	// 1527690629357
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The issuer information of the certificate, identified in Distinguished Names (DN) format.
+	// The issuer information of the certificate, which is identified by a distinguished name (DN).
 	//
 	// example:
 	//
@@ -116,25 +116,25 @@ type DescribeAtiCertificateResponseBody struct {
 	//
 	// 2026-01-26 02:16:38
 	NotBefore *string `json:"NotBefore,omitempty" xml:"NotBefore,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The Subject Alternative Name (SAN), which specifies additional identities for the certificate subject.
+	// The subject alternative name (SAN) of the certificate.
 	//
 	// example:
 	//
 	// "dNSName: example.com, dNSName: www.example.com",
 	San *string `json:"San,omitempty" xml:"San,omitempty"`
-	// The serial number that indicates the priority of the returned address. A smaller value indicates a higher priority.
+	// The sequence number, which indicates the priority of the returned address. A smaller value indicates a higher priority.
 	//
 	// example:
 	//
 	// 1
 	SerialNumber *string `json:"SerialNumber,omitempty" xml:"SerialNumber,omitempty"`
-	// The certificate source.
+	// The source of the certificate.
 	//
 	// example:
 	//
@@ -150,13 +150,13 @@ type DescribeAtiCertificateResponseBody struct {
 	//
 	// Valid
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The certificate subject (owner), identified in DN format.
+	// The subject (owner) of the certificate, which is identified by a DN.
 	//
 	// example:
 	//
 	// acs:eventbridge:cn-hangzhou:1825725063814405:eventstreaming/dsadsad123213-trigger1
 	Subject *string `json:"Subject,omitempty" xml:"Subject,omitempty"`
-	// The DNS TLSA record value that stores the certificate public key fingerprint.
+	// The DNS TLSA record value that stores the public key fingerprint of the certificate.
 	//
 	// example:
 	//
@@ -350,19 +350,19 @@ func (s *DescribeAtiCertificateResponseBody) Validate() error {
 }
 
 type DescribeAtiCertificateResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// CreateUser
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authenticated principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the owner of the authenticated principal.
 	//
 	// example:
 	//
@@ -374,17 +374,17 @@ type DescribeAtiCertificateResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted complete diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: Explicit deny.
+	// - ExplicitDeny: explicit deny
 	//
-	// - ImplicitDeny: Implicit deny.
+	// - ImplicitDeny: implicit deny
 	//
 	// example:
 	//

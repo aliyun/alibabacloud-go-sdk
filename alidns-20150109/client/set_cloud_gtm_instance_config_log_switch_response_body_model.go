@@ -22,11 +22,11 @@ type SetCloudGtmInstanceConfigLogSwitchResponseBody struct {
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: The operation was successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The operation failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

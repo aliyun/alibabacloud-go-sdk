@@ -22,7 +22,7 @@ type AddDnsGtmMonitorResponseBody struct {
 	//
 	// Mon*******
 	MonitorConfigId *string `json:"MonitorConfigId,omitempty" xml:"MonitorConfigId,omitempty"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

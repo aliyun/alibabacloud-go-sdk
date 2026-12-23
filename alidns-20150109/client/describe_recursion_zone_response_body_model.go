@@ -42,13 +42,13 @@ type iDescribeRecursionZoneResponseBody interface {
 }
 
 type DescribeRecursionZoneResponseBody struct {
-	// The time when the zone was created.
+	// The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2018-06-06T11:34Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The UNIX timestamp that indicates when the zone was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -73,11 +73,11 @@ type DescribeRecursionZoneResponseBody struct {
 	// USER
 	CreatorType     *string                                           `json:"CreatorType,omitempty" xml:"CreatorType,omitempty"`
 	EffectiveScopes *DescribeRecursionZoneResponseBodyEffectiveScopes `json:"EffectiveScopes,omitempty" xml:"EffectiveScopes,omitempty" type:"Struct"`
-	// Indicates whether recursive proxy for subdomains is enabled. Valid values:
+	// Specifies whether recursive proxy for subdomains is enabled. Valid values:
 	//
-	// zone: Disabled. If a non-existent subdomain is requested, an NXDOMAIN response is returned to indicate that the subdomain does not exist.
+	// zone: Disabled. When a query is made for a non-existent subdomain under this domain name, NXDOMAIN is returned directly to indicate that the subdomain does not exist.
 	//
-	// record: Enabled. If a non-existent subdomain is requested, the system queries the forwarding and recursion modules in sequence. The final query result is used to respond to the DNS request.
+	// record: Enabled. When a query is made for a non-existent subdomain under this domain name, the system sequentially queries the forwarding and recursion modules, and responds to the DNS query with the final resolution result.
 	//
 	// example:
 	//
@@ -89,25 +89,25 @@ type DescribeRecursionZoneResponseBody struct {
 	//
 	// 8
 	RecordCount *int32 `json:"RecordCount,omitempty" xml:"RecordCount,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The unique ID of the request.
+	// The unique identifier of the request.
 	//
 	// example:
 	//
 	// 6856BCF6-11D6-4D7E-AC53-FD579933522B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The time when the zone was last updated.
+	// The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2018-01-03T08:57Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The UNIX timestamp that indicates when the zone was last updated.
+	// The update timestamp.
 	//
 	// example:
 	//
@@ -119,13 +119,13 @@ type DescribeRecursionZoneResponseBody struct {
 	//
 	// 1527690629357
 	UserId *string `json:"UserId,omitempty" xml:"UserId,omitempty"`
-	// The zone ID. This is the unique identifier of the zone.
+	// The zone ID, which uniquely identifies the zone.
 	//
 	// example:
 	//
 	// 169438909000011
 	ZoneId *string `json:"ZoneId,omitempty" xml:"ZoneId,omitempty"`
-	// The name of the zone.
+	// The zone name.
 	//
 	// example:
 	//

@@ -62,119 +62,120 @@ type iDescribeCloudGtmInstanceConfigFullInfoResponseBody interface {
 }
 
 type DescribeCloudGtmInstanceConfigFullInfoResponseBody struct {
-	// The load balancing policy for the address pools.
+	// The load balancing policy among address pools. Valid values:
 	//
-	// - round_robin: Returns all address pools for any DNS request. The address pools are rotated in order for each request.
+	// - round_robin: round-robin. For DNS queries from any source, all address pools are returned, and the address pools are rotated and sorted each time.
 	//
-	// - sequence: Returns the address pool with the smallest ordinal number for any DNS request. The ordinal number indicates the priority of the address pool. A smaller value indicates a higher priority. If the address pool with the smallest ordinal number is unavailable, the address pool with the next smallest ordinal number is returned.
+	// - sequence: sequence. For DNS queries from any source, the address pool with the smaller sequence number is returned. The sequence number indicates the priority of the address pool. A smaller sequence number indicates a higher priority. If the address pool with the smaller sequence number is unavailable, the address pool with the next smaller sequence number is returned.
 	//
-	// - weight: Returns address pools based on the specified weight for each address pool.
+	// - weight: weight. You can set different weight values for each address pool to return address pools based on the weight ratio for DNS queries.
 	//
-	// - source_nearest: Returns different address pools based on the source of the DNS requests. This implements proximity-based access for users.
+	// - source_nearest: nearest access. This is the intelligent DNS resolution feature. GTM can return different address pools based on the source of the DNS query to achieve nearest access for users.
 	//
 	// example:
 	//
 	// round_robin
-	AddressPoolLbStrategy *string `json:"AddressPoolLbStrategy,omitempty" xml:"AddressPoolLbStrategy,omitempty"`
-	// The address pools.
-	AddressPools *DescribeCloudGtmInstanceConfigFullInfoResponseBodyAddressPools `json:"AddressPools,omitempty" xml:"AddressPools,omitempty" type:"Struct"`
+	AddressPoolLbStrategy *string                                                         `json:"AddressPoolLbStrategy,omitempty" xml:"AddressPoolLbStrategy,omitempty"`
+	AddressPools          *DescribeCloudGtmInstanceConfigFullInfoResponseBodyAddressPools `json:"AddressPools,omitempty" xml:"AddressPools,omitempty" type:"Struct"`
 	// The alert notification configuration.
 	//
 	// example:
 	//
-	// [{\\"NoticeType\\":\\"addr_alert\\",\\"SmsNotice\\":true,\\"EmailNotice\\":true,\\"DingtalkNotice\\":true},{\\"NoticeType\\":\\"addr_resume\\",\\"SmsNotice\\":true,\\"EmailNotice\\":true,\\"DingtalkNotice\\":true},{\\"NoticeType\\":\\"addr_pool_unavailable\\",\\"SmsNotice\\":true,\\"EmailNotice\\":true,\\"DingtalkNotice\\":true},{\\"NoticeType\\":\\"addr_pool_available\\",\\"SmsNotice\\":true,\\"EmailNotice\\":true,\\"DingtalkNotice\\":true}]"
+	// [{\"NoticeType\":\"addr_alert\",\"SmsNotice\":true,\"EmailNotice\":true,\"DingtalkNotice\":true},{\"NoticeType\":\"addr_resume\",\"SmsNotice\":true,\"EmailNotice\":true,\"DingtalkNotice\":true},{\"NoticeType\":\"addr_pool_unavailable\",\"SmsNotice\":true,\"EmailNotice\":true,\"DingtalkNotice\":true},{\"NoticeType\":\"addr_pool_available\",\"SmsNotice\":true,\"EmailNotice\":true,\"DingtalkNotice\":true}]"
 	AlertConfig *string `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty"`
-	// The alert group.
+	// The alert notification group.
 	//
 	// example:
 	//
-	// [\\"云账号报警联系人\\"]
+	// ["Alibaba Cloud account alert contact"]
 	AlertGroup *string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty"`
-	// The service availability status of the instance.
+	// The service availability status of the domain name instance. Valid values:
 	//
-	// - `available`: The instance is enabled and its health status is Normal. The service is available for the access domain name.
+	// - available: available. The domain name is **enabled*	- and its health status is **normal**. The service availability status of the access domain name is **available**.
 	//
-	// - `unavailable`: The instance is disabled or its health status is abnormal. The service is unavailable for the access domain name.
+	// - unavailable: unavailable. The domain name is **disabled*	- or its health status is **abnormal**. The service availability status of the access domain name is **unavailable**.
 	//
 	// example:
 	//
 	// available
 	AvailableStatus *string `json:"AvailableStatus,omitempty" xml:"AvailableStatus,omitempty"`
-	// The commodity code.
+	// The commodity code. Valid values:
 	//
-	// - dns_gtm_public_cn: The commodity code for the China site (aliyun.com).
+	// - dns_gtm_public_cn: the commodity code for the China site.
 	//
-	// - dns_gtm_public_intl: The commodity code for the international site (alibabacloud.com).
+	// - dns_gtm_public_intl: the commodity code for the international site.
 	//
 	// example:
 	//
 	// dns_gtm_public_cn
 	CommodityCode *string `json:"CommodityCode,omitempty" xml:"CommodityCode,omitempty"`
-	// The ID of the instance configuration. You can configure both A and AAAA records for the same access domain name and Global Traffic Manager (GTM) instance. In this case, the GTM instance has two configurations. The ConfigId uniquely identifies an instance configuration.
+	// The ID of the domain name instance configuration.
+	//
+	// If the same access domain name and the same GTM instance are configured with both A and AAAA records, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
 	//
 	// example:
 	//
 	// Config-000****
 	ConfigId *string `json:"ConfigId,omitempty" xml:"ConfigId,omitempty"`
-	// The time when the instance was created.
+	// The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2024-03-15T01:46Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The UNIX timestamp that indicates when the instance was created.
+	// The timestamp of when the instance was created.
 	//
 	// example:
 	//
 	// 1527690629357
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The enabled status of the instance.
+	// The enablement status of the domain name instance. Valid values:
 	//
-	// - enable: The GTM instance is enabled and its intelligent scheduling policy is active.
+	// - enable: enabled. The intelligent scheduling policy of the GTM instance takes effect.
 	//
-	// - disable: The GTM instance is disabled and its intelligent scheduling policy is inactive.
+	// - disable: disabled. The intelligent scheduling policy of the GTM instance is unavailable.
 	//
 	// example:
 	//
 	// enable
 	EnableStatus *string `json:"EnableStatus,omitempty" xml:"EnableStatus,omitempty"`
-	// The health status of the instance.
+	// The health status of the domain name instance. Valid values:
 	//
-	// - ok: Normal. All address pools referenced by the access domain name are available.
+	// - ok: normal. All address pools referenced by the access domain name are available.
 	//
-	// - ok_alert: Warning. Some of the address pools referenced by the access domain name are unavailable. In this state, DNS requests are resolved to the available address pools, but not to the unavailable ones.
+	// - ok_alert: warning. Some address pools referenced by the access domain name are unavailable. In the warning state, available address pools are resolved normally, and unavailable address pools stop being resolved.
 	//
-	// - exceptional: Abnormal. All address pools referenced by the access domain name are unavailable. In this case, DNS requests are resolved to the addresses in the non-empty address pool with the smallest ordinal number as a failover measure. This helps ensure that clients can receive DNS responses.
+	// - exceptional: abnormal. All address pools referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smaller sequence number referenced by the instance are used for fallback resolution to help the client obtain the resolution result as much as possible.
 	//
 	// example:
 	//
 	// ok
 	HealthStatus *string `json:"HealthStatus,omitempty" xml:"HealthStatus,omitempty"`
-	// The ID of the Global Traffic Manager 3.0 instance.
+	// The instance ID of the Global Traffic Manager (GTM) 3.0.
 	//
 	// example:
 	//
 	// gtm-cn-wwo3a3h****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the GTM instance.
+	// The name of the scheduling instance.
 	//
 	// example:
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The remarks on the instance configuration.
+	// The remark of the domain name instance configuration.
 	//
 	// example:
 	//
 	// test
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The GTM access domain name. The format is ScheduleHostname + ScheduleZoneName.
+	// The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) plus the primary domain or subdomain (the value of the ScheduleZoneName parameter).
 	//
 	// example:
 	//
@@ -186,63 +187,63 @@ type DescribeCloudGtmInstanceConfigFullInfoResponseBody struct {
 	//
 	// www
 	ScheduleHostname *string `json:"ScheduleHostname,omitempty" xml:"ScheduleHostname,omitempty"`
-	// The DNS record type of the GTM access domain name.
+	// The DNS record type of the scheduling domain name. Valid values:
 	//
 	// - A: IPv4 address
 	//
 	// - AAAA: IPv6 address
 	//
-	// - CNAME: canonical name
+	// - CNAME: domain name
 	//
 	// example:
 	//
 	// A
 	ScheduleRrType *string `json:"ScheduleRrType,omitempty" xml:"ScheduleRrType,omitempty"`
-	// The assignment mode of the access domain name.
+	// The allocation mode for the access domain name. Valid values:
 	//
-	// - custom: You can customize the host record and associate it with a primary domain name or a subdomain name under the account to which the GTM instance belongs. This generates the access domain name.
+	// - custom: custom access domain name. You can specify a custom host record and associate it with the primary domain or subdomain under the account to which the GTM instance belongs to generate the access domain name.
 	//
-	// - sys_assign: The system assigns a default access domain name. This feature is no longer supported. Do not select this mode.
+	// - sys_assign: system-allocated access domain name. This feature is no longer supported. Do not select this mode.
 	//
 	// example:
 	//
 	// custom
 	ScheduleZoneMode *string `json:"ScheduleZoneMode,omitempty" xml:"ScheduleZoneMode,omitempty"`
-	// The primary domain name (example.com) or subdomain name (a.example.com) of the GTM access domain name. This is typically a domain name hosted in the authoritative zone of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.
+	// The primary domain (example.com) or subdomain (a.example.com) of the GTM access domain name. Generally, this is a domain name hosted in the authoritative resolution of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.
 	//
 	// example:
 	//
 	// example.com
 	ScheduleZoneName *string `json:"ScheduleZoneName,omitempty" xml:"ScheduleZoneName,omitempty"`
-	// When the load balancing policy for address pools is sequence, this parameter specifies the service recovery mode for a resource that becomes available again.
+	// The service mode when a preceding resource recovers from an exception and the load balancing policy among address pools is set to sequence. Valid values:
 	//
-	// - preemptive: The address pool with the smaller ordinal number is preferentially used.
+	// - preemptive: preemptive mode. When the preceding resource recovers, the address pool with the smaller sequence number is preferentially used.
 	//
-	// - non_preemptive: The current address pool is still used.
+	// - non_preemptive: non-preemptive mode. When the preceding resource recovers, the current address pool is still used.
 	//
 	// example:
 	//
 	// preemptive
 	SequenceLbStrategyMode *string `json:"SequenceLbStrategyMode,omitempty" xml:"SequenceLbStrategyMode,omitempty"`
-	// The global time to live (TTL) in seconds. This is the TTL value for the DNS records that map the access domain name to the addresses in the address pool. It affects the cache duration of the DNS records on carrier Local DNS servers. You can customize the TTL value.
+	// The global time-to-live (TTL) in seconds. This is the TTL value for resolving the access domain name to the addresses in the address pool. It affects the cache duration of the DNS record in the local DNS of the ISP. Custom TTL values are supported.
 	//
 	// example:
 	//
 	// 60
 	Ttl *int32 `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
-	// The time when the instance was last modified.
+	// The time when the instance was last updated. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2024-03-15T01:46Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The UNIX timestamp that indicates when the instance was last modified.
+	// The timestamp of when the instance was last updated.
 	//
 	// example:
 	//
 	// 1527690629357
 	UpdateTimestamp *int64 `json:"UpdateTimestamp,omitempty" xml:"UpdateTimestamp,omitempty"`
-	// The edition of the Global Traffic Manager 3.0 instance.
+	// The edition of the GTM 3.0 instance. Valid values:
 	//
 	// - standard: Standard Edition
 	//

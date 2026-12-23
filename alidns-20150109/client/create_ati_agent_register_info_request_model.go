@@ -34,7 +34,7 @@ type CreateAtiAgentRegisterInfoRequest struct {
 	//
 	// example:
 	//
-	// 支付服务
+	// Payment service
 	AgentDescription *string `json:"AgentDescription,omitempty" xml:"AgentDescription,omitempty"`
 	// The display name of the agent.
 	//
@@ -42,16 +42,21 @@ type CreateAtiAgentRegisterInfoRequest struct {
 	//
 	// example:
 	//
-	// 测试Agent
+	// TestAgent
 	AgentDisplayName *string `json:"AgentDisplayName,omitempty" xml:"AgentDisplayName,omitempty"`
-	// The endpoint domain name through which the agent provides services.
+	// The domain name of the endpoint that the agent uses to provide external services.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// example.com
-	AgentHost    *string `json:"AgentHost,omitempty" xml:"AgentHost,omitempty"`
+	AgentHost *string `json:"AgentHost,omitempty" xml:"AgentHost,omitempty"`
+	// The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
+	//
+	// example:
+	//
+	// agent.example.com
 	AgentSubHost *string `json:"AgentSubHost,omitempty" xml:"AgentSubHost,omitempty"`
 	// The version of the agent.
 	//
@@ -61,22 +66,27 @@ type CreateAtiAgentRegisterInfoRequest struct {
 	//
 	// 1.0.1
 	AgentVersion *string `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
-	// Provides idempotency. Within 3 minutes, the same value takes effect only once.
+	// Ensures idempotency. The same value takes effect only once within 3 minutes.
 	//
 	// example:
 	//
 	// eyJhbGciOiJIUzI1NiIsInR5cC.....
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	DomainMode  *string `json:"DomainMode,omitempty" xml:"DomainMode,omitempty"`
+	// The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
+	//
+	// example:
+	//
+	// INDEPENDENT
+	DomainMode *string `json:"DomainMode,omitempty" xml:"DomainMode,omitempty"`
 	// The endpoint information of the agent.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [{\\"EndpointValue\\":\\"http://www.baidu.com\\",\\"EndpointType\\":\\"http\\"}]
+	// [{"AgentUrl":"https://www.example.com/mcp","Protocol":"A2A","Transports":["STREAMABLE-HTTP"]}]
 	Endpoints []*CreateAtiAgentRegisterInfoRequestEndpoints `json:"Endpoints,omitempty" xml:"Endpoints,omitempty" type:"Repeated"`
-	// The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.
+	// The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.
 	//
 	// This parameter is required.
 	//
@@ -189,19 +199,19 @@ func (s *CreateAtiAgentRegisterInfoRequest) Validate() error {
 }
 
 type CreateAtiAgentRegisterInfoRequestEndpoints struct {
-	// The actual service address of the agent endpoint, which is the HTTPS entry point where the agent runs online. This is a required field with a maximum of 500 characters.
+	// The actual service address of the agent endpoint, which is the HTTPS entry point for the online agent. This field is required and can be up to 500 characters in length.
 	//
-	// Example: https://my-agent.example.com/mcp
+	// - Example: https://my-agent.example.com/mcp
 	//
-	// After a caller discovers this agent through DNS, it can use this URL to initiate a connection directly. This is the address where the agent is actually online.
+	// Purpose: After a caller discovers the agent through DNS, the caller can use this URL to initiate a connection directly. This is the actual online address of the agent.
 	//
 	// example:
 	//
 	// https://www.example.com/mcp
 	AgentUrl *string `json:"AgentUrl,omitempty" xml:"AgentUrl,omitempty"`
-	// An optional URL that points to the metadata description file of the agent (typically in JSON format). This allows other agents or clients to automatically discover the agent capabilities before connecting, including:
+	// An optional URL that points to the metadata description file of the agent, which is typically in JSON format. Purpose: This URL allows other agents or clients to automatically discover the capability descriptions of the agent before connecting, including:
 	//
-	// - Functions supported by the agent
+	// - Features supported by the agent
 	//
 	// - Input/output formats
 	//
@@ -215,29 +225,29 @@ type CreateAtiAgentRegisterInfoRequestEndpoints struct {
 	//
 	// {
 	//
-	//   "name": "智能客服助手",
+	//   "name": "Smart Customer Service Assistant",
 	//
 	//   "version": "1.2.0",
 	//
 	//   "protocol": "MCP",
 	//
-	//   "description": "提供产品咨询、订单查询、售后服务的智能客服Agent",
+	//   "description": "An intelligent customer service agent that provides product consultation, order inquiry, and after-sales services.",
 	//
 	//   "capabilities": {
 	//
 	//     "tools": [
 	//
-	//       { "name": "order_query", "description": "查询订单状态" },
+	//       { "name": "order_query", "description": "Query order status" },
 	//
-	//       { "name": "product_search", "description": "搜索产品信息" },
+	//       { "name": "product_search", "description": "Search product information" },
 	//
-	//       { "name": "refund_request", "description": "发起退款申请" }
+	//       { "name": "refund_request", "description": "Initiate a refund request" }
 	//
 	//     ],
 	//
 	//     "resources": [
 	//
-	//       { "uri": "faq://knowledge-base", "description": "FAQ知识库" }
+	//       { "uri": "faq://knowledge-base", "description": "FAQ knowledge base" }
 	//
 	//     ]
 	//
@@ -261,27 +271,27 @@ type CreateAtiAgentRegisterInfoRequestEndpoints struct {
 	//
 	// }
 	MetadataUrl *string `json:"MetadataUrl,omitempty" xml:"MetadataUrl,omitempty"`
-	// The communication protocol standard that the agent endpoint follows. This determines how the invoker interacts with the agent.
+	// Specifies the communication protocol standard that the agent endpoint follows, which determines how callers interact with the agent:
 	//
-	// Valid values:
+	// Protocol | Description
 	//
-	// - MCP: Model Context Protocol, an agent tool invocation protocol developed by Anthropic.
+	// - MCP: Model Context Protocol, an agent tool calling protocol introduced by Anthropic.
 	//
-	// - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol developed by Google.
+	// - A2A: Agent-to-Agent Protocol, a cross-agent communication protocol introduced by Google.
 	//
 	// - OpenAPI: Standard RESTful API specification (Swagger/OpenAPI).
 	//
-	// When other agents or clients see this protocol identity, they know which method to use to communicate with the agent. For example, MCP uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
+	// Purpose: Other agents or clients use this protocol identifier to determine how to communicate with the agent. For example, the MCP protocol uses the MCP SDK, A2A uses the A2A SDK, and OpenAPI uses standard HTTP requests.
 	//
 	// example:
 	//
 	// A2A
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The transport methods.
+	// The transport method.
 	//
 	// example:
 	//
-	// STREAMABLE-HTTP
+	// ["STREAMABLE-HTTP"]
 	Transports []*string `json:"Transports,omitempty" xml:"Transports,omitempty" type:"Repeated"`
 }
 

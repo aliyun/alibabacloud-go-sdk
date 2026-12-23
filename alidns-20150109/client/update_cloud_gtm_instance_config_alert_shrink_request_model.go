@@ -28,35 +28,35 @@ type iUpdateCloudGtmInstanceConfigAlertShrinkRequest interface {
 type UpdateCloudGtmInstanceConfigAlertShrinkRequest struct {
 	// The language of the response. Valid values:
 	//
-	// - zh-CN: Chinese
+	// - zh-CN: Chinese.
 	//
-	// - en-US: English
+	// - en-US: English.
 	//
 	// example:
 	//
 	// zh-CN
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// A list of alert configurations.
+	// The list of alert configurations.
 	AlertConfigShrink *string `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty"`
-	// A list of alert notification groups.
+	// The list of alert notification groups.
 	AlertGroupShrink *string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty"`
-	// The alert configuration mode for the instance. Valid values:
+	// The alert configuration mode of the instance. Valid values:
 	//
-	// - global: The instance inherits the global alert configuration.
+	// - global: Inherits the instance alert configuration. The instance uses the instance alert configuration.
 	//
-	// - instance_config: The instance uses a custom alert configuration.
+	// - instance_config: Uses a custom alert configuration.
 	//
 	// example:
 	//
 	// global
 	AlertMode *string `json:"AlertMode,omitempty" xml:"AlertMode,omitempty"`
-	// A client-generated token that ensures the idempotence of the request. The client must generate a unique value for this parameter. The token can contain a maximum of 64 ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token. Make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.
 	//
 	// example:
 	//
 	// 1ae05db4-10e7-11ef-b126-00163e24**22
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the domain name instance configuration. A GTM instance can have two configurations for the same access domain name if you configure both A and AAAA records. The ConfigId uniquely identifies a configuration.
+	// The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and GTM instance. In this case, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.
 	//
 	// example:
 	//

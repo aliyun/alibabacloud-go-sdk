@@ -18,9 +18,24 @@ type iValidatePdnsUdpIpSegmentRequest interface {
 }
 
 type ValidatePdnsUdpIpSegmentRequest struct {
-	Ip      *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The IP address of the Public DNS enterprise recursive gateway.
+	//
+	// example:
+	//
+	// 39.165.97.159
+	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The client IP validation token. The service uses this token to look up cached client IP addresses. If no match is found, the client IP address in the request is used.
+	//
+	// example:
+	//
+	// test_token
 	IpToken *string `json:"IpToken,omitempty" xml:"IpToken,omitempty"`
-	Lang    *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Specifies the language of the request and response messages. Valid values: zh for Chinese and en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 
 func (s ValidatePdnsUdpIpSegmentRequest) String() string {

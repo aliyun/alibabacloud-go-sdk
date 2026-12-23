@@ -14,7 +14,7 @@ type iDescribeRecursionRecordRequest interface {
 }
 
 type DescribeRecursionRecordRequest struct {
-	// The unique ID of the DNS record.
+	// The unique identifier of the DNS record.
 	//
 	// This parameter is required.
 	//

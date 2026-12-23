@@ -16,7 +16,7 @@ type iDescribeDomainStatisticsResponseBody interface {
 }
 
 type DescribeDomainStatisticsResponseBody struct {
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

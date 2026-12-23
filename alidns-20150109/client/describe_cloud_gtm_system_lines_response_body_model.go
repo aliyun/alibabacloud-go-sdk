@@ -29,7 +29,7 @@ type DescribeCloudGtmSystemLinesResponseBody struct {
 	//
 	// example:
 	//
-	// "SystemLinesTree":"[{\\"displayName\\":\\"默认\\",\\"id\\":\\"default\\",\\"isAvailable\\":true,\\"name\\":\\"默认\\",\\"parentId\\":\\"\\"}
+	// "SystemLinesTree":"[{\"displayName\":\"默认\",\"id\":\"default\",\"isAvailable\":true,\"name\":\"默认\",\"parentId\":\"\"}
 	SystemLinesTree *string `json:"SystemLinesTree,omitempty" xml:"SystemLinesTree,omitempty"`
 }
 

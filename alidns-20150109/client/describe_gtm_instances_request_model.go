@@ -24,7 +24,7 @@ type iDescribeGtmInstancesRequest interface {
 }
 
 type DescribeGtmInstancesRequest struct {
-	// The keyword for an exact match search by instance ID or instance name.
+	// The search keyword. Exact search by instance ID or instance name is supported.
 	//
 	// example:
 	//
@@ -36,19 +36,19 @@ type DescribeGtmInstancesRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// Specifies whether to return detailed information. The default value is **false**.
+	// Specifies whether additional information is required. Default value: **false**.
 	//
 	// example:
 	//
 	// false
 	NeedDetailAttributes *bool `json:"NeedDetailAttributes,omitempty" xml:"NeedDetailAttributes,omitempty"`
-	// The page number. The value starts from **1**. The default value is **1**.
+	// The current page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page for a paged query. The maximum value is **100**. The default value is **20**.
+	// The paging settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//

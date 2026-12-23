@@ -16,7 +16,17 @@ type iCreatePdnsAppKeyRequest interface {
 }
 
 type CreatePdnsAppKeyRequest struct {
-	Lang   *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Specifies the language of the response.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The remark provided when creating the AppKey.
+	//
+	// example:
+	//
+	// Test remark
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
 }
 

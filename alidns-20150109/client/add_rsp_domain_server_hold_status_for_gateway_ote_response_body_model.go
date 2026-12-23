@@ -22,23 +22,31 @@ type iAddRspDomainServerHoldStatusForGatewayOteResponseBody interface {
 }
 
 type AddRspDomainServerHoldStatusForGatewayOteResponseBody struct {
-	// Detailed access-denied information. This field appears only when RAM authentication fails.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// List of returned data
+	// The list of returned data.
 	Data *AddRspDomainServerHoldStatusForGatewayOteResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// Indicates whether you can retry the request. `true`: retry allowed. `false`: retry not allowed
+	// Indicates whether the request can be retried if it fails. Valid values:
+	//
+	// - true: The request can be retried.
+	//
+	// - false: The request cannot be retried.
 	//
 	// example:
 	//
 	// true
 	RecoverableError *bool `json:"RecoverableError,omitempty" xml:"RecoverableError,omitempty"`
-	// Unique request identifier
+	// The unique ID of the request.
 	//
 	// example:
 	//
 	// 0629502C-6224-5DC9-A8ED-2ED73A2E3931
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request succeeded. `true`: succeeded. `false`: failed
+	// Indicates whether the request is successful. Valid values:
+	//
+	// - true: Successful.
+	//
+	// - false: Failed.
 	//
 	// example:
 	//
@@ -114,47 +122,47 @@ func (s *AddRspDomainServerHoldStatusForGatewayOteResponseBody) Validate() error
 }
 
 type AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDetail struct {
-	// Unauthorized operation attempted
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// AddRspDomainServerHoldStatusForGatewayOte
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// Display name of the authenticated entity
+	// The display name of the principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// Owner ID of the authenticated entity
+	// The owner ID of the principal.
 	//
 	// example:
 	//
 	// 10469733312XXX
 	AuthPrincipalOwnerId *string `json:"AuthPrincipalOwnerId,omitempty" xml:"AuthPrincipalOwnerId,omitempty"`
-	// Identity type
+	// The identity type.
 	//
 	// example:
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// Encrypted diagnostic message
+	// The encoded full diagnostic message.
 	//
 	// example:
 	//
 	// AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// Reason for authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny
+	// - ExplicitDeny: Explicitly denied.
 	//
-	// - ImplicitDeny: implicit deny
+	// - ImplicitDeny: Implicitly denied.
 	//
 	// example:
 	//
 	// ImplicitDeny
 	NoPermissionType *string `json:"NoPermissionType,omitempty" xml:"NoPermissionType,omitempty"`
-	// Policy type
+	// The policy type.
 	//
 	// example:
 	//
@@ -238,7 +246,7 @@ func (s *AddRspDomainServerHoldStatusForGatewayOteResponseBodyAccessDeniedDetail
 }
 
 type AddRspDomainServerHoldStatusForGatewayOteResponseBodyData struct {
-	// Domain name
+	// The domain name.
 	//
 	// example:
 	//

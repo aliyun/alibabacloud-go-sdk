@@ -16,8 +16,19 @@ type iDescribeIspFlushCacheTaskRequest interface {
 }
 
 type DescribeIspFlushCacheTaskRequest struct {
+	// The language of the response. Valid values: zh for Chinese, en for English.
+	//
+	// example:
+	//
+	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The ID of the cache refresh task to query.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// 123
 	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
 }
 

@@ -30,7 +30,7 @@ type AddDomainBackupResponseBody struct {
 	//
 	// HOUR
 	PeriodType *string `json:"PeriodType,omitempty" xml:"PeriodType,omitempty"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

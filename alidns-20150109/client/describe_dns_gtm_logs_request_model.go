@@ -26,13 +26,15 @@ type iDescribeDnsGtmLogsRequest interface {
 }
 
 type DescribeDnsGtmLogsRequest struct {
-	// The end of the time range to query. This is a UNIX timestamp.
+	// The end time of the query. The value is a timestamp.
 	//
 	// example:
 	//
 	// 1516779348000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The instance ID. Call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the instance ID.
+	// The instance ID. <props="china">You can call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances) operation to obtain the instance ID.
+	//
+	// <props="intl">You can call the [DescribeDnsGtmInstances](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the instance ID.
 	//
 	// This parameter is required.
 	//
@@ -40,31 +42,31 @@ type DescribeDnsGtmLogsRequest struct {
 	//
 	// gtm-cn-wwo3a3hbz**
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The keyword. The search is performed in the \\`%KeyWord%\\` pattern and is not case-sensitive.
+	// The keyword. The search is performed in the "%Keyword%" pattern and is case-insensitive.
 	//
 	// example:
 	//
 	// demo
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The language of some returned parameters. The default value is en. Valid values: en, zh, and ja.
+	// The language of some response parameters. Default value: en. Valid values: en, zh, and ja.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. The value starts from 1. The default value is 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. The maximum value is 100. The default value is 20.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start of the time range to query. This is a UNIX timestamp.
+	// The start time of the query. The value is a timestamp.
 	//
 	// example:
 	//

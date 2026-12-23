@@ -28,61 +28,61 @@ type iDescribeDomainLogsRequest interface {
 }
 
 type DescribeDomainLogsRequest struct {
-	// The ID of the domain name group. If you do not specify this parameter, all groups are queried.
+	// The ID of the domain name group. If this parameter is left empty, all groups are queried.
 	//
 	// example:
 	//
 	// 2****
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The keyword for the query. A case-insensitive \\`contains\\` search is performed.
+	// The keyword. The search is performed in the "%KeyWord%" format and is case-insensitive.
 	//
 	// example:
 	//
 	// test
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
-	// The language of the request and response.
+	// The language of the request and response messages.
 	//
 	// - **zh**: Chinese
 	//
 	// - **en**: English
 	//
-	// The default value is **zh**.
+	// Default value: **zh**.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of the page to return. The value starts from **1**. The default value is **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The start date. The format is **YYYY-MM-DD**.
+	// The start time. Format: **YYYY-MM-DD**.
 	//
 	// example:
 	//
 	// 2019-07-04
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The type of content to query.
+	// The content type to query.
 	//
-	// - domain: domain name
+	// - domain: Domain name
 	//
-	// - slavedns: secondary DNS
+	// - slavedns: Secondary DNS
 	//
-	// If you do not specify this parameter, all types are queried.
+	// If this parameter is left empty, all types are queried.
 	//
 	// example:
 	//
 	// domain
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The end date. The format is **YYYY-MM-DD**.
+	// The end time. Format: **YYYY-MM-DD**.
 	//
 	// example:
 	//

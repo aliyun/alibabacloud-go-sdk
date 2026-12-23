@@ -24,7 +24,7 @@ type iAddGtmAccessStrategyRequest interface {
 }
 
 type AddGtmAccessStrategyRequest struct {
-	// The source of the DNS requests.
+	// The source of the resolution request.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type AddGtmAccessStrategyRequest struct {
 	//
 	// ["default", "drpeng"]
 	AccessLines *string `json:"AccessLines,omitempty" xml:"AccessLines,omitempty"`
-	// The ID of the primary address pool collection.
+	// The ID of the primary address pool set.
 	//
 	// This parameter is required.
 	//
@@ -40,9 +40,7 @@ type AddGtmAccessStrategyRequest struct {
 	//
 	// hrsix
 	DefaultAddrPoolId *string `json:"DefaultAddrPoolId,omitempty" xml:"DefaultAddrPoolId,omitempty"`
-	// The ID of the failover address pool collection.
-	//
-	// If a failover address pool collection is not configured, set this parameter to **EMPTY**.
+	// The ID of the failover address pool set. If no failover address pool set is configured, set this parameter to **EMPTY**.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +68,7 @@ type AddGtmAccessStrategyRequest struct {
 	//
 	// example:
 	//
-	// 访问策略测试
+	// Access policy test
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
 }
 

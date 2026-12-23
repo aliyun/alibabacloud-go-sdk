@@ -30,7 +30,7 @@ type DescribeInterAuthStatisticsSummaryResponseBody struct {
 	//
 	// 1
 	CurPage *int32 `json:"CurPage,omitempty" xml:"CurPage,omitempty"`
-	// The paginated data.
+	// The paged data.
 	PageData []*DescribeInterAuthStatisticsSummaryResponseBodyPageData `json:"PageData,omitempty" xml:"PageData,omitempty" type:"Repeated"`
 	// The number of entries per page in a paged query. Maximum value: 100. Default value: 20.
 	//
@@ -146,7 +146,7 @@ type DescribeInterAuthStatisticsSummaryResponseBodyPageData struct {
 	//
 	// 20
 	Count *int64 `json:"Count,omitempty" xml:"Count,omitempty"`
-	// The domain name. Queries the transfer records of the specified domain name.
+	// The domain name, used to query the transfer records of a specified domain name.
 	//
 	// example:
 	//
@@ -170,15 +170,15 @@ type DescribeInterAuthStatisticsSummaryResponseBodyPageData struct {
 	//
 	// 2227
 	PreviousCount *int64 `json:"PreviousCount,omitempty" xml:"PreviousCount,omitempty"`
-	// The protocol type of the DNS resolution query request. Valid values:
+	// The protocol type of the DNS query request. Valid values:
 	//
 	// - UDP
 	//
-	// - TCP.
+	// - TCP
 	//
 	// example:
 	//
-	// TCP%DF\\"
+	// TCP%DF\"
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
 	// The request record type.
 	//
@@ -210,7 +210,7 @@ type DescribeInterAuthStatisticsSummaryResponseBodyPageData struct {
 	//
 	// telecom
 	SourceIsp *string `json:"SourceIsp,omitempty" xml:"SourceIsp,omitempty"`
-	// The source region for copying the image. If not specified, a random region is selected.
+	// The source region of the image to be copied. If this parameter is not specified, a region is randomly selected.
 	//
 	// example:
 	//

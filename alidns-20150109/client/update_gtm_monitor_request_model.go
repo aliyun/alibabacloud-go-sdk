@@ -90,7 +90,7 @@ type UpdateGtmMonitorRequest struct {
 	//
 	// example:
 	//
-	// {\\"code\\":200,\\"path\\":\\"\\\\index.htm\\",\\"host\\":\\"aliyun.com\\"}
+	// {\"code\":200,\"path\":\"\\index.htm\",\"host\":\"aliyun.com\"}
 	MonitorExtendInfo *string `json:"MonitorExtendInfo,omitempty" xml:"MonitorExtendInfo,omitempty"`
 	// The health check protocol.
 	//

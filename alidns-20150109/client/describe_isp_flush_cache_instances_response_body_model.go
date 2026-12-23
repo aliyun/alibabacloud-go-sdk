@@ -24,12 +24,38 @@ type iDescribeIspFlushCacheInstancesResponseBody interface {
 }
 
 type DescribeIspFlushCacheInstancesResponseBody struct {
+	// The ISP cache refresh instances that match the query conditions.
 	IspFlushCacheInstances []*DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstances `json:"IspFlushCacheInstances,omitempty" xml:"IspFlushCacheInstances,omitempty" type:"Repeated"`
-	PageNumber             *int32                                                              `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize               *int32                                                              `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	RequestId              *string                                                             `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TotalItems             *int32                                                              `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
-	TotalPages             *int32                                                              `json:"TotalPages,omitempty" xml:"TotalPages,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries returned per page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of entries that match the query conditions.
+	//
+	// example:
+	//
+	// 1
+	TotalItems *int32 `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
+	// The total number of pages that match the query conditions.
+	//
+	// example:
+	//
+	// 1
+	TotalPages *int32 `json:"TotalPages,omitempty" xml:"TotalPages,omitempty"`
 }
 
 func (s DescribeIspFlushCacheInstancesResponseBody) String() string {
@@ -108,14 +134,50 @@ func (s *DescribeIspFlushCacheInstancesResponseBody) Validate() error {
 }
 
 type DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstances struct {
-	ExpireTime      *string                                                                    `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	ExpireTimestamp *int64                                                                     `json:"ExpireTimestamp,omitempty" xml:"ExpireTimestamp,omitempty"`
-	InstanceId      *string                                                                    `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	InstanceName    *string                                                                    `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	Isp             *string                                                                    `json:"Isp,omitempty" xml:"Isp,omitempty"`
-	QuotaInfo       *DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstancesQuotaInfo `json:"QuotaInfo,omitempty" xml:"QuotaInfo,omitempty" type:"Struct"`
-	Status          *string                                                                    `json:"Status,omitempty" xml:"Status,omitempty"`
-	VersionCode     *string                                                                    `json:"VersionCode,omitempty" xml:"VersionCode,omitempty"`
+	// The time when the instance expires. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.
+	//
+	// example:
+	//
+	// 2024-06-14T00:00Z
+	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
+	// The UNIX timestamp in milliseconds when the instance expires.
+	//
+	// example:
+	//
+	// 1718323200000
+	ExpireTimestamp *int64 `json:"ExpireTimestamp,omitempty" xml:"ExpireTimestamp,omitempty"`
+	// The ID of the cache refresh instance.
+	//
+	// example:
+	//
+	// instance-123
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The name of the cache refresh instance.
+	//
+	// example:
+	//
+	// updated-name
+	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	// The ISP to which the instance belongs. Valid values: TELECOM.
+	//
+	// example:
+	//
+	// TELECOM
+	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
+	// The cache refresh quota information for the instance.
+	QuotaInfo *DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstancesQuotaInfo `json:"QuotaInfo,omitempty" xml:"QuotaInfo,omitempty" type:"Struct"`
+	// The instance status. Valid values: NORMAL for normal, EXHAUSTED for quota exhausted, and EXPIRED for expired.
+	//
+	// example:
+	//
+	// NORMAL
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The version code of the plan associated with the instance.
+	//
+	// example:
+	//
+	// 1.0
+	VersionCode *string `json:"VersionCode,omitempty" xml:"VersionCode,omitempty"`
 }
 
 func (s DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstances) String() string {
@@ -208,7 +270,17 @@ func (s *DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstances) Valid
 }
 
 type DescribeIspFlushCacheInstancesResponseBodyIspFlushCacheInstancesQuotaInfo struct {
-	InstanceQuota     *int32 `json:"InstanceQuota,omitempty" xml:"InstanceQuota,omitempty"`
+	// The total cache refresh quota available to the instance.
+	//
+	// example:
+	//
+	// 0
+	InstanceQuota *int32 `json:"InstanceQuota,omitempty" xml:"InstanceQuota,omitempty"`
+	// The used cache refresh quota of the instance.
+	//
+	// example:
+	//
+	// 0
 	InstanceQuotaUsed *int32 `json:"InstanceQuotaUsed,omitempty" xml:"InstanceQuotaUsed,omitempty"`
 }
 

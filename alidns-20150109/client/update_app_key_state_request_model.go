@@ -18,9 +18,24 @@ type iUpdateAppKeyStateRequest interface {
 }
 
 type UpdateAppKeyStateRequest struct {
+	// The ID of the public DNS AppKey to query or operate.
+	//
+	// example:
+	//
+	// 123456_789012
 	AppKeyId *string `json:"AppKeyId,omitempty" xml:"AppKeyId,omitempty"`
-	Lang     *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	State    *string `json:"State,omitempty" xml:"State,omitempty"`
+	// Specifies the language for requests and responses. Valid values: zh for Chinese, en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The target status of the AppKey. Valid values: OPENED indicates that the AppKey is enabled, and CLOSED indicates that the AppKey is disabled.
+	//
+	// example:
+	//
+	// OPENED
+	State *string `json:"State,omitempty" xml:"State,omitempty"`
 }
 
 func (s UpdateAppKeyStateRequest) String() string {

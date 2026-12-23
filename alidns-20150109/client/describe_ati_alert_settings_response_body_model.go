@@ -20,11 +20,11 @@ type iDescribeAtiAlertSettingsResponseBody interface {
 }
 
 type DescribeAtiAlertSettingsResponseBody struct {
-	// The details about the access denial. This field is returned only when the RAM authentication fails.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	AlertConfig        *DescribeAtiAlertSettingsResponseBodyAlertConfig        `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty" type:"Struct"`
 	AlertGroup         *DescribeAtiAlertSettingsResponseBodyAlertGroup         `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -102,13 +102,13 @@ type DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail struct {
 	//
 	// UpdateRspDomainServerProhibitStatusForGatewayOte
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The ID of the authorization principal owner.
+	// The ID of the owner of the authorized principal.
 	//
 	// example:
 	//
@@ -120,17 +120,17 @@ type DescribeAtiAlertSettingsResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny.
+	// - ExplicitDeny: Explicitly denied.
 	//
-	// - ImplicitDeny: implicit deny.
+	// - ImplicitDeny: Implicitly denied.
 	//
 	// example:
 	//

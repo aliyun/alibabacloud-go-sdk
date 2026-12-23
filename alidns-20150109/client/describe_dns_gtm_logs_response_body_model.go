@@ -25,19 +25,19 @@ type iDescribeDnsGtmLogsResponseBody interface {
 
 type DescribeDnsGtmLogsResponseBody struct {
 	Logs *DescribeDnsGtmLogsResponseBodyLogs `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Struct"`
-	// The page number. The value starts from 1. The default value is 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page. The maximum value is 100. The default value is 20.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//

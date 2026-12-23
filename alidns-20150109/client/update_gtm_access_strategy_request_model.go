@@ -24,19 +24,19 @@ type iUpdateGtmAccessStrategyRequest interface {
 }
 
 type UpdateGtmAccessStrategyRequest struct {
-	// The source of the DNS requests.
+	// The source of the resolution request.
 	//
 	// example:
 	//
 	// ["default", "mobile"]
 	AccessLines *string `json:"AccessLines,omitempty" xml:"AccessLines,omitempty"`
-	// The ID of the primary address pool collection.
+	// The ID of the primary address pool set.
 	//
 	// example:
 	//
 	// hrsix
 	DefaultAddrPoolId *string `json:"DefaultAddrPoolId,omitempty" xml:"DefaultAddrPoolId,omitempty"`
-	// The ID of the failover address pool collection.
+	// The ID of the failover address pool set.
 	//
 	// example:
 	//
@@ -48,7 +48,7 @@ type UpdateGtmAccessStrategyRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The ID of the access policy.
+	// The policy ID.
 	//
 	// This parameter is required.
 	//
@@ -56,11 +56,11 @@ type UpdateGtmAccessStrategyRequest struct {
 	//
 	// hrmxc
 	StrategyId *string `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
-	// The name of the access policy.
+	// The policy name.
 	//
 	// example:
 	//
-	// 访问策略测试
+	// Access policy test
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
 }
 

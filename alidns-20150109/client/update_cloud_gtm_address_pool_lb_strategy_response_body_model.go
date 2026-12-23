@@ -18,23 +18,23 @@ type iUpdateCloudGtmAddressPoolLbStrategyResponseBody interface {
 }
 
 type UpdateCloudGtmAddressPoolLbStrategyResponseBody struct {
-	// The unique ID of the address pool.
+	// The ID of the address pool.
 	//
 	// example:
 	//
 	// pool-89528023225442****
 	AddressPoolId *string `json:"AddressPoolId,omitempty" xml:"AddressPoolId,omitempty"`
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// B57C121B-A45F-44D8-A9B2-13E5A5044195
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful.
+	// Indicates whether the update operation was successful. Valid values:
 	//
-	// - true: The request was successful.
+	// - true: The operation was successful.
 	//
-	// - false: The request failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

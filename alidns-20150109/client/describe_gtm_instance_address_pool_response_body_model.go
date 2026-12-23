@@ -40,7 +40,7 @@ type iDescribeGtmInstanceAddressPoolResponseBody interface {
 }
 
 type DescribeGtmInstanceAddressPoolResponseBody struct {
-	// The number of addresses in the address pool.
+	// The number of addresses.
 	//
 	// example:
 	//
@@ -53,13 +53,13 @@ type DescribeGtmInstanceAddressPoolResponseBody struct {
 	// 1234abc
 	AddrPoolId *string                                          `json:"AddrPoolId,omitempty" xml:"AddrPoolId,omitempty"`
 	Addrs      *DescribeGtmInstanceAddressPoolResponseBodyAddrs `json:"Addrs,omitempty" xml:"Addrs,omitempty" type:"Struct"`
-	// The time when the address pool was created.
+	// The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2017-12-28T13:08Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the address pool was created. This is a UNIX timestamp.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -79,11 +79,11 @@ type DescribeGtmInstanceAddressPoolResponseBody struct {
 	MonitorConfigId *string `json:"MonitorConfigId,omitempty" xml:"MonitorConfigId,omitempty"`
 	// The monitoring status. Valid values:
 	//
-	// - **OPEN**: Enabled
+	// - **OPEN**: Enabled.
 	//
-	// - **CLOSE**: Disabled
+	// - **CLOSE**: Disabled.
 	//
-	// - **UNCONFIGURED**: Not configured
+	// - **UNCONFIGURED**: Unconfigured.
 	//
 	// example:
 	//
@@ -93,9 +93,9 @@ type DescribeGtmInstanceAddressPoolResponseBody struct {
 	//
 	// example:
 	//
-	// 名称
+	// Name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -103,9 +103,9 @@ type DescribeGtmInstanceAddressPoolResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The availability status of the address pool. Valid values:
 	//
-	// - **AVAILABLE**: The address pool is available.
+	// - **AVAILABLE**: Available.
 	//
-	// - **NOT_AVAILABLE**: The address pool is unavailable.
+	// - **NOT_AVAILABLE**: Unavailable.
 	//
 	// example:
 	//
@@ -113,21 +113,21 @@ type DescribeGtmInstanceAddressPoolResponseBody struct {
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 	// The type of the address pool. Valid values:
 	//
-	// - **IP**: IP address
+	// - **IP**: IP address.
 	//
-	// - **DOMAIN**: Domain name
+	// - **DOMAIN**: Domain name.
 	//
 	// example:
 	//
 	// IP
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The time when the address pool was last updated.
+	// The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2017-12-28T13:08Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The time when the address pool was last updated. This is a UNIX timestamp.
+	// The update timestamp.
 	//
 	// example:
 	//

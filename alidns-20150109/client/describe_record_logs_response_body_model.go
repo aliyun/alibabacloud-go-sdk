@@ -28,7 +28,7 @@ type DescribeRecordLogsResponseBody struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of logs returned on the current page.
+	// The number of log entries returned in the current query.
 	//
 	// example:
 	//
@@ -41,7 +41,7 @@ type DescribeRecordLogsResponseBody struct {
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of logs.
+	// The total number of log entries.
 	//
 	// example:
 	//

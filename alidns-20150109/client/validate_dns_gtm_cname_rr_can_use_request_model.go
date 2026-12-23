@@ -24,17 +24,52 @@ type iValidateDnsGtmCnameRrCanUseRequest interface {
 }
 
 type ValidateDnsGtmCnameRrCanUseRequest struct {
+	// The CNAME access mode. Valid values: CUSTOM (custom), SYSTEM_ASSIGN (system-assigned).
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// CUSTOM
 	CnameMode *string `json:"CnameMode,omitempty" xml:"CnameMode,omitempty"`
+	// The custom CNAME host record to be checked.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// www
 	CnameRr *string `json:"CnameRr,omitempty" xml:"CnameRr,omitempty"`
+	// The CNAME access type. Valid values: PUBLIC (Internet-facing).
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// PUBLIC
 	CnameType *string `json:"CnameType,omitempty" xml:"CnameType,omitempty"`
+	// The primary domain name used for CNAME access.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// example.com
 	CnameZone *string `json:"CnameZone,omitempty" xml:"CnameZone,omitempty"`
+	// The ID of the GTM instance whose hostname is to be checked.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// gtm-cn-wwo3a3hbz**
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	Lang       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The language of the response. Valid values: zh for Chinese, en for English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 
 func (s ValidateDnsGtmCnameRrCanUseRequest) String() string {

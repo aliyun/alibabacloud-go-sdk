@@ -14,7 +14,7 @@ type iUpdateRecursionZoneProxyPatternResponseBody interface {
 }
 
 type UpdateRecursionZoneProxyPatternResponseBody struct {
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//

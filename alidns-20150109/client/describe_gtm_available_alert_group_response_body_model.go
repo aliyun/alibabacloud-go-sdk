@@ -16,11 +16,11 @@ type iDescribeGtmAvailableAlertGroupResponseBody interface {
 }
 
 type DescribeGtmAvailableAlertGroupResponseBody struct {
-	// The available alert contact groups.
+	// The available alert groups.
 	//
 	// example:
 	//
-	// [\\"研发组\\",\\"GTM测试组\\"]
+	// ["R&D Group","GTM Test Group"]
 	AvailableAlertGroup *string `json:"AvailableAlertGroup,omitempty" xml:"AvailableAlertGroup,omitempty"`
 	// The unique request ID.
 	//

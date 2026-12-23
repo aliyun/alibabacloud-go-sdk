@@ -16,7 +16,17 @@ type iRemovePdnsUdpIpSegmentRequest interface {
 }
 
 type RemovePdnsUdpIpSegmentRequest struct {
-	Ip   *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The IP address of the enterprise recursive gateway for public DNS.
+	//
+	// example:
+	//
+	// 39.165.97.159
+	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 

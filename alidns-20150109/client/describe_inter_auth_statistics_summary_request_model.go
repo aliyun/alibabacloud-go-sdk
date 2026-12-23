@@ -42,7 +42,7 @@ type iDescribeInterAuthStatisticsSummaryRequest interface {
 type DescribeInterAuthStatisticsSummaryRequest struct {
 	// The sort direction. Valid values:
 	//
-	// - DESC (default): descending order
+	// - DESC: descending order. This is the default value.
 	//
 	// - ASC: ascending order.
 	//
@@ -56,15 +56,15 @@ type DescribeInterAuthStatisticsSummaryRequest struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The end time of the query. The value is a UNIX timestamp in milliseconds.
+	// The end time of the query (timestamp, in milliseconds).
 	//
-	// 	Warning: If the query time range is large and the domain name has an excessive volume of resolution logs, the query may time out or return inaccurate results..
+	// 	Warning: If the query time span is too large and the volume of resolution logs for the queried domain name is too high, the query may time out or return inaccurate results.
 	//
 	// example:
 	//
 	// 1741526400000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// Used for the report of subdomain names with sudden increases or decreases in request volume.
+	// The growth type used in the report for subdomains with sudden spikes or drops in request volume.
 	//
 	// example:
 	//
@@ -74,7 +74,7 @@ type DescribeInterAuthStatisticsSummaryRequest struct {
 	GrowType *string `json:"GrowType,omitempty" xml:"GrowType,omitempty"`
 	// The sort parameter. Valid values:
 	//
-	// - createDate: sorts by creation time (default if left empty)
+	// - createDate: sorts by creation time. If this parameter is empty, the results are sorted by creation time by default.
 	//
 	// - expireDate: sorts by expiration time.
 	//
@@ -82,7 +82,7 @@ type DescribeInterAuthStatisticsSummaryRequest struct {
 	//
 	// default
 	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	// The page number. The value starts from 1. Default value: 1.
+	// The current page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -96,9 +96,9 @@ type DescribeInterAuthStatisticsSummaryRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The sampling period. Valid values:
 	//
-	// - DAY: day
+	// - DAY: day.
 	//
-	// - WEEK: week
+	// - WEEK: week.
 	//
 	// - MONTH: month.
 	//
@@ -118,45 +118,49 @@ type DescribeInterAuthStatisticsSummaryRequest struct {
 	//
 	// ap-southeast-3
 	ServerRegion *string `json:"ServerRegion,omitempty" xml:"ServerRegion,omitempty"`
-	// The route type. Valid values: cloud: cloud route. local: on-premises route.
+	// The route type. Valid values:
+	//
+	// - cloud: cloud routes.
+	//
+	// - local: on-premises routes.
 	//
 	// example:
 	//
 	// File
 	SourceType *string `json:"SourceType,omitempty" xml:"SourceType,omitempty"`
-	// The start time of the query. The value is a UNIX timestamp in milliseconds.
+	// The start time of the query (timestamp, in milliseconds).
 	//
 	// example:
 	//
 	// 1516779348000
 	StartTimestamp *int64 `json:"StartTimestamp,omitempty" xml:"StartTimestamp,omitempty"`
-	// The type of statistical metric.
+	// The type of the statistical metric.
 	//
 	// example:
 	//
 	// QTYPE_RATIO
 	//
-	// 枚举值：
+	// Valid values:
 	//
-	// QTYPE_RATIO：DNS请求记录类型占比
+	// - QTYPE_RATIO: the proportion of DNS request record types
 	//
-	// RCODE_DOMAIN：否定应答域名TOP排行
+	// - RCODE_DOMAIN: the top domain names with negative responses
 	//
-	// RCODE_SOURCE_IP：某否定应答域名的请求源地址TOP排行
+	// - RCODE_SOURCE_IP: the top source IP addresses for a specific domain name with negative responses
 	//
-	// REQUEST_ZONE：域名请求量排行（zone级别）
+	// - REQUEST_ZONE: the ranking of domain name request volumes at the zone level
 	//
-	// REQUEST_DOMAIN：子域名请求量排行（domain name级别）
+	// - REQUEST_DOMAIN: the ranking of subdomain request volumes at the domain name level
 	//
-	// SOURCE_REGION：请求来源地域分布
+	// - SOURCE_REGION: the geographical distribution of request sources
 	//
-	// SOURCE_ISP：请求来源运营商（ISP）分布
+	// - SOURCE_ISP: the Internet Service Provider (ISP) distribution of request sources
 	//
-	// SOURCE_IP：请求源IP详情（含地域、运营商、占比）
+	// - SOURCE_IP: the details of source IP addresses, including region, ISP, and proportion
 	//
-	// LINE_HIT：解析线路命中详情
+	// - LINE_HIT: the details of resolution line hits
 	//
-	// LINE_RATIO：解析线路流量占比
+	// - LINE_RATIO: the traffic proportion of resolution lines
 	StatisticalType *string `json:"StatisticalType,omitempty" xml:"StatisticalType,omitempty"`
 	// The zone name.
 	//

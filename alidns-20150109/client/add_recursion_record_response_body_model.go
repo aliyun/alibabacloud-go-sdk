@@ -24,17 +24,17 @@ type AddRecursionRecordResponseBody struct {
 	//
 	// 173671468000010
 	RecordId *string `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: Successful.
 	//
-	// - false: The operation failed.
+	// - false: Failed.
 	//
 	// example:
 	//

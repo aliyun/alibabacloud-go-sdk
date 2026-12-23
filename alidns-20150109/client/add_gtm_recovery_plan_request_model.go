@@ -20,7 +20,7 @@ type iAddGtmRecoveryPlanRequest interface {
 }
 
 type AddGtmRecoveryPlanRequest struct {
-	// The IDs of the faulty address pools.
+	// The list of fault address pool IDs.
 	//
 	// This parameter is required.
 	//
@@ -28,7 +28,7 @@ type AddGtmRecoveryPlanRequest struct {
 	//
 	// ["hra0or"]
 	FaultAddrPool *string `json:"FaultAddrPool,omitempty" xml:"FaultAddrPool,omitempty"`
-	// The language of the user.
+	// The user language.
 	//
 	// example:
 	//

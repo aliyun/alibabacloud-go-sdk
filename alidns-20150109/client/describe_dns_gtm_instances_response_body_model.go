@@ -24,21 +24,21 @@ type iDescribeDnsGtmInstancesResponseBody interface {
 }
 
 type DescribeDnsGtmInstancesResponseBody struct {
-	// The list of Global Traffic Manager (GTM) instances.
+	// The list of GTM instances.
 	GtmInstances []*DescribeDnsGtmInstancesResponseBodyGtmInstances `json:"GtmInstances,omitempty" xml:"GtmInstances,omitempty" type:"Repeated"`
-	// The number of the page returned. The value starts from **1**. Default value: **1**.
+	// The number of the current page. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: 100. Default value: 20.
+	// The number of entries per page in a paging query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 1
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
@@ -134,27 +134,27 @@ func (s *DescribeDnsGtmInstancesResponseBody) Validate() error {
 }
 
 type DescribeDnsGtmInstancesResponseBodyGtmInstances struct {
-	// The configuration of the instance.
+	// The configuration information of the instance.
 	Config *DescribeDnsGtmInstancesResponseBodyGtmInstancesConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The time when the instance was created.
+	// The creation time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2020-10-14T06:58Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The timestamp that indicates when the instance was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
 	// 1602658709000
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The time when the instance expires.
+	// The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2020-10-14T06:58Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The timestamp that indicates when the instance expires.
+	// The UNIX timestamp of the time when the instance expires.
 	//
 	// example:
 	//
@@ -166,9 +166,9 @@ type DescribeDnsGtmInstancesResponseBodyGtmInstances struct {
 	//
 	// gtm-cn-wwo3a3hbz**
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The billing method. Valid value:
+	// The billing method. Valid values:
 	//
-	// - Subscription
+	// - Subscription: subscription.
 	//
 	// example:
 	//
@@ -180,13 +180,13 @@ type DescribeDnsGtmInstancesResponseBodyGtmInstances struct {
 	//
 	// resourceGroupid123
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The total quota of text message notifications.
+	// The total number of SMS notifications.
 	//
 	// example:
 	//
 	// 1
 	SmsQuota *int32 `json:"SmsQuota,omitempty" xml:"SmsQuota,omitempty"`
-	// The total number of health check tasks.
+	// The total number of probe tasks.
 	//
 	// example:
 	//
@@ -335,15 +335,15 @@ func (s *DescribeDnsGtmInstancesResponseBodyGtmInstances) Validate() error {
 type DescribeDnsGtmInstancesResponseBodyGtmInstancesConfig struct {
 	// The alert notification methods.
 	AlertConfig []*DescribeDnsGtmInstancesResponseBodyGtmInstancesConfigAlertConfig `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty" type:"Repeated"`
-	// The alert contact group. The value is a JSON-formatted list of strings.
+	// The alert group. The value is a JSON array of strings.
 	//
 	// example:
 	//
 	// ["test1","test2"]
 	AlertGroup *string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty"`
-	// The type of the CNAME domain name used for access. Valid value:
+	// The CNAME access domain name type. Valid values:
 	//
-	// - PUBLIC: for Internet access
+	// - PUBLIC: public network.
 	//
 	// example:
 	//
@@ -355,45 +355,45 @@ type DescribeDnsGtmInstancesResponseBodyGtmInstancesConfig struct {
 	//
 	// instanceTest
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The method to access the instance over the Internet using a CNAME record. Valid values:
+	// The public CNAME access mode. Valid values:
 	//
-	// - CUSTOM: custom
+	// - CUSTOM: custom.
 	//
-	// - SYSTEM_ASSIGN: system-assigned (This feature is disabled.)
+	// - SYSTEM_ASSIGN: system-assigned. This feature is disabled.
 	//
 	// example:
 	//
 	// CUSTOM
 	PublicCnameMode *string `json:"PublicCnameMode,omitempty" xml:"PublicCnameMode,omitempty"`
-	// The hostname for Internet access.
+	// The hostname for public network access.
 	//
 	// example:
 	//
 	// test.rr
 	PublicRr *string `json:"PublicRr,omitempty" xml:"PublicRr,omitempty"`
-	// The user\\"s service domain name that is accessible over the Internet.
+	// The public business domain name of the user.
 	//
 	// example:
 	//
 	// dns-example.top
 	PublicUserDomainName *string `json:"PublicUserDomainName,omitempty" xml:"PublicUserDomainName,omitempty"`
-	// The domain name used for Internet access.
+	// The domain name for public network access.
 	//
 	// example:
 	//
 	// gtm-cn-wwo3a3hbz**.dns-example.top
 	PublicZoneName *string `json:"PublicZoneName,omitempty" xml:"PublicZoneName,omitempty"`
-	// The mode of the access policy. Valid values:
+	// The access policy mode. Valid values:
 	//
-	// - LATENCY: latency-based
+	// - LATENCY: latency-based.
 	//
-	// - GEO: geography-based
+	// - GEO: geolocation-based.
 	//
 	// example:
 	//
 	// GEO
 	StrategyMode *string `json:"StrategyMode,omitempty" xml:"StrategyMode,omitempty"`
-	// The global TTL.
+	// The global time-to-live (TTL).
 	//
 	// example:
 	//
@@ -513,47 +513,47 @@ func (s *DescribeDnsGtmInstancesResponseBodyGtmInstancesConfig) Validate() error
 }
 
 type DescribeDnsGtmInstancesResponseBodyGtmInstancesConfigAlertConfig struct {
-	// Indicates whether DingTalk notifications are configured. Valid values:
+	// Specifies whether DingTalk alert notifications are configured. Valid values:
 	//
-	// - true: configured
+	// - true: configured.
 	//
-	// - false or null: not configured
+	// - false or null: not configured.
 	//
 	// example:
 	//
 	// true
 	DingtalkNotice *string `json:"DingtalkNotice,omitempty" xml:"DingtalkNotice,omitempty"`
-	// Indicates whether email notifications are configured. Valid values:
+	// Specifies whether email notifications are configured. Valid values:
 	//
-	// - true: configured
+	// - true: configured.
 	//
-	// - false or null: not configured
+	// - false or null: not configured.
 	//
 	// example:
 	//
 	// true
 	EmailNotice *string `json:"EmailNotice,omitempty" xml:"EmailNotice,omitempty"`
-	// The type of the alert event. Valid values:
+	// The alert event type. Valid values:
 	//
-	// - ADDR_ALERT: The address is unavailable.
+	// - ADDR_ALERT: address unavailable
 	//
-	// - ADDR_RESUME: The address is restored.
+	// - ADDR_RESUME: address recovered
 	//
-	// - ADDR_POOL_GROUP_UNAVAILABLE: The address pool collection is unavailable.
+	// - ADDR_POOL_GROUP_UNAVAILABLE: address pool group unavailable
 	//
-	// - ADDR_POOL_GROUP_AVAILABLE: The address pool collection is restored.
+	// - ADDR_POOL_GROUP_AVAILABLE: address pool group recovered
 	//
-	// - ACCESS_STRATEGY_POOL_GROUP_SWITCH: A switchover occurs between the primary and secondary address pools.
+	// - ACCESS_STRATEGY_POOL_GROUP_SWITCH: primary and secondary address pool switchover
 	//
 	// example:
 	//
 	// ADDR_ALERT
 	NoticeType *string `json:"NoticeType,omitempty" xml:"NoticeType,omitempty"`
-	// Indicates whether text message notifications are configured. Valid values:
+	// Specifies whether SMS notifications are configured. Valid values:
 	//
-	// - true: configured
+	// - true: configured.
 	//
-	// - false or null: not configured
+	// - false or null: not configured.
 	//
 	// example:
 	//
@@ -610,25 +610,25 @@ func (s *DescribeDnsGtmInstancesResponseBodyGtmInstancesConfigAlertConfig) Valid
 }
 
 type DescribeDnsGtmInstancesResponseBodyGtmInstancesUsedQuota struct {
-	// The total number of DingTalk messages that were sent.
+	// The total number of sent DingTalk messages.
 	//
 	// example:
 	//
 	// 100
 	DingtalkUsedCount *int32 `json:"DingtalkUsedCount,omitempty" xml:"DingtalkUsedCount,omitempty"`
-	// The total number of emails that were sent.
+	// The total number of sent emails.
 	//
 	// example:
 	//
 	// 100
 	EmailUsedCount *int32 `json:"EmailUsedCount,omitempty" xml:"EmailUsedCount,omitempty"`
-	// The total number of text messages that were sent.
+	// The total number of sent SMS messages.
 	//
 	// example:
 	//
 	// 100
 	SmsUsedCount *int32 `json:"SmsUsedCount,omitempty" xml:"SmsUsedCount,omitempty"`
-	// The number of health check tasks that were created.
+	// The number of created probe tasks.
 	//
 	// example:
 	//

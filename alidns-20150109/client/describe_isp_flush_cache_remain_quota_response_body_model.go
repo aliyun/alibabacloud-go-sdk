@@ -16,8 +16,18 @@ type iDescribeIspFlushCacheRemainQuotaResponseBody interface {
 }
 
 type DescribeIspFlushCacheRemainQuotaResponseBody struct {
-	RequestId          *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TelecomRemainQuota *int32  `json:"TelecomRemainQuota,omitempty" xml:"TelecomRemainQuota,omitempty"`
+	// The unique request ID.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The remaining cache refresh quota for the telecommunications service provider.
+	//
+	// example:
+	//
+	// 0
+	TelecomRemainQuota *int32 `json:"TelecomRemainQuota,omitempty" xml:"TelecomRemainQuota,omitempty"`
 }
 
 func (s DescribeIspFlushCacheRemainQuotaResponseBody) String() string {

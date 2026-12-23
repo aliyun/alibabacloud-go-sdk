@@ -16,17 +16,17 @@ type iUpdateCloudGtmGlobalAlertResponseBody interface {
 }
 
 type UpdateCloudGtmGlobalAlertResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// B57C121B-A45F-44D8-A9B2-13E5A5044195
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the global alert configuration was successfully updated. Valid values:
+	// Indicates whether the global alert configuration was updated. Valid values:
 	//
-	// - `true`: The update was successful.
+	// - true: The operation was successful.
 	//
-	// - `false`: The update failed.
+	// - false: The operation failed.
 	//
 	// example:
 	//

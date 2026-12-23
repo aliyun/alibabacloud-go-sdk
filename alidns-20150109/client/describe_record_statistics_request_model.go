@@ -64,7 +64,7 @@ type DescribeRecordStatisticsRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The host record. For example, to resolve www\\.example.com, set this parameter to www.
+	// The host record. For example, to resolve www\.example.com, set this parameter to www.
 	//
 	// This parameter is required.
 	//

@@ -14,7 +14,7 @@ type iDescribePdnsUserInfoRequest interface {
 }
 
 type DescribePdnsUserInfoRequest struct {
-	// The language of the request and response. The default value is **zh**. Valid values:
+	// Sets the language for requests and responses. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//

@@ -30,19 +30,19 @@ type iDescribeDnsProductInstancesRequest interface {
 type DescribeDnsProductInstancesRequest struct {
 	// The sorting order. Valid values:
 	//
-	// - DESC: Descending order. This is the default value.
+	// - DESC: descending order. If this parameter is left empty, the instances are sorted in descending order by default.
 	//
-	// - ASC: Ascending order.
+	// - ASC: ascending order.
 	//
 	// example:
 	//
 	// DESC
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The type of the domain name. This parameter is not case-sensitive. Valid values:
+	// The domain name type. This parameter is not case-sensitive. Valid values:
 	//
-	// - PUBLIC: authoritative domain name (default)
+	// - PUBLIC: authoritative hosted domain name. Default value.
 	//
-	// - CACHE: authoritative proxy domain name
+	// - CACHE: authoritative proxy domain name.
 	//
 	// example:
 	//
@@ -50,21 +50,21 @@ type DescribeDnsProductInstancesRequest struct {
 	DomainType *string `json:"DomainType,omitempty" xml:"DomainType,omitempty"`
 	// The language of the response. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
-	// Default value: en
+	// Default value: en.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The field to sort the results by. Valid values:
+	// The sorting parameter. Valid values:
 	//
-	// - createDate: Sorts the results by creation time. This is the default value.
+	// - createDate: sorts by creation time. If this parameter is left empty, the instances are sorted by creation time by default.
 	//
-	// - expireDate: Sorts the results by expiration time.
+	// - expireDate: sorts by expiration time.
 	//
 	// example:
 	//
@@ -76,19 +76,19 @@ type DescribeDnsProductInstancesRequest struct {
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+	// The paging Settings for the number of entries to return on each page in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The client\\"s IP address.
+	// The IP address of the client.
 	//
 	// example:
 	//
 	// 192.0.2.0
 	UserClientIp *string `json:"UserClientIp,omitempty" xml:"UserClientIp,omitempty"`
-	// The edition code of the Alibaba Cloud DNS instance.
+	// The code of the Alibaba Cloud DNS product.
 	//
 	// example:
 	//

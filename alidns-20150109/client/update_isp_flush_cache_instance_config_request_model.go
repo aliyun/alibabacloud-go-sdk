@@ -18,11 +18,28 @@ type iUpdateIspFlushCacheInstanceConfigRequest interface {
 }
 
 type UpdateIspFlushCacheInstanceConfigRequest struct {
+	// The ID of the cache refresh instance to modify.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// instance-123
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The new name of the instance.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// updated-name
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	Lang         *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The language of the response. Valid values: zh: Chinese, en: English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 
 func (s UpdateIspFlushCacheInstanceConfigRequest) String() string {

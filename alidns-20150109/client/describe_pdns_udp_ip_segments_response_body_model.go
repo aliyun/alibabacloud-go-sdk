@@ -24,12 +24,38 @@ type iDescribePdnsUdpIpSegmentsResponseBody interface {
 }
 
 type DescribePdnsUdpIpSegmentsResponseBody struct {
+	// The list of IP address segments.
 	IpSegments []*DescribePdnsUdpIpSegmentsResponseBodyIpSegments `json:"IpSegments,omitempty" xml:"IpSegments,omitempty" type:"Repeated"`
-	PageNumber *int64                                             `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize   *int64                                             `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	RequestId  *string                                            `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TotalCount *int64                                             `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	TotalPages *string                                            `json:"TotalPages,omitempty" xml:"TotalPages,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 2
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of records.
+	//
+	// example:
+	//
+	// 3
+	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The total number of pages.
+	//
+	// example:
+	//
+	// 1
+	TotalPages *string `json:"TotalPages,omitempty" xml:"TotalPages,omitempty"`
 }
 
 func (s DescribePdnsUdpIpSegmentsResponseBody) String() string {
@@ -108,15 +134,64 @@ func (s *DescribePdnsUdpIpSegmentsResponseBody) Validate() error {
 }
 
 type DescribePdnsUdpIpSegmentsResponseBodyIpSegments struct {
-	CreateDate      *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	CreateTimestamp *int64  `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	Id              *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	Ip              *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
-	Mask            *int64  `json:"Mask,omitempty" xml:"Mask,omitempty"`
-	Name            *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	SecretKey       *string `json:"SecretKey,omitempty" xml:"SecretKey,omitempty"`
-	State           *string `json:"State,omitempty" xml:"State,omitempty"`
-	UpdateDate      *string `json:"UpdateDate,omitempty" xml:"UpdateDate,omitempty"`
+	// The creation time.
+	//
+	// example:
+	//
+	// 2025-04-30 19:08:23
+	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
+	// The creation UNIX timestamp.
+	//
+	// example:
+	//
+	// 1718092411000
+	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
+	// The record ID.
+	//
+	// example:
+	//
+	// 210910498000011
+	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
+	// The IP address.
+	//
+	// example:
+	//
+	// 39.165.97.159
+	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The subnet mask.
+	//
+	// example:
+	//
+	// MD5
+	Mask *int64 `json:"Mask,omitempty" xml:"Mask,omitempty"`
+	// The name of the IP address segment.
+	//
+	// example:
+	//
+	// ali
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The SecretKey for the UDP access IP address segment configuration.
+	//
+	// example:
+	//
+	// 5cpxVpnSA-whK0lZzdfVJg
+	SecretKey *string `json:"SecretKey,omitempty" xml:"SecretKey,omitempty"`
+	// The status of the IP address segment. Valid values:
+	//
+	// - **active**: active.
+	//
+	// - **inuse**: in use.
+	//
+	// example:
+	//
+	// finacialLocked
+	State *string `json:"State,omitempty" xml:"State,omitempty"`
+	// The update time.
+	//
+	// example:
+	//
+	// 2025-05-30 20:08:23
+	UpdateDate *string `json:"UpdateDate,omitempty" xml:"UpdateDate,omitempty"`
 }
 
 func (s DescribePdnsUdpIpSegmentsResponseBodyIpSegments) String() string {

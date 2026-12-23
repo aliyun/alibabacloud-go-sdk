@@ -28,14 +28,54 @@ type iDescribeIspFlushCacheTasksRequest interface {
 }
 
 type DescribeIspFlushCacheTasksRequest struct {
-	Direction  *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
+	// The sort order. Valid values: ASC for ascending order and DESC for descending order.
+	//
+	// example:
+	//
+	// DESC
+	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
+	// Filters tasks by the domain name to refresh.
+	//
+	// example:
+	//
+	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// Filters tasks by the ID of the cache refresh instance.
+	//
+	// example:
+	//
+	// instance-123
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	Isp        *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
-	Lang       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	OrderBy    *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	PageNumber *int32  `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// Filters tasks by Internet service provider (ISP). Valid values: TELECOM (China Telecom).
+	//
+	// example:
+	//
+	// TELECOM
+	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
+	// The language of the returned information. Valid values: zh for Chinese and en for English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The field by which to sort the task list. Valid values: CREATE_DATE.
+	//
+	// example:
+	//
+	// CREATE_DATE
+	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
+	// The page number. Pages start from 1.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries to return on each page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 }
 
 func (s DescribeIspFlushCacheTasksRequest) String() string {

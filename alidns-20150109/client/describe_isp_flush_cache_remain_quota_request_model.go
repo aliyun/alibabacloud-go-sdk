@@ -14,6 +14,11 @@ type iDescribeIspFlushCacheRemainQuotaRequest interface {
 }
 
 type DescribeIspFlushCacheRemainQuotaRequest struct {
+	// The language of the response. Valid values: zh for Chinese, en for English.
+	//
+	// example:
+	//
+	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 

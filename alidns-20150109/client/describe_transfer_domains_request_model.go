@@ -26,55 +26,53 @@ type iDescribeTransferDomainsRequest interface {
 }
 
 type DescribeTransferDomainsRequest struct {
-	// The domain name. Use this parameter to query the transfer records of a specific domain name.
+	// The domain name. Specify a domain name to query its transfer records.
 	//
 	// example:
 	//
 	// example.top
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The ID of the source account. Use this parameter to query the list of domain names transferred from this account to the current account.
+	// The ID of the source account. Specify this parameter to view the list of domain names transferred from the specified account to the current account.
 	//
 	// example:
 	//
 	// 1*******
 	FromUserId *int64 `json:"FromUserId,omitempty" xml:"FromUserId,omitempty"`
-	// The language of the response.
+	// The language of the request and response. Valid values:
 	//
-	// Valid values:
+	// - zh: Chinese.
 	//
-	// zh: Chinese
+	// - en: English.
 	//
-	// en: English
-	//
-	// The default value is zh.
+	// Default value: zh.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. The value starts from 1. The default value is 1.
+	// The number of the current page. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. The maximum value is 100. The default value is 20.
+	// The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The ID of the destination account. Use this parameter to query the list of domain names transferred from the current account to this account.
+	// The ID of the destination account. Specify this parameter to view the list of domain names transferred from the current account to the specified account.
 	//
 	// example:
 	//
 	// 1*******
 	TargetUserId *int64 `json:"TargetUserId,omitempty" xml:"TargetUserId,omitempty"`
-	// The type of transfer. Valid values:
+	// The transfer type. Valid values:
 	//
-	// - IN: The list of domain names transferred to the current account.
+	// - IN: domain names transferred to the current account.
 	//
-	// - OUT: The list of domain names transferred from the current account.
+	// - OUT: domain names transferred from the current account.
 	//
 	// This parameter is required.
 	//

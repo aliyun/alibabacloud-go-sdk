@@ -16,9 +16,9 @@ type iDescribeInterAuthStatisticsGlobalOverviewResponseBody interface {
 }
 
 type DescribeInterAuthStatisticsGlobalOverviewResponseBody struct {
-	// The statistical data.
+	// The list of request volume data.
 	Data *DescribeInterAuthStatisticsGlobalOverviewResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -62,25 +62,25 @@ func (s *DescribeInterAuthStatisticsGlobalOverviewResponseBody) Validate() error
 }
 
 type DescribeInterAuthStatisticsGlobalOverviewResponseBodyData struct {
-	// The average success ratio.
+	// The average success rate.
 	//
 	// example:
 	//
 	// 72
 	AvgSuccessRatio *int64 `json:"AvgSuccessRatio,omitempty" xml:"AvgSuccessRatio,omitempty"`
-	// The change in the average success ratio compared to the previous statistical period.
+	// The trend of the average success rate.
 	//
 	// example:
 	//
 	// 75
 	AvgSuccessRatioTrend *int64 `json:"AvgSuccessRatioTrend,omitempty" xml:"AvgSuccessRatioTrend,omitempty"`
-	// The total resolve count.
+	// The total number of resolutions.
 	//
 	// example:
 	//
 	// 18349
 	TotalResolveCount *int64 `json:"TotalResolveCount,omitempty" xml:"TotalResolveCount,omitempty"`
-	// The change in the total resolve count compared to the previous statistical period.
+	// The trend of the total number of resolutions.
 	//
 	// example:
 	//

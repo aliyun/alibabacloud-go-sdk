@@ -26,15 +26,15 @@ type iListAtiRegistrantsRequest interface {
 }
 
 type ListAtiRegistrantsRequest struct {
-	// Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters in length.
+	// Ensures the idempotence of the request. Generate a unique value from your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.
 	//
-	// - If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+	// - If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
 	//
 	// example:
 	//
 	// eyJhbGciOiJIUzI1NiIsInR5cC.....
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The maximum number of records to return in this request.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
@@ -44,7 +44,7 @@ type ListAtiRegistrantsRequest struct {
 	//
 	// example:
 	//
-	// John Doe
+	// Zhang xx
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The token for the next query.
 	//
@@ -52,7 +52,7 @@ type ListAtiRegistrantsRequest struct {
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number. Minimum value: **1**. Default value: **1**.
+	// The page number. Pages start from page **1**. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -60,7 +60,7 @@ type ListAtiRegistrantsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of rows per page in a paged query. Maximum value: 100. Default value: 20.
+	// The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.
 	//
 	// This parameter is required.
 	//
@@ -68,11 +68,11 @@ type ListAtiRegistrantsRequest struct {
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The real-name verification status. Valid values:
+	// The real-name verification review status. Valid values:
 	//
 	// - Approved
 	//
-	// - Pending
+	// - Under review
 	//
 	// - Rejected
 	//

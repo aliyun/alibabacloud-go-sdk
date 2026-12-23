@@ -32,16 +32,62 @@ type iDescribeIspFlushCacheTaskResponseBody interface {
 }
 
 type DescribeIspFlushCacheTaskResponseBody struct {
-	CreateTime        *string                                                   `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	CreateTimestamp   *int64                                                    `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	DomainName        *string                                                   `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
+	//
+	// example:
+	//
+	// 2024-06-14T00:00Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The timestamp of the task creation time in milliseconds.
+	//
+	// example:
+	//
+	// 1718323200000
+	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
+	// The domain name refreshed by the task.
+	//
+	// example:
+	//
+	// example.com
+	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The list of cache refresh results returned by region.
 	FlushCacheResults []*DescribeIspFlushCacheTaskResponseBodyFlushCacheResults `json:"FlushCacheResults,omitempty" xml:"FlushCacheResults,omitempty" type:"Repeated"`
-	InstanceId        *string                                                   `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	InstanceName      *string                                                   `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	Isp               *string                                                   `json:"Isp,omitempty" xml:"Isp,omitempty"`
-	RequestId         *string                                                   `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TaskId            *string                                                   `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	TaskStatus        *string                                                   `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
+	// The ID of the cache refresh instance to which the task belongs.
+	//
+	// example:
+	//
+	// instance-123
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The name of the cache refresh instance to which the task belongs.
+	//
+	// example:
+	//
+	// updated-name
+	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	// The ISP refreshed by the task. A value of TELECOM indicates China Telecom.
+	//
+	// example:
+	//
+	// TELECOM
+	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
+	// The unique request ID.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The ID of the cache refresh task.
+	//
+	// example:
+	//
+	// 123
+	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.
+	//
+	// example:
+	//
+	// EXECUTING
+	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
 }
 
 func (s DescribeIspFlushCacheTaskResponseBody) String() string {
@@ -156,8 +202,14 @@ func (s *DescribeIspFlushCacheTaskResponseBody) Validate() error {
 }
 
 type DescribeIspFlushCacheTaskResponseBodyFlushCacheResults struct {
+	// The list of DNS node refresh results in the region.
 	DnsNodes []*DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodes `json:"DnsNodes,omitempty" xml:"DnsNodes,omitempty" type:"Repeated"`
-	Province *string                                                           `json:"Province,omitempty" xml:"Province,omitempty"`
+	// The province to which the DNS node belongs.
+	//
+	// example:
+	//
+	// Zhejiang Province
+	Province *string `json:"Province,omitempty" xml:"Province,omitempty"`
 }
 
 func (s DescribeIspFlushCacheTaskResponseBodyFlushCacheResults) String() string {
@@ -200,10 +252,26 @@ func (s *DescribeIspFlushCacheTaskResponseBodyFlushCacheResults) Validate() erro
 }
 
 type DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodes struct {
+	// The list of DNS records returned by the DNS node.
 	Answers []*DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodesAnswers `json:"Answers,omitempty" xml:"Answers,omitempty" type:"Repeated"`
-	NodeIp  *string                                                                  `json:"NodeIp,omitempty" xml:"NodeIp,omitempty"`
-	SpName  *string                                                                  `json:"SpName,omitempty" xml:"SpName,omitempty"`
-	Status  *string                                                                  `json:"Status,omitempty" xml:"Status,omitempty"`
+	// The IP address of the DNS node.
+	//
+	// example:
+	//
+	// 192.0.2.1
+	NodeIp *string `json:"NodeIp,omitempty" xml:"NodeIp,omitempty"`
+	// The name of the ISP to which the DNS node belongs.
+	//
+	// example:
+	//
+	// China Telecom
+	SpName *string `json:"SpName,omitempty" xml:"SpName,omitempty"`
+	// The cache refresh status of the DNS node.
+	//
+	// example:
+	//
+	// NOERROR
+	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
 }
 
 func (s DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodes) String() string {
@@ -264,10 +332,30 @@ func (s *DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodes) Validat
 }
 
 type DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodesAnswers struct {
-	Name   *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The domain name of the DNS record.
+	//
+	// example:
+	//
+	// example.com
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// The value of the DNS record.
+	//
+	// example:
+	//
+	// 192.0.2.1
 	Record *string `json:"Record,omitempty" xml:"Record,omitempty"`
-	Ttl    *int64  `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
-	Type   *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The TTL of the DNS record, in seconds.
+	//
+	// example:
+	//
+	// 600
+	Ttl *int64 `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
+	// The type of the DNS record, such as an A record.
+	//
+	// example:
+	//
+	// A
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s DescribeIspFlushCacheTaskResponseBodyFlushCacheResultsDnsNodesAnswers) String() string {

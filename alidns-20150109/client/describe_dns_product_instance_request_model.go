@@ -18,7 +18,9 @@ type iDescribeDnsProductInstanceRequest interface {
 }
 
 type DescribeDnsProductInstanceRequest struct {
-	// The instance ID. <props="china">You can call [DescribeDomainInfo](https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c4g.11186623.help-menu-search-29697.d_0) to obtain the instance ID.<props="intl">You can call [DescribeDomainInfo](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0) to obtain the instance ID.
+	// The instance ID. <props="china">You can retrieve the instance ID by calling [DescribeDomainInfo](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomaininfo).
+	//
+	// <props="intl">You can retrieve the instance ID by calling [DescribeDomainInfo](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0).
 	//
 	// This parameter is required.
 	//
@@ -32,7 +34,7 @@ type DescribeDnsProductInstanceRequest struct {
 	//
 	// - en: English
 	//
-	// Default: en
+	// Default value: en.
 	//
 	// example:
 	//

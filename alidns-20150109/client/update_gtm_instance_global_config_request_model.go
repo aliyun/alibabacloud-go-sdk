@@ -36,7 +36,7 @@ type UpdateGtmInstanceGlobalConfigRequest struct {
 	//
 	// example:
 	//
-	// [\\"研发组\\"]
+	// [\"研发组\"]
 	AlertGroup *string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty"`
 	// This parameter is required when you set **CnameMode*	- to **CUSTOM**. The value must be the primary domain name.
 	//

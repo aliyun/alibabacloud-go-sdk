@@ -18,23 +18,23 @@ type iDeleteCloudGtmAddressPoolResponseBody interface {
 }
 
 type DeleteCloudGtmAddressPoolResponseBody struct {
-	// The unique ID of the address pool.
+	// The ID of the IPAM pool.
 	//
 	// example:
 	//
 	// pool-89528023225442****
 	AddressPoolId *string `json:"AddressPoolId,omitempty" xml:"AddressPoolId,omitempty"`
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation was successful.
+	// Indicates whether the IPAM pool deletion operation is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: The operation is successful.
 	//
-	// - false: The operation failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//

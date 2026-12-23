@@ -26,7 +26,7 @@ type iDescribeInternetDnsLogsResponseBody interface {
 }
 
 type DescribeInternetDnsLogsResponseBody struct {
-	// Indicates whether the DNS resolution log query is precise.
+	// Indicates whether the DNS resolution log query is accurate.
 	//
 	// example:
 	//
@@ -39,13 +39,13 @@ type DescribeInternetDnsLogsResponseBody struct {
 	// 1
 	CurPage *int32                                   `json:"CurPage,omitempty" xml:"CurPage,omitempty"`
 	Logs    *DescribeInternetDnsLogsResponseBodyLogs `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Struct"`
-	// The number of entries returned per page.
+	// The page size for paging in a paged query.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

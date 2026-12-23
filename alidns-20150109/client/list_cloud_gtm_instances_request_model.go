@@ -28,37 +28,39 @@ type iListCloudGtmInstancesRequest interface {
 type ListCloudGtmInstancesRequest struct {
 	// The language of the response. Valid values:
 	//
-	// - zh-CN: Chinese.
+	// - zh-CN: Chinese
 	//
-	// - en-US: English.
+	// - en-US: English
 	//
 	// example:
 	//
 	// en-US
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
+	// The billing method of the instance.
+	//
 	// example:
 	//
 	// postpay/prepay
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// A client token that is used to ensure the idempotence of the request. Generate a unique value on the client. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
 	//
 	// example:
 	//
 	// 1ae05db4-10e7-11ef-b126-00163e24****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the GTM instance.
+	// The GTM instance ID.
 	//
 	// example:
 	//
 	// gtm-cn-jmp3qnw****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the instance. This helps you identify the business purpose of the instance.
+	// The name of the instance, which helps identify the business purpose of the instance.
 	//
 	// example:
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The page number. The value starts from **1**. The default value is **1**.
+	// The page number. Starting value: **1**. Default value: **1**.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +68,7 @@ type ListCloudGtmInstancesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+	// The paging Settings for a paged query specify the number of entries per page. Maximum value: **100**. Default value: **20**.
 	//
 	// This parameter is required.
 	//

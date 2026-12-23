@@ -20,7 +20,9 @@ type iAddCustomLineRequest interface {
 }
 
 type AddCustomLineRequest struct {
-	// The domain name.<props="china">Call the [DescribeDomains](https://help.aliyun.com/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c4g.11186623.help-menu-search-29697.d_0) operation to obtain the domain name.<props="intl">Call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to obtain the domain name.
+	// The domain name. <props="china">You can call the [DescribeDomains](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains) operation to query domain names.
+	//
+	// <props="intl">You can call the [DescribeDomains](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0) operation to query domain names.
 	//
 	// This parameter is required.
 	//
@@ -32,7 +34,7 @@ type AddCustomLineRequest struct {
 	//
 	// This parameter is required.
 	IpSegment []*AddCustomLineRequestIpSegment `json:"IpSegment,omitempty" xml:"IpSegment,omitempty" type:"Repeated"`
-	// The language of the request and response. Default value: **zh**. Valid values:
+	// Specifies the language of the request and response. Default value: **zh**. Valid values:
 	//
 	// - **zh**: Chinese
 	//
@@ -48,7 +50,7 @@ type AddCustomLineRequest struct {
 	//
 	// example:
 	//
-	// 北京线路
+	// Beijing line
 	LineName *string `json:"LineName,omitempty" xml:"LineName,omitempty"`
 }
 
@@ -110,13 +112,13 @@ func (s *AddCustomLineRequest) Validate() error {
 }
 
 type AddCustomLineRequestIpSegment struct {
-	// The end IP address of the segment.
+	// The end IP address of the IP address segment.
 	//
 	// example:
 	//
 	// 192.0.2.254
 	EndIp *string `json:"EndIp,omitempty" xml:"EndIp,omitempty"`
-	// The start IP address of the segment.
+	// The start IP address of the IP address segment.
 	//
 	// example:
 	//

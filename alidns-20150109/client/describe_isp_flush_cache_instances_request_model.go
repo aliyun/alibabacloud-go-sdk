@@ -28,14 +28,54 @@ type iDescribeIspFlushCacheInstancesRequest interface {
 }
 
 type DescribeIspFlushCacheInstancesRequest struct {
-	Direction  *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	Isp        *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
-	Keyword    *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	Lang       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	OrderBy    *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
-	PageNumber *int32  `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize   *int32  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	Type       *string `json:"Type,omitempty" xml:"Type,omitempty"`
+	// The sort order. Valid values: ASC for ascending order and DESC for descending order.
+	//
+	// example:
+	//
+	// DESC
+	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
+	// The Internet service provider (ISP) to filter by. Valid values: TELECOM.
+	//
+	// example:
+	//
+	// TELECOM
+	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
+	// The keyword used to query by instance ID or name.
+	//
+	// example:
+	//
+	// instance-123
+	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
+	// The language of the returned information. Valid values: zh for Chinese and en for English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The field used to sort the instance list. Valid values: EXPIRE_DATE.
+	//
+	// example:
+	//
+	// EXPIRE_DATE
+	OrderBy *string `json:"OrderBy,omitempty" xml:"OrderBy,omitempty"`
+	// The number of the page to return. Pages start from 1.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries to return on each page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The keyword type. Valid values: INSTANCE_ID for instance ID and INSTANCE_NAME for instance name.
+	//
+	// example:
+	//
+	// INSTANCE_ID
+	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
 }
 
 func (s DescribeIspFlushCacheInstancesRequest) String() string {

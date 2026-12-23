@@ -38,27 +38,27 @@ type iDescribeDnsGtmInstanceResponseBody interface {
 }
 
 type DescribeDnsGtmInstanceResponseBody struct {
-	// The instance configuration.
+	// The configuration of the instance.
 	Config *DescribeDnsGtmInstanceResponseBodyConfig `json:"Config,omitempty" xml:"Config,omitempty" type:"Struct"`
-	// The time when the instance was created.
+	// The time when the instance was created. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2020-10-14T06:58Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The UNIX timestamp when the instance was created.
+	// The creation timestamp of the instance.
 	//
 	// example:
 	//
 	// 1602656937000
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The expiration date.
+	// The time when the instance expires. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2020-10-14T06:58Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The UNIX timestamp when the instance expires.
+	// The time when the instance expires. The time is a UNIX timestamp.
 	//
 	// example:
 	//
@@ -70,15 +70,15 @@ type DescribeDnsGtmInstanceResponseBody struct {
 	//
 	// gtm-cn-wwo3a3hbz**
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The billing method.
+	// The billing method. Valid values:
 	//
-	// - Subscription: subscription
+	// - Subscription: Subscription.
 	//
 	// example:
 	//
 	// Subscription
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -90,13 +90,13 @@ type DescribeDnsGtmInstanceResponseBody struct {
 	//
 	// resourc*****
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The quota on the number of text message notifications.
+	// The total number of SMS notifications.
 	//
 	// example:
 	//
 	// 100
 	SmsQuota *int32 `json:"SmsQuota,omitempty" xml:"SmsQuota,omitempty"`
-	// The quota on the number of health check tasks.
+	// The total number of health check tasks.
 	//
 	// example:
 	//
@@ -253,15 +253,15 @@ func (s *DescribeDnsGtmInstanceResponseBody) Validate() error {
 
 type DescribeDnsGtmInstanceResponseBodyConfig struct {
 	AlertConfig *DescribeDnsGtmInstanceResponseBodyConfigAlertConfig `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty" type:"Struct"`
-	// The alert contact group. The value is a \\`List\\<string>\\` in JSON format.
+	// The alert group, formatted as a JSON array of strings.
 	//
 	// example:
 	//
 	// ["test1","test2"]
 	AlertGroup *string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty"`
-	// The type of the CNAME domain name used for access.
+	// The CNAME access domain name type. Valid values:
 	//
-	// - PUBLIC: Internet-facing
+	// - PUBLIC: Internet.
 	//
 	// example:
 	//
@@ -273,45 +273,45 @@ type DescribeDnsGtmInstanceResponseBodyConfig struct {
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The public access domain name.
+	// The Internet access domain name.
 	//
 	// example:
 	//
 	// gtm-cn-wwo3a3hbz**.example.com
 	PubicZoneName *string `json:"PubicZoneName,omitempty" xml:"PubicZoneName,omitempty"`
-	// The access method for the public CNAME.
+	// The Internet CNAME access method. Valid values:
 	//
-	// - CUSTOM: custom
+	// - CUSTOM: Custom.
 	//
-	// - SYSTEM_ASSIGN: system-assigned. This feature is disabled.
+	// - SYSTEM_ASSIGN: System-assigned. This feature is disabled.
 	//
 	// example:
 	//
 	// CUSTOM
 	PublicCnameMode *string `json:"PublicCnameMode,omitempty" xml:"PublicCnameMode,omitempty"`
-	// The hostname for public access.
+	// The Internet access hostname.
 	//
 	// example:
 	//
 	// test.rr
 	PublicRr *string `json:"PublicRr,omitempty" xml:"PublicRr,omitempty"`
-	// The user\\"s public service domain name.
+	// The Internet business domain name.
 	//
 	// example:
 	//
 	// example.com
 	PublicUserDomainName *string `json:"PublicUserDomainName,omitempty" xml:"PublicUserDomainName,omitempty"`
-	// The access policy mode.
+	// The access policy mode. Valid values:
 	//
-	// - LATENCY: latency-based
+	// - LATENCY: Latency-based.
 	//
-	// - GEO: geography-based
+	// - GEO: Geolocation-based.
 	//
 	// example:
 	//
 	// GEO
 	StrategyMode *string `json:"StrategyMode,omitempty" xml:"StrategyMode,omitempty"`
-	// The global TTL.
+	// The global time-to-live (TTL).
 	//
 	// example:
 	//
@@ -516,25 +516,25 @@ func (s *DescribeDnsGtmInstanceResponseBodyConfigAlertConfigAlertConfig) Validat
 }
 
 type DescribeDnsGtmInstanceResponseBodyUsedQuota struct {
-	// The number of DingTalk notifications that were sent.
+	// The total number of DingTalk messages sent.
 	//
 	// example:
 	//
 	// 123
 	DingtalkUsedCount *int32 `json:"DingtalkUsedCount,omitempty" xml:"DingtalkUsedCount,omitempty"`
-	// The number of email notifications that were sent.
+	// The total number of emails sent.
 	//
 	// example:
 	//
 	// 123
 	EmailUsedCount *int32 `json:"EmailUsedCount,omitempty" xml:"EmailUsedCount,omitempty"`
-	// The number of text messages that were sent.
+	// The total number of SMS messages sent.
 	//
 	// example:
 	//
 	// 123
 	SmsUsedCount *int32 `json:"SmsUsedCount,omitempty" xml:"SmsUsedCount,omitempty"`
-	// The number of health check tasks that were created.
+	// The number of health check tasks created.
 	//
 	// example:
 	//

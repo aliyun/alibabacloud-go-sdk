@@ -36,7 +36,7 @@ type DescribeDomainStatisticsSummaryRequest struct {
 	//
 	// 2019-07-04
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The keyword. The search is performed in \\`%KeyWord%\\` mode and is case-insensitive.
+	// The keyword. The search is performed in \`%KeyWord%\` mode and is case-insensitive.
 	//
 	// example:
 	//

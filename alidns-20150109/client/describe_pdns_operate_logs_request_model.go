@@ -28,14 +28,54 @@ type iDescribePdnsOperateLogsRequest interface {
 }
 
 type DescribePdnsOperateLogsRequest struct {
-	ActionType   *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
-	EndDate      *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	Keyword      *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	Lang         *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	PageNumber   *int64  `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize     *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The operation type. Valid values: ADD, UPDATE, and DELETE.
+	//
+	// example:
+	//
+	// ADD
+	ActionType *string `json:"ActionType,omitempty" xml:"ActionType,omitempty"`
+	// The end date for the query. Format: YYYY-MM-DD.
+	//
+	// example:
+	//
+	// 2024-07-01
+	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// The keyword used to filter operations by content.
+	//
+	// example:
+	//
+	// test
+	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
+	// Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The page number. Pages start from 1.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries to return on each page in a paging query.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The resource type. Valid values: HTTPDNS and UDP.
+	//
+	// example:
+	//
+	// HTTPDNS
 	ResourceType *string `json:"ResourceType,omitempty" xml:"ResourceType,omitempty"`
-	StartDate    *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	// The start date for the query. Format: YYYY-MM-DD.
+	//
+	// example:
+	//
+	// 2024-06-14
+	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
 }
 
 func (s DescribePdnsOperateLogsRequest) String() string {

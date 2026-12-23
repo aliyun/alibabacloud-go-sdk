@@ -20,10 +20,30 @@ type iCreatePdnsUdpIpSegmentRequest interface {
 }
 
 type CreatePdnsUdpIpSegmentRequest struct {
-	Ip      *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The IP address of the Public DNS enterprise recursive gateway.
+	//
+	// example:
+	//
+	// 39.165.97.159
+	Ip *string `json:"Ip,omitempty" xml:"Ip,omitempty"`
+	// The client IP validation token. The service uses this token to look up the cached client IP address. If a cache miss occurs, the client IP address in the request is used.
+	//
+	// example:
+	//
+	// test_token
 	IpToken *string `json:"IpToken,omitempty" xml:"IpToken,omitempty"`
-	Lang    *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	Name    *string `json:"Name,omitempty" xml:"Name,omitempty"`
+	// Specifies the language for the response.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The name of the IP address range.
+	//
+	// example:
+	//
+	// ali
+	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 }
 
 func (s CreatePdnsUdpIpSegmentRequest) String() string {

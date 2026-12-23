@@ -22,25 +22,25 @@ type iDescribeDnsGtmInstancesRequest interface {
 }
 
 type DescribeDnsGtmInstancesRequest struct {
-	// The keyword for the query. Fuzzy search by instance ID and instance name is supported.
+	// The search keyword. Fuzzy match is supported for instance IDs and instance names.
 	//
 	// example:
 	//
 	// test
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The language of the response. Default value: en. Valid values: en, zh, and ja.
+	// The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of the page to return. The value starts from **1**. Default value: **1**.
+	// The number of the current page. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: **100**. Default value: **20**.
+	// The number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//

@@ -36,13 +36,13 @@ type iDescribeDnsGtmMonitorConfigResponseBody interface {
 }
 
 type DescribeDnsGtmMonitorConfigResponseBody struct {
-	// The time when the configuration was created.
+	// The creation time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2017-12-28T13:08Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The timestamp that indicates when the configuration was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
@@ -67,61 +67,61 @@ type DescribeDnsGtmMonitorConfigResponseBody struct {
 	//
 	// Monit*********
 	MonitorConfigId *string `json:"MonitorConfigId,omitempty" xml:"MonitorConfigId,omitempty"`
-	// The extended information. The parameters vary by protocol.
+	// The extended information. This includes the parameters required for health checks of different protocols:
 	//
-	// - For HTTP and HTTPS:
+	// - HTTP(S):
 	//
-	//   - port: The health check port.
+	// 	- port: Health Check Port.
 	//
-	//   - host: The Host header.
+	// 	- host: the host setting.
 	//
-	//   - path: The URL path.
+	// 	- path: the URL path.
 	//
-	//   - code: The expected HTTP status code.
+	// 	- code: the return code threshold.
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failure rate.
 	//
-	//   - sni: Specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is set to HTTPS.
+	// 	- sni: specifies whether to enable SNI. This parameter applies only to the HTTPS protocol.
 	//
-	//     - true: enables SNI.
+	// 	    - true: enabled.
 	//
-	//     - false: disables SNI.
+	// 	    - false: disabled.
 	//
-	//   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
+	// 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
-	// - For PING:
+	// - PING:
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failure rate.
 	//
-	//   - packetNum: The number of ping packets.
+	// 	- packetNum: the number of ping packets.
 	//
-	//   - packetLossRate: The packet loss rate.
+	// 	- packetLossRate: the ping packet loss rate.
 	//
-	//   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
+	// 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
-	// - For TCP:
+	// - TCP:
 	//
-	//   - port: The health check port.
+	// 	- port: Health Check Port.
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failure rate.
 	//
-	//   - nodeType: The type of the monitoring node for the health check when the address pool type is DOMAIN.
+	// 	- nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
 	// example:
 	//
-	// {\\"code\\":200,\\"path\\":\\"\\\\index.htm\\",\\"host\\":\\"aliyun.com\\"}
+	// {\"code\":200,\"path\":\"\\index.htm\",\"host\":\"aliyun.com\"}
 	MonitorExtendInfo *string `json:"MonitorExtendInfo,omitempty" xml:"MonitorExtendInfo,omitempty"`
 	// The health check protocol. Valid values:
 	//
@@ -137,7 +137,7 @@ type DescribeDnsGtmMonitorConfigResponseBody struct {
 	//
 	// TCP
 	ProtocolType *string `json:"ProtocolType,omitempty" xml:"ProtocolType,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -149,13 +149,13 @@ type DescribeDnsGtmMonitorConfigResponseBody struct {
 	//
 	// 3000
 	Timeout *int32 `json:"Timeout,omitempty" xml:"Timeout,omitempty"`
-	// The time when the configuration was last updated.
+	// The update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2018-01-03T08:57Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The timestamp that indicates when the configuration was last updated.
+	// The update timestamp.
 	//
 	// example:
 	//

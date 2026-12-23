@@ -16,13 +16,13 @@ type iAddDomainRecordResponseBody interface {
 }
 
 type AddDomainRecordResponseBody struct {
-	// The ID of the DNS record.
+	// The DNS record ID.
 	//
 	// example:
 	//
 	// 999******
 	RecordId *string `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

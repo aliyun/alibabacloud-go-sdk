@@ -94,43 +94,43 @@ type DescribeDnsProductInstanceResponseBody struct {
 	//
 	// true
 	AutoRenewal *bool `json:"AutoRenewal,omitempty" xml:"AutoRenewal,omitempty"`
-	// The number of times the domain name can be changed for the paid DNS instance. This parameter is available for the Custom Edition.
+	// The number of times the domain name bound to the paid DNS instance can be changed. This parameter is applicable to users of the Custom Edition.
 	//
 	// example:
 	//
 	// 3
 	BindCount *int64 `json:"BindCount,omitempty" xml:"BindCount,omitempty"`
-	// The number of domain names that can be attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+	// The number of domain names that can be bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
 	//
 	// example:
 	//
 	// 5
 	BindDomainCount *int64 `json:"BindDomainCount,omitempty" xml:"BindDomainCount,omitempty"`
-	// The number of domain names that are attached to the paid DNS instance. This parameter is available for the Personal and Ultimate editions.
+	// The number of domain names that are bound to the paid DNS instance. This parameter is applicable to users of the Personal Edition and Enterprise Ultimate Edition.
 	//
 	// example:
 	//
 	// 3
 	BindDomainUsedCount *int64 `json:"BindDomainUsedCount,omitempty" xml:"BindDomainUsedCount,omitempty"`
-	// The number of times the domain name has been changed for the paid DNS instance. This parameter is available for the Custom Edition.
+	// The number of times the domain name bound to the paid DNS instance has been changed. This parameter is applicable to users of the Custom Edition.
 	//
 	// example:
 	//
 	// 1
 	BindUsedCount *int64 `json:"BindUsedCount,omitempty" xml:"BindUsedCount,omitempty"`
-	// The DDoS protection bandwidth. Unit: Gbit/s.
+	// The DNS protection traffic. Unit: Gbit/s.
 	//
 	// example:
 	//
 	// 50
 	DDosDefendFlow *int64 `json:"DDosDefendFlow,omitempty" xml:"DDosDefendFlow,omitempty"`
-	// The DDoS protection capacity in queries per second (QPS). The unit is 10,000 QPS. This parameter is available for the Custom Edition.
+	// The DNS protection queries per second (QPS). Unit: 10,000 QPS. This parameter is applicable to users of the Custom Edition.
 	//
 	// example:
 	//
 	// 50
 	DDosDefendQuery *int64 `json:"DDosDefendQuery,omitempty" xml:"DDosDefendQuery,omitempty"`
-	// The Server Load Balancer (SLB) capacity. This is the number of IP addresses that can be configured for a domain name on a single line.
+	// The load balancing capacity, which indicates the number of IP addresses supported for a single domain name and a single line.
 	//
 	// example:
 	//
@@ -138,58 +138,58 @@ type DescribeDnsProductInstanceResponseBody struct {
 	DnsSLBCount *int64 `json:"DnsSLBCount,omitempty" xml:"DnsSLBCount,omitempty"`
 	// The DNS security level. Valid values:
 	//
-	// - no: Not required
+	// - no: None.
 	//
-	// - basic: Basic DNS attack protection
+	// - basic: Basic protection against DNS attacks.
 	//
-	// - advanced: Advanced DNS attack protection
+	// - advanced: Best-effort protection against DNS attacks.
 	//
 	// example:
 	//
 	// advanced
 	DnsSecurity *string                                           `json:"DnsSecurity,omitempty" xml:"DnsSecurity,omitempty"`
 	DnsServers  *DescribeDnsProductInstanceResponseBodyDnsServers `json:"DnsServers,omitempty" xml:"DnsServers,omitempty" type:"Struct"`
-	// The attached domain name.
+	// The bound domain name.
 	//
-	// If this parameter is empty, no domain name is attached.
+	// If this parameter is empty, no domain name is bound.
 	//
 	// example:
 	//
 	// example.com
 	Domain *string `json:"Domain,omitempty" xml:"Domain,omitempty"`
-	// The type of the instance:
+	// The instance type. Valid values:
 	//
-	// - PUBLIC: An instance for an authoritative domain name.
+	// - PUBLIC: authoritative hosted domain name instance
 	//
-	// - CACHE: An instance for a recursive DNS proxy.
+	// - CACHE: authoritative proxy domain name instance
 	//
 	// example:
 	//
 	// PUBLIC
 	DomainType *string `json:"DomainType,omitempty" xml:"DomainType,omitempty"`
-	// The time when the instance expires.
+	// The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2015-12-12T09:23Z
 	EndTime *string `json:"EndTime,omitempty" xml:"EndTime,omitempty"`
-	// The time when the instance expires. This is a UNIX timestamp.
+	// The time when the instance expires. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1474335170000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// Indicates whether Global Server Load Balancer (GSLB) is allowed.
+	// Indicates whether Global Server Load Balancing (GSLB) is enabled.
 	//
-	// - true: Allowed
+	// - true: GSLB is enabled.
 	//
-	// - false: Not allowed
+	// - false: GSLB is disabled.
 	//
 	// example:
 	//
 	// true
 	Gslb *bool `json:"Gslb,omitempty" xml:"Gslb,omitempty"`
-	// The carrier line from which the DNS request was initiated. Valid values:
+	// The list of ISP lines for DNS resolution requests.
 	//
 	// - China Telecom
 	//
@@ -197,45 +197,45 @@ type DescribeDnsProductInstanceResponseBody struct {
 	//
 	// - China Unicom
 	//
-	// - China Education and Research Network
+	// - China Education and Research Network (CERNET)
 	//
-	// - China Broadcasting Network
+	// - China Broadnet
 	//
-	// - Dr. Peng Group
+	// - Dr. Peng Telecom&Media Group
 	//
 	// example:
 	//
-	// 中国电信
+	// China Telecom
 	ISPLines *string `json:"ISPLines,omitempty" xml:"ISPLines,omitempty"`
-	// The carrier line and province from which the DNS request was initiated. Valid values:
+	// The list of ISP regional lines for DNS resolution requests.
 	//
-	// - China Telecom (by province)
+	// - China Telecom (province)
 	//
-	// - China Mobile (by province)
+	// - China Mobile (province)
 	//
-	// - China Unicom (by province)
+	// - China Unicom (province)
 	//
-	// - China Education and Research Network (by province)
+	// - CERNET (province)
 	//
 	// example:
 	//
-	// 电信_浙江
+	// China Telecom_Zhejiang
 	ISPRegionLines *string `json:"ISPRegionLines,omitempty" xml:"ISPRegionLines,omitempty"`
-	// Indicates whether the domain name is in a blackhole filtering status.
+	// The blackhole filtering status of the domain name.
 	//
-	// - true: The domain name is in a blackhole filtering status.
+	// - true: The domain name is under blackhole filtering.
 	//
-	// - false: The domain name is not in a blackhole filtering status.
+	// - false: The domain name is not under blackhole filtering.
 	//
 	// example:
 	//
 	// false
 	InBlackHole *bool `json:"InBlackHole,omitempty" xml:"InBlackHole,omitempty"`
-	// Indicates whether the domain name is undergoing traffic scrubbing.
+	// The traffic scrubbing status of the domain name.
 	//
-	// - true: Traffic scrubbing is in progress.
+	// - true: The domain name is under traffic scrubbing.
 	//
-	// - false: Traffic scrubbing is not in progress.
+	// - false: The domain name is not under traffic scrubbing.
 	//
 	// example:
 	//
@@ -259,23 +259,23 @@ type DescribeDnsProductInstanceResponseBody struct {
 	//
 	// 5
 	MonitorNodeCount *int64 `json:"MonitorNodeCount,omitempty" xml:"MonitorNodeCount,omitempty"`
-	// The number of monitoring jobs.
+	// The number of monitoring tasks.
 	//
 	// example:
 	//
 	// 2
 	MonitorTaskCount *int64 `json:"MonitorTaskCount,omitempty" xml:"MonitorTaskCount,omitempty"`
-	// The DDoS protection bandwidth for regions outside China. Unit: Gbit/s.
+	// The overseas DNS protection traffic. Unit: Gbit/s.
 	//
 	// example:
 	//
 	// 1
 	OverseaDDosDefendFlow *int64 `json:"OverseaDDosDefendFlow,omitempty" xml:"OverseaDDosDefendFlow,omitempty"`
-	// The line for regions outside China.
+	// The overseas lines.
 	//
 	// example:
 	//
-	// 海外大洲
+	// Overseas continents
 	OverseaLine *string `json:"OverseaLine,omitempty" xml:"OverseaLine,omitempty"`
 	// The billing method.
 	//
@@ -283,23 +283,23 @@ type DescribeDnsProductInstanceResponseBody struct {
 	//
 	// Subscription
 	PaymentType *string `json:"PaymentType,omitempty" xml:"PaymentType,omitempty"`
-	// Indicates whether regional lines are used.
+	// Indicates whether regional lines are supported.
 	//
-	// - true: Regional lines are used.
+	// - true: Regional lines are supported.
 	//
-	// - false: Regional lines are not used.
+	// - false: Regional lines are not supported.
 	//
 	// example:
 	//
 	// true
 	RegionLines *bool `json:"RegionLines,omitempty" xml:"RegionLines,omitempty"`
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 536E9CAD-DB30-4647-AC87-xxxxxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The search engine line. Valid values:
+	// The list of search engine lines for DNS resolution requests.
 	//
 	// - Google
 	//
@@ -311,33 +311,33 @@ type DescribeDnsProductInstanceResponseBody struct {
 	//
 	// example:
 	//
-	// 谷歌
+	// Google
 	SearchEngineLines *string `json:"SearchEngineLines,omitempty" xml:"SearchEngineLines,omitempty"`
-	// The time when the instance was purchased.
+	// The purchase time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2015-12-12T09:23Z
 	StartTime *string `json:"StartTime,omitempty" xml:"StartTime,omitempty"`
-	// The time when the instance was purchased. This is a UNIX timestamp.
+	// The purchase time of the instance. The value is a timestamp.
 	//
 	// example:
 	//
 	// 1474335170000
 	StartTimestamp *int64 `json:"StartTimestamp,omitempty" xml:"StartTimestamp,omitempty"`
-	// The number of subdomain levels.
+	// The subdomain level.
 	//
 	// example:
 	//
 	// 6
 	SubDomainLevel *int64 `json:"SubDomainLevel,omitempty" xml:"SubDomainLevel,omitempty"`
-	// The minimum Time to Live (TTL) value. Unit: seconds.
+	// The minimum time-to-live (TTL) value. Unit: seconds.
 	//
 	// example:
 	//
 	// 10
 	TTLMinValue *int64 `json:"TTLMinValue,omitempty" xml:"TTLMinValue,omitempty"`
-	// The number of URL forwards.
+	// The number of URL forwarding records.
 	//
 	// example:
 	//
@@ -353,7 +353,7 @@ type DescribeDnsProductInstanceResponseBody struct {
 	//
 	// example:
 	//
-	// 企业旗舰版
+	// Enterprise Ultimate Edition
 	VersionName *string `json:"VersionName,omitempty" xml:"VersionName,omitempty"`
 }
 

@@ -22,11 +22,32 @@ type iDescribePdnsThreatStatisticsResponseBody interface {
 }
 
 type DescribePdnsThreatStatisticsResponseBody struct {
-	Data       []*DescribePdnsThreatStatisticsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	PageNumber *int64                                          `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize   *int64                                          `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	RequestId  *string                                         `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TotalCount *int64                                          `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The list of Public DNS threat statistics.
+	Data []*DescribePdnsThreatStatisticsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
+	// The page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries returned per page.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The request ID.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of entries that meet the query conditions.
+	//
+	// example:
+	//
+	// 49
+	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
 }
 
 func (s DescribePdnsThreatStatisticsResponseBody) String() string {
@@ -96,17 +117,72 @@ func (s *DescribePdnsThreatStatisticsResponseBody) Validate() error {
 }
 
 type DescribePdnsThreatStatisticsResponseBodyData struct {
-	DohTotalCount    *int64  `json:"DohTotalCount,omitempty" xml:"DohTotalCount,omitempty"`
-	DomainCount      *int64  `json:"DomainCount,omitempty" xml:"DomainCount,omitempty"`
-	DomainName       *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	LatestThreatTime *int64  `json:"LatestThreatTime,omitempty" xml:"LatestThreatTime,omitempty"`
-	MaxThreatLevel   *string `json:"MaxThreatLevel,omitempty" xml:"MaxThreatLevel,omitempty"`
-	SourceIp         *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	SubDomain        *string `json:"SubDomain,omitempty" xml:"SubDomain,omitempty"`
-	ThreatLevel      *string `json:"ThreatLevel,omitempty" xml:"ThreatLevel,omitempty"`
-	ThreatType       *string `json:"ThreatType,omitempty" xml:"ThreatType,omitempty"`
-	TotalCount       *int64  `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	UdpTotalCount    *int64  `json:"UdpTotalCount,omitempty" xml:"UdpTotalCount,omitempty"`
+	// The number of DoH threat requests.
+	//
+	// example:
+	//
+	// 0
+	DohTotalCount *int64 `json:"DohTotalCount,omitempty" xml:"DohTotalCount,omitempty"`
+	// The number of domain names involved.
+	//
+	// example:
+	//
+	// 0
+	DomainCount *int64 `json:"DomainCount,omitempty" xml:"DomainCount,omitempty"`
+	// The domain name involved in threat requests.
+	//
+	// example:
+	//
+	// test.com
+	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The timestamp of the latest threat access in milliseconds.
+	//
+	// example:
+	//
+	// 1706716800000
+	LatestThreatTime *int64 `json:"LatestThreatTime,omitempty" xml:"LatestThreatTime,omitempty"`
+	// The highest threat level in the statistics.
+	//
+	// example:
+	//
+	// HIGH
+	MaxThreatLevel *string `json:"MaxThreatLevel,omitempty" xml:"MaxThreatLevel,omitempty"`
+	// The source IP address of the threat request.
+	//
+	// example:
+	//
+	// 192.168.1.1
+	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
+	// The subdomain name involved in threat requests.
+	//
+	// example:
+	//
+	// sub.test.com
+	SubDomain *string `json:"SubDomain,omitempty" xml:"SubDomain,omitempty"`
+	// The threat level.
+	//
+	// example:
+	//
+	// HIGH
+	ThreatLevel *string `json:"ThreatLevel,omitempty" xml:"ThreatLevel,omitempty"`
+	// The threat type.
+	//
+	// example:
+	//
+	// MALICIOUS
+	ThreatType *string `json:"ThreatType,omitempty" xml:"ThreatType,omitempty"`
+	// The total number of threat requests.
+	//
+	// example:
+	//
+	// 0
+	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The number of UDP threat requests.
+	//
+	// example:
+	//
+	// 0
+	UdpTotalCount *int64 `json:"UdpTotalCount,omitempty" xml:"UdpTotalCount,omitempty"`
 }
 
 func (s DescribePdnsThreatStatisticsResponseBodyData) String() string {

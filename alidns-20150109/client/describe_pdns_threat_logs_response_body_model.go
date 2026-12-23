@@ -22,11 +22,32 @@ type iDescribePdnsThreatLogsResponseBody interface {
 }
 
 type DescribePdnsThreatLogsResponseBody struct {
-	Logs       []*DescribePdnsThreatLogsResponseBodyLogs `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
-	PageNumber *int64                                    `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize   *int64                                    `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	RequestId  *string                                   `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TotalCount *int64                                    `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The list of public DNS threat logs.
+	Logs []*DescribePdnsThreatLogsResponseBodyLogs `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Repeated"`
+	// The page number of the returned results.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries returned per page.
+	//
+	// example:
+	//
+	// 10
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of entries that match the query conditions.
+	//
+	// example:
+	//
+	// 49
+	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
 }
 
 func (s DescribePdnsThreatLogsResponseBody) String() string {
@@ -96,11 +117,36 @@ func (s *DescribePdnsThreatLogsResponseBody) Validate() error {
 }
 
 type DescribePdnsThreatLogsResponseBodyLogs struct {
-	SourceIp    *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
-	SubDomain   *string `json:"SubDomain,omitempty" xml:"SubDomain,omitempty"`
+	// The source IP address of the threat request.
+	//
+	// example:
+	//
+	// 192.168.1.1
+	SourceIp *string `json:"SourceIp,omitempty" xml:"SourceIp,omitempty"`
+	// The accessed threat subdomain.
+	//
+	// example:
+	//
+	// sub.test.com
+	SubDomain *string `json:"SubDomain,omitempty" xml:"SubDomain,omitempty"`
+	// The identified threat level.
+	//
+	// example:
+	//
+	// HIGH
 	ThreatLevel *string `json:"ThreatLevel,omitempty" xml:"ThreatLevel,omitempty"`
-	ThreatTime  *string `json:"ThreatTime,omitempty" xml:"ThreatTime,omitempty"`
-	ThreatType  *string `json:"ThreatType,omitempty" xml:"ThreatType,omitempty"`
+	// The time when the threat request occurred. The time is displayed in UTC+8. Format: yyyy-MM-dd HH:mm:ss.
+	//
+	// example:
+	//
+	// 2024-06-14 08:00:00
+	ThreatTime *string `json:"ThreatTime,omitempty" xml:"ThreatTime,omitempty"`
+	// The identified threat type.
+	//
+	// example:
+	//
+	// MALWARE
+	ThreatType *string `json:"ThreatType,omitempty" xml:"ThreatType,omitempty"`
 }
 
 func (s DescribePdnsThreatLogsResponseBodyLogs) String() string {

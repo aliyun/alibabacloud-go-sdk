@@ -18,15 +18,15 @@ type iUpdateAtiAgentRegisterInfoResponseBody interface {
 }
 
 type UpdateAtiAgentRegisterInfoResponseBody struct {
-	// The access denial details. This field is returned only when RAM authentication fails.
+	// The detailed information about the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the request was successful. Valid values:
+	// Indicates whether the request is successful. Valid values:
 	//
 	// - true: Successful.
 	//
@@ -89,13 +89,13 @@ type UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail struct {
 	//
 	// CreateUser
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the owner of the authorized principal.
 	//
 	// example:
 	//
@@ -107,17 +107,17 @@ type UpdateAtiAgentRegisterInfoResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encoded diagnostic message.
+	// The encoded full diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason why the authentication failed. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: Explicit denial.
+	// - ExplicitDeny: Explicitly denied.
 	//
-	// - ImplicitDeny: Implicit denial.
+	// - ImplicitDeny: Implicitly denied.
 	//
 	// example:
 	//

@@ -22,27 +22,27 @@ type iDescribePdnsRequestStatisticsResponseBody interface {
 }
 
 type DescribePdnsRequestStatisticsResponseBody struct {
-	// The list of request statistics.
+	// The list of request volume data.
 	Data []*DescribePdnsRequestStatisticsResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The page number. The value starts from **1**. The default value is **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 10
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries.
+	// The total number of entries returned.
 	//
 	// example:
 	//
@@ -117,7 +117,7 @@ func (s *DescribePdnsRequestStatisticsResponseBody) Validate() error {
 }
 
 type DescribePdnsRequestStatisticsResponseBodyData struct {
-	// The total number of DoH requests. This includes the total number of HTTP and HTTPS requests.
+	// The total number of DoH requests. The total number of DoH requests includes the total number of HTTP and HTTPS requests.
 	//
 	// example:
 	//
@@ -135,7 +135,7 @@ type DescribePdnsRequestStatisticsResponseBodyData struct {
 	//
 	// 0
 	HttpCount *int64 `json:"HttpCount,omitempty" xml:"HttpCount,omitempty"`
-	// The number of HTTPS requests. On the Traffic Analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not separately displayed in the console.
+	// The number of HTTPS requests. However, on the network traffic analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not displayed separately in the console.
 	//
 	// example:
 	//
@@ -153,7 +153,7 @@ type DescribePdnsRequestStatisticsResponseBodyData struct {
 	//
 	// -
 	MaxThreatLevel *string `json:"MaxThreatLevel,omitempty" xml:"MaxThreatLevel,omitempty"`
-	// The subdomain.
+	// The subdomain name.
 	//
 	// example:
 	//

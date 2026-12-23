@@ -25,19 +25,19 @@ type iListCloudGtmInstancesResponseBody interface {
 
 type ListCloudGtmInstancesResponseBody struct {
 	Instances *ListCloudGtmInstancesResponseBodyInstances `json:"Instances,omitempty" xml:"Instances,omitempty" type:"Struct"`
-	// The page number. The value starts from **1**. The default value is **1**.
+	// The page number. Starting value: **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page. The maximum value is 100. The default value is 20.
+	// The paging Settings for a paged query specify the number of entries per page. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -49,7 +49,7 @@ type ListCloudGtmInstancesResponseBody struct {
 	//
 	// 15
 	TotalItems *int32 `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
-	// The total number of pages.
+	// The total number of pages returned.
 	//
 	// example:
 	//

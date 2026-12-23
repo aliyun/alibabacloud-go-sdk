@@ -34,7 +34,7 @@ type CreateAtiAgentRegisterInfoShrinkRequest struct {
 	//
 	// example:
 	//
-	// 支付服务
+	// Payment service
 	AgentDescription *string `json:"AgentDescription,omitempty" xml:"AgentDescription,omitempty"`
 	// The display name of the agent.
 	//
@@ -42,16 +42,21 @@ type CreateAtiAgentRegisterInfoShrinkRequest struct {
 	//
 	// example:
 	//
-	// 测试Agent
+	// TestAgent
 	AgentDisplayName *string `json:"AgentDisplayName,omitempty" xml:"AgentDisplayName,omitempty"`
-	// The endpoint domain name through which the agent provides services.
+	// The domain name of the endpoint that the agent uses to provide external services.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
 	// example.com
-	AgentHost    *string `json:"AgentHost,omitempty" xml:"AgentHost,omitempty"`
+	AgentHost *string `json:"AgentHost,omitempty" xml:"AgentHost,omitempty"`
+	// The subdomain of the agent endpoint. This is required only in shared domain name mode and is used to uniquely identify the agent under the shared parent domain name.
+	//
+	// example:
+	//
+	// agent.example.com
 	AgentSubHost *string `json:"AgentSubHost,omitempty" xml:"AgentSubHost,omitempty"`
 	// The version of the agent.
 	//
@@ -61,22 +66,27 @@ type CreateAtiAgentRegisterInfoShrinkRequest struct {
 	//
 	// 1.0.1
 	AgentVersion *string `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
-	// Provides idempotency. Within 3 minutes, the same value takes effect only once.
+	// Ensures idempotency. The same value takes effect only once within 3 minutes.
 	//
 	// example:
 	//
 	// eyJhbGciOiJIUzI1NiIsInR5cC.....
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	DomainMode  *string `json:"DomainMode,omitempty" xml:"DomainMode,omitempty"`
+	// The domain name mode of the agent, which is used to determine the relationship between the access hostname and the identity hostname. In independent domain name mode, the two are the same. In shared domain name mode, an additional subdomain must be used as the identity hostname.
+	//
+	// example:
+	//
+	// INDEPENDENT
+	DomainMode *string `json:"DomainMode,omitempty" xml:"DomainMode,omitempty"`
 	// The endpoint information of the agent.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// [{\\"EndpointValue\\":\\"http://www.baidu.com\\",\\"EndpointType\\":\\"http\\"}]
+	// [{"AgentUrl":"https://www.example.com/mcp","Protocol":"A2A","Transports":["STREAMABLE-HTTP"]}]
 	EndpointsShrink *string `json:"Endpoints,omitempty" xml:"Endpoints,omitempty"`
-	// The ID of the verified registrant. Obtain this ID by invoking the identity verification API operation or from the ATS console.
+	// The ID of the real-name verified registrant. Obtain this ID by calling the real-name verification API operation or from the ATS console.
 	//
 	// This parameter is required.
 	//

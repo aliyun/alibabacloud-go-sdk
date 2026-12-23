@@ -24,12 +24,38 @@ type iDescribeIspFlushCacheTasksResponseBody interface {
 }
 
 type DescribeIspFlushCacheTasksResponseBody struct {
+	// The list of cache refresh tasks that match the query conditions.
 	IspFlushCacheTasks []*DescribeIspFlushCacheTasksResponseBodyIspFlushCacheTasks `json:"IspFlushCacheTasks,omitempty" xml:"IspFlushCacheTasks,omitempty" type:"Repeated"`
-	PageNumber         *int32                                                      `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize           *int32                                                      `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	RequestId          *string                                                     `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	TotalItems         *int32                                                      `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
-	TotalPages         *int32                                                      `json:"TotalPages,omitempty" xml:"TotalPages,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries returned per page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The unique ID of the request.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The total number of entries that match the query conditions.
+	//
+	// example:
+	//
+	// 1
+	TotalItems *int32 `json:"TotalItems,omitempty" xml:"TotalItems,omitempty"`
+	// The total number of pages that match the query conditions.
+	//
+	// example:
+	//
+	// 1
+	TotalPages *int32 `json:"TotalPages,omitempty" xml:"TotalPages,omitempty"`
 }
 
 func (s DescribeIspFlushCacheTasksResponseBody) String() string {
@@ -108,14 +134,54 @@ func (s *DescribeIspFlushCacheTasksResponseBody) Validate() error {
 }
 
 type DescribeIspFlushCacheTasksResponseBodyIspFlushCacheTasks struct {
-	CreateTime      *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	CreateTimestamp *int64  `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	DomainName      *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	InstanceId      *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	InstanceName    *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	Isp             *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
-	TaskId          *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
-	TaskStatus      *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
+	// The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.
+	//
+	// example:
+	//
+	// 2024-06-14T00:00Z
+	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
+	// The timestamp when the task was created, in milliseconds.
+	//
+	// example:
+	//
+	// 1718323200000
+	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
+	// The domain name that is refreshed by the task.
+	//
+	// example:
+	//
+	// example.com
+	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The ID of the cache refresh instance to which the task belongs.
+	//
+	// example:
+	//
+	// instance-123
+	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
+	// The name of the cache refresh instance to which the task belongs.
+	//
+	// example:
+	//
+	// updated-name
+	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
+	// The ISP refreshed by the task. A value of TELECOM indicates China Telecom.
+	//
+	// example:
+	//
+	// TELECOM
+	Isp *string `json:"Isp,omitempty" xml:"Isp,omitempty"`
+	// The ID of the cache refresh task.
+	//
+	// example:
+	//
+	// 123
+	TaskId *string `json:"TaskId,omitempty" xml:"TaskId,omitempty"`
+	// The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.
+	//
+	// example:
+	//
+	// EXECUTING
+	TaskStatus *string `json:"TaskStatus,omitempty" xml:"TaskStatus,omitempty"`
 }
 
 func (s DescribeIspFlushCacheTasksResponseBodyIspFlushCacheTasks) String() string {

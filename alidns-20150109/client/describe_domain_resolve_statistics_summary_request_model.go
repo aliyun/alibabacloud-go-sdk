@@ -32,21 +32,21 @@ type iDescribeDomainResolveStatisticsSummaryRequest interface {
 type DescribeDomainResolveStatisticsSummaryRequest struct {
 	// The sort direction. Valid values:
 	//
-	// - DESC: descending
+	// - DESC: descending order.
 	//
-	// - ASC: ascending
+	// - ASC: ascending order.
 	//
 	// example:
 	//
 	// DESC
 	Direction *string `json:"Direction,omitempty" xml:"Direction,omitempty"`
-	// The end date. The format is yyyy-MM-dd. For example, 2023-03-13.
+	// The end time. Specify the time in the yyyy-MM-dd format, such as 2023-03-13.
 	//
 	// example:
 	//
 	// 2023-03-01
 	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	// The keyword. This parameter is used with SearchMode.
+	// The keyword, used in conjunction with SearchMode.
 	//
 	// example:
 	//
@@ -58,13 +58,13 @@ type DescribeDomainResolveStatisticsSummaryRequest struct {
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. The value starts from 1. The default value is 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page for a paged query. The maximum value is 1000. The minimum value is 1.
+	// The number of entries per page in the paging Settings for a paged query. Maximum value: 1000. Minimum value: 1.
 	//
 	// example:
 	//
@@ -72,15 +72,15 @@ type DescribeDomainResolveStatisticsSummaryRequest struct {
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 	// The search mode of the keyword. Valid values:
 	//
-	// - LIKE: fuzzy search (default)
+	// - LIKE: fuzzy search. This is the default value.
 	//
-	// - EXACT: exact match
+	// - EXACT: exact search.
 	//
 	// example:
 	//
 	// EXACT
 	SearchMode *string `json:"SearchMode,omitempty" xml:"SearchMode,omitempty"`
-	// The start date. The format is yyyy-MM-dd. For example, 2023-03-01.
+	// The start time. Specify the time in the yyyy-MM-dd format, such as 2023-03-01.
 	//
 	// This parameter is required.
 	//
@@ -88,15 +88,15 @@ type DescribeDomainResolveStatisticsSummaryRequest struct {
 	//
 	// 2023-03-01
 	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	// The threshold for the number of DNS queries. This parameter filters domain names by query volume.
+	// The query condition for the resolution volume. You can use this parameter to query domain name lists and resolution volume data for different resolution volume categories.
 	//
-	// If you do not specify this parameter, the operation returns domain names with more than zero queries.
+	// - If you do not specify this parameter: queries data with a non-zero resolution volume.
 	//
-	// If you specify a value less than 0, the operation returns all domain names.
+	// - If you specify a value less than 0: queries all data.
 	//
-	// If you specify 0, the operation returns domain names with zero queries.
+	// - If you specify 0: queries data with no resolution volume.
 	//
-	// If you specify a value greater than 0, the operation returns domain names with a query volume up to this value.
+	// - If you specify a value greater than 0: queries domain names whose resolution volume does not exceed the specified value.
 	//
 	// example:
 	//

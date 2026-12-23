@@ -18,9 +18,24 @@ type iDescribePdnsAppKeyRequest interface {
 }
 
 type DescribePdnsAppKeyRequest struct {
+	// The identifier of the Public DNS AppKey to query or manage.
+	//
+	// example:
+	//
+	// 123456_789012
 	AppKeyId *string `json:"AppKeyId,omitempty" xml:"AppKeyId,omitempty"`
+	// The verification code used to query the AppKey secret details.
+	//
+	// example:
+	//
+	// 123456
 	AuthCode *string `json:"AuthCode,omitempty" xml:"AuthCode,omitempty"`
-	Lang     *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Specifies the language for the request and response. Valid values: zh for Chinese, en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 
 func (s DescribePdnsAppKeyRequest) String() string {

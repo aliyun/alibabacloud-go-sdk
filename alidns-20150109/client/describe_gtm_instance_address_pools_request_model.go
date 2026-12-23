@@ -20,7 +20,7 @@ type iDescribeGtmInstanceAddressPoolsRequest interface {
 }
 
 type DescribeGtmInstanceAddressPoolsRequest struct {
-	// The ID of the GTM instance.
+	// The GTM instance ID.
 	//
 	// This parameter is required.
 	//
@@ -34,13 +34,13 @@ type DescribeGtmInstanceAddressPoolsRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. The value starts from **1**. The default value is **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page for a paged query. The maximum value is **100**. The default value is **20**.
+	// The paging Settings that specify the number of entries per page for a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//

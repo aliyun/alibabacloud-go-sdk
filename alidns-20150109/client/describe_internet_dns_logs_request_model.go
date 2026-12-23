@@ -34,7 +34,7 @@ type iDescribeInternetDnsLogsRequest interface {
 }
 
 type DescribeInternetDnsLogsRequest struct {
-	// The ID of the Public DNS configuration.
+	// The ID of the dedicated configuration for Public DNS.
 	//
 	// example:
 	//
@@ -46,15 +46,15 @@ type DescribeInternetDnsLogsRequest struct {
 	//
 	// www.example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The end of the time range to query. This is a UNIX timestamp in milliseconds.
+	// The end time of the query. The value is a timestamp in milliseconds.
 	//
-	// 	Warning: If you specify a wide time range, many logs may be returned. This can cause a query timeout or inaccurate results.
+	// 	Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.
 	//
 	// example:
 	//
 	// 1741526400000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The language of the response. Valid values:
+	// The language of the returned value. Valid values:
 	//
 	// - zh: Chinese
 	//
@@ -66,11 +66,11 @@ type DescribeInternetDnsLogsRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The module type.
+	// The module type. Valid values:
 	//
-	// - AUTHORITY (default): public authoritative DNS
+	// - AUTHORITY: Internet authoritative DNS (default).
 	//
-	// - RECURSION: public recursive DNS
+	// - RECURSION: Internet recursive DNS.
 	//
 	// example:
 	//
@@ -82,33 +82,43 @@ type DescribeInternetDnsLogsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page.
+	// The page size for paging in a paged query.
 	//
 	// example:
 	//
 	// 10
-	PageSize    *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	PreciseSort *bool  `json:"PreciseSort,omitempty" xml:"PreciseSort,omitempty"`
-	// The query parameters.
+	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// Specifies whether to enable precise sorting. The performance of imprecise sorting is higher than that of precise sorting. Default value: FALSE. Valid values:
 	//
-	// - sourceIp: the source IP address
+	// - FALSE: Imprecise sorting.
 	//
-	// - queryNameFuzzy: the domain name (fuzzy match)
+	// - TRUE: Precise sorting.
+	PreciseSort *bool `json:"PreciseSort,omitempty" xml:"PreciseSort,omitempty"`
+	// The query parameters. Valid values:
 	//
-	// - queryType: the record type
+	// - sourceIp: The source IP address.
 	//
-	// - value: the resolution result
+	// - queryNameFuzzy: The domain name (fuzzy match).
 	//
-	// - status: the status
+	// - queryType: The record type.
 	//
-	// - serverIp: the IP address of the resolution server
+	// - value: The DNS resolution result.
+	//
+	// - status: The status.
+	//
+	// - serverIp: The IP address of the DNS server.
 	//
 	// example:
 	//
 	// {"sourceIp":"59.82.XX.XX","queryType":"A"}
-	QueryCondition        *string `json:"QueryCondition,omitempty" xml:"QueryCondition,omitempty"`
+	QueryCondition *string `json:"QueryCondition,omitempty" xml:"QueryCondition,omitempty"`
+	// The access protocol type for Internet recursive DNS resolution. Valid values: HTTPDNS and UDP.
+	//
+	// example:
+	//
+	// HTTPDNS
 	RecursionProtocolType *string `json:"RecursionProtocolType,omitempty" xml:"RecursionProtocolType,omitempty"`
-	// The start of the time range to query. This is a UNIX timestamp in milliseconds.
+	// The start time of the query. The value is a timestamp in milliseconds.
 	//
 	// example:
 	//

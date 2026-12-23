@@ -24,7 +24,7 @@ type iDescribeAtiAgentRegisterInfoMarketRequest interface {
 }
 
 type DescribeAtiAgentRegisterInfoMarketRequest struct {
-	// The endpoint domain name through which the agent provides services externally.
+	// The domain name of the endpoint that the agent uses to provide external services.
 	//
 	// example:
 	//
@@ -36,24 +36,35 @@ type DescribeAtiAgentRegisterInfoMarketRequest struct {
 	//
 	// 5.0.1
 	AgentVersion *string `json:"AgentVersion,omitempty" xml:"AgentVersion,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+	// Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
 	// eyJhbGciOiJIUzI1NiIsInR5cC.....
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The maximum number of entries to return in this request.
+	// The maximum number of entries to return for this request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
 	// 4698691
-	NextToken  *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
+	// The trust and authentication level of the agent. Valid values:
+	//
+	// - BASIC: Basic authentication.
+	//
+	// - ENHANCED: Enhanced authentication.
+	//
+	// - HIGHEST: Highest authentication.
+	//
+	// example:
+	//
+	// BASIC
 	TrustLevel *string `json:"TrustLevel,omitempty" xml:"TrustLevel,omitempty"`
 }
 

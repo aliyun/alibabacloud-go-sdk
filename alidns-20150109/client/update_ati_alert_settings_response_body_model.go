@@ -18,9 +18,9 @@ type iUpdateAtiAlertSettingsResponseBody interface {
 }
 
 type UpdateAtiAlertSettingsResponseBody struct {
-	// The details about the access denial. This parameter is returned only when RAM authentication fails.
+	// The detailed information about the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -83,19 +83,19 @@ func (s *UpdateAtiAlertSettingsResponseBody) Validate() error {
 }
 
 type UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// RemoveRspDomainServerHoldStatusForGateway
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The ID of the authorization principal owner.
+	// The ID of the owner of the authorized principal.
 	//
 	// example:
 	//
@@ -107,17 +107,17 @@ type UpdateAtiAlertSettingsResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encoded diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny.
+	// - ExplicitDeny: Explicit denial.
 	//
-	// - ImplicitDeny: implicit deny.
+	// - ImplicitDeny: Implicit denial.
 	//
 	// example:
 	//

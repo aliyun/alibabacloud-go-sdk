@@ -25,13 +25,13 @@ type iSearchCloudGtmInstanceConfigsResponseBody interface {
 
 type SearchCloudGtmInstanceConfigsResponseBody struct {
 	InstanceConfigs *SearchCloudGtmInstanceConfigsResponseBodyInstanceConfigs `json:"InstanceConfigs,omitempty" xml:"InstanceConfigs,omitempty" type:"Struct"`
-	// The page number. The start value is 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+	// The number of entries returned per page in the paging settings of a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
@@ -43,7 +43,7 @@ type SearchCloudGtmInstanceConfigsResponseBody struct {
 	//
 	// 6AEC7A64-3CB1-4C49-8B35-0B901F1E26BF
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of instance configurations.
+	// The total number of entries in the instance configuration list.
 	//
 	// example:
 	//

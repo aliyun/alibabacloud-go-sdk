@@ -24,19 +24,19 @@ type iDescribeGtmAccessStrategiesResponseBody interface {
 }
 
 type DescribeGtmAccessStrategiesResponseBody struct {
-	// The page number of the returned page.
+	// The current page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page.
+	// The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//

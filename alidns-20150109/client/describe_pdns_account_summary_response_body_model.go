@@ -16,8 +16,14 @@ type iDescribePdnsAccountSummaryResponseBody interface {
 }
 
 type DescribePdnsAccountSummaryResponseBody struct {
-	Data      *DescribePdnsAccountSummaryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	RequestId *string                                     `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The overview of Public DNS user data.
+	Data *DescribePdnsAccountSummaryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
+	// The unique request ID.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
 func (s DescribePdnsAccountSummaryResponseBody) String() string {
@@ -56,13 +62,48 @@ func (s *DescribePdnsAccountSummaryResponseBody) Validate() error {
 }
 
 type DescribePdnsAccountSummaryResponseBodyData struct {
-	DomainCount    *int64 `json:"DomainCount,omitempty" xml:"DomainCount,omitempty"`
-	HttpCount      *int64 `json:"HttpCount,omitempty" xml:"HttpCount,omitempty"`
-	HttpsCount     *int64 `json:"HttpsCount,omitempty" xml:"HttpsCount,omitempty"`
+	// The number of domain names.
+	//
+	// example:
+	//
+	// 0
+	DomainCount *int64 `json:"DomainCount,omitempty" xml:"DomainCount,omitempty"`
+	// The number of HTTP requests.
+	//
+	// example:
+	//
+	// 0
+	HttpCount *int64 `json:"HttpCount,omitempty" xml:"HttpCount,omitempty"`
+	// The number of HTTPS requests.
+	//
+	// example:
+	//
+	// 0
+	HttpsCount *int64 `json:"HttpsCount,omitempty" xml:"HttpsCount,omitempty"`
+	// The number of subdomains.
+	//
+	// example:
+	//
+	// 0
 	SubDomainCount *int64 `json:"SubDomainCount,omitempty" xml:"SubDomainCount,omitempty"`
-	ThreatCount    *int64 `json:"ThreatCount,omitempty" xml:"ThreatCount,omitempty"`
-	TotalCount     *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
-	UserId         *int64 `json:"UserId,omitempty" xml:"UserId,omitempty"`
+	// The number of threats.
+	//
+	// example:
+	//
+	// 0
+	ThreatCount *int64 `json:"ThreatCount,omitempty" xml:"ThreatCount,omitempty"`
+	// The total number of requests.
+	//
+	// example:
+	//
+	// 0
+	TotalCount *int64 `json:"TotalCount,omitempty" xml:"TotalCount,omitempty"`
+	// The Alibaba Cloud account ID.
+	//
+	// example:
+	//
+	// 12345
+	UserId *int64 `json:"UserId,omitempty" xml:"UserId,omitempty"`
 }
 
 func (s DescribePdnsAccountSummaryResponseBodyData) String() string {

@@ -34,15 +34,15 @@ type iCreateAtiRegistrantRequest interface {
 }
 
 type CreateAtiRegistrantRequest struct {
-	// The country or region of the registrant. Specify a 2-character country or region code (refer to GB/T 2659.1-2022).
+	// The country or region to which the registrant belongs. Specify a two-letter country or region code based on GB/T 2659.1-2022.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// CN
+	// China
 	Cc *string `json:"Cc,omitempty" xml:"Cc,omitempty"`
-	// The city of the registrant. The value cannot exceed 255 characters in length. If the country is China, the value must comply with GB/T 2260-2007.
+	// The city where the registrant is located. The city name can be up to 255 characters in length. If the country is China, the city name must comply with GB/T 2260-2007.
 	//
 	// This parameter is required.
 	//
@@ -50,15 +50,15 @@ type CreateAtiRegistrantRequest struct {
 	//
 	// Hangzhou
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.
+	// Ensures the idempotence of the request. Generate a unique value from your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.
 	//
-	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+	// > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may vary.
 	//
 	// example:
 	//
 	// eyJhbGciOiJIUzI1NiIsInR5cC.....
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The document number of the registrant. The number cannot exceed 50 characters in length.
+	// The identity document number of the registrant. The number can be up to 50 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -66,91 +66,91 @@ type CreateAtiRegistrantRequest struct {
 	//
 	// 110123456789122341
 	DocumentCode *string `json:"DocumentCode,omitempty" xml:"DocumentCode,omitempty"`
-	// The document image of the registrant (base64-encoded). The original file size must be between 50 KB and 3 MB.
+	// The Base64-encoded image of the identity document of the registrant. The original file size must be 50 KB to 3 MB.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Document image
+	// Identity document image
 	DocumentImage *string `json:"DocumentImage,omitempty" xml:"DocumentImage,omitempty"`
-	// The document type of the registrant.
+	// The type of the identity document of the registrant.
 	//
-	// | Field | Description             |
+	// | Field | Description |
 	//
-	// | ---- | ---------------- |
+	// | --- | --- |
 	//
-	// | SFZ   | ID card  |
+	// | SFZ | Resident Identity Card |
 	//
-	// | HZ    | Passport  |
+	// | HZ | Passport |
 	//
-	// | ORG   | Organization code certificate  |
+	// | ORG | Organization Code Certificate |
 	//
-	// | YYZZ	| Business license |
+	// | YYZZ | Business License |
 	//
-	// | BDDM | Military unit code |
+	// | BDDM | Military Unit Code |
 	//
-	// | CHNSHXYD	| Unified Social Credit Code certificate of the People\\"s Republic of China |
+	// | CHNSHXYD | Unified Social Credit Code Certificate of the People\"s Republic of China |
 	//
 	// | GAJMTX | Mainland Travel Permit for Hong Kong and Macao Residents |
 	//
-	// | GAJZZ	| Residence Permit for Hong Kong and Macao Residents |
+	// | GAJZZ | Residence Permit for Hong Kong and Macao Residents |
 	//
-	// | GATLYCZD	| Registration certificate for permanent representative offices of tourism departments in Hong Kong, Macao, and Taiwan |
+	// | GATLYCZD | Approval and Registration Certificate for Resident Representative Offices of Tourism Departments in Hong Kong, Macao, and Taiwan Regions |
 	//
-	// | GAXWZNDJ	| Registration certificate for permanent mainland journalist stations of Hong Kong and Macao news agencies |
+	// | GAXWZNDJ | Registration Certificate for Resident Journalist Offices of Hong Kong and Macao News Agencies in the Mainland |
 	//
-	// | GZJGZY	| Notary office practice certificate |
+	// | GZJGZY | Notary Public Practice Certificate |
 	//
-	// | JDDWFW | Military unit paid service license |
+	// | JDDWFW | License for Paid External Services of Military Units |
 	//
-	// | JGZ	| Military officer certificate |
+	// | JGZ | Military Officer Certificate |
 	//
-	// | JJHFR	| Foundation legal person registration certificate |
+	// | JJHFR | Registration Certificate for Foundation Legal Persons |
 	//
-	// | LSZY	| Law firm practice license |
+	// | LSZY | Law Firm Practice License |
 	//
-	// | MBFQY	| Private non-enterprise unit registration certificate |
+	// | MBFQY | Registration Certificate for Private Non-Enterprise Units |
 	//
-	// | MBXXBX	| Private school operating license |
+	// | MBXXBX | School Running License for Private Schools |
 	//
-	// | NCJTJJZZ	| Rural collective economic organization registration certificate |
+	// | NCJTJJZZ | Registration Certificate for Rural Collective Economic Organizations |
 	//
-	// | QTTYDM | Other - Unified Social Credit Code  |
+	// | QTTYDM | Other - Unified Social Credit Code |
 	//
-	// | SFJD	| Judicial appraisal license |
+	// | SFJD | Judicial Appraisal License |
 	//
-	// | SHTTFR | Social organization legal person registration certificate |
+	// | SHTTFR | Registration Certificate for Social Group Legal Persons |
 	//
-	// | SHFWJG	| Social service institution registration certificate |
+	// | SHFWJG | Registration Certificate for Social Service Agencies |
 	//
-	// | SYDWFR | Public institution legal person certificate |
+	// | SYDWFR | Legal Person Certificate for Public Institutions |
 	//
-	// | TYDM  | Unified Social Credit Code certificate  |
+	// | TYDM | Unified Social Credit Code Certificate |
 	//
-	// | YLJGZY	| Medical institution practice license |
+	// | YLJGZY | Medical Institution Practice License |
 	//
-	// | ZCWYHDJZ	| Arbitration commission registration certificate |
+	// | ZCWYHDJZ | Registration Certificate for Arbitration Commissions |
 	//
-	// | ZJCS	| Religious activity venue registration certificate |
+	// | ZJCS | Registration Certificate for Religious Activity Venues |
 	//
-	// | BJWSXX	| Operating license for schools for children of foreign embassy staff in Beijing |
+	// | BJWSXX | School Running License for Children\"s Schools of Foreign Diplomatic Missions in Beijing |
 	//
-	// | JWJG	| Certificate of overseas institution |
+	// | JWJG | Certificate of Overseas Institution |
 	//
-	// | JWFZFDBJ	| Registration certificate for representative offices of overseas non-governmental organizations |
+	// | JWFZFDBJ | Registration Certificate for Representative Offices of Overseas Non-Governmental Organizations |
 	//
-	// | WGCZJG | Registration certificate for permanent representative offices of foreign enterprises |
+	// | WGCZJG | Registration Certificate for Resident Representative Offices of Foreign Enterprises |
 	//
-	// | WGZHWH	| Registration certificate for foreign cultural centers in China |
+	// | WGZHWH | Registration Certificate for Foreign Cultural Centers in China |
 	//
-	// | WGZHXWJG	| Certificate for foreign news agencies in China |
+	// | WGZHXWJG | Certificate for Foreign News Agencies in China |
 	//
-	// | WJLSFZ| Foreigner permanent residence ID card |
+	// | WJLSFZ | Foreign Permanent Resident ID Card |
 	//
-	// | WLCZJG	| Registration certificate for permanent representative offices of foreign government tourism departments |
+	// | WLCZJG | Approval and Registration Certificate for Resident Representative Offices of Foreign Government Tourism Departments |
 	//
-	// | QT     | Other |
+	// | QT | Other |
 	//
 	// This parameter is required.
 	//
@@ -158,7 +158,7 @@ type CreateAtiRegistrantRequest struct {
 	//
 	// SFZ
 	DocumentType *string `json:"DocumentType,omitempty" xml:"DocumentType,omitempty"`
-	// The email address. The address cannot exceed 300 characters in length.
+	// The email address. The email address can be up to 300 characters in length.
 	//
 	// This parameter is required.
 	//
@@ -166,15 +166,15 @@ type CreateAtiRegistrantRequest struct {
 	//
 	// example@example.com
 	Email *string `json:"Email,omitempty" xml:"Email,omitempty"`
-	// The name of the registrant. The name cannot exceed 255 characters in length.
+	// The name of the registrant. The name can be up to 255 characters in length.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// Zhang XX
+	// John Doe
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The phone number of the registrant. The value cannot exceed 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.
+	// The contact phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.
 	//
 	// This parameter is required.
 	//
@@ -182,7 +182,7 @@ type CreateAtiRegistrantRequest struct {
 	//
 	// 13112345678
 	Phone *string `json:"Phone,omitempty" xml:"Phone,omitempty"`
-	// The province of the registrant. The value cannot exceed 255 characters in length. If the country is China, the value must comply with GB/T 2260-2007.
+	// The province where the registrant is located. The province name can be up to 255 characters in length. If the country is China, the province name must comply with GB/T 2260-2007.
 	//
 	// This parameter is required.
 	//
@@ -190,7 +190,7 @@ type CreateAtiRegistrantRequest struct {
 	//
 	// Zhejiang
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The address of the registrant. The value cannot exceed 255 characters in length.
+	// The street address of the registrant. The address can be up to 255 characters in length.
 	//
 	// example:
 	//

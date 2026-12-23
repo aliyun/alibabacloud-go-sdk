@@ -40,31 +40,31 @@ type iDescribeRecursionRecordResponseBody interface {
 }
 
 type DescribeRecursionRecordResponseBody struct {
-	// The time when the record was created.
+	// The creation time in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2024-03-23T13:09Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The timestamp that indicates when the record was created.
+	// The creation timestamp.
 	//
 	// example:
 	//
 	// 1527690629357
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The priority of the Mail Exchange (MX) record.
+	// The priority of the MX record.
 	//
 	// example:
 	//
 	// 1
 	Priority *int32 `json:"Priority,omitempty" xml:"Priority,omitempty"`
-	// The record ID.
+	// record ID
 	//
 	// example:
 	//
 	// 1903634198947606528
 	RecordId *string `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
@@ -82,31 +82,31 @@ type DescribeRecursionRecordResponseBody struct {
 	//
 	// test
 	Rr *string `json:"Rr,omitempty" xml:"Rr,omitempty"`
-	// The Time to Live (TTL).
+	// ttl
 	//
 	// example:
 	//
 	// 60
 	Ttl *int32 `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
-	// The type of the DNS record.
+	// The DNS record type.
 	//
 	// example:
 	//
 	// A
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The time when the record was last updated.
+	// The update time in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2024-03-29T13:20Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The timestamp that indicates when the record was last updated.
+	// The update timestamp.
 	//
 	// example:
 	//
 	// 1527690629357
 	UpdateTimestamp *int64 `json:"UpdateTimestamp,omitempty" xml:"UpdateTimestamp,omitempty"`
-	// The value of the DNS record.
+	// The DNS record value.
 	//
 	// example:
 	//
@@ -118,7 +118,7 @@ type DescribeRecursionRecordResponseBody struct {
 	//
 	// 2
 	Weight *int32 `json:"Weight,omitempty" xml:"Weight,omitempty"`
-	// The zone ID.
+	// zone ID
 	//
 	// example:
 	//

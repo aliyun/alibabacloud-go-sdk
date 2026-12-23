@@ -26,43 +26,43 @@ type iDescribeGtmLogsRequest interface {
 }
 
 type DescribeGtmLogsRequest struct {
-	// The end of the time range to query. This value is a UNIX timestamp.
+	// The end time of the query. The value is a timestamp.
 	//
 	// example:
 	//
 	// 1363453340000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gtm-cn-xxxxx
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The keyword for a fuzzy search. The search uses the %Keyword% pattern and is case-insensitive.
+	// The keyword. The search is case-insensitive and follows the "%Keyword%" pattern.
 	//
 	// example:
 	//
 	// test
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The language of the response.
+	// The user language.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The number of the page to return. The value starts from **1**. Default value: **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: **100**. Default value: **20**.
+	// The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The beginning of the time range to query. This value is a UNIX timestamp.
+	// The start time of the query. The value is a timestamp.
 	//
 	// example:
 	//

@@ -18,7 +18,7 @@ type iAddRspDomainServerHoldStatusForGatewayRequest interface {
 }
 
 type AddRspDomainServerHoldStatusForGatewayRequest struct {
-	// An idempotency parameter.
+	// The idempotency parameter.
 	//
 	// This parameter is required.
 	//
@@ -40,7 +40,7 @@ type AddRspDomainServerHoldStatusForGatewayRequest struct {
 	//
 	// example:
 	//
-	// 实名认证通过，解除serverHold状态
+	// Real-name verification passed, serverHold status removed
 	StatusMsg *string `json:"StatusMsg,omitempty" xml:"StatusMsg,omitempty"`
 }
 

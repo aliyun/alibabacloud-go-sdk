@@ -18,19 +18,19 @@ type iDeleteAtiRegistrantResponseBody interface {
 }
 
 type DeleteAtiRegistrantResponseBody struct {
-	// The details about the access denial. This field is returned only when RAM authentication fails.
+	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *DeleteAtiRegistrantResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
 	// 853805EA-3D47-47D5-9A1A-A45C24313ABD
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation to delete the domain instance configuration was successful. Valid values:
+	// Specifies whether the operation to delete the domain name instance configuration is successful. Valid values:
 	//
-	// - true: The operation was successful.
+	// - true: The operation is successful.
 	//
-	// - false: The operation failed.
+	// - false: The operation fails.
 	//
 	// example:
 	//
@@ -83,19 +83,19 @@ func (s *DeleteAtiRegistrantResponseBody) Validate() error {
 }
 
 type DeleteAtiRegistrantResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// CreateUser
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The ID of the authorization principal owner.
+	// The ID of the owner of the authorized principal.
 	//
 	// example:
 	//
@@ -107,17 +107,17 @@ type DeleteAtiRegistrantResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encoded diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit denial.
+	// - ExplicitDeny: Explicitly denied.
 	//
-	// - ImplicitDeny: implicit denial.
+	// - ImplicitDeny: Implicitly denied.
 	//
 	// example:
 	//

@@ -42,7 +42,7 @@ type UpdateGtmAddressPoolRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The minimum number of active addresses in the address pool.
+	// The minimum number of available addresses.
 	//
 	// example:
 	//
@@ -52,13 +52,13 @@ type UpdateGtmAddressPoolRequest struct {
 	//
 	// example:
 	//
-	// 名称
+	// Name
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
 	// The type of the address pool. Valid values:
 	//
-	// - IP: IPv4 addresses
+	// - IP: IPv4 address
 	//
-	// - DOMAIN: Domain names
+	// - DOMAIN: domain name
 	//
 	// This parameter is required.
 	//
@@ -152,17 +152,17 @@ type UpdateGtmAddressPoolRequestAddr struct {
 	LbaWeight *int32 `json:"LbaWeight,omitempty" xml:"LbaWeight,omitempty"`
 	// The mode. Valid values:
 	//
-	// - **SMART**: Intelligent return
+	// - **SMART**: intelligent return
 	//
-	// - **ONLINE**: Always online
+	// - **ONLINE**: always online
 	//
-	// - **OFFLINE**: Always offline
+	// - **OFFLINE**: always offline
 	//
 	// example:
 	//
 	// SMART
 	Mode *string `json:"Mode,omitempty" xml:"Mode,omitempty"`
-	// The address.
+	// The address in the address pool.
 	//
 	// example:
 	//

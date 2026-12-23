@@ -20,25 +20,25 @@ type iDescribeGtmAccessStrategiesRequest interface {
 }
 
 type DescribeGtmAccessStrategiesRequest struct {
-	// The ID of the instance.
+	// The instance ID.
 	//
 	// example:
 	//
 	// gtm-cn-wwo3a3hbz**
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language of the response.
+	// The language.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. The value starts from 1. The default value is 1.
+	// The current page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. Maximum value: 100. Default value: 20.
+	// The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//

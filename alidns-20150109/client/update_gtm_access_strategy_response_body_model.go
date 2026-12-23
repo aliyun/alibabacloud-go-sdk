@@ -14,7 +14,7 @@ type iUpdateGtmAccessStrategyResponseBody interface {
 }
 
 type UpdateGtmAccessStrategyResponseBody struct {
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//

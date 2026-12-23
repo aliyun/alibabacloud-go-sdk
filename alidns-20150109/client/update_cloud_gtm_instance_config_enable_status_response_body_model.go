@@ -16,15 +16,15 @@ type iUpdateCloudGtmInstanceConfigEnableStatusResponseBody interface {
 }
 
 type UpdateCloudGtmInstanceConfigEnableStatusResponseBody struct {
-	// The unique ID of the request.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 29D0F8F8-5499-4F6C-9FDC-1EE13BF55925
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// Indicates whether the operation is successful. Valid values:
+	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: The operation is successful.
+	// - **true**: The operation was successful.
 	//
 	// - **false**: The operation failed.
 	//

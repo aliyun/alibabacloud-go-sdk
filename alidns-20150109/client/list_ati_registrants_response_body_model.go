@@ -32,7 +32,7 @@ type iListAtiRegistrantsResponseBody interface {
 type ListAtiRegistrantsResponseBody struct {
 	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *ListAtiRegistrantsResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The maximum number of records to return in this request.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
@@ -44,13 +44,13 @@ type ListAtiRegistrantsResponseBody struct {
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number. Minimum value: 1. Default value: 1.
+	// The current page number. Pages start from page 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of rows per page in a paged query. Maximum value: 100. Default value: 20.
+	// The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
@@ -63,7 +63,7 @@ type ListAtiRegistrantsResponseBody struct {
 	//
 	// B57C121B-A45F-44D8-A9B2-XXXXXXX
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of records.
+	// The total number of entries.
 	//
 	// example:
 	//
@@ -181,19 +181,19 @@ func (s *ListAtiRegistrantsResponseBody) Validate() error {
 }
 
 type ListAtiRegistrantsResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// AddRspDomainServerHoldStatusForGatewayOte
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the owner of the authorized principal.
 	//
 	// example:
 	//
@@ -205,17 +205,17 @@ type ListAtiRegistrantsResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted complete diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny.
+	// - ExplicitDeny: Explicit denial.
 	//
-	// - ImplicitDeny: implicit deny.
+	// - ImplicitDeny: Implicit denial.
 	//
 	// example:
 	//

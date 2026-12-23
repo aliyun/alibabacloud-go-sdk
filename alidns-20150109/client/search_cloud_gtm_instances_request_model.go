@@ -36,29 +36,31 @@ type SearchCloudGtmInstancesRequest struct {
 	//
 	// en-US
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
+	// The billing method of the instance.
+	//
 	// example:
 	//
 	// prepay / postpay
 	ChargeType *string `json:"ChargeType,omitempty" xml:"ChargeType,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. Make sure that the token is unique for each request. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
+	// The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see How to ensure idempotence.
 	//
 	// example:
 	//
 	// 1ae05db4-10e7-11ef-b126-00163e24****
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the Global Traffic Manager (GTM) 3.0 instance.
+	// The instance ID of the Global Traffic Manager (GTM) 3.0.
 	//
 	// example:
 	//
 	// gtm-cn-wwo3a3h****
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The name of the scheduling instance. Fuzzy search is supported.
+	// The name of the GTM instance. Fuzzy search is supported.
 	//
 	// example:
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The number of the page to return. The value starts from 1. The default value is 1.
+	// The number of the current page. Pages start from 1. Default value: 1.
 	//
 	// This parameter is required.
 	//
@@ -66,7 +68,7 @@ type SearchCloudGtmInstancesRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries to return on each page. The maximum value is **100**. The default value is **20**.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// This parameter is required.
 	//

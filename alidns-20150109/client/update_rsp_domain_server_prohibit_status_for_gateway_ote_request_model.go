@@ -20,9 +20,9 @@ type iUpdateRspDomainServerProhibitStatusForGatewayOteRequest interface {
 }
 
 type UpdateRspDomainServerProhibitStatusForGatewayOteRequest struct {
-	// List of domain name statuses to add.
+	// The list of domain statuses to add.
 	AddStatusList []*UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList `json:"AddStatusList,omitempty" xml:"AddStatusList,omitempty" type:"Repeated"`
-	// Idempotency token.
+	// The idempotency parameter.
 	//
 	// This parameter is required.
 	//
@@ -30,9 +30,9 @@ type UpdateRspDomainServerProhibitStatusForGatewayOteRequest struct {
 	//
 	// qwoefasdf
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// List of domain name statuses to remove.
+	// The list of domain statuses to delete.
 	DeleteStatusList []*UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList `json:"DeleteStatusList,omitempty" xml:"DeleteStatusList,omitempty" type:"Repeated"`
-	// Domain name.
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -109,17 +109,17 @@ func (s *UpdateRspDomainServerProhibitStatusForGatewayOteRequest) Validate() err
 }
 
 type UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList struct {
-	// Domain name status.
+	// The domain status.
 	//
 	// example:
 	//
 	// serverDeleteProhibited
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Description of the status.
+	// The status description.
 	//
 	// example:
 	//
-	// 实名认证未通过，增加serverUpdateProhibited状态
+	// Real-name verification failed, add the serverUpdateProhibited status
 	StatusMsg *string `json:"StatusMsg,omitempty" xml:"StatusMsg,omitempty"`
 }
 
@@ -154,17 +154,17 @@ func (s *UpdateRspDomainServerProhibitStatusForGatewayOteRequestAddStatusList) V
 }
 
 type UpdateRspDomainServerProhibitStatusForGatewayOteRequestDeleteStatusList struct {
-	// Domain name status.
+	// The domain status.
 	//
 	// example:
 	//
 	// serverDeleteProhibited
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// Description of the status.
+	// The status description.
 	//
 	// example:
 	//
-	// 实名认证通过，删除serverUpdateProhibited状态
+	// Real-name verification passed, delete the serverUpdateProhibited status
 	StatusMsg *string `json:"StatusMsg,omitempty" xml:"StatusMsg,omitempty"`
 }
 

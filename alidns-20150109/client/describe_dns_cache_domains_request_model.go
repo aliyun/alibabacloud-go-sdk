@@ -20,31 +20,31 @@ type iDescribeDnsCacheDomainsRequest interface {
 }
 
 type DescribeDnsCacheDomainsRequest struct {
-	// The keyword. The search is performed in the \\`%Keyword%\\` format. The search is case-insensitive.
+	// The keyword. The search is performed in the "%Keyword%" pattern and is case-insensitive.
 	//
 	// example:
 	//
 	// a
 	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	// The language of the request and response. Valid values:
+	// Specifies the language type for requests and responses. Valid values:
 	//
-	// - **zh**: Chinese
+	// - **zh**: Chinese.
 	//
-	// - **en**: English
+	// - **en**: English.
 	//
-	//   The default value is **zh**.
+	// Default value: **zh**.
 	//
 	// example:
 	//
 	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. The value starts from 1. The default value is 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for paged queries. The maximum value is **100**. The default value is **20**.
+	// The paging Settings for the number of entries per page during a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//

@@ -29,7 +29,7 @@ type ListAtiChangeLogsResponseBody struct {
 	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *ListAtiChangeLogsResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	Logs               *ListAtiChangeLogsResponseBodyLogs               `json:"Logs,omitempty" xml:"Logs,omitempty" type:"Struct"`
-	// The current page number. Minimum value: 1. Default value: 1.
+	// The page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
@@ -47,7 +47,7 @@ type ListAtiChangeLogsResponseBody struct {
 	//
 	// B57C121B-A45F-44D8-A9B2-13E5A5044195
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of entries in the address list.
+	// The total number of addresses in the address list.
 	//
 	// example:
 	//
@@ -159,7 +159,7 @@ type ListAtiChangeLogsResponseBodyAccessDeniedDetail struct {
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the owner of the authorization principal.
 	//
 	// example:
 	//
@@ -171,17 +171,17 @@ type ListAtiChangeLogsResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted complete diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny
+	// - ExplicitDeny: Explicit denial.
 	//
-	// - ImplicitDeny: implicit deny
+	// - ImplicitDeny: Implicit denial.
 	//
 	// example:
 	//

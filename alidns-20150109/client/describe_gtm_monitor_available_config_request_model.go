@@ -14,7 +14,7 @@ type iDescribeGtmMonitorAvailableConfigRequest interface {
 }
 
 type DescribeGtmMonitorAvailableConfigRequest struct {
-	// The language of the response.
+	// The language.
 	//
 	// example:
 	//

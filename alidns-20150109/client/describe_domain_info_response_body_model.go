@@ -31,6 +31,8 @@ type iDescribeDomainInfoResponseBody interface {
 	GetInBlackHole() *bool
 	SetInClean(v bool) *DescribeDomainInfoResponseBody
 	GetInClean() *bool
+	SetInstanceEndTime(v string) *DescribeDomainInfoResponseBody
+	GetInstanceEndTime() *string
 	SetInstanceId(v string) *DescribeDomainInfoResponseBody
 	GetInstanceId() *string
 	SetLineType(v string) *DescribeDomainInfoResponseBody
@@ -62,14 +64,14 @@ type iDescribeDomainInfoResponseBody interface {
 }
 
 type DescribeDomainInfoResponseBody struct {
-	// Indicates whether the domain name was registered with Alibaba Cloud.
+	// Indicates whether the domain name is an Alibaba Cloud domain name.
 	//
 	// example:
 	//
 	// true
 	AliDomain     *bool                                        `json:"AliDomain,omitempty" xml:"AliDomain,omitempty"`
 	AvailableTtls *DescribeDomainInfoResponseBodyAvailableTtls `json:"AvailableTtls,omitempty" xml:"AvailableTtls,omitempty" type:"Struct"`
-	// The time when the domain name was created.
+	// The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
@@ -82,13 +84,13 @@ type DescribeDomainInfoResponseBody struct {
 	//
 	// 00efd71a-7************
 	DomainId *string `json:"DomainId,omitempty" xml:"DomainId,omitempty"`
-	// The status of the logging feature.
+	// The status of the log switch.
 	//
 	// example:
 	//
-	// CLOSE：关闭状态
+	// CLOSE: Disabled status
 	//
-	// OPEN：开启状态
+	// OPEN: Enabling status
 	DomainLoggingSwitchStatus *string `json:"DomainLoggingSwitchStatus,omitempty" xml:"DomainLoggingSwitchStatus,omitempty"`
 	// The domain name.
 	//
@@ -108,25 +110,31 @@ type DescribeDomainInfoResponseBody struct {
 	//
 	// mygroup
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// Indicates whether blackhole filtering is activated for the domain name.
+	// Indicates whether the domain name is under blackhole filtering.
 	//
 	// example:
 	//
 	// false
 	InBlackHole *bool `json:"InBlackHole,omitempty" xml:"InBlackHole,omitempty"`
-	// Indicates whether the domain name is being scrubbed.
+	// Indicates whether the domain name is under traffic scrubbing.
 	//
 	// example:
 	//
 	// false
 	InClean *bool `json:"InClean,omitempty" xml:"InClean,omitempty"`
+	// The time when the subscription instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
+	//
+	// example:
+	//
+	// 2015-12-12T09:23Z
+	InstanceEndTime *string `json:"InstanceEndTime,omitempty" xml:"InstanceEndTime,omitempty"`
 	// The ID of the Alibaba Cloud DNS instance.
 	//
 	// example:
 	//
 	// i-7**
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The type of the DNS request source line.
+	// The type of the source line for DNS resolution requests.
 	//
 	// example:
 	//
@@ -138,13 +146,13 @@ type DescribeDomainInfoResponseBody struct {
 	//
 	// 1
 	MinTtl *int64 `json:"MinTtl,omitempty" xml:"MinTtl,omitempty"`
-	// The Punycode for the Chinese domain name.
+	// The Punycode of the domain name. This parameter is returned only for Chinese domain names.
 	//
 	// example:
 	//
 	// example.com
 	PunyCode *string `json:"PunyCode,omitempty" xml:"PunyCode,omitempty"`
-	// The list of DNS request source lines in a tree structure.
+	// The tree-structured list of source lines for DNS resolution requests.
 	//
 	// example:
 	//
@@ -157,7 +165,7 @@ type DescribeDomainInfoResponseBody struct {
 	//
 	// false
 	RegionLines *bool `json:"RegionLines,omitempty" xml:"RegionLines,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
@@ -175,13 +183,13 @@ type DescribeDomainInfoResponseBody struct {
 	//
 	// rg-aek3dj3******
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// Indicates whether secondary DNS is supported.
+	// Indicates whether secondary DNS is allowed.
 	//
 	// example:
 	//
 	// true
 	SlaveDns *bool `json:"SlaveDns,omitempty" xml:"SlaveDns,omitempty"`
-	// Indicates whether the queried domain is a hosted subdomain. Valid values:
+	// Indicates whether the queried domain name is a hosted subdomain. Valid values:
 	//
 	// - true
 	//
@@ -193,21 +201,21 @@ type DescribeDomainInfoResponseBody struct {
 	SubDomain *bool `json:"SubDomain,omitempty" xml:"SubDomain,omitempty"`
 	// The edition ID of Alibaba Cloud DNS. Valid values:
 	//
-	// - version_enterprise_advanced: Ultimate Edition
+	// - version_enterprise_advanced: Enterprise Ultimate Edition.
 	//
-	// - version_personal: Personal Edition
+	// - version_personal: Personal Edition.
 	//
-	// - mianfei: Free Edition
+	// - mianfei: Free Edition.
 	//
 	// example:
 	//
 	// mianfei
 	VersionCode *string `json:"VersionCode,omitempty" xml:"VersionCode,omitempty"`
-	// The name of the Alibaba Cloud DNS edition.
+	// The edition name of Alibaba Cloud DNS.
 	//
 	// example:
 	//
-	// 企业旗舰版
+	// Enterprise Ultimate Edition
 	VersionName *string `json:"VersionName,omitempty" xml:"VersionName,omitempty"`
 }
 
@@ -261,6 +269,10 @@ func (s *DescribeDomainInfoResponseBody) GetInBlackHole() *bool {
 
 func (s *DescribeDomainInfoResponseBody) GetInClean() *bool {
 	return s.InClean
+}
+
+func (s *DescribeDomainInfoResponseBody) GetInstanceEndTime() *string {
+	return s.InstanceEndTime
 }
 
 func (s *DescribeDomainInfoResponseBody) GetInstanceId() *string {
@@ -371,6 +383,11 @@ func (s *DescribeDomainInfoResponseBody) SetInBlackHole(v bool) *DescribeDomainI
 
 func (s *DescribeDomainInfoResponseBody) SetInClean(v bool) *DescribeDomainInfoResponseBody {
 	s.InClean = &v
+	return s
+}
+
+func (s *DescribeDomainInfoResponseBody) SetInstanceEndTime(v string) *DescribeDomainInfoResponseBody {
+	s.InstanceEndTime = &v
 	return s
 }
 

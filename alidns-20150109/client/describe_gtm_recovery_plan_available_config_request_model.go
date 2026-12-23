@@ -16,11 +16,11 @@ type iDescribeGtmRecoveryPlanAvailableConfigRequest interface {
 type DescribeGtmRecoveryPlanAvailableConfigRequest struct {
 	// The language of the response. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
-	// Default: en
+	// Default value: en.
 	//
 	// example:
 	//

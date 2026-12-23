@@ -23,13 +23,13 @@ type iDescribeSubDomainRecordsResponseBody interface {
 
 type DescribeSubDomainRecordsResponseBody struct {
 	DomainRecords *DescribeSubDomainRecordsResponseBodyDomainRecords `json:"DomainRecords,omitempty" xml:"DomainRecords,omitempty" type:"Struct"`
-	// The page number. The value starts from **1**. Default value: **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of records returned on the current page.
+	// The number of DNS records returned in this query.
 	//
 	// example:
 	//

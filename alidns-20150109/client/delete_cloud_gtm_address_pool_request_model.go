@@ -22,19 +22,19 @@ type DeleteCloudGtmAddressPoolRequest struct {
 	//
 	// - zh-CN: Chinese.
 	//
-	// - en-US (default): English.
+	// - en-US: English. This is the default value.
 	//
 	// example:
 	//
 	// en-US
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// The unique ID of the address pool.
+	// The ID of the IPAM pool.
 	//
 	// example:
 	//
 	// pool-89528023225442****
 	AddressPoolId *string `json:"AddressPoolId,omitempty" xml:"AddressPoolId,omitempty"`
-	// The client token that is used to ensure the idempotence of the request. Make sure that the token is unique for each request. The token can contain a maximum of 64 ASCII characters.
+	// The client token that is used to ensure the idempotence of the request. The client generates the token and ensures that it is unique across different requests. The token can contain up to 64 ASCII characters.
 	//
 	// example:
 	//

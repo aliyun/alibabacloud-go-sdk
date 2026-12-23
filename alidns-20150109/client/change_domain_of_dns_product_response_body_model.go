@@ -16,13 +16,13 @@ type iChangeDomainOfDnsProductResponseBody interface {
 }
 
 type ChangeDomainOfDnsProductResponseBody struct {
-	// The domain name that was originally attached. If this parameter is empty, it indicates that this is the first time a domain name is attached to the product.
+	// The originally bound domain name. If this value is empty, it indicates the first binding.
 	//
 	// example:
 	//
 	// www.example.com
 	OriginalDomain *string `json:"OriginalDomain,omitempty" xml:"OriginalDomain,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//

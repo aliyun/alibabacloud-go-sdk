@@ -16,7 +16,7 @@ type iDescribePdnsUserInfoResponseBody interface {
 }
 
 type DescribePdnsUserInfoResponseBody struct {
-	// The unique ID of the request.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -62,49 +62,53 @@ func (s *DescribePdnsUserInfoResponseBody) Validate() error {
 }
 
 type DescribePdnsUserInfoResponseBodyUserInfo struct {
-	// The enabled secure access type. INSECURE indicates non-encrypted access. SECURE indicates encrypted access.
+	// The enabled access security types. INSECURE indicates unencrypted access, and SECURE indicates encrypted access.
 	//
 	// example:
 	//
 	// SECURE
 	AvailableAccessSecurityType *string `json:"AvailableAccessSecurityType,omitempty" xml:"AvailableAccessSecurityType,omitempty"`
-	// The public recursive DNS services that are enabled.
+	// The enabled Public DNS services.
 	//
 	// example:
 	//
 	// HTTP,HTTPS
 	AvailableService *string `json:"AvailableService,omitempty" xml:"AvailableService,omitempty"`
-	// The ID of the dedicated configuration for public recursive DNS.
+	// The dedicated configuration ID for Public DNS.
 	//
 	// example:
 	//
 	// 1***1
 	PdnsId *int64 `json:"PdnsId,omitempty" xml:"PdnsId,omitempty"`
-	// The SecretKey for configuring the UDP access IP address segment.
+	// The SecretKey for configuring the IP address range for UDP access.
 	//
 	// example:
 	//
 	// 1c09*******
 	SecretKey *string `json:"SecretKey,omitempty" xml:"SecretKey,omitempty"`
-	// The type of the public recursive DNS service.
+	// The service type of Public DNS.
 	//
 	// example:
 	//
 	// normal
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
-	// The status of the public recursive DNS service.
+	// The service status of Public DNS.
 	//
 	// example:
 	//
 	// AVAILABLE
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The status of the switch for public recursive DNS traffic analysis.
+	// The status of the network traffic analysis switch for public recursion.
 	//
 	// example:
 	//
 	// CLOSED
 	StatisticSwitchStatus *string `json:"StatisticSwitchStatus,omitempty" xml:"StatisticSwitchStatus,omitempty"`
-	// The public recursive DNS services that are shut down.
+	// The disabled Public DNS services.
+	//
+	// example:
+	//
+	// ALL
 	StoppedService *string `json:"StoppedService,omitempty" xml:"StoppedService,omitempty"`
 }
 

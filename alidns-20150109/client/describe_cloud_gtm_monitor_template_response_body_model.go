@@ -102,7 +102,7 @@ type DescribeCloudGtmMonitorTemplateResponseBody struct {
 	//
 	// example:
 	//
-	// {\\"code\\":200,\\"path\\":\\"\\\\index.htm\\",\\"host\\":\\"aliyun.com\\"}
+	// {\"code\":200,\"path\":\"\\index.htm\",\"host\":\"aliyun.com\"}
 	ExtendInfo *string `json:"ExtendInfo,omitempty" xml:"ExtendInfo,omitempty"`
 	// The percentage of failed detection points. If the percentage of failed detection points exceeds this value, the endpoint is declared abnormal. Valid values:
 	//

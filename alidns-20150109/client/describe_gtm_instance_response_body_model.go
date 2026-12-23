@@ -58,11 +58,11 @@ type DescribeGtmInstanceResponseBody struct {
 	//
 	// 5
 	AddressPoolNum *int32 `json:"AddressPoolNum,omitempty" xml:"AddressPoolNum,omitempty"`
-	// The alert contact group.
+	// The alert group.
 	//
 	// example:
 	//
-	// [\\"日常测试-研发组\\"]
+	// ["Daily Test-R&D Team"]
 	AlertGroup *string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty"`
 	// The CNAME access domain name.
 	//
@@ -70,41 +70,41 @@ type DescribeGtmInstanceResponseBody struct {
 	//
 	// gtm-cn-wwo3a3hbz**.dns-example.top
 	Cname *string `json:"Cname,omitempty" xml:"Cname,omitempty"`
-	// The CNAME access mode. Valid values:
+	// The access mode. Valid values:
 	//
-	// - **SYSTEM_ASSIGN**: The system assigns a domain name.
+	// - **SYSTEM_ASSIGN**: System-assigned.
 	//
-	// - **CUSTOM**: You use a custom domain name.
+	// - **CUSTOM**: Custom.
 	//
 	// example:
 	//
 	// CUSTOM
 	CnameMode *string `json:"CnameMode,omitempty" xml:"CnameMode,omitempty"`
-	// The time when the instance was created.
+	// The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2018-06-06T11:34Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the instance was created. This is a UNIX timestamp.
+	// The creation time of the instance. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1528284856000
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The time when the instance expires.
+	// The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2018-06-06T11:34Z
 	ExpireTime *string `json:"ExpireTime,omitempty" xml:"ExpireTime,omitempty"`
-	// The expiration time of the instance. This is a UNIX timestamp.
+	// The time when the instance expires. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1528284856000
 	ExpireTimestamp *int64 `json:"ExpireTimestamp,omitempty" xml:"ExpireTimestamp,omitempty"`
-	// The ID of the GTM instance.
+	// The GTM instance ID.
 	//
 	// example:
 	//
@@ -116,11 +116,11 @@ type DescribeGtmInstanceResponseBody struct {
 	//
 	// test
 	InstanceName *string `json:"InstanceName,omitempty" xml:"InstanceName,omitempty"`
-	// The load balancing policy.
+	// The load balancing policy. Valid values:
 	//
-	// - **ALL_RR**: round-robin
+	// - **ALL_RR**: Round-robin.
 	//
-	// - **RATIO**: weighted round-robin
+	// - **RATIO**: Weighted round-robin.
 	//
 	// example:
 	//
@@ -138,13 +138,13 @@ type DescribeGtmInstanceResponseBody struct {
 	//
 	// rg-testgroupid
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
-	// The global TTL.
+	// The global time-to-live (TTL).
 	//
 	// example:
 	//
 	// 60
 	Ttl *int32 `json:"Ttl,omitempty" xml:"Ttl,omitempty"`
-	// The custom domain name.
+	// The user domain name.
 	//
 	// example:
 	//

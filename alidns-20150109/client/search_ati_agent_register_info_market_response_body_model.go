@@ -33,31 +33,31 @@ type SearchAtiAgentRegisterInfoMarketResponseBody struct {
 	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
 	Agents             *SearchAtiAgentRegisterInfoMarketResponseBodyAgents             `json:"Agents,omitempty" xml:"Agents,omitempty" type:"Struct"`
-	// The number of entries per batch query.
+	// The number of entries to return per query.
 	//
 	// example:
 	//
 	// 500
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The pagination token for the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number. Minimum value: **1**. Default value: **1**.
+	// The page number. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page for the paged query. Settings: maximum value: **100**. Default value: **20**. This parameter controls paging behavior.
+	// The paging Settings for the number of entries returned per page in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -181,19 +181,19 @@ func (s *SearchAtiAgentRegisterInfoMarketResponseBody) Validate() error {
 }
 
 type SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// CreateUser
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the authorized principal owner.
 	//
 	// example:
 	//
@@ -205,17 +205,17 @@ type SearchAtiAgentRegisterInfoMarketResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny.
+	// - ExplicitDeny: explicit denial
 	//
-	// - ImplicitDeny: implicit deny.
+	// - ImplicitDeny: implicit denial
 	//
 	// example:
 	//

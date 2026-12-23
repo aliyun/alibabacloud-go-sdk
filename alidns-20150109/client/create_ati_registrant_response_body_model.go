@@ -26,25 +26,25 @@ type iCreateAtiRegistrantResponseBody interface {
 type CreateAtiRegistrantResponseBody struct {
 	// The details of the access denial. This field is returned only when RAM authentication fails.
 	AccessDeniedDetail *CreateAtiRegistrantResponseBodyAccessDeniedDetail `json:"AccessDeniedDetail,omitempty" xml:"AccessDeniedDetail,omitempty" type:"Struct"`
-	// The creation time (timestamp).
+	// The creation time. The value is a UNIX timestamp.
 	//
 	// example:
 	//
 	// 1527690629357
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The name of the real-name registrant.
+	// The name of the real-name verified registrant.
 	//
 	// example:
 	//
-	// Zhang XX
+	// John Doe
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The ID of the real-name registrant.
+	// The ID of the real-name verified registrant.
 	//
 	// example:
 	//
 	// 2072277378616354816
 	RegistrantId *string `json:"RegistrantId,omitempty" xml:"RegistrantId,omitempty"`
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//
@@ -52,11 +52,11 @@ type CreateAtiRegistrantResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// The real-name verification status. Valid values:
 	//
-	// - Approved.
+	// - Approved
 	//
-	// - Pending review.
+	// - Under review
 	//
-	// - Rejected.
+	// - Rejected
 	//
 	// example:
 	//
@@ -136,19 +136,19 @@ func (s *CreateAtiRegistrantResponseBody) Validate() error {
 }
 
 type CreateAtiRegistrantResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that is attempted.
 	//
 	// example:
 	//
 	// CreateUser
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the owner of the authorized principal.
 	//
 	// example:
 	//
@@ -160,17 +160,17 @@ type CreateAtiRegistrantResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted diagnostic message.
+	// The encoded diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny.
+	// - ExplicitDeny: Explicitly denied.
 	//
-	// - ImplicitDeny: implicit deny.
+	// - ImplicitDeny: Implicitly denied.
 	//
 	// example:
 	//

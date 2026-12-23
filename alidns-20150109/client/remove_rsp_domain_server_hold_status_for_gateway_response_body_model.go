@@ -244,7 +244,7 @@ type RemoveRspDomainServerHoldStatusForGatewayResponseBodyData struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The domain\\"s serverHold status.
+	// The domain\"s serverHold status.
 	//
 	// example:
 	//

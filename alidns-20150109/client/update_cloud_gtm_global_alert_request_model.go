@@ -20,21 +20,21 @@ type iUpdateCloudGtmGlobalAlertRequest interface {
 }
 
 type UpdateCloudGtmGlobalAlertRequest struct {
-	// The language of the response. Valid values:
+	// The language in which the response is returned. Valid values:
 	//
-	// - `zh-CN`: Chinese
+	// - zh-CN: Chinese.
 	//
-	// - `en-US`: English
+	// - en-US: English.
 	//
 	// example:
 	//
 	// en-US
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// A list of alert configurations.
+	// The list of alert configurations.
 	AlertConfig []*UpdateCloudGtmGlobalAlertRequestAlertConfig `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty" type:"Repeated"`
-	// A list of alert notification groups.
+	// The list of alert notification groups.
 	AlertGroup []*string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty" type:"Repeated"`
-	// A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//
@@ -100,21 +100,21 @@ func (s *UpdateCloudGtmGlobalAlertRequest) Validate() error {
 }
 
 type UpdateCloudGtmGlobalAlertRequestAlertConfig struct {
-	// Whether to send a DingTalk notification when an alert is triggered. Valid values:
+	// Specifies whether to configure DingTalk alert notifications. Valid values:
 	//
-	// - `true`: A DingTalk notification is sent.
+	// - true: Configured. A DingTalk notification is sent when an alert is triggered.
 	//
-	// - `false`: Do not send a DingTalk notification.
+	// - false: Not configured.
 	//
 	// example:
 	//
 	// false
 	DingtalkNotice *bool `json:"DingtalkNotice,omitempty" xml:"DingtalkNotice,omitempty"`
-	// Whether to send an email notification when an alert is triggered. Valid values:
+	// Specifies whether to configure email alert notifications. Valid values:
 	//
-	// - `true`: An email notification is sent.
+	// - true: Configured. An email notification is sent when an alert is triggered.
 	//
-	// - `false` or `null`: Do not send an email notification.
+	// - false or null: Not configured.
 	//
 	// example:
 	//
@@ -122,37 +122,37 @@ type UpdateCloudGtmGlobalAlertRequestAlertConfig struct {
 	EmailNotice *bool `json:"EmailNotice,omitempty" xml:"EmailNotice,omitempty"`
 	// The alert event type. Valid values:
 	//
-	// - `addr_alert`: An address becomes unavailable.
+	// - addr_alert: The address is unavailable.
 	//
-	// - `addr_resume`: An address becomes available.
+	// - addr_resume: The address is available.
 	//
-	// - `addr_pool_unavailable`: An address pool becomes unavailable.
+	// - addr_pool_unavailable: The address pool is unavailable.
 	//
-	// - `addr_pool_available`: An address pool becomes available.
+	// - addr_pool_available: The address pool is available.
 	//
 	// example:
 	//
 	// addr_alert
 	NoticeType *string `json:"NoticeType,omitempty" xml:"NoticeType,omitempty"`
-	// The alert threshold for queries per second (QPS).
+	// The queries per second (QPS) threshold.
 	//
 	// example:
 	//
 	// 10
 	QpsThreshold *int64 `json:"QpsThreshold,omitempty" xml:"QpsThreshold,omitempty"`
-	// Whether to send a text message notification when an alert is triggered. Valid values:
+	// Specifies whether to configure SMS alert notifications. Valid values:
 	//
-	// - `true`: A text message notification is sent.
+	// - true: Configured. An SMS notification is sent when an alert is triggered.
 	//
-	// - `false` or `null`: Do not send a text message notification.
+	// - false or null: Not configured.
 	//
-	// Text message notifications are available only on the China site.
+	// SMS notifications are supported only on the Alibaba Cloud China site and are not supported on the Alibaba Cloud International site.
 	//
 	// example:
 	//
 	// true
 	SmsNotice *bool `json:"SmsNotice,omitempty" xml:"SmsNotice,omitempty"`
-	// The alert threshold.
+	// The threshold. This parameter is supported only for spike and drop metrics.
 	//
 	// example:
 	//

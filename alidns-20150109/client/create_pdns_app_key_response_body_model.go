@@ -14,6 +14,11 @@ type iCreatePdnsAppKeyResponseBody interface {
 }
 
 type CreatePdnsAppKeyResponseBody struct {
+	// The unique request ID.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 

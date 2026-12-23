@@ -18,7 +18,7 @@ type iDescribeDomainInfoRequest interface {
 }
 
 type DescribeDomainInfoRequest struct {
-	// The domain name. Call [DescribeDomains](https://help.aliyun.com/document_detail/2357286.html) to obtain the domain name.
+	// The domain name. You can call [DescribeDomains](https://help.aliyun.com/document_detail/2357286.html) to obtain the domain name.
 	//
 	// This parameter is required.
 	//
@@ -28,9 +28,9 @@ type DescribeDomainInfoRequest struct {
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
 	// The language of the response. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
 	// Default value: en.
 	//
@@ -40,13 +40,13 @@ type DescribeDomainInfoRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// Specifies whether to return detailed attributes of the domain name. Valid values:
 	//
-	// - true
+	// - true: Returns detailed attributes.
 	//
-	// - false
+	// - false: Does not return detailed attributes.
 	//
-	// The default value is false.
+	// Default value: false. Detailed attributes are not returned.
 	//
-	// If you set this parameter to **true**, the response includes the following parameters: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.
+	// If the value is set to **true**, the following data is returned: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.
 	//
 	// example:
 	//

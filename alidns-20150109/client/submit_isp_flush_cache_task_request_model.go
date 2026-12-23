@@ -20,13 +20,32 @@ type iSubmitIspFlushCacheTaskRequest interface {
 }
 
 type SubmitIspFlushCacheTaskRequest struct {
+	// The idempotency token used to prevent duplicate submissions.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// client-token-123
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
+	// The domain name for Refresh Cache.
+	//
 	// This parameter is required.
+	//
+	// example:
+	//
+	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
+	// The list of Internet service providers (ISPs) for which to refresh the cache. Currently, only TELECOM (China Telecom) is supported.
+	//
 	// This parameter is required.
-	Isp  []*string `json:"Isp,omitempty" xml:"Isp,omitempty" type:"Repeated"`
-	Lang *string   `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	Isp []*string `json:"Isp,omitempty" xml:"Isp,omitempty" type:"Repeated"`
+	// The language of the response. Valid values: zh for Chinese and en for English.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 
 func (s SubmitIspFlushCacheTaskRequest) String() string {

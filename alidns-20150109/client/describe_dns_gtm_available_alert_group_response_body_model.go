@@ -20,7 +20,7 @@ type DescribeDnsGtmAvailableAlertGroupResponseBody struct {
 	//
 	// example:
 	//
-	// [\\"测试报警组\\",\\"研发报警组\\"]
+	// [\"测试报警组\",\"研发报警组\"]
 	AvailableAlertGroup *string `json:"AvailableAlertGroup,omitempty" xml:"AvailableAlertGroup,omitempty"`
 	// The unique request ID.
 	//

@@ -25,35 +25,35 @@ type iDescribeDnsProductInstancesResponseBody interface {
 
 type DescribeDnsProductInstancesResponseBody struct {
 	DnsProducts *DescribeDnsProductInstancesResponseBodyDnsProducts `json:"DnsProducts,omitempty" xml:"DnsProducts,omitempty" type:"Struct"`
-	// The type of the domain name. Valid values:
+	// The domain name type. Valid values:
 	//
-	// - PUBLIC: authoritative domain name (default)
+	// - PUBLIC: authoritative hosted domain name. Default value.
 	//
-	// - CACHE: authoritative proxy domain name
+	// - CACHE: authoritative proxy domain name.
 	//
 	// example:
 	//
 	// PUBLIC
 	DomainType *string `json:"DomainType,omitempty" xml:"DomainType,omitempty"`
-	// The page number.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries on the current page.
+	// The number of domain names returned by this query.
 	//
 	// example:
 	//
 	// 2
 	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38xxxxx
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of instances that match the query.
+	// The number of paid DNS product instances returned by the query.
 	//
 	// example:
 	//

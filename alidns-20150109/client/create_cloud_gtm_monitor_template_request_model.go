@@ -98,7 +98,7 @@ type CreateCloudGtmMonitorTemplateRequest struct {
 	//
 	// example:
 	//
-	// {\\"code\\":200,\\"path\\":\\"\\\\index.htm\\",\\"host\\":\\"aliyun.com\\"}
+	// {\"code\":200,\"path\":\"\\index.htm\",\"host\":\"aliyun.com\"}
 	ExtendInfo *string `json:"ExtendInfo,omitempty" xml:"ExtendInfo,omitempty"`
 	// The failure rate threshold. An endpoint is considered unhealthy if the percentage of unhealthy detection points exceeds this value. Valid values:
 	//

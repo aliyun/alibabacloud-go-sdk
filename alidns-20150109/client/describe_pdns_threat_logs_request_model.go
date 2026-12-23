@@ -30,15 +30,60 @@ type iDescribePdnsThreatLogsRequest interface {
 }
 
 type DescribePdnsThreatLogsRequest struct {
-	EndDate        *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
-	Keyword        *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
-	Lang           *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	PageNumber     *int64  `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize       *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	StartDate      *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
-	ThreatLevel    *string `json:"ThreatLevel,omitempty" xml:"ThreatLevel,omitempty"`
+	// The end date of the query. Format: YYYY-MM-DD.
+	//
+	// example:
+	//
+	// 2024-07-01
+	EndDate *string `json:"EndDate,omitempty" xml:"EndDate,omitempty"`
+	// The keyword used to query threat log content.
+	//
+	// example:
+	//
+	// example.com
+	Keyword *string `json:"Keyword,omitempty" xml:"Keyword,omitempty"`
+	// Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The page number. Pages start from 1.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of records to return per page in a paging query.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The start date of the query. Format: YYYY-MM-DD.
+	//
+	// example:
+	//
+	// 2024-06-14
+	StartDate *string `json:"StartDate,omitempty" xml:"StartDate,omitempty"`
+	// Filters results by threat level.
+	//
+	// example:
+	//
+	// HIGH
+	ThreatLevel *string `json:"ThreatLevel,omitempty" xml:"ThreatLevel,omitempty"`
+	// Filters results by the source IP address of the threat request.
+	//
+	// example:
+	//
+	// 192.168.1.1
 	ThreatSourceIp *string `json:"ThreatSourceIp,omitempty" xml:"ThreatSourceIp,omitempty"`
-	ThreatType     *string `json:"ThreatType,omitempty" xml:"ThreatType,omitempty"`
+	// Filters results by threat type.
+	//
+	// example:
+	//
+	// MALWARE
+	ThreatType *string `json:"ThreatType,omitempty" xml:"ThreatType,omitempty"`
 }
 
 func (s DescribePdnsThreatLogsRequest) String() string {

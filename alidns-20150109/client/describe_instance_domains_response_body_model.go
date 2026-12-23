@@ -24,21 +24,21 @@ type iDescribeInstanceDomainsResponseBody interface {
 }
 
 type DescribeInstanceDomainsResponseBody struct {
-	// A list of domain names attached to the instance.
+	// The list of domain names bound to the instance.
 	InstanceDomains []*DescribeInstanceDomainsResponseBodyInstanceDomains `json:"InstanceDomains,omitempty" xml:"InstanceDomains,omitempty" type:"Repeated"`
-	// The page number. The value starts from **1**. Default: **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. Maximum value: **100**. Default value: **20**.
+	// The Settings for the number of entries per page in a paging query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 2
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -134,13 +134,13 @@ func (s *DescribeInstanceDomainsResponseBody) Validate() error {
 }
 
 type DescribeInstanceDomainsResponseBodyInstanceDomains struct {
-	// The time when the instance was created.
+	// The time when the instance was created. The time is in UTC and follows the YYYY-MM-DDTHH:mmZ format.
 	//
 	// example:
 	//
 	// 2020-03-09T02:15Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The UNIX timestamp that indicates when the instance was created.
+	// The time when the instance was created. The value is a UNIX timestamp.
 	//
 	// example:
 	//

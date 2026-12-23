@@ -46,11 +46,11 @@ type iAddDnsGtmAccessStrategyRequest interface {
 }
 
 type AddDnsGtmAccessStrategyRequest struct {
-	// The collection of primary address pools.
+	// The primary address pool group list.
 	//
 	// This parameter is required.
 	DefaultAddrPool []*AddDnsGtmAccessStrategyRequestDefaultAddrPool `json:"DefaultAddrPool,omitempty" xml:"DefaultAddrPool,omitempty" type:"Repeated"`
-	// The type of the primary address pool.
+	// The type of the primary address pool. Valid values:
 	//
 	// - IPV4
 	//
@@ -64,33 +64,33 @@ type AddDnsGtmAccessStrategyRequest struct {
 	//
 	// IPV4
 	DefaultAddrPoolType *string `json:"DefaultAddrPoolType,omitempty" xml:"DefaultAddrPoolType,omitempty"`
-	// The latency-based scheduling optimization for the primary address pool collection.
+	// The latency-based resolution scheduling optimization for the primary address pool group. Valid values:
 	//
-	// - OPEN: enabled
+	// - OPEN: Enabled.
 	//
-	// - CLOSE: disabled
+	// - CLOSE: Disabled.
 	//
 	// example:
 	//
 	// OPEN
 	DefaultLatencyOptimization *string `json:"DefaultLatencyOptimization,omitempty" xml:"DefaultLatencyOptimization,omitempty"`
-	// The load balancing policy for the primary address pool collection.
+	// The load balancing policy of the primary address pool group. Valid values:
 	//
-	// - ALL_RR: returns all addresses.
+	// - ALL_RR: Returns all addresses.
 	//
-	// - RATIO: returns addresses by weight.
+	// - RATIO: Returns addresses based on weights.
 	//
 	// example:
 	//
 	// ALL_RR
 	DefaultLbaStrategy *string `json:"DefaultLbaStrategy,omitempty" xml:"DefaultLbaStrategy,omitempty"`
-	// The maximum number of addresses returned from the primary address pool collection.
+	// The maximum number of addresses returned by the primary address pool group.
 	//
 	// example:
 	//
 	// 3
 	DefaultMaxReturnAddrNum *int32 `json:"DefaultMaxReturnAddrNum,omitempty" xml:"DefaultMaxReturnAddrNum,omitempty"`
-	// The minimum number of active addresses in the primary address pool collection.
+	// The minimum number of available addresses in the primary address pool group.
 	//
 	// This parameter is required.
 	//
@@ -98,9 +98,9 @@ type AddDnsGtmAccessStrategyRequest struct {
 	//
 	// 1
 	DefaultMinAvailableAddrNum *int32 `json:"DefaultMinAvailableAddrNum,omitempty" xml:"DefaultMinAvailableAddrNum,omitempty"`
-	// The collection of failover address pools. If a failover address pool collection is not configured, enter "EMPTY".
+	// The secondary address pool group. If no secondary address pool group is configured, enter EMPTY.
 	FailoverAddrPool []*AddDnsGtmAccessStrategyRequestFailoverAddrPool `json:"FailoverAddrPool,omitempty" xml:"FailoverAddrPool,omitempty" type:"Repeated"`
-	// The type of the failover address pool.
+	// The type of the secondary address pool. Valid values:
 	//
 	// - IPV4
 	//
@@ -112,33 +112,33 @@ type AddDnsGtmAccessStrategyRequest struct {
 	//
 	// IPV4
 	FailoverAddrPoolType *string `json:"FailoverAddrPoolType,omitempty" xml:"FailoverAddrPoolType,omitempty"`
-	// The latency-based scheduling optimization for the failover address pool collection.
+	// The latency-based resolution scheduling optimization for the secondary address pool group. Valid values:
 	//
-	// - OPEN: enabled
+	// - OPEN: Enabled.
 	//
-	// - CLOSE: disabled
+	// - CLOSE: Disabled.
 	//
 	// example:
 	//
 	// OPEN
 	FailoverLatencyOptimization *string `json:"FailoverLatencyOptimization,omitempty" xml:"FailoverLatencyOptimization,omitempty"`
-	// The load balancing policy for the failover address pool collection.
+	// The load balancing policy of the secondary address pool group. Valid values:
 	//
-	// - ALL_RR: returns all addresses.
+	// - ALL_RR: Returns all addresses.
 	//
-	// - RATIO: returns addresses by weight.
+	// - RATIO: Returns addresses based on weights.
 	//
 	// example:
 	//
 	// ALL_RR
 	FailoverLbaStrategy *string `json:"FailoverLbaStrategy,omitempty" xml:"FailoverLbaStrategy,omitempty"`
-	// The maximum number of addresses returned from the failover address pool collection.
+	// The maximum number of addresses returned by the secondary address pool group.
 	//
 	// example:
 	//
 	// 1
 	FailoverMaxReturnAddrNum *int32 `json:"FailoverMaxReturnAddrNum,omitempty" xml:"FailoverMaxReturnAddrNum,omitempty"`
-	// The minimum number of active addresses in the failover address pool collection.
+	// The minimum number of available addresses in the secondary address pool group.
 	//
 	// example:
 	//
@@ -152,23 +152,23 @@ type AddDnsGtmAccessStrategyRequest struct {
 	//
 	// instance1
 	InstanceId *string `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
-	// The language of some returned parameters. Default value: en. Valid values: en, zh, and ja.
+	// The language of some response parameters. Default value: en. Valid values: en, zh, and ja.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The source of the DNS request. For example, `["default", "drpeng"]` indicates a global policy and Dr. Peng Group.
+	// The source of the resolution request. Example: `["default", "drpeng"]`, which indicates the global policy and Dr. Peng.
 	//
 	// example:
 	//
 	// ["default", "drpeng"]
 	Lines *string `json:"Lines,omitempty" xml:"Lines,omitempty"`
-	// The type of the access policy.
+	// The type of the access policy. Valid values:
 	//
-	// - GEO: a location-based access policy.
+	// - GEO: Geo-based access policy.
 	//
-	// - LATENCY: a latency-based access policy.
+	// - LATENCY: Latency-based access policy.
 	//
 	// This parameter is required.
 	//
@@ -370,13 +370,13 @@ func (s *AddDnsGtmAccessStrategyRequest) Validate() error {
 }
 
 type AddDnsGtmAccessStrategyRequestDefaultAddrPool struct {
-	// The ID of the address pool.
+	// The ID of the address pool in the primary address pool group list.
 	//
 	// example:
 	//
 	// pool1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The weight of the address pool.
+	// The weight in the primary address pool group list.
 	//
 	// example:
 	//
@@ -415,13 +415,13 @@ func (s *AddDnsGtmAccessStrategyRequestDefaultAddrPool) Validate() error {
 }
 
 type AddDnsGtmAccessStrategyRequestFailoverAddrPool struct {
-	// The ID of the address pool.
+	// The ID of the address pool in the secondary address pool group list.
 	//
 	// example:
 	//
 	// pool1
 	Id *string `json:"Id,omitempty" xml:"Id,omitempty"`
-	// The weight of the address pool.
+	// The weight in the secondary address pool group list.
 	//
 	// example:
 	//

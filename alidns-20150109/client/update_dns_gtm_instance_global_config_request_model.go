@@ -38,7 +38,7 @@ type iUpdateDnsGtmInstanceGlobalConfigRequest interface {
 type UpdateDnsGtmInstanceGlobalConfigRequest struct {
 	// The alert configurations.
 	AlertConfig []*UpdateDnsGtmInstanceGlobalConfigRequestAlertConfig `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty" type:"Repeated"`
-	// The alert contact group. The value is a JSON-formatted \\`List\\<string>\\`.
+	// The alert contact group. The value is a JSON-formatted \`List\<string>\`.
 	//
 	// example:
 	//

@@ -44,48 +44,48 @@ type DescribeDnsGtmInstanceAddressPoolResponseBody struct {
 	//
 	// 1
 	AddrCount *int32 `json:"AddrCount,omitempty" xml:"AddrCount,omitempty"`
-	// The ID of the address pool.
+	// The address pool ID.
 	//
 	// example:
 	//
 	// test*****
 	AddrPoolId *string                                             `json:"AddrPoolId,omitempty" xml:"AddrPoolId,omitempty"`
 	Addrs      *DescribeDnsGtmInstanceAddressPoolResponseBodyAddrs `json:"Addrs,omitempty" xml:"Addrs,omitempty" type:"Struct"`
-	// The time when the address pool was created.
+	// The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2017-12-28T13:08Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the address pool was created. This value is a UNIX timestamp.
+	// The creation timestamp.
 	//
 	// example:
 	//
 	// 1527690629357
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The load balancing policy.
+	// The load balancing policy. Valid values:
 	//
 	// - ALL_RR: Returns all addresses.
 	//
-	// - RATIO: Returns addresses by weight.
+	// - RATIO: Returns addresses based on weights.
 	//
 	// example:
 	//
 	// ALL_RR
 	LbaStrategy *string `json:"LbaStrategy,omitempty" xml:"LbaStrategy,omitempty"`
-	// The ID of the health check configuration.
+	// The monitoring configuration ID.
 	//
 	// example:
 	//
 	// test1
 	MonitorConfigId *string `json:"MonitorConfigId,omitempty" xml:"MonitorConfigId,omitempty"`
-	// The health check status of the address pool.
+	// The monitoring status. Valid values:
 	//
-	// - OPEN: Enabled
+	// - OPEN: Enabled.
 	//
-	// - CLOSE: Disabled
+	// - CLOSE: Disabled.
 	//
-	// - UNCONFIGURED: Not configured
+	// - UNCONFIGURED: Unconfigured.
 	//
 	// example:
 	//
@@ -103,25 +103,25 @@ type DescribeDnsGtmInstanceAddressPoolResponseBody struct {
 	//
 	// 6856BCF6-11D6-4D7E-AC53-FD579933522B
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The type of the address pool.
+	// The type of the address pool. Valid values:
 	//
-	// - IPV4: IPv4 address
+	// - IPV4: IPv4 address.
 	//
-	// - IPV6: IPv6 address
+	// - IPV6: IPv6 address.
 	//
-	// - DOMAIN: Domain name
+	// - DOMAIN: Domain name.
 	//
 	// example:
 	//
 	// IPV4
 	Type *string `json:"Type,omitempty" xml:"Type,omitempty"`
-	// The time when the address pool was last updated.
+	// The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2017-12-28T13:08Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The time when the address pool was last updated. This value is a UNIX timestamp.
+	// The update timestamp.
 	//
 	// example:
 	//

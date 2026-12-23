@@ -16,9 +16,9 @@ type iDescribeInterAuthStatisticsZoneOverviewResponseBody interface {
 }
 
 type DescribeInterAuthStatisticsZoneOverviewResponseBody struct {
-	// The overview data for the zone.
+	// The list of returned data.
 	Data *DescribeInterAuthStatisticsZoneOverviewResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Struct"`
-	// The request ID.
+	// Id of the request
 	//
 	// example:
 	//

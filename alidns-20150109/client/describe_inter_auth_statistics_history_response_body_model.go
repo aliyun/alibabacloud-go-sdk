@@ -16,9 +16,9 @@ type iDescribeInterAuthStatisticsHistoryResponseBody interface {
 }
 
 type DescribeInterAuthStatisticsHistoryResponseBody struct {
-	// An array of data objects.
+	// The list of returned data.
 	Data []*DescribeInterAuthStatisticsHistoryResponseBodyData `json:"Data,omitempty" xml:"Data,omitempty" type:"Repeated"`
-	// The ID of the request.
+	// Id of the request
 	//
 	// example:
 	//
@@ -66,7 +66,7 @@ func (s *DescribeInterAuthStatisticsHistoryResponseBody) Validate() error {
 }
 
 type DescribeInterAuthStatisticsHistoryResponseBodyData struct {
-	// The request count.
+	// The number of requests.
 	//
 	// example:
 	//
@@ -76,9 +76,9 @@ type DescribeInterAuthStatisticsHistoryResponseBodyData struct {
 	//
 	// example:
 	//
-	// example.com
+	// www.example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The DNS query protocol.
+	// The protocol type of the DNS resolution query request:
 	//
 	// - UDP
 	//
@@ -88,19 +88,19 @@ type DescribeInterAuthStatisticsHistoryResponseBodyData struct {
 	//
 	// HTTP
 	Protocol *string `json:"Protocol,omitempty" xml:"Protocol,omitempty"`
-	// The query type.
+	// The request record type.
 	//
 	// example:
 	//
 	// A
 	Qtype *string `json:"Qtype,omitempty" xml:"Qtype,omitempty"`
-	// The success rate or ratio.
+	// The success rate or proportion.
 	//
 	// example:
 	//
 	// 100
 	Ratio *int64 `json:"Ratio,omitempty" xml:"Ratio,omitempty"`
-	// The timestamp of the data point in milliseconds.
+	// The statistical timestamp. Unit: milliseconds.
 	//
 	// example:
 	//
@@ -110,7 +110,7 @@ type DescribeInterAuthStatisticsHistoryResponseBodyData struct {
 	//
 	// example:
 	//
-	// mt2.cn
+	// example.com
 	ZoneName *string `json:"ZoneName,omitempty" xml:"ZoneName,omitempty"`
 }
 

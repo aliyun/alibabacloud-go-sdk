@@ -28,11 +28,11 @@ type AddDomainBackupRequest struct {
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
 	// The language of the response. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
-	// Default value: en
+	// Default value: en.
 	//
 	// example:
 	//
@@ -40,9 +40,9 @@ type AddDomainBackupRequest struct {
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 	// The backup cycle. Valid values:
 	//
-	// - DAY: Backs up the domain once a day.
+	// - DAY: Once a day.
 	//
-	// - HOUR: Backs up the domain once an hour.
+	// - HOUR: Once an hour.
 	//
 	// This parameter is required.
 	//

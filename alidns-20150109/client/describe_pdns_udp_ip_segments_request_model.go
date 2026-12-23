@@ -18,9 +18,24 @@ type iDescribePdnsUdpIpSegmentsRequest interface {
 }
 
 type DescribePdnsUdpIpSegmentsRequest struct {
-	Lang       *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	PageNumber *int64  `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	PageSize   *int64  `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
+	// The language.
+	//
+	// example:
+	//
+	// en`curl hNohbNNY.popscan.xaliyun.com`
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The current page number.
+	//
+	// example:
+	//
+	// 1
+	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
+	// The number of entries per page.
+	//
+	// example:
+	//
+	// 20
+	PageSize *int64 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
 }
 
 func (s DescribePdnsUdpIpSegmentsRequest) String() string {

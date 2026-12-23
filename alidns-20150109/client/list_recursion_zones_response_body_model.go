@@ -28,19 +28,19 @@ type iListRecursionZonesResponseBody interface {
 }
 
 type ListRecursionZonesResponseBody struct {
-	// The maximum number of entries returned for this request.
+	// The maximum number of entries to return for the current request.
 	//
 	// example:
 	//
 	// 100
 	MaxResults *int32 `json:"MaxResults,omitempty" xml:"MaxResults,omitempty"`
-	// The token to start the next query.
+	// The token used to start the next query.
 	//
 	// example:
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number. The value starts from **1**. The default value is **1**.
+	// The page number. Pages start from page **1**. Default value: **1**.
 	//
 	// example:
 	//
@@ -58,7 +58,7 @@ type ListRecursionZonesResponseBody struct {
 	//
 	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The total number of addresses in the address list.
+	// The total number of addresses in the retrieved address list.
 	//
 	// example:
 	//

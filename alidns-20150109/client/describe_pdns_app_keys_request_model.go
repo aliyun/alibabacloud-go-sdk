@@ -14,6 +14,11 @@ type iDescribePdnsAppKeysRequest interface {
 }
 
 type DescribePdnsAppKeysRequest struct {
+	// Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 

@@ -16,7 +16,17 @@ type iResumePdnsServiceRequest interface {
 }
 
 type ResumePdnsServiceRequest struct {
-	Lang        *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.
+	//
+	// example:
+	//
+	// HTTP
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
 }
 

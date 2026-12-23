@@ -20,21 +20,21 @@ type iUpdateCloudGtmGlobalAlertShrinkRequest interface {
 }
 
 type UpdateCloudGtmGlobalAlertShrinkRequest struct {
-	// The language of the response. Valid values:
+	// The language in which the response is returned. Valid values:
 	//
-	// - `zh-CN`: Chinese
+	// - zh-CN: Chinese.
 	//
-	// - `en-US`: English
+	// - en-US: English.
 	//
 	// example:
 	//
 	// en-US
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// A list of alert configurations.
+	// The list of alert configurations.
 	AlertConfigShrink *string `json:"AlertConfig,omitempty" xml:"AlertConfig,omitempty"`
-	// A list of alert notification groups.
+	// The list of alert notification groups.
 	AlertGroupShrink *string `json:"AlertGroup,omitempty" xml:"AlertGroup,omitempty"`
-	// A client-generated token to ensure request idempotence. This token must be unique for each request, contain only ASCII characters, and be no more than 64 characters in length.
+	// The client token that is used to ensure the idempotence of the request. You can customize the value of this parameter, but you must ensure that it is unique among different requests. The value can be up to 64 ASCII characters in length.
 	//
 	// example:
 	//

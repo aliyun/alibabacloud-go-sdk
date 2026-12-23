@@ -18,15 +18,16 @@ type iListCloudGtmMonitorNodesRequest interface {
 type ListCloudGtmMonitorNodesRequest struct {
 	// The language of the response. Valid values:
 	//
-	// - **zh-CN**: Chinese
+	// - **zh-CN**: Chinese.
 	//
-	// - **en-US*	- (default): English
+	// - **en-US*	- (default): English.
 	//
 	// example:
 	//
 	// zh-CN
-	AcceptLanguage    *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	ShowDisabledNodes *bool   `json:"ShowDisabledNodes,omitempty" xml:"ShowDisabledNodes,omitempty"`
+	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
+	// Specifies whether the result list includes disabled nodes.
+	ShowDisabledNodes *bool `json:"ShowDisabledNodes,omitempty" xml:"ShowDisabledNodes,omitempty"`
 }
 
 func (s ListCloudGtmMonitorNodesRequest) String() string {

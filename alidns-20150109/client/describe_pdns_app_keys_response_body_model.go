@@ -16,8 +16,14 @@ type iDescribePdnsAppKeysResponseBody interface {
 }
 
 type DescribePdnsAppKeysResponseBody struct {
-	AppKeys   []*DescribePdnsAppKeysResponseBodyAppKeys `json:"AppKeys,omitempty" xml:"AppKeys,omitempty" type:"Repeated"`
-	RequestId *string                                   `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
+	// The list of Public DNS AppKeys.
+	AppKeys []*DescribePdnsAppKeysResponseBodyAppKeys `json:"AppKeys,omitempty" xml:"AppKeys,omitempty" type:"Repeated"`
+	// The ID of the request.
+	//
+	// example:
+	//
+	// 536E9CAD-DB30-4647-AC87-AA5CC38C5382
+	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 }
 
 func (s DescribePdnsAppKeysResponseBody) String() string {
@@ -60,12 +66,38 @@ func (s *DescribePdnsAppKeysResponseBody) Validate() error {
 }
 
 type DescribePdnsAppKeysResponseBodyAppKeys struct {
-	AppKeyId            *string                                                      `json:"AppKeyId,omitempty" xml:"AppKeyId,omitempty"`
+	// The ID of the Public DNS AppKey.
+	//
+	// example:
+	//
+	// 123456_789012
+	AppKeyId *string `json:"AppKeyId,omitempty" xml:"AppKeyId,omitempty"`
+	// The list of edge DNS clusters bound to the AppKey.
 	BindEdgeDnsClusters []*DescribePdnsAppKeysResponseBodyAppKeysBindEdgeDnsClusters `json:"BindEdgeDnsClusters,omitempty" xml:"BindEdgeDnsClusters,omitempty" type:"Repeated"`
-	CreateDate          *string                                                      `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
-	CreateTimestamp     *int64                                                       `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	Remark              *string                                                      `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	State               *string                                                      `json:"State,omitempty" xml:"State,omitempty"`
+	// The time when the AppKey was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.
+	//
+	// example:
+	//
+	// 2024-06-14 08:00:00
+	CreateDate *string `json:"CreateDate,omitempty" xml:"CreateDate,omitempty"`
+	// The time when the AppKey was created, represented as a timestamp in milliseconds.
+	//
+	// example:
+	//
+	// 1527690629357
+	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
+	// The remark entered when the AppKey was created or modified.
+	//
+	// example:
+	//
+	// Test remark
+	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
+	// The status of the AppKey. Valid values: OPENED: enabled. CLOSED: disabled.
+	//
+	// example:
+	//
+	// OPENED
+	State *string `json:"State,omitempty" xml:"State,omitempty"`
 }
 
 func (s DescribePdnsAppKeysResponseBodyAppKeys) String() string {
@@ -144,8 +176,23 @@ func (s *DescribePdnsAppKeysResponseBodyAppKeys) Validate() error {
 }
 
 type DescribePdnsAppKeysResponseBodyAppKeysBindEdgeDnsClusters struct {
-	ClusterId     *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
-	ClusterName   *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The ID of the edge DNS cluster.
+	//
+	// example:
+	//
+	// cluster1
+	ClusterId *string `json:"ClusterId,omitempty" xml:"ClusterId,omitempty"`
+	// The name of the edge DNS cluster.
+	//
+	// example:
+	//
+	// dns-cluster-example
+	ClusterName *string `json:"ClusterName,omitempty" xml:"ClusterName,omitempty"`
+	// The ID of the user to which the edge DNS cluster belongs.
+	//
+	// example:
+	//
+	// 1
 	ClusterUserId *string `json:"ClusterUserId,omitempty" xml:"ClusterUserId,omitempty"`
 }
 

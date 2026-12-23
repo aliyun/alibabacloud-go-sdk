@@ -30,15 +30,15 @@ type iDescribeDomainsRequest interface {
 type DescribeDomainsRequest struct {
 	// The ID of the domain name group.
 	//
-	// If you leave this parameter empty or pass an empty string, all domain names are queried.
+	// If you leave this parameter empty or pass an empty string, the query is performed under all domain names.
 	//
-	// If you set this parameter to defaultGroup, domain names in the default group are queried.
+	// If you pass defaultGroup, the query is performed under the default group.
 	//
 	// example:
 	//
 	// defaultGroup
 	GroupId *string `json:"GroupId,omitempty" xml:"GroupId,omitempty"`
-	// The keyword. The search is performed in the %KeyWord% pattern and is not case-sensitive.
+	// The keyword. The search is performed in the "%KeyWord%" pattern and is case-insensitive.
 	//
 	// example:
 	//
@@ -46,9 +46,9 @@ type DescribeDomainsRequest struct {
 	KeyWord *string `json:"KeyWord,omitempty" xml:"KeyWord,omitempty"`
 	// The language of the response. Valid values:
 	//
-	// - zh: Chinese
+	// - zh: Chinese.
 	//
-	// - en: English
+	// - en: English.
 	//
 	// Default value: zh.
 	//
@@ -56,13 +56,13 @@ type DescribeDomainsRequest struct {
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The page number. The value starts from **1**. The default value is **1**.
+	// The number of the current page. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int64 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page. The maximum value is **100**. The default value is **20**.
+	// The Settings for the number of entries per page in a paged query. The maximum value for paging is **100**. Default value: **20**.
 	//
 	// example:
 	//
@@ -76,11 +76,11 @@ type DescribeDomainsRequest struct {
 	ResourceGroupId *string `json:"ResourceGroupId,omitempty" xml:"ResourceGroupId,omitempty"`
 	// The search mode. Valid values:
 	//
-	// - **LIKE**: fuzzy search
+	// - **LIKE**: fuzzy search.
 	//
-	// - **EXACT**: exact search
+	// - **EXACT**: exact search.
 	//
-	// Default value: LIKE
+	// Default value: LIKE.
 	//
 	// example:
 	//
@@ -88,11 +88,11 @@ type DescribeDomainsRequest struct {
 	SearchMode *string `json:"SearchMode,omitempty" xml:"SearchMode,omitempty"`
 	// Specifies whether to query starred domain names. Valid values:
 	//
-	// - **true**
+	// - **true**: yes.
 	//
-	// - **false**
+	// - **false**: **no**.
 	//
-	// Default value: true
+	// Default value: true.
 	//
 	// example:
 	//

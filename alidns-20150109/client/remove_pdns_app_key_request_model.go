@@ -16,8 +16,18 @@ type iRemovePdnsAppKeyRequest interface {
 }
 
 type RemovePdnsAppKeyRequest struct {
+	// The ID of the Public DNS AppKey to query or manage.
+	//
+	// example:
+	//
+	// 123456_789012
 	AppKeyId *string `json:"AppKeyId,omitempty" xml:"AppKeyId,omitempty"`
-	Lang     *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Specifies the language of the response.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
 }
 
 func (s RemovePdnsAppKeyRequest) String() string {

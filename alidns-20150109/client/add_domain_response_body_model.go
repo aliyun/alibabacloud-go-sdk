@@ -51,7 +51,7 @@ type AddDomainResponseBody struct {
 	//
 	// MyGroup
 	GroupName *string `json:"GroupName,omitempty" xml:"GroupName,omitempty"`
-	// The Punycode for the Chinese domain name. This parameter is returned only for Chinese domain names.
+	// The Punycode of the domain name. This parameter is returned only for Chinese domain names.
 	//
 	// example:
 	//

@@ -58,25 +58,25 @@ type DescribeAtiRegistrantResponseBody struct {
 	//
 	// Hangzhou
 	City *string `json:"City,omitempty" xml:"City,omitempty"`
-	// The creation time (UNIX timestamp).
+	// The creation time (timestamp).
 	//
 	// example:
 	//
 	// 1533773400000
 	CreateTimestamp *string `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The document number of the registrant. The number can be up to 50 characters in length.
+	// The identity document number of the registrant. The number can be up to 50 characters in length.
 	//
 	// example:
 	//
 	// 110123456789122341
 	DocumentCode *string `json:"DocumentCode,omitempty" xml:"DocumentCode,omitempty"`
-	// The document type of the registrant. For more information, see the appendix on document types.
+	// The type of the identity document of the registrant. For more information, see the appendix for identity document types.
 	//
 	// example:
 	//
 	// SFZ
 	DocumentType *string `json:"DocumentType,omitempty" xml:"DocumentType,omitempty"`
-	// The email address. The address can be up to 300 characters in length.
+	// The email address. The email address can be up to 300 characters in length.
 	//
 	// example:
 	//
@@ -88,7 +88,7 @@ type DescribeAtiRegistrantResponseBody struct {
 	//
 	// Zhang xx
 	Name *string `json:"Name,omitempty" xml:"Name,omitempty"`
-	// The phone number of the registrant. The number can be up to 128 characters in length. If the country is China and the number is not a mobile phone number, the area code must match the city.
+	// The phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.
 	//
 	// example:
 	//
@@ -100,7 +100,7 @@ type DescribeAtiRegistrantResponseBody struct {
 	//
 	// 2072277378616354816
 	RegistrantId *string `json:"RegistrantId,omitempty" xml:"RegistrantId,omitempty"`
-	// The reason why the real-name verification was rejected.
+	// The reason for real-name verification rejection.
 	//
 	// example:
 	//
@@ -112,31 +112,31 @@ type DescribeAtiRegistrantResponseBody struct {
 	//
 	// B57C121B-A45F-44D8-A9B2-13E5A5044195
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The state or province.
+	// The province or state.
 	//
 	// example:
 	//
-	// Zhejiang
+	// Zhejiang Province
 	State *string `json:"State,omitempty" xml:"State,omitempty"`
-	// The real-name verification status. Valid values:
+	// The real-name verification review status. Valid values:
 	//
-	// - Approved.
+	// - Approved
 	//
-	// - Under review.
+	// - Under review
 	//
-	// - Rejected.
+	// - Rejected
 	//
 	// example:
 	//
 	// Approved
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The street address.
+	// The street.
 	//
 	// example:
 	//
 	// xx District, xx Street
 	Street *string `json:"Street,omitempty" xml:"Street,omitempty"`
-	// The update time (UNIX timestamp).
+	// The update time (timestamp).
 	//
 	// example:
 	//
@@ -306,19 +306,19 @@ func (s *DescribeAtiRegistrantResponseBody) Validate() error {
 }
 
 type DescribeAtiRegistrantResponseBodyAccessDeniedDetail struct {
-	// The unauthorized operation that was attempted.
+	// The unauthorized action that was attempted.
 	//
 	// example:
 	//
 	// RemoveRspDomainServerHoldStatusForGatewayOte
 	AuthAction *string `json:"AuthAction,omitempty" xml:"AuthAction,omitempty"`
-	// The display name of the authorization principal.
+	// The display name of the authorized principal.
 	//
 	// example:
 	//
 	// 2015555733387XXXX
 	AuthPrincipalDisplayName *string `json:"AuthPrincipalDisplayName,omitempty" xml:"AuthPrincipalDisplayName,omitempty"`
-	// The owner ID of the authorization principal.
+	// The ID of the owner of the authorized principal.
 	//
 	// example:
 	//
@@ -330,17 +330,17 @@ type DescribeAtiRegistrantResponseBodyAccessDeniedDetail struct {
 	//
 	// SubUser
 	AuthPrincipalType *string `json:"AuthPrincipalType,omitempty" xml:"AuthPrincipalType,omitempty"`
-	// The encrypted complete diagnostic message.
+	// The encoded complete diagnostic message.
 	//
 	// example:
 	//
 	// AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==
 	EncodedDiagnosticMessage *string `json:"EncodedDiagnosticMessage,omitempty" xml:"EncodedDiagnosticMessage,omitempty"`
-	// The reason for the authentication failure. Valid values:
+	// The cause of the authentication failure. Valid values:
 	//
-	// - ExplicitDeny: explicit deny.
+	// - ExplicitDeny: Explicit denial.
 	//
-	// - ImplicitDeny: implicit deny.
+	// - ImplicitDeny: Implicit denial.
 	//
 	// example:
 	//

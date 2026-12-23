@@ -24,13 +24,13 @@ type iListCloudGtmMonitorTemplatesResponseBody interface {
 }
 
 type ListCloudGtmMonitorTemplatesResponseBody struct {
-	// The number of the returned page. Pages start from 1. Default value: 1.
+	// The current page number. Pages start from 1. Default value: 1.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page. Maximum value: 100. Default value: 20.
+	// The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.
 	//
 	// example:
 	//
@@ -43,7 +43,7 @@ type ListCloudGtmMonitorTemplatesResponseBody struct {
 	// 75446CC1-FC9A-4595-8D96-089D73D7A63D
 	RequestId *string                                            `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	Templates *ListCloudGtmMonitorTemplatesResponseBodyTemplates `json:"Templates,omitempty" xml:"Templates,omitempty" type:"Struct"`
-	// The total number of health check templates.
+	// The total number of health probe templates returned.
 	//
 	// example:
 	//

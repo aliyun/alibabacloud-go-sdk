@@ -30,15 +30,15 @@ type iListAtiChangeLogsRequest interface {
 }
 
 type ListAtiChangeLogsRequest struct {
-	// The agent ID assigned by CNNIC after real-name authentication. The AgentID serves as the unique identifier that binds the agent to the real-name authenticated registrant.
+	// The agent ID. This ID is allocated by CNNIC after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name registrant.
 	//
 	// example:
 	//
 	// Justin@underarmour
 	AgentId *string `json:"AgentId,omitempty" xml:"AgentId,omitempty"`
-	// Ensures the idempotency of the request. Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters and cannot exceed 64 characters.
+	// Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.
 	//
-	// - If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId may differ for each API request.
+	// - If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.
 	//
 	// example:
 	//
@@ -50,7 +50,7 @@ type ListAtiChangeLogsRequest struct {
 	//
 	// 1474335170000
 	EndTimestamp *int64 `json:"EndTimestamp,omitempty" xml:"EndTimestamp,omitempty"`
-	// The operation type of the Operation logs log record, such as modifying an agent.
+	// The operation type of the log record in Operation logs, such as modifying an agent.
 	//
 	// example:
 	//
@@ -62,7 +62,7 @@ type ListAtiChangeLogsRequest struct {
 	//
 	// 1646808646232999
 	OperatorAccount *string `json:"OperatorAccount,omitempty" xml:"OperatorAccount,omitempty"`
-	// The current page number.
+	// The page number.
 	//
 	// This parameter is required.
 	//
@@ -70,7 +70,7 @@ type ListAtiChangeLogsRequest struct {
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries per page in a paged query. Maximum value: 100. Default value: 20.
+	// The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.
 	//
 	// This parameter is required.
 	//
@@ -84,7 +84,7 @@ type ListAtiChangeLogsRequest struct {
 	//
 	// 1474335170000
 	StartTimestamp *int64 `json:"StartTimestamp,omitempty" xml:"StartTimestamp,omitempty"`
-	// Ignore.
+	// This parameter is ignored.
 	//
 	// example:
 	//

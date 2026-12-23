@@ -18,7 +18,7 @@ type iAddRspDomainServerHoldStatusForGatewayOteRequest interface {
 }
 
 type AddRspDomainServerHoldStatusForGatewayOteRequest struct {
-	// Idempotency token
+	// The idempotency parameter.
 	//
 	// This parameter is required.
 	//
@@ -26,7 +26,7 @@ type AddRspDomainServerHoldStatusForGatewayOteRequest struct {
 	//
 	// qwoefasdf
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// Domain name
+	// The domain name.
 	//
 	// This parameter is required.
 	//
@@ -34,13 +34,13 @@ type AddRspDomainServerHoldStatusForGatewayOteRequest struct {
 	//
 	// dns-example.top
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// Status description
+	// The status description.
 	//
 	// This parameter is required.
 	//
 	// example:
 	//
-	// 实名认证通过，解除serverHold状态
+	// Real-name verification passed, serverHold status lifted
 	StatusMsg *string `json:"StatusMsg,omitempty" xml:"StatusMsg,omitempty"`
 }
 

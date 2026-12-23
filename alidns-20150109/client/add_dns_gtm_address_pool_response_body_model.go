@@ -30,7 +30,7 @@ type AddDnsGtmAddressPoolResponseBody struct {
 	//
 	// hra**a
 	MonitorConfigId *string `json:"MonitorConfigId,omitempty" xml:"MonitorConfigId,omitempty"`
-	// The unique request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//

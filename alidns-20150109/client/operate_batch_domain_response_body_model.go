@@ -16,7 +16,7 @@ type iOperateBatchDomainResponseBody interface {
 }
 
 type OperateBatchDomainResponseBody struct {
-	// The request ID.
+	// The unique request ID.
 	//
 	// example:
 	//

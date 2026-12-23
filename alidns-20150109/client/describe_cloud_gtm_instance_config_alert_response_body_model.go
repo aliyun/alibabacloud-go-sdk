@@ -36,7 +36,7 @@ type DescribeCloudGtmInstanceConfigAlertResponseBody struct {
 	//
 	// global
 	AlertMode *string `json:"AlertMode,omitempty" xml:"AlertMode,omitempty"`
-	// The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \\`ConfigId\\` uniquely identifies an instance configuration.
+	// The ID of the instance configuration. For the same access domain name and GTM instance, you can configure both A and AAAA records. This creates two instance configurations. \`ConfigId\` uniquely identifies an instance configuration.
 	//
 	// example:
 	//

@@ -44,13 +44,13 @@ type iDescribeGtmAccessStrategyResponseBody interface {
 }
 
 type DescribeGtmAccessStrategyResponseBody struct {
-	// The switchover policy for the address pool groups:
+	// The switchover policy for address pool groups. Valid values:
 	//
-	// - **AUTO**: Automatic switchover
+	// - **AUTO**: automatic switchover
 	//
-	// - **DEFAULT**: Primary address pool group
+	// - **DEFAULT**: primary address pool group
 	//
-	// - **FAILOVER**: Secondary address pool group
+	// - **FAILOVER**: secondary address pool group
 	//
 	// example:
 	//
@@ -58,9 +58,9 @@ type DescribeGtmAccessStrategyResponseBody struct {
 	AccessMode *string `json:"AccessMode,omitempty" xml:"AccessMode,omitempty"`
 	// The access status. Valid values:
 	//
-	// - **DEFAULT**: Normal. Access requests are routed to the primary address pool group.
+	// - **DEFAULT**: Accesses the primary address pool group, which indicates a normal status.
 	//
-	// - **FAILOVER**: Abnormal. Access requests are routed to the secondary address pool group.
+	// - **FAILOVER**: Accesses the secondary address pool group, which indicates an abnormal status.
 	//
 	// example:
 	//
@@ -68,11 +68,11 @@ type DescribeGtmAccessStrategyResponseBody struct {
 	AccessStatus *string `json:"AccessStatus,omitempty" xml:"AccessStatus,omitempty"`
 	// The health check status of the primary address pool group. Valid values:
 	//
-	// - **OPEN**: Enabled
+	// - **OPEN**: enabled
 	//
-	// - **CLOSE**: Disabled
+	// - **CLOSE**: disabled
 	//
-	// - **UNCONFIGURED**: Not configured
+	// - **UNCONFIGURED**: not configured
 	//
 	// example:
 	//
@@ -82,25 +82,25 @@ type DescribeGtmAccessStrategyResponseBody struct {
 	//
 	// example:
 	//
-	// 地址池1
+	// Address pool 1
 	DefaultAddrPoolName *string `json:"DefaultAddrPoolName,omitempty" xml:"DefaultAddrPoolName,omitempty"`
 	// The availability status of the primary address pool group. Valid values:
 	//
-	// - **AVAILABLE**: The address pool group is available.
+	// - **AVAILABLE**: available
 	//
-	// - **NOT_AVAILABLE**: The address pool group is unavailable.
+	// - **NOT_AVAILABLE**: unavailable
 	//
 	// example:
 	//
 	// AVAILABLE
 	DefaultAddrPoolStatus *string `json:"DefaultAddrPoolStatus,omitempty" xml:"DefaultAddrPoolStatus,omitempty"`
-	// The ID of the primary address pool group.
+	// The ID of the secondary address pool group.
 	//
 	// example:
 	//
 	// hra0i1
 	DefultAddrPoolId *string `json:"DefultAddrPoolId,omitempty" xml:"DefultAddrPoolId,omitempty"`
-	// The ID of the secondary address pool group. If no secondary address pool group is configured, **EMPTY*	- is returned.
+	// The ID of the secondary address pool group. If no secondary address pool group is configured, the value **EMPTY*	- is returned.
 	//
 	// example:
 	//
@@ -108,11 +108,11 @@ type DescribeGtmAccessStrategyResponseBody struct {
 	FailoverAddrPoolId *string `json:"FailoverAddrPoolId,omitempty" xml:"FailoverAddrPoolId,omitempty"`
 	// The health check status of the secondary address pool group. Valid values:
 	//
-	// - **OPEN**: Enabled
+	// - **OPEN**: enabled
 	//
-	// - **CLOSE**: Disabled
+	// - **CLOSE**: disabled
 	//
-	// - **UNCONFIGURED**: Not configured
+	// - **UNCONFIGURED**: not configured
 	//
 	// example:
 	//
@@ -122,26 +122,26 @@ type DescribeGtmAccessStrategyResponseBody struct {
 	//
 	// example:
 	//
-	// 地址池2
+	// Address pool 2
 	FailoverAddrPoolName *string `json:"FailoverAddrPoolName,omitempty" xml:"FailoverAddrPoolName,omitempty"`
 	// The availability status of the secondary address pool group. Valid values:
 	//
-	// - **AVAILABLE**: The address pool group is available.
+	// - **AVAILABLE**: available
 	//
-	// - **NOT_AVAILABLE**: The address pool group is unavailable.
+	// - **NOT_AVAILABLE**: unavailable
 	//
 	// example:
 	//
 	// AVAILABLE
 	FailoverAddrPoolStatus *string `json:"FailoverAddrPoolStatus,omitempty" xml:"FailoverAddrPoolStatus,omitempty"`
-	// The ID of the associated Global Traffic Manager (GTM) instance.
+	// The associated GTM instance ID.
 	//
 	// example:
 	//
 	// gtm-cn-wwo3a3hbz**
 	InstanceId *string                                     `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	Lines      *DescribeGtmAccessStrategyResponseBodyLines `json:"Lines,omitempty" xml:"Lines,omitempty" type:"Struct"`
-	// The unique request ID.
+	// The request ID.
 	//
 	// example:
 	//
@@ -153,17 +153,19 @@ type DescribeGtmAccessStrategyResponseBody struct {
 	//
 	// hra0hs
 	StrategyId *string `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
-	// The policy mode. SELF_DEFINED indicates a custom policy.
+	// The policy mode. Valid values:
+	//
+	// - **SELF_DEFINED**: custom
 	//
 	// example:
 	//
 	// SELF_DEFINED
 	StrategyMode *string `json:"StrategyMode,omitempty" xml:"StrategyMode,omitempty"`
-	// The name of the access policy.
+	// The access policy name.
 	//
 	// example:
 	//
-	// 全局
+	// Global
 	StrategyName *string `json:"StrategyName,omitempty" xml:"StrategyName,omitempty"`
 }
 

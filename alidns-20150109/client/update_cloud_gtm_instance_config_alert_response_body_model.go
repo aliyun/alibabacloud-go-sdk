@@ -16,7 +16,7 @@ type iUpdateCloudGtmInstanceConfigAlertResponseBody interface {
 }
 
 type UpdateCloudGtmInstanceConfigAlertResponseBody struct {
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
@@ -24,9 +24,9 @@ type UpdateCloudGtmInstanceConfigAlertResponseBody struct {
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
 	// Indicates whether the operation was successful. Valid values:
 	//
-	// - **true**: The operation was successful.
+	// - **true**: The call was successful.
 	//
-	// - **false**: The operation failed.
+	// - **false**: The call failed.
 	//
 	// example:
 	//

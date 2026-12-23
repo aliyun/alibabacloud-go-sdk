@@ -42,44 +42,44 @@ type iDescribeGtmRecoveryPlanResponseBody interface {
 }
 
 type DescribeGtmRecoveryPlanResponseBody struct {
-	// The time when the disaster recovery plan was created.
+	// The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2019-08-11T05:04Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the disaster recovery plan was created. This value is a UNIX timestamp.
+	// The timestamp of the creation.
 	//
 	// example:
 	//
 	// 1565499867000
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
-	// The number of abnormal address pools.
+	// The number of faulty address pools.
 	//
 	// example:
 	//
 	// 2
 	FaultAddrPoolNum *int32                                             `json:"FaultAddrPoolNum,omitempty" xml:"FaultAddrPoolNum,omitempty"`
 	FaultAddrPools   *DescribeGtmRecoveryPlanResponseBodyFaultAddrPools `json:"FaultAddrPools,omitempty" xml:"FaultAddrPools,omitempty" type:"Struct"`
-	// The time when the disaster recovery plan was last executed.
+	// The last execution time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2019-08-11T05:04Z
 	LastExecuteTime *string `json:"LastExecuteTime,omitempty" xml:"LastExecuteTime,omitempty"`
-	// The time when the disaster recovery plan was last executed. This value is a UNIX timestamp.
+	// The timestamp of the last execution.
 	//
 	// example:
 	//
 	// 1565505898000
 	LastExecuteTimestamp *int64 `json:"LastExecuteTimestamp,omitempty" xml:"LastExecuteTimestamp,omitempty"`
-	// The time when the disaster recovery plan was last rolled back. The value is a string that represents a UNIX timestamp.
+	// The timestamp of the last rollback.
 	//
 	// example:
 	//
 	// 1565505919000
 	LastRollbackTime *string `json:"LastRollbackTime,omitempty" xml:"LastRollbackTime,omitempty"`
-	// The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp.
+	// The timestamp of the last rollback.
 	//
 	// example:
 	//
@@ -97,37 +97,37 @@ type DescribeGtmRecoveryPlanResponseBody struct {
 	//
 	// 10****
 	RecoveryPlanId *int64 `json:"RecoveryPlanId,omitempty" xml:"RecoveryPlanId,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//
 	// remark-example
 	Remark *string `json:"Remark,omitempty" xml:"Remark,omitempty"`
-	// The request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
 	// 0A5F4315-D6E8-435E-82DF-24F4C97D6999
 	RequestId *string `json:"RequestId,omitempty" xml:"RequestId,omitempty"`
-	// The status of the disaster recovery plan:
+	// The status of the disaster recovery plan. Valid values:
 	//
-	// - UNEXECUTED: The disaster recovery plan is not executed.
+	// - UNEXECUTED: The disaster recovery domain name is not executed.
 	//
-	// - EXECUTED: The disaster recovery plan is being executed.
+	// - EXECUTED: The disaster recovery domain name is executed.
 	//
-	// - ROLLED_BACK: The disaster recovery plan is being rolled back.
+	// - ROLLED_BACK: The disaster recovery plan is rolled back.
 	//
 	// example:
 	//
 	// UNEXECUTED
 	Status *string `json:"Status,omitempty" xml:"Status,omitempty"`
-	// The time when the disaster recovery plan was last updated.
+	// The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.
 	//
 	// example:
 	//
 	// 2024-03-29T13:20Z
 	UpdateTime *string `json:"UpdateTime,omitempty" xml:"UpdateTime,omitempty"`
-	// The time when the disaster recovery plan was last updated. This value is a UNIX timestamp.
+	// The timestamp of the update.
 	//
 	// example:
 	//

@@ -20,17 +20,17 @@ type iDescribeInterAuthStatisticsGlobalOverviewRequest interface {
 }
 
 type DescribeInterAuthStatisticsGlobalOverviewRequest struct {
-	// The language of the returned availability zone names. Valid values:
+	// Sets the language of the returned zone names. Valid values:
 	//
-	// - **zh-CN**: Chinese.
+	// 	- **zh-CN**: Chinese.
 	//
-	// - **en-US*	- (default): English.
+	// 	- **en-US*	- (default): English.
 	//
 	// example:
 	//
 	// en-US
 	AcceptLanguage *string `json:"AcceptLanguage,omitempty" xml:"AcceptLanguage,omitempty"`
-	// A unique, client-generated token to ensure the idempotence of the request. The token must be a string of ASCII characters and cannot exceed 64 characters in length.
+	// Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
@@ -42,7 +42,7 @@ type DescribeInterAuthStatisticsGlobalOverviewRequest struct {
 	//
 	// DAY
 	OverviewPeriod *string `json:"OverviewPeriod,omitempty" xml:"OverviewPeriod,omitempty"`
-	// The ID of the region.
+	// The service region.
 	//
 	// example:
 	//

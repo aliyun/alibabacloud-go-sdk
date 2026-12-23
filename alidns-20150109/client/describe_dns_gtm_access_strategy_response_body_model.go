@@ -66,23 +66,23 @@ type iDescribeDnsGtmAccessStrategyResponseBody interface {
 type DescribeDnsGtmAccessStrategyResponseBody struct {
 	// The switchover policy for the address pool group. Valid values:
 	//
-	// - AUTO: automatic switchover.
+	// - AUTO: automatic switchover
 	//
-	// - DEFAULT: the primary address pool group.
+	// - DEFAULT: primary address pool group
 	//
-	// - FAILOVER: the secondary address pool group.
+	// - FAILOVER: failover address pool group
 	//
 	// example:
 	//
 	// AUTO
 	AccessMode *string `json:"AccessMode,omitempty" xml:"AccessMode,omitempty"`
-	// The time when the access policy was created.
+	// The creation time in the YYYY-MM-DDTHH:mmZ format. The time is displayed in UTC.
 	//
 	// example:
 	//
 	// 2018-08-09T00:10Z
 	CreateTime *string `json:"CreateTime,omitempty" xml:"CreateTime,omitempty"`
-	// The time when the access policy was created. This value is a UNIX timestamp.
+	// The creation time in the UNIX timestamp format.
 	//
 	// example:
 	//
@@ -90,9 +90,9 @@ type DescribeDnsGtmAccessStrategyResponseBody struct {
 	CreateTimestamp *int64 `json:"CreateTimestamp,omitempty" xml:"CreateTimestamp,omitempty"`
 	// The status of the primary address pool group. Valid values:
 	//
-	// - AVAILABLE
+	// - AVAILABLE: Available.
 	//
-	// - NOT_AVAILABLE
+	// - NOT_AVAILABLE: Unavailable.
 	//
 	// example:
 	//
@@ -111,33 +111,33 @@ type DescribeDnsGtmAccessStrategyResponseBody struct {
 	// IPV4
 	DefaultAddrPoolType *string                                                   `json:"DefaultAddrPoolType,omitempty" xml:"DefaultAddrPoolType,omitempty"`
 	DefaultAddrPools    *DescribeDnsGtmAccessStrategyResponseBodyDefaultAddrPools `json:"DefaultAddrPools,omitempty" xml:"DefaultAddrPools,omitempty" type:"Struct"`
-	// The number of available addresses in the primary address pool.
+	// The current number of available addresses in the primary address pool.
 	//
 	// example:
 	//
 	// 1
 	DefaultAvailableAddrNum *int32 `json:"DefaultAvailableAddrNum,omitempty" xml:"DefaultAvailableAddrNum,omitempty"`
-	// Indicates whether latency-based scheduling is enabled for the primary address pool group. Valid values:
+	// Specifies whether latency-based resolution scheduling optimization is enabled for the primary address pool group. Valid values:
 	//
-	// - OPEN: enabled.
+	// - OPEN: Enabled.
 	//
-	// - CLOSE: disabled.
+	// - CLOSE: Disabled.
 	//
 	// example:
 	//
 	// OPEN
 	DefaultLatencyOptimization *string `json:"DefaultLatencyOptimization,omitempty" xml:"DefaultLatencyOptimization,omitempty"`
-	// The load balancing policy for the primary address pool group. Valid values:
+	// The load balancing policy of the primary address pool group. Valid values:
 	//
-	// - ALL_RR: returns all addresses.
+	// - ALL_RR: Returns all addresses.
 	//
-	// - RATIO: returns addresses by weight.
+	// - RATIO: Returns addresses based on weights.
 	//
 	// example:
 	//
 	// ALL_RR
 	DefaultLbaStrategy *string `json:"DefaultLbaStrategy,omitempty" xml:"DefaultLbaStrategy,omitempty"`
-	// The maximum number of addresses that can be returned from the primary address pool group.
+	// The maximum number of addresses returned from the primary address pool group.
 	//
 	// example:
 	//
@@ -149,27 +149,27 @@ type DescribeDnsGtmAccessStrategyResponseBody struct {
 	//
 	// 1
 	DefaultMinAvailableAddrNum *int32 `json:"DefaultMinAvailableAddrNum,omitempty" xml:"DefaultMinAvailableAddrNum,omitempty"`
-	// The type of the address pool group that is currently in effect. Valid values:
+	// The type of the currently effective address pool group. Valid values:
 	//
-	// - DEFAULT: the primary address pool group.
+	// - DEFAULT: primary address pool group
 	//
-	// - FAILOVER: the secondary address pool group.
+	// - FAILOVER: failover address pool group
 	//
 	// example:
 	//
 	// DEFAULT
 	EffectiveAddrPoolGroupType *string `json:"EffectiveAddrPoolGroupType,omitempty" xml:"EffectiveAddrPoolGroupType,omitempty"`
-	// The status of the secondary address pool group. Valid values:
+	// The status of the failover address pool group. Valid values:
 	//
-	// - AVAILABLE
+	// - AVAILABLE: Available.
 	//
-	// - NOT_AVAILABLE
+	// - NOT_AVAILABLE: Unavailable.
 	//
 	// example:
 	//
 	// AVAILABLE
 	FailoverAddrPoolGroupStatus *string `json:"FailoverAddrPoolGroupStatus,omitempty" xml:"FailoverAddrPoolGroupStatus,omitempty"`
-	// The type of the secondary address pool. Valid values:
+	// The type of the failover address pool. Valid values:
 	//
 	// - IPV4
 	//
@@ -182,39 +182,39 @@ type DescribeDnsGtmAccessStrategyResponseBody struct {
 	// IPV4
 	FailoverAddrPoolType *string                                                    `json:"FailoverAddrPoolType,omitempty" xml:"FailoverAddrPoolType,omitempty"`
 	FailoverAddrPools    *DescribeDnsGtmAccessStrategyResponseBodyFailoverAddrPools `json:"FailoverAddrPools,omitempty" xml:"FailoverAddrPools,omitempty" type:"Struct"`
-	// The number of available addresses in the secondary address pool.
+	// The current number of available addresses in the failover address pool.
 	//
 	// example:
 	//
 	// 1
 	FailoverAvailableAddrNum *int32 `json:"FailoverAvailableAddrNum,omitempty" xml:"FailoverAvailableAddrNum,omitempty"`
-	// Indicates whether latency-based scheduling is enabled for the secondary address pool group. Valid values:
+	// Specifies whether latency-based resolution scheduling optimization is enabled for the failover address pool group. Valid values:
 	//
-	// - OPEN: enabled.
+	// - OPEN: Enabled.
 	//
-	// - CLOSE: disabled.
+	// - CLOSE: Disabled.
 	//
 	// example:
 	//
 	// OPEN
 	FailoverLatencyOptimization *string `json:"FailoverLatencyOptimization,omitempty" xml:"FailoverLatencyOptimization,omitempty"`
-	// The load balancing policy for the secondary address pool group. Valid values:
+	// The load balancing policy of the failover address pool group. Valid values:
 	//
-	// - ALL_RR: returns all addresses.
+	// - ALL_RR: Returns all addresses.
 	//
-	// - RATIO: returns addresses by weight.
+	// - RATIO: Returns addresses based on weights.
 	//
 	// example:
 	//
 	// ALL_RR
 	FailoverLbaStrategy *string `json:"FailoverLbaStrategy,omitempty" xml:"FailoverLbaStrategy,omitempty"`
-	// The maximum number of addresses that can be returned from the secondary address pool group.
+	// The maximum number of addresses returned from the failover address pool group.
 	//
 	// example:
 	//
 	// 1
 	FailoverMaxReturnAddrNum *int32 `json:"FailoverMaxReturnAddrNum,omitempty" xml:"FailoverMaxReturnAddrNum,omitempty"`
-	// The minimum number of available addresses in the secondary address pool group.
+	// The minimum number of available addresses in the failover address pool group.
 	//
 	// example:
 	//
@@ -227,7 +227,7 @@ type DescribeDnsGtmAccessStrategyResponseBody struct {
 	// gtm-cn-wwo3a3hbz**
 	InstanceId *string                                        `json:"InstanceId,omitempty" xml:"InstanceId,omitempty"`
 	Lines      *DescribeDnsGtmAccessStrategyResponseBodyLines `json:"Lines,omitempty" xml:"Lines,omitempty" type:"Struct"`
-	// The unique request ID.
+	// The unique ID of the request.
 	//
 	// example:
 	//
@@ -241,15 +241,15 @@ type DescribeDnsGtmAccessStrategyResponseBody struct {
 	StrategyId *string `json:"StrategyId,omitempty" xml:"StrategyId,omitempty"`
 	// The type of the access policy. Valid values:
 	//
-	// - GEO: a geolocation-based access policy.
+	// - GEO: geo-based access policy
 	//
-	// - LATENCY: a latency-based access policy.
+	// - LATENCY: latency-based access policy
 	//
 	// example:
 	//
 	// GEO
 	StrategyMode *string `json:"StrategyMode,omitempty" xml:"StrategyMode,omitempty"`
-	// The name of the access policy.
+	// The access policy name.
 	//
 	// example:
 	//

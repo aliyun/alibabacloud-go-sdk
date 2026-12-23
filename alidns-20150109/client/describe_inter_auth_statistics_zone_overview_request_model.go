@@ -18,19 +18,19 @@ type iDescribeInterAuthStatisticsZoneOverviewRequest interface {
 }
 
 type DescribeInterAuthStatisticsZoneOverviewRequest struct {
-	// The statistical period. Valid values: DAY, WEEK, and MONTH.
+	// The statistical period.
 	//
 	// example:
 	//
 	// DAY、WEEK、MONTH
 	OverviewPeriod *string `json:"OverviewPeriod,omitempty" xml:"OverviewPeriod,omitempty"`
-	// The region.
+	// The service region.
 	//
 	// example:
 	//
 	// DescribeInterAuthStatisticsZoneOverview
 	ServerRegion *string `json:"ServerRegion,omitempty" xml:"ServerRegion,omitempty"`
-	// The name of the zone.
+	// The zone name.
 	//
 	// example:
 	//

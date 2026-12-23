@@ -28,7 +28,7 @@ type iSearchRecursionRecordsResponseBody interface {
 }
 
 type SearchRecursionRecordsResponseBody struct {
-	// The maximum number of records returned for the current request.
+	// The maximum number of records to return for this request.
 	//
 	// example:
 	//
@@ -40,13 +40,13 @@ type SearchRecursionRecordsResponseBody struct {
 	//
 	// 4698691
 	NextToken *string `json:"NextToken,omitempty" xml:"NextToken,omitempty"`
-	// The current page number. The value starts from **1**. The default value is **1**.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned per page. The maximum value is **100**. The default value is **20**.
+	// The Settings for the number of entries per page during paging in a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//

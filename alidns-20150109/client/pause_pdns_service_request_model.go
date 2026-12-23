@@ -16,7 +16,17 @@ type iPausePdnsServiceRequest interface {
 }
 
 type PausePdnsServiceRequest struct {
-	Lang        *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// Sets the language for requests and responses. Valid values: zh for Chinese and en for English. Default value: zh.
+	//
+	// example:
+	//
+	// zh
+	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
+	// The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.
+	//
+	// example:
+	//
+	// HTTP
 	ServiceType *string `json:"ServiceType,omitempty" xml:"ServiceType,omitempty"`
 }
 

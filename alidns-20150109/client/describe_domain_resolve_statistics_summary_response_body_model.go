@@ -24,19 +24,19 @@ type iDescribeDomainResolveStatisticsSummaryResponseBody interface {
 }
 
 type DescribeDomainResolveStatisticsSummaryResponseBody struct {
-	// The page number. The value starts from 1. The default value is 1.
+	// The page number. Pages start from **1**. Default value: **1**.
 	//
 	// example:
 	//
 	// 1
 	PageNumber *int32 `json:"PageNumber,omitempty" xml:"PageNumber,omitempty"`
-	// The number of entries returned on each page. The maximum value is 100. The default value is 20.
+	// The number of entries per page in the paging Settings for a paged query. Maximum value: **100**. Default value: **20**.
 	//
 	// example:
 	//
 	// 20
 	PageSize *int32 `json:"PageSize,omitempty" xml:"PageSize,omitempty"`
-	// The unique ID of the request.
+	// The request ID.
 	//
 	// example:
 	//
@@ -134,7 +134,7 @@ func (s *DescribeDomainResolveStatisticsSummaryResponseBody) Validate() error {
 }
 
 type DescribeDomainResolveStatisticsSummaryResponseBodyStatistics struct {
-	// The number of requests.
+	// The request volume.
 	//
 	// example:
 	//
@@ -146,11 +146,11 @@ type DescribeDomainResolveStatisticsSummaryResponseBodyStatistics struct {
 	//
 	// example.com
 	DomainName *string `json:"DomainName,omitempty" xml:"DomainName,omitempty"`
-	// The type of the domain name.
+	// The domain name type. Valid values:
 	//
-	// - PUBLIC: Authoritative domain name
+	// - PUBLIC: authoritative hosted domain name.
 	//
-	// - CACHE: Authoritative proxy domain name
+	// - CACHE: authoritative proxy domain name.
 	//
 	// example:
 	//

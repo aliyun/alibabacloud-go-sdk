@@ -28,7 +28,9 @@ type iAddDnsGtmMonitorRequest interface {
 }
 
 type AddDnsGtmMonitorRequest struct {
-	// The ID of the address pool. You can call the [DescribeDnsGtmInstanceAddressPools](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools) operation to obtain the ID.
+	// The ID of the address pool. <props="china">You can obtain the ID by calling the [DescribeDnsGtmInstanceAddressPools](https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools) operation.
+	//
+	// <props="intl">You can obtain the ID by calling the [DescribeDnsGtmInstanceAddressPools](https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools?spm=a2c63.p38356.help-menu-search-29697.d_0) operation.
 	//
 	// This parameter is required.
 	//
@@ -52,69 +54,69 @@ type AddDnsGtmMonitorRequest struct {
 	//
 	// 60
 	Interval *int32 `json:"Interval,omitempty" xml:"Interval,omitempty"`
-	// The list of monitoring nodes.
+	// The list of monitoring city nodes.
 	//
 	// This parameter is required.
 	IspCityNode []*AddDnsGtmMonitorRequestIspCityNode `json:"IspCityNode,omitempty" xml:"IspCityNode,omitempty" type:"Repeated"`
-	// The language of the response. Default value: en. Valid values: en, zh, and ja.
+	// The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.
 	//
 	// example:
 	//
 	// en
 	Lang *string `json:"Lang,omitempty" xml:"Lang,omitempty"`
-	// The extended information. The parameters vary based on the protocol type.
+	// The extension information, including the parameters required for health checks of different protocols:
 	//
-	// - HTTP or HTTPS
+	// - HTTP(S):
 	//
-	//   - port: The health check port.
+	// 	- port: the Health Check Port.
 	//
-	//   - host: The Host header.
+	// 	- host: the host Settings.
 	//
-	//   - path: The URL path.
+	// 	- path: the URL path.
 	//
-	//   - code: The health check is considered abnormal if the returned HTTP status code is greater than this value.
+	// 	- code: If the return code is greater than a certain value, the health check is considered failed.
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failure rate.
 	//
-	//   - sni: Specifies whether to enable Server Name Indication (SNI). This parameter is used only when the health check protocol is HTTPS. Valid values:
+	// 	- sni: specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is HTTPS. Valid values:
 	//
-	//     - true
+	// 	    - true: enabled.
 	//
-	//     - false
+	// 	    - false: disabled.
 	//
-	//   - nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:
+	// 	- nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
-	// - PING
+	// - PING:
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failure rate.
 	//
-	//   - packetNum: The number of ping packets.
+	// 	- packetNum: the number of ping packets.
 	//
-	//   - packetLossRate: The packet loss rate.
+	// 	- packetLossRate: the ping packet loss rate.
 	//
-	//   - nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:
+	// 	- nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
-	// - TCP
+	// - TCP:
 	//
-	//   - port: The health check port.
+	// 	- port: the Health Check Port.
 	//
-	//   - failureRate: The failure rate.
+	// 	- failureRate: the failure rate.
 	//
-	//   - nodeType: The type of the monitoring node. This parameter is used when the address pool type is DOMAIN. Valid values:
+	// 	- nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:
 	//
-	//     - IPV4
+	// 	    - IPV4
 	//
-	//     - IPV6
+	// 	    - IPV6
 	//
-	// > This parameter must be a JSON string.
+	// > This field must be specified as a JSON character string.
 	//
 	// This parameter is required.
 	//
@@ -122,7 +124,7 @@ type AddDnsGtmMonitorRequest struct {
 	//
 	// {"failureRate":50,"port":80}
 	MonitorExtendInfo *string `json:"MonitorExtendInfo,omitempty" xml:"MonitorExtendInfo,omitempty"`
-	// The health check protocol. Valid values:
+	// The protocol used for the health check. Valid values:
 	//
 	// - HTTP
 	//
@@ -248,7 +250,7 @@ type AddDnsGtmMonitorRequestIspCityNode struct {
 	//
 	// 123
 	CityCode *string `json:"CityCode,omitempty" xml:"CityCode,omitempty"`
-	// The carrier code of the monitoring node.
+	// The ISP code of the monitoring node.
 	//
 	// example:
 	//

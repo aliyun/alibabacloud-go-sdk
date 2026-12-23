@@ -18,13 +18,13 @@ type iUpdateRecursionRecordRemarkRequest interface {
 }
 
 type UpdateRecursionRecordRemarkRequest struct {
-	// A client token used to ensure the idempotence of the request. Generate a unique value for this parameter from your client. The value can contain only ASCII characters and must be no more than 64 characters long.
+	// Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.
 	//
 	// example:
 	//
 	// e432232342423ew423
 	ClientToken *string `json:"ClientToken,omitempty" xml:"ClientToken,omitempty"`
-	// The ID of the record.
+	// record id
 	//
 	// This parameter is required.
 	//
@@ -32,7 +32,7 @@ type UpdateRecursionRecordRemarkRequest struct {
 	//
 	// 173671468000010
 	RecordId *string `json:"RecordId,omitempty" xml:"RecordId,omitempty"`
-	// The remarks.
+	// The remark.
 	//
 	// example:
 	//

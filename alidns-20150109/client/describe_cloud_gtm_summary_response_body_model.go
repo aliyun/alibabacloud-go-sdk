@@ -20,25 +20,25 @@ type iDescribeCloudGtmSummaryResponseBody interface {
 }
 
 type DescribeCloudGtmSummaryResponseBody struct {
-	// The total number of instances in your account.
+	// The total number of instances under the current account.
 	//
 	// example:
 	//
 	// 10
 	InstanceTotalCount *int32 `json:"InstanceTotalCount,omitempty" xml:"InstanceTotalCount,omitempty"`
-	// The total number of configured health check tasks.
+	// The total number of monitoring tasks configured by the user.
 	//
 	// example:
 	//
 	// 20
 	MonitorTaskTotalCount *int32 `json:"MonitorTaskTotalCount,omitempty" xml:"MonitorTaskTotalCount,omitempty"`
-	// The quota on the number of health check tasks.
+	// The quota for the number of monitoring tasks.
 	//
 	// example:
 	//
 	// 101
 	MonitorTaskTotalQuota *int32 `json:"MonitorTaskTotalQuota,omitempty" xml:"MonitorTaskTotalQuota,omitempty"`
-	// The unique request ID.
+	// The ID of the request.
 	//
 	// example:
 	//
