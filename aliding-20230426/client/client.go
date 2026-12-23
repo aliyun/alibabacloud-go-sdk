@@ -23868,6 +23868,101 @@ func (client *Client) QueryUserHonors(request *QueryUserHonorsRequest) (_result 
 
 // Summary:
 //
+// 查询指定用户对某篇听记的权限
+//
+// @param tmpReq - QueryUserMinutesPermissionRequest
+//
+// @param tmpHeader - QueryUserMinutesPermissionHeaders
+//
+// @param runtime - runtime options for this request RuntimeOptions
+//
+// @return QueryUserMinutesPermissionResponse
+func (client *Client) QueryUserMinutesPermissionWithOptions(tmpReq *QueryUserMinutesPermissionRequest, tmpHeader *QueryUserMinutesPermissionHeaders, runtime *dara.RuntimeOptions) (_result *QueryUserMinutesPermissionResponse, _err error) {
+	if dara.BoolValue(client.EnableValidate) == true {
+		_err = tmpReq.Validate()
+		if _err != nil {
+			return _result, _err
+		}
+	}
+	request := &QueryUserMinutesPermissionShrinkRequest{}
+	openapiutil.Convert(tmpReq, request)
+	headers := &QueryUserMinutesPermissionShrinkHeaders{}
+	openapiutil.Convert(tmpHeader, headers)
+	if !dara.IsNil(tmpHeader.AccountContext) {
+		headers.AccountContextShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpHeader.AccountContext, dara.String("AccountContext"), dara.String("json"))
+	}
+
+	if !dara.IsNil(tmpReq.TenantContext) {
+		request.TenantContextShrink = openapiutil.ArrayToStringWithSpecifiedStyle(tmpReq.TenantContext, dara.String("TenantContext"), dara.String("json"))
+	}
+
+	body := map[string]interface{}{}
+	if !dara.IsNil(request.TenantContextShrink) {
+		body["TenantContext"] = request.TenantContextShrink
+	}
+
+	if !dara.IsNil(request.StaffId) {
+		body["staffId"] = request.StaffId
+	}
+
+	if !dara.IsNil(request.TaskUuid) {
+		body["taskUuid"] = request.TaskUuid
+	}
+
+	realHeaders := make(map[string]*string)
+	if !dara.IsNil(headers.CommonHeaders) {
+		realHeaders = headers.CommonHeaders
+	}
+
+	if !dara.IsNil(headers.AccountContextShrink) {
+		realHeaders["AccountContext"] = dara.String(dara.Stringify(dara.StringValue(headers.AccountContextShrink)))
+	}
+
+	req := &openapiutil.OpenApiRequest{
+		Headers: realHeaders,
+		Body:    openapiutil.ParseToMap(body),
+	}
+	params := &openapiutil.Params{
+		Action:      dara.String("QueryUserMinutesPermission"),
+		Version:     dara.String("2023-04-26"),
+		Protocol:    dara.String("HTTPS"),
+		Pathname:    dara.String("/dingtalk/v1/minutes/queryUserMinutesPermission"),
+		Method:      dara.String("POST"),
+		AuthType:    dara.String("AK"),
+		Style:       dara.String("ROA"),
+		ReqBodyType: dara.String("formData"),
+		BodyType:    dara.String("json"),
+	}
+	_result = &QueryUserMinutesPermissionResponse{}
+	_body, _err := client.CallApi(params, req, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_err = dara.Convert(_body, &_result)
+	return _result, _err
+}
+
+// Summary:
+//
+// 查询指定用户对某篇听记的权限
+//
+// @param request - QueryUserMinutesPermissionRequest
+//
+// @return QueryUserMinutesPermissionResponse
+func (client *Client) QueryUserMinutesPermission(request *QueryUserMinutesPermissionRequest) (_result *QueryUserMinutesPermissionResponse, _err error) {
+	runtime := &dara.RuntimeOptions{}
+	headers := &QueryUserMinutesPermissionHeaders{}
+	_result = &QueryUserMinutesPermissionResponse{}
+	_body, _err := client.QueryUserMinutesPermissionWithOptions(request, headers, runtime)
+	if _err != nil {
+		return _result, _err
+	}
+	_result = _body
+	return _result, _err
+}
+
+// Summary:
+//
 // 收回勋章
 //
 // @param tmpReq - RecallHonorRequest
