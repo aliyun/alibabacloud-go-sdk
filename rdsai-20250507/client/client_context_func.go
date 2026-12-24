@@ -4698,6 +4698,10 @@ func (client *Client) ListAgentUsageConversationsWithContext(ctx context.Context
 		query["Sources"] = request.Sources
 	}
 
+	if !dara.IsNil(request.UsageTypes) {
+		query["UsageTypes"] = request.UsageTypes
+	}
+
 	req := &openapiutil.OpenApiRequest{
 		Query: openapiutil.Query(query),
 	}

@@ -23,6 +23,8 @@ type iListAgentUsageConversationsRequest interface {
 	GetPageNumber() *int32
 	SetSources(v string) *ListAgentUsageConversationsRequest
 	GetSources() *string
+	SetUsageTypes(v string) *ListAgentUsageConversationsRequest
+	GetUsageTypes() *string
 }
 
 type ListAgentUsageConversationsRequest struct {
@@ -68,6 +70,12 @@ type ListAgentUsageConversationsRequest struct {
 	//
 	// chat,im
 	Sources *string `json:"Sources,omitempty" xml:"Sources,omitempty"`
+	// Filters the usage types aggregated by session or task. Valid values: free, postpay, included, and mixed. Separate multiple values with commas. Only the specified types are matched. The total count is calculated and the results are paginated after filtering.
+	//
+	// example:
+	//
+	// postpay
+	UsageTypes *string `json:"UsageTypes,omitempty" xml:"UsageTypes,omitempty"`
 }
 
 func (s ListAgentUsageConversationsRequest) String() string {
@@ -106,6 +114,10 @@ func (s *ListAgentUsageConversationsRequest) GetSources() *string {
 	return s.Sources
 }
 
+func (s *ListAgentUsageConversationsRequest) GetUsageTypes() *string {
+	return s.UsageTypes
+}
+
 func (s *ListAgentUsageConversationsRequest) SetChannelIds(v string) *ListAgentUsageConversationsRequest {
 	s.ChannelIds = &v
 	return s
@@ -138,6 +150,11 @@ func (s *ListAgentUsageConversationsRequest) SetPageNumber(v int32) *ListAgentUs
 
 func (s *ListAgentUsageConversationsRequest) SetSources(v string) *ListAgentUsageConversationsRequest {
 	s.Sources = &v
+	return s
+}
+
+func (s *ListAgentUsageConversationsRequest) SetUsageTypes(v string) *ListAgentUsageConversationsRequest {
+	s.UsageTypes = &v
 	return s
 }
 

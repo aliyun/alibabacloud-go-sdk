@@ -1,3 +1,7 @@
+2026-12-24 Version: v3.12.5
+- Update API ListAgentUsageConversations: add request parameters UsageTypes.
+
+
 2026-12-24 Version: v3.12.4
 - Update API ListAgentUsageConversations: add request parameters PageNumber.
 
